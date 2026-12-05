@@ -1,0 +1,19 @@
+builders:
+  views:
+    import: "package:fiber_navigator/builder.dart"
+    builder_factories: ["viewCollector"]
+    build_extensions: {".dart": [".view.json"]}
+    auto_apply: dependents
+    build_to: cache
+    runs_before: ["fiber_app|routes"]
+    defaults:
+      generate_for: ["lib/**"]
+      options:
+        root: lib/src/features
+  routes:
+    import: "package:fiber_navigator/builder.dart"
+    builder_factories: ["routesBuilder"]
+    build_extensions: {"$lib$": ["gen/app_routes.g.dart"]}
+    required_inputs: [".view.json"]
+    auto_apply: dependents
+    build_to: source

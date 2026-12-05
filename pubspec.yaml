@@ -1,0 +1,72 @@
+name: fiber_app
+description: >-
+  The app side of a Fiber app in one dependency: provider, navigator, format,
+  the writing of logan, analytika, observable, daemon and parity,
+  re-exported, the routes builders of navigator, network_image for the images of URLs,
+  FiberApp.initialize() for the start of the app, the test
+  kit of provider, the lints with the app_lints plugin, and the commands of
+  assets, strings and build_runner.
+version: 1.0.0
+publish_to: none
+
+environment:
+  sdk: ">=3.13.0 <4.0.0"
+  flutter: ">=3.41.0"
+
+dependencies:
+  build_runner: ">=2.16.2 <2.17.0"
+  fiber_analytika:
+    path: ../../packages/services/analytika
+  fiber_app_lints:
+    path: ../../packages/lints/app
+  fiber_assets:
+    path: ../../packages/gen/assets
+  fiber_common_lints:
+    path: ../../packages/lints/common
+  fiber_format:
+    path: ../../packages/app/kit/format
+  fiber_logan:
+    path: ../../packages/core/logan
+  fiber_measure:
+    path: ../../packages/app/kit/measure
+  fiber_money:
+    path: ../../packages/app/kit/money
+  fiber_navigator:
+    path: ../../packages/gen/navigator
+  fiber_network_image:
+    path: ../../packages/app/ui/network_image
+  fiber_observable:
+    path: ../../packages/core/observable
+  fiber_parity:
+    path: ../../packages/core/parity
+  fiber_provider:
+    path: ../../packages/app/ui/provider
+  fiber_strings:
+    path: ../../packages/gen/strings
+  flutter:
+    sdk: flutter
+  flutter_test:
+    sdk: flutter
+  meta: ^1.16.0
+
+dev_dependencies:
+  path: ^1.9.1
+  sqlite3: ^3.9.2
+  yaml: ^3.1.3
+
+executables:
+  assets: assets
+  assets_unused: assets_unused
+  assets_clean: assets_clean
+  strings: strings
+  strings_unused: strings_unused
+  strings_clean: strings_clean
+  strings_common: strings_common
+  build: build
+  fix: fix
+  watch: watch
+
+hooks:
+  user_defines:
+    sqlite3:
+      source: sqlite3mc

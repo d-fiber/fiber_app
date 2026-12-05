@@ -1,0 +1,9 @@
+include: package:fiber_provider/lints.yaml
+
+plugins:
+  fiber_app_lints:
+    path: ../../../packages/lints/app
+
+linter:
+  rules:
+    public_member_api_docs: false
