@@ -34,9 +34,9 @@
 /// of Flutter an app may use, chosen in `src/flutter/flutter_surface.dart`,
 /// and the runtime: `provider` (MVVM state), `navigator` (routes generated
 /// from the views), `format` (dates, numbers, prices and measures,
-/// with `money` and `measure`), the writing of `logan` (the logs), `analytika`
-/// (the local analytics) with its capture of the screens, taps and scrolls,
-/// `observable`, `parity` (the value
+/// with `money` and `measure`), the writing of `logan` (the logs), the
+/// capture of the analytics (the screens, taps and scrolls, and the
+/// `Tracked` widgets that name them), `observable`, `parity` (the value
 /// equality of the state and the models), `network_image` (the images
 /// of URLs, kept with their blurhash), `widgets` (the widgets the apps
 /// share), and the typed assets of
@@ -46,33 +46,33 @@
 /// on it gets `lib/gen/app_routes.g.dart` without depending on `navigator`.
 ///
 /// Once `main` awaited the two lines below, a view or a provider logs with
-/// `logan` and tracks with `Analytika`, with nothing to set up. The app can
-/// only write logs: reading, sending and clearing them belong to the
-/// services, so no view can read or delete the logs of the user. The device
-/// (network, battery, window...) belongs to the services too: a service
-/// reads it through its `daemon` getter and hands the screen what it shows.
+/// `logan`, and the capture records the screens and the taps, with nothing
+/// to set up. The app can only write logs and capture what the user does:
+/// reading, sending and clearing the logs, the consent to the analytics,
+/// the custom events and the reports belong to the services, so no view
+/// can read or delete what the user did. A provider that wants an event
+/// recorded calls a service, which writes it with its `analytika` getter.
+/// The device (network, battery, window...) belongs to the services too: a
+/// service reads it through its `daemon` getter and hands the screen what
+/// it shows.
 ///
 /// ```dart
 /// Future<void> main() async {
 ///   await FiberServices.initialize();
 ///   await FiberApp.initialize();
-///   runApp(const App());
+///   runApp(const AnalytikaRoot(child: App()));
 /// }
 ///
 /// // In a view or a provider.
 /// logan.info(message: 'Cart opened.', tag: AppTags.cart);
-/// Analytika.events.track(const CartOpened(items: 3));
+/// Tracked(id: const AnalytikaId('pay'), child: payButton);
 /// ```
 library;
 
-export 'package:fiber_analytika/analytika.dart';
 export 'package:fiber_analytika_capture/analytika_capture.dart';
 export 'package:fiber_app/fiber_app.dart';
-export 'package:fiber_app/src/describe_navigator_screen.dart';
 export 'package:fiber_app/src/fiber_app.dart';
-export 'package:fiber_app/src/fiber_setup_error.dart';
 export 'package:fiber_app/src/flutter/flutter_surface.dart';
-export 'package:fiber_app/src/provider_notifier_writers.dart';
 export 'package:fiber_app/src/widgets_app/fiber_platform.dart';
 export 'package:fiber_app/src/widgets_app/fiber_platform_scope.dart';
 export 'package:fiber_app/src/widgets_app/fiber_scroll_behavior.dart';

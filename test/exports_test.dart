@@ -35,18 +35,6 @@ import 'package:flutter_test/flutter_test.dart';
 
 const LogTag _cartTag = LogTag('cart');
 
-final class _CartOpened extends AnalytikaEvent {
-  static const AnalytikaEventName eventName = AnalytikaEventName('cart_opened');
-
-  const _CartOpened();
-
-  @override
-  AnalytikaEventName get name => eventName;
-
-  @override
-  Map<String, Object?> toJson() => const {};
-}
-
 final class _CartState {
   int opens = 0;
 }
@@ -59,7 +47,6 @@ final class _CartViewModel extends ProviderNotifier<_CartState> {
   void open() {
     state.opens += 1;
     _log.info(message: 'Cart opened.');
-    Analytika.events.track(const _CartOpened());
     notifyListeners();
   }
 }
@@ -97,17 +84,18 @@ final class _CartLine with Parity {
 }
 
 void main() {
-  test('the one import gives the writer of logan and analytika', () {
+  test('the one import gives the writer of logan and the capture', () {
     // Arrange
     const writer = LogWriter(_cartTag);
 
     // Act
-    const event = _CartOpened();
+    const screen = ScreenDescription(name: ScreenName('/cart'));
 
     // Assert
     expect(writer.tag, _cartTag);
-    expect(event.name, _CartOpened.eventName);
-    expect(AnalytikaConsent.values, isNotEmpty);
+    expect(screen.name.value, '/cart');
+    expect(const AnalytikaId('open_cart').name, 'open_cart');
+    expect(CapturePart.every, isNotEmpty);
   });
 
   testWidgets('a view and its ViewModel log and record with the one import', (
@@ -138,6 +126,21 @@ void main() {
 
     // Assert
     expect(loganExports, ["export 'package:fiber_logan/write.dart';"]);
+  });
+
+  test('of analytika, the library exports only the capture', () {
+    // Arrange
+    final library = File('lib/fiber_app.dart').readAsLinesSync();
+
+    // Act
+    final analytikaExports = library.where(
+      (line) => line.startsWith("export 'package:fiber_analytika"),
+    );
+
+    // Assert
+    expect(analytikaExports, [
+      "export 'package:fiber_analytika_capture/analytika_capture.dart';",
+    ]);
   });
 
   test('the one import gives the value equality of parity', () {

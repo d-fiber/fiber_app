@@ -1,6 +1,6 @@
 # fiber_app
 
-The app side of a Fiber app in one dependency. `fiber_app` re-exports the packages your views and your providers use (provider, navigator, format with money and measure, the writing of logan, analytika, observable and network_image). It applies the routes builders of navigator to your app, and it gives you `FiberApp.initialize()`, the one call that gets the widget side ready before the first frame.
+The app side of a Fiber app in one dependency. `fiber_app` re-exports the packages your views and your providers use (provider, navigator, format with money and measure, the writing of logan, the capture of analytika, observable and network_image). It applies the routes builders of navigator to your app, and it gives you `FiberApp.initialize()`, the one call that gets the widget side ready before the first frame.
 
 It also brings the tools around the code: the test kit of provider in one test import, the lint rules of the repository with the app_lints plugin in one `include`, the provider tab of DevTools, and the commands that generate the assets, the strings and the routes under `dart run fiber_app:<command>`.
 
@@ -86,29 +86,16 @@ final class App extends StatefulWidget { ... }
 
 `AnalytikaRoot` is the one widget of the analytics: it follows the sections, the scroll, the keyboard and the errors of each screen with no code in your views. `FiberApp` owns no widget of your app, so it cannot place it for you; this one wrap in `main` is the whole setup.
 
-`FiberServices` is generated into the services package, whose library exports it. It opens the database, `Logan`, the preferences and the storage of `Analytika`, then creates your services. `FiberApp` needs all of that, so it comes second. If you swap the two lines, `FiberApp.initialize()` throws a `FiberServicesNotInitializedError` whose message gives the two lines to write:
-
-```
-FiberServicesNotInitializedError: FiberApp.initialize() runs after the services: write
-
-  await FiberServices.initialize();
-  await FiberApp.initialize();
-
-in main, before runApp, in this order.
-```
-
-This is an `Error`, not an `Exception`: do not catch it, fix `main`.
+`FiberServices` is generated into the services package, whose library exports it. It opens the database, `Logan`, the preferences and the storage of `Analytika`, then creates your services. Keep `FiberApp.initialize()` second: it checks nothing, so swapping the two lines does not fail, but until the services are up the capture keeps what it records in memory and the logs keep their first entries, and your first screen reads services that do not exist yet.
 
 ### What `FiberApp.initialize()` does, in order
 
-1. Throws a `FiberServicesNotInitializedError` unless `FiberServices.initialize()` ran first. A test that starts the app on fakes sets `FiberApp.debugServicesInitialized = true` instead.
-2. Makes sure the Flutter binding exists.
-3. Makes `Format` write in the language of the device, and `Currency.current` give the currency of its region, until the `S.delegate` of strings hands them the language the app resolves. When `Format` already has a language, given by a delegate that loaded first or by the app, it leaves both alone.
-4. Adds `LoganNavigatorObserver.new` and `AnalytikaNavigatorObserver.new` to `AppRouter.defaultObservers`, so every `AppRouter` created afterwards follows the screens for the logs and the analytics.
-5. Gives `describeNavigatorScreen` to `AnalytikaCapture.describer`: each screen is named by the pattern of its route, such as `/store/:storeId`, and its path and query parameters are recorded with its visits.
-6. Starts the capture of the analytics with `AnalytikaCapture.start()`: the parts in `capture`, every part by default, finding the rage taps as `rageTaps` says. `FiberApp.dispose()` stops it.
-7. Turns on `ProviderDebug` in a debug build when `enableProviderDebug` is `true`, which is the default.
-8. Starts `NetworkImageCache` with `imageCache`, so that `NetworkImageView` and `CachedImageProvider` work anywhere. It opens nothing yet: its entries, kept in the table of media of [network_media_d](../../packages/data/network_media/README.md), join the database that `FiberServices.initialize()` opened the first time an image is asked, so an app that shows no image pays nothing at launch.
+1. Makes sure the Flutter binding exists.
+2. Makes `Format` write in the language of the device, and `Currency.current` give the currency of its region, until the `S.delegate` of strings hands them the language the app resolves. When `Format` already has a language, given by a delegate that loaded first or by the app, it leaves both alone.
+3. Adds `LoganNavigatorObserver.new` and `AnalytikaNavigatorObserver.new` to `AppRouter.defaultObservers`, so every `AppRouter` created afterwards follows the screens for the logs and the analytics.
+4. Starts the capture of the analytics with `AnalytikaCapture.start()`: the parts in `capture`, every part by default, finding the rage taps as `rageTaps` says. `FiberApp.dispose()` stops it.
+5. Turns on `ProviderDebug` in a debug build when `enableProviderDebug` is `true`, which is the default.
+6. Starts `NetworkImageCache` with `imageCache`, so that `NetworkImageView` and `CachedImageProvider` work anywhere. It opens nothing yet: its entries, kept in the table of media of [network_media_d](../../packages/data/network_media/README.md), join the database that `FiberServices.initialize()` opened the first time an image is asked, so an app that shows no image pays nothing at launch.
 
 ```dart
 await FiberApp.initialize(
@@ -120,6 +107,15 @@ await FiberApp.initialize(
 ```
 
 The capture of the analytics belongs to the app side for the same reason as the images: it listens to the pointers, the navigator and the widgets, which the services never see. `AnalytikaCapture` stops and starts its parts later, all at once or one by one, for example on a screen you deem sensitive.
+
+The analytics name each screen of an `AppRouter` by its location, the `RouteSettings.name` the router gives its page, such as `/store/12`: the visits of `/store/12` and `/store/40` count as two screens, and no parameter is recorded with them. To count them as one screen, give `AnalytikaCapture.describer` a function of your own after `FiberApp.initialize()`:
+
+```dart
+AnalytikaCapture.describer = (settings) => switch (settings.arguments) {
+  RouteState(:final pattern?) => ScreenDescription(name: ScreenName(pattern.path)),
+  _ => null,
+};
+```
 
 The image cache belongs to the app side because only widgets show images, and the services never see a widget. Its options come here rather than to `FiberServices.initialize()`, and the generated code of the services stays as it is.
 
@@ -173,34 +169,52 @@ A widget missing from the list is added there, in its group, rather than importe
 | [money](../../packages/app/kit/money/README.md) | `Money`, `Currency`, `RoundingMode` (through `format`) |
 | [measure](../../packages/app/kit/measure/README.md) | `Length`, `Mass`, `Temperature`, `Volume`, `Speed`, `DataSize` and the other measures, `MeasureError` (through `format`) |
 | [logan](../../packages/core/logan/README.md) | Only the writing, from `package:fiber_logan/write.dart`: `logan`, `LogWriter`, `LogTag`, `LoganNavigatorObserver` |
-| [analytika](../../packages/services/analytika/README.md) | `Analytika`, `AnalytikaId`, `AnalytikaEvent`, `AnalytikaConsent`, the reads and the reports |
-| [analytika capture](../../packages/app/analytika/README.md) | `AnalytikaCapture`, `CapturePart`, `RageTapOptions`, `AnalytikaRoot`, `AnalytikaNavigatorObserver`, `Tracked`, `TrackedForm`, `TrackedTabs`, `AnalytikaName`, `AnalytikaIgnore` |
+| [analytika capture](../../packages/app/analytika/README.md) | Only the capture: `AnalytikaCapture`, `CapturePart`, `RageTapOptions`, `AnalytikaRoot`, `AnalytikaNavigatorObserver`, `Tracked`, `TrackedForm`, `TrackedTabs`, `AnalytikaName`, `AnalytikaIgnore`, `ScreenDescription`, and the values they take, `AnalytikaId`, `SectionName`, `ScreenName` |
 | [observable](../../packages/core/observable/README.md) | `Observable`, `ObservableValue`, `ObservableList`, `ObservableMap`, `ObservableSet` |
 | [network_image](../../packages/app/ui/network_image/README.md) | `NetworkImageView`, `CachedImageProvider`, `NetworkImageCache`, `NetworkImageCacheOptions`, `NetworkImageViewController`, `ImageDownloadController`, `CachedImage`, `BlurHash` |
 
-Plus what this package adds: `FiberApp`, the sealed `FiberSetupError` with its one case, `FiberServicesNotInitializedError`, and the `ProviderNotifierWritersExtension` extension.
+Plus what this package adds: `FiberApp` and `FiberWidgetsApp`.
 
-Once `main` awaited the two calls, a view logs and tracks with nothing else to set up:
+Once `main` awaited the two calls, a view logs and names what the capture records with nothing else to set up:
 
 ```dart
 logan.info(message: 'Cart opened.', tag: AppTags.cart);
-Analytika.events.track(const CartOpened(items: 3));
+Tracked(id: const AnalytikaId('pay'), child: payButton);
 ```
 
-A provider writes the same way, and gets the same `analytika` getter as a service, so it needs no field and no import beyond `fiber_app`:
+A provider writes logs the same way, with no field and no import beyond `fiber_app`:
 
 ```dart
 final class CartProvider extends ProviderNotifier<CartState> {
+  final _cart = Services.shop.cart;
+
   CartProvider() : super(CartState());
 
-  void pay() {
+  Future<void> pay() async {
     logan.info(message: 'Cart paid.', tag: AppTags.payment);
+    await _cart.pay();
+  }
+}
+```
+
+### The analytics are recorded by the services
+
+Of the analytics, `fiber_app` exports only the capture, from `fiber_analytika_capture`: the taps, the scrolls, the focus, the screens and the sections, which it records on its own once the user consented. `Analytika` itself is not visible from the app: the consent, the custom events, the errors shown, the retries, the reads and the reports stay on the services side, in `fiber_analytika`.
+
+A custom event is recorded by the service that knows it happened, with the `analytika` getter of `ServiceImpl`. The provider calls the service, as for anything else:
+
+```dart
+@Service()
+final class CartServiceImpl extends ServiceImpl implements CartService {
+  @override
+  Future<void> pay() async {
+    ...
     analytika.track(const CartPaid(items: 3));
   }
 }
 ```
 
-`logan` and `analytika` are the same writers a service gets from `ServiceImpl`.
+The consent is read and set through a service of your own too, which calls `Analytika.consent`; the example app does it with its `ConsentService`. The `services_only_import` rule reports an app that imports any library of `fiber_analytika`.
 
 ### The app only writes logs
 
@@ -208,7 +222,7 @@ Of logan, `fiber_app` exports `package:fiber_logan/write.dart` and nothing else.
 
 The logs describe what the user did on their device. Your services package decides what is read and what leaves the device, for example when it sends a report to support; a screen should not be able to read or delete them on its own. Keeping the app on the writing side also keeps one place to review for anything that touches the logs.
 
-The full library is still in the dependency graph of the app, through its services package. The `services_only_import` rule of [app_lints](../../packages/lints/app/README.md), which `lints.yaml` turns on, reports an app that imports `package:fiber_logan/logan.dart`, or any library of fiber_services, service_core, preferences or jobs. Keep your services package from re-exporting them too: its `services.dart` exports the generated `FiberServices` and `Services`, your interfaces and your models. A test of the app that checks what was logged reads `Logan.logs` from `package:fiber_services/testing.dart`, which the `testing.dart` of the services package exports.
+The full library is still in the dependency graph of the app, through its services package. The `services_only_import` rule of [app_lints](../../packages/lints/app/README.md), which `lints.yaml` turns on, reports an app that imports `package:fiber_logan/logan.dart`, or any library of fiber_services, service_core, preferences, jobs, daemon or analytika. Keep your services package from re-exporting them too: its `services.dart` exports the generated `FiberServices` and `Services`, your interfaces and your models. A test of the app that checks what was logged reads `Logan.logs` from `package:fiber_services/testing.dart`, which the `testing.dart` of the services package exports.
 
 ## FiberWidgetsApp
 
@@ -472,7 +486,7 @@ A few tips:
 - Dispose in reverse order: `FiberApp.dispose()`, then `FiberServices.dispose()`. Tear downs run the last added first, so the code above does it.
 - A widget test that only needs fake services can skip both calls and use `Services.register` (see the [fiber_services README](../services/README.md)). `Format` is then not loaded, so keep those tests away from screens that format dates.
 - `FiberApp.dispose()` completes even in the fake time of a widget test that never started the app.
-- Analytika only records with consent. Call `Analytika.consent.grant()` before you check events or taps.
+- Analytika only records with consent. Call `Analytika.consent.grant()` before you check events or taps. A test of the app gets `Analytika` from `package:fiber_services/testing.dart`, through the `testing.dart` of its services package, as it gets `Logan`.
 
 The [example app](../../example/app/README.md) is tested this way, in `test/support/app_harness.dart`, next to its [services](../../example/services/README.md).
 
@@ -480,7 +494,7 @@ The [example app](../../example/app/README.md) is tested this way, in `test/supp
 
 ### Why does `FiberApp.initialize()` come after `FiberServices.initialize()`?
 
-The app side reads what the services side opens: the database, `Logan`, the preferences and `Analytika`. Your services may also read preferences in their `init()`, and your first screen reads your services. The order is checked, and you get a clear error if it is wrong.
+The app side reads what the services side opens: the database, `Logan`, the preferences and `Analytika`. Your services may also read preferences in their `init()`, and your first screen reads your services. `FiberApp.initialize()` does not check the order: what the capture and the logs record before the services start is kept in memory and written once they do, and nothing reaches the database before it is open. The order still matters for your screens, so keep it.
 
 ### My router does not log the screens. Why?
 
@@ -502,7 +516,7 @@ final AppRouter _router = router(observers: [ProviderRouteObserver()]);
 
 ### Can a file import both `fiber_app` and `fiber_services`?
 
-Yes. The types both libraries export, such as `Observable` or `AnalytikaEvent`, are the same ones, so nothing clashes.
+Yes. The types both libraries export, such as `Observable` or `AnalytikaId`, are the same ones, so nothing clashes.
 
 ### Can I change the language later?
 
@@ -515,11 +529,7 @@ Yes. `Format` calls your `language` function each time it writes. Give a functio
 | `FiberApp.initialize({bool enableProviderDebug, NetworkImageCacheOptions imageCache})` | Gets the app side ready, after `FiberServices.initialize()` |
 | `FiberApp.dispose()` | Undoes `initialize`, before `FiberServices.dispose()` |
 | `FiberApp.isInitialized` | An `Observable<bool>`: whether `initialize` completed and `dispose` was not called since, now (`.value`) and as it changes (`.stream`) |
-| `FiberApp.debugServicesInitialized` | In a test, replaces the check that `Logan` and `Analytika` were started; `null` for the real check |
 | `logan` | The `const LogWriter` with no tag, from `package:fiber_logan/write.dart`, the only part of logan the app sees |
-| `ProviderNotifierWritersExtension` | Gives every `ProviderNotifier` the `analytika` getter of a service |
-| `FiberSetupError` | Sealed error for a mistake in `main` |
-| `FiberServicesNotInitializedError` | Thrown when `FiberApp.initialize()` runs before the services |
 | `package:fiber_app/testing.dart` | `flutter_test` and the test kit of provider, for the tests of the app |
 | `package:fiber_app/lints.yaml` | The lint rules and the app_lints plugin, for `include:` |
 | `fiber_app:assets`, `assets_unused`, `assets_clean` | The commands of assets |

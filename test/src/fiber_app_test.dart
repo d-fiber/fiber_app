@@ -27,13 +27,9 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_analytika/testing.dart';
 import 'package:fiber_app/fiber_app.dart';
-import 'package:fiber_logan/logan.dart' show Logan;
-import 'package:fiber_logan/testing.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sqlite3/sqlite3.dart';
 
 AppRouter _router() => AppRouter(
   initialLocation: '/home',
@@ -43,89 +39,7 @@ AppRouter _router() => AppRouter(
 );
 
 void main() {
-  setUp(() => FiberApp.debugServicesInitialized = true);
-
-  tearDown(() async {
-    await FiberApp.dispose();
-    FiberApp.debugServicesInitialized = null;
-  });
-
-  testWidgets('initialize throws when the services are not initialized', (
-    tester,
-  ) async {
-    // Arrange
-    FiberApp.debugServicesInitialized = false;
-
-    // Act
-    final initializing = FiberApp.initialize();
-
-    // Assert
-    await expectLater(
-      initializing,
-      throwsA(isA<FiberServicesNotInitializedError>()),
-    );
-    expect(FiberApp.isInitialized.value, isFalse);
-    expect(AnalytikaCapture.isRunning.value, isFalse);
-  });
-
-  testWidgets('initialize throws while Logan and Analytika are not started', (
-    tester,
-  ) async {
-    // Arrange
-    FiberApp.debugServicesInitialized = null;
-
-    // Act
-    final initializing = FiberApp.initialize();
-
-    // Assert
-    await expectLater(
-      initializing,
-      throwsA(isA<FiberServicesNotInitializedError>()),
-    );
-  });
-
-  testWidgets('initialize runs once Logan and Analytika are started', (
-    tester,
-  ) async {
-    // Arrange
-    FiberApp.debugServicesInitialized = null;
-    final database = sqlite3.openInMemory();
-    await tester.runAsync(() async {
-      await startLoganForTest(database: database);
-      await startAnalytikaForTest(database: database);
-    });
-    addTearDown(
-      () => tester.runAsync(() async {
-        await FiberApp.dispose();
-        await Analytika.dispose();
-        await Logan.dispose();
-      }),
-    );
-
-    // Act
-    await tester.runAsync(FiberApp.initialize);
-
-    // Assert
-    expect(FiberApp.isInitialized.value, isTrue);
-  });
-
-  testWidgets('initialize can run once the services are initialized', (
-    tester,
-  ) async {
-    // Arrange
-    FiberApp.debugServicesInitialized = false;
-    await expectLater(
-      FiberApp.initialize(),
-      throwsA(isA<FiberServicesNotInitializedError>()),
-    );
-    FiberApp.debugServicesInitialized = true;
-
-    // Act
-    await FiberApp.initialize();
-
-    // Assert
-    expect(FiberApp.isInitialized.value, isTrue);
-  });
+  tearDown(FiberApp.dispose);
 
   testWidgets('initialize starts every part of the capture', (tester) async {
     // Act
@@ -282,18 +196,7 @@ void main() {
     expect(FiberApp.isInitialized.value, isFalse);
     expect(AnalytikaCapture.isRunning.value, isFalse);
     expect(AppRouter.defaultObservers.factories, isEmpty);
-    expect(AnalytikaCapture.describer, isNull);
     expect(ProviderDebug.enabled, isFalse);
-  });
-
-  testWidgets('initialize names the screens by the pattern of their route', (
-    tester,
-  ) async {
-    // Act
-    await FiberApp.initialize();
-
-    // Assert
-    expect(AnalytikaCapture.describer, describeNavigatorScreen);
   });
 
   testWidgets('initialize can run again after dispose', (tester) async {
@@ -381,20 +284,18 @@ void main() {
 
     testWidgets('stays false when initialize fails', (tester) async {
       // Arrange
-      FiberApp.debugServicesInitialized = false;
       final values = <bool>[];
       final subscription = FiberApp.isInitialized.stream.listen(values.add);
       addTearDown(subscription.cancel);
       await tester.pump();
 
       // Act
-      final initializing = FiberApp.initialize();
+      final initializing = FiberApp.initialize(
+        imageCache: const NetworkImageCacheOptions(ttl: Duration.zero),
+      );
 
       // Assert
-      await expectLater(
-        initializing,
-        throwsA(isA<FiberServicesNotInitializedError>()),
-      );
+      await expectLater(initializing, throwsA(isA<NetworkImageException>()));
       await tester.pump();
       expect(FiberApp.isInitialized.value, isFalse);
       expect(values, [false]);

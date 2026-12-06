@@ -27,12 +27,9 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_analytika/analytika.dart';
 import 'package:fiber_analytika_capture/analytika_capture.dart';
-import 'package:fiber_app/src/describe_navigator_screen.dart';
-import 'package:fiber_app/src/fiber_setup_error.dart';
 import 'package:fiber_format/format.dart';
-import 'package:fiber_logan/logan.dart' show Logan, LoganNavigatorObserver;
+import 'package:fiber_logan/logan.dart' show LoganNavigatorObserver;
 import 'package:fiber_navigator/navigator.dart';
 import 'package:fiber_network_image/network_image.dart';
 import 'package:fiber_observable/observable.dart';
@@ -49,6 +46,12 @@ import 'package:flutter/widgets.dart';
 /// the analytics which screen is shown. Without it, each app would wire
 /// its router and the capture by hand, and forgetting it would lose the
 /// screen of every log entry and every tap.
+///
+/// It runs after `FiberServices.initialize()`, which opens the database,
+/// the logs and the analytics it writes to. It checks nothing: run first,
+/// the capture keeps what it records in memory until the analytics open,
+/// and the logs keep their first entries the same way, so keep the order
+/// below rather than rely on it.
 ///
 /// Place one `AnalytikaRoot` at the top of the app, so that the sections,
 /// the scroll and the errors of each screen are followed too:
@@ -75,21 +78,6 @@ abstract final class FiberApp {
   static final ObservableBoolean _isInitialized = ObservableBoolean();
   static bool _enabledProviderDebug = false;
 
-  /// Whether a test tells [initialize] that the services are started,
-  /// `null` for the real check.
-  ///
-  /// A test that runs the app on fakes registered with `Services.register`,
-  /// without starting the services, sets it to `true` and gives the real
-  /// check back with `null`:
-  ///
-  /// ```dart
-  /// FiberApp.debugServicesInitialized = true;
-  /// addTearDown(() => FiberApp.debugServicesInitialized = null);
-  /// await FiberApp.initialize();
-  /// ```
-  @visibleForTesting
-  static bool? debugServicesInitialized;
-
   /// Whether [initialize] completed and [dispose] was not called since, now
   /// and as it changes; a failed [initialize] leaves it `false`.
   ///
@@ -101,14 +89,8 @@ abstract final class FiberApp {
   /// ```
   static final Observable<bool> isInitialized = _isInitialized.asObservable();
 
-  static bool get _servicesInitialized =>
-      debugServicesInitialized ??
-      (Logan.isInitialized.value && Analytika.isInitialized.value);
-
   /// Makes the app ready for its first frame.
   ///
-  /// - Throws a [FiberServicesNotInitializedError] when
-  ///   `FiberServices.initialize()` did not run first.
   /// - Makes `Format` write in the language of the device, and
   ///   `Currency.current` give the currency of the region of the device,
   ///   else of the country of that language, until the `S.delegate` of
@@ -120,7 +102,9 @@ abstract final class FiberApp {
   ///   taps as [rageTaps] says. `AnalytikaCapture` stops and starts them
   ///   again later, all at once or one by one.
   /// - Makes every `AppRouter` created afterwards report its screens to the
-  ///   logs and the analytics, named by [describeNavigatorScreen].
+  ///   logs and the analytics. The analytics name each screen by
+  ///   `AnalytikaCapture.describer` when the app set one, else by its
+  ///   location, such as `/store/12`.
   /// - starts `NetworkImageCache` with [imageCache], whose entries join the
   ///   table of media in the database `FiberServices.initialize()` opened
   ///   the first time an image is asked, so that `NetworkImageView` and
@@ -161,8 +145,7 @@ abstract final class FiberApp {
   /// test or of the app.
   ///
   /// It stops the capture of the analytics, removes the two observers from
-  /// `AppRouter.defaultObservers` and the describer of the screens,
-  /// disables `ProviderDebug` when [initialize]
+  /// `AppRouter.defaultObservers`, disables `ProviderDebug` when [initialize]
   /// enabled it, and disposes `NetworkImageCache`, which releases its lease
   /// of the database before `FiberServices.dispose()` closes it. The
   /// language of `Format` and the locale of `Currency` stay. Does nothing
@@ -187,9 +170,6 @@ abstract final class FiberApp {
     AppRouter.defaultObservers
       ..remove(LoganNavigatorObserver.new)
       ..remove(AnalytikaNavigatorObserver.new);
-    if (AnalytikaCapture.describer == describeNavigatorScreen) {
-      AnalytikaCapture.describer = null;
-    }
     _disableProviderDebug();
     await NetworkImageCache.dispose();
   }
@@ -200,15 +180,11 @@ abstract final class FiberApp {
     required Set<CapturePart> capture,
     required RageTapOptions rageTaps,
   }) async {
-    if (!_servicesInitialized) {
-      throw FiberServicesNotInitializedError();
-    }
     NetworkImageCache.initialize(imageCache);
     _followDeviceLocale(WidgetsFlutterBinding.ensureInitialized());
     AppRouter.defaultObservers
       ..add(LoganNavigatorObserver.new)
       ..add(AnalytikaNavigatorObserver.new);
-    AnalytikaCapture.describer = describeNavigatorScreen;
     AnalytikaCapture.start(parts: capture, rageTaps: rageTaps);
     if (kDebugMode && enableProviderDebug) {
       ProviderDebug.enable();

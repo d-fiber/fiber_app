@@ -1,7 +1,7 @@
 name: fiber_app
 description: >-
   The app side of a Fiber app in one dependency: provider, navigator, format,
-  the writing of logan, analytika and its capture, observable and parity,
+  the writing of logan, the capture of the analytics, observable and parity,
   re-exported, the routes builders of navigator, network_image for the images of URLs,
   FiberApp.initialize() for the start of the app, the test
   kit of provider, the lints with the app_lints plugin, and the commands of
@@ -15,8 +15,6 @@ environment:
 
 dependencies:
   build_runner: ">=2.16.2 <2.17.0"
-  fiber_analytika:
-    path: ../../packages/services/analytika
   fiber_analytika_capture:
     path: ../../packages/app/analytika
   fiber_app_lints:
