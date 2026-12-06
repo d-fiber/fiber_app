@@ -1,6 +1,6 @@
 # fiber_app
 
-The app side of a Fiber app in one dependency. `fiber_app` re-exports the packages your views and your providers use (provider, navigator, format with money and measure, the writing of logan, analytika, observable, daemon and network_image). It applies the routes builders of navigator to your app, and it gives you `FiberApp.initialize()`, the one call that gets the widget side ready before the first frame.
+The app side of a Fiber app in one dependency. `fiber_app` re-exports the packages your views and your providers use (provider, navigator, format with money and measure, the writing of logan, analytika, observable and network_image). It applies the routes builders of navigator to your app, and it gives you `FiberApp.initialize()`, the one call that gets the widget side ready before the first frame.
 
 It also brings the tools around the code: the test kit of provider in one test import, the lint rules of the repository with the app_lints plugin in one `include`, the provider tab of DevTools, and the commands that generate the assets, the strings and the routes under `dart run fiber_app:<command>`.
 
@@ -46,7 +46,7 @@ hooks:
 
 There is no `dev_dependencies` section: the test and code generation tools all come with `fiber_app`.
 
-Give `fiber_app` and the `fiber_services` of your services package the same `ref`. They share packages (logan, analytika, observable, daemon), and pub refuses one package coming from two different refs. The repository has a single release tag, such as `v1.0.0`, for both packages, which always have the same version. When the app has assets, `dart run fiber_app:assets` adds their folders under `flutter:`.
+Give `fiber_app` and the `fiber_services` of your services package the same `ref`. They share packages (logan, analytika, observable), and pub refuses one package coming from two different refs. The repository has a single release tag, such as `v1.0.0`, for both packages, which always have the same version. When the app has assets, `dart run fiber_app:assets` adds their folders under `flutter:`.
 
 Do not add the `provider` package of pub.dev. The state management of Fiber is its own package named `provider`, which `fiber_app` brings, and pub refuses two packages of one name. `fiber doctor` warns when a pubspec of the project asks for the hosted `provider`.
 
@@ -167,7 +167,7 @@ A widget missing from the list is added there, in its group, rather than importe
 
 | Package | What it gives a view or a provider |
 | --- | --- |
-| [provider](../../packages/app/provider/README.md) | `Provider`, `ProviderNotifier`, `ProviderBuilder`, `ProviderMulti2` to `ProviderMulti6`, `ProviderRouteObserver`, `ProviderDebug`, `AppSystem` |
+| [provider](../../packages/app/provider/README.md) | `Provider`, `ProviderNotifier`, `ProviderBuilder`, `ProviderMulti2` to `ProviderMulti6`, `ProviderRouteObserver`, `ProviderDebug` |
 | [navigator](../../packages/app/gen/navigator/README.md) | `@NavigatorView`, `AppRouter`, `NavigatorTransition`, the types behind `context.navigator` |
 | [format](../../packages/app/kit/format/README.md) | `Format.date`, `Format.number`, `Format.currency`, `Format.duration`, `Format.unit`, `Format.relative`, `Format.languageOf` |
 | [money](../../packages/app/kit/money/README.md) | `Money`, `Currency`, `RoundingMode` (through `format`) |
@@ -177,7 +177,6 @@ A widget missing from the list is added there, in its group, rather than importe
 | [analytika capture](../../packages/app/analytika/README.md) | `AnalytikaCapture`, `CapturePart`, `RageTapOptions`, `AnalytikaRoot`, `AnalytikaNavigatorObserver`, `Tracked`, `TrackedForm`, `TrackedTabs`, `AnalytikaName`, `AnalytikaIgnore` |
 | [observable](../../packages/core/observable/README.md) | `Observable`, `ObservableValue`, `ObservableList`, `ObservableMap`, `ObservableSet` |
 | [network_image](../../packages/app/ui/network_image/README.md) | `NetworkImageView`, `CachedImageProvider`, `NetworkImageCache`, `NetworkImageCacheOptions`, `NetworkImageViewController`, `ImageDownloadController`, `CachedImage`, `BlurHash` |
-| [daemon](../../packages/core/daemon/README.md) | `Daemon` and its parts, with the enums provider shares (`NetworkKind`, `BatteryState`...) |
 
 Plus what this package adds: `FiberApp`, the sealed `FiberSetupError` with its one case, `FiberServicesNotInitializedError`, and the `ProviderNotifierWritersExtension` extension.
 
@@ -385,7 +384,7 @@ final AppRouter _router = router(observers: [ProviderRouteObserver()]);
 
 ### Can a file import both `fiber_app` and `fiber_services`?
 
-Yes. The types both libraries export, such as `NetworkKind` or `BatteryState`, are the same ones, so nothing clashes.
+Yes. The types both libraries export, such as `Observable` or `AnalytikaEvent`, are the same ones, so nothing clashes.
 
 ### Can I change the language later?
 

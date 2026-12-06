@@ -36,7 +36,7 @@
 /// from the views), `format` (dates, numbers, prices and measures,
 /// with `money` and `measure`), the writing of `logan` (the logs), `analytika`
 /// (the local analytics) with its capture of the screens, taps and scrolls,
-/// `observable`, `daemon`, `parity` (the value
+/// `observable`, `parity` (the value
 /// equality of the state and the models), `network_image` (the images
 /// of URLs, kept with their blurhash), and the typed assets of
 /// `lib/gen/assets.g.dart` (`GenAssetImage`, `GenAssetSvg` and the files
@@ -47,7 +47,9 @@
 /// Once `main` awaited the two lines below, a view or a provider logs with
 /// `logan` and tracks with `Analytika`, with nothing to set up. The app can
 /// only write logs: reading, sending and clearing them belong to the
-/// services, so no view can read or delete the logs of the user.
+/// services, so no view can read or delete the logs of the user. The device
+/// (network, battery, window...) belongs to the services too: a service
+/// reads it through its `daemon` getter and hands the screen what it shows.
 ///
 /// ```dart
 /// Future<void> main() async {
@@ -70,7 +72,6 @@ export 'package:fiber_app/src/fiber_setup_error.dart';
 export 'package:fiber_app/src/flutter/flutter_surface.dart';
 export 'package:fiber_app/src/provider_notifier_writers.dart';
 export 'package:fiber_assets/asset_types.dart';
-export 'package:fiber_daemon/daemon.dart';
 export 'package:fiber_format/format.dart';
 export 'package:fiber_logan/write.dart';
 export 'package:fiber_navigator/navigator.dart';
