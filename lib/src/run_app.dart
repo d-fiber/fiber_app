@@ -67,8 +67,7 @@ Future<void> runApp(FiberApp app) async {
 /// Starts the app side of [app], without its services, as [runApp] does.
 @internal
 Future<void> startFiberApp(FiberApp app) => AppStartup.start(
-  enableProviderDebug: app.enableProviderDebug,
+  enableProviderDebug: app.debug.enableProviderDebug,
   imageCache: app.imageCache,
   capture: app.capture,
-  rageTaps: app.rageTaps,
 );

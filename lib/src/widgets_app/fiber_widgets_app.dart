@@ -27,6 +27,9 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'package:fiber_app/src/fiber_debug_options.dart';
+import 'package:fiber_app/src/widgets_app/fiber_app_identity.dart';
+import 'package:fiber_app/src/widgets_app/fiber_localization.dart';
 import 'package:fiber_app/src/widgets_app/fiber_platform.dart';
 import 'package:fiber_app/src/widgets_app/fiber_platform_scope.dart';
 import 'package:fiber_app/src/widgets_app/fiber_scroll_behavior.dart';
@@ -67,8 +70,10 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 /// ```dart
 /// FiberWidgetsApp(
 ///   routerConfig: router,
-///   title: 'Tasks',
-///   supportedLocales: const <Locale>[Locale('en'), Locale('fr')],
+///   identity: const FiberAppIdentity(title: 'Tasks'),
+///   localization: const FiberLocalization(
+///     supportedLocales: <Locale>[Locale('en'), Locale('fr')],
+///   ),
 /// );
 /// ```
 ///
@@ -78,47 +83,27 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 /// FiberWidgetsApp(routerConfig: router, platform: FiberPlatform.macos);
 /// ```
 final class FiberWidgetsApp extends StatefulWidget {
-  /// The color Android shows behind the app in the list of recent apps,
-  /// opaque blue unless given.
-  static const Color defaultColor = Color(0xFF2196F3);
-
   /// The pages of the app and the address that leads to each of them.
   final RouterConfig<Object> routerConfig;
 
-  /// The name of the app in the task switcher of the system, and of the tab
-  /// in a browser.
-  ///
-  /// [onGenerateTitle] takes over when it is given.
-  final String title;
+  /// The name and the color of the app in the task switcher of the system,
+  /// and in the tab of a browser.
+  final FiberAppIdentity identity;
 
-  /// Builds the [title] in the language of the user, from a context that
-  /// already reads the localizations.
-  final GenerateAppTitle? onGenerateTitle;
-
-  /// The color of the app in the task switcher of Android, see
-  /// [defaultColor].
-  final Color color;
-
-  /// The language of the app; the language of the device among
-  /// [supportedLocales] when null.
-  final Locale? locale;
-
-  /// The languages the app is written in, the first one when the device
-  /// speaks none of them.
-  final List<Locale> supportedLocales;
-
-  /// The texts of the app and of its widgets in each language.
+  /// The languages of the app and their texts.
   ///
   /// The direction of the texts for every language Flutter knows is always
-  /// added after them.
-  final List<LocalizationsDelegate<Object?>> localizationsDelegates;
+  /// added after its delegates.
+  final FiberLocalization localization;
 
   /// Wraps every page, below the localizations and above the router's
   /// pages: a theme, a banner that shows the network is down.
   final TransitionBuilder? builder;
 
-  /// Whether the "debug" banner shows in a debug build.
-  final bool debugShowCheckedModeBanner;
+  /// Whether the "debug" banner shows in a debug build, as
+  /// [FiberDebugOptions.showCheckedModeBanner] says. Only `runApp` reads
+  /// [FiberDebugOptions.enableProviderDebug].
+  final FiberDebugOptions debug;
 
   /// The name under which the system saves the state of the app when it
   /// stops it, to bring it back where the user left it; no saving when null.
@@ -135,14 +120,10 @@ final class FiberWidgetsApp extends StatefulWidget {
   const FiberWidgetsApp({
     super.key,
     required this.routerConfig,
-    this.title = '',
-    this.onGenerateTitle,
-    this.color = defaultColor,
-    this.locale,
-    this.supportedLocales = const <Locale>[Locale('en', 'US')],
-    this.localizationsDelegates = const <LocalizationsDelegate<Object?>>[],
+    this.identity = const FiberAppIdentity(),
+    this.localization = const FiberLocalization(),
     this.builder,
-    this.debugShowCheckedModeBanner = true,
+    this.debug = const FiberDebugOptions(),
     this.restorationScopeId,
     this.platform,
   });
@@ -182,17 +163,17 @@ final class _FiberWidgetsAppState extends State<FiberWidgetsApp> {
         child: WidgetsApp.router(
           key: GlobalObjectKey(this),
           routerConfig: widget.routerConfig,
-          title: widget.title,
-          onGenerateTitle: widget.onGenerateTitle,
-          color: widget.color,
-          locale: widget.locale,
-          supportedLocales: widget.supportedLocales,
+          title: widget.identity.title,
+          onGenerateTitle: widget.identity.onGenerateTitle,
+          color: widget.identity.color,
+          locale: widget.localization.locale,
+          supportedLocales: widget.localization.supportedLocales,
           localizationsDelegates: <LocalizationsDelegate<Object?>>[
-            ...widget.localizationsDelegates,
+            ...widget.localization.delegates,
             GlobalWidgetsLocalizations.delegate,
           ],
           builder: widget.builder,
-          debugShowCheckedModeBanner: widget.debugShowCheckedModeBanner,
+          debugShowCheckedModeBanner: widget.debug.showCheckedModeBanner,
           restorationScopeId: widget.restorationScopeId,
           shortcuts: appShortcutsOf(platform: _platform, isWeb: kIsWeb),
           actions: <Type, Action<Intent>>{

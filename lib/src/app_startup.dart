@@ -62,7 +62,7 @@ abstract final class AppStartup {
   ///   delegate loaded first, or when the app called `Format.useLanguage`
   ///   itself, both stay as they are.
   /// - Starts the parts of the capture in [capture], finding the rage taps
-  ///   as [rageTaps] says.
+  ///   as it says.
   /// - Makes every `AppRouter` created afterwards report its screens to the
   ///   logs and the analytics.
   /// - Starts `NetworkImageCache` with [imageCache].
@@ -77,14 +77,12 @@ abstract final class AppStartup {
   static Future<void> start({
     required bool enableProviderDebug,
     required NetworkImageCacheOptions imageCache,
-    required List<CapturePart> capture,
-    required RageTapOptions rageTaps,
+    required AnalytikaCaptureOptions capture,
   }) => _starting ??=
       _start(
         enableProviderDebug: enableProviderDebug,
         imageCache: imageCache,
         capture: capture,
-        rageTaps: rageTaps,
       ).catchError((Object error, StackTrace stackTrace) {
         _starting = null;
         Error.throwWithStackTrace(error, stackTrace);
@@ -118,15 +116,17 @@ abstract final class AppStartup {
   static Future<void> _start({
     required bool enableProviderDebug,
     required NetworkImageCacheOptions imageCache,
-    required List<CapturePart> capture,
-    required RageTapOptions rageTaps,
+    required AnalytikaCaptureOptions capture,
   }) async {
     NetworkImageCache.initialize(imageCache);
     _followDeviceLocale(WidgetsFlutterBinding.ensureInitialized());
     AppRouter.defaultObservers
       ..add(LoganNavigatorObserver.new)
       ..add(AnalytikaNavigatorObserver.new);
-    AnalytikaCapture.start(parts: capture.toSet(), rageTaps: rageTaps);
+    AnalytikaCapture.start(
+      parts: capture.parts.toSet(),
+      rageTaps: capture.rageTaps,
+    );
     if (kDebugMode && enableProviderDebug) {
       ProviderDebug.enable();
       _enabledProviderDebug = true;

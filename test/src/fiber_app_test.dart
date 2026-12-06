@@ -54,8 +54,8 @@ FiberApp _app({
   services: services,
   router: router,
   imageCache: imageCache,
-  capture: capture,
-  enableProviderDebug: enableProviderDebug,
+  capture: AnalytikaCaptureOptions(parts: capture),
+  debug: FiberDebugOptions(enableProviderDebug: enableProviderDebug),
 );
 
 /// Runs [app] as `main` does, inside the real time a start awaits, then
@@ -388,17 +388,24 @@ void main() {
           child ?? const SizedBox();
       String onGenerateTitle(BuildContext context) => 'Tasks';
       final router = _router();
-      final app = FiberApp(
-        services: _noServices,
-        router: () => router,
+      final identity = FiberAppIdentity(
         title: 'Title',
         onGenerateTitle: onGenerateTitle,
         color: const Color(0xFF000000),
-        locale: const Locale('fr'),
-        supportedLocales: const [Locale('en'), Locale('fr')],
-        localizationsDelegates: GlobalMaterialLocalizations.delegates,
+      );
+      const localization = FiberLocalization(
+        locale: Locale('fr'),
+        supportedLocales: [Locale('en'), Locale('fr')],
+        delegates: GlobalMaterialLocalizations.delegates,
+      );
+      const debug = FiberDebugOptions(showCheckedModeBanner: false);
+      final app = FiberApp(
+        services: _noServices,
+        router: () => router,
+        identity: identity,
+        localization: localization,
         builder: builder,
-        debugShowCheckedModeBanner: false,
+        debug: debug,
         restorationScopeId: 'app',
         platform: FiberPlatform.linux,
       );
@@ -409,17 +416,10 @@ void main() {
       // Assert
       final root = tester.widget<FiberWidgetsApp>(find.byType(FiberWidgetsApp));
       expect(root.routerConfig, same(router));
-      expect(root.title, 'Title');
-      expect(root.onGenerateTitle, same(onGenerateTitle));
-      expect(root.color, const Color(0xFF000000));
-      expect(root.locale, const Locale('fr'));
-      expect(root.supportedLocales, const [Locale('en'), Locale('fr')]);
-      expect(
-        root.localizationsDelegates,
-        same(GlobalMaterialLocalizations.delegates),
-      );
+      expect(root.identity, same(identity));
+      expect(root.localization, same(localization));
       expect(root.builder, same(builder));
-      expect(root.debugShowCheckedModeBanner, isFalse);
+      expect(root.debug, same(debug));
       expect(root.restorationScopeId, 'app');
       expect(root.platform, FiberPlatform.linux);
     });
@@ -434,9 +434,11 @@ void main() {
       const app = FiberApp(
         services: _noServices,
         router: _router,
-        rageTaps: rageTaps,
-        sections: sections,
-        ignoreParameters: [userId],
+        capture: AnalytikaCaptureOptions(
+          rageTaps: rageTaps,
+          sections: sections,
+          ignoreParameters: [userId],
+        ),
       );
 
       // Act

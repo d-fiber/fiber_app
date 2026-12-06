@@ -40,7 +40,7 @@ Future<void> main() => runApp(widgetsExample());
 FiberApp widgetsExample({FiberPlatform? platform}) => FiberApp(
   services: _noServices,
   router: rowsRouter,
-  title: 'Fiber widgets',
+  identity: const FiberAppIdentity(title: 'Fiber widgets'),
   platform: platform,
   builder: (context, child) => ColoredBox(
     color: const Color(0xFFFFFFFF),

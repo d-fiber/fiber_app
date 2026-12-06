@@ -40,8 +40,11 @@ import '../../support/stack_router.dart';
 const Key _homeKey = ValueKey<String>('home');
 const Key _detailKey = ValueKey<String>('detail');
 
-Widget _app(StackRouter router, {FiberPlatform? platform}) =>
-    FiberWidgetsApp(routerConfig: router, title: 'Tasks', platform: platform);
+Widget _app(StackRouter router, {FiberPlatform? platform}) => FiberWidgetsApp(
+  routerConfig: router,
+  identity: const FiberAppIdentity(title: 'Tasks'),
+  platform: platform,
+);
 
 StackRouter _router() =>
     StackRouter(const Focus(autofocus: true, child: SizedBox(key: _homeKey)));
@@ -75,7 +78,7 @@ void main() {
       final app = tester.widget<WidgetsApp>(find.byType(WidgetsApp));
       expect(app.routerConfig, same(router));
       expect(app.title, 'Tasks');
-      expect(app.color, FiberWidgetsApp.defaultColor);
+      expect(app.color, FiberAppIdentity.defaultColor);
       expect(find.byKey(_homeKey), findsOneWidget);
     });
 
@@ -89,8 +92,8 @@ void main() {
       await tester.pumpWidget(
         FiberWidgetsApp(
           routerConfig: router,
-          onGenerateTitle: (context) => 'Generated',
-          debugShowCheckedModeBanner: false,
+          identity: FiberAppIdentity(onGenerateTitle: (context) => 'Generated'),
+          debug: const FiberDebugOptions(showCheckedModeBanner: false),
           restorationScopeId: 'app',
         ),
       );
@@ -112,11 +115,11 @@ void main() {
       await tester.pumpWidget(
         FiberWidgetsApp(
           routerConfig: router,
-          locale: const Locale('fr'),
-          supportedLocales: const <Locale>[Locale('en'), Locale('fr')],
-          localizationsDelegates: const <LocalizationsDelegate<Object?>>[
-            _GreetingDelegate(),
-          ],
+          localization: const FiberLocalization(
+            locale: Locale('fr'),
+            supportedLocales: <Locale>[Locale('en'), Locale('fr')],
+            delegates: <LocalizationsDelegate<Object?>>[_GreetingDelegate()],
+          ),
         ),
       );
 
@@ -134,8 +137,10 @@ void main() {
       await tester.pumpWidget(
         FiberWidgetsApp(
           routerConfig: router,
-          locale: const Locale('ar'),
-          supportedLocales: const <Locale>[Locale('en'), Locale('ar')],
+          localization: const FiberLocalization(
+            locale: Locale('ar'),
+            supportedLocales: <Locale>[Locale('en'), Locale('ar')],
+          ),
         ),
       );
 

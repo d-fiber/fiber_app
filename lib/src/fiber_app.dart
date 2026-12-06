@@ -29,6 +29,9 @@
 
 import 'package:fiber_analytika_capture/analytika_capture.dart';
 import 'package:fiber_app/src/app_startup.dart';
+import 'package:fiber_app/src/fiber_debug_options.dart';
+import 'package:fiber_app/src/widgets_app/fiber_app_identity.dart';
+import 'package:fiber_app/src/widgets_app/fiber_localization.dart';
 import 'package:fiber_app/src/widgets_app/fiber_platform.dart';
 import 'package:fiber_app/src/widgets_app/fiber_widgets_app.dart';
 import 'package:fiber_navigator/navigator.dart';
@@ -54,10 +57,15 @@ import 'package:flutter/widgets.dart';
 ///   FiberApp(
 ///     services: FiberServices.initialize,
 ///     router: router,
-///     onGenerateTitle: (_) => S.app.title,
+///     identity: FiberAppIdentity(onGenerateTitle: (_) => S.app.title),
 ///   ),
 /// );
 /// ```
+///
+/// The parameters that work together come in one value each: the
+/// languages in [localization], the name in the task switcher in
+/// [identity], the helps of a debug build in [debug], and the capture of
+/// the analytics in [capture].
 ///
 /// [router] is a function, called once when the app first builds: by then
 /// the services run and every router reports its screens, so a router
@@ -65,13 +73,15 @@ import 'package:flutter/widgets.dart';
 ///
 /// `FiberWidgetsApp` brings no design. Material widgets, such as `AppBar`
 /// or `TextField`, need the texts of Material: give them with
-/// [localizationsDelegates], and a theme with [builder].
+/// the delegates of [localization], and a theme with [builder].
 ///
 /// ```dart
 /// FiberApp(
 ///   services: FiberServices.initialize,
 ///   router: router,
-///   localizationsDelegates: GlobalMaterialLocalizations.delegates,
+///   localization: FiberLocalization(
+///     delegates: GlobalMaterialLocalizations.delegates,
+///   ),
 ///   builder: (_, child) {
 ///     return Theme(data: theme, child: child ?? const SizedBox());
 ///   },
@@ -102,34 +112,21 @@ final class FiberApp extends StatefulWidget {
   /// disposed with the app.
   final AppRouter Function() router;
 
-  /// The name of the app in the task switcher of the system, and of the tab
-  /// in a browser; [onGenerateTitle] takes over when it is given.
-  final String title;
+  /// The name and the color of the app in the task switcher of the system,
+  /// and in the tab of a browser.
+  final FiberAppIdentity identity;
 
-  /// Builds the [title] in the language of the user.
-  final GenerateAppTitle? onGenerateTitle;
-
-  /// The color of the app in the task switcher of Android.
-  final Color color;
-
-  /// The language of the app; the language of the device among
-  /// [supportedLocales] when null.
-  final Locale? locale;
-
-  /// The languages the app is written in, the first one when the device
-  /// speaks none of them.
-  final List<Locale> supportedLocales;
-
-  /// The texts of the app and of its widgets in each language, such as
-  /// `S.delegate` and `GlobalMaterialLocalizations.delegates`.
-  final List<LocalizationsDelegate<Object?>> localizationsDelegates;
+  /// The languages of the app and their texts, such as `S.delegate` and
+  /// `GlobalMaterialLocalizations.delegates`.
+  final FiberLocalization localization;
 
   /// Wraps every page, below the localizations: a theme, a banner that
   /// shows the network is down.
   final TransitionBuilder? builder;
 
-  /// Whether the "debug" banner shows in a debug build.
-  final bool debugShowCheckedModeBanner;
+  /// What a debug build shows and turns on: the "debug" banner, and
+  /// `ProviderDebug`, which `runApp` enables.
+  final FiberDebugOptions debug;
 
   /// The name under which the system saves the state of the app when it
   /// stops it; no saving when null.
@@ -139,26 +136,13 @@ final class FiberApp extends StatefulWidget {
   /// runs on when null.
   final FiberPlatform? platform;
 
-  /// Whether `runApp` enables `ProviderDebug`, in a debug build only.
-  final bool enableProviderDebug;
-
   /// How long the images of URLs are kept, and how many, for
   /// `NetworkImageView` and `CachedImageProvider`.
   final NetworkImageCacheOptions imageCache;
 
-  /// The parts of the capture of the analytics `runApp` starts, every part
-  /// by default. `AnalytikaCapture` stops and starts them again later.
-  final List<CapturePart> capture;
-
-  /// When a burst of taps counts as rage taps.
-  final RageTapOptions rageTaps;
-
-  /// The parameters of screens never recorded, such as the id of a person.
-  final List<ScreenParameterName> ignoreParameters;
-
-  /// When a section of a screen counts as seen, and how often the screen is
-  /// measured.
-  final SectionOptions sections;
+  /// What the capture of the analytics records, which `runApp` starts and
+  /// the `AnalytikaRoot` above the pages follows: every part by default.
+  final AnalytikaCaptureOptions capture;
 
   /// The app whose services start with [services] and whose pages come
   /// from [router].
@@ -166,22 +150,14 @@ final class FiberApp extends StatefulWidget {
     super.key,
     required this.services,
     required this.router,
-    this.title = '',
-    this.onGenerateTitle,
-    this.color = FiberWidgetsApp.defaultColor,
-    this.locale,
-    this.supportedLocales = const <Locale>[Locale('en', 'US')],
-    this.localizationsDelegates = const <LocalizationsDelegate<Object?>>[],
+    this.identity = const FiberAppIdentity(),
+    this.localization = const FiberLocalization(),
     this.builder,
-    this.debugShowCheckedModeBanner = true,
+    this.debug = const FiberDebugOptions(),
     this.restorationScopeId,
     this.platform,
-    this.enableProviderDebug = true,
     this.imageCache = const NetworkImageCacheOptions(),
-    this.capture = CapturePart.values,
-    this.rageTaps = const RageTapOptions(),
-    this.ignoreParameters = const <ScreenParameterName>[],
-    this.sections = const SectionOptions(),
+    this.capture = const AnalytikaCaptureOptions(),
   });
 
   /// Undoes what `runApp` started, before `FiberServices.dispose()` at the
@@ -219,19 +195,15 @@ final class _FiberAppState extends State<FiberApp> {
 
   @override
   Widget build(BuildContext context) => AnalytikaRoot(
-    ignoreParameters: widget.ignoreParameters.toSet(),
-    sections: widget.sections,
-    rageTaps: widget.rageTaps,
+    ignoreParameters: widget.capture.ignoreParameters.toSet(),
+    sections: widget.capture.sections,
+    rageTaps: widget.capture.rageTaps,
     child: FiberWidgetsApp(
       routerConfig: _router,
-      title: widget.title,
-      onGenerateTitle: widget.onGenerateTitle,
-      color: widget.color,
-      locale: widget.locale,
-      supportedLocales: widget.supportedLocales,
-      localizationsDelegates: widget.localizationsDelegates,
+      identity: widget.identity,
+      localization: widget.localization,
       builder: widget.builder,
-      debugShowCheckedModeBanner: widget.debugShowCheckedModeBanner,
+      debug: widget.debug,
       restorationScopeId: widget.restorationScopeId,
       platform: widget.platform,
     ),

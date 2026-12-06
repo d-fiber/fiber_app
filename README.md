@@ -82,7 +82,7 @@ Future<void> main() => runApp(
   FiberApp(
     services: FiberServices.initialize,
     router: router,
-    onGenerateTitle: (_) => S.app.title,
+    identity: FiberAppIdentity(onGenerateTitle: (_) => S.app.title),
   ),
 );
 ```
@@ -98,24 +98,36 @@ Future<void> main() => runApp(
 
 `main` returns the future of `runApp`. When a step fails, the future fails with its error, which reaches the error handlers of the platform, and the console in a debug build. The app is not shown, and the parts of the app side that had started are stopped again. `void main() => runApp(...)` works the same way; the future is only there so that the error is not dropped.
 
-`FiberApp` builds a [FiberWidgetsApp](#fiberwidgetsapp) with its `title`, `onGenerateTitle`, `color`, `locale`, `supportedLocales`, `localizationsDelegates`, `builder`, `debugShowCheckedModeBanner`, `restorationScopeId` and `platform`, inside an `AnalytikaRoot`. `AnalytikaRoot` follows the sections, the scroll, the keyboard and the errors of each screen with no code in your views, as `ignoreParameters` and `sections` say.
+`FiberApp` builds a [FiberWidgetsApp](#fiberwidgetsapp) with its `identity`, `localization`, `builder`, `debug`, `restorationScopeId` and `platform`, inside an `AnalytikaRoot`. `AnalytikaRoot` follows the sections, the scroll, the keyboard and the errors of each screen with no code in your views, as the `ignoreParameters` and `sections` of `capture` say.
+
+The parameters that work together come in one value each:
+
+| Parameter | Class | What it holds |
+| --- | --- | --- |
+| `localization` | `FiberLocalization` | `locale`, `supportedLocales` and `delegates`: the languages of the app and their texts |
+| `identity` | `FiberAppIdentity` | `title`, `onGenerateTitle` and `color`: the name and the color in the task switcher and the browser tab |
+| `debug` | `FiberDebugOptions` | `showCheckedModeBanner` and `enableProviderDebug`: what a debug build shows and turns on |
+| `capture` | `AnalytikaCaptureOptions` | `parts`, `rageTaps`, `ignoreParameters` and `sections`: what the capture of the analytics records |
+| `imageCache` | `NetworkImageCacheOptions` | how long the images of URLs are kept, and how many |
 
 ### What `runApp` starts, in order
 
 1. Makes `Format` write in the language of the device, and `Currency.current` give the currency of its region, until the `S.delegate` of strings hands them the language the app resolves. When `Format` already has a language, given by a delegate that loaded first or by the app, it leaves both alone.
 2. Adds `LoganNavigatorObserver.new` and `AnalytikaNavigatorObserver.new` to `AppRouter.defaultObservers`, so every `AppRouter` created afterwards follows the screens for the logs and the analytics.
-3. Starts the capture of the analytics with `AnalytikaCapture.start()`: the parts in `capture`, every part by default, finding the rage taps as `rageTaps` says. `FiberApp.dispose()` stops it.
-4. Turns on `ProviderDebug` in a debug build when `enableProviderDebug` is `true`, which is the default.
+3. Starts the capture of the analytics with `AnalytikaCapture.start()`: the `parts` of `capture`, every part by default, finding the rage taps as its `rageTaps` says. `FiberApp.dispose()` stops it.
+4. Turns on `ProviderDebug` in a debug build when the `enableProviderDebug` of `debug` is `true`, which is the default.
 5. Starts `NetworkImageCache` with `imageCache`, so that `NetworkImageView` and `CachedImageProvider` work anywhere. It opens nothing yet: its entries, kept in the table of media of [network_media_d](../../packages/data/network_media/README.md), join the database that `FiberServices.initialize()` opened the first time an image is asked, so an app that shows no image pays nothing at launch.
 
 ```dart
 FiberApp(
   services: FiberServices.initialize,
   router: router,
-  enableProviderDebug: false,
+  debug: const FiberDebugOptions(enableProviderDebug: false),
   imageCache: const NetworkImageCacheOptions(ttl: Duration(days: 7)),
-  capture: const [CapturePart.screens, CapturePart.taps],
-  rageTaps: const RageTapOptions(taps: 5),
+  capture: const AnalytikaCaptureOptions(
+    parts: [CapturePart.screens, CapturePart.taps],
+    rageTaps: RageTapOptions(taps: 5),
+  ),
 );
 ```
 
@@ -132,9 +144,9 @@ AnalytikaCapture.describer = (settings) => switch (settings.arguments) {
 
 The image cache belongs to the app side because only widgets show images, and the services never see a widget. Its options come here rather than to `FiberServices.initialize()`, and the generated code of the services stays as it is.
 
-There is no language to give. Put the `S.delegate` of [strings](../../packages/app/gen/strings/README.md) in the `localizationsDelegates` of your `FiberApp`: each time Flutter resolves the language of the app, at the start or when the user picks another one, the delegate points `Format` to `S.current` and `Currency.current` to the region of the device and that language. Prices and dates follow with nothing else to call. An app without the delegate keeps the locale of the device.
+There is no language to give. Put the `S.delegate` of [strings](../../packages/app/gen/strings/README.md) in the `delegates` of the `localization` of your `FiberApp`: each time Flutter resolves the language of the app, at the start or when the user picks another one, the delegate points `Format` to `S.current` and `Currency.current` to the region of the device and that language. Prices and dates follow with nothing else to call. An app without the delegate keeps the locale of the device.
 
-`S.current` is the language the app shows, which follows `FiberApp.locale`. A text that must stay in one language, such as a notification for someone who reads French, asks for it:
+`S.current` is the language the app shows, which follows the `locale` of `FiberLocalization`. A text that must stay in one language, such as a notification for someone who reads French, asks for it:
 
 ```dart
 S.current;                                      // the language shown
@@ -185,7 +197,7 @@ A widget missing from the list is added there, in its group, rather than importe
 | [money](../../packages/app/kit/money/README.md) | `Money`, `Currency`, `RoundingMode` (through `format`) |
 | [measure](../../packages/app/kit/measure/README.md) | `Length`, `Mass`, `Temperature`, `Volume`, `Speed`, `DataSize` and the other measures, `MeasureError` (through `format`) |
 | [logan](../../packages/core/logan/README.md) | Only the writing, from `package:fiber_logan/write.dart`: `logan`, `LogWriter`, `LogTag`, `LoganNavigatorObserver` |
-| [analytika capture](../../packages/app/analytika/README.md) | Only the capture: `AnalytikaCapture`, `CapturePart`, `RageTapOptions`, `AnalytikaRoot`, `AnalytikaNavigatorObserver`, `Tracked`, `TrackedForm`, `TrackedTabs`, `AnalytikaName`, `AnalytikaIgnore`, `ScreenDescription`, and the values they take, `AnalytikaId`, `SectionName`, `ScreenName` |
+| [analytika capture](../../packages/app/analytika/README.md) | Only the capture: `AnalytikaCapture`, `AnalytikaCaptureOptions`, `CapturePart`, `RageTapOptions`, `AnalytikaRoot`, `AnalytikaNavigatorObserver`, `Tracked`, `TrackedForm`, `TrackedTabs`, `AnalytikaName`, `AnalytikaIgnore`, `ScreenDescription`, and the values they take, `AnalytikaId`, `SectionName`, `ScreenName` |
 | [observable](../../packages/core/observable/README.md) | `Observable`, `ObservableValue`, `ObservableList`, `ObservableMap`, `ObservableSet` |
 | [network_image](../../packages/app/ui/network_image/README.md) | `NetworkImageView`, `CachedImageProvider`, `NetworkImageCache`, `NetworkImageCacheOptions`, `NetworkImageViewController`, `ImageDownloadController`, `CachedImage`, `BlurHash` |
 
@@ -247,11 +259,11 @@ The full library is still in the dependency graph of the app, through its servic
 ```dart
 FiberWidgetsApp(
   routerConfig: router,
-  title: 'Tasks',
-  supportedLocales: const <Locale>[Locale('en'), Locale('fr')],
-  localizationsDelegates: const <LocalizationsDelegate<Object?>>[
-    TasksStrings.delegate,
-  ],
+  identity: const FiberAppIdentity(title: 'Tasks'),
+  localization: const FiberLocalization(
+    supportedLocales: <Locale>[Locale('en'), Locale('fr')],
+    delegates: <LocalizationsDelegate<Object?>>[TasksStrings.delegate],
+  ),
 );
 ```
 
@@ -260,11 +272,10 @@ What you can give it:
 | Parameter | What it is |
 | --- | --- |
 | `routerConfig` | the pages and their addresses: the generated `AppRouter` of a Fiber app, or any `RouterConfig` |
-| `title`, `onGenerateTitle` | the name in the task switcher and in the browser tab |
-| `color` | the color of the app in Android's recent apps, blue by default |
-| `locale`, `supportedLocales`, `localizationsDelegates` | the languages; the direction of the text of every language Flutter knows is added for you |
+| `identity` | a `FiberAppIdentity`: the name in the task switcher and in the browser tab (`title`, `onGenerateTitle`), and the color of the app in Android's recent apps (`color`, blue by default) |
+| `localization` | a `FiberLocalization`: the languages (`locale`, `supportedLocales`, `delegates`); the direction of the text of every language Flutter knows is added for you |
 | `builder` | wraps every page: a theme, a banner when the network is down |
-| `debugShowCheckedModeBanner` | the "debug" ribbon |
+| `debug` | a `FiberDebugOptions`, whose `showCheckedModeBanner` shows the "debug" ribbon |
 | `restorationScopeId` | lets the system bring the app back where the user left it |
 | `platform` | the system to behave like, for tests and previews: `FiberPlatform.android`, `ios`, `macos`, `windows` or `linux` |
 
@@ -276,7 +287,7 @@ It draws nothing. The pages bring their own look, and with it everything that ne
 
 A screen made of Material widgets (`Scaffold`, `AppBar`, `ListTile`, `TextField`, `FilledButton`...) runs under it with two additions, both on the side of the app:
 
-- The texts of Material. `AppBar`, for the tooltip of its back button, and `TextField` stop with "No MaterialLocalizations found" without them, and on iOS the menu of a selected text asks for the texts of Cupertino too. `localizationsDelegates: GlobalMaterialLocalizations.delegates` gives both, in every language Flutter knows.
+- The texts of Material. `AppBar`, for the tooltip of its back button, and `TextField` stop with "No MaterialLocalizations found" without them, and on iOS the menu of a selected text asks for the texts of Cupertino too. `localization: const FiberLocalization(delegates: GlobalMaterialLocalizations.delegates)` gives both, in every language Flutter knows.
 - A theme. Without one, the widgets take the default theme of Material. `builder: (_, child) { return Theme(data: theme, child: child ?? const SizedBox()); }` gives yours to every page.
 
 The `Scaffold` brings its own `Material`, so the texts and the ink of its body need nothing more. There is no `ScaffoldMessenger` above the pages: a screen that shows snack bars places one itself.
@@ -457,7 +468,7 @@ extensions:
   - provider: true
 ```
 
-Then call `ProviderDebug.enable()` in `main`, or use the Tracking switch of the tab. `runApp` already enables `ProviderDebug` in a debug build unless the `FiberApp` says `enableProviderDebug: false`.
+Then call `ProviderDebug.enable()` in `main`, or use the Tracking switch of the tab. `runApp` already enables `ProviderDebug` in a debug build unless the `FiberApp` says `debug: const FiberDebugOptions(enableProviderDebug: false)`.
 
 ## Testing
 
@@ -570,6 +581,8 @@ Yes. `Format` calls your `language` function each time it writes. Give a functio
 | --- | --- |
 | `runApp(FiberApp app)` | Starts the services of `app`, then its app side, then shows it; `main` returns its future |
 | `FiberApp({required services, required router, ...})` | The app: its services, its router, the parameters of `FiberWidgetsApp` and the options of the start |
+| `FiberLocalization`, `FiberAppIdentity`, `FiberDebugOptions` | The languages, the name and color, and the debug options of a `FiberApp` or a `FiberWidgetsApp` |
+| `AnalytikaCaptureOptions` | What the capture of the analytics records, the `capture` of a `FiberApp` |
 | `FiberApp.dispose()` | Undoes what `runApp` started, before `FiberServices.dispose()` |
 | `FiberApp.isInitialized` | An `Observable<bool>`: whether `runApp` started the app side and `dispose` was not called since, now (`.value`) and as it changes (`.stream`) |
 | `tester.pumpFiberApp(FiberApp app)` | In a test, starts the app side of `app` and shows it, and disposes it at the end of the test |
