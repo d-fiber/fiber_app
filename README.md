@@ -118,7 +118,7 @@ await FiberApp.initialize(
 
 The image cache belongs to the app side because only widgets show images, and the services never see a widget. Its options come here rather than to `FiberServices.initialize()`, and the generated code of the services stays as it is.
 
-There is no language to give. Put the `S.delegate` of [strings](../../packages/gen/strings/README.md) in the `localizationsDelegates` of your `MaterialApp`: each time Flutter resolves the language of the app, at the start or when the user picks another one, the delegate points `Format` to `S.current` and `Currency.current` to the region of the device and that language. Prices and dates follow with nothing else to call. An app without the delegate keeps the locale of the device.
+There is no language to give. Put the `S.delegate` of [strings](../../packages/app/gen/strings/README.md) in the `localizationsDelegates` of your `MaterialApp`: each time Flutter resolves the language of the app, at the start or when the user picks another one, the delegate points `Format` to `S.current` and `Currency.current` to the region of the device and that language. Prices and dates follow with nothing else to call. An app without the delegate keeps the locale of the device.
 
 `S.current` is the language the app shows, which follows `MaterialApp.locale`. A text that must stay in one language, such as a notification for someone who reads French, asks for it:
 
@@ -163,7 +163,7 @@ A widget missing from the list is added there, in its group, rather than importe
 | Package | What it gives a view or a provider |
 | --- | --- |
 | [provider](../../packages/app/provider/README.md) | `Provider`, `ProviderNotifier`, `ProviderBuilder`, `ProviderMulti2` to `ProviderMulti6`, `ProviderRouteObserver`, `ProviderDebug`, `AppSystem` |
-| [navigator](../../packages/gen/navigator/README.md) | `@NavigatorView`, `AppRouter`, `NavigatorTransition`, the types behind `context.navigator` |
+| [navigator](../../packages/app/gen/navigator/README.md) | `@NavigatorView`, `AppRouter`, `NavigatorTransition`, the types behind `context.navigator` |
 | [format](../../packages/app/kit/format/README.md) | `Format.date`, `Format.number`, `Format.currency`, `Format.duration`, `Format.unit`, `Format.relative`, `Format.languageOf` |
 | [money](../../packages/app/kit/money/README.md) | `Money`, `Currency`, `RoundingMode` (through `format`) |
 | [measure](../../packages/app/kit/measure/README.md) | `Length`, `Mass`, `Temperature`, `Volume`, `Speed`, `DataSize` and the other measures, `MeasureError` (through `format`) |
@@ -249,7 +249,7 @@ Every tool of the app runs through `fiber_app`:
 | `dart run fiber_app:watch` | Writes them again on each change |
 | `dart run fiber_app:fix [files]` | Applies the quick fixes of the lint rules to the app, or to the files and folders given |
 
-The options are documented in the READMEs of [assets](../../packages/gen/assets/README.md) and [strings](../../packages/gen/strings/README.md). A wrong command line prints the usage of the command you typed:
+The options are documented in the READMEs of [assets](../../packages/app/gen/assets/README.md) and [strings](../../packages/app/gen/strings/README.md). A wrong command line prints the usage of the command you typed:
 
 ```
 Unknown option: --unknown.

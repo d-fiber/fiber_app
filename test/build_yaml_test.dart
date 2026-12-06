@@ -38,7 +38,7 @@ YamlMap _builders(String path) =>
 void main() {
   test('each builder reuses the factory and the outputs of navigator', () {
     // Arrange
-    final navigator = _builders('../../packages/gen/navigator/build.yaml');
+    final navigator = _builders('../../packages/app/gen/navigator/build.yaml');
 
     // Act
     final own = _builders('build.yaml');

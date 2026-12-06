@@ -20,7 +20,7 @@ dependencies:
   fiber_app_lints:
     path: ../../packages/lints/app
   fiber_assets:
-    path: ../../packages/gen/assets
+    path: ../../packages/app/gen/assets
   fiber_common_lints:
     path: ../../packages/lints/common
   fiber_format:
@@ -32,7 +32,7 @@ dependencies:
   fiber_money:
     path: ../../packages/app/kit/money
   fiber_navigator:
-    path: ../../packages/gen/navigator
+    path: ../../packages/app/gen/navigator
   fiber_network_image:
     path: ../../packages/app/ui/network_image
   fiber_observable:
@@ -42,7 +42,7 @@ dependencies:
   fiber_provider:
     path: ../../packages/app/provider
   fiber_strings:
-    path: ../../packages/gen/strings
+    path: ../../packages/app/gen/strings
   flutter:
     sdk: flutter
   flutter_test:
