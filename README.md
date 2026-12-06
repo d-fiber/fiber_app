@@ -210,6 +210,124 @@ The logs describe what the user did on their device. Your services package decid
 
 The full library is still in the dependency graph of the app, through its services package. The `services_only_import` rule of [app_lints](../../packages/lints/app/README.md), which `lints.yaml` turns on, reports an app that imports `package:fiber_logan/logan.dart`, or any library of fiber_services, service_core, preferences or jobs. Keep your services package from re-exporting them too: its `services.dart` exports the generated `FiberServices` and `Services`, your interfaces and your models. A test of the app that checks what was logged reads `Logan.logs` from `package:fiber_services/testing.dart`, which the `testing.dart` of the services package exports.
 
+## FiberWidgetsApp
+
+`MaterialApp` and `CupertinoApp` each come with the habits of one design. A Material app on an iPhone scrolls like Android unless you tell it otherwise, and a Cupertino app on Windows answers ⌘ shortcuts nobody has. `FiberWidgetsApp` is built like them, on Flutter's own `WidgetsApp`, but it brings no look at all. It reads the system once and behaves like it:
+
+```dart
+FiberWidgetsApp(
+  routerConfig: router,
+  title: 'Tasks',
+  supportedLocales: const <Locale>[Locale('en'), Locale('fr')],
+  localizationsDelegates: const <LocalizationsDelegate<Object?>>[
+    TasksStrings.delegate,
+  ],
+);
+```
+
+What you can give it:
+
+| Parameter | What it is |
+| --- | --- |
+| `routerConfig` | the pages and their addresses: the generated `AppRouter` of a Fiber app, or any `RouterConfig` |
+| `title`, `onGenerateTitle` | the name in the task switcher and in the browser tab |
+| `color` | the color of the app in Android's recent apps, blue by default |
+| `locale`, `supportedLocales`, `localizationsDelegates` | the languages; the direction of the text of every language Flutter knows is added for you |
+| `builder` | wraps every page: a theme, a banner when the network is down |
+| `debugShowCheckedModeBanner` | the "debug" ribbon |
+| `restorationScopeId` | lets the system bring the app back where the user left it |
+| `platform` | the system to behave like, for tests and previews: `FiberPlatform.android`, `ios`, `macos`, `windows` or `linux` |
+
+A widget below reads the system with `FiberPlatformScope.of(context)`, which follows the `platform` you gave. `FiberPlatform.current` reads the device directly.
+
+### What it does not do
+
+It draws nothing. The pages bring their own look, and with it everything that needs a Material or Cupertino ancestor: the theme, the text selection handles and menus of the text fields, the snack bars. That is why the apps of Fiber still start with `MaterialApp.router` today: their screens are made of Material widgets, which need `MaterialApp` above them.
+
+The transition between two pages belongs to the pages too, so to the router. The `AppRouter` of Fiber already picks the iOS slide on an iPhone or an iPad and a fade elsewhere, with `NavigatorTransition.system`.
+
+## How each system is matched
+
+Everything below was checked against Flutter 3.47 in the SDK sources: `MaterialApp` and `CupertinoApp` (`material/app.dart`, `cupertino/app.dart`), `WidgetsApp` (`widgets/app.dart`), `ScrollBehavior` (`widgets/scroll_configuration.dart`) and the browser detection of the web engine (`lib/web_ui/lib/ui_web/src/ui_web/browser_detection.dart`).
+
+### What MaterialApp and CupertinoApp add on top of WidgetsApp
+
+| Piece | MaterialApp | CupertinoApp | FiberWidgetsApp |
+| --- | --- | --- | --- |
+| Scroll behavior | `MaterialScrollBehavior`: stretch on Android, Material scrollbar on desktop | `CupertinoScrollBehavior`: bounce everywhere | `FiberScrollBehavior`, per system, see below |
+| Hero controller | arc tween (`MaterialRectArcTween`) | straight line | arc on Android, straight line elsewhere |
+| Shortcuts | `WidgetsApp.defaultShortcuts`, chosen from the device | same | the same keys chosen from `platform`, plus the back and close keys of each computer |
+| Localizations | adds the default Material and Cupertino ones | adds the default Cupertino ones | adds `GlobalWidgetsLocalizations`, for the direction of the text in every language |
+| Theme, selection colors, scaffold messenger | yes | yes | no, it draws nothing |
+
+### Scrolling
+
+| System | Physics | Past the edge | Scrollbar |
+| --- | --- | --- | --- |
+| Android | stops at the edge | the content stretches, as on Android 12 and later | none |
+| iOS | bounces | | none |
+| macOS | bounces, with the faster slowdown of a trackpad | | shown on vertical lists |
+| Windows | stops at the edge | | shown on vertical lists |
+| Linux | stops at the edge | | shown on vertical lists |
+
+A mouse scrolls with its wheel and does not drag a list; touch, a stylus and a trackpad do. The scrollbar is Flutter's neutral `RawScrollbar`, which shows while scrolling.
+
+Sources:
+
+- Apple says scroll views bounce at their edges ("make sure your scroll indicators use the elastic behavior that people expect") and that their indicators appear once people begin to scroll: <https://developer.apple.com/design/human-interface-guidelines/scroll-views>.
+- Windows shows a thin panning indicator that turns into a full scrollbar under the mouse: <https://learn.microsoft.com/en-us/windows/apps/develop/ui/controls/scroll-controls>. Microsoft documents no bounce at the edge.
+- GTK, which GNOME apps are built with, uses overlay scrollbars and kinetic scrolling on touchscreens, and draws an overshoot glow rather than a bounce at the edge: <https://docs.gtk.org/gtk4/class.ScrolledWindow.html>, <https://docs.gtk.org/gtk4/property.ScrolledWindow.kinetic-scrolling.html>. Flutter has no such glow outside Android, so Linux shows none.
+
+### Keys
+
+Outside the text fields, which keep the editing keys of their system, every system gets the keys Flutter's `WidgetsApp` gives it: Tab and Shift+Tab move the focus, Enter and Space press, Escape closes, the arrows move the focus, Page Up and Page Down scroll. The scroll arrows take ⌘ on Apple systems and Ctrl elsewhere. A computer adds the keys its own apps use:
+
+| System | Back | Close the app |
+| --- | --- | --- |
+| macOS | ⌘[ | ⌘W; ⌘Q stays with the app menu of the Mac |
+| Windows | Alt+← | Ctrl+W; Alt+F4 stays with Windows |
+| Linux | Alt+← | Ctrl+W and Ctrl+Q |
+
+Back closes what is on top of the page the focus is in, and does nothing on the first page. Closing goes through the system, so an `AppLifecycleListener` with `onExitRequested` can still say no, for unsaved changes for example.
+
+Sources:
+
+- macOS: ⌘Q quit, ⌘W close the active window, from the standard shortcuts of <https://developer.apple.com/design/human-interface-guidelines/keyboards>; ⌘[ is the back key of Finder, Safari and System Settings.
+- Windows: Ctrl+W close, from the common accelerators of <https://learn.microsoft.com/en-us/windows/apps/develop/input/keyboard-accelerators>; Alt+← go back and Alt+F4 close the window, from <https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec>.
+- GNOME: Ctrl+W close the window, Ctrl+Q quit, Alt+← back, and Alt+F4 kept for the system, from <https://developer.gnome.org/hig/reference/keyboard.html>.
+
+### The menu bar of the Mac
+
+The app adds no `PlatformMenuBar`. The macOS runner Flutter creates already has the standard menus of a Mac app in `MainMenu.xib`: the app menu (About, Settings ⌘,, Services, Hide ⌘H, Hide Others ⌥⌘H, Show All, Quit ⌘Q), Edit (Undo, Redo, Cut, Copy, Paste, Select All, Find, Spelling, Substitutions, Speech), View (Enter Full Screen), Window (Minimize ⌘M, Zoom, Bring All to Front) and Help. That is the order Apple asks for in <https://developer.apple.com/design/human-interface-guidelines/the-menu-bar>. A `PlatformMenuBar` replaces that whole menu, and Flutter's built-in menu items have no Cut, Copy or Paste, so adding one would lose the Edit menu.
+
+### In a browser
+
+On the web, the system is the visitor's. Flutter's web engine reads `navigator.platform`, and for Android the user agent, then maps the result to the platform:
+
+| Visitor | Read by the engine | FiberPlatform |
+| --- | --- | --- |
+| iPhone | `iPhone` | `ios` |
+| iPad | `MacIntel` (Safari asks for the desktop site), with more than 2 touch points | `ios` |
+| Mac | `MacIntel`, with no touch points | `macos` |
+| Android phone | `Linux armv8l`, with `Android` in the user agent | `android` |
+| Windows PC | `Win32` | `windows` |
+| Linux PC | `Linux x86_64` | `linux` |
+| anything else | | `android` |
+
+The iPad case is the one that matters: since iPadOS 13, Safari presents itself as a Mac, and only the touch points tell them apart. No Mac has a touch screen, so the test is reliable. The browser tests in `test/web/` run this detection for each of these visitors in Chrome.
+
+A browser keeps its own behavior: the keys are those of a web page whatever the system (the arrows and Space scroll, Enter presses buttons only), the browser keeps its own keys to go back and close the tab, Flutter leaves the browser's right-click menu on, and the address bar follows the router.
+
+### Example
+
+The [example](example/) is a list and the page of a row, with nothing but `FiberWidgetsApp` and its router. Run it on your machine or in Chrome to feel the scrolling and the keys of each system:
+
+```sh
+cd example
+flutter create --platforms=macos,windows,linux,web .
+flutter run -d macos
+```
+
 ## Generated files
 
 Your `@NavigatorView` screens become `lib/gen/app_routes.g.dart`, with no generator to list in your pubspec:

@@ -49,6 +49,8 @@ dependencies:
     path: ../../packages/app/ui/widgets
   flutter:
     sdk: flutter
+  flutter_localizations:
+    sdk: flutter
   flutter_test:
     sdk: flutter
   meta: ^1.16.0

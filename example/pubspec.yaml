@@ -1,0 +1,17 @@
+name: fiber_app_example
+description: Shows FiberWidgetsApp behaving like a native app on each system.
+publish_to: none
+
+environment:
+  sdk: ">=3.11.0 <4.0.0"
+  flutter: ">=3.41.0"
+
+dependencies:
+  fiber_app:
+    path: ../
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
