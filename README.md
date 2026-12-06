@@ -163,7 +163,7 @@ A widget missing from the list is added there, in its group, rather than importe
 
 | Package | What it gives a view or a provider |
 | --- | --- |
-| [provider](../../packages/app/ui/provider/README.md) | `Provider`, `ProviderNotifier`, `ProviderBuilder`, `ProviderMulti2` to `ProviderMulti6`, `ProviderRouteObserver`, `ProviderDebug`, `AppSystem` |
+| [provider](../../packages/app/provider/README.md) | `Provider`, `ProviderNotifier`, `ProviderBuilder`, `ProviderMulti2` to `ProviderMulti6`, `ProviderRouteObserver`, `ProviderDebug`, `AppSystem` |
 | [navigator](../../packages/gen/navigator/README.md) | `@NavigatorView`, `AppRouter`, `NavigatorTransition`, the types behind `context.navigator` |
 | [format](../../packages/app/kit/format/README.md) | `Format.date`, `Format.number`, `Format.currency`, `Format.duration`, `Format.unit`, `Format.relative`, `Format.languageOf` |
 | [money](../../packages/app/kit/money/README.md) | `Money`, `Currency`, `RoundingMode` (through `format`) |
@@ -309,7 +309,7 @@ import 'package:fiber_app/fiber_app.dart';
 import 'package:fiber_app/testing.dart';
 ```
 
-`package:fiber_app/testing.dart` exports `flutter_test` (`testWidgets`, `expect`, `find`...) and the test kit of provider (`package:fiber_provider/testing.dart`, see [Testing](../../packages/app/ui/provider/README.md#testing)): `notifierTest`, `expectRebuilds`, `expectNoUselessNotifies`, `expectRebuildProfile`, `expectBudget`, `notifierModelTest` and `monkeyTest`. That is why the pubspec of your app has no `dev_dependencies`. Keep this import in `test/`: it is built on `flutter_test`, which has no place in the code of the app.
+`package:fiber_app/testing.dart` exports `flutter_test` (`testWidgets`, `expect`, `find`...) and the test kit of provider (`package:fiber_provider/testing.dart`, see [Testing](../../packages/app/provider/README.md#testing)): `notifierTest`, `expectRebuilds`, `expectNoUselessNotifies`, `expectRebuildProfile`, `expectBudget`, `notifierModelTest` and `monkeyTest`. That is why the pubspec of your app has no `dev_dependencies`. Keep this import in `test/`: it is built on `flutter_test`, which has no place in the code of the app.
 
 ```dart
 void main() {

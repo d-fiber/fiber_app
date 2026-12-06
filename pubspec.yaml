@@ -40,7 +40,7 @@ dependencies:
   fiber_parity:
     path: ../../packages/core/parity
   fiber_provider:
-    path: ../../packages/app/ui/provider
+    path: ../../packages/app/provider
   fiber_strings:
     path: ../../packages/gen/strings
   flutter:
