@@ -176,22 +176,16 @@ void main() {
     expect(Format.language, 'fr_FR');
   });
 
-  testWidgets('Format writes in the language given', (tester) async {
-    // Act
-    await FiberApp.initialize(language: () => 'de');
-
-    // Assert
-    expect(Format.language, 'de');
-  });
-
-  testWidgets('Format reads the language source at each call', (tester) async {
+  testWidgets('Format follows a change of language of the device', (
+    tester,
+  ) async {
     // Arrange
-    var language = 'de';
-    String source() => language;
-    await FiberApp.initialize(language: source);
+    tester.platformDispatcher.localeTestValue = const Locale('de');
+    addTearDown(tester.platformDispatcher.clearLocaleTestValue);
+    await FiberApp.initialize();
 
     // Act
-    language = 'it';
+    tester.platformDispatcher.localeTestValue = const Locale('it');
 
     // Assert
     expect(Format.language, 'it');
@@ -205,7 +199,7 @@ void main() {
     addTearDown(tester.platformDispatcher.clearLocaleTestValue);
 
     // Act
-    await FiberApp.initialize(language: () => 'en');
+    await FiberApp.initialize();
 
     // Assert
     expect(Currency.current, Currency.chf);
@@ -218,10 +212,30 @@ void main() {
     addTearDown(tester.platformDispatcher.clearLocaleTestValue);
 
     // Act
-    await FiberApp.initialize(language: () => 'pt-BR');
+    await FiberApp.initialize();
 
     // Assert
-    expect(Currency.current, Currency.brl);
+    expect(Currency.current, Currency.jpy);
+  });
+
+  testWidgets('initialize keeps the language a strings delegate gave first', (
+    tester,
+  ) async {
+    // Arrange
+    tester.platformDispatcher.localeTestValue = const Locale('fr', 'FR');
+    addTearDown(tester.platformDispatcher.clearLocaleTestValue);
+    Format.useLanguage(() => 'de');
+    addTearDown(
+      () => Format.useLanguage(
+        () => tester.platformDispatcher.locale.toLanguageTag(),
+      ),
+    );
+
+    // Act
+    await FiberApp.initialize();
+
+    // Assert
+    expect(Format.language, 'de');
   });
 
   testWidgets('initialize enables the debug of provider in a debug build', (
@@ -241,7 +255,7 @@ void main() {
     final first = FiberApp.initialize();
 
     // Act
-    final second = FiberApp.initialize(language: () => 'de');
+    final second = FiberApp.initialize(enableProviderDebug: false);
 
     // Assert
     expect(second, same(first));

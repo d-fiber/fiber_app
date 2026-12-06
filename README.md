@@ -103,7 +103,7 @@ This is an `Error`, not an `Exception`: do not catch it, fix `main`.
 
 1. Throws a `FiberServicesNotInitializedError` unless `FiberServices.initialize()` ran first. A test that starts the app on fakes sets `FiberApp.debugServicesInitialized = true` instead.
 2. Makes sure the Flutter binding exists.
-3. Loads the day and month names of `Format`, then makes `Format` write in the language that `language` returns. Without `language`, it uses the language of the device.
+3. Makes `Format` write in the language of the device, and `Currency.current` give the currency of its region, until the `S.delegate` of strings hands them the language the app resolves. When `Format` already has a language, given by a delegate that loaded first or by the app, it leaves both alone.
 4. Adds `LoganNavigatorObserver.new` and `AnalytikaNavigatorObserver.new` to `AppRouter.defaultObservers`, so every `AppRouter` created afterwards follows the screens for the logs and the analytics.
 5. Gives `describeNavigatorScreen` to `Analytika.screens.describer`: each screen is named by the pattern of its route, such as `/store/:storeId`, and its path and query parameters are recorded with its visits.
 6. Turns on `ProviderDebug` in a debug build when `enableProviderDebug` is `true`, which is the default.
@@ -111,7 +111,6 @@ This is an `Error`, not an `Exception`: do not catch it, fix `main`.
 
 ```dart
 await FiberApp.initialize(
-  language: () => S.current.tag,
   enableProviderDebug: true,
   imageCache: const NetworkImageCacheOptions(ttl: Duration(days: 7)),
 );
@@ -119,7 +118,7 @@ await FiberApp.initialize(
 
 The image cache belongs to the app side because only widgets show images, and the services never see a widget. Its options come here rather than to `FiberServices.initialize()`, and the generated code of the services stays as it is.
 
-`language` is a `String Function()` that returns a BCP 47 tag such as `fr` or `fr-FR`. `Format` calls it each time it writes, so when the user picks another language, prices and dates follow with nothing else to call. With [strings](../../packages/gen/strings/README.md), `() => S.current.tag` is all you need.
+There is no language to give. Put the `S.delegate` of [strings](../../packages/gen/strings/README.md) in the `localizationsDelegates` of your `MaterialApp`: each time Flutter resolves the language of the app, at the start or when the user picks another one, the delegate points `Format` to `S.current` and `Currency.current` to the region of the device and that language. Prices and dates follow with nothing else to call. An app without the delegate keeps the locale of the device.
 
 `S.current` is the language the app shows, which follows `MaterialApp.locale`. A text that must stay in one language, such as a notification for someone who reads French, asks for it:
 
@@ -337,7 +336,7 @@ Future<void> startApp(WidgetTester tester) async {
       dispose: () async => tester.runAsync(FiberServices.dispose),
     ),
   );
-  await tester.runAsync(() => FiberApp.initialize(language: () => 'fr'));
+  await tester.runAsync(FiberApp.initialize);
   addTearDown(() => tester.runAsync(FiberApp.dispose));
   await tester.pumpWidget(const App());
   await tester.pumpAndSettle();
@@ -390,7 +389,7 @@ Yes. `Format` calls your `language` function each time it writes. Give a functio
 
 | Name | What it is |
 | --- | --- |
-| `FiberApp.initialize({String Function()? language, bool enableProviderDebug, NetworkImageCacheOptions imageCache})` | Gets the app side ready, after `FiberServices.initialize()` |
+| `FiberApp.initialize({bool enableProviderDebug, NetworkImageCacheOptions imageCache})` | Gets the app side ready, after `FiberServices.initialize()` |
 | `FiberApp.dispose()` | Undoes `initialize`, before `FiberServices.dispose()` |
 | `FiberApp.isInitialized` | An `Observable<bool>`: whether `initialize` completed and `dispose` was not called since, now (`.value`) and as it changes (`.stream`) |
 | `FiberApp.debugServicesInitialized` | In a test, replaces the check that `Logan` and `Analytika` were started; `null` for the real check |

@@ -42,7 +42,8 @@ import 'package:flutter/widgets.dart';
 /// The start of the app side of a Fiber app, awaited in `main` after its
 /// services and before `runApp`.
 ///
-/// It sets the language of `Format` and the locale of `Currency`, and makes
+/// It points `Format` and `Currency` to the locale of the device until the
+/// `S.delegate` of strings gives them the language of the app, and makes
 /// every `AppRouter` tell the logs and the analytics which screen is shown.
 /// Without it, each app would wire its router by hand, and forgetting it
 /// would lose the screen of every log entry.
@@ -106,10 +107,12 @@ abstract final class FiberApp {
   ///
   /// - Throws a [FiberServicesNotInitializedError] when
   ///   `FiberServices.initialize()` did not run first.
-  /// - Makes `Format` write in the language [language] returns, the
-  ///   language of the device when it is `null`.
-  /// - Makes `Currency.current` give the currency of the region of the
-  ///   device, else of the country of that language.
+  /// - Makes `Format` write in the language of the device, and
+  ///   `Currency.current` give the currency of the region of the device,
+  ///   else of the country of that language, until the `S.delegate` of
+  ///   strings gives both the language the app resolves. When the delegate
+  ///   loaded first, as in a test that pumps the app before, or when the app
+  ///   called `Format.useLanguage` itself, both stay as they are.
   /// - Makes every `AppRouter` created afterwards report its screens to the
   ///   logs and the analytics, named by [describeNavigatorScreen].
   /// - starts `NetworkImageCache` with [imageCache], whose table joins the
@@ -128,17 +131,14 @@ abstract final class FiberApp {
   ///
   /// ```dart
   /// await FiberApp.initialize(
-  ///   language: () => S.current.tag,
   ///   imageCache: const NetworkImageCacheOptions(ttl: Duration(days: 7)),
   /// );
   /// ```
   static Future<void> initialize({
-    String Function()? language,
     bool enableProviderDebug = true,
     NetworkImageCacheOptions imageCache = const NetworkImageCacheOptions(),
   }) => _initializing ??=
       _initialize(
-        language: language,
         enableProviderDebug: enableProviderDebug,
         imageCache: imageCache,
       ).catchError((Object error, StackTrace stackTrace) {
@@ -182,7 +182,6 @@ abstract final class FiberApp {
   }
 
   static Future<void> _initialize({
-    required String Function()? language,
     required bool enableProviderDebug,
     required NetworkImageCacheOptions imageCache,
   }) async {
@@ -190,15 +189,7 @@ abstract final class FiberApp {
       throw FiberServicesNotInitializedError();
     }
     NetworkImageCache.initialize(imageCache);
-    final binding = WidgetsFlutterBinding.ensureInitialized();
-    await Format.initialize();
-    final appLanguage =
-        language ?? () => binding.platformDispatcher.locale.toLanguageTag();
-    Format.useLanguage(appLanguage);
-    Currency.useLocale(
-      region: () => binding.platformDispatcher.locale.countryCode,
-      language: appLanguage,
-    );
+    _followDeviceLocale(WidgetsFlutterBinding.ensureInitialized());
     AppRouter.defaultObservers
       ..add(LoganNavigatorObserver.new)
       ..add(AnalytikaNavigatorObserver.new);
@@ -208,6 +199,19 @@ abstract final class FiberApp {
       _enabledProviderDebug = true;
     }
     _isInitialized.setTrue();
+  }
+
+  /// Points `Format` and `Currency` to the locale of the device, unless the
+  /// strings delegate or the app already gave `Format` its language.
+  static void _followDeviceLocale(WidgetsBinding binding) {
+    if (Format.isLanguageSet) return;
+    String deviceLanguage() =>
+        binding.platformDispatcher.locale.toLanguageTag();
+    Format.useLanguage(deviceLanguage);
+    Currency.useLocale(
+      region: () => binding.platformDispatcher.locale.countryCode,
+      language: deviceLanguage,
+    );
   }
 
   static void _disableProviderDebug() {
