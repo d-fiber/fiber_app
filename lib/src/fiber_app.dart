@@ -28,6 +28,7 @@
 // in legal action.
 
 import 'package:fiber_analytika/analytika.dart';
+import 'package:fiber_analytika_capture/analytika_capture.dart';
 import 'package:fiber_app/src/describe_navigator_screen.dart';
 import 'package:fiber_app/src/fiber_setup_error.dart';
 import 'package:fiber_format/format.dart';
@@ -43,10 +44,11 @@ import 'package:flutter/widgets.dart';
 /// services and before `runApp`.
 ///
 /// It points `Format` and `Currency` to the locale of the device until the
-/// `S.delegate` of strings gives them the language of the app, and makes
-/// every `AppRouter` tell the logs and the analytics which screen is shown.
-/// Without it, each app would wire its router by hand, and forgetting it
-/// would lose the screen of every log entry.
+/// `S.delegate` of strings gives them the language of the app, starts the
+/// capture of the analytics, and makes every `AppRouter` tell the logs and
+/// the analytics which screen is shown. Without it, each app would wire
+/// its router and the capture by hand, and forgetting it would lose the
+/// screen of every log entry and every tap.
 ///
 /// Place one `AnalytikaRoot` at the top of the app, so that the sections,
 /// the scroll and the errors of each screen are followed too:
@@ -113,6 +115,10 @@ abstract final class FiberApp {
   ///   strings gives both the language the app resolves. When the delegate
   ///   loaded first, as in a test that pumps the app before, or when the app
   ///   called `Format.useLanguage` itself, both stay as they are.
+  /// - Starts the capture of the analytics with `AnalytikaCapture.start`:
+  ///   the parts in [capture], every part by default, finding the rage
+  ///   taps as [rageTaps] says. `AnalytikaCapture` stops and starts them
+  ///   again later, all at once or one by one.
   /// - Makes every `AppRouter` created afterwards report its screens to the
   ///   logs and the analytics, named by [describeNavigatorScreen].
   /// - starts `NetworkImageCache` with [imageCache], whose entries join the
@@ -132,15 +138,20 @@ abstract final class FiberApp {
   /// ```dart
   /// await FiberApp.initialize(
   ///   imageCache: const NetworkImageCacheOptions(ttl: Duration(days: 7)),
+  ///   rageTaps: const RageTapOptions(taps: 4),
   /// );
   /// ```
   static Future<void> initialize({
     bool enableProviderDebug = true,
     NetworkImageCacheOptions imageCache = const NetworkImageCacheOptions(),
+    Set<CapturePart> capture = CapturePart.every,
+    RageTapOptions rageTaps = const RageTapOptions(),
   }) => _initializing ??=
       _initialize(
         enableProviderDebug: enableProviderDebug,
         imageCache: imageCache,
+        capture: capture,
+        rageTaps: rageTaps,
       ).catchError((Object error, StackTrace stackTrace) {
         _initializing = null;
         Error.throwWithStackTrace(error, stackTrace);
@@ -149,8 +160,9 @@ abstract final class FiberApp {
   /// Undoes [initialize], before `FiberServices.dispose()` at the end of a
   /// test or of the app.
   ///
-  /// It removes the two observers from `AppRouter.defaultObservers` and the
-  /// describer of the screens, disables `ProviderDebug` when [initialize]
+  /// It stops the capture of the analytics, removes the two observers from
+  /// `AppRouter.defaultObservers` and the describer of the screens,
+  /// disables `ProviderDebug` when [initialize]
   /// enabled it, and disposes `NetworkImageCache`, which releases its lease
   /// of the database before `FiberServices.dispose()` closes it. The
   /// language of `Format` and the locale of `Currency` stay. Does nothing
@@ -171,11 +183,12 @@ abstract final class FiberApp {
       }
     }
     _isInitialized.setFalse();
+    AnalytikaCapture.stop();
     AppRouter.defaultObservers
       ..remove(LoganNavigatorObserver.new)
       ..remove(AnalytikaNavigatorObserver.new);
-    if (Analytika.screens.describer == describeNavigatorScreen) {
-      Analytika.screens.describer = null;
+    if (AnalytikaCapture.describer == describeNavigatorScreen) {
+      AnalytikaCapture.describer = null;
     }
     _disableProviderDebug();
     await NetworkImageCache.dispose();
@@ -184,6 +197,8 @@ abstract final class FiberApp {
   static Future<void> _initialize({
     required bool enableProviderDebug,
     required NetworkImageCacheOptions imageCache,
+    required Set<CapturePart> capture,
+    required RageTapOptions rageTaps,
   }) async {
     if (!_servicesInitialized) {
       throw FiberServicesNotInitializedError();
@@ -193,7 +208,8 @@ abstract final class FiberApp {
     AppRouter.defaultObservers
       ..add(LoganNavigatorObserver.new)
       ..add(AnalytikaNavigatorObserver.new);
-    Analytika.screens.describer = describeNavigatorScreen;
+    AnalytikaCapture.describer = describeNavigatorScreen;
+    AnalytikaCapture.start(parts: capture, rageTaps: rageTaps);
     if (kDebugMode && enableProviderDebug) {
       ProviderDebug.enable();
       _enabledProviderDebug = true;

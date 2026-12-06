@@ -65,7 +65,7 @@ void main() {
       throwsA(isA<FiberServicesNotInitializedError>()),
     );
     expect(FiberApp.isInitialized.value, isFalse);
-    expect(Analytika.capture.isRunning.value, isFalse);
+    expect(AnalytikaCapture.isRunning.value, isFalse);
   });
 
   testWidgets('initialize throws while Logan and Analytika are not started', (
@@ -127,15 +127,23 @@ void main() {
     expect(FiberApp.isInitialized.value, isTrue);
   });
 
-  testWidgets('initialize leaves the capture to Analytika.initialize', (
-    tester,
-  ) async {
+  testWidgets('initialize starts every part of the capture', (tester) async {
     // Act
     await FiberApp.initialize();
 
     // Assert
     expect(FiberApp.isInitialized.value, isTrue);
-    expect(Analytika.capture.isRunning.value, isFalse);
+    expect(AnalytikaCapture.running.value, CapturePart.every);
+  });
+
+  testWidgets('initialize starts only the parts of the capture it is given', (
+    tester,
+  ) async {
+    // Act
+    await FiberApp.initialize(capture: {CapturePart.screens});
+
+    // Assert
+    expect(AnalytikaCapture.running.value, {CapturePart.screens});
   });
 
   testWidgets('initialize gives the observers of the logs and the analytics '
@@ -272,9 +280,9 @@ void main() {
 
     // Assert
     expect(FiberApp.isInitialized.value, isFalse);
-    expect(Analytika.capture.isRunning.value, isFalse);
+    expect(AnalytikaCapture.isRunning.value, isFalse);
     expect(AppRouter.defaultObservers.factories, isEmpty);
-    expect(Analytika.screens.describer, isNull);
+    expect(AnalytikaCapture.describer, isNull);
     expect(ProviderDebug.enabled, isFalse);
   });
 
@@ -285,7 +293,7 @@ void main() {
     await FiberApp.initialize();
 
     // Assert
-    expect(Analytika.screens.describer, describeNavigatorScreen);
+    expect(AnalytikaCapture.describer, describeNavigatorScreen);
   });
 
   testWidgets('initialize can run again after dispose', (tester) async {

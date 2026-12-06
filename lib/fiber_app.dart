@@ -35,7 +35,8 @@
 /// and the runtime: `provider` (MVVM state), `navigator` (routes generated
 /// from the views), `format` (dates, numbers, prices and measures,
 /// with `money` and `measure`), the writing of `logan` (the logs), `analytika`
-/// (the local analytics), `observable`, `daemon`, `parity` (the value
+/// (the local analytics) with its capture of the screens, taps and scrolls,
+/// `observable`, `daemon`, `parity` (the value
 /// equality of the state and the models), `network_image` (the images
 /// of URLs, kept with their blurhash), and the typed assets of
 /// `lib/gen/assets.g.dart` (`GenAssetImage`, `GenAssetSvg` and the files
@@ -62,6 +63,7 @@
 library;
 
 export 'package:fiber_analytika/analytika.dart';
+export 'package:fiber_analytika_capture/analytika_capture.dart';
 export 'package:fiber_app/src/describe_navigator_screen.dart';
 export 'package:fiber_app/src/fiber_app.dart';
 export 'package:fiber_app/src/fiber_setup_error.dart';

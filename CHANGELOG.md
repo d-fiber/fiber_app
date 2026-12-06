@@ -1,5 +1,7 @@
 ## Unreleased
 
+- The capture of the analytics comes from a new package, `fiber_analytika_capture` in `packages/app/analytika`, which `package:fiber_app/fiber_app.dart` re-exports next to `fiber_analytika`: an app keeps the same names (`AnalytikaRoot`, `AnalytikaNavigatorObserver`, `Tracked`, `TrackedForm`, `TrackedTabs`, `RageTapOptions`, `CapturePart`...).
+- **Breaking**: `FiberApp.initialize()` starts the capture of the analytics again, with the new `capture` (the parts, every part by default) and `rageTaps` arguments, and `FiberApp.dispose()` stops it. `Analytika.capture` is now `AnalytikaCapture`, and `Analytika.screens.describer` is `AnalytikaCapture.describer`, which `FiberApp.initialize()` sets.
 - The analytics it re-exports now sit on top of a data package of their own, `fiber_analytika_d` in `packages/data/analytika`. `package:fiber_app/fiber_app.dart` exports the same names, and the analytics already recorded read back as they were.
 - network_image keeps its images through the new data package `fiber_network_media_d`, which owns the table of media for every kind. Nothing changes for an app: the same exports, the same `FiberApp.initialize(imageCache:)`, and the images a device already keeps stay, the table being upgraded in place.
 - The `services_only_import` rule of `lints.yaml` also reports `package:fiber_logan_d/`, the tables of the logs.

@@ -28,6 +28,7 @@
 // in legal action.
 
 import 'package:fiber_analytika/analytika.dart';
+import 'package:fiber_analytika_capture/analytika_capture.dart';
 import 'package:fiber_navigator/navigator.dart';
 import 'package:flutter/widgets.dart';
 
@@ -44,7 +45,7 @@ const ScreenName notFoundScreen = ScreenName('notFound');
 /// an app without `FiberApp` sets it itself:
 ///
 /// ```dart
-/// Analytika.screens.describer = describeNavigatorScreen;
+/// AnalytikaCapture.describer = describeNavigatorScreen;
 /// ```
 ///
 /// A location no route matches, which shows the not found screen, is

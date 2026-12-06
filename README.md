@@ -105,16 +105,21 @@ This is an `Error`, not an `Exception`: do not catch it, fix `main`.
 2. Makes sure the Flutter binding exists.
 3. Makes `Format` write in the language of the device, and `Currency.current` give the currency of its region, until the `S.delegate` of strings hands them the language the app resolves. When `Format` already has a language, given by a delegate that loaded first or by the app, it leaves both alone.
 4. Adds `LoganNavigatorObserver.new` and `AnalytikaNavigatorObserver.new` to `AppRouter.defaultObservers`, so every `AppRouter` created afterwards follows the screens for the logs and the analytics.
-5. Gives `describeNavigatorScreen` to `Analytika.screens.describer`: each screen is named by the pattern of its route, such as `/store/:storeId`, and its path and query parameters are recorded with its visits.
-6. Turns on `ProviderDebug` in a debug build when `enableProviderDebug` is `true`, which is the default.
-7. Starts `NetworkImageCache` with `imageCache`, so that `NetworkImageView` and `CachedImageProvider` work anywhere. It opens nothing yet: its entries, kept in the table of media of [network_media_d](../../packages/data/network_media/README.md), join the database that `FiberServices.initialize()` opened the first time an image is asked, so an app that shows no image pays nothing at launch.
+5. Gives `describeNavigatorScreen` to `AnalytikaCapture.describer`: each screen is named by the pattern of its route, such as `/store/:storeId`, and its path and query parameters are recorded with its visits.
+6. Starts the capture of the analytics with `AnalytikaCapture.start()`: the parts in `capture`, every part by default, finding the rage taps as `rageTaps` says. `FiberApp.dispose()` stops it.
+7. Turns on `ProviderDebug` in a debug build when `enableProviderDebug` is `true`, which is the default.
+8. Starts `NetworkImageCache` with `imageCache`, so that `NetworkImageView` and `CachedImageProvider` work anywhere. It opens nothing yet: its entries, kept in the table of media of [network_media_d](../../packages/data/network_media/README.md), join the database that `FiberServices.initialize()` opened the first time an image is asked, so an app that shows no image pays nothing at launch.
 
 ```dart
 await FiberApp.initialize(
   enableProviderDebug: true,
   imageCache: const NetworkImageCacheOptions(ttl: Duration(days: 7)),
+  capture: {CapturePart.screens, CapturePart.taps},
+  rageTaps: const RageTapOptions(taps: 4),
 );
 ```
+
+The capture of the analytics belongs to the app side for the same reason as the images: it listens to the pointers, the navigator and the widgets, which the services never see. `AnalytikaCapture` stops and starts its parts later, all at once or one by one, for example on a screen you deem sensitive.
 
 The image cache belongs to the app side because only widgets show images, and the services never see a widget. Its options come here rather than to `FiberServices.initialize()`, and the generated code of the services stays as it is.
 
@@ -168,7 +173,8 @@ A widget missing from the list is added there, in its group, rather than importe
 | [money](../../packages/app/kit/money/README.md) | `Money`, `Currency`, `RoundingMode` (through `format`) |
 | [measure](../../packages/app/kit/measure/README.md) | `Length`, `Mass`, `Temperature`, `Volume`, `Speed`, `DataSize` and the other measures, `MeasureError` (through `format`) |
 | [logan](../../packages/core/logan/README.md) | Only the writing, from `package:fiber_logan/write.dart`: `logan`, `LogWriter`, `LogTag`, `LoganNavigatorObserver` |
-| [analytika](../../packages/services/analytika/README.md) | `Analytika`, `Tracked`, `AnalytikaId`, `AnalytikaEvent`, `AnalytikaConsent` |
+| [analytika](../../packages/services/analytika/README.md) | `Analytika`, `AnalytikaId`, `AnalytikaEvent`, `AnalytikaConsent`, the reads and the reports |
+| [analytika capture](../../packages/app/analytika/README.md) | `AnalytikaCapture`, `CapturePart`, `RageTapOptions`, `AnalytikaRoot`, `AnalytikaNavigatorObserver`, `Tracked`, `TrackedForm`, `TrackedTabs`, `AnalytikaName`, `AnalytikaIgnore` |
 | [observable](../../packages/core/observable/README.md) | `Observable`, `ObservableValue`, `ObservableList`, `ObservableMap`, `ObservableSet` |
 | [network_image](../../packages/app/ui/network_image/README.md) | `NetworkImageView`, `CachedImageProvider`, `NetworkImageCache`, `NetworkImageCacheOptions`, `NetworkImageViewController`, `ImageDownloadController`, `CachedImage`, `BlurHash` |
 | [daemon](../../packages/core/daemon/README.md) | `Daemon` and its parts, with the enums provider shares (`NetworkKind`, `BatteryState`...) |
