@@ -115,10 +115,10 @@ abstract final class FiberApp {
   ///   called `Format.useLanguage` itself, both stay as they are.
   /// - Makes every `AppRouter` created afterwards report its screens to the
   ///   logs and the analytics, named by [describeNavigatorScreen].
-  /// - starts `NetworkImageCache` with [imageCache], whose table joins the
-  ///   database `FiberServices.initialize()` opened the first time an image
-  ///   is asked, so that `NetworkImageView` and `CachedImageProvider` work
-  ///   with nothing more to start;
+  /// - starts `NetworkImageCache` with [imageCache], whose entries join the
+  ///   table of media in the database `FiberServices.initialize()` opened
+  ///   the first time an image is asked, so that `NetworkImageView` and
+  ///   `CachedImageProvider` work with nothing more to start;
   /// - Enables `ProviderDebug` in a debug build when [enableProviderDebug] is
   ///   `true`.
   ///

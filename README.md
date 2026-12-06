@@ -107,7 +107,7 @@ This is an `Error`, not an `Exception`: do not catch it, fix `main`.
 4. Adds `LoganNavigatorObserver.new` and `AnalytikaNavigatorObserver.new` to `AppRouter.defaultObservers`, so every `AppRouter` created afterwards follows the screens for the logs and the analytics.
 5. Gives `describeNavigatorScreen` to `Analytika.screens.describer`: each screen is named by the pattern of its route, such as `/store/:storeId`, and its path and query parameters are recorded with its visits.
 6. Turns on `ProviderDebug` in a debug build when `enableProviderDebug` is `true`, which is the default.
-7. Starts `NetworkImageCache` with `imageCache`, so that `NetworkImageView` and `CachedImageProvider` work anywhere. It opens nothing yet: its table joins the database that `FiberServices.initialize()` opened the first time an image is asked, so an app that shows no image pays nothing at launch.
+7. Starts `NetworkImageCache` with `imageCache`, so that `NetworkImageView` and `CachedImageProvider` work anywhere. It opens nothing yet: its entries, kept in the table of media of [network_media_d](../../packages/data/network_media/README.md), join the database that `FiberServices.initialize()` opened the first time an image is asked, so an app that shows no image pays nothing at launch.
 
 ```dart
 await FiberApp.initialize(
