@@ -197,6 +197,33 @@ void main() {
     expect(Format.language, 'it');
   });
 
+  testWidgets('Currency.current follows the region of the device first', (
+    tester,
+  ) async {
+    // Arrange
+    tester.platformDispatcher.localeTestValue = const Locale('en', 'CH');
+    addTearDown(tester.platformDispatcher.clearLocaleTestValue);
+
+    // Act
+    await FiberApp.initialize(language: () => 'en');
+
+    // Assert
+    expect(Currency.current, Currency.chf);
+  });
+
+  testWidgets('Currency.current takes the language when the device names '
+      'no region', (tester) async {
+    // Arrange
+    tester.platformDispatcher.localeTestValue = const Locale('ja');
+    addTearDown(tester.platformDispatcher.clearLocaleTestValue);
+
+    // Act
+    await FiberApp.initialize(language: () => 'pt-BR');
+
+    // Assert
+    expect(Currency.current, Currency.brl);
+  });
+
   testWidgets('initialize enables the debug of provider in a debug build', (
     tester,
   ) async {

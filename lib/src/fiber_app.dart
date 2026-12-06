@@ -42,10 +42,10 @@ import 'package:flutter/widgets.dart';
 /// The start of the app side of a Fiber app, awaited in `main` after its
 /// services and before `runApp`.
 ///
-/// It sets the language of `Format` and makes every `AppRouter` tell the
-/// logs and the analytics which screen is shown. Without it, each app would
-/// wire its router by hand, and forgetting it would lose the screen of
-/// every log entry.
+/// It sets the language of `Format` and the locale of `Currency`, and makes
+/// every `AppRouter` tell the logs and the analytics which screen is shown.
+/// Without it, each app would wire its router by hand, and forgetting it
+/// would lose the screen of every log entry.
 ///
 /// Place one `AnalytikaRoot` at the top of the app, so that the sections,
 /// the scroll and the errors of each screen are followed too:
@@ -108,6 +108,8 @@ abstract final class FiberApp {
   ///   `FiberServices.initialize()` did not run first.
   /// - Makes `Format` write in the language [language] returns, the
   ///   language of the device when it is `null`.
+  /// - Makes `Currency.current` give the currency of the region of the
+  ///   device, else of the country of that language.
   /// - Makes every `AppRouter` created afterwards report its screens to the
   ///   logs and the analytics, named by [describeNavigatorScreen].
   /// - starts `NetworkImageCache` with [imageCache], whose table joins the
@@ -151,7 +153,8 @@ abstract final class FiberApp {
   /// describer of the screens, disables `ProviderDebug` when [initialize]
   /// enabled it, and disposes `NetworkImageCache`, which releases its lease
   /// of the database before `FiberServices.dispose()` closes it. The
-  /// language of `Format` stays. Does nothing before [initialize].
+  /// language of `Format` and the locale of `Currency` stay. Does nothing
+  /// before [initialize].
   ///
   /// ```dart
   /// addTearDown(FiberApp.dispose);
@@ -189,8 +192,12 @@ abstract final class FiberApp {
     NetworkImageCache.initialize(imageCache);
     final binding = WidgetsFlutterBinding.ensureInitialized();
     await Format.initialize();
-    Format.useLanguage(
-      language ?? () => binding.platformDispatcher.locale.toLanguageTag(),
+    final appLanguage =
+        language ?? () => binding.platformDispatcher.locale.toLanguageTag();
+    Format.useLanguage(appLanguage);
+    Currency.useLocale(
+      region: () => binding.platformDispatcher.locale.countryCode,
+      language: appLanguage,
     );
     AppRouter.defaultObservers
       ..add(LoganNavigatorObserver.new)

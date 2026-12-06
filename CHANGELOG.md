@@ -1,3 +1,7 @@
+## Unreleased
+
+- `FiberApp.initialize` ties `Currency.current` to the region of the device and to the language of the app, so it gives the currency the user pays in. `Currency.languageOf(Language.fr)` gives the currency of one language of the strings.
+
 ## 1.0.0
 
 - `Format.languageOf(Language.fr)`, re-exported from format, writes dates, prices and units in one language of the strings, whatever the language of the app is. `fiber_app:strings` now generates `enum Language implements TaggedLanguage`, imported from this package, so the generated `Language` is what it takes.
