@@ -1,5 +1,6 @@
 ## Unreleased
 
+- The analytics it re-exports now sit on top of a data package of their own, `fiber_analytika_d` in `packages/data/analytika`. `package:fiber_app/fiber_app.dart` exports the same names, and the analytics already recorded read back as they were.
 - network_image keeps its images through the new data package `fiber_network_media_d`, which owns the table of media for every kind. Nothing changes for an app: the same exports, the same `FiberApp.initialize(imageCache:)`, and the images a device already keeps stay, the table being upgraded in place.
 - The `services_only_import` rule of `lints.yaml` also reports `package:fiber_logan_d/`, the tables of the logs.
 - **Breaking**: `FiberApp.initialize` loses its `language` argument and no longer awaits `Format.initialize`, which format removed. The `S.delegate` that `fiber_app:strings` generates now gives `Format` and `Currency` the language the app resolves, each time it changes: remove `language: () => S.current.tag`, and put `S.delegate` in the `localizationsDelegates` of the app. A test that pinned the language with `language: () => 'en'` sets `tester.platformDispatcher.localeTestValue`, or pumps the app with that locale.
