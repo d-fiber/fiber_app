@@ -38,7 +38,8 @@
 /// (the local analytics) with its capture of the screens, taps and scrolls,
 /// `observable`, `parity` (the value
 /// equality of the state and the models), `network_image` (the images
-/// of URLs, kept with their blurhash), and the typed assets of
+/// of URLs, kept with their blurhash), `widgets` (the widgets the apps
+/// share), and the typed assets of
 /// `lib/gen/assets.g.dart` (`GenAssetImage`, `GenAssetSvg` and the files
 /// whose `get()` decodes them). This package also
 /// declares the routes builders of `navigator`, so that an app that depends
@@ -79,3 +80,4 @@ export 'package:fiber_network_image/network_image.dart';
 export 'package:fiber_observable/observable.dart';
 export 'package:fiber_parity/parity.dart';
 export 'package:fiber_provider/provider.dart';
+export 'package:fiber_widgets/widgets.dart';
