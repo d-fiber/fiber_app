@@ -33,7 +33,8 @@
 /// its pubspec. It gives `testWidgets`, `expect` and `find`, and the tests
 /// of ViewModels: `notifierTest`, `expectRebuilds`, `expectNoUselessNotifies`,
 /// `expectRebuildProfile`, `expectBudget`, `notifierModelTest` and
-/// `monkeyTest`:
+/// `monkeyTest`, and `tester.pumpFiberApp`, which starts a `FiberApp` as
+/// `runApp` does:
 ///
 /// ```dart
 /// import 'package:fiber_app/fiber_app.dart';
@@ -53,5 +54,6 @@
 /// Import it from the `test` folder only, never from `lib`.
 library;
 
+export 'package:fiber_app/src/testing/fiber_app_tester.dart';
 export 'package:fiber_provider/testing.dart';
 export 'package:flutter_test/flutter_test.dart';

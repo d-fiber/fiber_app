@@ -45,23 +45,21 @@
 /// declares the routes builders of `navigator`, so that an app that depends
 /// on it gets `lib/gen/app_routes.g.dart` without depending on `navigator`.
 ///
-/// Once `main` awaited the two lines below, a view or a provider logs with
-/// `logan`, and the capture records the screens and the taps, with nothing
-/// to set up. The app can only write logs and capture what the user does:
-/// reading, sending and clearing the logs, the consent to the analytics,
-/// the custom events and the reports belong to the services, so no view
-/// can read or delete what the user did. A provider that wants an event
-/// recorded calls a service, which writes it with its `analytika` getter.
-/// The device (network, battery, window...) belongs to the services too: a
-/// service reads it through its `daemon` getter and hands the screen what
-/// it shows.
+/// Once `runApp` started the `FiberApp` below, its services first, a view
+/// or a provider logs with `logan`, and the capture records the screens
+/// and the taps, with nothing to set up. The app can only write logs and
+/// capture what the user does: reading, sending and clearing the logs, the
+/// consent to the analytics, the custom events and the reports belong to
+/// the services, so no view can read or delete what the user did. A
+/// provider that wants an event recorded calls a service, which writes it
+/// with its `analytika` getter. The device (network, battery, window...)
+/// belongs to the services too: a service reads it through its `daemon`
+/// getter and hands the screen what it shows.
 ///
 /// ```dart
-/// Future<void> main() async {
-///   await FiberServices.initialize();
-///   await FiberApp.initialize();
-///   runApp(const AnalytikaRoot(child: App()));
-/// }
+/// Future<void> main() => runApp(
+///   FiberApp(services: FiberServices.initialize, router: router),
+/// );
 ///
 /// // In a view or a provider.
 /// logan.info(message: 'Cart opened.', tag: AppTags.cart);

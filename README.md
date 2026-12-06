@@ -1,6 +1,6 @@
 # fiber_app
 
-The app side of a Fiber app in one dependency. `fiber_app` re-exports the packages your views and your providers use (provider, navigator, format with money and measure, the writing of logan, the capture of analytika, observable and network_image). It applies the routes builders of navigator to your app, and it gives you `FiberApp.initialize()`, the one call that gets the widget side ready before the first frame.
+The app side of a Fiber app in one dependency. `fiber_app` re-exports the packages your views and your providers use (provider, navigator, format with money and measure, the writing of logan, the capture of analytika, observable and network_image). It applies the routes builders of navigator to your app, and it gives you `runApp` and `FiberApp`, which start the services, then the widget side, then the first frame.
 
 It also brings the tools around the code: the test kit of provider in one test import, the lint rules of the repository with the app_lints plugin in one `include`, the provider tab of DevTools, and the commands that generate the assets, the strings and the routes under `dart run fiber_app:<command>`.
 
@@ -69,46 +69,59 @@ The sections below explain each of them.
 
 ## Start the app
 
-`main` awaits two calls, in this order:
+`main` runs one `FiberApp`:
 
 ```dart
 import 'package:fiber_app/fiber_app.dart';
 import 'package:services/services.dart';
 
-Future<void> main() async {
-  await FiberServices.initialize();
-  await FiberApp.initialize();
-  runApp(const AnalytikaRoot(child: App()));
-}
+import 'gen/app_routes.g.dart';
+import 'gen/strings.g.dart';
 
-final class App extends StatefulWidget { ... }
+Future<void> main() => runApp(
+  FiberApp(
+    services: FiberServices.initialize,
+    router: router,
+    onGenerateTitle: (_) => S.app.title,
+  ),
+);
 ```
 
-`AnalytikaRoot` is the one widget of the analytics: it follows the sections, the scroll, the keyboard and the errors of each screen with no code in your views. `FiberApp` owns no widget of your app, so it cannot place it for you; this one wrap in `main` is the whole setup.
+`runApp` is the one of Fiber, not the one of Flutter: `fiber_app.dart` exports it in its place. It takes a `FiberApp` and starts it in the order a Fiber app needs:
 
-`FiberServices` is generated into the services package, whose library exports it. It opens the database, `Logan`, the preferences and the storage of `Analytika`, then creates your services. Keep `FiberApp.initialize()` second: it checks nothing, so swapping the two lines does not fail, but until the services are up the capture keeps what it records in memory and the logs keep their first entries, and your first screen reads services that do not exist yet.
+1. It makes sure the Flutter binding exists.
+2. It awaits `services`, the generated `FiberServices.initialize`. It opens the database, `Logan`, the preferences and the storage of `Analytika`, then creates your services.
+3. It starts the app side, with the options of the `FiberApp`, as the next section says.
+4. It shows the `FiberApp`. On its first build, the widget calls `router`, so the router is created once the services run and the screens are followed: a redirect that reads a service works there too.
 
-### What `FiberApp.initialize()` does, in order
+`fiber_app` does not depend on `fiber_services`, which is why the services come in as a function. Passing it to the widget, rather than awaiting it in `main`, also makes the order impossible to get wrong.
 
-1. Makes sure the Flutter binding exists.
-2. Makes `Format` write in the language of the device, and `Currency.current` give the currency of its region, until the `S.delegate` of strings hands them the language the app resolves. When `Format` already has a language, given by a delegate that loaded first or by the app, it leaves both alone.
-3. Adds `LoganNavigatorObserver.new` and `AnalytikaNavigatorObserver.new` to `AppRouter.defaultObservers`, so every `AppRouter` created afterwards follows the screens for the logs and the analytics.
-4. Starts the capture of the analytics with `AnalytikaCapture.start()`: the parts in `capture`, every part by default, finding the rage taps as `rageTaps` says. `FiberApp.dispose()` stops it.
-5. Turns on `ProviderDebug` in a debug build when `enableProviderDebug` is `true`, which is the default.
-6. Starts `NetworkImageCache` with `imageCache`, so that `NetworkImageView` and `CachedImageProvider` work anywhere. It opens nothing yet: its entries, kept in the table of media of [network_media_d](../../packages/data/network_media/README.md), join the database that `FiberServices.initialize()` opened the first time an image is asked, so an app that shows no image pays nothing at launch.
+`main` returns the future of `runApp`. When a step fails, the future fails with its error, which reaches the error handlers of the platform, and the console in a debug build. The app is not shown, and the parts of the app side that had started are stopped again. `void main() => runApp(...)` works the same way; the future is only there so that the error is not dropped.
+
+`FiberApp` builds a [FiberWidgetsApp](#fiberwidgetsapp) with its `title`, `onGenerateTitle`, `color`, `locale`, `supportedLocales`, `localizationsDelegates`, `builder`, `debugShowCheckedModeBanner`, `restorationScopeId` and `platform`, inside an `AnalytikaRoot`. `AnalytikaRoot` follows the sections, the scroll, the keyboard and the errors of each screen with no code in your views, as `ignoreParameters` and `sections` say.
+
+### What `runApp` starts, in order
+
+1. Makes `Format` write in the language of the device, and `Currency.current` give the currency of its region, until the `S.delegate` of strings hands them the language the app resolves. When `Format` already has a language, given by a delegate that loaded first or by the app, it leaves both alone.
+2. Adds `LoganNavigatorObserver.new` and `AnalytikaNavigatorObserver.new` to `AppRouter.defaultObservers`, so every `AppRouter` created afterwards follows the screens for the logs and the analytics.
+3. Starts the capture of the analytics with `AnalytikaCapture.start()`: the parts in `capture`, every part by default, finding the rage taps as `rageTaps` says. `FiberApp.dispose()` stops it.
+4. Turns on `ProviderDebug` in a debug build when `enableProviderDebug` is `true`, which is the default.
+5. Starts `NetworkImageCache` with `imageCache`, so that `NetworkImageView` and `CachedImageProvider` work anywhere. It opens nothing yet: its entries, kept in the table of media of [network_media_d](../../packages/data/network_media/README.md), join the database that `FiberServices.initialize()` opened the first time an image is asked, so an app that shows no image pays nothing at launch.
 
 ```dart
-await FiberApp.initialize(
-  enableProviderDebug: true,
+FiberApp(
+  services: FiberServices.initialize,
+  router: router,
+  enableProviderDebug: false,
   imageCache: const NetworkImageCacheOptions(ttl: Duration(days: 7)),
-  capture: {CapturePart.screens, CapturePart.taps},
-  rageTaps: const RageTapOptions(taps: 4),
+  capture: const [CapturePart.screens, CapturePart.taps],
+  rageTaps: const RageTapOptions(taps: 5),
 );
 ```
 
 The capture of the analytics belongs to the app side for the same reason as the images: it listens to the pointers, the navigator and the widgets, which the services never see. `AnalytikaCapture` stops and starts its parts later, all at once or one by one, for example on a screen you deem sensitive.
 
-The analytics name each screen of an `AppRouter` by its location, the `RouteSettings.name` the router gives its page, such as `/store/12`: the visits of `/store/12` and `/store/40` count as two screens, and no parameter is recorded with them. To count them as one screen, give `AnalytikaCapture.describer` a function of your own after `FiberApp.initialize()`:
+The analytics name each screen of an `AppRouter` by its location, the `RouteSettings.name` the router gives its page, such as `/store/12`: the visits of `/store/12` and `/store/40` count as two screens, and no parameter is recorded with them. To count them as one screen, give `AnalytikaCapture.describer` a function of your own, in `main` before `runApp`:
 
 ```dart
 AnalytikaCapture.describer = (settings) => switch (settings.arguments) {
@@ -119,9 +132,9 @@ AnalytikaCapture.describer = (settings) => switch (settings.arguments) {
 
 The image cache belongs to the app side because only widgets show images, and the services never see a widget. Its options come here rather than to `FiberServices.initialize()`, and the generated code of the services stays as it is.
 
-There is no language to give. Put the `S.delegate` of [strings](../../packages/app/gen/strings/README.md) in the `localizationsDelegates` of your `MaterialApp`: each time Flutter resolves the language of the app, at the start or when the user picks another one, the delegate points `Format` to `S.current` and `Currency.current` to the region of the device and that language. Prices and dates follow with nothing else to call. An app without the delegate keeps the locale of the device.
+There is no language to give. Put the `S.delegate` of [strings](../../packages/app/gen/strings/README.md) in the `localizationsDelegates` of your `FiberApp`: each time Flutter resolves the language of the app, at the start or when the user picks another one, the delegate points `Format` to `S.current` and `Currency.current` to the region of the device and that language. Prices and dates follow with nothing else to call. An app without the delegate keeps the locale of the device.
 
-`S.current` is the language the app shows, which follows `MaterialApp.locale`. A text that must stay in one language, such as a notification for someone who reads French, asks for it:
+`S.current` is the language the app shows, which follows `FiberApp.locale`. A text that must stay in one language, such as a notification for someone who reads French, asks for it:
 
 ```dart
 S.current;                                      // the language shown
@@ -131,11 +144,11 @@ Format.languageOf(Language.fr).date.long(date); // one date in a given language
 
 `Format.languageOf` takes the same generated `Language`, so only the languages of your strings fit. `language` above is only how `Format` follows the app; it is not a way to write one text in another language.
 
-Calling `initialize` again returns the future of the first call and ignores the new arguments. If it threw, the next call starts over. `FiberApp.isInitialized` tells you where you are: it is an `Observable<bool>`, so you read it now with `FiberApp.isInitialized.value` or follow it with `FiberApp.isInitialized.stream`, which gives `false`, then `true` once `initialize` completed, then `false` again after `dispose`. A failed `initialize` leaves it `false`.
+A second `runApp` shows its `FiberApp` but keeps the options of the first start. If the first start threw, the next one starts over. `FiberApp.isInitialized` tells you where you are: it is an `Observable<bool>`, so you read it now with `FiberApp.isInitialized.value` or follow it with `FiberApp.isInitialized.stream`, which gives `false`, then `true` once `runApp` started the app side, then `false` again after `FiberApp.dispose()`. A failed start leaves it `false`.
 
 ### Stopping
 
-`FiberApp.dispose()` undoes `initialize`. It removes the two observers from `AppRouter.defaultObservers`, turns `ProviderDebug` off if `initialize` turned it on, and disposes the image cache, which gives back its lease of the database. The language of `Format` stays. Call it before `FiberServices.dispose()`, the reverse of `main`.
+`FiberApp.dispose()` undoes what `runApp` started. It stops the capture, removes the two observers from `AppRouter.defaultObservers`, turns `ProviderDebug` off if `runApp` turned it on, and disposes the image cache, which gives back its lease of the database. The language of `Format` stays. Call it before `FiberServices.dispose()`, the reverse of the start. The router goes with the widget: `FiberApp` disposes it when it leaves the tree.
 
 ## What you get from one import
 
@@ -147,7 +160,7 @@ Fiber exports a chosen part of Flutter, listed in [lib/src/flutter/flutter_surfa
 
 | Group | Names |
 | --- | --- |
-| The app and its widgets | `BuildContext`, `MaterialApp`, `State`, `StatefulWidget`, `StatelessWidget`, `ValueKey`, `VoidCallback`, `Widget`, `runApp` |
+| The app and its widgets | `BuildContext`, `MaterialApp`, `State`, `StatefulWidget`, `StatelessWidget`, `ValueKey`, `VoidCallback`, `Widget` |
 | The layout | `Center`, `Column`, `EdgeInsets`, `Expanded`, `ListView`, `MainAxisSize`, `Padding`, `SizedBox` |
 | The texts, the images and the icons | `Icon`, `Icons`, `Image`, `Text`, `TextStyle` |
 | The theme | `Colors`, `Theme`, `ThemeData` |
@@ -156,6 +169,9 @@ Fiber exports a chosen part of Flutter, listed in [lib/src/flutter/flutter_surfa
 | The buttons | `FilledButton`, `FloatingActionButton`, `IconButton` |
 | The fields | `InputDecoration`, `TextField`, `TextInputType` |
 | Foundation | `listEquals` |
+| The texts of Material | `GlobalMaterialLocalizations` |
+
+`runApp` is in the same file, but it is the one of Fiber: it takes a `FiberApp`, so an app never reaches the `runApp` of Flutter.
 
 A widget missing from the list is added there, in its group, rather than imported from Flutter by the app. `test/surface/witness_app.dart` is an app written with `fiber_app.dart` alone that names every one of them: it stops compiling when the list loses a name an app relies on, or gains a widget without the types it asks for.
 
@@ -173,9 +189,9 @@ A widget missing from the list is added there, in its group, rather than importe
 | [observable](../../packages/core/observable/README.md) | `Observable`, `ObservableValue`, `ObservableList`, `ObservableMap`, `ObservableSet` |
 | [network_image](../../packages/app/ui/network_image/README.md) | `NetworkImageView`, `CachedImageProvider`, `NetworkImageCache`, `NetworkImageCacheOptions`, `NetworkImageViewController`, `ImageDownloadController`, `CachedImage`, `BlurHash` |
 
-Plus what this package adds: `FiberApp` and `FiberWidgetsApp`.
+Plus what this package adds: `runApp`, `FiberApp` and `FiberWidgetsApp`.
 
-Once `main` awaited the two calls, a view logs and names what the capture records with nothing else to set up:
+Once `runApp` started the app, a view logs and names what the capture records with nothing else to set up:
 
 ```dart
 logan.info(message: 'Cart opened.', tag: AppTags.cart);
@@ -256,7 +272,14 @@ A widget below reads the system with `FiberPlatformScope.of(context)`, which fol
 
 ### What it does not do
 
-It draws nothing. The pages bring their own look, and with it everything that needs a Material or Cupertino ancestor: the theme, the text selection handles and menus of the text fields, the snack bars. That is why the apps of Fiber still start with `MaterialApp.router` today: their screens are made of Material widgets, which need `MaterialApp` above them.
+It draws nothing. The pages bring their own look, and with it everything that needs a Material or Cupertino ancestor.
+
+A screen made of Material widgets (`Scaffold`, `AppBar`, `ListTile`, `TextField`, `FilledButton`...) runs under it with two additions, both on the side of the app:
+
+- The texts of Material. `AppBar`, for the tooltip of its back button, and `TextField` stop with "No MaterialLocalizations found" without them, and on iOS the menu of a selected text asks for the texts of Cupertino too. `localizationsDelegates: GlobalMaterialLocalizations.delegates` gives both, in every language Flutter knows.
+- A theme. Without one, the widgets take the default theme of Material. `builder: (_, child) { return Theme(data: theme, child: child ?? const SizedBox()); }` gives yours to every page.
+
+The `Scaffold` brings its own `Material`, so the texts and the ink of its body need nothing more. There is no `ScaffoldMessenger` above the pages: a screen that shows snack bars places one itself.
 
 The transition between two pages belongs to the pages too, so to the router. The `AppRouter` of Fiber already picks the iOS slide on an iPhone or an iPad and a fade elsewhere, with `NavigatorTransition.system`.
 
@@ -334,7 +357,7 @@ A browser keeps its own behavior: the keys are those of a web page whatever the 
 
 ### Example
 
-The [example](example/) is a list and the page of a row, with nothing but `FiberWidgetsApp` and its router. Run it on your machine or in Chrome to feel the scrolling and the keys of each system:
+The [example](example/) is a list and the page of a row, started with `runApp` and a `FiberApp`, with nothing but the `FiberWidgetsApp` it builds and its router. Run it on your machine or in Chrome to feel the scrolling and the keys of each system:
 
 ```sh
 cd example
@@ -434,7 +457,7 @@ extensions:
   - provider: true
 ```
 
-Then call `ProviderDebug.enable()` in `main`, or use the Tracking switch of the tab. `FiberApp.initialize()` already enables `ProviderDebug` in a debug build unless you pass `enableProviderDebug: false`.
+Then call `ProviderDebug.enable()` in `main`, or use the Tracking switch of the tab. `runApp` already enables `ProviderDebug` in a debug build unless the `FiberApp` says `enableProviderDebug: false`.
 
 ## Testing
 
@@ -445,7 +468,7 @@ import 'package:fiber_app/fiber_app.dart';
 import 'package:fiber_app/testing.dart';
 ```
 
-`package:fiber_app/testing.dart` exports `flutter_test` (`testWidgets`, `expect`, `find`...) and the test kit of provider (`package:fiber_provider/testing.dart`, see [Testing](../../packages/app/provider/README.md#testing)): `notifierTest`, `expectRebuilds`, `expectNoUselessNotifies`, `expectRebuildProfile`, `expectBudget`, `notifierModelTest` and `monkeyTest`. That is why the pubspec of your app has no `dev_dependencies`. Keep this import in `test/`: it is built on `flutter_test`, which has no place in the code of the app.
+`package:fiber_app/testing.dart` exports `flutter_test` (`testWidgets`, `expect`, `find`...), `tester.pumpFiberApp`, and the test kit of provider (`package:fiber_provider/testing.dart`, see [Testing](../../packages/app/provider/README.md#testing)): `notifierTest`, `expectRebuilds`, `expectNoUselessNotifies`, `expectRebuildProfile`, `expectBudget`, `notifierModelTest` and `monkeyTest`. That is why the pubspec of your app has no `dev_dependencies`. Keep this import in `test/`: it is built on `flutter_test`, which has no place in the code of the app.
 
 ```dart
 void main() {
@@ -463,7 +486,9 @@ void main() {
 
 ### Starting the whole app in a test
 
-Start the app as `main` does, on a database in memory, and release everything at the end. `FiberServicesTestBed` of fiber_services does the services side; the app does not depend on `fiber_services`, so its services package re-exports `package:fiber_services/testing.dart` from a `testing.dart` of its own. Opening the database waits for real futures, so do it in `tester.runAsync`:
+A test does not call `runApp`: it starts the services itself, on a database in memory or with fakes, and `tester.pumpFiberApp` of `testing.dart` does the rest. It starts the app side of the `FiberApp` as `runApp` does, without calling its `services`, shows the app, and calls `FiberApp.dispose()` at the end of the test.
+
+`FiberServicesTestBed` of fiber_services starts the real services. The app does not depend on `fiber_services`, so its services package re-exports `package:fiber_services/testing.dart` from a `testing.dart` of its own. Opening the database waits for real futures, so do it in `tester.runAsync`:
 
 ```dart
 Future<void> startApp(WidgetTester tester) async {
@@ -473,18 +498,18 @@ Future<void> startApp(WidgetTester tester) async {
       dispose: () async => tester.runAsync(FiberServices.dispose),
     ),
   );
-  await tester.runAsync(FiberApp.initialize);
-  addTearDown(() => tester.runAsync(FiberApp.dispose));
-  await tester.pumpWidget(const App());
+  await tester.pumpFiberApp(app());
   await tester.pumpAndSettle();
 }
 ```
 
+Here `app()` is a function of `main.dart` that returns the `FiberApp` of `main`, so the test runs the app `main` runs.
+
 A few tips:
 
 - Pass `language` so a test that reads a price or a date does not depend on the machine it runs on.
-- Dispose in reverse order: `FiberApp.dispose()`, then `FiberServices.dispose()`. Tear downs run the last added first, so the code above does it.
-- A widget test that only needs fake services can skip both calls and use `Services.register` (see the [fiber_services README](../services/README.md)). `Format` is then not loaded, so keep those tests away from screens that format dates.
+- Start the services before `pumpFiberApp`: tear downs run the last added first, so `FiberApp.dispose()` then runs before `FiberServices.dispose()`, the reverse of the start.
+- A widget test that only needs fake services can use `Services.register` (see the [fiber_services README](../services/README.md)) and `tester.pumpWidget(app())`, which starts nothing. `Format` is then not loaded, so keep those tests away from screens that format dates.
 - `FiberApp.dispose()` completes even in the fake time of a widget test that never started the app.
 - Analytika only records with consent. Call `Analytika.consent.grant()` before you check events or taps. A test of the app gets `Analytika` from `package:fiber_services/testing.dart`, through the `testing.dart` of its services package, as it gets `Logan`.
 
@@ -492,13 +517,27 @@ The [example app](../../example/app/README.md) is tested this way, in `test/supp
 
 ## FAQ
 
-### Why does `FiberApp.initialize()` come after `FiberServices.initialize()`?
+### Why does `runApp` start the services first?
 
-The app side reads what the services side opens: the database, `Logan`, the preferences and `Analytika`. Your services may also read preferences in their `init()`, and your first screen reads your services. `FiberApp.initialize()` does not check the order: what the capture and the logs record before the services start is kept in memory and written once they do, and nothing reaches the database before it is open. The order still matters for your screens, so keep it.
+The app side reads what the services side opens: the database, `Logan`, the preferences and `Analytika`. Your services may also read preferences in their `init()`, your router may redirect on a service, and your first screen reads your services. `runApp` awaits `services` before anything else, so the order cannot be swapped by mistake.
+
+### Why is `router` a function?
+
+`AppRouter.defaultObservers` is read when a router is created, and a redirect may read a service. A router created in `main`, before `runApp`, would miss both. `FiberApp` calls `router` on its first build, after the start, and disposes the router with the app. Give the generated `router` function, or a function that calls it with its options:
+
+```dart
+FiberApp(
+  services: FiberServices.initialize,
+  router: () => router(
+    refresh: Services.session.isConnected,
+    redirect: (state) => Services.session.isConnected.value ? null : AppLocations.auth.welcome(),
+  ),
+);
+```
 
 ### My router does not log the screens. Why?
 
-`AppRouter.defaultObservers` is read when a router is created. Create your router after `FiberApp.initialize()`, for example in the state of your `App` widget, as the example does with `router()`. A `MaterialApp` without an `AppRouter` does not read `defaultObservers` at all, so it adds the observers itself. `LoganNavigatorObserver` is part of the writing side, so `fiber_app` exports it:
+`AppRouter.defaultObservers` is read when a router is created. A router given to `FiberApp` as a function is created after the start; a router created by hand must be created after `runApp` started the app side. A `MaterialApp` without an `AppRouter` does not read `defaultObservers` at all, so it adds the observers itself. `LoganNavigatorObserver` is part of the writing side, so `fiber_app` exports it:
 
 ```dart
 MaterialApp(
@@ -511,7 +550,10 @@ MaterialApp(
 Those provider hooks need a `ProviderRouteObserver`, which `FiberApp` does not add. Give it to your router:
 
 ```dart
-final AppRouter _router = router(observers: [ProviderRouteObserver()]);
+FiberApp(
+  services: FiberServices.initialize,
+  router: () => router(observers: [ProviderRouteObserver()]),
+);
 ```
 
 ### Can a file import both `fiber_app` and `fiber_services`?
@@ -526,11 +568,13 @@ Yes. `Format` calls your `language` function each time it writes. Give a functio
 
 | Name | What it is |
 | --- | --- |
-| `FiberApp.initialize({bool enableProviderDebug, NetworkImageCacheOptions imageCache})` | Gets the app side ready, after `FiberServices.initialize()` |
-| `FiberApp.dispose()` | Undoes `initialize`, before `FiberServices.dispose()` |
-| `FiberApp.isInitialized` | An `Observable<bool>`: whether `initialize` completed and `dispose` was not called since, now (`.value`) and as it changes (`.stream`) |
+| `runApp(FiberApp app)` | Starts the services of `app`, then its app side, then shows it; `main` returns its future |
+| `FiberApp({required services, required router, ...})` | The app: its services, its router, the parameters of `FiberWidgetsApp` and the options of the start |
+| `FiberApp.dispose()` | Undoes what `runApp` started, before `FiberServices.dispose()` |
+| `FiberApp.isInitialized` | An `Observable<bool>`: whether `runApp` started the app side and `dispose` was not called since, now (`.value`) and as it changes (`.stream`) |
+| `tester.pumpFiberApp(FiberApp app)` | In a test, starts the app side of `app` and shows it, and disposes it at the end of the test |
 | `logan` | The `const LogWriter` with no tag, from `package:fiber_logan/write.dart`, the only part of logan the app sees |
-| `package:fiber_app/testing.dart` | `flutter_test` and the test kit of provider, for the tests of the app |
+| `package:fiber_app/testing.dart` | `flutter_test`, the test kit of provider and `pumpFiberApp`, for the tests of the app |
 | `package:fiber_app/lints.yaml` | The lint rules and the app_lints plugin, for `include:` |
 | `fiber_app:assets`, `assets_unused`, `assets_clean` | The commands of assets |
 | `fiber_app:strings`, `strings_unused`, `strings_clean`, `strings_common` | The commands of strings |

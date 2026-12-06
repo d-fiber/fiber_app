@@ -29,43 +29,28 @@
 
 import 'package:fiber_app/fiber_app.dart';
 import 'package:fiber_app_example/src/rows_router.dart';
-import 'package:flutter/widgets.dart';
+import 'package:flutter/widgets.dart' hide runApp;
 
-void main() => runApp(const WidgetsExample());
+Future<void> main() => runApp(widgetsExample());
 
 /// A list and the page of a row, under [FiberWidgetsApp]: run it on a Mac,
 /// a PC, a phone and in a browser to feel each system's scrolling and keys.
-final class WidgetsExample extends StatefulWidget {
-  /// The system to behave like; the device when null.
-  final FiberPlatform? platform;
-
-  /// The example, on the device or as [platform].
-  const WidgetsExample({super.key, this.platform});
-
-  @override
-  State<WidgetsExample> createState() => _WidgetsExampleState();
-}
-
-final class _WidgetsExampleState extends State<WidgetsExample> {
-  final RowsRouter _router = RowsRouter();
-
-  @override
-  void dispose() {
-    _router.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) => FiberWidgetsApp(
-    routerConfig: _router,
-    title: 'Fiber widgets',
-    platform: widget.platform,
-    builder: (context, child) => ColoredBox(
-      color: const Color(0xFFFFFFFF),
-      child: DefaultTextStyle(
-        style: const TextStyle(color: Color(0xFF1C1B1F), fontSize: 16),
-        child: child ?? const SizedBox(),
-      ),
+///
+/// It behaves like [platform], the device when null.
+FiberApp widgetsExample({FiberPlatform? platform}) => FiberApp(
+  services: _noServices,
+  router: rowsRouter,
+  title: 'Fiber widgets',
+  platform: platform,
+  builder: (context, child) => ColoredBox(
+    color: const Color(0xFFFFFFFF),
+    child: DefaultTextStyle(
+      style: const TextStyle(color: Color(0xFF1C1B1F), fontSize: 16),
+      child: child ?? const SizedBox(),
     ),
-  );
-}
+  ),
+);
+
+/// The services of the example, which has none: an app gives the
+/// generated `FiberServices.initialize`.
+Future<void> _noServices() async {}

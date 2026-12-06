@@ -28,16 +28,12 @@
 // in legal action.
 
 import 'package:fiber_app/fiber_app.dart';
-import 'package:fiber_app_example/src/rows_router.dart';
 import 'package:flutter/widgets.dart';
 
 /// A long list, to feel how the system scrolls, whose rows open a page.
 final class RowsPage extends StatelessWidget {
-  /// The router that opens the page of a row.
-  final RowsRouter router;
-
   /// The list of the example.
-  const RowsPage(this.router, {super.key});
+  const RowsPage({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -46,7 +42,7 @@ final class RowsPage extends StatelessWidget {
       child: ListView.builder(
         itemCount: 60,
         itemBuilder: (context, row) => GestureDetector(
-          onTap: () => router.open(row),
+          onTap: () => AppRouter.of(context).push<void>(location: '/rows/$row'),
           child: Container(
             height: 56,
             padding: const EdgeInsets.symmetric(horizontal: 16),

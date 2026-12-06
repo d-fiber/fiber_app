@@ -44,6 +44,13 @@ final class _BasketViewModel extends ProviderNotifier<_Basket> {
   }
 }
 
+AppRouter _router() => AppRouter(
+  initialLocation: '/home',
+  routes: [
+    ViewRoute(path: '/home', view: Text, build: (_) => const Text('home')),
+  ],
+);
+
 void main() {
   notifierTest<_BasketViewModel>(
     'the test kit of provider comes with this import',
@@ -74,5 +81,21 @@ void main() {
 
     // Assert
     expect(find.text('0'), findsOneWidget);
+  });
+
+  testWidgets('pumpFiberApp starts the app side and shows the app without '
+      'its services', (tester) async {
+    // Arrange
+    var servicesStarted = false;
+    Future<void> services() async => servicesStarted = true;
+    addTearDown(() => expect(FiberApp.isInitialized.value, isFalse));
+
+    // Act
+    await tester.pumpFiberApp(FiberApp(services: services, router: _router));
+
+    // Assert
+    expect(servicesStarted, isFalse);
+    expect(FiberApp.isInitialized.value, isTrue);
+    expect(find.text('home'), findsOneWidget);
   });
 }

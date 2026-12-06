@@ -27,108 +27,28 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'package:fiber_app/fiber_app.dart';
 import 'package:fiber_app_example/src/row_page.dart';
 import 'package:fiber_app_example/src/rows_page.dart';
-import 'package:flutter/widgets.dart';
 
-/// The two pages of the example and their addresses: the list at `/`, a row
-/// at `/rows/12`.
+/// The router of the two pages of the example: the list at `/`, a row at
+/// `/rows/12`.
 ///
-/// It stands in for the `AppRouter` a Fiber app generates, so that the
-/// example needs no generated routes. In a browser, the address
-/// bar follows the open row, and the back button of the browser closes it.
-final class RowsRouter extends RouterDelegate<RouteInformation>
-    with ChangeNotifier, PopNavigatorRouterDelegateMixin<RouteInformation>
-    implements RouterConfig<RouteInformation> {
-  @override
-  final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
-
-  @override
-  final PlatformRouteInformationProvider routeInformationProvider =
-      PlatformRouteInformationProvider(
-        initialRouteInformation: RouteInformation(
-          uri: Uri.parse(
-            WidgetsBinding.instance.platformDispatcher.defaultRouteName,
-          ),
-        ),
-      );
-
-  @override
-  final RouteInformationParser<RouteInformation> routeInformationParser =
-      const _Addresses();
-
-  @override
-  final BackButtonDispatcher backButtonDispatcher = RootBackButtonDispatcher();
-
-  int? _openRow;
-
-  @override
-  RouterDelegate<RouteInformation> get routerDelegate => this;
-
-  @override
-  RouteInformation get currentConfiguration => RouteInformation(
-    uri: Uri(path: _openRow == null ? '/' : '/rows/$_openRow'),
-  );
-
-  /// Opens the page of [row] over the list.
-  void open(int row) {
-    _openRow = row;
-    notifyListeners();
-  }
-
-  @override
-  Future<void> setNewRoutePath(RouteInformation configuration) async {
-    final segments = configuration.uri.pathSegments;
-    _openRow = segments.length == 2 && segments.first == 'rows'
-        ? int.tryParse(segments.last)
-        : null;
-    notifyListeners();
-  }
-
-  @override
-  Widget build(BuildContext context) => Navigator(
-    key: navigatorKey,
-    pages: <Page<Object?>>[
-      _PlainPage(key: const ValueKey<String>('rows'), child: RowsPage(this)),
-      if (_openRow case final row?)
-        _PlainPage(key: ValueKey<int>(row), child: RowPage(row)),
-    ],
-    onDidRemovePage: (page) {
-      _openRow = null;
-      notifyListeners();
-    },
-  );
-
-  @override
-  void dispose() {
-    routeInformationProvider.dispose();
-    super.dispose();
-  }
-}
-
-final class _Addresses extends RouteInformationParser<RouteInformation> {
-  const _Addresses();
-
-  @override
-  Future<RouteInformation> parseRouteInformation(
-    RouteInformation routeInformation,
-  ) async => routeInformation;
-
-  @override
-  RouteInformation restoreRouteInformation(RouteInformation configuration) =>
-      configuration;
-}
-
-final class _PlainPage extends Page<Object?> {
-  final Widget child;
-
-  const _PlainPage({required super.key, required this.child});
-
-  @override
-  Route<Object?> createRoute(BuildContext context) => PageRouteBuilder<Object?>(
-    settings: this,
-    pageBuilder: (context, animation, secondaryAnimation) => child,
-    transitionsBuilder: (context, animation, secondaryAnimation, child) =>
-        FadeTransition(opacity: animation, child: child),
-  );
-}
+/// It is written by hand, so that the example needs no generated routes; a
+/// Fiber app gives `router` of its `app_routes.g.dart` instead. In a
+/// browser, the address bar follows the open row, and the back button of
+/// the browser closes it.
+AppRouter rowsRouter() => AppRouter(
+  routes: <ViewRoute>[
+    ViewRoute(path: '/', view: RowsPage, build: (_) => const RowsPage()),
+    ViewRoute(
+      path: '/rows/:row',
+      view: RowPage,
+      build: (state) =>
+          switch (int.tryParse(state.pathParameters['row'] ?? '')) {
+            final row? => RowPage(row),
+            null => null,
+          },
+    ),
+  ],
+);

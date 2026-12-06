@@ -28,19 +28,20 @@
 // in legal action.
 
 import 'package:fiber_app/fiber_app.dart';
+import 'package:fiber_app/testing.dart';
 import 'package:fiber_app_example/main.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  group('WidgetsExample', () {
+  group('widgetsExample', () {
     testWidgets('names the system it behaves like', (tester) async {
       // Arrange
       const platform = FiberPlatform.linux;
 
       // Act
-      await tester.pumpWidget(const WidgetsExample(platform: platform));
+      await tester.pumpFiberApp(widgetsExample(platform: platform));
+      await tester.pumpAndSettle();
 
       // Assert
       expect(find.text('Behaves like linux'), findsOneWidget);
@@ -50,9 +51,8 @@ void main() {
       tester,
     ) async {
       // Arrange
-      await tester.pumpWidget(
-        const WidgetsExample(platform: FiberPlatform.macos),
-      );
+      await tester.pumpFiberApp(widgetsExample(platform: FiberPlatform.macos));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Row 3'));
       await tester.pumpAndSettle();
       final opened = find
@@ -74,9 +74,8 @@ void main() {
 
     testWidgets('goes back with a tap on iOS', (tester) async {
       // Arrange
-      await tester.pumpWidget(
-        const WidgetsExample(platform: FiberPlatform.ios),
-      );
+      await tester.pumpFiberApp(widgetsExample(platform: FiberPlatform.ios));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Row 2'));
       await tester.pumpAndSettle();
 

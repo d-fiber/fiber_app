@@ -27,245 +27,344 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'dart:async';
+
 import 'package:fiber_app/fiber_app.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_test/flutter_test.dart';
+import 'package:fiber_app/testing.dart';
+import 'package:flutter/material.dart' hide runApp;
+
+const String _home = 'home';
 
 AppRouter _router() => AppRouter(
   initialLocation: '/home',
   routes: [
-    ViewRoute(path: '/home', view: Text, build: (_) => const Text('home')),
+    ViewRoute(path: '/home', view: Text, build: (_) => const Text(_home)),
   ],
 );
 
+Future<void> _noServices() async {}
+
+FiberApp _app({
+  Future<void> Function() services = _noServices,
+  AppRouter Function() router = _router,
+  NetworkImageCacheOptions imageCache = const NetworkImageCacheOptions(),
+  List<CapturePart> capture = CapturePart.values,
+  bool enableProviderDebug = true,
+}) => FiberApp(
+  services: services,
+  router: router,
+  imageCache: imageCache,
+  capture: capture,
+  enableProviderDebug: enableProviderDebug,
+);
+
+/// Runs [app] as `main` does, inside the real time a start awaits, then
+/// draws its first frame.
+Future<void> _run(WidgetTester tester, FiberApp app) async {
+  addTearDown(() => tester.runAsync(FiberApp.dispose));
+  await tester.runAsync(() => runApp(app));
+  await tester.pump();
+}
+
 void main() {
-  tearDown(FiberApp.dispose);
+  group('runApp', () {
+    testWidgets('awaits the services before it starts the app side', (
+      tester,
+    ) async {
+      // Arrange
+      final services = Completer<void>();
+      final startedBeforeServices = <bool>[];
+      Future<void> slowServices() {
+        startedBeforeServices.add(FiberApp.isInitialized.value);
+        return services.future;
+      }
 
-  testWidgets('initialize starts every part of the capture', (tester) async {
-    // Act
-    await FiberApp.initialize();
+      addTearDown(() => tester.runAsync(FiberApp.dispose));
 
-    // Assert
-    expect(FiberApp.isInitialized.value, isTrue);
-    expect(AnalytikaCapture.running.value, CapturePart.every);
-  });
-
-  testWidgets('initialize starts only the parts of the capture it is given', (
-    tester,
-  ) async {
-    // Act
-    await FiberApp.initialize(capture: {CapturePart.screens});
-
-    // Assert
-    expect(AnalytikaCapture.running.value, {CapturePart.screens});
-  });
-
-  testWidgets('initialize gives the observers of the logs and the analytics '
-      'to every router', (tester) async {
-    // Arrange
-    await FiberApp.initialize();
-    final router = _router();
-    addTearDown(router.dispose);
-
-    // Act
-    await tester.pumpWidget(MaterialApp.router(routerConfig: router));
-
-    // Assert
-    final navigator = tester.widget<Navigator>(find.byType(Navigator));
-    expect(navigator.observers[0], isA<LoganNavigatorObserver>());
-    expect(navigator.observers[1], isA<AnalytikaNavigatorObserver>());
-    expect(
-      navigator.observers.whereType<LoganNavigatorObserver>(),
-      hasLength(1),
-    );
-    expect(
-      navigator.observers.whereType<AnalytikaNavigatorObserver>(),
-      hasLength(1),
-    );
-  });
-
-  testWidgets('Format writes in the language of the device by default', (
-    tester,
-  ) async {
-    // Arrange
-    tester.platformDispatcher.localeTestValue = const Locale('fr', 'FR');
-    addTearDown(tester.platformDispatcher.clearLocaleTestValue);
-
-    // Act
-    await FiberApp.initialize();
-
-    // Assert
-    expect(Format.language, 'fr_FR');
-  });
-
-  testWidgets('Format follows a change of language of the device', (
-    tester,
-  ) async {
-    // Arrange
-    tester.platformDispatcher.localeTestValue = const Locale('de');
-    addTearDown(tester.platformDispatcher.clearLocaleTestValue);
-    await FiberApp.initialize();
-
-    // Act
-    tester.platformDispatcher.localeTestValue = const Locale('it');
-
-    // Assert
-    expect(Format.language, 'it');
-  });
-
-  testWidgets('Currency.current follows the region of the device first', (
-    tester,
-  ) async {
-    // Arrange
-    tester.platformDispatcher.localeTestValue = const Locale('en', 'CH');
-    addTearDown(tester.platformDispatcher.clearLocaleTestValue);
-
-    // Act
-    await FiberApp.initialize();
-
-    // Assert
-    expect(Currency.current, Currency.chf);
-  });
-
-  testWidgets('Currency.current takes the language when the device names '
-      'no region', (tester) async {
-    // Arrange
-    tester.platformDispatcher.localeTestValue = const Locale('ja');
-    addTearDown(tester.platformDispatcher.clearLocaleTestValue);
-
-    // Act
-    await FiberApp.initialize();
-
-    // Assert
-    expect(Currency.current, Currency.jpy);
-  });
-
-  testWidgets('initialize keeps the language a strings delegate gave first', (
-    tester,
-  ) async {
-    // Arrange
-    tester.platformDispatcher.localeTestValue = const Locale('fr', 'FR');
-    addTearDown(tester.platformDispatcher.clearLocaleTestValue);
-    Format.useLanguage(() => 'de');
-    addTearDown(
-      () => Format.useLanguage(
-        () => tester.platformDispatcher.locale.toLanguageTag(),
-      ),
-    );
-
-    // Act
-    await FiberApp.initialize();
-
-    // Assert
-    expect(Format.language, 'de');
-  });
-
-  testWidgets('initialize enables the debug of provider in a debug build', (
-    tester,
-  ) async {
-    // Act
-    await FiberApp.initialize();
-
-    // Assert
-    expect(ProviderDebug.enabled, isTrue);
-  });
-
-  testWidgets('a second initialize gives the future of the first', (
-    tester,
-  ) async {
-    // Arrange
-    final first = FiberApp.initialize();
-
-    // Act
-    final second = FiberApp.initialize(enableProviderDebug: false);
-
-    // Assert
-    expect(second, same(first));
-    await second;
-    expect(AppRouter.defaultObservers.factories, hasLength(2));
-  });
-
-  testWidgets('dispose undoes what initialize did', (tester) async {
-    // Arrange
-    await FiberApp.initialize();
-
-    // Act
-    await FiberApp.dispose();
-
-    // Assert
-    expect(FiberApp.isInitialized.value, isFalse);
-    expect(AnalytikaCapture.isRunning.value, isFalse);
-    expect(AppRouter.defaultObservers.factories, isEmpty);
-    expect(ProviderDebug.enabled, isFalse);
-  });
-
-  testWidgets('initialize can run again after dispose', (tester) async {
-    // Arrange
-    await FiberApp.initialize();
-    await FiberApp.dispose();
-
-    // Act
-    await FiberApp.initialize();
-
-    // Assert
-    expect(FiberApp.isInitialized.value, isTrue);
-    expect(AppRouter.defaultObservers.factories, hasLength(2));
-  });
-
-  testWidgets('initialize starts the image cache with its options', (
-    tester,
-  ) async {
-    // Act
-    await FiberApp.initialize(
-      imageCache: const NetworkImageCacheOptions(ttl: Duration(days: 7)),
-    );
-
-    // Assert
-    expect(NetworkImageCache.isInitialized.value, isTrue);
-    expect(NetworkImageCache.instance.options.ttl, const Duration(days: 7));
-  });
-
-  testWidgets('dispose stops the image cache', (tester) async {
-    // Arrange
-    await FiberApp.initialize();
-
-    // Act
-    await FiberApp.dispose();
-
-    // Assert
-    expect(NetworkImageCache.isInitialized.value, isFalse);
-  });
-
-  testWidgets('initialize refuses image options it cannot use', (tester) async {
-    // Act
-    final initializing = FiberApp.initialize(
-      imageCache: const NetworkImageCacheOptions(ttl: Duration.zero),
-    );
-
-    // Assert
-    await expectLater(
-      initializing,
-      throwsA(
-        isA<NetworkImageException>().having(
-          (error) => error.code,
-          'code',
-          NetworkImageErrorCode.invalidOptions,
-        ),
-      ),
-    );
-    expect(FiberApp.isInitialized.value, isFalse);
-  });
-  group('FiberApp.isInitialized', () {
-    testWidgets('is false before initialize', (tester) async {
       // Act
-      final isInitialized = FiberApp.isInitialized.value;
+      final running = runApp(_app(services: slowServices));
+      await tester.pump();
 
       // Assert
-      expect(isInitialized, isFalse);
+      expect(startedBeforeServices, [false]);
+      expect(FiberApp.isInitialized.value, isFalse);
+      expect(find.byType(FiberApp), findsNothing);
+      services.complete();
+      await tester.runAsync(() => running);
+      await tester.pump();
+      expect(FiberApp.isInitialized.value, isTrue);
+      expect(find.text(_home), findsOneWidget);
     });
 
-    testWidgets('emits false, true, then false over one initialize and '
-        'dispose', (tester) async {
+    testWidgets('starts the app side before the router of the first frame', (
+      tester,
+    ) async {
+      // Arrange
+      final startedBeforeRouter = <bool>[];
+      AppRouter router() {
+        startedBeforeRouter.add(FiberApp.isInitialized.value);
+        return _router();
+      }
+
+      // Act
+      await _run(tester, _app(router: router));
+
+      // Assert
+      expect(startedBeforeRouter, [true]);
+      final navigator = tester.widget<Navigator>(find.byType(Navigator));
+      expect(navigator.observers[0], isA<LoganNavigatorObserver>());
+      expect(navigator.observers[1], isA<AnalytikaNavigatorObserver>());
+    });
+
+    testWidgets('throws the error of the services and shows nothing', (
+      tester,
+    ) async {
+      // Arrange
+      final error = StateError('The database cannot open.');
+      Future<void> failingServices() async => throw error;
+      addTearDown(() => tester.runAsync(FiberApp.dispose));
+
+      // Act
+      final running = runApp(_app(services: failingServices));
+
+      // Assert
+      await expectLater(running, throwsA(same(error)));
+      await tester.pump();
+      expect(FiberApp.isInitialized.value, isFalse);
+      expect(find.byType(FiberApp), findsNothing);
+    });
+
+    testWidgets('throws the error of the start of the app side and stops '
+        'what it started', (tester) async {
+      // Arrange
+      final app = _app(
+        imageCache: const NetworkImageCacheOptions(ttl: Duration.zero),
+      );
+      addTearDown(() => tester.runAsync(FiberApp.dispose));
+
+      // Act
+      final running = runApp(app);
+
+      // Assert
+      await expectLater(
+        running,
+        throwsA(
+          isA<NetworkImageException>().having(
+            (error) => error.code,
+            'code',
+            NetworkImageErrorCode.invalidOptions,
+          ),
+        ),
+      );
+      await tester.pump();
+      expect(FiberApp.isInitialized.value, isFalse);
+      expect(find.byType(FiberApp), findsNothing);
+    });
+
+    testWidgets('starts every part of the capture', (tester) async {
+      // Act
+      await _run(tester, _app());
+
+      // Assert
+      expect(FiberApp.isInitialized.value, isTrue);
+      expect(AnalytikaCapture.running.value, CapturePart.every);
+    });
+
+    testWidgets('starts only the parts of the capture it is given', (
+      tester,
+    ) async {
+      // Act
+      await _run(tester, _app(capture: [CapturePart.screens]));
+
+      // Assert
+      expect(AnalytikaCapture.running.value, {CapturePart.screens});
+    });
+
+    testWidgets('gives one observer of the logs and one of the analytics to '
+        'the router', (tester) async {
+      // Act
+      await _run(tester, _app());
+
+      // Assert
+      final navigator = tester.widget<Navigator>(find.byType(Navigator));
+      expect(
+        navigator.observers.whereType<LoganNavigatorObserver>(),
+        hasLength(1),
+      );
+      expect(
+        navigator.observers.whereType<AnalytikaNavigatorObserver>(),
+        hasLength(1),
+      );
+    });
+
+    testWidgets('makes Format write in the language of the device', (
+      tester,
+    ) async {
+      // Arrange
+      tester.platformDispatcher.localeTestValue = const Locale('fr', 'FR');
+      addTearDown(tester.platformDispatcher.clearLocaleTestValue);
+
+      // Act
+      await _run(tester, _app());
+
+      // Assert
+      expect(Format.language, 'fr_FR');
+    });
+
+    testWidgets('makes Format follow a change of language of the device', (
+      tester,
+    ) async {
+      // Arrange
+      tester.platformDispatcher.localeTestValue = const Locale('de');
+      addTearDown(tester.platformDispatcher.clearLocaleTestValue);
+      await _run(tester, _app());
+
+      // Act
+      tester.platformDispatcher.localeTestValue = const Locale('it');
+
+      // Assert
+      expect(Format.language, 'it');
+    });
+
+    testWidgets('makes Currency.current follow the region of the device', (
+      tester,
+    ) async {
+      // Arrange
+      tester.platformDispatcher.localeTestValue = const Locale('en', 'CH');
+      addTearDown(tester.platformDispatcher.clearLocaleTestValue);
+
+      // Act
+      await _run(tester, _app());
+
+      // Assert
+      expect(Currency.current, Currency.chf);
+    });
+
+    testWidgets('makes Currency.current take the language when the device '
+        'names no region', (tester) async {
+      // Arrange
+      tester.platformDispatcher.localeTestValue = const Locale('ja');
+      addTearDown(tester.platformDispatcher.clearLocaleTestValue);
+
+      // Act
+      await _run(tester, _app());
+
+      // Assert
+      expect(Currency.current, Currency.jpy);
+    });
+
+    testWidgets('keeps the language a strings delegate gave first', (
+      tester,
+    ) async {
+      // Arrange
+      tester.platformDispatcher.localeTestValue = const Locale('fr', 'FR');
+      addTearDown(tester.platformDispatcher.clearLocaleTestValue);
+      Format.useLanguage(() => 'de');
+      addTearDown(
+        () => Format.useLanguage(
+          () => tester.platformDispatcher.locale.toLanguageTag(),
+        ),
+      );
+
+      // Act
+      await _run(tester, _app());
+
+      // Assert
+      expect(Format.language, 'de');
+    });
+
+    testWidgets('enables the debug of provider in a debug build', (
+      tester,
+    ) async {
+      // Act
+      await _run(tester, _app());
+
+      // Assert
+      expect(ProviderDebug.enabled, isTrue);
+    });
+
+    testWidgets('leaves the debug of provider off when told to', (
+      tester,
+    ) async {
+      // Act
+      await _run(tester, _app(enableProviderDebug: false));
+
+      // Assert
+      expect(ProviderDebug.enabled, isFalse);
+    });
+
+    testWidgets('starts the image cache with its options', (tester) async {
+      // Act
+      await _run(
+        tester,
+        _app(
+          imageCache: const NetworkImageCacheOptions(ttl: Duration(days: 7)),
+        ),
+      );
+
+      // Assert
+      expect(NetworkImageCache.isInitialized.value, isTrue);
+      expect(NetworkImageCache.instance.options.ttl, const Duration(days: 7));
+    });
+
+    testWidgets('keeps the options of the first start when called again', (
+      tester,
+    ) async {
+      // Arrange
+      await _run(tester, _app());
+
+      // Act
+      await tester.runAsync(() => runApp(_app(capture: [CapturePart.screens])));
+      await tester.pump();
+
+      // Assert
+      expect(AnalytikaCapture.running.value, CapturePart.every);
+      expect(AppRouter.defaultObservers.factories, hasLength(2));
+    });
+  });
+
+  group('FiberApp.dispose', () {
+    testWidgets('undoes what runApp started', (tester) async {
+      // Arrange
+      await _run(tester, _app());
+
+      // Act
+      await tester.runAsync(FiberApp.dispose);
+
+      // Assert
+      expect(FiberApp.isInitialized.value, isFalse);
+      expect(AnalytikaCapture.isRunning.value, isFalse);
+      expect(AppRouter.defaultObservers.factories, isEmpty);
+      expect(ProviderDebug.enabled, isFalse);
+      expect(NetworkImageCache.isInitialized.value, isFalse);
+    });
+
+    testWidgets('lets runApp start the app again', (tester) async {
+      // Arrange
+      await _run(tester, _app());
+      await tester.runAsync(FiberApp.dispose);
+
+      // Act
+      await _run(tester, _app());
+
+      // Assert
+      expect(FiberApp.isInitialized.value, isTrue);
+      expect(AppRouter.defaultObservers.factories, hasLength(2));
+    });
+
+    testWidgets('does nothing before runApp', (tester) async {
+      // Act
+      await tester.runAsync(FiberApp.dispose);
+
+      // Assert
+      expect(FiberApp.isInitialized.value, isFalse);
+    });
+  });
+
+  group('FiberApp.isInitialized', () {
+    testWidgets('emits false, true, then false over one start and dispose', (
+      tester,
+    ) async {
       // Arrange
       final values = <bool>[];
       final subscription = FiberApp.isInitialized.stream.listen(values.add);
@@ -273,32 +372,107 @@ void main() {
       await tester.pump();
 
       // Act
-      await FiberApp.initialize();
-      await tester.pump();
-      await FiberApp.dispose();
+      await _run(tester, _app());
+      await tester.runAsync(FiberApp.dispose);
       await tester.pump();
 
       // Assert
       expect(values, [false, true, false]);
     });
+  });
 
-    testWidgets('stays false when initialize fails', (tester) async {
+  group('FiberApp', () {
+    testWidgets('gives every parameter to FiberWidgetsApp', (tester) async {
       // Arrange
-      final values = <bool>[];
-      final subscription = FiberApp.isInitialized.stream.listen(values.add);
-      addTearDown(subscription.cancel);
-      await tester.pump();
-
-      // Act
-      final initializing = FiberApp.initialize(
-        imageCache: const NetworkImageCacheOptions(ttl: Duration.zero),
+      Widget builder(BuildContext context, Widget? child) =>
+          child ?? const SizedBox();
+      String onGenerateTitle(BuildContext context) => 'Tasks';
+      final router = _router();
+      final app = FiberApp(
+        services: _noServices,
+        router: () => router,
+        title: 'Title',
+        onGenerateTitle: onGenerateTitle,
+        color: const Color(0xFF000000),
+        locale: const Locale('fr'),
+        supportedLocales: const [Locale('en'), Locale('fr')],
+        localizationsDelegates: GlobalMaterialLocalizations.delegates,
+        builder: builder,
+        debugShowCheckedModeBanner: false,
+        restorationScopeId: 'app',
+        platform: FiberPlatform.linux,
       );
 
+      // Act
+      await tester.pumpWidget(app);
+
       // Assert
-      await expectLater(initializing, throwsA(isA<NetworkImageException>()));
-      await tester.pump();
-      expect(FiberApp.isInitialized.value, isFalse);
-      expect(values, [false]);
+      final root = tester.widget<FiberWidgetsApp>(find.byType(FiberWidgetsApp));
+      expect(root.routerConfig, same(router));
+      expect(root.title, 'Title');
+      expect(root.onGenerateTitle, same(onGenerateTitle));
+      expect(root.color, const Color(0xFF000000));
+      expect(root.locale, const Locale('fr'));
+      expect(root.supportedLocales, const [Locale('en'), Locale('fr')]);
+      expect(
+        root.localizationsDelegates,
+        same(GlobalMaterialLocalizations.delegates),
+      );
+      expect(root.builder, same(builder));
+      expect(root.debugShowCheckedModeBanner, isFalse);
+      expect(root.restorationScopeId, 'app');
+      expect(root.platform, FiberPlatform.linux);
+    });
+
+    testWidgets('gives its options of the analytics to AnalytikaRoot', (
+      tester,
+    ) async {
+      // Arrange
+      const rageTaps = RageTapOptions(taps: 6);
+      const sections = SectionOptions(seenAfter: Duration(seconds: 2));
+      const userId = ScreenParameterName('userId');
+      const app = FiberApp(
+        services: _noServices,
+        router: _router,
+        rageTaps: rageTaps,
+        sections: sections,
+        ignoreParameters: [userId],
+      );
+
+      // Act
+      await tester.pumpWidget(app);
+
+      // Assert
+      final root = tester.widget<AnalytikaRoot>(find.byType(AnalytikaRoot));
+      expect(root.rageTaps, same(rageTaps));
+      expect(root.sections, same(sections));
+      expect(root.ignoreParameters, {userId});
+      expect(find.byType(FiberWidgetsApp), findsOneWidget);
+    });
+
+    testWidgets('creates its router once, and disposes it with the app', (
+      tester,
+    ) async {
+      // Arrange
+      final routers = <AppRouter>[];
+      AppRouter router() {
+        final created = _router();
+        routers.add(created);
+        return created;
+      }
+
+      await tester.pumpWidget(_app(router: router));
+      await tester.pumpWidget(_app(router: router));
+
+      // Act
+      await tester.pumpWidget(const SizedBox());
+
+      // Assert
+      expect(routers, hasLength(1));
+      expect(
+        () => routers.single.go(location: '/home'),
+        throwsA(isA<DisposedAppRouterError>()),
+      );
     });
   });
 }

@@ -40,8 +40,8 @@ final class WitnessApp extends StatefulWidget {
   /// The app, on its one screen.
   const WitnessApp({super.key});
 
-  /// How a `main` starts it.
-  static const void Function(Widget app) start = runApp;
+  /// How a `main` starts a Fiber app.
+  static const Future<void> Function(FiberApp app) start = runApp;
 
   @override
   State<WitnessApp> createState() => _WitnessAppState();
@@ -56,6 +56,7 @@ final class _WitnessAppState extends State<WitnessApp> {
   Widget build(BuildContext context) {
     return MaterialApp(
       theme: ThemeData(colorSchemeSeed: Colors.indigo),
+      localizationsDelegates: GlobalMaterialLocalizations.delegates,
       home: WitnessView(title: _title, focus: _focus, scroll: _scroll),
     );
   }
