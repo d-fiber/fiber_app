@@ -38,7 +38,6 @@ Future<void> main() => runApp(widgetsExample());
 ///
 /// It behaves like [platform], the device when null.
 FiberApp widgetsExample({FiberPlatform? platform}) => FiberApp(
-  services: _noServices,
   router: rowsRouter,
   identity: const FiberAppIdentity(title: 'Fiber widgets'),
   platform: platform,
@@ -50,7 +49,3 @@ FiberApp widgetsExample({FiberPlatform? platform}) => FiberApp(
     ),
   ),
 );
-
-/// The services of the example, which has none: an app gives the
-/// generated `FiberServices.initialize`.
-Future<void> _noServices() async {}

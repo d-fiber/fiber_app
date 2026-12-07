@@ -47,7 +47,6 @@ import 'package:flutter/widgets.dart';
 ///
 /// ```dart
 /// FiberApp(
-///   services: FiberServices.initialize,
 ///   router: router,
 ///   localization: FiberLocalization(
 ///     supportedLocales: S.delegate.supportedLocales,

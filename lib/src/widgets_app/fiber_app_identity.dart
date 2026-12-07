@@ -40,7 +40,6 @@ import 'package:flutter/widgets.dart';
 ///
 /// ```dart
 /// FiberApp(
-///   services: FiberServices.initialize,
 ///   router: router,
 ///   identity: FiberAppIdentity(onGenerateTitle: (_) => S.app.title),
 /// );

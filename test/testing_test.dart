@@ -83,19 +83,18 @@ void main() {
     expect(find.text('0'), findsOneWidget);
   });
 
-  testWidgets('pumpFiberApp starts the app side and shows the app without '
-      'its services', (tester) async {
+  testWidgets('pumpFiberApp starts the app side and shows the app', (
+    tester,
+  ) async {
     // Arrange
-    var servicesStarted = false;
-    Future<void> services() async => servicesStarted = true;
-    addTearDown(() => expect(FiberApp.isInitialized.value, isFalse));
+    addTearDown(() => expect(AnalytikaCapture.isRunning.value, isFalse));
 
     // Act
-    await tester.pumpFiberApp(FiberApp(services: services, router: _router));
+    await tester.pumpFiberApp(const FiberApp(router: _router));
 
     // Assert
-    expect(servicesStarted, isFalse);
-    expect(FiberApp.isInitialized.value, isTrue);
+    expect(AnalytikaCapture.isRunning.value, isTrue);
+    expect(NetworkImageCache.isInitialized.value, isTrue);
     expect(find.text('home'), findsOneWidget);
   });
 }

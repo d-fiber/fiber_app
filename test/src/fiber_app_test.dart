@@ -27,9 +27,8 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'dart:async';
-
 import 'package:fiber_app/fiber_app.dart';
+import 'package:fiber_app/src/app_startup.dart';
 import 'package:fiber_app/testing.dart';
 import 'package:flutter/foundation.dart' show SynchronousFuture;
 import 'package:flutter/material.dart' hide runApp;
@@ -42,8 +41,6 @@ AppRouter _router() => AppRouter(
     ViewRoute(path: '/home', view: Text, build: (_) => const Text(_home)),
   ],
 );
-
-Future<void> _noServices() async {}
 
 /// A date whose long form differs in each language the tests use.
 final DateTime _friday = DateTime(2026, 11, 27);
@@ -72,13 +69,11 @@ final class _German {
 }
 
 FiberApp _app({
-  Future<void> Function() services = _noServices,
   AppRouter Function() router = _router,
   NetworkImageCacheOptions imageCache = const NetworkImageCacheOptions(),
   List<CapturePart> capture = CapturePart.values,
   bool enableProviderDebug = true,
 }) => FiberApp(
-  services: services,
   router: router,
   imageCache: imageCache,
   capture: AnalytikaCaptureOptions(parts: capture),
@@ -88,48 +83,20 @@ FiberApp _app({
 /// Runs [app] as `main` does, inside the real time a start awaits, then
 /// draws its first frame.
 Future<void> _run(WidgetTester tester, FiberApp app) async {
-  addTearDown(() => tester.runAsync(FiberApp.dispose));
+  addTearDown(() => tester.runAsync(AppStartup.dispose));
   await tester.runAsync(() => runApp(app));
   await tester.pump();
 }
 
 void main() {
   group('runApp', () {
-    testWidgets('awaits the services before it starts the app side', (
-      tester,
-    ) async {
-      // Arrange
-      final services = Completer<void>();
-      final startedBeforeServices = <bool>[];
-      Future<void> slowServices() {
-        startedBeforeServices.add(FiberApp.isInitialized.value);
-        return services.future;
-      }
-
-      addTearDown(() => tester.runAsync(FiberApp.dispose));
-
-      // Act
-      final running = runApp(_app(services: slowServices));
-      await tester.pump();
-
-      // Assert
-      expect(startedBeforeServices, [false]);
-      expect(FiberApp.isInitialized.value, isFalse);
-      expect(find.byType(FiberApp), findsNothing);
-      services.complete();
-      await tester.runAsync(() => running);
-      await tester.pump();
-      expect(FiberApp.isInitialized.value, isTrue);
-      expect(find.text(_home), findsOneWidget);
-    });
-
     testWidgets('starts the app side before the router of the first frame', (
       tester,
     ) async {
       // Arrange
       final startedBeforeRouter = <bool>[];
       AppRouter router() {
-        startedBeforeRouter.add(FiberApp.isInitialized.value);
+        startedBeforeRouter.add(AnalytikaCapture.isRunning.value);
         return _router();
       }
 
@@ -143,31 +110,13 @@ void main() {
       expect(navigator.observers[1], isA<AnalytikaNavigatorObserver>());
     });
 
-    testWidgets('throws the error of the services and shows nothing', (
-      tester,
-    ) async {
-      // Arrange
-      final error = StateError('The database cannot open.');
-      Future<void> failingServices() async => throw error;
-      addTearDown(() => tester.runAsync(FiberApp.dispose));
-
-      // Act
-      final running = runApp(_app(services: failingServices));
-
-      // Assert
-      await expectLater(running, throwsA(same(error)));
-      await tester.pump();
-      expect(FiberApp.isInitialized.value, isFalse);
-      expect(find.byType(FiberApp), findsNothing);
-    });
-
     testWidgets('throws the error of the start of the app side and stops '
         'what it started', (tester) async {
       // Arrange
       final app = _app(
         imageCache: const NetworkImageCacheOptions(ttl: Duration.zero),
       );
-      addTearDown(() => tester.runAsync(FiberApp.dispose));
+      addTearDown(() => tester.runAsync(AppStartup.dispose));
 
       // Act
       final running = runApp(app);
@@ -184,7 +133,8 @@ void main() {
         ),
       );
       await tester.pump();
-      expect(FiberApp.isInitialized.value, isFalse);
+      expect(AnalytikaCapture.isRunning.value, isFalse);
+      expect(AppRouter.defaultObservers.factories, isEmpty);
       expect(find.byType(FiberApp), findsNothing);
     });
 
@@ -193,7 +143,6 @@ void main() {
       await _run(tester, _app());
 
       // Assert
-      expect(FiberApp.isInitialized.value, isTrue);
       expect(AnalytikaCapture.running.value, CapturePart.every);
     });
 
@@ -286,7 +235,6 @@ void main() {
       tester.platformDispatcher.localeTestValue = const Locale('fr', 'FR');
       addTearDown(tester.platformDispatcher.clearLocaleTestValue);
       const app = FiberApp(
-        services: _noServices,
         router: _router,
         localization: FiberLocalization(delegates: [_GermanDelegate()]),
       );
@@ -366,16 +314,15 @@ void main() {
     });
   });
 
-  group('FiberApp.dispose', () {
+  group('AppStartup.dispose', () {
     testWidgets('undoes what runApp started', (tester) async {
       // Arrange
       await _run(tester, _app());
 
       // Act
-      await tester.runAsync(FiberApp.dispose);
+      await tester.runAsync(AppStartup.dispose);
 
       // Assert
-      expect(FiberApp.isInitialized.value, isFalse);
       expect(AnalytikaCapture.isRunning.value, isFalse);
       expect(AppRouter.defaultObservers.factories, isEmpty);
       expect(ProviderDebug.enabled, isFalse);
@@ -385,42 +332,23 @@ void main() {
     testWidgets('lets runApp start the app again', (tester) async {
       // Arrange
       await _run(tester, _app());
-      await tester.runAsync(FiberApp.dispose);
+      await tester.runAsync(AppStartup.dispose);
 
       // Act
       await _run(tester, _app());
 
       // Assert
-      expect(FiberApp.isInitialized.value, isTrue);
+      expect(AnalytikaCapture.isRunning.value, isTrue);
       expect(AppRouter.defaultObservers.factories, hasLength(2));
     });
 
     testWidgets('does nothing before runApp', (tester) async {
       // Act
-      await tester.runAsync(FiberApp.dispose);
+      await tester.runAsync(AppStartup.dispose);
 
       // Assert
-      expect(FiberApp.isInitialized.value, isFalse);
-    });
-  });
-
-  group('FiberApp.isInitialized', () {
-    testWidgets('emits false, true, then false over one start and dispose', (
-      tester,
-    ) async {
-      // Arrange
-      final values = <bool>[];
-      final subscription = FiberApp.isInitialized.stream.listen(values.add);
-      addTearDown(subscription.cancel);
-      await tester.pump();
-
-      // Act
-      await _run(tester, _app());
-      await tester.runAsync(FiberApp.dispose);
-      await tester.pump();
-
-      // Assert
-      expect(values, [false, true, false]);
+      expect(AnalytikaCapture.isRunning.value, isFalse);
+      expect(NetworkImageCache.isInitialized.value, isFalse);
     });
   });
 
@@ -443,7 +371,6 @@ void main() {
       );
       const debug = FiberDebugOptions(showCheckedModeBanner: false);
       final app = FiberApp(
-        services: _noServices,
         router: () => router,
         identity: identity,
         localization: localization,
@@ -475,7 +402,6 @@ void main() {
       const sections = SectionOptions(seenAfter: Duration(seconds: 2));
       const userId = ScreenParameterName('userId');
       const app = FiberApp(
-        services: _noServices,
         router: _router,
         capture: AnalytikaCaptureOptions(
           rageTaps: rageTaps,

@@ -27,6 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'package:fiber_app/src/app_startup.dart';
 import 'package:fiber_app/src/fiber_app.dart';
 import 'package:fiber_app/src/run_app.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -34,12 +35,17 @@ import 'package:flutter_test/flutter_test.dart';
 /// Starts a `FiberApp` in a widget test, as `runApp` starts it in `main`.
 extension FiberAppTesterExtension on WidgetTester {
   /// Starts the app side of [app] as `runApp` does, then shows [app], and
-  /// undoes the start at the end of the test with `FiberApp.dispose`.
+  /// undoes the start at the end of the test.
   ///
-  /// The services of [app] are not started: a test starts them itself,
-  /// in memory with `FiberServicesTestBed`, or puts fakes in their place
-  /// with `Services.register`. Start them before, so that the tear down
-  /// of the app runs before theirs.
+  /// It is the only way a test starts and stops the app side. At the end
+  /// of the test it stops the capture, removes the observers of the
+  /// routers, turns `ProviderDebug` off again and releases the cache of
+  /// the images, so that the next test starts from nothing.
+  ///
+  /// It does not start the services: a test starts them itself, in memory
+  /// with `FiberServicesTestBed`, or puts fakes in their place with
+  /// `Services.register`. Start them before, so that the tear down of the
+  /// app side runs before theirs, the reverse of the start.
   ///
   /// ```dart
   /// final bed = await tester.runAsync(
@@ -53,7 +59,7 @@ extension FiberAppTesterExtension on WidgetTester {
   /// ```
   Future<void> pumpFiberApp(FiberApp app) async {
     await runAsync(() => startFiberApp(app));
-    addTearDown(() => runAsync(FiberApp.dispose));
+    addTearDown(() => runAsync(AppStartup.dispose));
     await pumpWidget(app);
   }
 }

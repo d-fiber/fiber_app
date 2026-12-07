@@ -1,6 +1,6 @@
 # fiber_app example
 
-A long list and the page of a row, under `FiberWidgetsApp` and nothing else: no Material, no Cupertino. It starts like every Fiber app, with `runApp` and a `FiberApp`, here without services.
+A long list and the page of a row, under `FiberWidgetsApp` and nothing else: no Material, no Cupertino. It starts like every Fiber app, with `runApp` and a `FiberApp`. It has no services, so its `main` starts none before `runApp`.
 
 - The first row tells which system the app behaves like.
 - Scroll the list: it bounces on a Mac or an iPhone, stops at the edge on Windows or Linux, stretches on Android. A computer shows a scrollbar while you scroll.

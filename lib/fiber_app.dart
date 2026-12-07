@@ -45,7 +45,7 @@
 /// declares the routes builders of `navigator`, so that an app that depends
 /// on it gets `lib/gen/app_routes.g.dart` without depending on `navigator`.
 ///
-/// Once `runApp` started the `FiberApp` below, its services first, a view
+/// Once `main` started the services, then the `FiberApp` below, a view
 /// or a provider logs with `logan`, and the capture records the screens
 /// and the taps, with nothing to set up. The app can only write logs and
 /// capture what the user does: reading, sending and clearing the logs, the
@@ -57,9 +57,10 @@
 /// getter and hands the screen what it shows.
 ///
 /// ```dart
-/// Future<void> main() => runApp(
-///   FiberApp(services: FiberServices.initialize, router: router),
-/// );
+/// Future<void> main() async {
+///   await FiberServices.initialize();
+///   await runApp(FiberApp(router: router));
+/// }
 ///
 /// // In a view or a provider.
 /// logan.info(message: 'Cart opened.', tag: AppTags.cart);

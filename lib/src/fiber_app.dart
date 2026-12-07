@@ -28,7 +28,6 @@
 // in legal action.
 
 import 'package:fiber_analytika_capture/analytika_capture.dart';
-import 'package:fiber_app/src/app_startup.dart';
 import 'package:fiber_app/src/fiber_debug_options.dart';
 import 'package:fiber_app/src/widgets_app/fiber_app_identity.dart';
 import 'package:fiber_app/src/widgets_app/fiber_localization.dart';
@@ -38,28 +37,30 @@ import 'package:fiber_navigator/navigator.dart';
 import 'package:fiber_network_image/network_image.dart';
 import 'package:flutter/widgets.dart';
 
-/// A Fiber app: what it starts before its first frame, and the root that
-/// shows it.
+/// A Fiber app: what its app side starts with, and the root that shows it.
 ///
-/// A Fiber app starts in an order that matters: its services first, which
-/// open the database, the logs and the analytics, then the app side, which
-/// makes every router report its screens, then the first frame, whose
-/// screens read the services. Written by hand in each `main`, a swap goes
-/// unnoticed until a log loses its screen. `FiberApp` holds everything the
-/// app starts with, and Fiber's `runApp` starts it in that order.
+/// A Fiber app starts in an order that matters: its services first, in
+/// `main`, which open the database, the logs and the analytics, then the
+/// app side, which makes every router report its screens, then the first
+/// frame, whose screens read the services. `FiberApp` holds everything the
+/// app side starts with, and Fiber's `runApp` starts it, then shows it.
 ///
 /// It builds a [FiberWidgetsApp], the root that behaves like each system,
 /// inside an `AnalytikaRoot` that follows the sections, the scroll and the
 /// errors of each screen, so `main` holds nothing else:
 ///
 /// ```dart
-/// Future<void> main() => runApp(
-///   FiberApp(
-///     services: FiberServices.initialize,
+/// Future<void> main() async {
+///   await FiberServices.initialize();
+///   await runApp(app());
+/// }
+///
+/// FiberApp app() {
+///   return FiberApp(
 ///     router: router,
 ///     identity: FiberAppIdentity(onGenerateTitle: (_) => S.app.title),
-///   ),
-/// );
+///   );
+/// }
 /// ```
 ///
 /// The parameters that work together come in one value each: the
@@ -77,7 +78,6 @@ import 'package:flutter/widgets.dart';
 ///
 /// ```dart
 /// FiberApp(
-///   services: FiberServices.initialize,
 ///   router: router,
 ///   localization: FiberLocalization(
 ///     delegates: GlobalMaterialLocalizations.delegates,
@@ -88,23 +88,6 @@ import 'package:flutter/widgets.dart';
 /// );
 /// ```
 final class FiberApp extends StatefulWidget {
-  /// Whether `runApp` started the app side and [dispose] was not called
-  /// since, now and as it changes. A start that failed leaves it `false`.
-  ///
-  /// ```dart
-  /// FiberApp.isInitialized.value;               // false
-  /// await runApp(app);
-  /// FiberApp.isInitialized.value;               // true
-  /// FiberApp.isInitialized.stream.listen(show); // true, then false
-  /// ```
-  static final Observable<bool> isInitialized = AppStartup.isStarted;
-
-  /// Starts the services, before anything of the app: the generated
-  /// `FiberServices.initialize`.
-  ///
-  /// `runApp` awaits it first, and the app side reads what it opens.
-  final Future<void> Function() services;
-
   /// Creates the router of the app, the generated `router` function or a
   /// function that calls it with a redirect.
   ///
@@ -144,11 +127,9 @@ final class FiberApp extends StatefulWidget {
   /// the `AnalytikaRoot` above the pages follows: every part by default.
   final AnalytikaCaptureOptions capture;
 
-  /// The app whose services start with [services] and whose pages come
-  /// from [router].
+  /// The app whose pages come from [router].
   const FiberApp({
     super.key,
-    required this.services,
     required this.router,
     this.identity = const FiberAppIdentity(),
     this.localization = const FiberLocalization(),
@@ -159,20 +140,6 @@ final class FiberApp extends StatefulWidget {
     this.imageCache = const NetworkImageCacheOptions(),
     this.capture = const AnalytikaCaptureOptions(),
   });
-
-  /// Undoes what `runApp` started, before `FiberServices.dispose()` at the
-  /// end of a test or of the app.
-  ///
-  /// It stops the capture of the analytics, stops giving the observers of
-  /// the logs and the analytics to new routers, disables `ProviderDebug`
-  /// when `runApp` enabled it, and releases the cache of the images, which
-  /// lets `FiberServices.dispose()` close the database. The language of
-  /// `Format` stays. Does nothing before `runApp`.
-  ///
-  /// ```dart
-  /// addTearDown(FiberApp.dispose);
-  /// ```
-  static Future<void> dispose() => AppStartup.dispose();
 
   @override
   State<FiberApp> createState() => _FiberAppState();

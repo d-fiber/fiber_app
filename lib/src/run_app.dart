@@ -33,38 +33,48 @@ import 'package:flutter/widgets.dart' as flutter show runApp;
 import 'package:flutter/widgets.dart' show WidgetsFlutterBinding;
 import 'package:meta/meta.dart' show internal;
 
-/// Starts [app] in the order a Fiber app needs: its services, then the app
-/// side, then its first frame.
+/// Starts the app side of [app], then shows it.
 ///
-/// It awaits `app.services`, the generated `FiberServices.initialize`, which
-/// opens the database, the logs and the analytics. It then points `Format`
-/// and `Currency` to the locale of the device, starts the capture of the
-/// analytics with the options of [app], makes every router report its
-/// screens to the logs and the analytics, starts the cache of the images,
-/// and enables `ProviderDebug` in a debug build. Only then does it show
-/// [app], whose router is created on its first build.
+/// The services start first, in `main`: `FiberServices.initialize`, which
+/// the build of the services package generates, makes sure the binding of
+/// Flutter exists, since the plugins of the services need it, then opens
+/// the database, the logs and the analytics. `main` awaits it, then hands
+/// [app] to `runApp`:
+///
+/// ```dart
+/// Future<void> main() async {
+///   await FiberServices.initialize();
+///   await runApp(app());
+/// }
+/// ```
+///
+/// `runApp` then points `Format` and `Currency` to the locale of the
+/// device, starts the capture of the analytics with the options of [app],
+/// makes every router report its screens to the logs and the analytics,
+/// starts the cache of the images, and enables `ProviderDebug` in a debug
+/// build. Only then does it show [app], whose router is created on its
+/// first build.
+///
+/// Keep the services first: the first screen reads them, and the getters
+/// of `Services` throw until they are started. Started late, nothing is
+/// lost on the app side: what the capture records and the logs write waits
+/// in memory until they open, and an image asked first opens the database
+/// itself, the same file the services open later.
 ///
 /// `main` returns the future, so that an error of the start reaches the
 /// error handlers of the platform, and the console in a debug build: the
 /// app is not shown, and the parts of the app side already started are
 /// stopped again.
 ///
-/// ```dart
-/// Future<void> main() => runApp(
-///   FiberApp(services: FiberServices.initialize, router: router),
-/// );
-/// ```
-///
 /// A test does not call it: `tester.pumpFiberApp` of `testing.dart` starts
 /// the app side on services the test started itself.
 Future<void> runApp(FiberApp app) async {
   WidgetsFlutterBinding.ensureInitialized();
-  await app.services();
   await startFiberApp(app);
   flutter.runApp(app);
 }
 
-/// Starts the app side of [app], without its services, as [runApp] does.
+/// Starts the app side of [app], as [runApp] does.
 @internal
 Future<void> startFiberApp(FiberApp app) => AppStartup.start(
   enableProviderDebug: app.debug.enableProviderDebug,

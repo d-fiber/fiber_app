@@ -32,27 +32,23 @@ import 'package:fiber_format/format.dart';
 import 'package:fiber_logan/logan.dart' show LoganNavigatorObserver;
 import 'package:fiber_navigator/navigator.dart';
 import 'package:fiber_network_image/network_image.dart';
-import 'package:fiber_observable/observable.dart';
 import 'package:fiber_provider/provider.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
 /// The start of the app side, which `runApp` runs with the options of a
-/// `FiberApp`, and its undoing, which `FiberApp.dispose` runs.
+/// `FiberApp`, and its undoing, which `tester.pumpFiberApp` runs at the
+/// end of a test.
 ///
-/// It stands apart from the widget so that `runApp`, the widget and the
-/// test kit share one state without importing each other.
+/// It stands apart from the widget so that `runApp` and the test kit
+/// share one state without importing each other.
 @internal
 // The app starts once, from main, so its members are static.
 // ignore: avoid_classes_with_only_static_members
 abstract final class AppStartup {
   static Future<void>? _starting;
-  static final ObservableBoolean _isStarted = ObservableBoolean();
+  static bool _isStarted = false;
   static bool _enabledProviderDebug = false;
-
-  /// Whether [start] completed and [dispose] was not called since, now and
-  /// as it changes; a failed [start] leaves it `false`.
-  static final Observable<bool> isStarted = _isStarted.asObservable();
 
   /// Makes the app ready for its first frame.
   ///
@@ -97,14 +93,14 @@ abstract final class AppStartup {
     final starting = _starting;
     if (starting == null) return;
     _starting = null;
-    if (!_isStarted.value) {
+    if (!_isStarted) {
       try {
         await starting;
       } on Object {
         return;
       }
     }
-    _isStarted.setFalse();
+    _isStarted = false;
     AnalytikaCapture.stop();
     AppRouter.defaultObservers
       ..remove(LoganNavigatorObserver.new)
@@ -131,7 +127,7 @@ abstract final class AppStartup {
       ProviderDebug.enable();
       _enabledProviderDebug = true;
     }
-    _isStarted.setTrue();
+    _isStarted = true;
   }
 
   /// Points `Format` and `Currency` to the locale of the device.

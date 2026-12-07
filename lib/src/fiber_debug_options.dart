@@ -39,7 +39,6 @@ import 'package:flutter/foundation.dart';
 ///
 /// ```dart
 /// FiberApp(
-///   services: FiberServices.initialize,
 ///   router: router,
 ///   debug: const FiberDebugOptions(showCheckedModeBanner: false),
 /// );
