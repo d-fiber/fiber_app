@@ -485,7 +485,7 @@ This is the only case where the app names the plugin.
 
 ## DevTools
 
-The provider tab of DevTools ([provider_devtools](../../packages/devtools/provider/README.md)) is built into `fiber_app`, in `extension/devtools`, and DevTools names it after the package, `fiber_app`. DevTools looks for extensions in the packages of the app, so the tab is offered as soon as the app runs in debug mode. Say yes once, or write `devtools_options.yaml` next to your pubspec:
+The provider tab of DevTools ([provider_devtools](devtools/README.md)) is built into `fiber_app`, in `extension/devtools`, and DevTools names it after the package, `fiber_app`. DevTools looks for extensions in the packages of the app, so the tab is offered as soon as the app runs in debug mode. Say yes once, or write `devtools_options.yaml` next to your pubspec:
 
 ```yaml
 extensions:

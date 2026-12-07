@@ -1,0 +1,32 @@
+name: fiber_provider_devtools
+description: >-
+  The Flutter web app of the provider DevTools extension: rebuild
+  timeline, builders/notifiers tables, notifier/builder graph and debug
+  controls. Built into fiber/app/extension/devtools/build.
+publish_to: 'none'
+version: 1.0.0
+
+environment:
+  sdk: ">=3.11.0 <4.0.0"
+  flutter: ">=3.41.0"
+
+dependencies:
+  devtools_app_shared: ^0.5.1
+  devtools_extensions: ^0.5.1
+  fiber_parity:
+    path: ../../../packages/core/parity
+  flutter:
+    sdk: flutter
+  vm_service: ^15.4.0
+
+dev_dependencies:
+  fiber_app:
+    path: ..
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/recorded/

@@ -1,0 +1,754 @@
+{
+  "stats": {
+    "enabled": true,
+    "consumers": [
+      {
+        "id": 1,
+        "label": "cart",
+        "widgetType": "ProviderBuilder<CartVM>",
+        "location": "contract_test.dart:115:13",
+        "notifierId": 1,
+        "hasSelect": true,
+        "mounted": true,
+        "builds": 3,
+        "skippedNotifies": 1,
+        "rebuildReasons": {
+          "firstBuild": 1,
+          "selectChanged": 2
+        },
+        "lastRebuild": {
+          "consumerId": 1,
+          "label": "cart",
+          "reason": "selectChanged",
+          "changes": [
+            "select[1] true → false"
+          ],
+          "totalChanges": 1,
+          "origin": "CartVM.toggle (contract_test.dart:76:5)",
+          "notifies": 1,
+          "detail": null,
+          "message": "select[1] true → false, after CartVM.toggle (contract_test.dart:76:5)",
+          "notifierId": 1,
+          "timestamp": 1795726240727366
+        },
+        "selectEvaluations": 3,
+        "selectChanges": 2,
+        "sameTextChanges": 0,
+        "recordChanges": 0,
+        "hints": []
+      },
+      {
+        "id": 2,
+        "label": "title",
+        "widgetType": "ProviderBuilder<CartVM>",
+        "location": "contract_test.dart:120:13",
+        "notifierId": 1,
+        "hasSelect": true,
+        "mounted": true,
+        "builds": 2,
+        "skippedNotifies": 2,
+        "rebuildReasons": {
+          "firstBuild": 1,
+          "selectChanged": 1
+        },
+        "lastRebuild": {
+          "consumerId": 2,
+          "label": "title",
+          "reason": "selectChanged",
+          "changes": [
+            "select 'cart' → 'groceries'"
+          ],
+          "totalChanges": 1,
+          "origin": "CartVM.rename (contract_test.dart:81:5)",
+          "notifies": 1,
+          "detail": null,
+          "message": "select 'cart' → 'groceries', after CartVM.rename (contract_test.dart:81:5)",
+          "notifierId": 1,
+          "timestamp": 1795726240723330
+        },
+        "selectEvaluations": 3,
+        "selectChanges": 1,
+        "sameTextChanges": 0,
+        "recordChanges": 0,
+        "hints": []
+      },
+      {
+        "id": 3,
+        "label": "everything",
+        "widgetType": "ProviderBuilder<CartVM>",
+        "location": "contract_test.dart:125:13",
+        "notifierId": 1,
+        "hasSelect": false,
+        "mounted": true,
+        "builds": 4,
+        "skippedNotifies": 0,
+        "rebuildReasons": {
+          "firstBuild": 1,
+          "noSelect": 3
+        },
+        "lastRebuild": {
+          "consumerId": 3,
+          "label": "everything",
+          "reason": "noSelect",
+          "changes": [],
+          "totalChanges": 0,
+          "origin": "CartVM.toggle (contract_test.dart:76:5)",
+          "notifies": 1,
+          "detail": null,
+          "message": "notified (no select), after CartVM.toggle (contract_test.dart:76:5)",
+          "notifierId": 1,
+          "timestamp": 1795726240727526
+        },
+        "selectEvaluations": 0,
+        "selectChanges": 0,
+        "sameTextChanges": 0,
+        "recordChanges": 0,
+        "hints": []
+      },
+      {
+        "id": 4,
+        "label": "fresh",
+        "widgetType": "ProviderBuilder<CartVM>",
+        "location": "contract_test.dart:129:13",
+        "notifierId": 1,
+        "hasSelect": true,
+        "mounted": true,
+        "builds": 4,
+        "skippedNotifies": 0,
+        "rebuildReasons": {
+          "firstBuild": 1,
+          "selectChanged": 3
+        },
+        "lastRebuild": {
+          "consumerId": 4,
+          "label": "fresh",
+          "reason": "selectChanged",
+          "changes": [
+            "select CartSize(3) → CartSize(3) (same text, not ==)"
+          ],
+          "totalChanges": 1,
+          "origin": "CartVM.toggle (contract_test.dart:76:5)",
+          "notifies": 1,
+          "detail": null,
+          "message": "select CartSize(3) → CartSize(3) (same text, not ==), after CartVM.toggle (contract_test.dart:76:5)",
+          "notifierId": 1,
+          "timestamp": 1795726240727623
+        },
+        "selectEvaluations": 3,
+        "selectChanges": 3,
+        "sameTextChanges": 3,
+        "recordChanges": 0,
+        "hints": [
+          "select changed 3 times while printing the same value (select CartSize(3) → CartSize(3) (same text, not ==)): it likely returns an object without == (or a new instance on each call). Select its fields instead."
+        ]
+      },
+      {
+        "id": 5,
+        "label": "tens",
+        "widgetType": "ProviderBuilder<CounterVM>",
+        "location": "contract_test.dart:134:13",
+        "notifierId": 2,
+        "hasSelect": true,
+        "mounted": true,
+        "builds": 2,
+        "skippedNotifies": 11,
+        "rebuildReasons": {
+          "firstBuild": 1,
+          "selectChanged": 1
+        },
+        "lastRebuild": {
+          "consumerId": 5,
+          "label": "tens",
+          "reason": "selectChanged",
+          "changes": [
+            "select 0 → 1"
+          ],
+          "totalChanges": 1,
+          "origin": "CounterVM.increment (contract_test.dart:103:5)",
+          "notifies": 1,
+          "detail": null,
+          "message": "select 0 → 1, after CounterVM.increment (contract_test.dart:103:5)",
+          "notifierId": 2,
+          "timestamp": 1795726240726177
+        },
+        "selectEvaluations": 12,
+        "selectChanges": 1,
+        "sameTextChanges": 0,
+        "recordChanges": 0,
+        "hints": []
+      }
+    ],
+    "notifiers": [
+      {
+        "id": 1,
+        "type": "CartVM",
+        "notifies": 3,
+        "uselessNotifies": 0,
+        "consumers": 4,
+        "uselessSites": []
+      },
+      {
+        "id": 2,
+        "type": "CounterVM",
+        "notifies": 12,
+        "uselessNotifies": 11,
+        "consumers": 1,
+        "uselessSites": [
+          {
+            "origin": "CounterVM.increment (contract_test.dart:103:5)",
+            "count": 11,
+            "stack": [
+              "CounterVM.increment (contract_test.dart:103:5)",
+              "main.<anonymous closure>.step (contract_test.dart:231:13)",
+              "main.<anonymous closure> (contract_test.dart:238:13)",
+              "testWidgets.<anonymous closure>.<anonymous closure> (widget_tester.dart:192:15)",
+              "TestWidgetsFlutterBinding._runTestBody (binding.dart:1953:5)"
+            ]
+          }
+        ]
+      }
+    ],
+    "hints": [
+      "fresh: select changed 3 times while printing the same value (select CartSize(3) → CartSize(3) (same text, not ==)): it likely returns an object without == (or a new instance on each call). Select its fields instead."
+    ]
+  },
+  "overlay": {
+    "enabled": true,
+    "entries": [
+      {
+        "id": 1,
+        "kind": "builder",
+        "label": "cart",
+        "count": 3,
+        "rate": 3.0,
+        "color": "#ff43a047",
+        "heatColor": "#eb9f5516",
+        "lastReason": "selectChanged",
+        "lastRebuild": {
+          "consumerId": 1,
+          "label": "cart",
+          "reason": "selectChanged",
+          "changes": [
+            "select[1] true → false"
+          ],
+          "totalChanges": 1,
+          "origin": "CartVM.toggle (contract_test.dart:76:5)",
+          "notifies": 1,
+          "detail": null,
+          "message": "select[1] true → false, after CartVM.toggle (contract_test.dart:76:5)",
+          "notifierId": 1,
+          "timestamp": 1795726240727366
+        },
+        "rect": {
+          "left": 0.0,
+          "top": 0.0,
+          "width": 800.0,
+          "height": 96.0
+        }
+      },
+      {
+        "id": 2,
+        "kind": "builder",
+        "label": "title",
+        "count": 2,
+        "rate": 2.0,
+        "color": "#ff43a047",
+        "heatColor": "#e9764922",
+        "lastReason": "selectChanged",
+        "lastRebuild": {
+          "consumerId": 2,
+          "label": "title",
+          "reason": "selectChanged",
+          "changes": [
+            "select 'cart' → 'groceries'"
+          ],
+          "totalChanges": 1,
+          "origin": "CartVM.rename (contract_test.dart:81:5)",
+          "notifies": 1,
+          "detail": null,
+          "message": "select 'cart' → 'groceries', after CartVM.rename (contract_test.dart:81:5)",
+          "notifierId": 1,
+          "timestamp": 1795726240723330
+        },
+        "rect": {
+          "left": 184.0,
+          "top": 96.0,
+          "width": 432.0,
+          "height": 48.0
+        }
+      },
+      {
+        "id": 3,
+        "kind": "builder",
+        "label": "everything",
+        "count": 4,
+        "rate": 4.0,
+        "color": "#fffb8c00",
+        "heatColor": "#ecc7600b",
+        "lastReason": "noSelect",
+        "lastRebuild": {
+          "consumerId": 3,
+          "label": "everything",
+          "reason": "noSelect",
+          "changes": [],
+          "totalChanges": 0,
+          "origin": "CartVM.toggle (contract_test.dart:76:5)",
+          "notifies": 1,
+          "detail": null,
+          "message": "notified (no select), after CartVM.toggle (contract_test.dart:76:5)",
+          "notifierId": 1,
+          "timestamp": 1795726240727526
+        },
+        "rect": {
+          "left": 0.0,
+          "top": 144.0,
+          "width": 800.0,
+          "height": 96.0
+        }
+      },
+      {
+        "id": 4,
+        "kind": "builder",
+        "label": "fresh",
+        "count": 4,
+        "rate": 4.0,
+        "color": "#ff43a047",
+        "heatColor": "#ecc7600b",
+        "lastReason": "selectChanged",
+        "lastRebuild": {
+          "consumerId": 4,
+          "label": "fresh",
+          "reason": "selectChanged",
+          "changes": [
+            "select CartSize(3) → CartSize(3) (same text, not ==)"
+          ],
+          "totalChanges": 1,
+          "origin": "CartVM.toggle (contract_test.dart:76:5)",
+          "notifies": 1,
+          "detail": null,
+          "message": "select CartSize(3) → CartSize(3) (same text, not ==), after CartVM.toggle (contract_test.dart:76:5)",
+          "notifierId": 1,
+          "timestamp": 1795726240727623
+        },
+        "rect": {
+          "left": 184.0,
+          "top": 240.0,
+          "width": 432.0,
+          "height": 48.0
+        }
+      },
+      {
+        "id": 5,
+        "kind": "builder",
+        "label": "tens",
+        "count": 2,
+        "rate": 2.0,
+        "color": "#ff43a047",
+        "heatColor": "#e9764922",
+        "lastReason": "selectChanged",
+        "lastRebuild": {
+          "consumerId": 5,
+          "label": "tens",
+          "reason": "selectChanged",
+          "changes": [
+            "select 0 → 1"
+          ],
+          "totalChanges": 1,
+          "origin": "CounterVM.increment (contract_test.dart:103:5)",
+          "notifies": 1,
+          "detail": null,
+          "message": "select 0 → 1, after CounterVM.increment (contract_test.dart:103:5)",
+          "notifierId": 2,
+          "timestamp": 1795726240726177
+        },
+        "rect": {
+          "left": 376.0,
+          "top": 288.0,
+          "width": 48.0,
+          "height": 48.0
+        }
+      }
+    ]
+  },
+  "events": [
+    {
+      "kind": "provider:rebuild",
+      "offsetMs": 0,
+      "data": {
+        "consumerId": 1,
+        "label": "cart",
+        "reason": "firstBuild",
+        "changes": [],
+        "totalChanges": 0,
+        "origin": null,
+        "notifies": 0,
+        "detail": null,
+        "message": "first build",
+        "notifierId": 1,
+        "timestamp": 1795726240696841
+      }
+    },
+    {
+      "kind": "provider:rebuild",
+      "offsetMs": 0,
+      "data": {
+        "consumerId": 2,
+        "label": "title",
+        "reason": "firstBuild",
+        "changes": [],
+        "totalChanges": 0,
+        "origin": null,
+        "notifies": 0,
+        "detail": null,
+        "message": "first build",
+        "notifierId": 1,
+        "timestamp": 1795726240698794
+      }
+    },
+    {
+      "kind": "provider:rebuild",
+      "offsetMs": 0,
+      "data": {
+        "consumerId": 3,
+        "label": "everything",
+        "reason": "firstBuild",
+        "changes": [],
+        "totalChanges": 0,
+        "origin": null,
+        "notifies": 0,
+        "detail": null,
+        "message": "first build",
+        "notifierId": 1,
+        "timestamp": 1795726240699043
+      }
+    },
+    {
+      "kind": "provider:rebuild",
+      "offsetMs": 0,
+      "data": {
+        "consumerId": 4,
+        "label": "fresh",
+        "reason": "firstBuild",
+        "changes": [],
+        "totalChanges": 0,
+        "origin": null,
+        "notifies": 0,
+        "detail": null,
+        "message": "first build",
+        "notifierId": 1,
+        "timestamp": 1795726240699243
+      }
+    },
+    {
+      "kind": "provider:rebuild",
+      "offsetMs": 0,
+      "data": {
+        "consumerId": 5,
+        "label": "tens",
+        "reason": "firstBuild",
+        "changes": [],
+        "totalChanges": 0,
+        "origin": null,
+        "notifies": 0,
+        "detail": null,
+        "message": "first build",
+        "notifierId": 2,
+        "timestamp": 1795726240699440
+      }
+    },
+    {
+      "kind": "provider:rebuild",
+      "offsetMs": 400,
+      "data": {
+        "consumerId": 1,
+        "label": "cart",
+        "reason": "selectChanged",
+        "changes": [
+          "select[1] false → true"
+        ],
+        "totalChanges": 1,
+        "origin": "CartVM.toggle (contract_test.dart:76:5)",
+        "notifies": 1,
+        "detail": null,
+        "message": "select[1] false → true, after CartVM.toggle (contract_test.dart:76:5)",
+        "notifierId": 1,
+        "timestamp": 1795726240719521
+      }
+    },
+    {
+      "kind": "provider:rebuild",
+      "offsetMs": 400,
+      "data": {
+        "consumerId": 3,
+        "label": "everything",
+        "reason": "noSelect",
+        "changes": [],
+        "totalChanges": 0,
+        "origin": "CartVM.toggle (contract_test.dart:76:5)",
+        "notifies": 1,
+        "detail": null,
+        "message": "notified (no select), after CartVM.toggle (contract_test.dart:76:5)",
+        "notifierId": 1,
+        "timestamp": 1795726240721118
+      }
+    },
+    {
+      "kind": "provider:rebuild",
+      "offsetMs": 400,
+      "data": {
+        "consumerId": 4,
+        "label": "fresh",
+        "reason": "selectChanged",
+        "changes": [
+          "select CartSize(3) → CartSize(3) (same text, not ==)"
+        ],
+        "totalChanges": 1,
+        "origin": "CartVM.toggle (contract_test.dart:76:5)",
+        "notifies": 1,
+        "detail": null,
+        "message": "select CartSize(3) → CartSize(3) (same text, not ==), after CartVM.toggle (contract_test.dart:76:5)",
+        "notifierId": 1,
+        "timestamp": 1795726240721328
+      }
+    },
+    {
+      "kind": "provider:rebuild",
+      "offsetMs": 800,
+      "data": {
+        "consumerId": 2,
+        "label": "title",
+        "reason": "selectChanged",
+        "changes": [
+          "select 'cart' → 'groceries'"
+        ],
+        "totalChanges": 1,
+        "origin": "CartVM.rename (contract_test.dart:81:5)",
+        "notifies": 1,
+        "detail": null,
+        "message": "select 'cart' → 'groceries', after CartVM.rename (contract_test.dart:81:5)",
+        "notifierId": 1,
+        "timestamp": 1795726240723330
+      }
+    },
+    {
+      "kind": "provider:rebuild",
+      "offsetMs": 800,
+      "data": {
+        "consumerId": 3,
+        "label": "everything",
+        "reason": "noSelect",
+        "changes": [],
+        "totalChanges": 0,
+        "origin": "CartVM.rename (contract_test.dart:81:5)",
+        "notifies": 1,
+        "detail": null,
+        "message": "notified (no select), after CartVM.rename (contract_test.dart:81:5)",
+        "notifierId": 1,
+        "timestamp": 1795726240723472
+      }
+    },
+    {
+      "kind": "provider:rebuild",
+      "offsetMs": 800,
+      "data": {
+        "consumerId": 4,
+        "label": "fresh",
+        "reason": "selectChanged",
+        "changes": [
+          "select CartSize(3) → CartSize(3) (same text, not ==)"
+        ],
+        "totalChanges": 1,
+        "origin": "CartVM.rename (contract_test.dart:81:5)",
+        "notifies": 1,
+        "detail": null,
+        "message": "select CartSize(3) → CartSize(3) (same text, not ==), after CartVM.rename (contract_test.dart:81:5)",
+        "notifierId": 1,
+        "timestamp": 1795726240723568
+      }
+    },
+    {
+      "kind": "provider:useless_notify",
+      "offsetMs": 1200,
+      "data": {
+        "notifierId": 2,
+        "notifierType": "CounterVM",
+        "origin": "CounterVM.increment (contract_test.dart:103:5)",
+        "count": 1
+      }
+    },
+    {
+      "kind": "provider:useless_notify",
+      "offsetMs": 1600,
+      "data": {
+        "notifierId": 2,
+        "notifierType": "CounterVM",
+        "origin": "CounterVM.increment (contract_test.dart:103:5)",
+        "count": 2
+      }
+    },
+    {
+      "kind": "provider:useless_notify",
+      "offsetMs": 2000,
+      "data": {
+        "notifierId": 2,
+        "notifierType": "CounterVM",
+        "origin": "CounterVM.increment (contract_test.dart:103:5)",
+        "count": 3
+      }
+    },
+    {
+      "kind": "provider:useless_notify",
+      "offsetMs": 2400,
+      "data": {
+        "notifierId": 2,
+        "notifierType": "CounterVM",
+        "origin": "CounterVM.increment (contract_test.dart:103:5)",
+        "count": 4
+      }
+    },
+    {
+      "kind": "provider:useless_notify",
+      "offsetMs": 2800,
+      "data": {
+        "notifierId": 2,
+        "notifierType": "CounterVM",
+        "origin": "CounterVM.increment (contract_test.dart:103:5)",
+        "count": 5
+      }
+    },
+    {
+      "kind": "provider:useless_notify",
+      "offsetMs": 3200,
+      "data": {
+        "notifierId": 2,
+        "notifierType": "CounterVM",
+        "origin": "CounterVM.increment (contract_test.dart:103:5)",
+        "count": 6
+      }
+    },
+    {
+      "kind": "provider:useless_notify",
+      "offsetMs": 3600,
+      "data": {
+        "notifierId": 2,
+        "notifierType": "CounterVM",
+        "origin": "CounterVM.increment (contract_test.dart:103:5)",
+        "count": 7
+      }
+    },
+    {
+      "kind": "provider:useless_notify",
+      "offsetMs": 4000,
+      "data": {
+        "notifierId": 2,
+        "notifierType": "CounterVM",
+        "origin": "CounterVM.increment (contract_test.dart:103:5)",
+        "count": 8
+      }
+    },
+    {
+      "kind": "provider:useless_notify",
+      "offsetMs": 4400,
+      "data": {
+        "notifierId": 2,
+        "notifierType": "CounterVM",
+        "origin": "CounterVM.increment (contract_test.dart:103:5)",
+        "count": 9
+      }
+    },
+    {
+      "kind": "provider:rebuild",
+      "offsetMs": 4800,
+      "data": {
+        "consumerId": 5,
+        "label": "tens",
+        "reason": "selectChanged",
+        "changes": [
+          "select 0 → 1"
+        ],
+        "totalChanges": 1,
+        "origin": "CounterVM.increment (contract_test.dart:103:5)",
+        "notifies": 1,
+        "detail": null,
+        "message": "select 0 → 1, after CounterVM.increment (contract_test.dart:103:5)",
+        "notifierId": 2,
+        "timestamp": 1795726240726177
+      }
+    },
+    {
+      "kind": "provider:useless_notify",
+      "offsetMs": 5200,
+      "data": {
+        "notifierId": 2,
+        "notifierType": "CounterVM",
+        "origin": "CounterVM.increment (contract_test.dart:103:5)",
+        "count": 10
+      }
+    },
+    {
+      "kind": "provider:useless_notify",
+      "offsetMs": 5600,
+      "data": {
+        "notifierId": 2,
+        "notifierType": "CounterVM",
+        "origin": "CounterVM.increment (contract_test.dart:103:5)",
+        "count": 11
+      }
+    },
+    {
+      "kind": "provider:rebuild",
+      "offsetMs": 6000,
+      "data": {
+        "consumerId": 1,
+        "label": "cart",
+        "reason": "selectChanged",
+        "changes": [
+          "select[1] true → false"
+        ],
+        "totalChanges": 1,
+        "origin": "CartVM.toggle (contract_test.dart:76:5)",
+        "notifies": 1,
+        "detail": null,
+        "message": "select[1] true → false, after CartVM.toggle (contract_test.dart:76:5)",
+        "notifierId": 1,
+        "timestamp": 1795726240727366
+      }
+    },
+    {
+      "kind": "provider:rebuild",
+      "offsetMs": 6000,
+      "data": {
+        "consumerId": 3,
+        "label": "everything",
+        "reason": "noSelect",
+        "changes": [],
+        "totalChanges": 0,
+        "origin": "CartVM.toggle (contract_test.dart:76:5)",
+        "notifies": 1,
+        "detail": null,
+        "message": "notified (no select), after CartVM.toggle (contract_test.dart:76:5)",
+        "notifierId": 1,
+        "timestamp": 1795726240727526
+      }
+    },
+    {
+      "kind": "provider:rebuild",
+      "offsetMs": 6000,
+      "data": {
+        "consumerId": 4,
+        "label": "fresh",
+        "reason": "selectChanged",
+        "changes": [
+          "select CartSize(3) → CartSize(3) (same text, not ==)"
+        ],
+        "totalChanges": 1,
+        "origin": "CartVM.toggle (contract_test.dart:76:5)",
+        "notifies": 1,
+        "detail": null,
+        "message": "select CartSize(3) → CartSize(3) (same text, not ==), after CartVM.toggle (contract_test.dart:76:5)",
+        "notifierId": 1,
+        "timestamp": 1795726240727623
+      }
+    }
+  ]
+}
