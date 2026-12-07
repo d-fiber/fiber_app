@@ -40,9 +40,10 @@
 /// equality of the state and the models), `network_image` (the images
 /// of URLs, kept with their blurhash), and the typed assets of
 /// `lib/gen/assets.g.dart` (`GenAssetImage`, `GenAssetSvg` and the files
-/// whose `get()` decodes them). This package also
-/// declares the routes builders of `navigator`, so that an app that depends
-/// on it gets `lib/gen/app_routes.g.dart` without depending on `navigator`.
+/// whose `get()` decodes them). This package also declares the builders of
+/// the routes, `fiber_app|views` and `fiber_app|routes`, so that an app
+/// that depends on it gets `lib/gen/app_routes.g.dart` with nothing to set
+/// up.
 ///
 /// Once `main` started the services, then the `FiberApp` below, a view
 /// or a provider logs with `logan`, and the capture records the screens
@@ -96,7 +97,38 @@ export 'package:fiber_app/src/analytika/widgets/tracked_form.dart'
     show TrackedForm;
 export 'package:fiber_app/src/analytika/widgets/tracked_tabs.dart';
 export 'package:fiber_app/src/app/fiber_app.dart';
+export 'package:fiber_app/src/assets/types/bytes/gen_asset_audio.dart';
+export 'package:fiber_app/src/assets/types/bytes/gen_asset_binary.dart';
+export 'package:fiber_app/src/assets/types/errors/gen_asset_error_code.dart';
+export 'package:fiber_app/src/assets/types/errors/gen_asset_exception.dart';
+export 'package:fiber_app/src/assets/types/file/gen_asset_content.dart';
+export 'package:fiber_app/src/assets/types/file/gen_asset_csv_delimiter.dart';
+export 'package:fiber_app/src/assets/types/file/gen_asset_file.dart';
+export 'package:fiber_app/src/assets/types/font/gen_asset_font.dart';
+export 'package:fiber_app/src/assets/types/image/gen_asset_image.dart';
+export 'package:fiber_app/src/assets/types/lottie/gen_asset_lottie.dart';
+export 'package:fiber_app/src/assets/types/model/gen_asset_model_file.dart';
+export 'package:fiber_app/src/assets/types/shader/gen_asset_shader.dart';
+export 'package:fiber_app/src/assets/types/svg/gen_asset_svg.dart';
 export 'package:fiber_app/src/flutter/flutter_surface.dart';
+export 'package:fiber_app/src/navigator/navigator_view.dart';
+export 'package:fiber_app/src/navigator/runtime/locations/route_folder.dart';
+export 'package:fiber_app/src/navigator/runtime/locations/route_state.dart';
+export 'package:fiber_app/src/navigator/runtime/locations/route_value_encoding.dart';
+export 'package:fiber_app/src/navigator/runtime/locations/route_value_parsing.dart';
+export 'package:fiber_app/src/navigator/runtime/matching/route_pattern.dart';
+export 'package:fiber_app/src/navigator/runtime/navigation/opening/route_mode.dart';
+export 'package:fiber_app/src/navigator/runtime/navigation/opening/route_navigation.dart';
+export 'package:fiber_app/src/navigator/runtime/navigation/resolution/route_redirector.dart'
+    show RouteRedirect;
+export 'package:fiber_app/src/navigator/runtime/navigation/stack/route_entry.dart';
+export 'package:fiber_app/src/navigator/runtime/navigation/stack/route_stack.dart';
+export 'package:fiber_app/src/navigator/runtime/router/app_router.dart';
+export 'package:fiber_app/src/navigator/runtime/router/app_router_error.dart';
+export 'package:fiber_app/src/navigator/runtime/router/navigator_observer_registry.dart';
+export 'package:fiber_app/src/navigator/runtime/routes/not_found_view.dart';
+export 'package:fiber_app/src/navigator/runtime/routes/view_route.dart';
+export 'package:fiber_app/src/navigator/runtime/transitions/navigator_transition.dart';
 export 'package:fiber_app/src/platform/fiber_platform.dart';
 export 'package:fiber_app/src/platform/fiber_platform_scope.dart';
 export 'package:fiber_app/src/provider/consumer/provider_builder.dart';
@@ -136,10 +168,8 @@ export 'package:fiber_app/src/provider/select/versioned.dart';
 export 'package:fiber_app/src/widgets_app/fiber_localization.dart';
 export 'package:fiber_app/src/widgets_app/fiber_scroll_behavior.dart';
 export 'package:fiber_app/src/widgets_app/fiber_widgets_app.dart';
-export 'package:fiber_assets/asset_types.dart';
 export 'package:fiber_format/format.dart';
 export 'package:fiber_logan/write.dart';
-export 'package:fiber_navigator/navigator.dart';
 export 'package:fiber_network_image/network_image.dart';
 export 'package:fiber_observable/observable.dart';
 export 'package:fiber_parity/parity.dart';

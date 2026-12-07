@@ -2,7 +2,7 @@ include: ../../../analysis_options.yaml
 
 plugins:
   fiber_app_lints:
-    path: ../../../packages/lints/app
+    path: ../lints
 
 linter:
   rules:

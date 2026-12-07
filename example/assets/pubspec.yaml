@@ -1,0 +1,30 @@
+name: assets_example
+description: Shows the typed assets fiber_app generates on a single screen.
+publish_to: none
+
+environment:
+  sdk: ">=3.13.0 <4.0.0"
+
+dependencies:
+  fiber_app:
+    path: ../..
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_svg: ^2.5.1
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  assets:
+    - assets/data/
+    - assets/images/
+    - assets/images/icons/
+    - assets/animations/
+  fonts:
+    - family: Poppins
+      fonts:
+        - asset: assets/fonts/Poppins-Bold.ttf
+          weight: 700
+  uses-material-design: true

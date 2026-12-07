@@ -306,6 +306,77 @@ void main() {
     expect(types, hasLength(35));
   });
 
+  test('the one import gives the router of navigator and its routes', () {
+    // Act
+    const types = <Type>[
+      AppRouter,
+      AppRouterError,
+      DisposedAppRouterError,
+      MissingAppRouterError,
+      RedirectLoopError,
+      UnwritablePathValueError,
+      NavigatorView,
+      NotFoundView,
+      ViewRoute,
+      RouteViewBuilder,
+      RouteEntry,
+      RouteFolder,
+      RouteMode,
+      RouteNavigation,
+      RoutePattern,
+      RouteRedirect,
+      RouteStack,
+      RouteState,
+      NavigatorObserverFactory,
+      NavigatorObserverRegistry,
+      NavigatorTransition,
+      CupertinoNavigatorTransition,
+      CustomNavigatorTransition,
+      FadeNavigatorTransition,
+      InstantNavigatorTransition,
+      MaterialNavigatorTransition,
+      SystemNavigatorTransition,
+      Observable<int>,
+    ];
+    const functions = <Function>[
+      encodeRouteValue,
+      parseRouteBool,
+      parseRouteDateTime,
+      parseRouteDouble,
+      parseRouteDuration,
+      parseRouteEnum,
+      parseRouteInt,
+      parseRouteNum,
+      parseRouteUri,
+      routeLocation,
+      routeSegment,
+    ];
+
+    // Assert
+    expect(types, hasLength(28));
+    expect(functions, hasLength(11));
+  });
+
+  test('navigator and the typed assets come from lib/src, not the tools', () {
+    // Arrange
+    final app = File('lib/fiber_app.dart').readAsLinesSync();
+
+    // Act
+    final navigator = app.where(
+      (line) => line.startsWith("export 'package:fiber_app/src/navigator/"),
+    );
+    final assets = app.where(
+      (line) => line.startsWith("export 'package:fiber_app/src/assets/"),
+    );
+
+    // Assert
+    expect(navigator, isNotEmpty);
+    expect(navigator, everyElement(isNot(contains('/navigator/builder/'))));
+    expect(assets, isNotEmpty);
+    expect(assets, everyElement(contains('/assets/types/')));
+    expect(app, everyElement(isNot(contains('/src/strings/'))));
+  });
+
   test('provider comes from lib/src/provider, its test kit from testing', () {
     // Arrange
     const provider = "export 'package:fiber_app/src/provider/";

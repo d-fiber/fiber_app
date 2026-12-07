@@ -27,7 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_assets/commands.dart';
+import 'package:fiber_app/src/assets/command/unused/unused_assets_command.dart';
 
 /// Lists the assets of the app nothing uses.
 ///
@@ -39,5 +39,4 @@ import 'package:fiber_assets/commands.dart';
 /// dart run fiber_app:assets_unused --include-test --fail
 /// ```
 Future<void> main(List<String> arguments) =>
-    const UnusedAssetsCommand(CommandName('fiber_app:assets_unused'))
-        .run(arguments);
+    const UnusedAssetsCommand().run(arguments);

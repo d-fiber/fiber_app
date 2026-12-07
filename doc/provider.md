@@ -72,7 +72,7 @@ The tools of provider come the same way, with nothing else in the pubspec:
   and the test kit of provider (see [Testing](#testing)).
 - **Lints**: `include: package:fiber_app/lints.yaml` in the
   `analysis_options.yaml` of the app turns on the lint rules of the
-  repository and the [app_lints](../../../packages/lints/app/README.md) plugin.
+  repository and the [fiber_app_lints](lints.md) plugin.
 - **DevTools**: the provider tab ([provider_devtools](../devtools/README.md))
   is built into `fiber_app`, in `extension/devtools`, and DevTools offers it,
   under the name `fiber_app`, to every app that depends on `fiber_app`.
@@ -122,7 +122,7 @@ extension CounterStateExtension on CounterState {
 }
 ```
 
-The [app_lints](../../../packages/lints/app/README.md) plugin of a Fiber app checks this
+The [fiber_app_lints](lints.md) plugin of a Fiber app checks this
 layout.
 
 ### Exposing it: `Provider`
@@ -545,7 +545,7 @@ ProviderBuilder<CartViewModel>(
 
 The same data is available in DevTools through the provider extension
 ([provider_devtools](../devtools/README.md)), and the
-[app_lints](../../../packages/lints/app/README.md#rules-about-provider) analyzer plugin catches the usual
+[fiber_app_lints](lints.md#rules-about-provider) analyzer plugin catches the usual
 mistakes (a stale read in the once-built builder, a `select` that misses
 what the builder reads) while you type. To check rebuilds in tests, use the
 [test kit](#testing).

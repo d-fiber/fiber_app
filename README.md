@@ -2,13 +2,13 @@
 
 The app side of a Fiber app in one dependency. `fiber_app` re-exports the packages your views and your providers use (provider, navigator, format with money and measure, the writing of logan, the capture of analytika, observable and network_image). It applies the routes builders of navigator to your app, and it gives you `runApp` and `FiberApp`, which start the widget side, then the first frame, once `main` started the services.
 
-It also brings the tools around the code: the test kit of provider in one test import, the lint rules of the repository with the app_lints plugin in one `include`, the provider tab of DevTools, and the commands that generate the assets, the strings and the routes under `dart run fiber_app:<command>`.
+It also brings the tools around the code: the test kit of provider in one test import, the lint rules of the repository with the `fiber_app_lints` plugin in one `include`, the provider tab of DevTools, and the commands that generate the assets, the strings and the routes under `dart run fiber_app:<command>`.
 
 It always comes with its sibling, [fiber_services](../services/README.md). Together they are the whole runtime of an app.
 
 ## Why
 
-Without it, every app would list seven packages in its pubspec and keep their versions in step, plus the test and code generation tools, and a `plugins:` block pointing at app_lints. It would also give its router two navigator observers by hand, start the capture of the analytics and the cache of the images, and point `Format` to the language of the device. Forget one of these steps and something breaks quietly: forget the observer of logan, for example, and no log entry says which screen it came from.
+Without it, every app would list seven packages in its pubspec and keep their versions in step, plus the test and code generation tools, and a `plugins:` block pointing at `fiber_app_lints`. It would also give its router two navigator observers by hand, start the capture of the analytics and the cache of the images, and point `Format` to the language of the device. Forget one of these steps and something breaks quietly: forget the observer of logan, for example, and no log entry says which screen it came from.
 
 `fiber_app` does all of that in one place, in the right order, and you import one library:
 
@@ -157,7 +157,7 @@ AnalytikaCapture.describer = (settings) => switch (settings.arguments) {
 
 The image cache belongs to the app side because only widgets show images, and the services never see a widget. Its options go to `NetworkImageCache.configure` rather than to `FiberServices.initialize()`, and the generated code of the services stays as it is.
 
-There is no language to give. Put the `S.delegate` of [strings](../../packages/app/gen/strings/README.md) in the `delegates` of the `localization` of your `FiberApp`: each time Flutter resolves the language of the app, at the start or when the user picks another one, the delegate points `Format` to `S.current` and `Currency.current` to the region of the device and that language. Prices and dates follow with nothing else to call. An app without the delegate keeps the locale of the device.
+There is no language to give. Put the `S.delegate` of [strings](doc/strings.md) in the `delegates` of the `localization` of your `FiberApp`: each time Flutter resolves the language of the app, at the start or when the user picks another one, the delegate points `Format` to `S.current` and `Currency.current` to the region of the device and that language. Prices and dates follow with nothing else to call. An app without the delegate keeps the locale of the device.
 
 `S.current` is the language the app shows, which follows the `locale` of `FiberLocalization`. A text that must stay in one language, such as a notification for someone who reads French, asks for it:
 
@@ -205,7 +205,7 @@ A widget missing from the list is added there, in its group, rather than importe
 | Package | What it gives a view or a provider |
 | --- | --- |
 | [provider](doc/provider.md) | `Provider`, `ProviderNotifier`, `ProviderBuilder`, `ProviderMulti2` to `ProviderMulti6`, `ProviderRouteObserver`, `ProviderDebug` |
-| [navigator](../../packages/app/gen/navigator/README.md) | `@NavigatorView`, `AppRouter`, `NavigatorTransition`, the types behind `context.navigator` |
+| [navigator](doc/navigator.md) | `@NavigatorView`, `AppRouter`, `NavigatorTransition`, the types behind `context.navigator` |
 | [format](../../packages/app/kit/format/README.md) | `Format.date`, `Format.number`, `Format.currency`, `Format.duration`, `Format.unit`, `Format.relative`, `Format.languageOf` |
 | [money](../../packages/app/kit/money/README.md) | `Money`, `Currency`, `RoundingMode` (through `format`) |
 | [measure](../../packages/app/kit/measure/README.md) | `Length`, `Mass`, `Temperature`, `Volume`, `Speed`, `DataSize` and the other measures, `MeasureError` (through `format`) |
@@ -263,7 +263,7 @@ Of logan, `fiber_app` exports `package:fiber_logan/write.dart` and nothing else.
 
 The logs describe what the user did on their device. Your services package decides what is read and what leaves the device, for example when it sends a report to support; a screen should not be able to read or delete them on its own. Keeping the app on the writing side also keeps one place to review for anything that touches the logs.
 
-The full library is still in the dependency graph of the app, through its services package. The `services_only_import` rule of [app_lints](../../packages/lints/app/README.md), which `lints.yaml` turns on, reports an app that imports `package:fiber_logan/logan.dart`, or any library of fiber_services, service_core, preferences, jobs, daemon or analytika. Keep your services package from re-exporting them too: its `services.dart` exports the generated `FiberServices` and `Services`, your interfaces and your models. A test of the app that checks what was logged reads `Logan.logs` from `package:fiber_services/testing.dart`, which the `testing.dart` of the services package exports.
+The full library is still in the dependency graph of the app, through its services package. The `services_only_import` rule of the [lints](doc/lints.md), which `lints.yaml` turns on, reports an app that imports `package:fiber_logan/logan.dart`, or any library of fiber_services, service_core, preferences, jobs, daemon or analytika. Keep your services package from re-exporting them too: its `services.dart` exports the generated `FiberServices` and `Services`, your interfaces and your models. A test of the app that checks what was logged reads `Logan.logs` from `package:fiber_services/testing.dart`, which the `testing.dart` of the services package exports.
 
 ## Provider
 
@@ -272,6 +272,18 @@ provider, the state of the screens, is part of `fiber_app`, in `lib/src/provider
 ## Analytics capture
 
 The capture of the analytics is part of `fiber_app`, in `lib/src/analytika`. Once `runApp` started it, it records the taps, the rage taps, the scrolls, the focus of the text fields, the screens and the sections people see, and analytika, on the services side, keeps them once the user consented. `Tracked`, `TrackedForm` and `TrackedTabs` give stable names to what your funnels count. The guide, with the parts of the capture, the edge cases and the FAQ, is [doc/analytika.md](doc/analytika.md).
+
+## Navigator
+
+navigator, the routes of the app, is part of `fiber_app`, in `lib/src/navigator`. A screen marked `@NavigatorView` gets its route, its typed arguments and a typed way to open it on `context.navigator`, written to `lib/gen/app_routes.g.dart` by `dart run fiber_app:build`. The guide is [doc/navigator.md](doc/navigator.md), and its history before the move [doc/navigator_changelog.md](doc/navigator_changelog.md). A small app that shows it runs in [example/navigator](example/navigator/README.md).
+
+## Assets
+
+The typed assets are part of `fiber_app`, in `lib/src/assets`. `dart run fiber_app:assets` turns the `assets` folder into getters, such as `Assets.images.logo.image()` or `await Assets.data.products.get()`, and declares its folders, fonts and shaders in `pubspec.yaml`. The guide is [doc/assets.md](doc/assets.md), and its history before the move [doc/assets_changelog.md](doc/assets_changelog.md). A small app that shows it runs in [example/assets](example/assets/README.md).
+
+## Strings
+
+The texts of the app are part of `fiber_app`, in `lib/src/strings`. `dart run fiber_app:strings` turns a CSV file, one column per language, into typed getters such as `S.common.next`, with the delegate that tells `Format` the language of the app. The guide is [doc/strings.md](doc/strings.md), and its history before the move [doc/strings_changelog.md](doc/strings_changelog.md). A small app that shows it runs in [example/strings](example/strings/README.md).
 
 ## FiberWidgetsApp
 
@@ -417,15 +429,15 @@ dart run fiber_app:watch
 
 ### Do not apply them twice
 
-If your app also lists navigator in its own pubspec, its generator runs a second time on `lib/gen/app_routes.g.dart` and the build stops. Keep the navigator package out of your pubspec and let `fiber_app` bring it. If you really need the direct dependency, turn its generator off in your `build.yaml`:
+The builders of the routes are `fiber_app|views` and `fiber_app|routes`, and they apply to every package that depends on `fiber_app`. Do not add another generator of `lib/gen/app_routes.g.dart` next to them: the build stops when two builders write the same file. An app that writes its routes by hand turns them off in its `build.yaml`:
 
 ```yaml
 targets:
   $default:
     builders:
-      navigator|views:
+      fiber_app|views:
         enabled: false
-      navigator|routes:
+      fiber_app|routes:
         enabled: false
 ```
 
@@ -448,7 +460,7 @@ Every tool of the app runs through `fiber_app`:
 | `dart run fiber_app:watch` | Writes them again on each change |
 | `dart run fiber_app:fix [files]` | Applies the quick fixes of the lint rules to the app, or to the files and folders given |
 
-The options are documented in the READMEs of [assets](../../packages/app/gen/assets/README.md) and [strings](../../packages/app/gen/strings/README.md). A wrong command line prints the usage of the command you typed:
+The options are documented in the guides of [assets](doc/assets.md) and [strings](doc/strings.md). A wrong command line prints the usage of the command you typed:
 
 ```
 Unknown option: --unknown.
@@ -457,7 +469,7 @@ Usage: dart run fiber_app:assets [--root <folder>] [--output <file.dart>] [--imp
 
 ## Lints
 
-`fiber_app` ships `lib/lints.yaml`: the lint rules of this repository, package imports, and the analyzer plugin [app_lints](../../packages/lints/app/README.md), with the rules of a Fiber app and those of provider. The rules of a Fiber app run because your app depends on `fiber_app`. Your `analysis_options.yaml` includes it and needs nothing else:
+`fiber_app` ships `lib/lints.yaml`: the lint rules of this repository, package imports, and the analyzer plugin `fiber_app_lints`, with the rules of a Fiber app and those of provider. The rules of a Fiber app run because your app depends on `fiber_app`. The rules are documented in [doc/lints.md](doc/lints.md). Your `analysis_options.yaml` includes it and needs nothing else:
 
 ```yaml
 include: package:fiber_app/lints.yaml
@@ -478,7 +490,7 @@ plugins:
   fiber_app_lints:
     git:
       url: https://github.com/<organization>/caleb.git
-      path: packages/lints/app
+      path: fiber/app/lints
       ref: v1.0.0
     diagnostics:
       unguarded_notify: true
@@ -617,7 +629,7 @@ Yes. `Format` asks the function the `S.delegate` gave it, `() => S.current.tag`,
 | `tester.pumpFiberApp(FiberApp app)` | In a test, starts the app side of `app` and shows it, and disposes it at the end of the test |
 | `logan` | The `const LogWriter` with no tag, from `package:fiber_logan/write.dart`, the only part of logan the app sees |
 | `package:fiber_app/testing.dart` | `flutter_test`, the test kit of provider and `pumpFiberApp`, for the tests of the app |
-| `package:fiber_app/lints.yaml` | The lint rules and the app_lints plugin, for `include:` |
+| `package:fiber_app/lints.yaml` | The lint rules and the `fiber_app_lints` plugin, for `include:` |
 | `fiber_app:assets`, `assets_unused`, `assets_clean` | The commands of assets |
 | `fiber_app:strings`, `strings_unused`, `strings_clean`, `strings_common` | The commands of strings |
 | `fiber_app:build`, `fiber_app:watch` | Write the generated files once, or on each change |

@@ -27,7 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_assets/commands.dart';
+import 'package:fiber_app/src/assets/command/generate/generate_assets_command.dart';
 
 /// Generates `lib/gen/assets.g.dart` from the assets folder of the app, and
 /// declares in `pubspec.yaml` the folders it does not list yet.
@@ -37,4 +37,4 @@ import 'package:fiber_assets/commands.dart';
 /// dart run fiber_app:assets --root assets --output lib/gen/assets.g.dart
 /// ```
 Future<void> main(List<String> arguments) =>
-    const GenerateAssetsCommand(CommandName('fiber_app:assets')).run(arguments);
+    const GenerateAssetsCommand().run(arguments);

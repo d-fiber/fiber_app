@@ -34,7 +34,7 @@ The extension makes it visible. It answers three questions:
 - Which notifies are useless, and which line of code made them?
 - Which builders listen to which notifier?
 
-[app_lints](../../../packages/lints/app/README.md#rules-about-provider) catches many of these mistakes in the
+[the lints](../doc/lints.md#rules-about-provider) catches many of these mistakes in the
 editor. The extension catches the rest at runtime, with real numbers.
 
 ## Open it
@@ -280,7 +280,7 @@ has helpers such as `expectRebuilds` and `expectNoUselessNotifies`.
 ## See also
 
 - [provider](../doc/provider.md): the runtime and its `ProviderDebug` API.
-- [app_lints](../../../packages/lints/app/README.md#rules-about-provider): the same mistakes, caught in the
+- [the lints](../doc/lints.md#rules-about-provider): the same mistakes, caught in the
   editor.
 - [Testing in provider](../doc/provider.md#testing): rebuild assertions for
   tests, from `package:fiber_app/testing.dart`.

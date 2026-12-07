@@ -27,7 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_strings/commands.dart';
+import 'package:fiber_app/src/strings/command/common/common_strings_command.dart';
 
 /// Moves each text written on more than one row of the CSV file, such as
 /// `tasks;settings;Settings;Réglages` and `settings;title;Settings;Réglages`,
@@ -43,5 +43,4 @@ import 'package:fiber_strings/commands.dart';
 /// dart run fiber_app:strings_common lib/src/common/strings.csv --yes
 /// ```
 Future<void> main(List<String> arguments) =>
-    const CommonStringsCommand(CommandName('fiber_app:strings_common'))
-        .run(arguments);
+    const CommonStringsCommand().run(arguments);

@@ -1,0 +1,18 @@
+name: strings_example
+description: Shows the strings of fiber_app on a single screen in two languages.
+publish_to: none
+
+environment:
+  sdk: ">=3.13.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+dev_dependencies:
+  fiber_app:
+    path: ../..
+  flutter_test:
+    sdk: flutter

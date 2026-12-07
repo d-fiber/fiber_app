@@ -27,7 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_strings/commands.dart';
+import 'package:fiber_app/src/strings/command/unused/unused_strings_command.dart';
 
 /// Lists the strings of the CSV file that the code never uses.
 ///
@@ -39,5 +39,4 @@ import 'package:fiber_strings/commands.dart';
 /// dart run fiber_app:strings_unused lib/src/common/strings.csv --include-test --fail
 /// ```
 Future<void> main(List<String> arguments) =>
-    const UnusedStringsCommand(CommandName('fiber_app:strings_unused'))
-        .run(arguments);
+    const UnusedStringsCommand().run(arguments);

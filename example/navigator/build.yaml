@@ -1,0 +1,6 @@
+targets:
+  $default:
+    builders:
+      fiber_app|views:
+        options:
+          root: lib

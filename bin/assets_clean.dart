@@ -27,7 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_assets/commands.dart';
+import 'package:fiber_app/src/assets/command/clean/clean_assets_command.dart';
 
 /// Deletes the assets of the app nothing uses, after asking, and generates
 /// `lib/gen/assets.g.dart` again.
@@ -40,5 +40,4 @@ import 'package:fiber_assets/commands.dart';
 /// dart run fiber_app:assets_clean --yes
 /// ```
 Future<void> main(List<String> arguments) =>
-    const CleanAssetsCommand(CommandName('fiber_app:assets_clean'))
-        .run(arguments);
+    const CleanAssetsCommand().run(arguments);

@@ -27,7 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_strings/commands.dart';
+import 'package:fiber_app/src/strings/command/clean/clean_strings_command.dart';
 
 /// Removes from the CSV file the strings the code never uses, after asking,
 /// and writes the getters again.
@@ -40,5 +40,4 @@ import 'package:fiber_strings/commands.dart';
 /// dart run fiber_app:strings_clean lib/src/common/strings.csv --yes
 /// ```
 Future<void> main(List<String> arguments) =>
-    const CleanStringsCommand(CommandName('fiber_app:strings_clean'))
-        .run(arguments);
+    const CleanStringsCommand().run(arguments);

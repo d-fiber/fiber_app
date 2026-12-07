@@ -27,7 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_strings/commands.dart';
+import 'package:fiber_app/src/strings/command/generate/generate_strings_command.dart';
 
 /// Writes the strings of a CSV file as Dart getters, so the app reads each
 /// translated text by name.
@@ -37,5 +37,4 @@ import 'package:fiber_strings/commands.dart';
 /// dart run fiber_app:strings lib/src/common/strings.csv --output lib/gen/strings.g.dart
 /// ```
 Future<void> main(List<String> arguments) =>
-    const GenerateStringsCommand(CommandName('fiber_app:strings'))
-        .run(arguments);
+    const GenerateStringsCommand().run(arguments);

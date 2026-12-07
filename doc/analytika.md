@@ -413,5 +413,5 @@ runs whole flows of an app, from a tap to the rows analytika keeps.
 - [analytika_d](../../../packages/data/analytika/README.md): the tables the rows go to.
 - [fiber_app](../README.md): holds the capture, starts it in its `runApp` and stops
   it at the end of a `tester.pumpFiberApp`.
-- [navigator](../../../packages/app/gen/navigator/README.md): the `AppRouter` whose routes the capture
+- [navigator](navigator.md): the `AppRouter` whose routes the capture
   names by their pattern.

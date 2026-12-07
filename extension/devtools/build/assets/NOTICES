@@ -4948,7 +4948,6 @@ fiber_analytika
 fiber_analytika_d
 fiber_app
 fiber_app_lints
-fiber_assets
 fiber_common_kit
 fiber_common_lints
 fiber_database
@@ -4958,13 +4957,11 @@ fiber_logan
 fiber_logan_d
 fiber_measure
 fiber_money
-fiber_navigator
 fiber_network_image
 fiber_network_media_d
 fiber_observable
 fiber_parity
 fiber_provider_devtools
-fiber_strings
 
 Copyright (C) 2026 Fiber
 

@@ -1,0 +1,64 @@
+// Copyright (C) 2026 Fiber
+//
+// All rights reserved. This script, including its code and logic, is the
+// exclusive property of Fiber. Redistribution, reproduction,
+// or modification of any part of this script is strictly prohibited
+// without prior written permission from Fiber.
+//
+// Conditions of use:
+// - The code may not be copied, duplicated, or used, in whole or in part,
+//   for any purpose without explicit authorization.
+// - Redistribution of this code, with or without modification, is not
+//   permitted unless expressly agreed upon by Fiber.
+// - The name "Fiber" and any associated branding, logos, or
+//   trademarks may not be used to endorse or promote derived products
+//   or services without prior written approval.
+//
+// Disclaimer:
+// THIS SCRIPT AND ITS CODE ARE PROVIDED "AS IS" WITHOUT WARRANTY OF ANY KIND,
+// EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY,
+// FITNESS FOR A PARTICULAR PURPOSE, OR NON-INFRINGEMENT. IN NO EVENT SHALL
+// Fiber BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+// EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING BUT NOT LIMITED TO LOSS OF USE,
+// DATA, PROFITS, OR BUSINESS INTERRUPTION) ARISING OUT OF OR RELATED TO THE USE
+// OR INABILITY TO USE THIS SCRIPT, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+//
+// Unauthorized copying or reproduction of this script, in whole or in part,
+// is a violation of applicable intellectual property laws and will result
+// in legal action.
+
+/// [text] as a Dart string literal in single quotes, with `\`, `'`, `$`
+/// and the control characters escaped: `it's` gives `'it\'s'`.
+String stringLiteral(String text) {
+  final buffer = StringBuffer("'");
+  for (final rune in text.runes) {
+    buffer.write(switch (rune) {
+      _backslash => r'\\',
+      _quote => r"\'",
+      _dollar => r'\$',
+      _lineFeed => r'\n',
+      _carriageReturn => r'\r',
+      < _space => '\\u{${rune.toRadixString(16)}}',
+      _ => String.fromCharCode(rune),
+    });
+  }
+  return (buffer..write("'")).toString();
+}
+
+/// [value] as a Dart `double` literal: `2.5`, `double.nan`,
+/// `double.infinity`.
+String doubleLiteral(double value) => switch (value) {
+  _ when value.isNaN => 'double.nan',
+  double.infinity => 'double.infinity',
+  double.negativeInfinity => 'double.negativeInfinity',
+  _ => '$value',
+};
+
+const int _backslash = 0x5C;
+const int _quote = 0x27;
+const int _dollar = 0x24;
+const int _lineFeed = 0x0A;
+const int _carriageReturn = 0x0D;
+
+/// The first character that is not a control character.
+const int _space = 0x20;

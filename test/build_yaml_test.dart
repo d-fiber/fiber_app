@@ -36,24 +36,39 @@ YamlMap _builders(String path) =>
     (loadYaml(File(path).readAsStringSync()) as YamlMap)['builders'] as YamlMap;
 
 void main() {
-  test('each builder reuses the factory and the outputs of navigator', () {
+  test('each builder names a factory of builder.dart and applies to apps', () {
     // Arrange
-    final navigator = _builders('../../packages/app/gen/navigator/build.yaml');
+    final library = File('lib/builder.dart').readAsStringSync();
 
     // Act
     final own = _builders('build.yaml');
 
     // Assert
-    expect(own.keys, unorderedEquals(navigator.keys));
-    for (final name in navigator.keys) {
-      final mine = own[name] as YamlMap;
-      final theirs = navigator[name] as YamlMap;
-      expect(mine['import'], theirs['import']);
-      expect(mine['builder_factories'], theirs['builder_factories']);
-      expect(mine['build_extensions'], theirs['build_extensions']);
-      expect(mine['auto_apply'], 'dependents');
-      expect(mine['build_to'], theirs['build_to']);
+    expect(own.keys, unorderedEquals(['views', 'routes']));
+    for (final name in own.keys) {
+      final builder = own[name] as YamlMap;
+      final factories = builder['builder_factories'] as YamlList;
+      expect(builder['import'], 'package:fiber_app/builder.dart');
+      expect(factories, hasLength(1));
+      expect(library, contains('Builder ${factories.single}('));
+      expect(builder['auto_apply'], 'dependents');
     }
+  });
+
+  test('the routes are written into the app, the views stay in cache', () {
+    // Arrange
+    final own = _builders('build.yaml');
+
+    // Act
+    final views = own['views'] as YamlMap;
+    final routes = own['routes'] as YamlMap;
+
+    // Assert
+    expect(views['build_to'], 'cache');
+    expect(routes['build_to'], 'source');
+    expect(routes['build_extensions'], {
+      r'$lib$': ['gen/app_routes.g.dart'],
+    });
   });
 
   test('the collector runs before the routes of this package', () {
