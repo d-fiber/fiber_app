@@ -62,7 +62,7 @@ And `devtools_options.yaml` says yes to the provider tab:
 
 ```yaml
 extensions:
-  - provider: true
+  - fiber_app: true
 ```
 
 The sections below explain each of them.
@@ -204,7 +204,7 @@ A widget missing from the list is added there, in its group, rather than importe
 
 | Package | What it gives a view or a provider |
 | --- | --- |
-| [provider](../../packages/app/provider/README.md) | `Provider`, `ProviderNotifier`, `ProviderBuilder`, `ProviderMulti2` to `ProviderMulti6`, `ProviderRouteObserver`, `ProviderDebug` |
+| [provider](doc/provider.md) | `Provider`, `ProviderNotifier`, `ProviderBuilder`, `ProviderMulti2` to `ProviderMulti6`, `ProviderRouteObserver`, `ProviderDebug` |
 | [navigator](../../packages/app/gen/navigator/README.md) | `@NavigatorView`, `AppRouter`, `NavigatorTransition`, the types behind `context.navigator` |
 | [format](../../packages/app/kit/format/README.md) | `Format.date`, `Format.number`, `Format.currency`, `Format.duration`, `Format.unit`, `Format.relative`, `Format.languageOf` |
 | [money](../../packages/app/kit/money/README.md) | `Money`, `Currency`, `RoundingMode` (through `format`) |
@@ -264,6 +264,10 @@ Of logan, `fiber_app` exports `package:fiber_logan/write.dart` and nothing else.
 The logs describe what the user did on their device. Your services package decides what is read and what leaves the device, for example when it sends a report to support; a screen should not be able to read or delete them on its own. Keeping the app on the writing side also keeps one place to review for anything that touches the logs.
 
 The full library is still in the dependency graph of the app, through its services package. The `services_only_import` rule of [app_lints](../../packages/lints/app/README.md), which `lints.yaml` turns on, reports an app that imports `package:fiber_logan/logan.dart`, or any library of fiber_services, service_core, preferences, jobs, daemon or analytika. Keep your services package from re-exporting them too: its `services.dart` exports the generated `FiberServices` and `Services`, your interfaces and your models. A test of the app that checks what was logged reads `Logan.logs` from `package:fiber_services/testing.dart`, which the `testing.dart` of the services package exports.
+
+## Provider
+
+provider, the state of the screens, is part of `fiber_app`, in `lib/src/provider`. Each screen has a provider, a `ProviderNotifier` that holds its state; `Provider` creates it and builds the screen once, and each `ProviderBuilder` rebuilds only when what it selects changed. The guide, with the lifecycle hooks, the debug tools, the test kit and the FAQ, is [doc/provider.md](doc/provider.md).
 
 ## FiberWidgetsApp
 
@@ -481,11 +485,11 @@ This is the only case where the app names the plugin.
 
 ## DevTools
 
-The provider tab of DevTools ([provider_devtools](../../packages/devtools/provider/README.md)) is built into provider, in `extension/devtools`. DevTools looks for extensions in every package of the app, the ones it gets through `fiber_app` included, so the tab is offered as soon as the app runs in debug mode. Say yes once, or write `devtools_options.yaml` next to your pubspec:
+The provider tab of DevTools ([provider_devtools](../../packages/devtools/provider/README.md)) is built into `fiber_app`, in `extension/devtools`, and DevTools names it after the package, `fiber_app`. DevTools looks for extensions in the packages of the app, so the tab is offered as soon as the app runs in debug mode. Say yes once, or write `devtools_options.yaml` next to your pubspec:
 
 ```yaml
 extensions:
-  - provider: true
+  - fiber_app: true
 ```
 
 Then call `ProviderDebug.enable()` in `main`, before `runApp`, or use the Tracking switch of the tab. `runApp` does not turn it on: an app that wants the tab to follow its providers from the start says so. It does nothing in a release build.
@@ -499,7 +503,7 @@ import 'package:fiber_app/fiber_app.dart';
 import 'package:fiber_app/testing.dart';
 ```
 
-`package:fiber_app/testing.dart` exports `flutter_test` (`testWidgets`, `expect`, `find`...), `tester.pumpFiberApp`, and the test kit of provider (`package:fiber_provider/testing.dart`, see [Testing](../../packages/app/provider/README.md#testing)): `notifierTest`, `expectRebuilds`, `expectNoUselessNotifies`, `expectRebuildProfile`, `expectBudget`, `notifierModelTest` and `monkeyTest`. That is why the pubspec of your app has no `dev_dependencies`. Keep this import in `test/`: it is built on `flutter_test`, which has no place in the code of the app.
+`package:fiber_app/testing.dart` exports `flutter_test` (`testWidgets`, `expect`, `find`...), `tester.pumpFiberApp`, and the test kit of provider (see [Testing](doc/provider.md#testing)): `notifierTest`, `expectRebuilds`, `expectNoUselessNotifies`, `expectRebuildProfile`, `expectBudget`, `notifierModelTest` and `monkeyTest`. That is why the pubspec of your app has no `dev_dependencies`. Keep this import in `test/`: it is built on `flutter_test`, which has no place in the code of the app.
 
 ```dart
 void main() {

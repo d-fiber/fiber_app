@@ -1,4 +1,4 @@
-include: package:fiber_provider/lints.yaml
+include: ../../../analysis_options.yaml
 
 plugins:
   fiber_app_lints:

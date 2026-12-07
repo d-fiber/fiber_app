@@ -54,6 +54,46 @@
 /// Import it from the `test` folder only, never from `lib`.
 library;
 
+export 'package:fiber_app/src/provider/testing/budget/budget.dart' show Budget;
+export 'package:fiber_app/src/provider/testing/budget/budget_report.dart'
+    show BudgetReport;
+export 'package:fiber_app/src/provider/testing/budget/expect_budget.dart'
+    show expectBudget;
+export 'package:fiber_app/src/provider/testing/model_test/find_notifier_model_failure.dart'
+    show findNotifierModelFailure;
+export 'package:fiber_app/src/provider/testing/model_test/model_random.dart'
+    show ModelRandom;
+export 'package:fiber_app/src/provider/testing/model_test/model_test_failure.dart'
+    show ModelTestFailure;
+export 'package:fiber_app/src/provider/testing/model_test/model_test_result.dart'
+    show ModelTestResult;
+export 'package:fiber_app/src/provider/testing/model_test/notifier_action.dart'
+    show NotifierAction;
+export 'package:fiber_app/src/provider/testing/model_test/notifier_invariant.dart'
+    show NotifierInvariant;
+export 'package:fiber_app/src/provider/testing/model_test/notifier_model_test.dart'
+    show notifierModelTest, runNotifierModelTest;
+export 'package:fiber_app/src/provider/testing/model_test/notifier_snapshot.dart'
+    show NotifierSnapshot;
+export 'package:fiber_app/src/provider/testing/monkey/monkey_report.dart'
+    show MonkeyReport;
+export 'package:fiber_app/src/provider/testing/monkey/monkey_test.dart'
+    show monkeyTest;
+export 'package:fiber_app/src/provider/testing/monkey/monkey_weights.dart'
+    show MonkeyWeights;
+export 'package:fiber_app/src/provider/testing/notifier_test/notifier_test.dart'
+    show notifierTest, runNotifierTest;
+export 'package:fiber_app/src/provider/testing/rebuilds/expect_rebuilds.dart'
+    show expectRebuilds;
+export 'package:fiber_app/src/provider/testing/rebuilds/profile/expect_rebuild_profile.dart'
+    show expectRebuildProfile;
+export 'package:fiber_app/src/provider/testing/rebuilds/profile/rebuild_step.dart'
+    show RebuildStep;
+export 'package:fiber_app/src/provider/testing/rebuilds/rebuild_recording.dart'
+    show defaultMaxFrames;
+export 'package:fiber_app/src/provider/testing/stats/expect_no_useless_notifies.dart'
+    show expectNoUselessNotifies;
+export 'package:fiber_app/src/provider/testing/stats/reset_provider_stats.dart'
+    show resetProviderStats;
 export 'package:fiber_app/src/testing/fiber_app_tester.dart';
-export 'package:fiber_provider/testing.dart';
 export 'package:flutter_test/flutter_test.dart';

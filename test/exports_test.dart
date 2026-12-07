@@ -193,4 +193,88 @@ void main() {
     expect(find.byType(Image), findsOneWidget);
     expect(files.map((file) => file.path), hasLength(3));
   });
+
+  test('the one import gives provider and its debug tools', () {
+    // Act
+    const types = <Type>[
+      Provider<ChangeNotifier>,
+      ProviderStateNotifier<ChangeNotifier>,
+      ProviderMulti2<ChangeNotifier, ChangeNotifier>,
+      ProviderMulti3<ChangeNotifier, ChangeNotifier, ChangeNotifier>,
+      ProviderMulti4<
+        ChangeNotifier,
+        ChangeNotifier,
+        ChangeNotifier,
+        ChangeNotifier
+      >,
+      ProviderMulti5<
+        ChangeNotifier,
+        ChangeNotifier,
+        ChangeNotifier,
+        ChangeNotifier,
+        ChangeNotifier
+      >,
+      ProviderMulti6<
+        ChangeNotifier,
+        ChangeNotifier,
+        ChangeNotifier,
+        ChangeNotifier,
+        ChangeNotifier,
+        ChangeNotifier
+      >,
+      ProviderNotifier<Object>,
+      ProviderTickerMixin<Object>,
+      ProviderBuilder<ChangeNotifier>,
+      ProviderOpacity<ChangeNotifier>,
+      ProviderPaint<ChangeNotifier>,
+      ProviderBuilderCallback<Object>,
+      ProviderChildBuilderCallback<Object>,
+      ProviderPainterCallback<Object>,
+      ProviderWidgetBuilder<Object>,
+      Create<Object>,
+      ProviderSelector<Object>,
+      Versioned,
+      ProviderRouteObserver,
+      ProviderSetupError,
+      ProviderMissingContentError,
+      ProviderSelfReadError,
+      ProviderDebug,
+      ProviderDebugOverlay,
+      RebuildExplanation,
+      RebuildReason,
+      RebuildOverlayEntry,
+      RebuildOverlayKind,
+      ProviderStats,
+      ConsumerStats,
+      NotifierStats,
+      UselessNotifySite,
+      DebugConsumerId,
+      DebugNotifierId,
+    ];
+
+    // Assert
+    expect(types, hasLength(35));
+  });
+
+  test('provider comes from lib/src/provider, its test kit from testing', () {
+    // Arrange
+    const provider = "export 'package:fiber_app/src/provider/";
+    final app = File('lib/fiber_app.dart').readAsLinesSync();
+    final testing = File('lib/testing.dart').readAsLinesSync();
+
+    // Act
+    final appExports = app.where((line) => line.startsWith(provider));
+    final testingExports = testing.where((line) => line.startsWith(provider));
+
+    // Assert
+    expect(appExports, isNotEmpty);
+    expect(appExports, everyElement(isNot(contains('/provider/testing/'))));
+    expect(testingExports, isNotEmpty);
+    expect(testingExports, everyElement(contains('/provider/testing/')));
+    for (final line in [...appExports, ...testingExports]) {
+      final path = line.substring("export 'package:fiber_app/".length);
+      final file = File('lib/${path.substring(0, path.indexOf("'"))}');
+      expect(file.existsSync(), isTrue, reason: line);
+    }
+  });
 }

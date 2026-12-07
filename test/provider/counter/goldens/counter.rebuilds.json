@@ -1,0 +1,38 @@
+{
+  "name": "counter",
+  "steps": [
+    {
+      "step": "open",
+      "builders": 2,
+      "builds": 2,
+      "rebuilds": {
+        "count": 1,
+        "seconds": 1
+      }
+    },
+    {
+      "step": "tap plus",
+      "builders": 1,
+      "builds": 1,
+      "rebuilds": {
+        "count": 1
+      }
+    },
+    {
+      "step": "wait a second",
+      "builders": 1,
+      "builds": 1,
+      "rebuilds": {
+        "seconds": 1
+      }
+    },
+    {
+      "step": "reset",
+      "builders": 1,
+      "builds": 1,
+      "rebuilds": {
+        "count": 1
+      }
+    }
+  ]
+}

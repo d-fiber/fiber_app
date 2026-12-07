@@ -30,17 +30,51 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:path/path.dart' as p;
 import 'package:yaml/yaml.dart';
 
+YamlMap _lints() =>
+    loadYaml(File('lib/lints.yaml').readAsStringSync()) as YamlMap;
+
 void main() {
-  test('the lints of an app are those of provider', () {
+  test('the plugin path leads to fiber_app_lints', () {
     // Arrange
-    final file = File('lib/lints.yaml');
+    final plugin =
+        (_lints()['plugins'] as YamlMap)['fiber_app_lints'] as YamlMap;
 
     // Act
-    final lints = loadYaml(file.readAsStringSync()) as YamlMap;
+    final pubspec = File(
+      p.join('lib', plugin['path'] as String, 'pubspec.yaml'),
+    );
 
     // Assert
-    expect(lints['include'], 'package:fiber_provider/lints.yaml');
+    final name = (loadYaml(pubspec.readAsStringSync()) as YamlMap)['name'];
+    expect(name, 'fiber_app_lints');
+  });
+
+  test('the include leads to the lint rules of the repository', () {
+    // Arrange
+    final include = _lints()['include'] as String;
+
+    // Act
+    final rules = File(p.join('lib', include));
+
+    // Assert
+    expect(
+      p.normalize(rules.absolute.path),
+      p.normalize(File('../../analysis_options.yaml').absolute.path),
+    );
+    expect(rules.existsSync(), isTrue);
+  });
+
+  test('the code of an app needs no doc comments', () {
+    // Arrange
+    final linter = _lints()['linter'] as YamlMap;
+
+    // Act
+    final rules = linter['rules'] as YamlMap;
+
+    // Assert
+    expect(rules['public_member_api_docs'], isFalse);
   });
 }

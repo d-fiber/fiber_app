@@ -1,0 +1,5 @@
+name: fiber_app
+issueTracker: https://example.com/caleb/issues
+version: 0.1.0
+materialIconCodePoint: "0xe044"
+requiresConnection: true
