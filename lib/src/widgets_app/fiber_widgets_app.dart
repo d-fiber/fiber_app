@@ -27,8 +27,6 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/fiber_debug_options.dart';
-import 'package:fiber_app/src/widgets_app/fiber_app_identity.dart';
 import 'package:fiber_app/src/widgets_app/fiber_localization.dart';
 import 'package:fiber_app/src/widgets_app/fiber_platform.dart';
 import 'package:fiber_app/src/widgets_app/fiber_platform_scope.dart';
@@ -70,25 +68,34 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 /// ```dart
 /// FiberWidgetsApp(
 ///   routerConfig: router,
-///   identity: const FiberAppIdentity(title: 'Tasks'),
+///   title: () => S.common.tasks,
 ///   localization: const FiberLocalization(
 ///     supportedLocales: <Locale>[Locale('en'), Locale('fr')],
 ///   ),
 /// );
 /// ```
 ///
-/// A test or a preview shows another system with [platform]:
+/// It shows no "debug" banner, and saves no state for the system to bring
+/// back. A test or a preview shows another system by setting
+/// `debugDefaultTargetPlatformOverride`, which the widgets of Flutter
+/// follow too, and resets it at the end:
 ///
 /// ```dart
-/// FiberWidgetsApp(routerConfig: router, platform: FiberPlatform.macos);
+/// debugDefaultTargetPlatformOverride = TargetPlatform.macOS;
+/// addTearDown(() => debugDefaultTargetPlatformOverride = null);
+/// await tester.pumpWidget(FiberWidgetsApp(routerConfig: router, title: title));
 /// ```
 final class FiberWidgetsApp extends StatefulWidget {
+  /// The color Android shows behind the app in the list of recent apps:
+  /// opaque blue.
+  static const Color _color = Color(0xFF2196F3);
+
   /// The pages of the app and the address that leads to each of them.
   final RouterConfig<Object> routerConfig;
 
-  /// The name and the color of the app in the task switcher of the system,
-  /// and in the tab of a browser.
-  final FiberAppIdentity identity;
+  /// The name of the app in the task switcher of the system, and in the
+  /// tab of a browser, called again each time the language changes.
+  final String Function() title;
 
   /// The languages of the app and their texts.
   ///
@@ -100,32 +107,14 @@ final class FiberWidgetsApp extends StatefulWidget {
   /// pages: a theme, a banner that shows the network is down.
   final TransitionBuilder? builder;
 
-  /// Whether the "debug" banner shows in a debug build, as
-  /// [FiberDebugOptions.showCheckedModeBanner] says. Only `runApp` reads
-  /// [FiberDebugOptions.enableProviderDebug].
-  final FiberDebugOptions debug;
-
-  /// The name under which the system saves the state of the app when it
-  /// stops it, to bring it back where the user left it; no saving when null.
-  final String? restorationScopeId;
-
-  /// The system the app behaves like; the one it runs on when null.
-  ///
-  /// For tests and previews. Widgets of Flutter that read the device on
-  /// their own, the text fields for example, still follow the device: a test
-  /// sets `debugDefaultTargetPlatformOverride` for them.
-  final FiberPlatform? platform;
-
-  /// The root of an app whose pages come from [routerConfig].
+  /// The root of an app whose pages come from [routerConfig], named by
+  /// [title].
   const FiberWidgetsApp({
     super.key,
     required this.routerConfig,
-    this.identity = const FiberAppIdentity(),
+    required this.title,
     this.localization = const FiberLocalization(),
     this.builder,
-    this.debug = const FiberDebugOptions(),
-    this.restorationScopeId,
-    this.platform,
   });
 
   @override
@@ -133,13 +122,13 @@ final class FiberWidgetsApp extends StatefulWidget {
 }
 
 final class _FiberWidgetsAppState extends State<FiberWidgetsApp> {
-  late FiberPlatform _platform = widget.platform ?? FiberPlatform.current;
+  FiberPlatform _platform = FiberPlatform.current;
   late HeroController _heroController = _heroControllerOf(_platform);
 
   @override
   void didUpdateWidget(FiberWidgetsApp oldWidget) {
     super.didUpdateWidget(oldWidget);
-    final platform = widget.platform ?? FiberPlatform.current;
+    final platform = FiberPlatform.current;
     if (platform != _platform) {
       _heroController.dispose();
       _platform = platform;
@@ -163,9 +152,8 @@ final class _FiberWidgetsAppState extends State<FiberWidgetsApp> {
         child: WidgetsApp.router(
           key: GlobalObjectKey(this),
           routerConfig: widget.routerConfig,
-          title: widget.identity.title,
-          onGenerateTitle: widget.identity.onGenerateTitle,
-          color: widget.identity.color,
+          onGenerateTitle: (_) => widget.title(),
+          color: FiberWidgetsApp._color,
           locale: widget.localization.locale,
           supportedLocales: widget.localization.supportedLocales,
           localizationsDelegates: <LocalizationsDelegate<Object?>>[
@@ -173,8 +161,7 @@ final class _FiberWidgetsAppState extends State<FiberWidgetsApp> {
             GlobalWidgetsLocalizations.delegate,
           ],
           builder: widget.builder,
-          debugShowCheckedModeBanner: widget.debug.showCheckedModeBanner,
-          restorationScopeId: widget.restorationScopeId,
+          debugShowCheckedModeBanner: false,
           shortcuts: appShortcutsOf(platform: _platform, isWeb: kIsWeb),
           actions: <Type, Action<Intent>>{
             ...WidgetsApp.defaultActions,

@@ -29,7 +29,6 @@
 
 import 'package:fiber_app/src/app_startup.dart';
 import 'package:fiber_app/src/fiber_app.dart';
-import 'package:fiber_app/src/run_app.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Starts a `FiberApp` in a widget test, as `runApp` starts it in `main`.
@@ -39,8 +38,10 @@ extension FiberAppTesterExtension on WidgetTester {
   ///
   /// It is the only way a test starts and stops the app side. At the end
   /// of the test it stops the capture, removes the observers of the
-  /// routers, turns `ProviderDebug` off again and releases the cache of
-  /// the images, so that the next test starts from nothing.
+  /// routers, releases the cache of the images, and gives the capture and
+  /// the cache their default options again, so that the next test starts
+  /// from nothing. A test that sets them calls `AnalytikaCapture.configure`
+  /// or `NetworkImageCache.configure` before it.
   ///
   /// It does not start the services: a test starts them itself, in memory
   /// with `FiberServicesTestBed`, or puts fakes in their place with
@@ -54,11 +55,11 @@ extension FiberAppTesterExtension on WidgetTester {
   ///     dispose: () async => tester.runAsync(FiberServices.dispose),
   ///   ),
   /// );
-  /// await tester.pumpFiberApp(tasksApp());
+  /// await tester.pumpFiberApp(app());
   /// await tester.pumpAndSettle();
   /// ```
   Future<void> pumpFiberApp(FiberApp app) async {
-    await runAsync(() => startFiberApp(app));
+    await runAsync(AppStartup.start);
     addTearDown(() => runAsync(AppStartup.dispose));
     await pumpWidget(app);
   }

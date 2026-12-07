@@ -36,11 +36,11 @@ Future<void> main() => runApp(widgetsExample());
 /// A list and the page of a row, under [FiberWidgetsApp]: run it on a Mac,
 /// a PC, a phone and in a browser to feel each system's scrolling and keys.
 ///
-/// It behaves like [platform], the device when null.
-FiberApp widgetsExample({FiberPlatform? platform}) => FiberApp(
-  router: rowsRouter,
-  identity: const FiberAppIdentity(title: 'Fiber widgets'),
-  platform: platform,
+/// It behaves like the system it runs on; a test shows another one with
+/// `TargetPlatformVariant`.
+FiberApp widgetsExample() => FiberApp(
+  router: rowsRouter(),
+  title: () => 'Fiber widgets',
   builder: (context, child) => ColoredBox(
     color: const Color(0xFFFFFFFF),
     child: DefaultTextStyle(

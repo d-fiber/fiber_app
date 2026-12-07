@@ -27,7 +27,6 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/fiber_app.dart';
 import 'package:fiber_app/testing.dart';
 import 'package:fiber_app_example/main.dart';
 import 'package:flutter/foundation.dart';
@@ -36,45 +35,45 @@ import 'package:flutter/services.dart';
 void main() {
   group('widgetsExample', () {
     testWidgets('names the system it behaves like', (tester) async {
-      // Arrange
-      const platform = FiberPlatform.linux;
-
       // Act
-      await tester.pumpFiberApp(widgetsExample(platform: platform));
+      await tester.pumpFiberApp(widgetsExample());
       await tester.pumpAndSettle();
 
       // Assert
       expect(find.text('Behaves like linux'), findsOneWidget);
-    });
+    }, variant: TargetPlatformVariant.only(TargetPlatform.linux));
 
-    testWidgets('opens a row and goes back with Command+[ on macOS', (
-      tester,
-    ) async {
-      // Arrange
-      await tester.pumpFiberApp(widgetsExample(platform: FiberPlatform.macos));
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('Row 3'));
-      await tester.pumpAndSettle();
-      final opened = find
-          .text('Go back with ⌘[, or tap here')
-          .evaluate()
-          .length;
+    testWidgets(
+      'opens a row and goes back with Command+[ on macOS',
+      (tester) async {
+        // Arrange
+        await tester.pumpFiberApp(widgetsExample());
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Row 3'));
+        await tester.pumpAndSettle();
+        final opened = find
+            .text('Go back with ⌘[, or tap here')
+            .evaluate()
+            .length;
 
-      // Act
-      await tester.sendKeyDownEvent(LogicalKeyboardKey.metaLeft);
-      await tester.sendKeyEvent(LogicalKeyboardKey.bracketLeft);
-      await tester.sendKeyUpEvent(LogicalKeyboardKey.metaLeft);
-      await tester.pumpAndSettle();
+        // Act
+        await tester.sendKeyDownEvent(LogicalKeyboardKey.metaLeft);
+        await tester.sendKeyEvent(LogicalKeyboardKey.bracketLeft);
+        await tester.sendKeyUpEvent(LogicalKeyboardKey.metaLeft);
+        await tester.pumpAndSettle();
 
-      // Assert
-      expect(opened, 1);
-      expect(find.text('Row 3'), findsOneWidget);
-      expect(find.textContaining('Go back'), findsNothing);
-    }, skip: kIsWeb);
+        // Assert
+        expect(opened, 1);
+        expect(find.text('Row 3'), findsOneWidget);
+        expect(find.textContaining('Go back'), findsNothing);
+      },
+      variant: TargetPlatformVariant.only(TargetPlatform.macOS),
+      skip: kIsWeb,
+    );
 
     testWidgets('goes back with a tap on iOS', (tester) async {
       // Arrange
-      await tester.pumpFiberApp(widgetsExample(platform: FiberPlatform.ios));
+      await tester.pumpFiberApp(widgetsExample());
       await tester.pumpAndSettle();
       await tester.tap(find.text('Row 2'));
       await tester.pumpAndSettle();
@@ -85,6 +84,6 @@ void main() {
 
       // Assert
       expect(find.textContaining('Go back'), findsNothing);
-    });
+    }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
   });
 }

@@ -31,29 +31,33 @@ import 'package:fiber_app/src/app_startup.dart';
 import 'package:fiber_app/src/fiber_app.dart';
 import 'package:flutter/widgets.dart' as flutter show runApp;
 import 'package:flutter/widgets.dart' show WidgetsFlutterBinding;
-import 'package:meta/meta.dart' show internal;
 
-/// Starts the app side of [app], then shows it.
+/// Starts the app side, then shows [app].
 ///
 /// The services start first, in `main`: `FiberServices.initialize`, which
 /// the build of the services package generates, makes sure the binding of
 /// Flutter exists, since the plugins of the services need it, then opens
-/// the database, the logs and the analytics. `main` awaits it, then hands
-/// [app] to `runApp`:
+/// the database, the logs and the analytics. `main` awaits it, sets what
+/// it changes of the app side, then hands [app] to `runApp`:
 ///
 /// ```dart
 /// Future<void> main() async {
 ///   await FiberServices.initialize();
+///   AnalytikaCapture.configure(rageTaps: const RageTapOptions(taps: 5));
+///   NetworkImageCache.configure(ttl: const Duration(days: 7));
 ///   await runApp(app());
 /// }
 /// ```
 ///
 /// `runApp` then points `Format` and `Currency` to the locale of the
-/// device, starts the capture of the analytics with the options of [app],
-/// makes every router report its screens to the logs and the analytics,
-/// starts the cache of the images, and enables `ProviderDebug` in a debug
-/// build. Only then does it show [app], whose router is created on its
-/// first build.
+/// device, makes every router report its screens to the logs and the
+/// analytics, the router of [app] included, starts the capture of the
+/// analytics and the cache of the images as `configure` set them, every
+/// default otherwise. Only then does it show [app].
+///
+/// It turns no debug tool on: an app that wants the provider tab of the
+/// DevTools to follow its providers calls `ProviderDebug.enable()` in
+/// `main`, which does nothing in a release build.
 ///
 /// Keep the services first: the first screen reads them, and the getters
 /// of `Services` throw until they are started. Started late, nothing is
@@ -70,14 +74,6 @@ import 'package:meta/meta.dart' show internal;
 /// the app side on services the test started itself.
 Future<void> runApp(FiberApp app) async {
   WidgetsFlutterBinding.ensureInitialized();
-  await startFiberApp(app);
+  await AppStartup.start();
   flutter.runApp(app);
 }
-
-/// Starts the app side of [app], as [runApp] does.
-@internal
-Future<void> startFiberApp(FiberApp app) => AppStartup.start(
-  enableProviderDebug: app.debug.enableProviderDebug,
-  imageCache: app.imageCache,
-  capture: app.capture,
-);

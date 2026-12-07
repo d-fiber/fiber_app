@@ -59,7 +59,7 @@
 /// ```dart
 /// Future<void> main() async {
 ///   await FiberServices.initialize();
-///   await runApp(FiberApp(router: router));
+///   await runApp(FiberApp(router: router(), title: () => S.app.title));
 /// }
 ///
 /// // In a view or a provider.
@@ -71,9 +71,7 @@ library;
 export 'package:fiber_analytika_capture/analytika_capture.dart';
 export 'package:fiber_app/fiber_app.dart';
 export 'package:fiber_app/src/fiber_app.dart';
-export 'package:fiber_app/src/fiber_debug_options.dart';
 export 'package:fiber_app/src/flutter/flutter_surface.dart';
-export 'package:fiber_app/src/widgets_app/fiber_app_identity.dart';
 export 'package:fiber_app/src/widgets_app/fiber_localization.dart';
 export 'package:fiber_app/src/widgets_app/fiber_platform.dart';
 export 'package:fiber_app/src/widgets_app/fiber_platform_scope.dart';

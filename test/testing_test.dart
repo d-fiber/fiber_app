@@ -90,7 +90,9 @@ void main() {
     addTearDown(() => expect(AnalytikaCapture.isRunning.value, isFalse));
 
     // Act
-    await tester.pumpFiberApp(const FiberApp(router: _router));
+    final router = _router();
+    addTearDown(router.dispose);
+    await tester.pumpFiberApp(FiberApp(router: router, title: () => 'Home'));
 
     // Assert
     expect(AnalytikaCapture.isRunning.value, isTrue);

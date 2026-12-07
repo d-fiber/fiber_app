@@ -33,9 +33,10 @@ import 'package:flutter/widgets.dart';
 /// Tells the widgets below which system the app behaves like.
 ///
 /// `FiberWidgetsApp` puts one at the root, holding the system it adapts to:
-/// the real one, or the one a test or a preview chose. A widget that adapts
-/// on its own, such as the transition of a page, reads it here rather than
-/// from the device, so that it follows the same choice as the root.
+/// the one it runs on, or the one a test or a preview set with
+/// `debugDefaultTargetPlatformOverride`. A widget that adapts on its own,
+/// such as the transition of a page, reads it here, so that it follows the
+/// same system as the root, read once when the root was built.
 ///
 /// ```dart
 /// final platform = FiberPlatformScope.of(context);

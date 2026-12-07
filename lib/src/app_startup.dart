@@ -32,13 +32,11 @@ import 'package:fiber_format/format.dart';
 import 'package:fiber_logan/logan.dart' show LoganNavigatorObserver;
 import 'package:fiber_navigator/navigator.dart';
 import 'package:fiber_network_image/network_image.dart';
-import 'package:fiber_provider/provider.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
-/// The start of the app side, which `runApp` runs with the options of a
-/// `FiberApp`, and its undoing, which `tester.pumpFiberApp` runs at the
-/// end of a test.
+/// The start of the app side, which `runApp` runs, and its undoing, which
+/// `tester.pumpFiberApp` runs at the end of a test.
 ///
 /// It stands apart from the widget so that `runApp` and the test kit
 /// share one state without importing each other.
@@ -48,7 +46,6 @@ import 'package:flutter/widgets.dart';
 abstract final class AppStartup {
   static Future<void>? _starting;
   static bool _isStarted = false;
-  static bool _enabledProviderDebug = false;
 
   /// Makes the app ready for its first frame.
   ///
@@ -57,37 +54,27 @@ abstract final class AppStartup {
   ///   `S.delegate` of strings gives both the language of the app. The
   ///   delegate loads with the first frame of a `FiberApp`, which is always
   ///   built after this start, so the language of the app always comes last.
-  /// - Starts the parts of the capture in [capture], finding the rage taps
-  ///   as it says.
-  /// - Makes every `AppRouter` created afterwards report its screens to the
-  ///   logs and the analytics.
-  /// - Starts `NetworkImageCache` with [imageCache].
-  /// - Enables `ProviderDebug` in a debug build when [enableProviderDebug]
-  ///   is `true`.
+  /// - Makes every `AppRouter` report its screens to the logs and the
+  ///   analytics, the ones created before included, since a router reads
+  ///   its observers when it first shows.
+  /// - Starts the capture as `AnalytikaCapture.configure` set it, every
+  ///   part by default.
+  /// - Starts `NetworkImageCache` with the options of
+  ///   `NetworkImageCache.configure`, the defaults otherwise.
   ///
-  /// Calling it again returns the future of the first call and ignores the
-  /// new options. When it throws, a later call starts over.
-  ///
-  /// Throws the `NetworkImageException` of code `invalidOptions` when an
-  /// option of [imageCache] cannot be used.
-  static Future<void> start({
-    required bool enableProviderDebug,
-    required NetworkImageCacheOptions imageCache,
-    required AnalytikaCaptureOptions capture,
-  }) => _starting ??=
-      _start(
-        enableProviderDebug: enableProviderDebug,
-        imageCache: imageCache,
-        capture: capture,
-      ).catchError((Object error, StackTrace stackTrace) {
+  /// Calling it again returns the future of the first call. When it
+  /// throws, a later call starts over.
+  static Future<void> start() =>
+      _starting ??= _start().catchError((Object error, StackTrace stackTrace) {
         _starting = null;
         Error.throwWithStackTrace(error, stackTrace);
       });
 
   /// Undoes [start]: stops the capture, removes the observers of the logs
-  /// and the analytics from `AppRouter.defaultObservers`, disables
-  /// `ProviderDebug` when [start] enabled it, and disposes
-  /// `NetworkImageCache`. The language of `Format` and the locale of
+  /// and the analytics from `AppRouter.defaultObservers`, disposes
+  /// `NetworkImageCache`, and gives the capture and the cache their
+  /// default options again, so that a test that configured them leaves
+  /// nothing to the next one. The language of `Format` and the locale of
   /// `Currency` stay. Does nothing before [start].
   static Future<void> dispose() async {
     final starting = _starting;
@@ -102,31 +89,21 @@ abstract final class AppStartup {
     }
     _isStarted = false;
     AnalytikaCapture.stop();
+    AnalytikaCapture.configure();
     AppRouter.defaultObservers
       ..remove(LoganNavigatorObserver.new)
       ..remove(AnalytikaNavigatorObserver.new);
-    _disableProviderDebug();
     await NetworkImageCache.dispose();
+    NetworkImageCache.configure();
   }
 
-  static Future<void> _start({
-    required bool enableProviderDebug,
-    required NetworkImageCacheOptions imageCache,
-    required AnalytikaCaptureOptions capture,
-  }) async {
-    NetworkImageCache.initialize(imageCache);
+  static Future<void> _start() async {
+    NetworkImageCache.initialize();
     _followDeviceLocale(WidgetsFlutterBinding.ensureInitialized());
     AppRouter.defaultObservers
       ..add(LoganNavigatorObserver.new)
       ..add(AnalytikaNavigatorObserver.new);
-    AnalytikaCapture.start(
-      parts: capture.parts.toSet(),
-      rageTaps: capture.rageTaps,
-    );
-    if (kDebugMode && enableProviderDebug) {
-      ProviderDebug.enable();
-      _enabledProviderDebug = true;
-    }
+    AnalytikaCapture.start();
     _isStarted = true;
   }
 
@@ -144,11 +121,5 @@ abstract final class AppStartup {
       region: () => binding.platformDispatcher.locale.countryCode,
       language: deviceLanguage,
     );
-  }
-
-  static void _disableProviderDebug() {
-    if (!_enabledProviderDebug) return;
-    _enabledProviderDebug = false;
-    ProviderDebug.disable();
   }
 }

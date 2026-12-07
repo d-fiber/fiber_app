@@ -35,12 +35,20 @@ import 'package:flutter/material.dart' hide runApp;
 
 const String _home = 'home';
 
-AppRouter _router() => AppRouter(
-  initialLocation: '/home',
-  routes: [
-    ViewRoute(path: '/home', view: Text, build: (_) => const Text(_home)),
-  ],
-);
+/// A router of one page, disposed at the end of the test, as the app
+/// owns its router.
+AppRouter _router() {
+  final router = AppRouter(
+    initialLocation: '/home',
+    routes: [
+      ViewRoute(path: '/home', view: Text, build: (_) => const Text(_home)),
+    ],
+  );
+  addTearDown(router.dispose);
+  return router;
+}
+
+String _title() => 'Tasks';
 
 /// A date whose long form differs in each language the tests use.
 final DateTime _friday = DateTime(2026, 11, 27);
@@ -68,17 +76,8 @@ final class _German {
   const _German();
 }
 
-FiberApp _app({
-  AppRouter Function() router = _router,
-  NetworkImageCacheOptions imageCache = const NetworkImageCacheOptions(),
-  List<CapturePart> capture = CapturePart.values,
-  bool enableProviderDebug = true,
-}) => FiberApp(
-  router: router,
-  imageCache: imageCache,
-  capture: AnalytikaCaptureOptions(parts: capture),
-  debug: FiberDebugOptions(enableProviderDebug: enableProviderDebug),
-);
+FiberApp _app({AppRouter? router}) =>
+    FiberApp(router: router ?? _router(), title: _title);
 
 /// Runs [app] as `main` does, inside the real time a start awaits, then
 /// draws its first frame.
@@ -90,52 +89,46 @@ Future<void> _run(WidgetTester tester, FiberApp app) async {
 
 void main() {
   group('runApp', () {
-    testWidgets('starts the app side before the router of the first frame', (
-      tester,
-    ) async {
+    testWidgets('gives a router created before it the observers of the logs '
+        'and the analytics', (tester) async {
       // Arrange
-      final startedBeforeRouter = <bool>[];
-      AppRouter router() {
-        startedBeforeRouter.add(AnalytikaCapture.isRunning.value);
-        return _router();
-      }
+      final router = _router();
 
       // Act
       await _run(tester, _app(router: router));
 
       // Assert
-      expect(startedBeforeRouter, [true]);
       final navigator = tester.widget<Navigator>(find.byType(Navigator));
       expect(navigator.observers[0], isA<LoganNavigatorObserver>());
       expect(navigator.observers[1], isA<AnalytikaNavigatorObserver>());
     });
 
-    testWidgets('throws the error of the start of the app side and stops '
-        'what it started', (tester) async {
+    testWidgets('runs the first redirect of a router created before it once '
+        'the app side started', (tester) async {
       // Arrange
-      final app = _app(
-        imageCache: const NetworkImageCacheOptions(ttl: Duration.zero),
+      final router = AppRouter(
+        initialLocation: '/home',
+        redirect: (state) =>
+            AnalytikaCapture.isRunning.value && state.location != '/ready'
+            ? '/ready'
+            : null,
+        routes: [
+          ViewRoute(path: '/home', view: Text, build: (_) => const Text(_home)),
+          ViewRoute(
+            path: '/ready',
+            view: SizedBox,
+            build: (_) => const Text('ready'),
+          ),
+        ],
       );
-      addTearDown(() => tester.runAsync(AppStartup.dispose));
+      addTearDown(router.dispose);
 
       // Act
-      final running = runApp(app);
+      await _run(tester, _app(router: router));
+      await tester.pumpAndSettle();
 
       // Assert
-      await expectLater(
-        running,
-        throwsA(
-          isA<NetworkImageException>().having(
-            (error) => error.code,
-            'code',
-            NetworkImageErrorCode.invalidOptions,
-          ),
-        ),
-      );
-      await tester.pump();
-      expect(AnalytikaCapture.isRunning.value, isFalse);
-      expect(AppRouter.defaultObservers.factories, isEmpty);
-      expect(find.byType(FiberApp), findsNothing);
+      expect(find.text('ready'), findsOneWidget);
     });
 
     testWidgets('starts every part of the capture', (tester) async {
@@ -146,11 +139,14 @@ void main() {
       expect(AnalytikaCapture.running.value, CapturePart.every);
     });
 
-    testWidgets('starts only the parts of the capture it is given', (
+    testWidgets('starts the parts of the capture main configured', (
       tester,
     ) async {
+      // Arrange
+      AnalytikaCapture.configure(parts: [CapturePart.screens]);
+
       // Act
-      await _run(tester, _app(capture: [CapturePart.screens]));
+      await _run(tester, _app());
 
       // Assert
       expect(AnalytikaCapture.running.value, {CapturePart.screens});
@@ -234,9 +230,10 @@ void main() {
       // Arrange
       tester.platformDispatcher.localeTestValue = const Locale('fr', 'FR');
       addTearDown(tester.platformDispatcher.clearLocaleTestValue);
-      const app = FiberApp(
-        router: _router,
-        localization: FiberLocalization(delegates: [_GermanDelegate()]),
+      final app = FiberApp(
+        router: _router(),
+        title: _title,
+        localization: const FiberLocalization(delegates: [_GermanDelegate()]),
       );
       addTearDown(
         () =>
@@ -264,53 +261,54 @@ void main() {
       expect(Format.date.long(_friday), 'vendredi 27 novembre 2026');
     });
 
-    testWidgets('enables the debug of provider in a debug build', (
-      tester,
-    ) async {
+    testWidgets('leaves the debug of provider to main', (tester) async {
       // Act
       await _run(tester, _app());
-
-      // Assert
-      expect(ProviderDebug.enabled, isTrue);
-    });
-
-    testWidgets('leaves the debug of provider off when told to', (
-      tester,
-    ) async {
-      // Act
-      await _run(tester, _app(enableProviderDebug: false));
 
       // Assert
       expect(ProviderDebug.enabled, isFalse);
     });
 
-    testWidgets('starts the image cache with its options', (tester) async {
+    testWidgets('starts the image cache with the defaults', (tester) async {
       // Act
-      await _run(
-        tester,
-        _app(
-          imageCache: const NetworkImageCacheOptions(ttl: Duration(days: 7)),
-        ),
-      );
+      await _run(tester, _app());
 
       // Assert
       expect(NetworkImageCache.isInitialized.value, isTrue);
+      expect(
+        NetworkImageCache.instance.options.ttl,
+        NetworkImageCacheOptions.defaultTtl,
+      );
+    });
+
+    testWidgets('starts the image cache with the options main configured', (
+      tester,
+    ) async {
+      // Arrange
+      NetworkImageCache.configure(ttl: const Duration(days: 7));
+
+      // Act
+      await _run(tester, _app());
+
+      // Assert
       expect(NetworkImageCache.instance.options.ttl, const Duration(days: 7));
     });
 
-    testWidgets('keeps the options of the first start when called again', (
-      tester,
-    ) async {
+    testWidgets('adds the observers once when called again', (tester) async {
       // Arrange
       await _run(tester, _app());
 
       // Act
-      await tester.runAsync(() => runApp(_app(capture: [CapturePart.screens])));
+      await tester.runAsync(() => runApp(_app()));
       await tester.pump();
 
       // Assert
-      expect(AnalytikaCapture.running.value, CapturePart.every);
       expect(AppRouter.defaultObservers.factories, hasLength(2));
+      final navigator = tester.widget<Navigator>(find.byType(Navigator));
+      expect(
+        navigator.observers.whereType<LoganNavigatorObserver>(),
+        hasLength(1),
+      );
     });
   });
 
@@ -325,8 +323,30 @@ void main() {
       // Assert
       expect(AnalytikaCapture.isRunning.value, isFalse);
       expect(AppRouter.defaultObservers.factories, isEmpty);
-      expect(ProviderDebug.enabled, isFalse);
       expect(NetworkImageCache.isInitialized.value, isFalse);
+    });
+
+    testWidgets('gives the capture and the image cache their defaults again', (
+      tester,
+    ) async {
+      // Arrange
+      AnalytikaCapture.configure(parts: [CapturePart.screens]);
+      NetworkImageCache.configure(ttl: const Duration(days: 7));
+      await _run(tester, _app());
+
+      // Act
+      await tester.runAsync(AppStartup.dispose);
+      AnalytikaCapture.start();
+      NetworkImageCache.initialize();
+
+      // Assert
+      expect(AnalytikaCapture.running.value, CapturePart.every);
+      expect(
+        NetworkImageCache.instance.options.ttl,
+        NetworkImageCacheOptions.defaultTtl,
+      );
+      AnalytikaCapture.stop();
+      await tester.runAsync(NetworkImageCache.dispose);
     });
 
     testWidgets('lets runApp start the app again', (tester) async {
@@ -357,27 +377,17 @@ void main() {
       // Arrange
       Widget builder(BuildContext context, Widget? child) =>
           child ?? const SizedBox();
-      String onGenerateTitle(BuildContext context) => 'Tasks';
       final router = _router();
-      final identity = FiberAppIdentity(
-        title: 'Title',
-        onGenerateTitle: onGenerateTitle,
-        color: const Color(0xFF000000),
-      );
       const localization = FiberLocalization(
         locale: Locale('fr'),
         supportedLocales: [Locale('en'), Locale('fr')],
         delegates: GlobalMaterialLocalizations.delegates,
       );
-      const debug = FiberDebugOptions(showCheckedModeBanner: false);
       final app = FiberApp(
-        router: () => router,
-        identity: identity,
+        router: router,
+        title: _title,
         localization: localization,
         builder: builder,
-        debug: debug,
-        restorationScopeId: 'app',
-        platform: FiberPlatform.linux,
       );
 
       // Act
@@ -386,64 +396,39 @@ void main() {
       // Assert
       final root = tester.widget<FiberWidgetsApp>(find.byType(FiberWidgetsApp));
       expect(root.routerConfig, same(router));
-      expect(root.identity, same(identity));
+      expect(root.title, same(_title));
       expect(root.localization, same(localization));
       expect(root.builder, same(builder));
-      expect(root.debug, same(debug));
-      expect(root.restorationScopeId, 'app');
-      expect(root.platform, FiberPlatform.linux);
     });
 
-    testWidgets('gives its options of the analytics to AnalytikaRoot', (
-      tester,
-    ) async {
-      // Arrange
-      const rageTaps = RageTapOptions(taps: 6);
-      const sections = SectionOptions(seenAfter: Duration(seconds: 2));
-      const userId = ScreenParameterName('userId');
-      const app = FiberApp(
-        router: _router,
-        capture: AnalytikaCaptureOptions(
-          rageTaps: rageTaps,
-          sections: sections,
-          ignoreParameters: [userId],
-        ),
-      );
-
+    testWidgets('puts its pages under an AnalytikaRoot', (tester) async {
       // Act
-      await tester.pumpWidget(app);
+      await tester.pumpWidget(_app());
 
       // Assert
-      final root = tester.widget<AnalytikaRoot>(find.byType(AnalytikaRoot));
-      expect(root.rageTaps, same(rageTaps));
-      expect(root.sections, same(sections));
-      expect(root.ignoreParameters, {userId});
-      expect(find.byType(FiberWidgetsApp), findsOneWidget);
+      expect(
+        find.descendant(
+          of: find.byType(AnalytikaRoot),
+          matching: find.byType(FiberWidgetsApp),
+        ),
+        findsOneWidget,
+      );
     });
 
-    testWidgets('creates its router once, and disposes it with the app', (
+    testWidgets('leaves its router to the app when it leaves the tree', (
       tester,
     ) async {
       // Arrange
-      final routers = <AppRouter>[];
-      AppRouter router() {
-        final created = _router();
-        routers.add(created);
-        return created;
-      }
-
-      await tester.pumpWidget(_app(router: router));
+      final router = _router();
       await tester.pumpWidget(_app(router: router));
 
       // Act
       await tester.pumpWidget(const SizedBox());
+      await tester.pumpWidget(_app(router: router));
+      await tester.pumpAndSettle();
 
       // Assert
-      expect(routers, hasLength(1));
-      expect(
-        () => routers.single.go(location: '/home'),
-        throwsA(isA<DisposedAppRouterError>()),
-      );
+      expect(find.text(_home), findsOneWidget);
     });
   });
 }

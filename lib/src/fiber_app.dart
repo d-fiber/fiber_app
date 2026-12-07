@@ -28,26 +28,22 @@
 // in legal action.
 
 import 'package:fiber_analytika_capture/analytika_capture.dart';
-import 'package:fiber_app/src/fiber_debug_options.dart';
-import 'package:fiber_app/src/widgets_app/fiber_app_identity.dart';
 import 'package:fiber_app/src/widgets_app/fiber_localization.dart';
-import 'package:fiber_app/src/widgets_app/fiber_platform.dart';
 import 'package:fiber_app/src/widgets_app/fiber_widgets_app.dart';
 import 'package:fiber_navigator/navigator.dart';
-import 'package:fiber_network_image/network_image.dart';
 import 'package:flutter/widgets.dart';
 
-/// A Fiber app: what its app side starts with, and the root that shows it.
+/// The root of a Fiber app, which Fiber's `runApp` starts, then shows.
 ///
 /// A Fiber app starts in an order that matters: its services first, in
 /// `main`, which open the database, the logs and the analytics, then the
-/// app side, which makes every router report its screens, then the first
-/// frame, whose screens read the services. `FiberApp` holds everything the
-/// app side starts with, and Fiber's `runApp` starts it, then shows it.
+/// app side, which `runApp` starts: the capture of the analytics, the
+/// observers that report every screen, the cache of the images. Then the
+/// first frame, whose screens read the services.
 ///
-/// It builds a [FiberWidgetsApp], the root that behaves like each system,
-/// inside an `AnalytikaRoot` that follows the sections, the scroll and the
-/// errors of each screen, so `main` holds nothing else:
+/// It builds a [FiberWidgetsApp], the root that behaves like the system it
+/// runs on, inside an `AnalytikaRoot` that follows the sections, the
+/// scroll and the errors of each screen, so `main` holds nothing else:
 ///
 /// ```dart
 /// Future<void> main() async {
@@ -57,47 +53,60 @@ import 'package:flutter/widgets.dart';
 ///
 /// FiberApp app() {
 ///   return FiberApp(
-///     router: router,
-///     identity: FiberAppIdentity(onGenerateTitle: (_) => S.app.title),
+///     router: router(),
+///     title: () => S.common.tasks,
+///     localization: const FiberLocalization(
+///       delegates: GlobalMaterialLocalizations.delegates,
+///     ),
+///     builder: (_, child) {
+///       return Theme(data: theme, child: child ?? const SizedBox());
+///     },
 ///   );
 /// }
 /// ```
 ///
-/// The parameters that work together come in one value each: the
-/// languages in [localization], the name in the task switcher in
-/// [identity], the helps of a debug build in [debug], and the capture of
-/// the analytics in [capture].
+/// It takes only what the screens need. What the app side records and
+/// keeps is set in `main`, before `runApp`, and every value has a default:
 ///
-/// [router] is a function, called once when the app first builds: by then
-/// the services run and every router reports its screens, so a router
-/// whose redirect reads a service can be created there.
+/// - `AnalytikaCapture.configure` sets what the capture records;
+/// - `NetworkImageCache.configure` sets how long the images are kept;
+/// - `ProviderDebug.enable` follows the providers in the DevTools of a
+///   debug build.
+///
+/// The app follows the system it runs on: a test or a preview shows
+/// another one with `debugDefaultTargetPlatformOverride`.
 ///
 /// `FiberWidgetsApp` brings no design. Material widgets, such as `AppBar`
 /// or `TextField`, need the texts of Material: give them with
 /// the delegates of [localization], and a theme with [builder].
-///
-/// ```dart
-/// FiberApp(
-///   router: router,
-///   localization: FiberLocalization(
-///     delegates: GlobalMaterialLocalizations.delegates,
-///   ),
-///   builder: (_, child) {
-///     return Theme(data: theme, child: child ?? const SizedBox());
-///   },
-/// );
-/// ```
-final class FiberApp extends StatefulWidget {
-  /// Creates the router of the app, the generated `router` function or a
-  /// function that calls it with a redirect.
+final class FiberApp extends StatelessWidget {
+  /// The router of the app, which gives the pages, such as the one the
+  /// generated `router()` creates.
   ///
-  /// It is called once, when the app first builds, and the router is
-  /// disposed with the app.
-  final AppRouter Function() router;
+  /// The app owns it, and creates it once: in the function that builds
+  /// the `FiberApp`, which `main` calls once, or in a top-level
+  /// `final appRouter = router();`. Either way it lives as long as the
+  /// app, and nothing disposes it. It reads the observers of the logs and
+  /// the analytics when it first shows, so it can be created before
+  /// `runApp`, and its redirect can read a service, since `main` starts
+  /// the services first:
+  ///
+  /// ```dart
+  /// router: router(
+  ///   refresh: Services.session.isConnected,
+  ///   redirect: (state) => Services.session.isConnected.value
+  ///       ? null
+  ///       : AppLocations.auth.welcome(),
+  /// ),
+  /// ```
+  final AppRouter router;
 
-  /// The name and the color of the app in the task switcher of the system,
-  /// and in the tab of a browser.
-  final FiberAppIdentity identity;
+  /// The name of the app in the task switcher of the system, and in the
+  /// tab of a browser.
+  ///
+  /// It is called again each time the language of the app changes, so it
+  /// reads the strings: `title: () => S.common.tasks`.
+  final String Function() title;
 
   /// The languages of the app and their texts, such as `S.delegate` and
   /// `GlobalMaterialLocalizations.delegates`.
@@ -107,72 +116,22 @@ final class FiberApp extends StatefulWidget {
   /// shows the network is down.
   final TransitionBuilder? builder;
 
-  /// What a debug build shows and turns on: the "debug" banner, and
-  /// `ProviderDebug`, which `runApp` enables.
-  final FiberDebugOptions debug;
-
-  /// The name under which the system saves the state of the app when it
-  /// stops it; no saving when null.
-  final String? restorationScopeId;
-
-  /// The system the app behaves like, for tests and previews; the one it
-  /// runs on when null.
-  final FiberPlatform? platform;
-
-  /// How long the images of URLs are kept, and how many, for
-  /// `NetworkImageView` and `CachedImageProvider`.
-  final NetworkImageCacheOptions imageCache;
-
-  /// What the capture of the analytics records, which `runApp` starts and
-  /// the `AnalytikaRoot` above the pages follows: every part by default.
-  final AnalytikaCaptureOptions capture;
-
-  /// The app whose pages come from [router].
+  /// The app whose pages come from [router], named by [title].
   const FiberApp({
     super.key,
     required this.router,
-    this.identity = const FiberAppIdentity(),
+    required this.title,
     this.localization = const FiberLocalization(),
     this.builder,
-    this.debug = const FiberDebugOptions(),
-    this.restorationScopeId,
-    this.platform,
-    this.imageCache = const NetworkImageCacheOptions(),
-    this.capture = const AnalytikaCaptureOptions(),
   });
 
   @override
-  State<FiberApp> createState() => _FiberAppState();
-}
-
-final class _FiberAppState extends State<FiberApp> {
-  late final AppRouter _router;
-
-  @override
-  void initState() {
-    super.initState();
-    _router = widget.router();
-  }
-
-  @override
-  void dispose() {
-    _router.dispose();
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) => AnalytikaRoot(
-    ignoreParameters: widget.capture.ignoreParameters.toSet(),
-    sections: widget.capture.sections,
-    rageTaps: widget.capture.rageTaps,
     child: FiberWidgetsApp(
-      routerConfig: _router,
-      identity: widget.identity,
-      localization: widget.localization,
-      builder: widget.builder,
-      debug: widget.debug,
-      restorationScopeId: widget.restorationScopeId,
-      platform: widget.platform,
+      routerConfig: router,
+      title: title,
+      localization: localization,
+      builder: builder,
     ),
   );
 }
