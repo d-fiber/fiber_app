@@ -136,7 +136,7 @@ void main() {
           'Future<List<String>> header() async =>\n'
           '    (await Assets.data.prices.get()).header;\n'
           'Future<String> terms() async => (await Assets.legal.terms.get()).text;\n'
-          'final String intro = Assets.videos.intro;\n'
+          'final String intro = Assets.videos.intro.path;\n'
           'const List<GenAssetImage> images = Assets.allImages;\n',
     });
 
