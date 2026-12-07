@@ -38,8 +38,7 @@
 /// capture of the analytics (the screens, taps and scrolls, and the
 /// `Tracked` widgets that name them), `observable`, `parity` (the value
 /// equality of the state and the models), `network_image` (the images
-/// of URLs, kept with their blurhash), `widgets` (the widgets the apps
-/// share), and the typed assets of
+/// of URLs, kept with their blurhash), and the typed assets of
 /// `lib/gen/assets.g.dart` (`GenAssetImage`, `GenAssetSvg` and the files
 /// whose `get()` decodes them). This package also
 /// declares the routes builders of `navigator`, so that an app that depends
@@ -68,8 +67,34 @@
 /// ```
 library;
 
-export 'package:fiber_analytika_capture/analytika_capture.dart';
+export 'package:fiber_analytika/analytika.dart'
+    show AnalytikaId, SectionOptions;
+export 'package:fiber_analytika_d/analytika_d.dart'
+    show
+        ScreenName,
+        ScreenParameter,
+        ScreenParameterName,
+        ScreenParameterSource,
+        SectionName;
 export 'package:fiber_app/fiber_app.dart';
+export 'package:fiber_app/src/analytika/analytika_capture.dart';
+export 'package:fiber_app/src/analytika/capture/capture_part.dart';
+export 'package:fiber_app/src/analytika/capture/capture_part_control.dart';
+export 'package:fiber_app/src/analytika/errors/analytika_capture_error_code.dart';
+export 'package:fiber_app/src/analytika/errors/analytika_capture_exception.dart';
+export 'package:fiber_app/src/analytika/model/screen_description.dart';
+export 'package:fiber_app/src/analytika/model/tracked_arguments.dart';
+export 'package:fiber_app/src/analytika/options/rage_tap_options.dart';
+export 'package:fiber_app/src/analytika/screen/navigation/analytika_navigator_observer.dart';
+export 'package:fiber_app/src/analytika/screen/navigation/screen_describer.dart';
+export 'package:fiber_app/src/analytika/widgets/analytika_ignore.dart'
+    show AnalytikaIgnore;
+export 'package:fiber_app/src/analytika/widgets/analytika_name.dart';
+export 'package:fiber_app/src/analytika/widgets/analytika_root.dart';
+export 'package:fiber_app/src/analytika/widgets/tracked.dart';
+export 'package:fiber_app/src/analytika/widgets/tracked_form.dart'
+    show TrackedForm;
+export 'package:fiber_app/src/analytika/widgets/tracked_tabs.dart';
 export 'package:fiber_app/src/app/fiber_app.dart';
 export 'package:fiber_app/src/flutter/flutter_surface.dart';
 export 'package:fiber_app/src/platform/fiber_platform.dart';

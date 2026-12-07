@@ -138,7 +138,7 @@ Future<void> main() async {
 }
 ```
 
-- `AnalytikaCapture.configure` takes the `parts`, the `rageTaps`, the `ignoreParameters` and the `sections` of the capture, see [analytika capture](../../packages/app/analytika/README.md#changing-what-is-recorded).
+- `AnalytikaCapture.configure` takes the `parts`, the `rageTaps`, the `ignoreParameters` and the `sections` of the capture, see [the guide of the capture](doc/analytika.md#changing-what-is-recorded).
 - `NetworkImageCache.configure` takes the `ttl`, `maxSize`, `maxConcurrentDownloads`, `timeout`, `headers` and `blurHashHeader` of the image cache, see [network_image](../../packages/app/ui/network_image/README.md).
 - `ProviderDebug.enable()` follows the providers for the provider tab of DevTools, in a debug build only. `runApp` does not turn it on.
 
@@ -210,7 +210,7 @@ A widget missing from the list is added there, in its group, rather than importe
 | [money](../../packages/app/kit/money/README.md) | `Money`, `Currency`, `RoundingMode` (through `format`) |
 | [measure](../../packages/app/kit/measure/README.md) | `Length`, `Mass`, `Temperature`, `Volume`, `Speed`, `DataSize` and the other measures, `MeasureError` (through `format`) |
 | [logan](../../packages/core/logan/README.md) | Only the writing, from `package:fiber_logan/write.dart`: `logan`, `LogWriter`, `LogTag`, `LoganNavigatorObserver` |
-| [analytika capture](../../packages/app/analytika/README.md) | Only the capture: `AnalytikaCapture`, `AnalytikaCaptureException`, `CapturePart`, `RageTapOptions`, `AnalytikaRoot`, `AnalytikaNavigatorObserver`, `Tracked`, `TrackedForm`, `TrackedTabs`, `AnalytikaName`, `AnalytikaIgnore`, `ScreenDescription`, and the values they take, `AnalytikaId`, `SectionName`, `ScreenName` |
+| [analytika capture](doc/analytika.md) | Only the capture: `AnalytikaCapture`, `AnalytikaCaptureException`, `CapturePart`, `RageTapOptions`, `AnalytikaRoot`, `AnalytikaNavigatorObserver`, `Tracked`, `TrackedForm`, `TrackedTabs`, `AnalytikaName`, `AnalytikaIgnore`, `ScreenDescription`, and the values they take, `AnalytikaId`, `SectionName`, `ScreenName` |
 | [observable](../../packages/core/observable/README.md) | `Observable`, `ObservableValue`, `ObservableList`, `ObservableMap`, `ObservableSet` |
 | [network_image](../../packages/app/ui/network_image/README.md) | `NetworkImageView`, `CachedImageProvider`, `NetworkImageCache`, `NetworkImageCacheOptions`, `NetworkImageViewController`, `ImageDownloadController`, `CachedImage`, `BlurHash` |
 
@@ -240,7 +240,7 @@ final class CartProvider extends ProviderNotifier<CartState> {
 
 ### The analytics are recorded by the services
 
-Of the analytics, `fiber_app` exports only the capture, from `fiber_analytika_capture`: the taps, the scrolls, the focus, the screens and the sections, which it records on its own once the user consented. `Analytika` itself is not visible from the app: the consent, the custom events, the errors shown, the retries, the reads and the reports stay on the services side, in `fiber_analytika`.
+Of the analytics, `fiber_app` exports only the capture, which it holds in `lib/src/analytika`: the taps, the scrolls, the focus, the screens and the sections, which it records on its own once the user consented. `Analytika` itself is not visible from the app: the consent, the custom events, the errors shown, the retries, the reads and the reports stay on the services side, in `fiber_analytika`.
 
 A custom event is recorded by the service that knows it happened, with the `analytika` getter of `ServiceImpl`. The provider calls the service, as for anything else:
 
@@ -268,6 +268,10 @@ The full library is still in the dependency graph of the app, through its servic
 ## Provider
 
 provider, the state of the screens, is part of `fiber_app`, in `lib/src/provider`. Each screen has a provider, a `ProviderNotifier` that holds its state; `Provider` creates it and builds the screen once, and each `ProviderBuilder` rebuilds only when what it selects changed. The guide, with the lifecycle hooks, the debug tools, the test kit and the FAQ, is [doc/provider.md](doc/provider.md).
+
+## Analytics capture
+
+The capture of the analytics is part of `fiber_app`, in `lib/src/analytika`. Once `runApp` started it, it records the taps, the rage taps, the scrolls, the focus of the text fields, the screens and the sections people see, and analytika, on the services side, keeps them once the user consented. `Tracked`, `TrackedForm` and `TrackedTabs` give stable names to what your funnels count. The guide, with the parts of the capture, the edge cases and the FAQ, is [doc/analytika.md](doc/analytika.md).
 
 ## FiberWidgetsApp
 

@@ -27,7 +27,8 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_analytika_capture/analytika_capture.dart';
+import 'package:fiber_app/src/analytika/analytika_capture.dart';
+import 'package:fiber_app/src/analytika/screen/navigation/analytika_navigator_observer.dart';
 import 'package:fiber_format/format.dart';
 import 'package:fiber_logan/logan.dart' show LoganNavigatorObserver;
 import 'package:fiber_navigator/navigator.dart';

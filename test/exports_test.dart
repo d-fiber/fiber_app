@@ -128,19 +128,69 @@ void main() {
     expect(loganExports, ["export 'package:fiber_logan/write.dart';"]);
   });
 
-  test('of analytika, the library exports only the capture', () {
+  test('of analytika, the library exports only the values of the capture', () {
     // Arrange
-    final library = File('lib/fiber_app.dart').readAsLinesSync();
+    final library = File('lib/fiber_app.dart').readAsStringSync();
 
     // Act
-    final analytikaExports = library.where(
-      (line) => line.startsWith("export 'package:fiber_analytika"),
-    );
+    final analytikaExports = RegExp("export 'package:fiber_analytika[^;]*;")
+        .allMatches(library)
+        .map((match) => match[0]!.replaceAll(RegExp(r'\s+'), ' '));
 
     // Assert
     expect(analytikaExports, [
-      "export 'package:fiber_analytika_capture/analytika_capture.dart';",
+      "export 'package:fiber_analytika/analytika.dart' show AnalytikaId, SectionOptions;",
+      "export 'package:fiber_analytika_d/analytika_d.dart' show ScreenName, ScreenParameter, ScreenParameterName, ScreenParameterSource, SectionName;",
     ]);
+  });
+
+  test('the capture comes from lib/src/analytika', () {
+    // Arrange
+    const capture = "export 'package:fiber_app/src/analytika/";
+    final library = File('lib/fiber_app.dart').readAsLinesSync();
+
+    // Act
+    final captureExports = library.where((line) => line.startsWith(capture));
+
+    // Assert
+    expect(captureExports, hasLength(16));
+    for (final line in captureExports) {
+      final path = line.substring("export 'package:fiber_app/".length);
+      final file = File('lib/${path.substring(0, path.indexOf("'"))}');
+      expect(file.existsSync(), isTrue, reason: line);
+    }
+  });
+
+  test('the one import gives the capture of the analytics', () {
+    // Act
+    const types = <Type>[
+      AnalytikaCapture,
+      AnalytikaCaptureException,
+      AnalytikaCaptureErrorCode,
+      CapturePart,
+      CapturePartControl,
+      RageTapOptions,
+      AnalytikaRoot,
+      AnalytikaNavigatorObserver,
+      ScreenDescriber,
+      ScreenDescription,
+      TrackedArguments,
+      Tracked,
+      TrackedForm,
+      TrackedTabs,
+      AnalytikaName,
+      AnalytikaIgnore,
+      AnalytikaId,
+      SectionOptions,
+      ScreenName,
+      ScreenParameter,
+      ScreenParameterName,
+      ScreenParameterSource,
+      SectionName,
+    ];
+
+    // Assert
+    expect(types, hasLength(23));
   });
 
   test('the one import gives the value equality of parity', () {

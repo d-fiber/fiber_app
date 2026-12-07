@@ -4945,7 +4945,6 @@ See the License for the specific language governing permissions and
 limitations under the License.
 --------------------------------------------------------------------------------
 fiber_analytika
-fiber_analytika_capture
 fiber_analytika_d
 fiber_app
 fiber_app_lints
@@ -4966,7 +4965,6 @@ fiber_observable
 fiber_parity
 fiber_provider_devtools
 fiber_strings
-fiber_widgets
 
 Copyright (C) 2026 Fiber
 

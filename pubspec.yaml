@@ -15,9 +15,12 @@ environment:
 
 dependencies:
   build_runner: ">=2.16.2 <2.17.0"
+  clock: ^1.1.1
   fake_async: ^1.3.0
-  fiber_analytika_capture:
-    path: ../../packages/app/analytika
+  fiber_analytika:
+    path: ../../packages/services/analytika
+  fiber_analytika_d:
+    path: ../../packages/data/analytika
   fiber_app_lints:
     path: ../../packages/lints/app
   fiber_assets:
@@ -42,8 +45,6 @@ dependencies:
     path: ../../packages/core/parity
   fiber_strings:
     path: ../../packages/app/gen/strings
-  fiber_widgets:
-    path: ../../packages/app/ui/widgets
   flutter:
     sdk: flutter
   flutter_localizations:
