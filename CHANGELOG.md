@@ -20,7 +20,7 @@
 - network_image keeps its images through the new data package `fiber_network_media_d`, which owns the table of media for every kind. Nothing changes for an app: the same exports, the same `FiberApp.initialize(imageCache:)`, and the images a device already keeps stay, the table being upgraded in place.
 - The `services_only_import` rule of `lints.yaml` also reports `package:fiber_logan_d/`, the tables of the logs.
 - **Breaking**: `FiberApp.initialize` loses its `language` argument and no longer awaits `Format.initialize`, which format removed. The `S.delegate` that `fiber_app:strings` generates now gives `Format` and `Currency` the language the app resolves, each time it changes: remove `language: () => S.current.tag`, and put `S.delegate` in the `localizationsDelegates` of the app. A test that pinned the language with `language: () => 'en'` sets `tester.platformDispatcher.localeTestValue`, or pumps the app with that locale.
-- `FiberApp.initialize` makes `Format` and `Currency` follow the locale of the device until the delegate loads, and leaves them alone when the delegate, or the app through `Format.useLanguage`, gave a language first.
+- `runApp` makes `Format` and `Currency` follow the locale of the device until the delegate loads with the first frame and gives them the language of the app. It no longer checks whether `Format` already had a language, so an app without strings calls `Format.set`, the new name of `Format.useLanguage`, after `await runApp(...)`, not before.
 - `FiberApp.initialize` ties `Currency.current` to the region of the device and to the language of the app, so it gives the currency the user pays in. `Currency.languageOf(Language.fr)` gives the currency of one language of the strings.
 
 ## 1.0.0

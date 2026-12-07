@@ -112,7 +112,7 @@ The parameters that work together come in one value each:
 
 ### What `runApp` starts, in order
 
-1. Makes `Format` write in the language of the device, and `Currency.current` give the currency of its region, until the `S.delegate` of strings hands them the language the app resolves. When `Format` already has a language, given by a delegate that loaded first or by the app, it leaves both alone.
+1. Makes `Format` write in the language of the device, and `Currency.current` give the currency of its region, until the `S.delegate` of strings hands them the language the app resolves. The delegate loads with the first frame, always after this step, so the language of the app always replaces the one of the device. An app without strings calls `Format.set` after `await runApp(...)`, since this step replaces a language given before it.
 2. Adds `LoganNavigatorObserver.new` and `AnalytikaNavigatorObserver.new` to `AppRouter.defaultObservers`, so every `AppRouter` created afterwards follows the screens for the logs and the analytics.
 3. Starts the capture of the analytics with `AnalytikaCapture.start()`: the `parts` of `capture`, every part by default, finding the rage taps as its `rageTaps` says. `FiberApp.dispose()` stops it.
 4. Turns on `ProviderDebug` in a debug build when the `enableProviderDebug` of `debug` is `true`, which is the default.
@@ -573,7 +573,7 @@ Yes. The types both libraries export, such as `Observable` or `AnalytikaId`, are
 
 ### Can I change the language later?
 
-Yes. `Format` calls your `language` function each time it writes. Give a function that reads the current choice, not a fixed string.
+Yes. `Format` asks the function the `S.delegate` gave it, `() => S.current.tag`, each time it writes, so it follows the `locale` of `FiberLocalization`. Without strings, give `Format.set` a function that reads the current choice, not a fixed string: `Format.set(() => settings.language)`.
 
 ## Reference
 

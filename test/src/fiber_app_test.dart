@@ -31,6 +31,7 @@ import 'dart:async';
 
 import 'package:fiber_app/fiber_app.dart';
 import 'package:fiber_app/testing.dart';
+import 'package:flutter/foundation.dart' show SynchronousFuture;
 import 'package:flutter/material.dart' hide runApp;
 
 const String _home = 'home';
@@ -43,6 +44,32 @@ AppRouter _router() => AppRouter(
 );
 
 Future<void> _noServices() async {}
+
+/// A date whose long form differs in each language the tests use.
+final DateTime _friday = DateTime(2026, 11, 27);
+
+/// Gives `Format` German when it loads, as the `S.delegate` of strings gives
+/// the language of the app.
+final class _GermanDelegate extends LocalizationsDelegate<_German> {
+  const _GermanDelegate();
+
+  @override
+  bool isSupported(Locale locale) => true;
+
+  @override
+  Future<_German> load(Locale locale) {
+    Format.set(() => 'de');
+    return SynchronousFuture<_German>(const _German());
+  }
+
+  @override
+  bool shouldReload(_GermanDelegate old) => false;
+}
+
+/// What [_GermanDelegate] loads, as `S` is what the `S.delegate` loads.
+final class _German {
+  const _German();
+}
 
 FiberApp _app({
   Future<void> Function() services = _noServices,
@@ -208,7 +235,7 @@ void main() {
       await _run(tester, _app());
 
       // Assert
-      expect(Format.language, 'fr_FR');
+      expect(Format.date.long(_friday), 'vendredi 27 novembre 2026');
     });
 
     testWidgets('makes Format follow a change of language of the device', (
@@ -223,7 +250,7 @@ void main() {
       tester.platformDispatcher.localeTestValue = const Locale('it');
 
       // Assert
-      expect(Format.language, 'it');
+      expect(Format.date.long(_friday), 'venerdì 27 novembre 2026');
     });
 
     testWidgets('makes Currency.current follow the region of the device', (
@@ -253,24 +280,40 @@ void main() {
       expect(Currency.current, Currency.jpy);
     });
 
-    testWidgets('keeps the language a strings delegate gave first', (
-      tester,
-    ) async {
+    testWidgets('lets a strings delegate that loads with the first frame '
+        'replace the language of the device', (tester) async {
       // Arrange
       tester.platformDispatcher.localeTestValue = const Locale('fr', 'FR');
       addTearDown(tester.platformDispatcher.clearLocaleTestValue);
-      Format.useLanguage(() => 'de');
-      addTearDown(
-        () => Format.useLanguage(
-          () => tester.platformDispatcher.locale.toLanguageTag(),
-        ),
+      const app = FiberApp(
+        services: _noServices,
+        router: _router,
+        localization: FiberLocalization(delegates: [_GermanDelegate()]),
       );
+      addTearDown(
+        () =>
+            Format.set(() => tester.platformDispatcher.locale.toLanguageTag()),
+      );
+
+      // Act
+      await _run(tester, app);
+
+      // Assert
+      expect(Format.date.long(_friday), 'Freitag, 27. November 2026');
+    });
+
+    testWidgets('replaces a language given before it with the one of the '
+        'device', (tester) async {
+      // Arrange
+      tester.platformDispatcher.localeTestValue = const Locale('fr', 'FR');
+      addTearDown(tester.platformDispatcher.clearLocaleTestValue);
+      Format.set(() => 'de');
 
       // Act
       await _run(tester, _app());
 
       // Assert
-      expect(Format.language, 'de');
+      expect(Format.date.long(_friday), 'vendredi 27 novembre 2026');
     });
 
     testWidgets('enables the debug of provider in a debug build', (

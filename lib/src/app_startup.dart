@@ -58,9 +58,9 @@ abstract final class AppStartup {
   ///
   /// - Makes `Format` write in the language of the device, and
   ///   `Currency.current` give the currency of its region, until the
-  ///   `S.delegate` of strings gives both the language of the app. When the
-  ///   delegate loaded first, or when the app called `Format.useLanguage`
-  ///   itself, both stay as they are.
+  ///   `S.delegate` of strings gives both the language of the app. The
+  ///   delegate loads with the first frame of a `FiberApp`, which is always
+  ///   built after this start, so the language of the app always comes last.
   /// - Starts the parts of the capture in [capture], finding the rage taps
   ///   as it says.
   /// - Makes every `AppRouter` created afterwards report its screens to the
@@ -134,13 +134,16 @@ abstract final class AppStartup {
     _isStarted.setTrue();
   }
 
-  /// Points `Format` and `Currency` to the locale of the device, unless the
-  /// strings delegate or the app already gave `Format` its language.
+  /// Points `Format` and `Currency` to the locale of the device.
+  ///
+  /// It needs no check of what came before: [start] runs once until
+  /// [dispose], before the first frame, and the strings delegate gives the
+  /// language of the app again each time a `FiberApp` builds its first
+  /// frame, so it always replaces this one.
   static void _followDeviceLocale(WidgetsBinding binding) {
-    if (Format.isLanguageSet) return;
     String deviceLanguage() =>
         binding.platformDispatcher.locale.toLanguageTag();
-    Format.useLanguage(deviceLanguage);
+    Format.set(deviceLanguage);
     Currency.useLocale(
       region: () => binding.platformDispatcher.locale.countryCode,
       language: deviceLanguage,
