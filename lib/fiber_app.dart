@@ -70,11 +70,11 @@ library;
 
 export 'package:fiber_analytika_capture/analytika_capture.dart';
 export 'package:fiber_app/fiber_app.dart';
-export 'package:fiber_app/src/fiber_app.dart';
+export 'package:fiber_app/src/app/fiber_app.dart';
 export 'package:fiber_app/src/flutter/flutter_surface.dart';
+export 'package:fiber_app/src/platform/fiber_platform.dart';
+export 'package:fiber_app/src/platform/fiber_platform_scope.dart';
 export 'package:fiber_app/src/widgets_app/fiber_localization.dart';
-export 'package:fiber_app/src/widgets_app/fiber_platform.dart';
-export 'package:fiber_app/src/widgets_app/fiber_platform_scope.dart';
 export 'package:fiber_app/src/widgets_app/fiber_scroll_behavior.dart';
 export 'package:fiber_app/src/widgets_app/fiber_widgets_app.dart';
 export 'package:fiber_assets/asset_types.dart';

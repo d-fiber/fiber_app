@@ -27,27 +27,43 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'dart:ui' show AppExitResponse, AppExitType;
-
-import 'package:fiber_app/src/widgets_app/keys/exit_app_intent.dart';
-import 'package:flutter/services.dart';
+import 'package:fiber_app/src/platform/fiber_platform.dart';
 import 'package:flutter/widgets.dart';
 
-/// Closes the app the way the system closes it, so that the app may still
-/// say no.
+/// Tells the widgets below which system the app behaves like.
 ///
-/// The app hears the request through an `AppLifecycleListener` and its
-/// `onExitRequested`, as when the user clicks the close button: a screen
-/// with unsaved changes can answer `AppExitResponse.cancel` and ask first.
+/// `FiberWidgetsApp` puts one at the root, holding the system it adapts to:
+/// the one it runs on, or the one a test or a preview set with
+/// `debugDefaultTargetPlatformOverride`. A widget that adapts on its own,
+/// such as the transition of a page, reads it here, so that it follows the
+/// same system as the root, read once when the root was built.
 ///
 /// ```dart
-/// Actions(
-///   actions: <Type, Action<Intent>>{ExitAppIntent: ExitAppAction()},
-///   child: child,
-/// );
+/// final platform = FiberPlatformScope.of(context);
+/// final duration = platform == FiberPlatform.ios
+///     ? const Duration(milliseconds: 500)
+///     : const Duration(milliseconds: 300);
 /// ```
-final class ExitAppAction extends Action<ExitAppIntent> {
+final class FiberPlatformScope extends InheritedWidget {
+  /// The system the widgets below behave like.
+  final FiberPlatform platform;
+
+  /// Makes [child] and the widgets below it behave like [platform].
+  const FiberPlatformScope({
+    super.key,
+    required this.platform,
+    required super.child,
+  });
+
+  /// The system of the nearest scope above [context], or
+  /// [FiberPlatform.current] when there is none.
+  static FiberPlatform of(BuildContext context) =>
+      context
+          .dependOnInheritedWidgetOfExactType<FiberPlatformScope>()
+          ?.platform ??
+      FiberPlatform.current;
+
   @override
-  Future<AppExitResponse> invoke(ExitAppIntent intent) =>
-      ServicesBinding.instance.exitApplication(AppExitType.cancelable);
+  bool updateShouldNotify(FiberPlatformScope oldWidget) =>
+      platform != oldWidget.platform;
 }

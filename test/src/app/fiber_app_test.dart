@@ -28,7 +28,7 @@
 // in legal action.
 
 import 'package:fiber_app/fiber_app.dart';
-import 'package:fiber_app/src/app_startup.dart';
+import 'package:fiber_app/src/app/app_startup.dart';
 import 'package:fiber_app/testing.dart';
 import 'package:flutter/foundation.dart' show SynchronousFuture;
 import 'package:flutter/material.dart' hide runApp;

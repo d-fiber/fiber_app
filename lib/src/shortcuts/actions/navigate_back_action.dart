@@ -27,43 +27,30 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/widgets_app/fiber_platform.dart';
+import 'package:fiber_app/src/shortcuts/intents/navigate_back_intent.dart';
 import 'package:flutter/widgets.dart';
 
-/// Tells the widgets below which system the app behaves like.
+/// Goes back to the previous page of the navigator that holds the focus.
 ///
-/// `FiberWidgetsApp` puts one at the root, holding the system it adapts to:
-/// the one it runs on, or the one a test or a preview set with
-/// `debugDefaultTargetPlatformOverride`. A widget that adapts on its own,
-/// such as the transition of a page, reads it here, so that it follows the
-/// same system as the root, read once when the root was built.
+/// It closes what is on top first, a dialog over a page for example, as
+/// Escape does. On the first page there is nothing to go back to: the
+/// action is disabled, and the key goes on to the widgets that want it.
 ///
 /// ```dart
-/// final platform = FiberPlatformScope.of(context);
-/// final duration = platform == FiberPlatform.ios
-///     ? const Duration(milliseconds: 500)
-///     : const Duration(milliseconds: 300);
+/// Actions(
+///   actions: <Type, Action<Intent>>{NavigateBackIntent: NavigateBackAction()},
+///   child: child,
+/// );
 /// ```
-final class FiberPlatformScope extends InheritedWidget {
-  /// The system the widgets below behave like.
-  final FiberPlatform platform;
-
-  /// Makes [child] and the widgets below it behave like [platform].
-  const FiberPlatformScope({
-    super.key,
-    required this.platform,
-    required super.child,
-  });
-
-  /// The system of the nearest scope above [context], or
-  /// [FiberPlatform.current] when there is none.
-  static FiberPlatform of(BuildContext context) =>
-      context
-          .dependOnInheritedWidgetOfExactType<FiberPlatformScope>()
-          ?.platform ??
-      FiberPlatform.current;
+final class NavigateBackAction extends ContextAction<NavigateBackIntent> {
+  @override
+  bool isEnabled(NavigateBackIntent intent, [BuildContext? context]) =>
+      _navigatorOf(context)?.canPop() ?? false;
 
   @override
-  bool updateShouldNotify(FiberPlatformScope oldWidget) =>
-      platform != oldWidget.platform;
+  Future<bool>? invoke(NavigateBackIntent intent, [BuildContext? context]) =>
+      _navigatorOf(context)?.maybePop();
+
+  NavigatorState? _navigatorOf(BuildContext? context) =>
+      context == null ? null : Navigator.maybeOf(context);
 }

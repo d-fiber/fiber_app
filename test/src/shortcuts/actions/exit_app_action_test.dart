@@ -27,30 +27,23 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/widgets_app/keys/navigate_back_intent.dart';
-import 'package:flutter/widgets.dart';
+import 'dart:ui';
 
-/// Goes back to the previous page of the navigator that holds the focus.
-///
-/// It closes what is on top first, a dialog over a page for example, as
-/// Escape does. On the first page there is nothing to go back to: the
-/// action is disabled, and the key goes on to the widgets that want it.
-///
-/// ```dart
-/// Actions(
-///   actions: <Type, Action<Intent>>{NavigateBackIntent: NavigateBackAction()},
-///   child: child,
-/// );
-/// ```
-final class NavigateBackAction extends ContextAction<NavigateBackIntent> {
-  @override
-  bool isEnabled(NavigateBackIntent intent, [BuildContext? context]) =>
-      _navigatorOf(context)?.canPop() ?? false;
+import 'package:fiber_app/src/shortcuts/actions/exit_app_action.dart';
+import 'package:fiber_app/src/shortcuts/intents/exit_app_intent.dart';
+import 'package:flutter_test/flutter_test.dart';
 
-  @override
-  Future<bool>? invoke(NavigateBackIntent intent, [BuildContext? context]) =>
-      _navigatorOf(context)?.maybePop();
+void main() {
+  group('ExitAppAction', () {
+    testWidgets('asks the app, which may say no', (tester) async {
+      // Arrange
+      final action = ExitAppAction();
 
-  NavigatorState? _navigatorOf(BuildContext? context) =>
-      context == null ? null : Navigator.maybeOf(context);
+      // Act
+      final response = await action.invoke(const ExitAppIntent());
+
+      // Assert
+      expect(response, AppExitResponse.cancel);
+    });
+  });
 }

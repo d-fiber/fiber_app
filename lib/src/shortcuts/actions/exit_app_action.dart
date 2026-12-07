@@ -27,23 +27,27 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'dart:ui';
+import 'dart:ui' show AppExitResponse, AppExitType;
 
-import 'package:fiber_app/src/widgets_app/keys/exit_app_action.dart';
-import 'package:fiber_app/src/widgets_app/keys/exit_app_intent.dart';
-import 'package:flutter_test/flutter_test.dart';
+import 'package:fiber_app/src/shortcuts/intents/exit_app_intent.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
 
-void main() {
-  group('ExitAppAction', () {
-    testWidgets('asks the app, which may say no', (tester) async {
-      // Arrange
-      final action = ExitAppAction();
-
-      // Act
-      final response = await action.invoke(const ExitAppIntent());
-
-      // Assert
-      expect(response, AppExitResponse.cancel);
-    });
-  });
+/// Closes the app the way the system closes it, so that the app may still
+/// say no.
+///
+/// The app hears the request through an `AppLifecycleListener` and its
+/// `onExitRequested`, as when the user clicks the close button: a screen
+/// with unsaved changes can answer `AppExitResponse.cancel` and ask first.
+///
+/// ```dart
+/// Actions(
+///   actions: <Type, Action<Intent>>{ExitAppIntent: ExitAppAction()},
+///   child: child,
+/// );
+/// ```
+final class ExitAppAction extends Action<ExitAppIntent> {
+  @override
+  Future<AppExitResponse> invoke(ExitAppIntent intent) =>
+      ServicesBinding.instance.exitApplication(AppExitType.cancelable);
 }

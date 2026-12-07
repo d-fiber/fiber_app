@@ -28,7 +28,7 @@
 // in legal action.
 
 import 'package:fiber_app/fiber_app.dart';
-import 'package:fiber_app/src/widgets_app/keys/exit_app_intent.dart';
+import 'package:fiber_app/src/shortcuts/intents/exit_app_intent.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart' show MaterialRectArcTween;
 import 'package:flutter/services.dart';

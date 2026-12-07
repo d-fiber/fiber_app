@@ -27,7 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/widgets_app/fiber_platform.dart';
+import 'package:fiber_app/src/platform/fiber_platform.dart';
 import 'package:flutter/widgets.dart';
 
 /// How the lists of a Fiber app scroll: like the lists of the system they

@@ -27,15 +27,15 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'package:fiber_app/src/platform/fiber_platform.dart';
+import 'package:fiber_app/src/platform/fiber_platform_scope.dart';
+import 'package:fiber_app/src/shortcuts/actions/exit_app_action.dart';
+import 'package:fiber_app/src/shortcuts/actions/navigate_back_action.dart';
+import 'package:fiber_app/src/shortcuts/app_shortcuts.dart';
+import 'package:fiber_app/src/shortcuts/intents/exit_app_intent.dart';
+import 'package:fiber_app/src/shortcuts/intents/navigate_back_intent.dart';
 import 'package:fiber_app/src/widgets_app/fiber_localization.dart';
-import 'package:fiber_app/src/widgets_app/fiber_platform.dart';
-import 'package:fiber_app/src/widgets_app/fiber_platform_scope.dart';
 import 'package:fiber_app/src/widgets_app/fiber_scroll_behavior.dart';
-import 'package:fiber_app/src/widgets_app/keys/app_shortcuts.dart';
-import 'package:fiber_app/src/widgets_app/keys/exit_app_action.dart';
-import 'package:fiber_app/src/widgets_app/keys/exit_app_intent.dart';
-import 'package:fiber_app/src/widgets_app/keys/navigate_back_action.dart';
-import 'package:fiber_app/src/widgets_app/keys/navigate_back_intent.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart' show MaterialRectArcTween;
 import 'package:flutter/widgets.dart';

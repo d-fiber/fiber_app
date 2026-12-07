@@ -27,8 +27,8 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/widgets_app/keys/navigate_back_action.dart';
-import 'package:fiber_app/src/widgets_app/keys/navigate_back_intent.dart';
+import 'package:fiber_app/src/shortcuts/actions/navigate_back_action.dart';
+import 'package:fiber_app/src/shortcuts/intents/navigate_back_intent.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 

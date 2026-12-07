@@ -27,8 +27,8 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/app_startup.dart';
-import 'package:fiber_app/src/fiber_app.dart';
+import 'package:fiber_app/src/app/app_startup.dart';
+import 'package:fiber_app/src/app/fiber_app.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Starts a `FiberApp` in a widget test, as `runApp` starts it in `main`.
