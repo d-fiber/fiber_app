@@ -28,7 +28,6 @@
 // in legal action.
 
 import 'package:fiber_app/src/assets/types/errors/gen_asset_error_code.dart';
-import 'package:fiber_json/json.dart';
 import 'package:meta/meta.dart';
 
 /// Why a file asset could not give its content: the only exception the
@@ -104,23 +103,49 @@ final class GenAssetException implements Exception {
          cause: cause,
        );
 
-  /// The exception of the JSON of [path], which does not fit its model as
-  /// [cause] says, at the key it names.
+  /// The exception of the JSON of [path], which the `fromJson` of its
+  /// model refused by throwing [cause], at the key [cause] names. [index]
+  /// is the item that was read, when the file holds an array.
   @internal
   GenAssetException.jsonModelMismatch({
     required String path,
-    required JsonException cause,
+    required Object cause,
+    int? index,
   }) : this._(
          code: GenAssetErrorCode.jsonModelMismatch,
          path: path,
          message:
-             '$path does not fit its model at ${cause.where}: '
-             '${cause.message}.',
+             '$path does not fit its model at '
+             '${_mismatchOf(cause: cause, index: index)}.',
          cause: cause,
        );
 
   @override
   String toString() => 'GenAssetException(${code.name}): $message';
+
+  /// The text of a fault of a `@Json` model, `JsonException(wrongType) at
+  /// price: expected a whole number, found "free" (String).`: the key at
+  /// fault, then what was expected and what was found.
+  static final RegExp _modelFault = RegExp(
+    r'^\w+\(\w+\) at (.+?): (.*)\.$',
+    dotAll: true,
+  );
+
+  /// Where [cause] says the JSON does not fit, from the item at [index]
+  /// when there is one, then what is wrong: `[1].price: the key "price" is
+  /// missing`. A [cause] that names no key is shown whole, at `$` for the
+  /// file or at the item.
+  static String _mismatchOf({required Object cause, required int? index}) {
+    final fault = _modelFault.firstMatch('$cause');
+    final key = fault?[1] ?? r'$';
+    final where = switch (index) {
+      null => key,
+      _ when key == r'$' => '[$index]',
+      _ when key.startsWith('[') => '[$index]$key',
+      _ => '[$index].$key',
+    };
+    return '$where: ${fault?[2] ?? '$cause'}';
+  }
 
   /// The message of [cause], followed by its line and column when it
   /// knows them: `Unexpected character (line 3, column 7)`.

@@ -287,8 +287,8 @@ and nothing else. Give its `path` to a player that loads assets by path.
 
 ### JSON read into a model
 
-A JSON file can map to a `@Json` model of [json](../../../packages/core/json/README.md),
-in `pubspec.yaml`:
+A JSON file can map to a `@Json` model of [json](../../../packages/services/json/README.md),
+written in the services of the project, in `pubspec.yaml`:
 
 ```yaml
 fiber_app:
@@ -316,6 +316,12 @@ A file that does not fit its model throws a `GenAssetException` whose code is
 ```
 assets/data/products.json does not fit its model at [1].price: the key "price" is missing.
 ```
+
+Its `cause` is the exception that `fromJson` threw, so a `catch` in the
+services can tell more from it. A `fromJson` written by hand may throw any
+`Exception`: when its text names no key, the message shows it whole, at the
+item of the array or at `$` for the file. An `Error` thrown by `fromJson` is
+a bug of the model and goes through as it is.
 
 `model` is the name of the class and `import` the library that exports it.
 The mapping lives in `pubspec.yaml` rather than in an option of the command

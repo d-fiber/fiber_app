@@ -75,6 +75,17 @@ void main() {
         ),
       ),
     );
+    await expectLater(
+      Assets.data.brokenShops.get(),
+      throwsA(
+        isA<GenAssetException>().having(
+          (error) => error.message,
+          'message',
+          'assets/data/broken_shops.json does not fit its model at '
+              '[1].name: expected a text, found 7 (int).',
+        ),
+      ),
+    );
   });
 
   test('fonts, sounds, animations and other files have their types', () async {
@@ -132,7 +143,7 @@ void main() {
             '  flutter:\n    sdk: flutter\n'
             '  fiber_app:\n    path: ${Directory.current.path}\n'
             '  fiber_json:\n'
-            '    path: ${p.normalize(p.join(Directory.current.path, '../../packages/core/json'))}\n'
+            '    path: ${p.normalize(p.join(Directory.current.path, '../../packages/services/json'))}\n'
             'dev_dependencies:\n'
             '  flutter_test:\n    sdk: flutter\n'
             'fiber_app:\n'
@@ -143,10 +154,14 @@ void main() {
             '        import: package:shop/shop.dart\n'
             '      assets/data/broken_shop.json:\n'
             '        model: Shop\n'
+            '        import: package:shop/shop.dart\n'
+            '      assets/data/broken_shops.json:\n'
+            '        model: Shop\n'
             '        import: package:shop/shop.dart\n',
         'lib/shop.dart': _shopModel,
         'assets/data/shop.json': '{"name": "Tea house"}',
         'assets/data/broken_shop.json': '{"name": 7}',
+        'assets/data/broken_shops.json': '[{"name": "Tea"}, {"name": 7}]',
         'assets/images/logo.svg':
             '<svg xmlns="http://www.w3.org/2000/svg" width="4" height="4"/>',
         'assets/data/products.json': '[{"id": 1}, {"id": 2}]',

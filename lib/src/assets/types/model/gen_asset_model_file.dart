@@ -30,7 +30,6 @@
 import 'package:fiber_app/src/assets/types/errors/gen_asset_exception.dart';
 import 'package:fiber_app/src/assets/types/file/asset_text.dart';
 import 'package:fiber_app/src/assets/types/file/gen_asset_content.dart';
-import 'package:fiber_json/json.dart';
 import 'package:fiber_parity/parity.dart';
 import 'package:flutter/services.dart';
 
@@ -83,8 +82,11 @@ final class GenAssetModelFile<M> with Parity {
     );
     try {
       return _decode(json);
-    } on JsonException catch (cause) {
-      throw GenAssetException.jsonModelMismatch(path: path, cause: cause);
+    } on Exception catch (cause, stackTrace) {
+      Error.throwWithStackTrace(
+        GenAssetException.jsonModelMismatch(path: path, cause: cause),
+        stackTrace,
+      );
     }
   }
 
@@ -137,10 +139,14 @@ final class GenAssetModelListFile<M> with Parity {
   M _itemAt({required int index, required Object? json}) {
     try {
       return _decode(json);
-    } on JsonException catch (cause) {
-      throw GenAssetException.jsonModelMismatch(
-        path: path,
-        cause: cause.atIndex(index),
+    } on Exception catch (cause, stackTrace) {
+      Error.throwWithStackTrace(
+        GenAssetException.jsonModelMismatch(
+          path: path,
+          cause: cause,
+          index: index,
+        ),
+        stackTrace,
       );
     }
   }

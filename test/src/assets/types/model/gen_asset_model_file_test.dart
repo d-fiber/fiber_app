@@ -28,27 +28,48 @@
 // in legal action.
 
 import 'package:fiber_app/fiber_app.dart';
-import 'package:fiber_json/json.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../../../assets/support/fake_asset_bundle.dart';
 
-/// A product, read from JSON the way the code fiber_json writes reads it.
+/// What the `fromJson` of a `@Json` model throws: its text names the key at
+/// fault, then what is wrong.
+final class _ModelFault implements Exception {
+  final String key;
+  final String problem;
+
+  const _ModelFault({required this.key, required this.problem});
+
+  @override
+  String toString() => 'JsonException(wrongType) at $key: $problem.';
+}
+
+/// A product, whose `fromJson` throws as the one of a `@Json` model does.
 final class _Product {
   final String name;
   final int price;
 
   const _Product({required this.name, required this.price});
 
-  factory _Product.fromJson(Object? json) =>
-      JsonModel.readObject(json: json, create: _productOf);
+  factory _Product.fromJson(Object? json) {
+    final object = json! as Map<String, Object?>;
+    return switch (object['price']) {
+      final int price => _Product(name: '${object['name']}', price: price),
+      null => throw const _ModelFault(
+        key: 'price',
+        problem: 'the key "price" is missing',
+      ),
+      final Object other => throw _ModelFault(
+        key: 'price',
+        problem: 'expected a whole number, found "$other" (String)',
+      ),
+    };
+  }
 }
 
-/// The product an object of JSON describes.
-_Product _productOf(Map<String, Object?> json) => _Product(
-  name: const JsonString().read(json: json, key: 'name'),
-  price: const JsonInt().read(json: json, key: 'price'),
-);
+/// A `fromJson` written by hand, which refuses every JSON with an exception
+/// that names no key.
+_Product _refuse(Object? json) => throw const FormatException('no product');
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -103,6 +124,66 @@ void main() {
               ),
         ),
       );
+    });
+
+    test('keeps what fromJson threw, and where it threw it', () async {
+      // Arrange
+      const file = GenAssetModelFile(
+        'assets/data/tea.json',
+        decode: _Product.fromJson,
+      );
+      final bundle = FakeAssetBundle.texts({file.path: '{"name": "tea"}'});
+      GenAssetException? failure;
+      StackTrace? stackTrace;
+
+      // Act
+      try {
+        await file.get(bundle: bundle);
+      } on GenAssetException catch (error, trace) {
+        failure = error;
+        stackTrace = trace;
+      }
+
+      // Assert
+      expect(failure?.cause, isA<_ModelFault>());
+      expect('$stackTrace', contains('_Product.fromJson'));
+    });
+
+    test('shows whole an exception that names no key', () async {
+      // Arrange
+      const file = GenAssetModelFile('assets/data/tea.json', decode: _refuse);
+      final bundle = FakeAssetBundle.texts({file.path: '{"name": "tea"}'});
+
+      // Act
+      final product = file.get(bundle: bundle);
+
+      // Assert
+      await expectLater(
+        product,
+        throwsA(
+          isA<GenAssetException>().having(
+            (error) => error.message,
+            'message',
+            r'assets/data/tea.json does not fit its model at $: '
+                'FormatException: no product.',
+          ),
+        ),
+      );
+    });
+
+    test('lets an error of fromJson through', () async {
+      // Arrange
+      const file = GenAssetModelFile(
+        'assets/data/tea.json',
+        decode: _Product.fromJson,
+      );
+      final bundle = FakeAssetBundle.texts({file.path: '["tea"]'});
+
+      // Act
+      final product = file.get(bundle: bundle);
+
+      // Assert
+      await expectLater(product, throwsA(isA<TypeError>()));
     });
 
     test('names the line of a file that is not JSON', () async {
@@ -179,6 +260,31 @@ void main() {
                 'assets/data/products.json does not fit its model at '
                     '[1].price: the key "price" is missing.',
               ),
+        ),
+      );
+    });
+
+    test('names the item of an exception that names no key', () async {
+      // Arrange
+      const file = GenAssetModelListFile(
+        'assets/data/products.json',
+        decode: _refuse,
+      );
+      final bundle = FakeAssetBundle.texts({file.path: '[{"name": "tea"}]'});
+
+      // Act
+      final products = file.get(bundle: bundle);
+
+      // Assert
+      await expectLater(
+        products,
+        throwsA(
+          isA<GenAssetException>().having(
+            (error) => error.message,
+            'message',
+            'assets/data/products.json does not fit its model at [0]: '
+                'FormatException: no product.',
+          ),
         ),
       );
     });

@@ -30,8 +30,6 @@ dependencies:
     path: ../../packages/lints/common
   fiber_format:
     path: ../../packages/app/kit/format
-  fiber_json:
-    path: ../../packages/core/json
   fiber_logan:
     path: ../../packages/core/logan
   fiber_measure:
