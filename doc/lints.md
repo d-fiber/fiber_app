@@ -65,8 +65,8 @@ the logs. Those belong to the services package of the app. The full libraries ar
 still reachable, because logan, service_core and fiber_services come in through the
 services package, so the rule reports an app that imports or exports them.
 
-It reports every library of `fiber_services`, `service_core`, `logan`,
-`preferences`, `database`, `daemon`, `analytika` and `analytika_d`, except
+It reports every library of `fiber_services`, `service_core` (its preferences
+and jobs included), `logan`, `database`, `daemon`, `analytika` and `analytika_d`, except
 `package:fiber_logan/write.dart`. Of the analytics, an app gets only the capture,
 which `fiber_app` holds: the consent, the custom events and the
 reports belong to a service, which records with its `analytika` getter.
