@@ -4948,7 +4948,7 @@ fiber_analytika_app
 fiber_analytika_foundation
 fiber_app
 fiber_app_lints
-fiber_common_lints
+fiber_lint_foundation
 fiber_database
 fiber_json
 fiber_logan
