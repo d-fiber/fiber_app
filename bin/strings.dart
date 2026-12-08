@@ -33,8 +33,8 @@ import 'package:fiber_app/src/tooling/strings/generate/generate_strings_command.
 /// translated text by name.
 ///
 /// ```sh
-/// dart run fiber_app:strings lib/src/common/strings.csv
-/// dart run fiber_app:strings lib/src/common/strings.csv --output lib/gen/strings.g.dart
+/// dart run fiber_app:strings lib/src/common/strings/strings.csv
+/// dart run fiber_app:strings lib/src/common/strings/strings.csv --output lib/gen/strings.g.dart
 /// ```
 Future<void> main(List<String> arguments) =>
     const GenerateStringsCommand().run(arguments);

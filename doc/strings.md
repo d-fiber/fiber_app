@@ -53,7 +53,9 @@ The commands are also classes of `fiber_app`, in `lib/src/tooling/strings`
 
 ### Writing the CSV
 
-Create a file such as `lib/src/common/strings.csv`:
+In an app, the file lives at `lib/src/common/strings/strings.csv`, in a
+folder of its own among what the screens share; the lints of the app report
+a CSV of texts anywhere else. Create it:
 
 ```csv
 group;id;en;fr;pt_BR
@@ -75,13 +77,13 @@ group.
 From the root of the app:
 
 ```sh
-dart run fiber_app:strings lib/src/common/strings.csv
+dart run fiber_app:strings lib/src/common/strings/strings.csv
 ```
 
 It writes `lib/gen/strings.g.dart`. Use another path with `--output`:
 
 ```sh
-dart run fiber_app:strings lib/src/common/strings.csv --output lib/gen/strings.g.dart
+dart run fiber_app:strings lib/src/common/strings/strings.csv --output lib/gen/strings.g.dart
 ```
 
 Then read your strings:
@@ -209,8 +211,8 @@ Format.languageOf(receiver.language).date.long(order.date);
 ### Listing the unused strings
 
 ```sh
-dart run fiber_app:strings_unused lib/src/common/strings.csv
-dart run fiber_app:strings_unused lib/src/common/strings.csv --include-test --fail
+dart run fiber_app:strings_unused lib/src/common/strings/strings.csv
+dart run fiber_app:strings_unused lib/src/common/strings/strings.csv --include-test --fail
 ```
 
 A string is used when the code of `lib/` reaches it (`S.common.next`,
@@ -230,9 +232,9 @@ since every string would look unused.
 ### Removing the unused strings
 
 ```sh
-dart run fiber_app:strings_clean lib/src/common/strings.csv            # asks first
-dart run fiber_app:strings_clean lib/src/common/strings.csv --dry-run  # shows only
-dart run fiber_app:strings_clean lib/src/common/strings.csv --yes      # for CI
+dart run fiber_app:strings_clean lib/src/common/strings/strings.csv            # asks first
+dart run fiber_app:strings_clean lib/src/common/strings/strings.csv --dry-run  # shows only
+dart run fiber_app:strings_clean lib/src/common/strings/strings.csv --yes      # for CI
 ```
 
 `clean` removes the rows of the unused strings from the CSV, keeping every
@@ -252,9 +254,9 @@ When two rows or more have the same text in every language, they are one
 text, and it belongs in `common`:
 
 ```sh
-dart run fiber_app:strings_common lib/src/common/strings.csv            # asks first
-dart run fiber_app:strings_common lib/src/common/strings.csv --dry-run  # shows only
-dart run fiber_app:strings_common lib/src/common/strings.csv --yes      # for CI
+dart run fiber_app:strings_common lib/src/common/strings/strings.csv            # asks first
+dart run fiber_app:strings_common lib/src/common/strings/strings.csv --dry-run  # shows only
+dart run fiber_app:strings_common lib/src/common/strings/strings.csv --yes      # for CI
 ```
 
 ```
@@ -414,6 +416,16 @@ the reason, exit code 65 for a CSV with a mistake:
 | A group named `int` or `identical` | The code of `S` reads that name, which the group would hide. |
 | A file that is not UTF-8 (`Café` saved as Latin-1) | Its accents would be read wrong. |
 | A Dart keyword, a name starting with a digit, or with accents (`class`, `1st`, `café`) | It cannot name a getter. |
+
+A CSV at `lib/src/common/strings.csv`, where apps kept it before, is not read
+either, whether the command names it or names
+`lib/src/common/strings/strings.csv` while the file is still at the former
+place. The command stops with exit code 66 and the move to run from the app
+folder:
+
+```sh
+mkdir -p lib/src/common/strings && git mv lib/src/common/strings.csv lib/src/common/strings/strings.csv
+```
 
 Two groups spelled differently but equal in lowerCamelCase (`sign_in` and
 `signIn`) are one group, since the code writes them the same way.

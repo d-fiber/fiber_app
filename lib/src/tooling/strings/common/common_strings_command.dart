@@ -44,9 +44,9 @@ import 'package:path/path.dart' as p;
 /// again. Asks before changing anything.
 ///
 /// ```sh
-/// dart run fiber_app:strings_common lib/src/common/strings.csv            # asks first
-/// dart run fiber_app:strings_common lib/src/common/strings.csv --dry-run  # shows only
-/// dart run fiber_app:strings_common lib/src/common/strings.csv --yes      # for CI
+/// dart run fiber_app:strings_common lib/src/common/strings/strings.csv            # asks first
+/// dart run fiber_app:strings_common lib/src/common/strings/strings.csv --dry-run  # shows only
+/// dart run fiber_app:strings_common lib/src/common/strings/strings.csv --yes      # for CI
 /// ```
 ///
 /// A string of a group that some code reads whole, as `final texts =

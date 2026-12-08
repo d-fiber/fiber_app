@@ -104,7 +104,7 @@ The URIs of a conditional import, such as `if (dart.library.io) 'package:fiber_l
 
 ### no_hardcoded_text
 
-A text shown to the user comes from `lib/src/common/strings.csv`, through the generated class `S`, even when the app has one language. The texts then live in one file, ready for a second language.
+A text shown to the user comes from `lib/src/common/strings/strings.csv`, through the generated class `S`, even when the app has one language. The texts then live in one file, ready for a second language.
 
 ```dart
 // Reported
@@ -214,15 +214,22 @@ Every app has the same `lib/`, and this rule reports, as an error, any file out 
 
 ```
 lib/
-  gen/                    what the generators write
+  gen/                        what the generators write
   src/
-    common/strings.csv    the texts, and what the screens share
-    common/extensions/    the extensions the screens share
-    features/             one folder for each screen
-  main.dart               the start, and the app on its router
+    common/                   what the screens share
+      extensions/             the extensions the screens share
+      strings/strings.csv     the texts
+    features/                 one folder for each screen
+  main.dart                   the start, and the app on its router
 ```
 
-A view or a provider outside a folder of `lib/src/features/`, any other file of `lib/` outside those places (an `app.dart` next to `main.dart`, for example), a CSV file of the texts anywhere but `lib/src/common/strings.csv`, or no CSV file there: each one is reported. The CSV errors show on `main.dart`. A package without `lib/main.dart` is not an app, and is not read. Every app is then read the same way, and the commands of Fiber always find the CSV they generate from.
+A view or a provider outside a folder of `lib/src/features/`, any other file of `lib/` outside those places (an `app.dart` next to `main.dart`, for example), a CSV file of the texts anywhere but `lib/src/common/strings/strings.csv`, or no CSV file there: each one is reported. The CSV errors show on `main.dart`. A CSV file still at `lib/src/common/strings.csv`, where apps kept it before, is reported with the command that moves it, run from the app folder:
+
+```sh
+mkdir -p lib/src/common/strings && git mv lib/src/common/strings.csv lib/src/common/strings/strings.csv
+```
+
+A package without `lib/main.dart` is not an app, and is not read. Every app is then read the same way, and the commands of Fiber always find the CSV they generate from.
 
 In `assets/`, only a CSV file that starts with `group;id` is a table of texts out of its place; a CSV file of data is an asset like any other.
 
@@ -252,10 +259,10 @@ The generated files, the tests and a package without `lib/main.dart` are not rea
 
 ### unused_string
 
-A row of `lib/src/common/strings.csv` that no code of `lib/` reads is a text nobody sees, still translated by hand in every language. It is reported on `lib/main.dart`, since nothing can be highlighted inside a CSV file, with its key and its line:
+A row of `lib/src/common/strings/strings.csv` that no code of `lib/` reads is a text nobody sees, still translated by hand in every language. It is reported on `lib/main.dart`, since nothing can be highlighted inside a CSV file, with its key and its line:
 
 ```
-S.tasks.probe is read by no file of lib/ (line 26 of lib/src/common/strings.csv).
+S.tasks.probe is read by no file of lib/ (line 26 of lib/src/common/strings/strings.csv).
 ```
 
 The quick fix removes the row and writes `lib/gen/strings.g.dart` again; `fiber strings clean` removes them all. A group read whole, as `final texts = S.tasks;`, counts as reading each of its rows.

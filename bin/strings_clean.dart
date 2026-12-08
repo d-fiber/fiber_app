@@ -35,9 +35,9 @@ import 'package:fiber_app/src/tooling/strings/clean/clean_strings_command.dart';
 /// `--dry-run` only lists them, `--yes` removes them without asking:
 ///
 /// ```sh
-/// dart run fiber_app:strings_clean lib/src/common/strings.csv
-/// dart run fiber_app:strings_clean lib/src/common/strings.csv --dry-run
-/// dart run fiber_app:strings_clean lib/src/common/strings.csv --yes
+/// dart run fiber_app:strings_clean lib/src/common/strings/strings.csv
+/// dart run fiber_app:strings_clean lib/src/common/strings/strings.csv --dry-run
+/// dart run fiber_app:strings_clean lib/src/common/strings/strings.csv --yes
 /// ```
 Future<void> main(List<String> arguments) =>
     const CleanStringsCommand().run(arguments);

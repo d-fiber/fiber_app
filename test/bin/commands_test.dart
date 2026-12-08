@@ -105,12 +105,12 @@ void main() {
 
   test('strings writes the getters of the strings package', () async {
     // Arrange
-    final app = appWith({'lib/src/common/strings.csv': _csv});
+    final app = appWith({'lib/src/common/strings/strings.csv': _csv});
 
     // Act
     final result = await runBin(
       script: 'strings',
-      arguments: ['lib/src/common/strings.csv'],
+      arguments: ['lib/src/common/strings/strings.csv'],
       app: app,
     );
 
@@ -119,17 +119,39 @@ void main() {
     expect(File(p.join(app, 'lib/gen/strings.g.dart')).existsSync(), isTrue);
   });
 
+  test('strings stops on the CSV file at the former place of an app', () async {
+    // Arrange
+    final app = appWith({'lib/src/common/strings.csv': _csv});
+
+    // Act
+    final result = await runBin(
+      script: 'strings',
+      arguments: ['lib/src/common/strings/strings.csv'],
+      app: app,
+    );
+
+    // Assert
+    expect(result.exitCode, 66);
+    expect(
+      result.stderr,
+      contains(
+        'git mv lib/src/common/strings.csv lib/src/common/strings/strings.csv',
+      ),
+    );
+    expect(File(p.join(app, 'lib/gen/strings.g.dart')).existsSync(), isFalse);
+  });
+
   test('strings_unused lists the string the code never reaches', () async {
     // Arrange
     final app = appWith({
-      'lib/src/common/strings.csv': _csv,
+      'lib/src/common/strings/strings.csv': _csv,
       'lib/main.dart': _code,
     });
 
     // Act
     final result = await runBin(
       script: 'strings_unused',
-      arguments: ['lib/src/common/strings.csv'],
+      arguments: ['lib/src/common/strings/strings.csv'],
       app: app,
     );
 
@@ -141,21 +163,22 @@ void main() {
   test('strings_clean with --dry-run removes nothing', () async {
     // Arrange
     final app = appWith({
-      'lib/src/common/strings.csv': _csv,
+      'lib/src/common/strings/strings.csv': _csv,
       'lib/main.dart': _code,
     });
 
     // Act
     final result = await runBin(
       script: 'strings_clean',
-      arguments: ['lib/src/common/strings.csv', '--dry-run'],
+      arguments: ['lib/src/common/strings/strings.csv', '--dry-run'],
       app: app,
     );
 
     // Assert
     expect(result.stdout, contains('Dry run: nothing removed.'));
     expect(
-      File(p.join(app, 'lib/src/common/strings.csv')).readAsStringSync(),
+      File(p.join(app, 'lib/src/common/strings/strings.csv'))
+          .readAsStringSync(),
       _csv,
     );
   });
@@ -172,7 +195,7 @@ void main() {
       in wrongCommandLines.entries) {
     test('a wrong command line of $script names fiber_app:$script', () async {
       // Arrange
-      final app = appWith({'lib/src/common/strings.csv': _csv});
+      final app = appWith({'lib/src/common/strings/strings.csv': _csv});
 
       // Act
       final result = await runBin(

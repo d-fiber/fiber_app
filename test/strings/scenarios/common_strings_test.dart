@@ -37,7 +37,7 @@ import 'package:path/path.dart' as p;
 
 import '../support/temporary_package.dart';
 
-const String _csvPath = 'lib/src/common/strings.csv';
+const String _csvPath = 'lib/src/common/strings/strings.csv';
 
 const String _csv =
     'group;id;en;fr\n'

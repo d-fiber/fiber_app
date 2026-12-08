@@ -88,7 +88,7 @@ The [fiber](../cli/README.md) command writes all of this for you with `fiber cre
 4. Write the generated files, then run the app:
 
    ```shell
-   dart run fiber_app:strings lib/src/common/strings.csv
+   dart run fiber_app:strings lib/src/common/strings/strings.csv
    dart run fiber_app:assets
    dart run fiber_app:build
    flutter run
@@ -181,7 +181,7 @@ context.navigator.shop.product(id: const ProductId('42'), tab: 2);
 
 ## Translating the texts
 
-You write the texts in a CSV file, one column per language, and `dart run fiber_app:strings lib/src/common/strings.csv` turns it into typed getters:
+You write the texts in a CSV file, one column per language, and `dart run fiber_app:strings lib/src/common/strings/strings.csv` turns it into typed getters:
 
 ```dart
 Text(S.common.next); // Next, or Suivant on a phone in French

@@ -31,6 +31,7 @@ import 'dart:io';
 
 import 'package:fiber_app/src/tooling/strings/options/command_line_exception.dart';
 import 'package:fiber_app/src/tooling/strings/shared/command_exit.dart';
+import 'package:fiber_app_lints/strings.dart';
 
 /// Why a command of `strings` stops before doing its work, with what it
 /// tells the user and the exit code a script reads.
@@ -88,6 +89,31 @@ final class UnreadableCsvFile extends CommandFailure {
 
   @override
   List<String> get lines => ['Cannot read $path: $reason'];
+}
+
+/// The CSV file of an app still at `lib/src/common/strings.csv`, where apps
+/// kept it before `lib/src/common/strings/strings.csv`.
+///
+/// It is not read: a command that went on would write the getters from a
+/// file the lints of the app no longer look at. The message names the
+/// `git mv` that moves it and keeps its history.
+final class CsvAtFormerPlace extends CommandFailure {
+  /// The CSV file at the former place, as the command reaches it.
+  final String path;
+
+  /// The failure of the CSV file at [path].
+  const CsvAtFormerPlace(this.path);
+
+  @override
+  CommandExit get exit => CommandExit.noInput;
+
+  @override
+  List<String> get lines => [
+    if (path == StringsLocation.formerPath)
+      StringsLocation.formerMessage
+    else
+      '$path: ${StringsLocation.formerMessage}',
+  ];
 }
 
 /// A CSV file read but wrong: broken quoting, a bad header, an id twice in
