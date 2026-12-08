@@ -45,7 +45,7 @@ The [fiber_app README](../README.md) shows the whole setup.
 The generated file only needs Flutter, and `fiber_app` when the app has
 it. Your app never imports the code of the commands.
 
-The commands are also classes of `fiber_app`, in `lib/src/strings/command`
+The commands are also classes of `fiber_app`, in `lib/src/tooling/strings`
 (`GenerateStringsCommand`, `UnusedStringsCommand`, `CleanStringsCommand`,
 `CommonStringsCommand`), which the scripts of `bin/` run.
 
@@ -450,9 +450,9 @@ The words below mean one thing each, in the code as in this README:
 | text | what one cell holds: a string in one language |
 | fallback | the first text of a row that is not empty, shown in a language without its own |
 
-`lib/src/strings` of `fiber_app` has one folder per step of the work. The
+`lib/src/tooling/strings` of `fiber_app` has one folder per step of the work. The
 steps the analyzer plugin also needs, such as `csv`, `table`, `usage`, the
-generation and the sharing of repeated texts, live under the same paths in
+generation and the sharing of repeated texts, live in `lib/src/strings` of
 `fiber/app/lints`, the package `fiber_app_lints`, so the strings rules and
 the commands always agree:
 
@@ -464,9 +464,9 @@ the commands always agree:
 | `table` | `StringTable`, the strings by group and id, and the mistakes it refuses |
 | `generation` | the source of `strings.g.dart` |
 | `usage` | finding the strings the code reaches |
-| `command` | the command line and the three commands |
+| `generate`, `unused`, `clean`, `common`, `options`, `shared` | the command line and the commands |
 
-The tests follow the same tree under `test/src/strings`, and
+The tests follow the same tree under `test/src/tooling/strings`, and
 `test/strings/scenarios` holds
 the end to end cases, some of which compile a real Flutter app.
 

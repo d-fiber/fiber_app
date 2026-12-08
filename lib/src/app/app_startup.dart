@@ -27,12 +27,12 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/analytika/analytika_capture.dart';
-import 'package:fiber_app/src/analytika/screen/navigation/analytika_navigator_observer.dart';
-import 'package:fiber_app/src/format/format.dart';
-import 'package:fiber_app/src/money/currency/currency.g.dart';
-import 'package:fiber_app/src/navigator/runtime/router/app_router.dart';
-import 'package:fiber_app/src/network_image/cache/network_image_cache.dart';
+import 'package:fiber_app/src/analytics/analytika_capture.dart';
+import 'package:fiber_app/src/analytics/screen/navigation/analytika_navigator_observer.dart';
+import 'package:fiber_app/src/navigation/router/app_router.dart';
+import 'package:fiber_app/src/ui/network_image/cache/network_image_cache.dart';
+import 'package:fiber_app/src/values/format/format.dart';
+import 'package:fiber_app/src/values/money/currency/currency.g.dart';
 import 'package:fiber_logan/logan.dart' show LoganNavigatorObserver;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';

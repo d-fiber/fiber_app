@@ -397,8 +397,8 @@ gives the same files until you change it. Nothing of CLDR is kept in the
 repository: the generator downloads the JSON files of that release from the
 `cldr-json` repository of the Unicode Consortium on GitHub.
 
-The generated files are committed: `lib/src/format/cldr/cldr_locales.g.dart`
-and `lib/src/format/cldr/unit_preferences.g.dart`. Do not edit them by hand.
+The generated files are committed: `lib/src/values/format/cldr/cldr_locales.g.dart`
+and `lib/src/values/format/cldr/unit_preferences.g.dart`. Do not edit them by hand.
 The `Currency` enum of money comes from the same release, written by
 `tool/generate_currencies.dart`.
 
@@ -410,7 +410,7 @@ dart run tool/generate_cldr.dart
 
 It downloads the data and prints the languages that fall back on another one.
 To move to a newer CLDR, change `cldrVersion` in
-`lib/src/kit_common/generator/cldr_source.dart`, run this generator and the
+`lib/src/tooling/kit_common/cldr_source.dart`, run this generator and the
 one of money, and review the diff. A unit added to
 `TimeUnit` or `MeasureUnit` does not compile in the generator until you give
 it its CLDR key.
@@ -514,26 +514,29 @@ and sharing it belong to [measure](measure.md).
 ## How the code is organized
 
 `package:fiber_app/fiber_app.dart` exports what an app uses. The code is
-under `lib/src/format/`, one public concept per file, in folders named by
+under `lib/src/values/format/`, one public concept per file, in folders named by
 what their files are:
 
 ```
-lib/src/format/
+lib/src/values/format/
   format.dart        the facade Format
   format_in.dart     FormatIn, the helpers of Format.languageOf
   format_style.dart  FormatStyle, which every helper takes
   language/          the language the helpers write in, read by LocaleTag of kit_common
-  time/              DurationHelper
-    dates/           DateHelper, DateStyle and TimeStyle
-    relative/        RelativeTimeHelper, TimeUnit and RelativeNumeric
-  numbers/           NumberHelper, CurrencyHelper and the reader of typed numbers
+  time/              DurationHelper, DateHelper, DateStyle, TimeStyle,
+                     RelativeTimeHelper, TimeUnit and RelativeNumeric
+  numbers/           NumberHelper, CurrencyHelper, the reader of typed numbers
+                     and the writing of digits
   units/             UnitHelper, MeasureUnit, UnitSystem, UnitQuantity, TemperatureScale
   cldr/              the generated language data
   errors/            the sealed FormatError and its cases
-  generator/         writes the files of cldr/; runs in tool/generate_cldr.dart, never in an app
 ```
 
-The tests follow the same layout under `test/src/format/`, and
+The generator that writes the files of `cldr/` lives in
+`lib/src/tooling/format/`; it runs in `tool/generate_cldr.dart`, never in an
+app.
+
+The tests follow the same layout under `test/src/values/format/`, and
 `test/format/scenarios/` runs each helper on many languages, values and edge
 cases. `test/format/samples_test.dart` checks a few values of each helper in
 French and English.

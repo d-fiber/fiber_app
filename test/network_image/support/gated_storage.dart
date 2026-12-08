@@ -32,9 +32,9 @@ import 'dart:io';
 import 'dart:ui' as ui;
 
 import 'package:fiber_app/fiber_app.dart';
-import 'package:fiber_app/src/network_image/storage/files/file_image_storage.dart';
-import 'package:fiber_app/src/network_image/storage/image_storage.dart';
-import 'package:fiber_app/src/network_image/storage/stored_image.dart';
+import 'package:fiber_app/src/ui/network_image/storage/file_image_storage.dart';
+import 'package:fiber_app/src/ui/network_image/storage/image_storage.dart';
+import 'package:fiber_app/src/ui/network_image/storage/stored_image.dart';
 import 'package:fiber_network_media_d/network_media_d.dart';
 
 /// The files of a folder, whose listing and whose end of a download wait

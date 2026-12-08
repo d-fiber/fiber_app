@@ -28,7 +28,7 @@
 // in legal action.
 
 /// Downloads the currencies of Unicode CLDR and writes the `Currency` enum
-/// into `lib/src/money/currency/currency.g.dart`.
+/// into `lib/src/values/money/currency/currency.g.dart`.
 ///
 /// Run it from `fiber/app` with `dart run tool/generate_currencies.dart`.
 /// It downloads, from the release `cldrVersion` of the `cldr-json`
@@ -39,21 +39,21 @@
 /// that `Currency.current` and `Currency.languageOf` read.
 ///
 /// This file only downloads, writes and reports; turning the CLDR data into
-/// Dart lives in `CurrencyFile`, under `lib/src/money/generator/`, and the
-/// download of the release in `lib/src/kit_common/generator/`, which the
+/// Dart lives in `CurrencyFile`, under `lib/src/tooling/money/`, and the
+/// download of the release in `lib/src/tooling/kit_common/`, which the
 /// generator of format uses too.
 library;
 
 import 'dart:async';
 import 'dart:io';
 
-import 'package:fiber_app/src/kit_common/generator/cldr_source.dart';
-import 'package:fiber_app/src/kit_common/generator/generated_files.dart';
-import 'package:fiber_app/src/kit_common/generator/json_values.dart';
-import 'package:fiber_app/src/money/generator/currency_file.dart';
+import 'package:fiber_app/src/tooling/kit_common/cldr_source.dart';
+import 'package:fiber_app/src/tooling/kit_common/generated_files.dart';
+import 'package:fiber_app/src/tooling/kit_common/json_values.dart';
+import 'package:fiber_app/src/tooling/money/currency_file.dart';
 
 /// The file of the `Currency` enum, from the folder of `fiber_app`.
-const String _currencyPath = 'lib/src/money/currency/currency.g.dart';
+const String _currencyPath = 'lib/src/values/money/currency/currency.g.dart';
 
 Future<void> main() async {
   final source = CldrSource();

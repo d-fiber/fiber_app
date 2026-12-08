@@ -30,7 +30,7 @@
 import 'dart:async';
 
 import 'package:fiber_app/fiber_app.dart';
-import 'package:fiber_app/src/provider/notifier/lifecycle/notify_after_dispose.dart';
+import 'package:fiber_app/src/state/notifier/lifecycle/notify_after_dispose.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 

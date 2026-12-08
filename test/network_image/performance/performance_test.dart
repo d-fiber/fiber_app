@@ -32,7 +32,7 @@ import 'dart:io';
 import 'dart:math' as math;
 
 import 'package:fiber_app/fiber_app.dart';
-import 'package:fiber_app/src/network_image/image/blurhash/background_blur_hash.dart';
+import 'package:fiber_app/src/ui/network_image/image/background_blur_hash.dart';
 import 'package:fiber_network_media_d/network_media_d.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';

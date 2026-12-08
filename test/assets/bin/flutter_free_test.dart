@@ -51,7 +51,7 @@ void main() {
         (uri) =>
             uri.startsWith('package:flutter') ||
             uri.startsWith('dart:ui') ||
-            uri.contains('/src/assets/types/') ||
+            uri.contains('/src/media/') ||
             uri == 'package:fiber_app/fiber_app.dart',
       ),
       isEmpty,
@@ -59,7 +59,7 @@ void main() {
     expect(
       imports,
       contains(
-        'package:fiber_app/src/assets/command/generate/generate_assets_command.dart',
+        'package:fiber_app/src/tooling/assets/command/generate_assets_command.dart',
       ),
     );
   });

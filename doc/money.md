@@ -365,23 +365,25 @@ makes sure two currencies are never mixed silently.
 `package:fiber_app/fiber_app.dart` exports what an app uses, with
 `RoundingMode` and `TaggedLanguage` from [kit_common](kit_common.md),
 which holds what money shares with format and measure. The code is under
-`lib/src/money/`, one public concept per file, in folders named by what
+`lib/src/values/money/`, one public concept per file, in folders named by what
 their files are:
 
 ```
-lib/src/money/
+lib/src/values/money/
   money/          Money, and the text toString and the errors write an amount with
   currency/       the generated Currency enum, and the region and language it reads
   errors/         the sealed MoneyError and its cases, and the amount of a division by zero
-  generator/      writes currency.g.dart; runs in tool/generate_currencies.dart, never in an app
 ```
 
-The tests follow the same layout under `test/src/money/`, and
+The generator that writes `currency.g.dart` lives in `lib/src/tooling/money/`;
+it runs in `tool/generate_currencies.dart`, never in an app.
+
+The tests follow the same layout under `test/src/values/money/`, and
 `test/money/scenarios/` checks each operation on many amounts against an independent computation.
 
 ## Generating the currencies
 
-`lib/src/money/currency/currency.g.dart`, the `Currency` enum, is generated
+`lib/src/values/money/currency/currency.g.dart`, the `Currency` enum, is generated
 from the Unicode CLDR release that `cldrVersion` of kit_common pins, the
 same release format writes its phrases from. Nothing of CLDR is kept in the
 repository: the tool downloads `currencyData.json`, the English

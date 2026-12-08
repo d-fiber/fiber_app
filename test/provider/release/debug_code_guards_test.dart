@@ -32,23 +32,23 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 
 const _filesCallingDebugHooks = [
-  'lib/src/provider/consumer/provider_builder.dart',
-  'lib/src/provider/propagation/dispatch/dispatcher.dart',
-  'lib/src/provider/consumer/render/provider_opacity.dart',
-  'lib/src/provider/consumer/render/provider_paint.dart',
-  'lib/src/provider/consumer/render/render_binding_state.dart',
+  'lib/src/state/consumer/provider_builder.dart',
+  'lib/src/state/propagation/dispatch/dispatcher.dart',
+  'lib/src/state/consumer/render/provider_opacity.dart',
+  'lib/src/state/consumer/render/provider_paint.dart',
+  'lib/src/state/consumer/render/render_binding_state.dart',
 ];
 
 const _filesDeclaringDebugHooks = [
-  'lib/src/provider/debug/hooks/consumer_debug_hooks.dart',
-  'lib/src/provider/debug/hooks/dispatcher_debug_hooks.dart',
-  'lib/src/provider/debug/hooks/render_debug_hooks.dart',
+  'lib/src/state/debug/hooks/consumer_debug_hooks.dart',
+  'lib/src/state/debug/hooks/dispatcher_debug_hooks.dart',
+  'lib/src/state/debug/hooks/render_debug_hooks.dart',
 ];
 
 const _filesDeclaringNotifierDebugHooks = [
-  'lib/src/provider/notifier/lifecycle/notify_after_dispose.dart',
-  'lib/src/provider/notifier/lifecycle/notifier_lifecycle_listener.dart',
-  'lib/src/provider/notifier/resources/debug_live_subscriptions.dart',
+  'lib/src/state/notifier/lifecycle/notify_after_dispose.dart',
+  'lib/src/state/notifier/lifecycle/notifier_lifecycle_listener.dart',
+  'lib/src/state/notifier/resources/debug_live_subscriptions.dart',
 ];
 
 const _linesBeforeTheCallThatMayHoldTheGuard = 2;
@@ -113,11 +113,11 @@ void main() {
   test('the rebuild overlay is debug only', () {
     // Act
     final overlay = File(
-      'lib/src/provider/debug/overlay/provider_debug_overlay.dart',
+      'lib/src/state/debug/overlay/provider_debug_overlay.dart',
     ).readAsStringSync();
-    final host = File('lib/src/provider/debug/overlay/overlay_host.dart')
+    final host = File('lib/src/state/debug/overlay/overlay_host.dart')
         .readAsStringSync();
-    final debug = File('lib/src/provider/debug/provider_debug.dart')
+    final debug = File('lib/src/state/debug/provider_debug.dart')
         .readAsStringSync();
 
     // Assert
@@ -153,7 +153,7 @@ void main() {
 
   test('the debug hooks of ProviderNotifier bail out in release', () {
     // Arrange
-    final notifier = File('lib/src/provider/notifier/provider_notifier.dart')
+    final notifier = File('lib/src/state/notifier/provider_notifier.dart')
         .readAsStringSync();
 
     // Act

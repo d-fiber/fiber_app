@@ -48541,7 +48541,7 @@ s=p}for(;;)switch(s){case 0:p=4
 g=n.c
 m=g==null?n.c=new A.AU():g
 f=n.b
-l=f==null?n.b=A.aGG("package:fiber_app/src/provider/debug/provider_debug.dart",b,n.a):f
+l=f==null?n.b=A.aGG("package:fiber_app/src/state/debug/provider_debug.dart",b,n.a):f
 k=a==null?"ProviderDebug.explainRebuilds":"ProviderDebug.explainRebuilds = "+A.k(a)
 s=7
 return A.q(l.wm(k,m,!1),$async$BR)

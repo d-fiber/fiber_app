@@ -33,11 +33,11 @@ import 'dart:ui' as ui;
 
 import 'package:clock/clock.dart';
 import 'package:fiber_app/fiber_app.dart';
-import 'package:fiber_app/src/network_image/cache/cache_environment.dart';
-import 'package:fiber_app/src/network_image/image/blurhash/background_blur_hash.dart';
-import 'package:fiber_app/src/network_image/storage/files/file_image_storage.dart';
-import 'package:fiber_app/src/network_image/storage/image_storage.dart';
-import 'package:fiber_app/src/network_image/storage/stored_image.dart';
+import 'package:fiber_app/src/ui/network_image/cache/cache_environment.dart';
+import 'package:fiber_app/src/ui/network_image/image/background_blur_hash.dart';
+import 'package:fiber_app/src/ui/network_image/storage/file_image_storage.dart';
+import 'package:fiber_app/src/ui/network_image/storage/image_storage.dart';
+import 'package:fiber_app/src/ui/network_image/storage/stored_image.dart';
 import 'package:fiber_network_media_d/network_media_d.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';

@@ -144,9 +144,9 @@ void main() {
     ]);
   });
 
-  test('the capture comes from lib/src/analytika', () {
+  test('the capture comes from lib/src/analytics', () {
     // Arrange
-    const capture = "export 'package:fiber_app/src/analytika/";
+    const capture = "export 'package:fiber_app/src/analytics/";
     final library = File('lib/fiber_app.dart').readAsLinesSync();
 
     // Act
@@ -357,41 +357,41 @@ void main() {
     expect(functions, hasLength(11));
   });
 
-  test('navigator and the typed assets come from lib/src, not the tools', () {
+  test('navigation and the typed assets come from lib/src, not tooling', () {
     // Arrange
     final app = File('lib/fiber_app.dart').readAsLinesSync();
 
     // Act
     final navigator = app.where(
-      (line) => line.startsWith("export 'package:fiber_app/src/navigator/"),
+      (line) => line.startsWith("export 'package:fiber_app/src/navigation/"),
     );
     final assets = app.where(
-      (line) => line.startsWith("export 'package:fiber_app/src/assets/"),
+      (line) => line.startsWith("export 'package:fiber_app/src/media/"),
     );
 
     // Assert
     expect(navigator, isNotEmpty);
-    expect(navigator, everyElement(isNot(contains('/navigator/builder/'))));
+    expect(navigator, everyElement(isNot(contains('/tooling/'))));
     expect(assets, isNotEmpty);
-    expect(assets, everyElement(contains('/assets/types/')));
-    expect(app, everyElement(isNot(contains('/src/strings/'))));
+    expect(assets, everyElement(contains('/media/assets/')));
+    expect(app, everyElement(isNot(contains('/src/tooling/'))));
   });
 
-  test('provider comes from lib/src/provider, its test kit from testing', () {
+  test('provider comes from lib/src/state, its test kit from testing', () {
     // Arrange
-    const provider = "export 'package:fiber_app/src/provider/";
+    const provider = "export 'package:fiber_app/src/state/";
+    const kit = "export 'package:fiber_app/src/testing/";
     final app = File('lib/fiber_app.dart').readAsLinesSync();
     final testing = File('lib/testing.dart').readAsLinesSync();
 
     // Act
     final appExports = app.where((line) => line.startsWith(provider));
-    final testingExports = testing.where((line) => line.startsWith(provider));
+    final testingExports = testing.where((line) => line.startsWith(kit));
 
     // Assert
     expect(appExports, isNotEmpty);
-    expect(appExports, everyElement(isNot(contains('/provider/testing/'))));
+    expect(app, everyElement(isNot(startsWith(kit))));
     expect(testingExports, isNotEmpty);
-    expect(testingExports, everyElement(contains('/provider/testing/')));
     for (final line in [...appExports, ...testingExports]) {
       final path = line.substring("export 'package:fiber_app/".length);
       final file = File('lib/${path.substring(0, path.indexOf("'"))}');
@@ -401,11 +401,19 @@ void main() {
 
   test('the kits and network_image come from lib/src, not their tools', () {
     // Arrange
-    const folders = ['format', 'measure', 'money', 'network_image'];
+    const folders = [
+      'values/format',
+      'values/measure',
+      'values/money',
+      'ui/network_image',
+    ];
     final app = File('lib/fiber_app.dart').readAsStringSync();
-    final exports = RegExp("export 'package:fiber_app/src/([a-z_]+)/([^']+)'")
-        .allMatches(app)
-        .where((match) => [...folders, 'kit_common'].contains(match[1]));
+    final exports =
+        RegExp("export 'package:fiber_app/src/([a-z_]+/[a-z_]+)/([^']+)'")
+            .allMatches(app)
+            .where(
+              (match) => [...folders, 'values/kit_common'].contains(match[1]),
+            );
 
     // Act
     final paths = [
@@ -416,12 +424,15 @@ void main() {
     for (final folder in folders) {
       expect(paths, contains(startsWith('lib/src/$folder/')), reason: folder);
     }
-    expect(paths, everyElement(isNot(contains('/generator/'))));
+    expect(paths, everyElement(isNot(contains('/tooling/'))));
     expect(paths, everyElement(isNot(contains('/testing/'))));
-    expect(paths.where((path) => path.startsWith('lib/src/kit_common/')), [
-      'lib/src/kit_common/arithmetic/rounding_mode.dart',
-      'lib/src/kit_common/language/tagged_language.dart',
-    ]);
+    expect(
+      paths.where((path) => path.startsWith('lib/src/values/kit_common/')),
+      [
+        'lib/src/values/kit_common/arithmetic/rounding_mode.dart',
+        'lib/src/values/kit_common/language/tagged_language.dart',
+      ],
+    );
     for (final path in paths) {
       expect(File(path).existsSync(), isTrue, reason: path);
     }

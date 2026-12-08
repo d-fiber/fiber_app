@@ -44,7 +44,7 @@ The commands only run on your machine or in CI. Your app compiles the
 generated file and the typed assets it imports from
 `package:fiber_app/fiber_app.dart`, never the code of the commands.
 
-The commands are also classes of `fiber_app`, in `lib/src/assets/command`
+The commands are also classes of `fiber_app`, in `lib/src/tooling/assets/command`
 (`GenerateAssetsCommand`, `UnusedAssetsCommand`, `CleanAssetsCommand`),
 which the scripts of `bin/` run. `run` works on the current folder and sets
 the exit code of the process; `execute` works on any folder, writes to the
@@ -134,7 +134,7 @@ generated file with the rest of your code.
 ### The typed assets
 
 The extension of a file decides what its getter gives. The types live in
-`lib/src/assets/types`, and `package:fiber_app/fiber_app.dart` exports them:
+`lib/src/media/assets`, and `package:fiber_app/fiber_app.dart` exports them:
 
 | Files | Getter | What it does |
 | --- | --- | --- |
@@ -725,10 +725,12 @@ you.
 
 ## How the code is organized
 
-Each folder of `lib/src/assets/` of `fiber_app` holds one step of the work,
-and the tests under `test/src/assets/` follow the same layout. The steps the
+Each folder of `lib/src/tooling/assets/` of `fiber_app` holds one step of the
+work, the typed assets an app reads live in `lib/src/media/assets/`, and the
+tests under `test/src/tooling/assets/` and `test/src/media/assets/` follow the
+same layout. The steps the
 analyzer plugin also needs, such as the reading of `tree/`, of
-`pubspec/reading/`, of `naming/` and of `usage/`, live under the same paths in `fiber/app/lints`,
+`pubspec/reading/`, of `naming/` and of `usage/`, live in `lib/src/assets/` of `fiber/app/lints`,
 the package `fiber_app_lints`:
 
 | Folder | What it holds |
@@ -738,7 +740,7 @@ the package `fiber_app_lints`:
 | `tree/` | the assets folder as files, groups and folders |
 | `naming/` | turning file names into getters |
 | `generation/` | the source of `assets.g.dart` |
-| `types/` | the typed assets the generated file gives, for the app |
+| `media/assets/` | the typed assets the generated file gives, for the app, one folder per kind |
 | `pubspec/` | reading and editing `pubspec.yaml` |
 | `usage/` | the search for unused assets |
 | `clean/` | deleting files and folders, and renaming the getters that changed |

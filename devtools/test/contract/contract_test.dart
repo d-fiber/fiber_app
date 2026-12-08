@@ -46,7 +46,7 @@ import 'dart:io';
 
 import 'package:fiber_app/fiber_app.dart';
 // ignore: implementation_imports
-import 'package:fiber_app/src/provider/debug/provider_debug.dart'
+import 'package:fiber_app/src/state/debug/provider_debug.dart'
     show
         debugExplainRebuildsExtension,
         debugProviderPostEvent,

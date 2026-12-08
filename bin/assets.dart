@@ -27,7 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/assets/command/generate/generate_assets_command.dart';
+import 'package:fiber_app/src/tooling/assets/command/generate_assets_command.dart';
 
 /// Generates `lib/gen/assets.g.dart` from the assets folder of the app, and
 /// declares in `pubspec.yaml` the folders it does not list yet.

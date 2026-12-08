@@ -373,32 +373,32 @@ A few words mean one thing everywhere in the code:
 | upkeep | The deletions in the background: expired images, files no entry holds, images over the budget. `MediaEviction` of `network_media_d` decides what goes; the upkeep decides when. |
 | in use | An image a download writes until its entry is saved, a paused download keeps, or a controller holds: the upkeep leaves its entry and every one of its files. |
 
-`lib/src/network_image/` is sorted by what each part is:
+`lib/src/ui/network_image/` is sorted by what each part is:
 
 ```
-cache/            NetworkImageCache, its options, its environment, its lazy opening
-  requests/       ImageRequest, ImageCancellation
-  in_use/         the counts of what callers keep
-  upkeep/         CacheUpkeep, which runs the MediaEviction of network_media_d
+cache/            NetworkImageCache, its options, its environment, its lazy opening,
+                  ImageRequest, ImageCancellation, the counts of what callers keep,
+                  and CacheUpkeep, which runs the MediaEviction of network_media_d
 controller/       NetworkImageViewController, ImageDownloadController, the sealed states and their status, the attempts and reservations
-download/         one shared ImageDownload, the running ones, the slots, the ImageDownloader
-  http/           ImageHttpClient, the sealed queries and answers, ranges, Retry-After
-  resume/         the partial downloads kept for a resume
+download/         one shared ImageDownload, the running ones, the slots, the ImageDownloader,
+                  ImageHttpClient, the sealed queries and answers, ranges, Retry-After,
+                  and the partial downloads kept for a resume
 errors/           NetworkImageException and NetworkImageErrorCode
-image/            CachedImage, ImageLocation
-  inspection/     the ImageInspector and the ImageFacts it learns
-  blurhash/       BlurHash, its encoder and decoder
-storage/          the ImageStorage contract, and what the cache reads in a MediaEntry
-  files/          the files of a device, through the MediaFiles of network_media_d
-  web/            the browser, which keeps no byte
-testing/          startNetworkImageCacheForTest
-widgets/          NetworkImageView, its binding, box, placeholder and error builder
-  providers/      CachedImageProvider, BlurHashImage and the codec of raw pixels
+image/            CachedImage, ImageLocation, the ImageInspector and the ImageFacts
+                  it learns, BlurHash, its encoder and decoder
+storage/          the ImageStorage contract, what the cache reads in a MediaEntry,
+                  the files of a device, through the MediaFiles of network_media_d,
+                  and the browser, which keeps no byte
+widgets/          NetworkImageView, its binding, box, placeholder and error builder,
+                  CachedImageProvider, BlurHashImage and the codec of raw pixels
 ```
+
+`startNetworkImageCacheForTest`, exported by `lib/testing.dart`, lives in
+`lib/src/testing/network_image/`.
 
 The closed sets are sealed classes, read with an exhaustive `switch`: the states of a controller, the location of an image, the queries the cache sends a server and its answers, the reservations a controller makes. What changes with the platform is a storage of its own, picked once when the cache starts.
 
-`test/src/network_image/` follows the same tree. `test/network_image/scenarios/` holds the end-to-end cases of the table above, and `test/network_image/performance/` the measurements. A small app that shows it runs in [example/network_image](../example/network_image/README.md).
+`test/src/ui/network_image/` follows the same tree. `test/network_image/scenarios/` holds the end-to-end cases of the table above, and `test/network_image/performance/` the measurements. A small app that shows it runs in [example/network_image](../example/network_image/README.md).
 
 ## FAQ
 

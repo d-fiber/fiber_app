@@ -1,7 +1,8 @@
 ## Unreleased
 
+- The tab reads the debug library of provider at `package:fiber_app/src/state/debug/provider_debug.dart`, its path once `fiber_app` grouped its sources by family. The built tab in `extension/devtools` reads the same path.
 - The source moved from `packages/devtools/provider` to `fiber/app/devtools`, a package nested in `fiber_app` like its example, with its own pubspec. It is built with `--dest=../extension/devtools` and validated with `--package=..`; the example depends on `fiber_app` through `../..`.
-- provider moved into `fiber_app`: the extension is built into `fiber/app/extension/devtools`, with `--dest=../../../fiber/app/extension/devtools`, and DevTools lists it as `fiber_app`, so `devtools_options.yaml` says `- fiber_app: true` in place of `- fiber_provider: true`. It evaluates `ProviderDebug` in `package:fiber_app/src/provider/debug/provider_debug.dart`; the names of the requests (`ext.provider.*`) and of the events (`provider:rebuild`, `provider:useless_notify`) do not change. The tests and the example depend on `fiber_app` in place of `fiber_provider`.
+- provider moved into `fiber_app`: the extension is built into `fiber/app/extension/devtools`, with `--dest=../../../fiber/app/extension/devtools`, and DevTools lists it as `fiber_app`, so `devtools_options.yaml` says `- fiber_app: true` in place of `- fiber_provider: true`. It evaluates `ProviderDebug` in `package:fiber_app/src/state/debug/provider_debug.dart`; the names of the requests (`ext.provider.*`) and of the events (`provider:rebuild`, `provider:useless_notify`) do not change. The tests and the example depend on `fiber_app` in place of `fiber_provider`.
 - `ProviderEvent`, `StatsSnapshot`, `ConsumerInfo`, `NotifierInfo` and `UselessSite` use `Parity` of `fiber_parity`: they compare as before, lists and maps by their contents, and `toString` names each field.
 
 ## 1.0.0

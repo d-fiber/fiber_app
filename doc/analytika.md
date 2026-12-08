@@ -16,7 +16,7 @@ services side keeps.
   package) opens and closes the analytics, follows the consent, records the runs, the
   sessions and the events of the app, and reads, deletes, exports and sends what was
   recorded. A service uses it, so it never sees a widget.
-- The capture, part of `fiber_app` under `lib/src/analytika`, turns what happens on
+- The capture, part of `fiber_app` under `lib/src/analytics`, turns what happens on
   the screen into rows: the pointers, the focus, the navigator and the widget tree. It
   only exists on the app side, which is the only side that has a screen.
 
@@ -375,7 +375,7 @@ when it closes, or stop one part only, such as `AnalytikaCapture.fields.stop()`.
 ## How the code is organized
 
 ```
-lib/src/analytika/
+lib/src/analytics/
   analytika_capture.dart  AnalytikaCapture, the public configure, start and stop
   capture_state.dart      what the capture holds while the app runs
   capture/                the pointers, the taps, the rage taps, the focus, the
@@ -388,7 +388,7 @@ lib/src/analytika/
   errors/                 AnalytikaCaptureException and its codes
 ```
 
-The tests mirror this tree under `test/src/analytika/`, and `test/analytika/scenarios/`
+The tests mirror this tree under `test/src/analytics/`, and `test/analytika/scenarios/`
 runs whole flows of an app, from a tap to the rows analytika keeps.
 
 ## Main classes

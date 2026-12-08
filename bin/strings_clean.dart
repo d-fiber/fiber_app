@@ -27,7 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/strings/command/clean/clean_strings_command.dart';
+import 'package:fiber_app/src/tooling/strings/clean/clean_strings_command.dart';
 
 /// Removes from the CSV file the strings the code never uses, after asking,
 /// and writes the getters again.

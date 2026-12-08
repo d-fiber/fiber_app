@@ -28,10 +28,10 @@
 // in legal action.
 
 import 'package:fiber_app/fiber_app.dart';
-import 'package:fiber_app/src/navigator/builder/checking/refusals/routes_refusal.dart';
-import 'package:fiber_app/src/navigator/builder/model/view_declaration.dart';
-import 'package:fiber_app/src/navigator/builder/writing/routes_library_writer.dart';
-import 'package:fiber_app/src/navigator/runtime/matching/route_matcher.dart';
+import 'package:fiber_app/src/navigation/matching/route_matcher.dart';
+import 'package:fiber_app/src/tooling/navigator/checking/routes_refusal.dart';
+import 'package:fiber_app/src/tooling/navigator/model/view_declaration.dart';
+import 'package:fiber_app/src/tooling/navigator/writing/routes_library_writer.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/view_fixture.dart';

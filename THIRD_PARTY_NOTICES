@@ -1,4 +1,4 @@
-Parts of provider, in lib/src/provider of this package, are adapted from
+Parts of provider, in lib/src/state of this package, are adapted from
 package:provider (https://pub.dev/packages/provider), distributed under the
 following license:
 

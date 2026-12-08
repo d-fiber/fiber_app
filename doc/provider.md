@@ -57,7 +57,7 @@ Then import it:
 import 'package:fiber_app/fiber_app.dart';
 ```
 
-provider lives in `fiber_app` itself, under `lib/src/provider`, and
+provider lives in `fiber_app` itself, under `lib/src/state`, and
 `package:fiber_app/fiber_app.dart` exports its public classes, so every
 class below is available from that one import.
 
@@ -1103,10 +1103,11 @@ meaning:
 
 provider is part of `fiber_app`. `lib/fiber_app.dart` exports its classes
 and `lib/testing.dart` its test kit. Everything else is under
-`lib/src/provider`, one public concept per file:
+`lib/src/state`, one public concept per file, and the test kit under
+`lib/src/testing`:
 
 ```
-lib/src/provider/
+lib/src/state/
   notifier/      ProviderNotifier, its hooks, listenTo and .store(this)
   scope/         Provider, ProviderMulti2 to 6, ProviderStateNotifier, context.read
   propagation/   how a notify reaches the consumers
@@ -1114,10 +1115,11 @@ lib/src/provider/
   select/        select and Versioned
   navigation/    ProviderRouteObserver
   debug/         ProviderDebug, the rebuild overlay, the DevTools data
-  testing/       the test kit, exported by lib/testing.dart
+lib/src/testing/  the test kit, exported by lib/testing.dart
 ```
 
-The tests under `test/src/provider` mirror `lib/src/provider` file by file.
+The tests under `test/src/state` and `test/src/testing` mirror
+`lib/src/state` and `lib/src/testing` file by file.
 `test/provider` holds the rest: the scenarios, the integration and release
 checks, and `fuzz`, the fuzz tests and the benchmarks, run with
 `--dart-define=BENCH=true`. The history of provider, from before it moved

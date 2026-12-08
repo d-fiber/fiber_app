@@ -1,0 +1,82 @@
+// Copyright (C) 2026 Fiber
+//
+// All rights reserved. This script, including its code and logic, is the
+// exclusive property of Fiber. Redistribution, reproduction,
+// or modification of any part of this script is strictly prohibited
+// without prior written permission from Fiber.
+//
+// Conditions of use:
+// - The code may not be copied, duplicated, or used, in whole or in part,
+//   for any purpose without explicit authorization.
+// - Redistribution of this code, with or without modification, is not
+//   permitted unless expressly agreed upon by Fiber.
+// - The name "Fiber" and any associated branding, logos, or
+//   trademarks may not be used to endorse or promote derived products
+//   or services without prior written approval.
+//
+// Disclaimer:
+// THIS SCRIPT AND ITS CODE ARE PROVIDED "AS IS" WITHOUT WARRANTY OF ANY KIND,
+// EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY,
+// FITNESS FOR A PARTICULAR PURPOSE, OR NON-INFRINGEMENT. IN NO EVENT SHALL
+// Fiber BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+// EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING BUT NOT LIMITED TO LOSS OF USE,
+// DATA, PROFITS, OR BUSINESS INTERRUPTION) ARISING OUT OF OR RELATED TO THE USE
+// OR INABILITY TO USE THIS SCRIPT, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+//
+// Unauthorized copying or reproduction of this script, in whole or in part,
+// is a violation of applicable intellectual property laws and will result
+// in legal action.
+
+import 'package:fiber_app/src/state/propagation/lookup/notifier_lookup.dart';
+import 'package:fiber_app/src/state/scope/multi/provider_multi.dart';
+import 'package:fiber_app/src/state/scope/multi/provider_multi_slot.dart';
+import 'package:flutter/widgets.dart';
+
+/// A screen built once with two notifiers, created with it and disposed
+/// when it leaves the tree.
+///
+/// Use it when a screen needs several view models, such as one of its own
+/// next to a shared one, instead of nesting `Provider`s. The types are
+/// inferred from the `create` functions, and the parts that change are
+/// wrapped in `ProviderBuilder<P1>(...)`:
+///
+/// ```dart
+/// ProviderMulti2(
+///   create1: Provider1.new,
+///   create2: Provider2.new,
+///   builder: (context, provider1, provider2) => ...,
+/// );
+/// ```
+///
+/// Each notifier can also be read lower in the tree with
+/// `context.read<P1>()`. The two types must be different.
+final class ProviderMulti2<P1 extends ChangeNotifier, P2 extends ChangeNotifier>
+    extends ProviderMulti {
+  /// Creates notifier 1, once.
+  final P1 Function() create1;
+
+  /// Creates notifier 2, once.
+  final P2 Function() create2;
+
+  /// Builds the screen once. Never rebuilt by `notifyListeners()`.
+  final Widget Function(BuildContext context, P1 provider1, P2 provider2)
+  builder;
+
+  /// The notifiers created by the `create` functions, given to [builder].
+  const ProviderMulti2({
+    super.key,
+    required this.create1,
+    required this.create2,
+    required this.builder,
+  });
+
+  @override
+  List<ProviderMultiSlot<ChangeNotifier>> get slots => [
+    ProviderMultiSlot<P1>(create1),
+    ProviderMultiSlot<P2>(create2),
+  ];
+
+  @override
+  Widget buildScreen(BuildContext context) =>
+      builder(context, findNotifier<P1>(context), findNotifier<P2>(context));
+}

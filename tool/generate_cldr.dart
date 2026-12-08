@@ -28,7 +28,7 @@
 // in legal action.
 
 /// Downloads the Unicode CLDR data the helpers of format need and writes it
-/// as Dart under `lib/src/format/cldr/`.
+/// as Dart under `lib/src/values/format/cldr/`.
 ///
 /// Run it from `fiber/app` with `dart run tool/generate_cldr.dart`. It
 /// reads the locales intl formats dates in, finds the CLDR folder of each,
@@ -43,9 +43,9 @@
 /// `tool/generate_currencies.dart`, on the same release.
 ///
 /// This file only downloads, writes and reports; turning the CLDR data into
-/// Dart lives in `lib/src/format/generator/`, which runs here and never in
+/// Dart lives in `lib/src/tooling/format/`, which runs here and never in
 /// an app, and the download of the release in
-/// `lib/src/kit_common/generator/`.
+/// `lib/src/tooling/kit_common/`.
 ///
 /// It prints the locales that use the data of their language for want of
 /// their own, the ones that fall back to English, the ones without plural
@@ -55,23 +55,24 @@ library;
 import 'dart:async';
 import 'dart:io';
 
-import 'package:fiber_app/src/format/generator/cldr_data_exception.dart';
-import 'package:fiber_app/src/format/generator/locales/locale_resolution.dart';
-import 'package:fiber_app/src/format/generator/locales/locale_resolver.dart';
-import 'package:fiber_app/src/format/generator/source/cldr_folder.dart';
-import 'package:fiber_app/src/format/generator/writing/locales_file.dart';
-import 'package:fiber_app/src/format/generator/writing/plural_rule_compiler.dart';
-import 'package:fiber_app/src/format/generator/writing/unit_preferences_file.dart';
-import 'package:fiber_app/src/kit_common/generator/cldr_source.dart';
-import 'package:fiber_app/src/kit_common/generator/generated_files.dart';
-import 'package:fiber_app/src/kit_common/generator/json_values.dart';
+import 'package:fiber_app/src/tooling/format/cldr_data_exception.dart';
+import 'package:fiber_app/src/tooling/format/locales/locale_resolution.dart';
+import 'package:fiber_app/src/tooling/format/locales/locale_resolver.dart';
+import 'package:fiber_app/src/tooling/format/source/cldr_folder.dart';
+import 'package:fiber_app/src/tooling/format/writing/locales_file.dart';
+import 'package:fiber_app/src/tooling/format/writing/plural_rule_compiler.dart';
+import 'package:fiber_app/src/tooling/format/writing/unit_preferences_file.dart';
+import 'package:fiber_app/src/tooling/kit_common/cldr_source.dart';
+import 'package:fiber_app/src/tooling/kit_common/generated_files.dart';
+import 'package:fiber_app/src/tooling/kit_common/json_values.dart';
 import 'package:intl/date_symbol_data_local.dart';
 
 /// The file of the locales, from the folder of `fiber_app`.
-const String _localesPath = 'lib/src/format/cldr/cldr_locales.g.dart';
+const String _localesPath = 'lib/src/values/format/cldr/cldr_locales.g.dart';
 
 /// The file of the unit preferences, from the folder of `fiber_app`.
-const String _preferencesPath = 'lib/src/format/cldr/unit_preferences.g.dart';
+const String _preferencesPath =
+    'lib/src/values/format/cldr/unit_preferences.g.dart';
 
 /// How many CLDR folders download at once.
 const int _foldersAtOnce = 12;

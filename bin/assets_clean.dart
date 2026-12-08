@@ -27,7 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/assets/command/clean/clean_assets_command.dart';
+import 'package:fiber_app/src/tooling/assets/command/clean_assets_command.dart';
 
 /// Deletes the assets of the app nothing uses, after asking, and generates
 /// `lib/gen/assets.g.dart` again.

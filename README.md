@@ -240,7 +240,7 @@ final class CartProvider extends ProviderNotifier<CartState> {
 
 ### The analytics are recorded by the services
 
-Of the analytics, `fiber_app` exports only the capture, which it holds in `lib/src/analytika`: the taps, the scrolls, the focus, the screens and the sections, which it records on its own once the user consented. `Analytika` itself is not visible from the app: the consent, the custom events, the errors shown, the retries, the reads and the reports stay on the services side, in `fiber_analytika`.
+Of the analytics, `fiber_app` exports only the capture, which it holds in `lib/src/analytics`: the taps, the scrolls, the focus, the screens and the sections, which it records on its own once the user consented. `Analytika` itself is not visible from the app: the consent, the custom events, the errors shown, the retries, the reads and the reports stay on the services side, in `fiber_analytika`.
 
 A custom event is recorded by the service that knows it happened, with the `analytika` getter of `ServiceImpl`. The provider calls the service, as for anything else:
 
@@ -267,31 +267,31 @@ The full library is still in the dependency graph of the app, through its servic
 
 ## Provider
 
-provider, the state of the screens, is part of `fiber_app`, in `lib/src/provider`. Each screen has a provider, a `ProviderNotifier` that holds its state; `Provider` creates it and builds the screen once, and each `ProviderBuilder` rebuilds only when what it selects changed. The guide, with the lifecycle hooks, the debug tools, the test kit and the FAQ, is [doc/provider.md](doc/provider.md).
+provider, the state of the screens, is part of `fiber_app`, in `lib/src/state`. Each screen has a provider, a `ProviderNotifier` that holds its state; `Provider` creates it and builds the screen once, and each `ProviderBuilder` rebuilds only when what it selects changed. The guide, with the lifecycle hooks, the debug tools, the test kit and the FAQ, is [doc/provider.md](doc/provider.md).
 
 ## Analytics capture
 
-The capture of the analytics is part of `fiber_app`, in `lib/src/analytika`. Once `runApp` started it, it records the taps, the rage taps, the scrolls, the focus of the text fields, the screens and the sections people see, and analytika, on the services side, keeps them once the user consented. `Tracked`, `TrackedForm` and `TrackedTabs` give stable names to what your funnels count. The guide, with the parts of the capture, the edge cases and the FAQ, is [doc/analytika.md](doc/analytika.md).
+The capture of the analytics is part of `fiber_app`, in `lib/src/analytics`. Once `runApp` started it, it records the taps, the rage taps, the scrolls, the focus of the text fields, the screens and the sections people see, and analytika, on the services side, keeps them once the user consented. `Tracked`, `TrackedForm` and `TrackedTabs` give stable names to what your funnels count. The guide, with the parts of the capture, the edge cases and the FAQ, is [doc/analytika.md](doc/analytika.md).
 
 ## Navigator
 
-navigator, the routes of the app, is part of `fiber_app`, in `lib/src/navigator`. A screen marked `@NavigatorView` gets its route, its typed arguments and a typed way to open it on `context.navigator`, written to `lib/gen/app_routes.g.dart` by `dart run fiber_app:build`. The guide is [doc/navigator.md](doc/navigator.md), and its history before the move [doc/navigator_changelog.md](doc/navigator_changelog.md). A small app that shows it runs in [example/navigator](example/navigator/README.md).
+navigator, the routes of the app, is part of `fiber_app`, in `lib/src/navigation`, and its builder in `lib/src/tooling/navigator`. A screen marked `@NavigatorView` gets its route, its typed arguments and a typed way to open it on `context.navigator`, written to `lib/gen/app_routes.g.dart` by `dart run fiber_app:build`. The guide is [doc/navigator.md](doc/navigator.md), and its history before the move [doc/navigator_changelog.md](doc/navigator_changelog.md). A small app that shows it runs in [example/navigator](example/navigator/README.md).
 
 ## Assets
 
-The typed assets are part of `fiber_app`, in `lib/src/assets`. `dart run fiber_app:assets` turns the `assets` folder into getters, such as `Assets.images.logo.image()` or `await Assets.data.products.get()`, and declares its folders, fonts and shaders in `pubspec.yaml`. The guide is [doc/assets.md](doc/assets.md), and its history before the move [doc/assets_changelog.md](doc/assets_changelog.md). A small app that shows it runs in [example/assets](example/assets/README.md).
+The typed assets are part of `fiber_app`, in `lib/src/media/assets`, and the commands that write them in `lib/src/tooling/assets`. `dart run fiber_app:assets` turns the `assets` folder into getters, such as `Assets.images.logo.image()` or `await Assets.data.products.get()`, and declares its folders, fonts and shaders in `pubspec.yaml`. The guide is [doc/assets.md](doc/assets.md), and its history before the move [doc/assets_changelog.md](doc/assets_changelog.md). A small app that shows it runs in [example/assets](example/assets/README.md).
 
 ## Strings
 
-The texts of the app are part of `fiber_app`, in `lib/src/strings`. `dart run fiber_app:strings` turns a CSV file, one column per language, into typed getters such as `S.common.next`, with the delegate that tells `Format` the language of the app. The guide is [doc/strings.md](doc/strings.md), and its history before the move [doc/strings_changelog.md](doc/strings_changelog.md). A small app that shows it runs in [example/strings](example/strings/README.md).
+The texts of the app are part of `fiber_app`, and their commands live in `lib/src/tooling/strings`. `dart run fiber_app:strings` turns a CSV file, one column per language, into typed getters such as `S.common.next`, with the delegate that tells `Format` the language of the app. The guide is [doc/strings.md](doc/strings.md), and its history before the move [doc/strings_changelog.md](doc/strings_changelog.md). A small app that shows it runs in [example/strings](example/strings/README.md).
 
 ## Format, money and measure
 
-format, money and measure, the kits of the app, are part of `fiber_app`, in `lib/src/format`, `lib/src/money` and `lib/src/measure`. `Format` writes dates, numbers, prices, durations and measures in the language of the app, `Money` counts amounts in whole minor units of a `Currency`, and `Length`, `Mass`, `DataSize` and the other measures carry their unit. What the three share, the language of the app, exact rounding and the download of Unicode CLDR for their generators, is in `lib/src/kit_common`. The guides are [doc/format.md](doc/format.md), [doc/money.md](doc/money.md), [doc/measure.md](doc/measure.md) and [doc/kit_common.md](doc/kit_common.md), and their history before the move is in `doc/<name>_changelog.md`. The generated CLDR data is written again with `dart run tool/generate_cldr.dart` and `dart run tool/generate_currencies.dart`, from this folder.
+format, money and measure, the kits of the app, are part of `fiber_app`, in `lib/src/values/format`, `lib/src/values/money` and `lib/src/values/measure`. `Format` writes dates, numbers, prices, durations and measures in the language of the app, `Money` counts amounts in whole minor units of a `Currency`, and `Length`, `Mass`, `DataSize` and the other measures carry their unit. What the three share, the language of the app, exact rounding and the download of Unicode CLDR for their generators, is in `lib/src/values/kit_common`, and the generators in `lib/src/tooling`. The guides are [doc/format.md](doc/format.md), [doc/money.md](doc/money.md), [doc/measure.md](doc/measure.md) and [doc/kit_common.md](doc/kit_common.md), and their history before the move is in `doc/<name>_changelog.md`. The generated CLDR data is written again with `dart run tool/generate_cldr.dart` and `dart run tool/generate_currencies.dart`, from this folder.
 
 ## Network images
 
-network_image, the images of URLs kept on the device with their blurhash, is part of `fiber_app`, in `lib/src/network_image`. `runApp` starts its cache, with the options `main` gave to `NetworkImageCache.configure`. The guide is [doc/network_image.md](doc/network_image.md), and its history before the move [doc/network_image_changelog.md](doc/network_image_changelog.md). A small app that shows it runs in [example/network_image](example/network_image/README.md).
+network_image, the images of URLs kept on the device with their blurhash, is part of `fiber_app`, in `lib/src/ui/network_image`. `runApp` starts its cache, with the options `main` gave to `NetworkImageCache.configure`. The guide is [doc/network_image.md](doc/network_image.md), and its history before the move [doc/network_image_changelog.md](doc/network_image_changelog.md). A small app that shows it runs in [example/network_image](example/network_image/README.md).
 
 ## FiberWidgetsApp
 
@@ -624,6 +624,27 @@ Yes. The types both libraries export, such as `Observable` or `AnalytikaId`, are
 ### Can I change the language later?
 
 Yes. `Format` asks the function the `S.delegate` gave it, `() => S.current.tag`, each time it writes, so it follows the `locale` of `FiberLocalization`. Without strings, give `Format.set` a function that reads the current choice, not a fixed string: `Format.set(() => settings.language)`.
+
+## Layout
+
+`lib/src` holds one folder per family, the way `packages/flutter/lib/src` of Flutter has `widgets`, `material` and `services`. Inside a family, the folders say what their files are, such as `widgets/`, `errors/`, `intents/` and `actions/`, or which part of the family they hold, and no folder is deeper than three levels under `lib/src`:
+
+```
+lib/src/
+  run_app.dart   runApp, which starts the app side and shows FiberApp
+  app/           FiberApp, its start, widgets_app/, platform/, shortcuts/ (intents/, actions/)
+  ui/            the widgets of the app side: network_image/
+  state/         provider: notifier/, scope/, propagation/, consumer/, select/, navigation/, debug/
+  navigation/    the router of navigator: router/, routes/, locations/, matching/, intents/, stack/, ...
+  media/         the typed assets: assets/, one folder per kind
+  values/        format/, measure/ (quantities/, units/, extensions/), money/, kit_common/
+  analytics/     the capture of analytika: capture/, screen/, widgets/, errors/
+  testing/       the test kit that lib/testing.dart exports
+  tooling/       what only runs at build time: navigator/, assets/, strings/, and the CLDR generators
+  flutter/       flutter_surface.dart, the part of Flutter an app sees
+```
+
+`tooling` uses `dart:io` and the analyzer, so no other family imports it: an app never ships the code of a command or a builder. `test/src` follows the same tree, file by file. `dart run bin/check_app_sources.dart`, from `tool/ci` at the root of the repository, fails on a folder outside these families, on a folder deeper than three levels, and on a runtime file that imports `tooling`.
 
 ## Reference
 

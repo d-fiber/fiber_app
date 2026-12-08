@@ -27,7 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/assets/command/unused/unused_assets_command.dart';
+import 'package:fiber_app/src/tooling/assets/command/unused_assets_command.dart';
 
 /// Lists the assets of the app nothing uses.
 ///

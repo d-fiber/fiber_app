@@ -1,6 +1,6 @@
 # kit_common
 
-`lib/src/kit_common/` holds what the three kits of `fiber_app`,
+`lib/src/values/kit_common/` holds what the three kits of `fiber_app`,
 [format](format.md), [measure](measure.md) and [money](money.md), share.
 Each of them keeps only its own job:
 
@@ -43,7 +43,7 @@ Allocation.tryOf([1, 1, 1])?.share(BigInt.from(1000)); // 334, 333, 333
 
 ## The generators
 
-`lib/src/kit_common/generator/` serves the generators of the kits only. It
+`lib/src/tooling/kit_common/` serves the generators of the kits only. It
 uses `dart:io` and never runs in an app.
 
 | Name | What it does |
@@ -60,8 +60,8 @@ at the tag `cldrVersion`, and writes its own files. Both run from
 `fiber/app`:
 
 ```sh
-dart run tool/generate_cldr.dart        # lib/src/format/cldr/cldr_locales.g.dart, unit_preferences.g.dart
-dart run tool/generate_currencies.dart  # lib/src/money/currency/currency.g.dart
+dart run tool/generate_cldr.dart        # lib/src/values/format/cldr/cldr_locales.g.dart, unit_preferences.g.dart
+dart run tool/generate_currencies.dart  # lib/src/values/money/currency/currency.g.dart
 ```
 
 To move to a newer CLDR, change `cldrVersion`, run both, and review the diff.
@@ -70,11 +70,13 @@ On the same release, a run gives the same files byte for byte.
 ## How the code is organized
 
 ```
-lib/src/kit_common/
+lib/src/values/kit_common/
   language/         TaggedLanguage and LocaleTag
   arithmetic/       exact decimals, rounding modes and allocation, on whole numbers
-  generator/        the CLDR release, its JSON, the header and the formatting of generated files
+lib/src/tooling/kit_common/
+                    the CLDR release, its JSON, the header and the formatting of generated files
 ```
 
-The tests follow the same layout under `test/src/kit_common/`. Nothing here
+The tests follow the same layout under `test/src/values/kit_common/` and
+`test/src/tooling/kit_common/`. Nothing here
 imports format, measure or money, so no import loops back.

@@ -28,8 +28,8 @@
 // in legal action.
 
 import 'package:fiber_app/fiber_app.dart';
-import 'package:fiber_app/src/format/cldr/cldr_locale_data.dart';
-import 'package:fiber_app/src/format/language/format_language.dart';
+import 'package:fiber_app/src/values/format/cldr/cldr_locale_data.dart';
+import 'package:fiber_app/src/values/format/language/format_language.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../support/normalize.dart';

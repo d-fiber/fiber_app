@@ -372,23 +372,23 @@ million conversions take a few milliseconds.
 ## How the code is organized
 
 `package:fiber_app/fiber_app.dart` exports what an app uses. The code is
-under `lib/src/measure/`, one public concept per file, in folders named by
+under `lib/src/values/measure/`, one public concept per file, in folders named by
 what their files are:
 
 ```
-lib/src/measure/
-  quantity/       Quantity, the base of every linear measure, and the unit contracts it reads
-  quantities/     one folder per quantity: its class, its unit enum and its derived operations
-    length/       Length, LengthUnit, and per, by and at
-    temperature/  Temperature, the affine one, TemperatureDelta and TemperatureUnit
-    data_size/    DataSize, the exact one, counted in whole bytes, and DataSizeUnit
-    ...           mass, volume, area, speed, acceleration, pressure, energy, power, angle
+lib/src/values/measure/
+  quantities/     Quantity, the base of every linear measure, next to each quantity:
+                  Length, Mass, Temperature, the affine one, and TemperatureDelta,
+                  DataSize, the exact one, counted in whole bytes, ...
+  units/          NamedUnit and ScaledUnit, the unit contracts, and the unit enum
+                  of each quantity: LengthUnit, TemperatureUnit, DataSizeUnit, ...
+  extensions/     the derived operations of a quantity, such as per, by and at
   parsing/        reading 12.5 km: the pattern, the unit lookup, feet and inches, MeasureReader
   numbers/        finite values, exact steps and shares, the text toString writes
   time/           rounding and sharing a Duration, and the seconds of a derived measure
   errors/         the sealed MeasureError and its cases
 ```
 
-The tests follow the same layout under `test/src/measure/`, and
+The tests follow the same layout under `test/src/values/measure/`, and
 `test/measure/scenarios/` runs what every quantity shares: conversions, rounding, sharing, parsing and
 the reference factors.

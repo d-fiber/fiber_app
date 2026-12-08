@@ -28,7 +28,7 @@
 // in legal action.
 
 import 'package:fiber_app/fiber_app.dart';
-import 'package:fiber_app/src/provider/notifier/lifecycle/notifier_lifecycle_listener.dart';
+import 'package:fiber_app/src/state/notifier/lifecycle/notifier_lifecycle_listener.dart';
 import 'package:fiber_app/testing.dart';
 import 'package:flutter/widgets.dart';
 

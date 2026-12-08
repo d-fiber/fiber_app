@@ -456,27 +456,29 @@ The navigator works with [provider](provider.md), whose views and ViewModels it 
 
 ## How the code is organized
 
-An app imports the navigator from `lib/fiber_app.dart`, and the build runs `lib/builder.dart` of `fiber_app`, which reaches neither Flutter nor `dart:ui`, as a test checks. Everything else is under `lib/src/navigator/`:
+An app imports the navigator from `lib/fiber_app.dart`, and the build runs `lib/builder.dart` of `fiber_app`, which reaches neither Flutter nor `dart:ui`, as a test checks. What runs in the app is under `lib/src/navigation/`, and the builder, which runs at build time and never in the app, under `lib/src/tooling/navigator/`:
 
 ```
-lib/src/navigator/
+lib/src/navigation/
   navigator_view.dart   the annotation
-  builder/              runs at build time, never in the app
-    passes/             read each library, then write the routes
-    model/              a view, its parameters, its path
-    naming/             the spellings of a name
-    reading/            the views, their parameters and transitions
-    checking/           everything that can stop the build, one refusal class per reason
-    writing/            the generated file
-  runtime/              runs in the app
-    router/             AppRouter, its errors and its default observers
-    routes/             a route, and the screen of an unknown location
-    locations/          RouteState, and the values written in a URL
-    matching/           finding the route of a location
-    navigation/         push, replace, reset, the redirect and the stack
-    pages/              one page per screen of the stack
-    transitions/        NavigatorTransition and its animations
-    platform/           the link with deep links and the browser
+  router/               AppRouter, its errors and its default observers
+  routes/               a route, and the screen of an unknown location
+  locations/            RouteState, and the values written in a URL
+  matching/             finding the route of a location
+  intents/              the sealed NavigationIntent: go, push, replace, reset
+  opening/              how a route opens
+  resolution/           the redirect and the resolution of a location
+  stack/                the stack of entries
+  pages/                one page per screen of the stack
+  transitions/          NavigatorTransition and its animations
+  platform/             the link with deep links and the browser
+lib/src/tooling/navigator/
+  passes/               read each library, then write the routes
+  model/                a view, its parameters, its path
+  naming/               the spellings of a name
+  reading/              the views, their parameters and transitions
+  checking/             everything that can stop the build, one refusal class per reason
+  writing/              the generated file
 ```
 
-The tests follow the same layout under `test/src/navigator/`, and `test/navigator/scenarios/` runs the whole builder or the whole router on real inputs.
+The tests follow the same layout under `test/src/navigation/` and `test/src/tooling/navigator/`, and `test/navigator/scenarios/` runs the whole builder or the whole router on real inputs.

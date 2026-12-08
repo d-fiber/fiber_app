@@ -34,9 +34,9 @@ import 'package:analyzer/dart/analysis/analysis_context.dart';
 import 'package:analyzer/dart/analysis/analysis_context_collection.dart';
 import 'package:analyzer/dart/analysis/results.dart';
 import 'package:analyzer/diagnostic/diagnostic.dart';
-import 'package:fiber_app/src/navigator/builder/model/view_declaration.dart';
-import 'package:fiber_app/src/navigator/builder/reading/views/view_reader.dart';
-import 'package:fiber_app/src/navigator/builder/writing/routes_library_writer.dart';
+import 'package:fiber_app/src/tooling/navigator/model/view_declaration.dart';
+import 'package:fiber_app/src/tooling/navigator/reading/view_reader.dart';
+import 'package:fiber_app/src/tooling/navigator/writing/routes_library_writer.dart';
 import 'package:path/path.dart' as p;
 import 'package:source_gen/source_gen.dart';
 
