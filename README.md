@@ -449,7 +449,7 @@ targets:
         enabled: false
 ```
 
-The same goes for service_core and `fiber_services`, as its [README](../services/README.md) explains.
+The same goes for the builders of `fiber_services`, `fiber_services|services`, `fiber_services|locator` and `fiber_services|jobs`, which its [README](../services/README.md) describes.
 
 ## Commands
 
