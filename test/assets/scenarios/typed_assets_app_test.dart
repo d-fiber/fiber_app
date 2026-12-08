@@ -143,7 +143,7 @@ void main() {
             '  flutter:\n    sdk: flutter\n'
             '  fiber_app:\n    path: ${Directory.current.path}\n'
             '  fiber_json:\n'
-            '    path: ${p.normalize(p.join(Directory.current.path, '../../packages/services/json'))}\n'
+            '    path: ${p.normalize(p.join(Directory.current.path, '../../packages/core/json'))}\n'
             'dev_dependencies:\n'
             '  flutter_test:\n    sdk: flutter\n'
             'fiber_app:\n'

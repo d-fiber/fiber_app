@@ -287,7 +287,7 @@ and nothing else. Give its `path` to a player that loads assets by path.
 
 ### JSON read into a model
 
-A JSON file can map to a `@Json` model of [json](../../../packages/services/json/README.md),
+A JSON file can map to a `@Json` model of [json](../../../packages/core/json/README.md),
 written in the services of the project, in `pubspec.yaml`:
 
 ```yaml
