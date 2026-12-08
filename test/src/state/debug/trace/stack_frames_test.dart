@@ -39,7 +39,7 @@ void main() {
     final stack = StackTrace.fromString('''
 dart-sdk/lib/_internal/js_dev_runtime/patch/core_patch.dart 300:5     get current
 package:fiber_app/src/state/debug/provider_debug.dart 712:30                          debugDispatcherNotify
-package:fiber_app/src/provider/propagation.dart 118:7                     [_onNotify]
+package:fiber_app/src/state/propagation/dispatch/dispatcher.dart 118:7   [_onNotify]
 package:flutter/src/foundation/change_notifier.dart 437:24            notifyListeners
 cart_vm.dart 42:5                                                     toggle
 package:test_api                                                      <fn>
@@ -60,7 +60,7 @@ dart-sdk/lib/async/zone.dart 849:35                                   registerBi
   test('in VM frames, the notifying method is the first app frame', () {
     // Arrange
     final stack = StackTrace.fromString('''
-#0      Dispatcher._onNotify (package:fiber_app/src/provider/propagation.dart:118:7)
+#0      Dispatcher._onNotify (package:fiber_app/src/state/propagation/dispatch/dispatcher.dart:118:7)
 #1      ChangeNotifier.notifyListeners (package:flutter/src/foundation/change_notifier.dart:437:24)
 #2      CartVM.notifyListeners (package:app/cart_vm.dart:10:11)
 #3      CartVM.toggle (package:app/cart_vm.dart:42:5)
@@ -74,6 +74,22 @@ dart-sdk/lib/async/zone.dart 849:35                                   registerBi
     // Assert
     expect(origin, 'CartVM.toggle (cart_vm.dart:42:5)');
     expect(callSite, 'CartVM.toggle (package:app/cart_vm.dart:42:5)');
+  });
+
+  test('the frames of the dispatch after the notify are left out', () {
+    // Arrange
+    final stack = StackTrace.fromString('''
+#0      ChangeNotifier.notifyListeners (package:flutter/src/foundation/change_notifier.dart:437:24)
+#1      Dispatcher.flush (package:fiber_app/src/state/propagation/flush/dispatcher.dart:88:5)
+#2      debugDispatcherNotify (package:fiber_app/src/state/debug/provider_debug.dart:712:30)
+#3      CartVM.toggle (package:app/cart_vm.dart:42:5)
+''');
+
+    // Act
+    final origin = debugNotifyOrigin(stack);
+
+    // Assert
+    expect(origin, 'CartVM.toggle (cart_vm.dart:42:5)');
   });
 
   test('a stack of an unknown format gives its raw line', () {

@@ -179,8 +179,8 @@ _Frame _parseFrame(String line) {
 /// `ChangeNotifier`, or an override of `notifyListeners()`.
 bool _isNotifyFrame(_Frame frame) {
   final _Frame(:member, :location) = frame;
-  return location.contains('provider/src/debug') ||
-      location.contains('provider/src/propagation') ||
+  return location.contains('fiber_app/src/state/debug/') ||
+      location.contains('fiber_app/src/state/propagation/') ||
       location.contains('foundation/change_notifier.dart') ||
       member == 'notifyListeners' ||
       member.endsWith('.notifyListeners') ||
