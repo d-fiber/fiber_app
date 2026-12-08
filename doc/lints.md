@@ -217,6 +217,7 @@ lib/
   gen/                    what the generators write
   src/
     common/strings.csv    the texts, and what the screens share
+    common/extensions/    the extensions the screens share
     features/             one folder for each screen
   main.dart               the start, and the app on its router
 ```
@@ -224,6 +225,30 @@ lib/
 A view or a provider outside a folder of `lib/src/features/`, any other file of `lib/` outside those places (an `app.dart` next to `main.dart`, for example), a CSV file of the texts anywhere but `lib/src/common/strings.csv`, or no CSV file there: each one is reported. The CSV errors show on `main.dart`. A package without `lib/main.dart` is not an app, and is not read. Every app is then read the same way, and the commands of Fiber always find the CSV they generate from.
 
 In `assets/`, only a CSV file that starts with `group;id` is a table of texts out of its place; a CSV file of data is an asset like any other.
+
+### extension_in_common_extensions
+
+An extension with a public name can be used by any file of the app. Left in the first file that needed it, it is not found by the next screen, which writes its own `toMoney()` again. The extensions the app shares live in `lib/src/common/extensions/`, and one declared anywhere else in `lib/` is reported:
+
+```dart
+// lib/src/features/tasks/tasks/tasks_provider.dart: reported
+extension CostMoneyExtension on Cost {
+  Money toMoney() => Money.minor(minorUnits: minorUnits, currency: Currency.eur);
+}
+
+// lib/src/common/extensions/cost_money.dart: expected
+extension CostMoneyExtension on Cost {
+  Money toMoney() => Money.minor(minorUnits: minorUnits, currency: Currency.eur);
+}
+```
+
+The files of the folder take the names the app chooses, one per extension or a few together, and may sit in folders of their own, such as `lib/src/common/extensions/money/`. Some extensions stay where they are:
+
+- an extension without a name, or with a private name such as `_TaskTitle`: only its file can use it, so it shares nothing;
+- an extension of the state of a provider, such as `TasksStateExtension`: it is the part of the provider its view reads, and [provider_state_extension](#providers) keeps it at the bottom of the file of the provider;
+- an `extension type`, which is a type of its own, not an extension of another one.
+
+The generated files, the tests and a package without `lib/main.dart` are not read.
 
 ### unused_string
 
