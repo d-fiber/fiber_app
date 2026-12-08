@@ -31,7 +31,7 @@ import 'package:fiber_analytika_app/analytika_app.dart';
 import 'package:fiber_app/src/navigation/router/app_router.dart';
 import 'package:fiber_app/src/values/format/format.dart';
 import 'package:fiber_app/src/values/money/currency/currency.g.dart';
-import 'package:fiber_log/logan.dart' show LoganNavigatorObserver;
+import 'package:fiber_log/log.dart' show LogNavigatorObserver;
 import 'package:fiber_network_media_app/network_media_app.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
@@ -92,7 +92,7 @@ abstract final class AppStartup {
     AnalytikaCapture.stop();
     AnalytikaCapture.configure();
     AppRouter.defaultObservers
-      ..remove(LoganNavigatorObserver.new)
+      ..remove(LogNavigatorObserver.new)
       ..remove(AnalytikaNavigatorObserver.new);
     await NetworkImageCache.dispose();
     NetworkImageCache.configure();
@@ -102,7 +102,7 @@ abstract final class AppStartup {
     NetworkImageCache.initialize();
     _followDeviceLocale(WidgetsFlutterBinding.ensureInitialized());
     AppRouter.defaultObservers
-      ..add(LoganNavigatorObserver.new)
+      ..add(LogNavigatorObserver.new)
       ..add(AnalytikaNavigatorObserver.new);
     AnalytikaCapture.start();
     _isStarted = true;

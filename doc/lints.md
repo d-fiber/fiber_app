@@ -14,7 +14,7 @@ include: package:fiber_app/lints.yaml
 
 After the first `pub get`, restart the analysis server once so it loads the plugin.
 
-The plugin is the package `fiber_app_lints`, nested in `fiber_app` at `fiber/app/lints`, the way the DevTools app is nested at `fiber/app/devtools`. It ships with `fiber_app` and an app never declares it. It is a package of its own because the analysis server compiles a plugin with `dart compile`, which refuses Flutter and any package with build hooks, and `fiber_app` needs both: Flutter, and `sqlite3` through logan and analytika. `fiber_app_lints` is pure Dart. It holds the rules, and the reading of assets and strings that the rules and the commands of `fiber_app` share, so `dart run fiber_app:assets_unused` and `unused_asset` always agree. `fiber_app` depends on it, never the other way round, and the CI fails as soon as the plugin reaches Flutter or a package with build hooks, even through another package.
+The plugin is the package `fiber_app_lints`, nested in `fiber_app` at `fiber/app/lints`, the way the DevTools app is nested at `fiber/app/devtools`. It ships with `fiber_app` and an app never declares it. It is a package of its own because the analysis server compiles a plugin with `dart compile`, which refuses Flutter and any package with build hooks, and `fiber_app` needs both: Flutter, and `sqlite3` through log and analytika. `fiber_app_lints` is pure Dart. It holds the rules, and the reading of assets and strings that the rules and the commands of `fiber_app` share, so `dart run fiber_app:assets_unused` and `unused_asset` always agree. `fiber_app` depends on it, never the other way round, and the CI fails as soon as the plugin reaches Flutter or a package with build hooks, even through another package.
 
 Two rules about provider, `unguarded_notify` and `unremoved_listener`, are opt-in. An app turns them on under `diagnostics:`, with the whole `plugins:` block, since the analyzer does not merge it with the one of the included file:
 
@@ -60,13 +60,13 @@ Each URI of a conditional import (`if (dart.library.io) '...'`) is checked too, 
 ### services_only_import
 
 An app built on `fiber_app` only writes logs, from its providers: `fiber_app` exports
-`LogTag` alone of logan, a provider writes with the `logan` getter of `ProviderNotifier`,
+`LogTag` alone of log, a provider writes with the `log` getter of `ProviderNotifier`,
 and nothing in the app starts, reads, sends or clears the logs. Those belong to the services package of the app. The full libraries are
-still reachable, because logan and fiber_services come in through the
+still reachable, because log and fiber_services come in through the
 services package, so the rule reports an app that imports or exports them.
 
 It reports every library of `fiber_services` (its preferences, jobs and device
-included), `logan`, `database`, `daemon`, `analytika` and `analytika_d`, and
+included), `log`, `database`, `daemon`, `analytika` and `analytika_d`, and
 `package:fiber_log/write.dart` too: a view or a helper that imports it to log on
 its own is reported. Of the analytics, an app gets only the capture,
 which `fiber_app` holds: the consent, the custom events and the
@@ -77,15 +77,15 @@ shows. The list lives in
 `lib/src/rules/imports/services_only_import.dart`: add a package there to keep the app out of
 it too. Like every rule of the app, it only runs in a package that depends on
 `fiber_app`, so the services package and the Fiber packages are never reported. A test of
-the app that reads the logs gets `Logan` from `package:fiber_services/testing.dart`,
+the app that reads the logs gets `Log` from `package:fiber_services/testing.dart`,
 through its services package.
 
 Bad:
 
 ```dart
-import 'package:fiber_log/logan.dart';
+import 'package:fiber_log/log.dart';
 
-final latest = Logan.logs.latest(20).value;
+final latest = Log.logs.latest(20).value;
 ```
 
 Good:
@@ -96,11 +96,11 @@ import 'package:fiber_app/fiber_app.dart';
 final class CartProvider extends ProviderNotifier<CartState> {
   CartProvider() : super(CartState());
 
-  void pay() => logan.info(message: 'Cart paid.', tag: AppTags.payment);
+  void pay() => log.info(message: 'Cart paid.', tag: AppTags.payment);
 }
 ```
 
-The URIs of a conditional import, such as `if (dart.library.io) 'package:fiber_log/logan.dart'`, are checked too.
+The URIs of a conditional import, such as `if (dart.library.io) 'package:fiber_log/log.dart'`, are checked too.
 
 ### no_hardcoded_text
 
@@ -206,7 +206,7 @@ Text(Format.number.decimal(value: ratio, digits: 2))
 
 A `toString()` or a `toStringAsPrecision` of such a value is reported as well, such as `date.toString()` or `'${date.day.toString().padLeft(2, '0')}'`.
 
-A log is for the developer, not the user, so what a `logan` call writes is left alone: `logan.info(message: 'Synced at ${date.toIso8601String()}.')` stays as it is.
+A log is for the developer, not the user, so what a `log` call writes is left alone: `log.info(message: 'Synced at ${date.toIso8601String()}.')` stays as it is.
 
 ### app_layout
 
@@ -302,7 +302,7 @@ A provider and its state live in one file named after them. Fifteen rules check 
 | `provider_service_field` | A provider that reads `Services` elsewhere than in the state it gives to `super`, or in a private final field at the top of the class. |
 | `state_service_read` | A state, or one of its extensions, that follows a stream of `Services` or calls a service. A whole service, such as `Services.tasks.task` or the group `Services.tasks`, given by the state, an extension or a public member of the provider is reported too: the view would call the services through it. The provider keeps it in a private field. |
 | `provider_member_order` | A member of a provider written out of order. Every provider reads the same way: its fields, the services first, then the constructor, the hooks it overrides (`initState`, `dispose`...), the public getters, the public methods, and the private members last. Abstract providers are checked too. |
-| `no_silent_catch` | A `catch` of a provider that neither logs the error with `logan`, nor writes it in the state for the screen, nor throws it again. A silent `catch` makes a failure look like nothing happened. A local variable, or another object of the class of the state, is not the state. |
+| `no_silent_catch` | A `catch` of a provider that neither logs the error with `log`, nor writes it in the state for the screen, nor throws it again. A silent `catch` makes a failure look like nothing happened. A local variable, or another object of the class of the state, is not the state. |
 | `context_in_provider_field` | A `BuildContext` kept in a field of a provider. A method takes it as a parameter, and checks `context.mounted` after an `await`, which `use_build_context_synchronously` asks for. |
 | `state_holds_data` | A field of a state that holds a `BuildContext`, a `Stream`, a `Future`, a subscription, a timer or a function. A state holds primitives, enums, models of the services and the controllers of its fields; what the provider follows or waits for stays in the provider. A `Completer` is not data either. Generated `*.g.dart` files are left alone. |
 | `widget_in_provider` | A field, getter, setter or method of a provider or its state that gives a widget, a `Color`, an `IconData`, a `TextStyle`, a `Decoration`, an `EdgeInsetsGeometry`, a `BorderRadiusGeometry`, a `Gradient`, an `ImageProvider` or an `InlineSpan`, even inside another type such as `List<Widget>`. The state gives the value, such as `isDone`, and a getter of `<State>Extension` turns it into the color or the icon. Private extensions and extensions without a name on the state, and the mixins of the provider, are checked too. |

@@ -75,7 +75,7 @@ import 'package:flutter/widgets.dart';
 /// after [dispose], from a late `await` or a forgotten timer, is ignored,
 /// with a debug warning naming the calling line.
 ///
-/// A provider is the only place of the app that writes logs, with [logan]:
+/// A provider is the only place of the app that writes logs, with [log]:
 /// a view reports what the user did to its provider, which decides what is
 /// worth a log entry.
 abstract class ProviderNotifier<T> with ChangeNotifier {
@@ -105,7 +105,7 @@ abstract class ProviderNotifier<T> with ChangeNotifier {
   ///
   /// ```dart
   /// Future<void> pay() async {
-  ///   logan.info(message: 'Cart paid.', tag: AppTags.payment);
+  ///   log.info(message: 'Cart paid.', tag: AppTags.payment);
   ///   await _cart.pay();
   /// }
   /// ```
@@ -114,7 +114,7 @@ abstract class ProviderNotifier<T> with ChangeNotifier {
   /// sending and clearing them belongs to the services. A view does not log:
   /// it calls a method of its provider, which writes the entry.
   @protected
-  LogWriter get logan => const LogWriter();
+  LogWriter get log => const LogWriter();
 
   /// Tells the view that [state] changed, unless this notifier is disposed.
   ///

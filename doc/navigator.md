@@ -309,7 +309,7 @@ Set `gesturePop: false` on a screen the user must not leave with the iOS back sw
 Some packages want to see every screen of the app, such as the logs or the analytics. Instead of passing their observer to each router, they add a factory to `AppRouter.defaultObservers` once at startup:
 
 ```dart
-AppRouter.defaultObservers.add(LoganNavigatorObserver.new);
+AppRouter.defaultObservers.add(LogNavigatorObserver.new);
 ```
 
 Each `AppRouter` creates a new observer from each factory, before its own `observers`. It reads the factories each time it builds its `Navigator`, not when it is created: a router created in `main`, before the startup adds the factories, still gets their observers, as long as they are added before the app shows. An observer is created once per factory and kept across the rebuilds; a removed factory loses its observer at the next build. Adding the same factory twice does nothing.
@@ -325,7 +325,7 @@ void didPush(Route<Object?> route, Route<Object?>? previousRoute) {
 }
 ```
 
-You rarely write this yourself: the `runApp` of fiber_app adds `LoganNavigatorObserver.new` and `AnalytikaNavigatorObserver.new`, so every router of a Fiber app tells [logan](../../../packages/core/log/README.md) and [analytika](../../../packages/shared/analytika/app/README.md) which screen is shown. Create the router after the `runApp` of fiber_app, for example in the `State` of your app widget as above, so that it picks them up.
+You rarely write this yourself: the `runApp` of fiber_app adds `LogNavigatorObserver.new` and `AnalytikaNavigatorObserver.new`, so every router of a Fiber app tells [log](../../../packages/core/log/README.md) and [analytika](../../../packages/shared/analytika/app/README.md) which screen is shown. Create the router after the `runApp` of fiber_app, for example in the `State` of your app widget as above, so that it picks them up.
 
 ### Deep links and URLs
 

@@ -34,7 +34,7 @@
 /// of Flutter an app may use, chosen in `src/flutter/flutter_surface.dart`,
 /// and the runtime: `provider` (MVVM state), `navigator` (routes generated
 /// from the views), `format` (dates, numbers, prices and measures,
-/// with `money` and `measure`), the tags of `logan` (the logs), the
+/// with `money` and `measure`), the tags of `log` (the logs), the
 /// capture of the analytics (the screens, taps and scrolls, and the
 /// `Tracked` widgets that name them), `observable`, `parity` (the value
 /// equality of the state and the models), `network_image` (the images
@@ -46,7 +46,7 @@
 /// up.
 ///
 /// Once `main` started the services, then the `FiberApp` below, a
-/// provider logs with its `logan` getter, and the capture records the
+/// provider logs with its `log` getter, and the capture records the
 /// screens and the taps, with nothing to set up. A provider is the only
 /// part of the app that writes logs: a view calls its provider, which
 /// decides what is worth an entry. The app can only write logs and
@@ -65,7 +65,7 @@
 /// }
 ///
 /// // In a provider.
-/// logan.info(message: 'Cart opened.', tag: AppTags.cart);
+/// log.info(message: 'Cart opened.', tag: AppTags.cart);
 ///
 /// // In a view.
 /// Tracked(id: const AnalytikaId('pay'), child: payButton);

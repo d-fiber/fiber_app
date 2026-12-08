@@ -153,7 +153,7 @@ final class _ProviderServer extends ProviderNotifier<_ServerState> {
     notifyListeners();
   }
 
-  void log(String line) {
+  void addLine(String line) {
     state.logs.add(line);
     notifyListeners();
   }
@@ -578,14 +578,14 @@ void main() {
       await tester.pumpWidget(view());
 
       // Act
-      vm.log('a');
+      vm.addLine('a');
       await tester.pump();
 
       // Assert
       expect(find.text('logs a'), findsOneWidget);
 
       // Act
-      vm.log('b');
+      vm.addLine('b');
       await tester.pump();
 
       // Assert
@@ -653,7 +653,7 @@ void main() {
         expect(builds, 1, reason: 'the name is not selected');
 
         // Act
-        vm.log('x');
+        vm.addLine('x');
         await tester.pump();
 
         // Assert
@@ -689,8 +689,8 @@ void main() {
       vm
         ..setStatus(Status.running)
         ..setStatus(Status.stopped)
-        ..log('a')
-        ..log('b');
+        ..addLine('a')
+        ..addLine('b');
       await tester.pump();
 
       // Assert

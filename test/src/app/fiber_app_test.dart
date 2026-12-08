@@ -30,7 +30,7 @@
 import 'package:fiber_app/fiber_app.dart';
 import 'package:fiber_app/src/app/app_startup.dart';
 import 'package:fiber_app/testing.dart';
-import 'package:fiber_log/write.dart' show LoganNavigatorObserver;
+import 'package:fiber_log/write.dart' show LogNavigatorObserver;
 import 'package:flutter/foundation.dart' show SynchronousFuture;
 import 'package:flutter/material.dart' hide runApp;
 
@@ -100,7 +100,7 @@ void main() {
 
       // Assert
       final navigator = tester.widget<Navigator>(find.byType(Navigator));
-      expect(navigator.observers[0], isA<LoganNavigatorObserver>());
+      expect(navigator.observers[0], isA<LogNavigatorObserver>());
       expect(navigator.observers[1], isA<AnalytikaNavigatorObserver>());
     });
 
@@ -161,7 +161,7 @@ void main() {
       // Assert
       final navigator = tester.widget<Navigator>(find.byType(Navigator));
       expect(
-        navigator.observers.whereType<LoganNavigatorObserver>(),
+        navigator.observers.whereType<LogNavigatorObserver>(),
         hasLength(1),
       );
       expect(
@@ -307,7 +307,7 @@ void main() {
       expect(AppRouter.defaultObservers.factories, hasLength(2));
       final navigator = tester.widget<Navigator>(find.byType(Navigator));
       expect(
-        navigator.observers.whereType<LoganNavigatorObserver>(),
+        navigator.observers.whereType<LogNavigatorObserver>(),
         hasLength(1),
       );
     });

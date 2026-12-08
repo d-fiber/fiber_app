@@ -37,18 +37,21 @@ final class _HookState {
   String title = 'empty';
 }
 
-/// A notifier that records its hooks in [log].
+/// A notifier that records its hooks in [events].
 final class _Hooked extends ProviderNotifier<_HookState> {
-  final List<String> log;
+  final List<String> events;
   final String name;
   final bool throwInInitState;
 
-  _Hooked({required this.log, this.name = 'a', this.throwInInitState = false})
-    : super(_HookState());
+  _Hooked({
+    required this.events,
+    this.name = 'a',
+    this.throwInInitState = false,
+  }) : super(_HookState());
 
   @override
   void initState(BuildContext context) {
-    log.add('$name initState');
+    events.add('$name initState');
     if (throwInInitState) {
       throw StateError('initState failed');
     }
@@ -61,24 +64,24 @@ final class _Hooked extends ProviderNotifier<_HookState> {
     required BuildContext context,
     required AppLifecycleState lifecycle,
   }) {
-    log.add('$name lifeCycle ${lifecycle.name}');
+    events.add('$name lifeCycle ${lifecycle.name}');
   }
 
   @override
   void ready(BuildContext context) {
-    log.add('$name ready');
+    events.add('$name ready');
   }
 
   @override
   void dispose() {
-    log.add('$name dispose');
+    events.add('$name dispose');
     super.dispose();
   }
 }
 
 /// A second type, so that two notifiers can be nested.
 final class _OtherHooked extends _Hooked {
-  _OtherHooked(List<String> log) : super(log: log, name: 'b');
+  _OtherHooked(List<String> events) : super(events: events, name: 'b');
 }
 
 /// A notifier whose [lifeCycle] throws.
@@ -96,11 +99,11 @@ final class _ThrowingLifeCycle extends ProviderNotifier<_HookState> {
 
 /// A plain [ChangeNotifier] with methods of the same names, not hooks.
 final class _Plain extends ChangeNotifier {
-  final List<String> log = [];
+  final List<String> events = [];
 
-  void initState() => log.add('initState');
+  void initState() => events.add('initState');
 
-  void lifeCycle(AppLifecycleState lifecycle) => log.add('lifeCycle');
+  void lifeCycle(AppLifecycleState lifecycle) => events.add('lifeCycle');
 }
 
 /// A notifier that uses the context given to its hooks.
@@ -137,14 +140,14 @@ final class _ContextUser extends ProviderNotifier<_HookState> {
 Widget _wrap(Widget child) =>
     Directionality(textDirection: TextDirection.ltr, child: child);
 
-Widget _screen({required List<String> log, bool throwInInitState = false}) =>
+Widget _screen({required List<String> events, bool throwInInitState = false}) =>
     Provider<_Hooked>(
       create: (_) {
-        log.add('create');
-        return _Hooked(log: log, throwInInitState: throwInInitState);
+        events.add('create');
+        return _Hooked(events: events, throwInInitState: throwInInitState);
       },
       builder: (context, provider, child) {
-        log.add('build ${provider.state.title}');
+        events.add('build ${provider.state.title}');
         return ProviderBuilder<_Hooked>(
           select: (p) => p.state.title,
           builder: (p) => Text(p.state.title),
@@ -175,14 +178,14 @@ void main() {
       tester,
     ) async {
       // Arrange
-      final log = <String>[];
+      final events = <String>[];
 
       // Act
-      await tester.pumpWidget(_wrap(_screen(log: log)));
+      await tester.pumpWidget(_wrap(_screen(events: events)));
       await tester.pump();
 
       // Assert
-      expect(log, ['create', 'a initState', 'build ready', 'a ready']);
+      expect(events, ['create', 'a initState', 'build ready', 'a ready']);
       expect(find.text('ready'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
@@ -191,17 +194,17 @@ void main() {
       tester,
     ) async {
       // Arrange
-      final log = <String>[];
-      await tester.pumpWidget(_wrap(_screen(log: log)));
-      log.clear();
+      final events = <String>[];
+      await tester.pumpWidget(_wrap(_screen(events: events)));
+      events.clear();
 
       // Act
-      await tester.pumpWidget(_wrap(_screen(log: log)));
+      await tester.pumpWidget(_wrap(_screen(events: events)));
       unawaited(tester.binding.reassembleApplication());
       await tester.pump();
 
       // Assert
-      expect(log.where((e) => e.contains('initState')), isEmpty);
+      expect(events.where((e) => e.contains('initState')), isEmpty);
     });
 
     testWidgets('is not called for a notifier given with .value', (
@@ -209,8 +212,8 @@ void main() {
     ) async {
       // Arrange
       _resumeAfterTest(tester);
-      final log = <String>[];
-      final notifier = _Hooked(log: log);
+      final events = <String>[];
+      final notifier = _Hooked(events: events);
       addTearDown(notifier.dispose);
 
       // Act
@@ -225,17 +228,19 @@ void main() {
       _sendLifecycle(tester: tester, lifecycle: AppLifecycleState.inactive);
 
       // Assert
-      expect(log, isEmpty);
+      expect(events, isEmpty);
     });
 
     testWidgets('reports an exception and still builds the screen', (
       tester,
     ) async {
       // Arrange
-      final log = <String>[];
+      final events = <String>[];
 
       // Act
-      await tester.pumpWidget(_wrap(_screen(log: log, throwInInitState: true)));
+      await tester.pumpWidget(
+        _wrap(_screen(events: events, throwInInitState: true)),
+      );
 
       // Assert
       expect(
@@ -246,7 +251,7 @@ void main() {
           'initState failed',
         ),
       );
-      expect(log, ['create', 'a initState', 'build empty', 'a ready']);
+      expect(events, ['create', 'a initState', 'build empty', 'a ready']);
       expect(find.text('empty'), findsOneWidget);
     });
 
@@ -267,7 +272,7 @@ void main() {
       _sendLifecycle(tester: tester, lifecycle: AppLifecycleState.inactive);
 
       // Assert
-      expect(plain.log, isEmpty);
+      expect(plain.events, isEmpty);
     });
   });
 
@@ -277,9 +282,9 @@ void main() {
     ) async {
       // Arrange
       _resumeAfterTest(tester);
-      final log = <String>[];
-      await tester.pumpWidget(_wrap(_screen(log: log)));
-      log.clear();
+      final events = <String>[];
+      await tester.pumpWidget(_wrap(_screen(events: events)));
+      events.clear();
 
       // Act
       for (final lifecycle in [
@@ -293,7 +298,7 @@ void main() {
       }
 
       // Assert
-      expect(log, [
+      expect(events, [
         'a lifeCycle inactive',
         'a lifeCycle hidden',
         'a lifeCycle paused',
@@ -305,16 +310,16 @@ void main() {
     testWidgets('stops before the notifier is disposed', (tester) async {
       // Arrange
       _resumeAfterTest(tester);
-      final log = <String>[];
-      await tester.pumpWidget(_wrap(_screen(log: log)));
-      log.clear();
+      final events = <String>[];
+      await tester.pumpWidget(_wrap(_screen(events: events)));
+      events.clear();
 
       // Act
       await tester.pumpWidget(const SizedBox());
       _sendLifecycle(tester: tester, lifecycle: AppLifecycleState.inactive);
 
       // Assert
-      expect(log, ['a dispose']);
+      expect(events, ['a dispose']);
     });
 
     testWidgets('reports an exception, the other notifiers still receive it', (
@@ -322,22 +327,22 @@ void main() {
     ) async {
       // Arrange
       _resumeAfterTest(tester);
-      final log = <String>[];
+      final events = <String>[];
       await tester.pumpWidget(
         _wrap(
           Provider<_Hooked>(
-            create: (_) => _Hooked(log: log),
+            create: (_) => _Hooked(events: events),
             builder: (context, provider, child) => Provider<_ThrowingLifeCycle>(
               create: (_) => _ThrowingLifeCycle(),
               builder: (context, provider, child) => Provider<_OtherHooked>(
-                create: (_) => _OtherHooked(log),
+                create: (_) => _OtherHooked(events),
                 builder: (context, provider, child) => const SizedBox(),
               ),
             ),
           ),
         ),
       );
-      log.clear();
+      events.clear();
 
       // Act
       _sendLifecycle(tester: tester, lifecycle: AppLifecycleState.inactive);
@@ -351,34 +356,37 @@ void main() {
           'lifeCycle failed',
         ),
       );
-      expect(log, ['a lifeCycle inactive', 'b lifeCycle inactive']);
+      expect(events, ['a lifeCycle inactive', 'b lifeCycle inactive']);
     });
   });
 
   group('ready', () {
     testWidgets('runs once, after the first frame', (tester) async {
       // Arrange
-      final log = <String>[];
+      final events = <String>[];
 
       // Act
-      await tester.pumpWidget(_wrap(_screen(log: log)));
-      await tester.pumpWidget(_wrap(_screen(log: log)));
+      await tester.pumpWidget(_wrap(_screen(events: events)));
+      await tester.pumpWidget(_wrap(_screen(events: events)));
       await tester.pump();
 
       // Assert
-      expect(log.where((e) => e == 'a ready'), hasLength(1));
-      expect(log.indexOf('a ready'), greaterThan(log.indexOf('build ready')));
+      expect(events.where((e) => e == 'a ready'), hasLength(1));
+      expect(
+        events.indexOf('a ready'),
+        greaterThan(events.indexOf('build ready')),
+      );
     });
 
     testWidgets('a lazy notifier created in a callback gets it next frame', (
       tester,
     ) async {
       // Arrange
-      final log = <String>[];
+      final events = <String>[];
       await tester.pumpWidget(
         _wrap(
           ProviderStateNotifier<_Hooked>(
-            create: (_) => _Hooked(log: log),
+            create: (_) => _Hooked(events: events),
             child: Builder(builder: (context) => const SizedBox()),
           ),
         ),
@@ -387,23 +395,23 @@ void main() {
 
       // Act
       context.read<_Hooked>();
-      final beforeFrame = List.of(log);
+      final beforeFrame = List.of(events);
       await tester.pump();
 
       // Assert
       expect(beforeFrame, ['a initState']);
-      expect(log, ['a initState', 'a ready']);
+      expect(events, ['a initState', 'a ready']);
     });
 
     testWidgets('is not called when the widget leaves before the frame ends', (
       tester,
     ) async {
       // Arrange
-      final log = <String>[];
+      final events = <String>[];
       await tester.pumpWidget(
         _wrap(
           ProviderStateNotifier<_Hooked>(
-            create: (_) => _Hooked(log: log),
+            create: (_) => _Hooked(events: events),
             child: const SizedBox(),
           ),
         ),
@@ -414,7 +422,7 @@ void main() {
       await tester.pumpWidget(const SizedBox());
 
       // Assert
-      expect(log, ['a initState', 'a dispose']);
+      expect(events, ['a initState', 'a dispose']);
     });
   });
 
@@ -466,7 +474,7 @@ void main() {
 
 Widget _contextScreen(List<String> contexts) => MaterialApp(
   home: Provider<_Hooked>(
-    create: (_) => _Hooked(log: []),
+    create: (_) => _Hooked(events: []),
     builder: (context, provider, child) => Provider<_ContextUser>(
       create: (_) => _ContextUser(contexts),
       builder: (context, provider, child) => const SizedBox(),

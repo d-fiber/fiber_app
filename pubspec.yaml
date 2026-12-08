@@ -3,7 +3,7 @@ description: >-
   The app side of a Fiber app in one dependency: provider, navigator and its
   routes builder, the typed assets and strings with their commands, format
   with money and measure, network_image for the images of URLs, the capture
-  of the analytics, the writing of logan, observable and parity re-exported,
+  of the analytics, the writing of fiber_log, observable and parity re-exported,
   runApp and the FiberApp widget for the start of the app, the test kit and
   the DevTools tab of provider, and the lints with the fiber_app_lints
   plugin.

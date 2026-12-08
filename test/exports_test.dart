@@ -44,7 +44,7 @@ final class _CartViewModel extends ProviderNotifier<_CartState> {
 
   void open() {
     state.opens += 1;
-    logan.info(message: 'Cart opened.', tag: _cartTag);
+    log.info(message: 'Cart opened.', tag: _cartTag);
     notifyListeners();
   }
 }
@@ -76,7 +76,7 @@ final class _CartLine with Parity {
 }
 
 void main() {
-  test('the one import gives the tags of logan and the capture', () {
+  test('the one import gives the tags of log and the capture', () {
     // Arrange
     const tag = LogTag('cart');
 
@@ -107,19 +107,17 @@ void main() {
     expect(viewModel.state.opens, 1);
   });
 
-  test('of logan, the library exports only the tags', () {
+  test('of log, the library exports only the tags', () {
     // Arrange
     final library = File('lib/fiber_app.dart').readAsLinesSync();
 
     // Act
-    final loganExports = library.where(
+    final logExports = library.where(
       (line) => line.startsWith("export 'package:fiber_log/"),
     );
 
     // Assert
-    expect(loganExports, [
-      "export 'package:fiber_log/write.dart' show LogTag;",
-    ]);
+    expect(logExports, ["export 'package:fiber_log/write.dart' show LogTag;"]);
   });
 
   test('of analytika, the library exports only the app package', () {

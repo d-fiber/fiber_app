@@ -52,33 +52,33 @@ final class _C2 extends _Counter {}
 
 final class _C3 extends _Counter {}
 
-/// A notifier that records its hooks in the shared [log], under [name].
+/// A notifier that records its hooks in the shared [events], under [name].
 abstract base class _Hooked extends ProviderNotifier<_CountState> {
-  final List<String> log;
+  final List<String> events;
   final String name;
 
-  _Hooked({required this.log, required this.name}) : super(_CountState());
+  _Hooked({required this.events, required this.name}) : super(_CountState());
 
   @override
-  void initState(BuildContext context) => log.add('$name initState');
+  void initState(BuildContext context) => events.add('$name initState');
 
   @override
   void lifeCycle({
     required BuildContext context,
     required AppLifecycleState lifecycle,
-  }) => log.add('$name ${lifecycle.name}');
+  }) => events.add('$name ${lifecycle.name}');
 }
 
 final class _H1 extends _Hooked {
-  _H1(List<String> log) : super(log: log, name: 'h1');
+  _H1(List<String> events) : super(events: events, name: 'h1');
 }
 
 final class _H2 extends _Hooked {
-  _H2(List<String> log) : super(log: log, name: 'h2');
+  _H2(List<String> events) : super(events: events, name: 'h2');
 }
 
 final class _H3 extends _Hooked {
-  _H3(List<String> log) : super(log: log, name: 'h3');
+  _H3(List<String> events) : super(events: events, name: 'h3');
 }
 
 Widget _wrap(Widget child) =>
@@ -128,15 +128,15 @@ void main() {
           AppLifecycleState.resumed,
         ),
       );
-      final log = <String>[];
+      final events = <String>[];
       await tester.pumpWidget(
         _wrap(
           ProviderMulti3(
-            create1: () => _H1(log),
-            create2: () => _H2(log),
-            create3: () => _H3(log),
+            create1: () => _H1(events),
+            create2: () => _H2(events),
+            create3: () => _H3(events),
             builder: (context, provider1, provider2, provider3) {
-              log.add('build');
+              events.add('build');
               return const SizedBox();
             },
           ),
@@ -149,7 +149,7 @@ void main() {
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
 
       // Assert
-      expect(log, [
+      expect(events, [
         'h1 initState',
         'h2 initState',
         'h3 initState',

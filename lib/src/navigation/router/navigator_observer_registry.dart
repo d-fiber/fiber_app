@@ -42,7 +42,7 @@ typedef NavigatorObserverFactory = NavigatorObserver Function();
 ///
 /// ```dart
 /// final appRouter = router();
-/// AppRouter.defaultObservers.add(LoganNavigatorObserver.new);
+/// AppRouter.defaultObservers.add(LogNavigatorObserver.new);
 /// runApp(MaterialApp.router(routerConfig: appRouter));
 /// ```
 ///
@@ -62,7 +62,7 @@ final class NavigatorObserverRegistry {
   ///
   /// Adding a factory already there does nothing, so that a startup run
   /// twice does not watch each screen twice. A constructor tear-off such
-  /// as `LoganNavigatorObserver.new` is the same factory each time.
+  /// as `LogNavigatorObserver.new` is the same factory each time.
   void add(NavigatorObserverFactory factory) {
     if (!_factories.contains(factory)) {
       _factories.add(factory);

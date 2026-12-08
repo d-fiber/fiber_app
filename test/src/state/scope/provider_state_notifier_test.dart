@@ -74,20 +74,20 @@ final class _ProviderAb extends ProviderNotifier<_AbState> {
   }
 }
 
-/// A notifier that records its hooks in [log].
+/// A notifier that records its hooks in [events].
 final class _ProviderHooked extends ProviderNotifier<_ServerState> {
-  final List<String> log;
+  final List<String> events;
 
-  _ProviderHooked(this.log) : super(_ServerState());
+  _ProviderHooked(this.events) : super(_ServerState());
 
   @override
-  void initState(BuildContext context) => log.add('initState');
+  void initState(BuildContext context) => events.add('initState');
 
   @override
   void lifeCycle({
     required BuildContext context,
     required AppLifecycleState lifecycle,
-  }) => log.add('lifeCycle ${lifecycle.name}');
+  }) => events.add('lifeCycle ${lifecycle.name}');
 }
 
 Widget _wrap(Widget child) =>
@@ -285,14 +285,14 @@ void main() {
           AppLifecycleState.resumed,
         ),
       );
-      final log = <String>[];
+      final events = <String>[];
       late BuildContext below;
       await tester.pumpWidget(
         _wrap(
           ProviderStateNotifier<_ProviderHooked>(
             create: (_) {
-              log.add('create');
-              return _ProviderHooked(log);
+              events.add('create');
+              return _ProviderHooked(events);
             },
             child: Builder(
               builder: (context) {
@@ -304,7 +304,7 @@ void main() {
         ),
       );
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
-      final beforeRead = List.of(log);
+      final beforeRead = List.of(events);
 
       // Act
       below.read<_ProviderHooked>();
@@ -312,7 +312,7 @@ void main() {
 
       // Assert
       expect(beforeRead, isEmpty);
-      expect(log, ['create', 'initState', 'lifeCycle hidden']);
+      expect(events, ['create', 'initState', 'lifeCycle hidden']);
     },
   );
 
@@ -325,8 +325,8 @@ void main() {
           AppLifecycleState.resumed,
         ),
       );
-      final log = <String>[];
-      final external = _ProviderHooked(log);
+      final events = <String>[];
+      final external = _ProviderHooked(events);
       addTearDown(external.dispose);
       await tester.pumpWidget(
         _wrap(
@@ -343,7 +343,7 @@ void main() {
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
 
       // Assert
-      expect(log, isEmpty);
+      expect(events, isEmpty);
     },
   );
 }

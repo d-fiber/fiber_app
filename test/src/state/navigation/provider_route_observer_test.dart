@@ -37,25 +37,25 @@ final class _ScreenState {
   int visibleCount = 0;
 }
 
-/// A notifier that records its route hooks in [log].
+/// A notifier that records its route hooks in [events].
 final class _Screen extends ProviderNotifier<_ScreenState> {
-  final List<String> log;
+  final List<String> events;
   final String name;
 
-  _Screen({required this.log, required this.name}) : super(_ScreenState());
+  _Screen({required this.events, required this.name}) : super(_ScreenState());
 
   @override
   void visible(BuildContext context) {
-    log.add('$name visible');
+    events.add('$name visible');
     state.visibleCount++;
   }
 
   @override
-  void hidden() => log.add('$name hidden');
+  void hidden() => events.add('$name hidden');
 
   @override
   void dispose() {
-    log.add('$name dispose');
+    events.add('$name dispose');
     super.dispose();
   }
 }
@@ -68,16 +68,16 @@ final class _ThrowingHidden extends ProviderNotifier<_ScreenState> {
   void hidden() => throw StateError('hidden failed');
 }
 
-Widget _page({required List<String> log, required String name}) =>
+Widget _page({required List<String> events, required String name}) =>
     Provider<_Screen>(
-      create: (_) => _Screen(log: log, name: name),
+      create: (_) => _Screen(events: events, name: name),
       builder: (context, provider, child) => Text(name),
     );
 
-Widget _app({required List<String> log, bool hasObserver = true}) =>
+Widget _app({required List<String> events, bool hasObserver = true}) =>
     MaterialApp(
       navigatorObservers: [if (hasObserver) ProviderRouteObserver()],
-      home: _page(log: log, name: 'home'),
+      home: _page(events: events, name: 'home'),
     );
 
 NavigatorState _navigator(WidgetTester tester) =>
@@ -85,13 +85,13 @@ NavigatorState _navigator(WidgetTester tester) =>
 
 Future<void> _push({
   required WidgetTester tester,
-  required List<String> log,
+  required List<String> events,
   required String name,
 }) async {
   unawaited(
     _navigator(tester).push(
       MaterialPageRoute<void>(
-        builder: (_) => _page(log: log, name: name),
+        builder: (_) => _page(events: events, name: name),
       ),
     ),
   );
@@ -108,25 +108,25 @@ void main() {
     tester,
   ) async {
     // Arrange
-    final log = <String>[];
+    final events = <String>[];
 
     // Act
-    await tester.pumpWidget(_app(log: log));
+    await tester.pumpWidget(_app(events: events));
 
     // Assert
-    expect(log, isEmpty);
+    expect(events, isEmpty);
   });
 
   testWidgets('pushing a screen hides the one below it', (tester) async {
     // Arrange
-    final log = <String>[];
-    await tester.pumpWidget(_app(log: log));
+    final events = <String>[];
+    await tester.pumpWidget(_app(events: events));
 
     // Act
-    await _push(tester: tester, log: log, name: 'detail');
+    await _push(tester: tester, events: events, name: 'detail');
 
     // Assert
-    expect(log, ['home hidden']);
+    expect(events, ['home hidden']);
   });
 
   testWidgets(
@@ -134,32 +134,32 @@ void main() {
     'then disposes the leaving one',
     (tester) async {
       // Arrange
-      final log = <String>[];
-      await tester.pumpWidget(_app(log: log));
-      await _push(tester: tester, log: log, name: 'detail');
-      log.clear();
+      final events = <String>[];
+      await tester.pumpWidget(_app(events: events));
+      await _push(tester: tester, events: events, name: 'detail');
+      events.clear();
 
       // Act
       await _pop(tester);
 
       // Assert
-      expect(log, ['detail hidden', 'home visible', 'detail dispose']);
+      expect(events, ['detail hidden', 'home visible', 'detail dispose']);
     },
   );
 
   testWidgets('each return to the screen calls visible again', (tester) async {
     // Arrange
-    final log = <String>[];
-    await tester.pumpWidget(_app(log: log));
+    final events = <String>[];
+    await tester.pumpWidget(_app(events: events));
 
     // Act
-    await _push(tester: tester, log: log, name: 'first');
+    await _push(tester: tester, events: events, name: 'first');
     await _pop(tester);
-    await _push(tester: tester, log: log, name: 'second');
+    await _push(tester: tester, events: events, name: 'second');
     await _pop(tester);
 
     // Assert
-    expect(log.where((e) => e.startsWith('home')), [
+    expect(events.where((e) => e.startsWith('home')), [
       'home hidden',
       'home visible',
       'home hidden',
@@ -171,8 +171,8 @@ void main() {
 
   testWidgets('a dialog does not hide the screen under it', (tester) async {
     // Arrange
-    final log = <String>[];
-    await tester.pumpWidget(_app(log: log));
+    final events = <String>[];
+    await tester.pumpWidget(_app(events: events));
     final context = tester.element(find.text('home'));
 
     // Act
@@ -183,69 +183,70 @@ void main() {
     await _pop(tester);
 
     // Assert
-    expect(log, isEmpty);
+    expect(events, isEmpty);
   });
 
   testWidgets('without ProviderRouteObserver, nothing is called', (
     tester,
   ) async {
     // Arrange
-    final log = <String>[];
-    await tester.pumpWidget(_app(log: log, hasObserver: false));
+    final events = <String>[];
+    await tester.pumpWidget(_app(events: events, hasObserver: false));
 
     // Act
-    await _push(tester: tester, log: log, name: 'detail');
+    await _push(tester: tester, events: events, name: 'detail');
     await _pop(tester);
 
     // Assert
-    expect(log, ['detail dispose']);
+    expect(events, ['detail dispose']);
   });
 
   testWidgets('a Provider above the navigator is not tied to a route', (
     tester,
   ) async {
     // Arrange
-    final log = <String>[];
+    final events = <String>[];
     await tester.pumpWidget(
       Provider<_Screen>(
-        create: (_) => _Screen(log: log, name: 'app'),
+        create: (_) => _Screen(events: events, name: 'app'),
         builder: (context, provider, child) => MaterialApp(
           navigatorObservers: [ProviderRouteObserver()],
-          home: _page(log: log, name: 'home'),
+          home: _page(events: events, name: 'home'),
         ),
       ),
     );
 
     // Act
-    await _push(tester: tester, log: log, name: 'detail');
+    await _push(tester: tester, events: events, name: 'detail');
 
     // Assert
-    expect(log, ['home hidden']);
+    expect(events, ['home hidden']);
   });
 
   testWidgets('an exception in hidden is reported, the others still run', (
     tester,
   ) async {
     // Arrange
-    final log = <String>[];
+    final events = <String>[];
     await tester.pumpWidget(
       MaterialApp(
         navigatorObservers: [ProviderRouteObserver()],
         home: Provider<_ThrowingHidden>(
           create: (_) => _ThrowingHidden(),
-          builder: (context, provider, child) => _page(log: log, name: 'home'),
+          builder: (context, provider, child) =>
+              _page(events: events, name: 'home'),
         ),
       ),
     );
 
     // Act
-    await _push(tester: tester, log: log, name: 'detail');
+    await _push(tester: tester, events: events, name: 'detail');
 
     // Assert
     expect(
       tester.takeException(),
       isA<StateError>().having((e) => e.message, 'message', 'hidden failed'),
     );
-    expect(log, ['home hidden']);
+    expect(events, ['home hidden']);
   });
 }
