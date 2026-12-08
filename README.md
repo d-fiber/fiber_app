@@ -314,7 +314,7 @@ Start the services before `pumpFiberApp`, so that the app side stops first at th
 
 ## Checking the code
 
-`include: package:fiber_app/lints.yaml` turns on the lint rules of the repository and the [fiber_app_lints](lints/README.md) plugin, with the rules of a Fiber app and those of provider. The [lints guide](doc/lints.md) lists them. `dart run fiber_app:fix` applies their quick fixes to the app, or to the files and folders you give it.
+`include: package:fiber_app/lints.yaml` turns on the lint rules of the repository and the [fiber_app_lints](lints/README.md) plugin, with the rules of a Fiber app and those of provider. The [lints guide](doc/lints.md) lists them. `dart run fiber_app:fix` applies their quick fixes to the app, or to the files and folders you give it, and adds every `const` the code can take.
 
 Two rules, `unguarded_notify` and `unremoved_listener`, are off by default. The analyzer does not merge a `plugins:` block with the one of the included file, so to turn them on, write the whole block, with the source of the plugin:
 

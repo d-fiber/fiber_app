@@ -38,6 +38,8 @@ Text('Opened with ${provider.state.messages.length} messages'),
 
 The plugin checks the rules shared by both sides, from [fiber_lint_foundation](../../../packages/lint/README.md), such as `prefer_arrow_body` and `named_parameters_from_two`, then the rules of the app side below. None of them looks at the tests, and the generated files are left alone.
 
+Next to them, `lints.yaml` reports as warnings every `const` that is missing or that a constant context already implies, through the lints of Dart such as `prefer_const_constructors`, and `fiber fix` adds or removes them ([Constants](../../../packages/lint/README.md#constants)).
+
 ### fiber_imports_only
 
 An app sees Flutter and Fiber only through `package:fiber_app/fiber_app.dart`, which exports the part of Flutter Fiber chose. In `lib/`, an import or an export of anything else is reported:

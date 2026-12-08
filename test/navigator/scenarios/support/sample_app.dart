@@ -71,14 +71,14 @@ final class HomeScreen extends LabelScreen {
 /// The screen at `/item/:id`, with an `int` id.
 final class ItemScreen extends LabelScreen {
   /// The item [id].
-  ItemScreen({required int id, super.key, String? tab})
+  const ItemScreen({required int id, super.key, String? tab})
     : super(label: 'item $id tab $tab', result: id);
 }
 
 /// The screen at `/text/:value`, with a `String` value and a `q` query.
 final class TextScreen extends LabelScreen {
   /// The text [value] with the query [query].
-  TextScreen({required String value, required String? query, super.key})
+  const TextScreen({required String value, required String? query, super.key})
     : super(label: 'text <$value> q <$query>');
 }
 
@@ -127,7 +127,8 @@ final class LockedScreen extends LabelScreen {
 /// The screen at `/note`, which shows the `note` of its query.
 final class NoteScreen extends LabelScreen {
   /// The screen of [note].
-  NoteScreen({required String? note, super.key}) : super(label: 'note <$note>');
+  const NoteScreen({required String? note, super.key})
+    : super(label: 'note <$note>');
 }
 
 /// Grows the screen in, for the custom transition.
