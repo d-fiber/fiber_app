@@ -36,7 +36,7 @@ Text('Opened with ${provider.state.messages.length} messages'),
 
 ## Rules
 
-The plugin checks the rules shared by both sides, from [fiber_lint_foundation](../../../packages/lint_foundation/README.md), such as `prefer_arrow_body` and `named_parameters_from_two`, then the rules of the app side below. None of them looks at the tests, and the generated files are left alone.
+The plugin checks the rules shared by both sides, from [fiber_lint_foundation](../../../packages/lint/README.md), such as `prefer_arrow_body` and `named_parameters_from_two`, then the rules of the app side below. None of them looks at the tests, and the generated files are left alone.
 
 ### fiber_imports_only
 
@@ -351,7 +351,7 @@ extension CounterStateExtension on CounterState {
 - **The state** holds its variables only. A value written in place, `int count = 0;`, is not `final`: the provider changes it. A value given to the constructor is `final` when nothing changes it, and stays without `final` when the provider updates it, such as `isReachable` above.
 - **A variable the view never reads** is private: `bool _isReachable;`, given by the constructor as `required this._isReachable`. The call still writes `isReachable:`. The rules cannot see the views from the file of the provider, so this one is kept by review.
 - **The extensions** sit at the bottom: the one without a name is for the provider alone, `CounterStateExtension` is what the view reads, such as `provider.state.isEmpty`. They may read a value of a service as it is now, `Services.network.isReachable.value`. A value the screen follows goes in the state instead, so the screen rebuilds when it changes.
-- **The provider** reads `Services` itself: directly in the state it gives to `super`, since a field is not ready there, and everywhere else through a private final field such as `final _network = Services.network;`, written at the top of the class with the other fields (`fields_first` of [fiber_lint_foundation](../../../packages/lint_foundation/README.md)). Streams, values and methods all go through it.
+- **The provider** reads `Services` itself: directly in the state it gives to `super`, since a field is not ready there, and everywhere else through a private final field such as `final _network = Services.network;`, written at the top of the class with the other fields (`fields_first` of [fiber_lint_foundation](../../../packages/lint/README.md)). Streams, values and methods all go through it.
 - **A subscription** ends with `.store(this)`, checked by [unstored_subscription](#unstored_subscription).
 
 A view creates its provider without arguments, `create: (_) => CounterProvider()`, and a test puts its fakes behind `Services` first: `Services.register<NetworkService>(service: FakeNetworkService())`, released by `addTearDown(Services.dispose)`.
