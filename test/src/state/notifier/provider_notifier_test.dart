@@ -30,8 +30,8 @@
 import 'package:fiber_app/fiber_app.dart';
 import 'package:fiber_app/src/state/notifier/lifecycle/notifier_lifecycle_listener.dart';
 import 'package:fiber_app/src/state/notifier/resources/debug_live_subscriptions.dart';
-import 'package:fiber_logan/logan.dart' show Logan;
-import 'package:fiber_logan/testing.dart';
+import 'package:fiber_log/logan.dart' show Logan;
+import 'package:fiber_log/testing.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sqlite3/sqlite3.dart';

@@ -113,12 +113,12 @@ void main() {
 
     // Act
     final loganExports = library.where(
-      (line) => line.startsWith("export 'package:fiber_logan/"),
+      (line) => line.startsWith("export 'package:fiber_log/"),
     );
 
     // Assert
     expect(loganExports, [
-      "export 'package:fiber_logan/write.dart' show LogTag;",
+      "export 'package:fiber_log/write.dart' show LogTag;",
     ]);
   });
 

@@ -209,7 +209,7 @@ A widget missing from the list is added there, in its group, rather than importe
 | [format](doc/format.md) | `Format.date`, `Format.number`, `Format.currency`, `Format.duration`, `Format.unit`, `Format.relative`, `Format.languageOf` |
 | [money](doc/money.md) | `Money`, `Currency`, `RoundingMode` |
 | [measure](doc/measure.md) | `Length`, `Mass`, `Temperature`, `Volume`, `Speed`, `DataSize` and the other measures, `MeasureError` |
-| [logan](../../packages/core/logan/README.md) | `LogTag` alone: a provider writes with its `logan` getter |
+| [logan](../../packages/core/log/README.md) | `LogTag` alone: a provider writes with its `logan` getter |
 | [analytika_app](../../packages/shared/analytika/app/README.md) | Only the capture: `AnalytikaCapture`, `AnalytikaCaptureException`, `CapturePart`, `RageTapOptions`, `AnalytikaRoot`, `AnalytikaNavigatorObserver`, `Tracked`, `TrackedForm`, `TrackedTabs`, `AnalytikaName`, `AnalytikaIgnore`, `ScreenDescription`, and the values they take, `AnalytikaId`, `SectionName`, `ScreenName` |
 | [observable](../../packages/core/observable/README.md) | `Observable`, `ObservableValue`, `ObservableList`, `ObservableMap`, `ObservableSet` |
 | [network_image](../../packages/shared/network_media/app/README.md) | `NetworkImageView`, `CachedImageProvider`, `NetworkImageCache`, `NetworkImageCacheOptions`, `NetworkImageViewController`, `ImageDownloadController`, `CachedImage`, `BlurHash` |
@@ -262,7 +262,7 @@ Of logan, `fiber_app` exports `LogTag` and nothing else. A provider writes entri
 
 The logs describe what the user did on their device. Your services package decides what is read and what leaves the device, for example when it sends a report to support; a screen should not be able to read or delete them on its own. Keeping the app on the writing side also keeps one place to review for anything that touches the logs.
 
-The full library is still in the dependency graph of the app, through its services package. The `services_only_import` rule of the [lints](doc/lints.md), which `lints.yaml` turns on, reports an app that imports any library of logan, `package:fiber_logan/write.dart` included, or any library of fiber_services, service_core (its preferences and jobs included), daemon or analytika. Keep your services package from re-exporting them too: its `services.dart` exports the generated `FiberServices` and `Services`, your interfaces and your models. A test of the app that checks what was logged reads `Logan.logs` from `package:fiber_services/testing.dart`, which the `testing.dart` of the services package exports.
+The full library is still in the dependency graph of the app, through its services package. The `services_only_import` rule of the [lints](doc/lints.md), which `lints.yaml` turns on, reports an app that imports any library of logan, `package:fiber_log/write.dart` included, or any library of fiber_services, service_core (its preferences and jobs included), daemon or analytika. Keep your services package from re-exporting them too: its `services.dart` exports the generated `FiberServices` and `Services`, your interfaces and your models. A test of the app that checks what was logged reads `Logan.logs` from `package:fiber_services/testing.dart`, which the `testing.dart` of the services package exports.
 
 ## Provider
 

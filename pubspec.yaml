@@ -27,8 +27,8 @@ dependencies:
     path: lints
   fiber_lint_foundation:
     path: ../../packages/lint
-  fiber_logan:
-    path: ../../packages/core/logan
+  fiber_log:
+    path: ../../packages/core/log
   fiber_network_media_app:
     path: ../../packages/shared/network_media/app
   fiber_observable:

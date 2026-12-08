@@ -4951,7 +4951,7 @@ fiber_app_lints
 fiber_lint_foundation
 fiber_database
 fiber_json
-fiber_logan
+fiber_log
 fiber_network_media_app
 fiber_network_media_foundation
 fiber_observable

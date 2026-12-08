@@ -33,7 +33,7 @@ import 'package:fiber_app/src/state/notifier/lifecycle/notify_after_dispose_warn
 import 'package:fiber_app/src/state/notifier/resources/notifier_resources.dart';
 import 'package:fiber_app/src/state/notifier/resources/select_listener.dart';
 import 'package:fiber_app/src/state/select/versioned.dart';
-import 'package:fiber_logan/write.dart' show LogWriter;
+import 'package:fiber_log/write.dart' show LogWriter;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 

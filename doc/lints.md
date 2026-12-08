@@ -67,7 +67,7 @@ services package, so the rule reports an app that imports or exports them.
 
 It reports every library of `fiber_services` (its preferences, jobs and device
 included), `logan`, `database`, `daemon`, `analytika` and `analytika_d`, and
-`package:fiber_logan/write.dart` too: a view or a helper that imports it to log on
+`package:fiber_log/write.dart` too: a view or a helper that imports it to log on
 its own is reported. Of the analytics, an app gets only the capture,
 which `fiber_app` holds: the consent, the custom events and the
 reports belong to a service, which records with its `analytika` getter.
@@ -83,7 +83,7 @@ through its services package.
 Bad:
 
 ```dart
-import 'package:fiber_logan/logan.dart';
+import 'package:fiber_log/logan.dart';
 
 final latest = Logan.logs.latest(20).value;
 ```
@@ -100,7 +100,7 @@ final class CartProvider extends ProviderNotifier<CartState> {
 }
 ```
 
-The URIs of a conditional import, such as `if (dart.library.io) 'package:fiber_logan/logan.dart'`, are checked too.
+The URIs of a conditional import, such as `if (dart.library.io) 'package:fiber_log/logan.dart'`, are checked too.
 
 ### no_hardcoded_text
 
