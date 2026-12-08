@@ -29,16 +29,11 @@
 
 import 'package:flutter/material.dart';
 
-/// A color the example paints `ColorView` with, written in the URL by its
-/// name.
 enum Shade {
-  /// A blue green.
   teal(Colors.teal),
 
-  /// A warm yellow.
   amber(Colors.amber);
 
-  /// The color of the screen.
   final Color color;
 
   const Shade(this.color);

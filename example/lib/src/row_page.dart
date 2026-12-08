@@ -30,12 +30,9 @@
 import 'package:fiber_app/fiber_app.dart';
 import 'package:flutter/widgets.dart';
 
-/// The page of one row, closed with the back key of the system or a tap.
 final class RowPage extends StatelessWidget {
-  /// The row this page shows.
   final int row;
 
-  /// The page of [row].
   const RowPage(this.row, {super.key});
 
   @override

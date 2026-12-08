@@ -27,11 +27,8 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-/// What the counter screen shows.
 final class CounterState {
-  /// How many times the plus button was tapped.
   int count = 0;
 
-  /// The title of the screen, which never changes.
   String name = 'Counter';
 }

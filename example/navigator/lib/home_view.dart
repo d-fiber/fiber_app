@@ -32,10 +32,8 @@ import 'package:flutter/material.dart';
 import 'package:navigator_example/gen/app_routes.g.dart';
 import 'package:navigator_example/shade.dart';
 
-/// The initial view, at `/home`, which opens the three other views.
 @NavigatorView(name: 'home', initial: true)
 final class HomeView extends StatelessWidget {
-  /// The home screen.
   const HomeView({super.key});
 
   @override

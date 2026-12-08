@@ -30,16 +30,9 @@
 import 'package:flutter/material.dart';
 import 'package:strings_example/gen/strings.g.dart';
 
-/// The screen of the example: its texts in the language of the app, a
-/// button per language of [S.languages], and one that goes back to the
-/// language of the phone.
 final class HomePage extends StatelessWidget {
-  /// Called with the language the user picks, `null` for the language of
-  /// the phone.
   final ValueChanged<Language?> onLanguageChosen;
 
-  /// The screen, which gives the language the user picks to
-  /// [onLanguageChosen], `null` for the language of the phone.
   const HomePage({required this.onLanguageChosen, super.key});
 
   @override

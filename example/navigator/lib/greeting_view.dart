@@ -29,14 +29,10 @@
 
 import 'package:fiber_app/fiber_app.dart';
 
-/// A view with a path parameter: `context.navigator.greeting('Ada')` opens
-/// `/greeting/Ada`.
 @NavigatorView(name: 'greeting')
 final class GreetingView extends StatelessWidget {
-  /// The name to greet, in the path because it is required.
   final String name;
 
-  /// The greeting of [name].
   const GreetingView({super.key, required this.name});
 
   @override

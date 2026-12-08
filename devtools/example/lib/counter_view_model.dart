@@ -30,18 +30,13 @@
 import 'package:fiber_app/fiber_app.dart';
 import 'package:provider_devtools_example/counter_state.dart';
 
-/// The view model of the counter screen.
 final class CounterViewModel extends ProviderNotifier<CounterState> {
-  /// A view model at zero.
   CounterViewModel() : super(CounterState());
 
-  /// Adds one to the count.
   void increment() {
     state.count++;
     notifyListeners();
   }
 
-  /// Notifies without changing anything, on purpose: DevTools shows it as
-  /// a useless notify.
   void refresh() => notifyListeners();
 }

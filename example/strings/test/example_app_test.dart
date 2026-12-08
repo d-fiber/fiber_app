@@ -34,27 +34,21 @@ import 'package:strings_example/main.dart';
 
 void main() {
   testWidgets('the texts follow the language of the phone', (tester) async {
-    // Arrange
     tester.platformDispatcher.localesTestValue = const [Locale('fr', 'CA')];
     addTearDown(tester.platformDispatcher.clearLocalesTestValue);
 
-    // Act
     await tester.pumpWidget(const ExampleApp());
 
-    // Assert
     expect(S.current, Language.fr);
     expect(find.text('Bonjour'), findsOne);
   });
 
   testWidgets('picking a language changes the texts at once', (tester) async {
-    // Arrange
     await tester.pumpWidget(const ExampleApp());
 
-    // Act
     await tester.tap(find.text('fr'));
     await tester.pumpAndSettle();
 
-    // Assert
     expect(find.text('Bonjour'), findsOne);
     expect(
       find.text('Choisissez une langue ; les textes changent tout de suite.'),
@@ -63,16 +57,13 @@ void main() {
   });
 
   testWidgets('the phone language follows the phone again', (tester) async {
-    // Arrange
     await tester.pumpWidget(const ExampleApp());
     await tester.tap(find.text('fr'));
     await tester.pumpAndSettle();
 
-    // Act
     await tester.tap(find.text('Langue du téléphone'));
     await tester.pumpAndSettle();
 
-    // Assert
     expect(S.current, Language.en);
     expect(find.text('Hello'), findsOne);
   });
@@ -80,13 +71,10 @@ void main() {
   testWidgets('languageOf gives a text in one language, whatever S.current', (
     tester,
   ) async {
-    // Arrange
     await tester.pumpWidget(const ExampleApp());
 
-    // Act
     final title = S.languageOf(Language.fr).home.title;
 
-    // Assert
     expect(S.current, Language.en);
     expect(title, 'Bonjour');
     expect(find.text('Hello'), findsOne);
@@ -95,26 +83,20 @@ void main() {
   testWidgets('the same id in two groups keeps two different texts', (
     tester,
   ) async {
-    // Arrange
     await tester.pumpWidget(const ExampleApp());
 
-    // Act
     final texts = [S.home.next, S.common.next];
 
-    // Assert
     expect(texts, ['Get started', 'Next']);
     expect(find.text('Get started'), findsOne);
   });
 
   testWidgets('an empty cell shows the first text of its row', (tester) async {
-    // Arrange
     await tester.pumpWidget(const ExampleApp());
 
-    // Act
     await tester.tap(find.text('fr'));
     await tester.pumpAndSettle();
 
-    // Assert
     expect(find.text('Suivant'), findsOne);
     expect(find.text('Written in English only.'), findsOne);
   });

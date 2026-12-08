@@ -29,15 +29,10 @@
 
 import 'package:fiber_app/fiber_app.dart';
 
-/// A view with a query parameter: `context.navigator.counter(3)` opens
-/// `/counter?count=3`.
 @NavigatorView(name: 'counter')
 final class CounterView extends StatelessWidget {
-  /// The value shown, in the query because it is optional, `0` when the URL
-  /// does not give one.
   final int count;
 
-  /// The counter, at [count].
   const CounterView({super.key, this.count = 0});
 
   @override

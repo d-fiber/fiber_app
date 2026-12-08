@@ -30,10 +30,7 @@
 import 'package:fiber_app/fiber_app.dart';
 import 'package:provider_devtools_example/counter_view_model.dart';
 
-/// The counter screen, with two labelled builders for DevTools to show:
-/// `name` and `count`.
 final class CounterPage extends StatelessWidget {
-  /// The counter screen with a fresh [CounterViewModel].
   const CounterPage({super.key});
 
   @override

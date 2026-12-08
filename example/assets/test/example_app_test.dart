@@ -38,7 +38,6 @@ void main() {
   testWidgets('the screen draws its images and shows its data files', (
     tester,
   ) async {
-    // Arrange
     await tester.pumpWidget(
       const ExampleApp(
         message: GenAssetText('message.txt', text: 'Hello'),
@@ -58,13 +57,11 @@ void main() {
       ),
     );
 
-    // Act
     final shown = [
       for (final image in tester.widgetList<Image>(find.byType(Image)))
         if (image.image case final AssetImage asset) asset.assetName,
     ];
 
-    // Assert
     expect(shown, [Assets.images.logo.png.path, Assets.images.icons.star.path]);
     expect(find.byType(SvgPicture), findsOneWidget);
     expect(find.text('Hello'), findsOneWidget);

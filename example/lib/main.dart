@@ -33,11 +33,6 @@ import 'package:flutter/widgets.dart' hide runApp;
 
 Future<void> main() => runApp(widgetsExample());
 
-/// A list and the page of a row, under [FiberWidgetsApp]: run it on a Mac,
-/// a PC, a phone and in a browser to feel each system's scrolling and keys.
-///
-/// It behaves like the system it runs on; a test shows another one with
-/// `TargetPlatformVariant`.
 FiberApp widgetsExample() => FiberApp(
   router: rowsRouter(),
   title: () => 'Fiber widgets',

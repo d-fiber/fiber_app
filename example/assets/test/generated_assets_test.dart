@@ -38,7 +38,6 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   test('each getter gives the typed asset of its file, by folder', () {
-    // Arrange
     final paths = [
       Assets.data.cities.path,
       Assets.data.message.path,
@@ -49,13 +48,11 @@ void main() {
       Assets.animations.dot.path,
     ];
 
-    // Act
     final existing = [
       for (final path in paths)
         if (File(path).existsSync()) path,
     ];
 
-    // Assert
     expect(existing, paths);
     expect(Assets.images.logo.png, isA<GenAssetImage>());
     expect(Assets.images.logo.svg, isA<GenAssetSvg>());
@@ -67,34 +64,27 @@ void main() {
   });
 
   test('Assets.all lists every file but the resolution variants', () {
-    // Arrange
     final files = [
       for (final entity in Directory('assets').listSync(recursive: true))
         if (entity is File && !entity.path.contains('/2.0x/')) entity.path,
     ];
 
-    // Act
     const all = Assets.all;
 
-    // Assert
     expect(all, unorderedEquals(files));
   });
 
   test('Assets.allImages lists the PNG files, not the SVG', () {
-    // Act
     const images = Assets.allImages;
 
-    // Assert
     expect(images, [Assets.images.logo.png, Assets.images.icons.star]);
   });
 
   test('the files load and decode from the bundle of the app', () async {
-    // Act
     final message = await Assets.data.message.get();
     final products = await Assets.data.products.get();
     final cities = await Assets.data.cities.get();
 
-    // Assert
     expect(message.text.trim(), 'Hello from the bundle.');
     expect(products.list, [
       {'name': 'Tea', 'price': 3.5},
@@ -108,13 +98,10 @@ void main() {
   });
 
   test('the 2.0x logo is bundled as a variant of the generated path', () async {
-    // Arrange
     final manifest = await AssetManifest.loadFromAssetBundle(rootBundle);
 
-    // Act
     final variants = manifest.getAssetVariants(Assets.images.logo.png.path)!;
 
-    // Assert
     expect([
       for (final variant in variants) variant.key,
     ], containsAll(['assets/images/logo.png', 'assets/images/2.0x/logo.png']));

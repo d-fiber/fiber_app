@@ -31,13 +31,6 @@ import 'package:fiber_app/fiber_app.dart';
 import 'package:fiber_app_example/src/row_page.dart';
 import 'package:fiber_app_example/src/rows_page.dart';
 
-/// The router of the two pages of the example: the list at `/`, a row at
-/// `/rows/12`.
-///
-/// It is written by hand, so that the example needs no generated routes; a
-/// Fiber app gives `router` of its `app_routes.g.dart` instead. In a
-/// browser, the address bar follows the open row, and the back button of
-/// the browser closes it.
 AppRouter rowsRouter() => AppRouter(
   routes: <ViewRoute>[
     ViewRoute(path: '/', view: RowsPage, build: (_) => const RowsPage()),

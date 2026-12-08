@@ -30,13 +30,9 @@
 import 'package:flutter/material.dart';
 import 'package:navigator_example/gen/app_routes.g.dart';
 
-/// Starts the example on the initial view, or on the location the platform
-/// opens (a deep link, the URL of the page on the web).
 void main() => runApp(const ExampleApp());
 
-/// The app of the example, which owns its router and disposes of it.
 final class ExampleApp extends StatefulWidget {
-  /// The app.
   const ExampleApp({super.key});
 
   @override

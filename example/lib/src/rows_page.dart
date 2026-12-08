@@ -30,9 +30,7 @@
 import 'package:fiber_app/fiber_app.dart';
 import 'package:flutter/widgets.dart';
 
-/// A long list, to feel how the system scrolls, whose rows open a page.
 final class RowsPage extends StatelessWidget {
-  /// The list of the example.
   const RowsPage({super.key});
 
   @override

@@ -31,9 +31,6 @@ import 'package:assets_example/gen/assets.g.dart';
 import 'package:fiber_app/fiber_app.dart' hide runApp;
 import 'package:flutter/material.dart';
 
-/// Loads a text, a JSON and a CSV asset, then shows them with an image, an
-/// SVG, a text in a font of the assets, an animation and the list of every
-/// asset, all through the typed assets the assets package generates.
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final message = await Assets.data.message.get();
@@ -42,18 +39,13 @@ Future<void> main() async {
   runApp(ExampleApp(message: message, products: products, cities: cities));
 }
 
-/// The single screen of the example.
 final class ExampleApp extends StatelessWidget {
-  /// The text of `assets/data/message.txt`.
   final GenAssetText message;
 
-  /// The products of `assets/data/products.json`.
   final GenAssetJson products;
 
-  /// The cities of `assets/data/cities.csv`.
   final GenAssetCsv cities;
 
-  /// The screen, showing [message], [products] and [cities].
   const ExampleApp({
     required this.message,
     required this.products,

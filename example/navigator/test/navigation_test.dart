@@ -49,39 +49,30 @@ BuildContext _context(WidgetTester tester) =>
 
 void main() {
   testWidgets('the app starts on the initial view', (tester) async {
-    // Arrange
     final appRouter = await _pumpApp(tester);
 
-    // Act
     final location = appRouter.location.value;
 
-    // Assert
     expect(location, Uri.parse('/home'));
     expect(appRouter.isOn<HomeView>().value, isTrue);
   });
 
   testWidgets('a path parameter goes in the path', (tester) async {
-    // Arrange
     final appRouter = await _pumpApp(tester);
 
-    // Act
     unawaited(_context(tester).navigator.greeting('Ada'));
     await tester.pumpAndSettle();
 
-    // Assert
     expect(appRouter.location.value, Uri.parse('/greeting/Ada'));
     expect(find.text('Hello Ada'), findsOneWidget);
   });
 
   testWidgets('a query parameter goes in the query', (tester) async {
-    // Arrange
     final appRouter = await _pumpApp(tester);
 
-    // Act
     unawaited(_context(tester).navigator.counter(3));
     await tester.pumpAndSettle();
 
-    // Assert
     expect(appRouter.location.value, Uri.parse('/counter?count=3'));
     expect(find.text('Count 3'), findsOneWidget);
   });
@@ -89,14 +80,11 @@ void main() {
   testWidgets('an enum parameter goes in the query by its name', (
     tester,
   ) async {
-    // Arrange
     final appRouter = await _pumpApp(tester);
 
-    // Act
     unawaited(_context(tester).navigator.color(Shade.amber));
     await tester.pumpAndSettle();
 
-    // Assert
     expect(appRouter.location.value, Uri.parse('/color?shade=amber'));
     expect(appRouter.isOn<ColorView>().value, isTrue);
     expect(find.text('amber'), findsOneWidget);
@@ -105,28 +93,22 @@ void main() {
   testWidgets('a deep link reads its parameters back from the URL', (
     tester,
   ) async {
-    // Arrange
     await _pumpApp(tester);
 
-    // Act
     await tester.binding.handlePushRoute('/greeting/Bob');
     await tester.pumpAndSettle();
 
-    // Assert
     expect(find.text('Hello Bob'), findsOneWidget);
   });
 
   testWidgets('pop closes the current view', (tester) async {
-    // Arrange
     final appRouter = await _pumpApp(tester);
     unawaited(_context(tester).navigator.counter(1));
     await tester.pumpAndSettle();
 
-    // Act
     _context(tester).navigator.pop();
     await tester.pumpAndSettle();
 
-    // Assert
     expect(appRouter.isOn<HomeView>().value, isTrue);
   });
 }

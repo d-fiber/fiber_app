@@ -274,15 +274,15 @@ The capture of the analytics is the package `fiber_analytika_app`, in `packages/
 
 ## Navigator
 
-navigator, the routes of the app, is part of `fiber_app`, in `lib/src/navigation`, and its builder in `lib/src/tooling/navigator`. A screen marked `@NavigatorView` gets its route, its typed arguments and a typed way to open it on `context.navigator`, written to `lib/gen/app_routes.g.dart` by `dart run fiber_app:build`. The guide is [doc/navigator.md](doc/navigator.md), and its history before the move [doc/navigator_changelog.md](doc/navigator_changelog.md). A small app that shows it runs in [example/navigator](example/navigator/README.md).
+navigator, the routes of the app, is part of `fiber_app`, in `lib/src/navigation`, and its builder in `lib/src/tooling/navigator`. A screen marked `@NavigatorView` gets its route, its typed arguments and a typed way to open it on `context.navigator`, written to `lib/gen/app_routes.g.dart` by `dart run fiber_app:build`. The guide is [doc/navigator.md](doc/navigator.md), and its history before the move [doc/navigator_changelog.md](doc/navigator_changelog.md). A small app that shows it runs in [example/navigator](example/navigator), with `flutter run -d chrome`.
 
 ## Assets
 
-The typed assets are part of `fiber_app`, in `lib/src/media/assets`, and the commands that write them in `lib/src/tooling/assets`. `dart run fiber_app:assets` turns the `assets` folder into getters, such as `Assets.images.logo.image()` or `await Assets.data.products.get()`, and declares its folders, fonts and shaders in `pubspec.yaml`. The guide is [doc/assets.md](doc/assets.md), and its history before the move [doc/assets_changelog.md](doc/assets_changelog.md). A small app that shows it runs in [example/assets](example/assets/README.md).
+The typed assets are part of `fiber_app`, in `lib/src/media/assets`, and the commands that write them in `lib/src/tooling/assets`. `dart run fiber_app:assets` turns the `assets` folder into getters, such as `Assets.images.logo.image()` or `await Assets.data.products.get()`, and declares its folders, fonts and shaders in `pubspec.yaml`. The guide is [doc/assets.md](doc/assets.md), and its history before the move [doc/assets_changelog.md](doc/assets_changelog.md). A small app that shows it runs in [example/assets](example/assets): it has no platform folders, so run `flutter create --empty .` there before `flutter run`.
 
 ## Strings
 
-The texts of the app are part of `fiber_app`, and their commands live in `lib/src/tooling/strings`. `dart run fiber_app:strings` turns a CSV file, one column per language, into typed getters such as `S.common.next`, with the delegate that tells `Format` the language of the app. The guide is [doc/strings.md](doc/strings.md), and its history before the move [doc/strings_changelog.md](doc/strings_changelog.md). A small app that shows it runs in [example/strings](example/strings/README.md).
+The texts of the app are part of `fiber_app`, and their commands live in `lib/src/tooling/strings`. `dart run fiber_app:strings` turns a CSV file, one column per language, into typed getters such as `S.common.next`, with the delegate that tells `Format` the language of the app. The guide is [doc/strings.md](doc/strings.md), and its history before the move [doc/strings_changelog.md](doc/strings_changelog.md). A small app that shows it runs in [example/strings](example/strings): it has no platform folders, so run `flutter create --empty .` there before `flutter run`.
 
 ## Format, money and measure
 
@@ -571,7 +571,7 @@ A few tips:
 - A widget test that only needs fake services can use `Services.register` (see the [fiber_services README](../services/README.md)) and `tester.pumpWidget(app())`, which starts nothing. `Format` is then not loaded, so keep those tests away from screens that format dates.
 - Analytika only records with consent. Call `Analytika.consent.grant()` before you check events or taps. A test of the app gets `Analytika` from `package:fiber_services/testing.dart`, through the `testing.dart` of its services package, as it gets `Logan`.
 
-The [example app](../../example/app/README.md) is tested this way, in `test/support/app_harness.dart`, next to its [services](../../example/services/README.md).
+The [example app](../../example/app) is tested this way, in `test/support/app_harness.dart`, next to its [services](../../example/services).
 
 ## FAQ
 

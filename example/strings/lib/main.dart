@@ -32,16 +32,9 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:strings_example/gen/strings.g.dart';
 import 'package:strings_example/home_page.dart';
 
-/// Starts the example in the language of the phone.
 void main() => runApp(const ExampleApp());
 
-/// A single screen whose texts come from `assets/strings.csv` through the
-/// generated [S], with a button per language.
-///
-/// The strings follow the language of the app, so picking a language
-/// changes `MaterialApp.locale`, and [S.delegate] gives it to [S].
 final class ExampleApp extends StatefulWidget {
-  /// The app.
   const ExampleApp({super.key});
 
   @override

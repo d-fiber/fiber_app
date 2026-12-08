@@ -30,15 +30,10 @@
 import 'package:fiber_app/fiber_app.dart';
 import 'package:navigator_example/shade.dart';
 
-/// A view with an enum parameter, which fades in:
-/// `context.navigator.color(Shade.amber)` opens `/color?shade=amber`.
 @NavigatorView(name: 'color', transition: NavigatorTransition.fade)
 final class ColorView extends StatelessWidget {
-  /// The color of the screen, in the query by its name, teal when the URL
-  /// gives none.
   final Shade shade;
 
-  /// The screen painted in [shade].
   const ColorView({super.key, this.shade = Shade.teal});
 
   @override

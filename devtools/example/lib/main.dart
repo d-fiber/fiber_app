@@ -31,11 +31,6 @@ import 'package:fiber_app/fiber_app.dart' show ProviderDebug;
 import 'package:flutter/material.dart';
 import 'package:provider_devtools_example/counter_page.dart';
 
-/// Starts the counter with the provider tracking on, so the provider tab of
-/// DevTools has data from the first frame.
-///
-/// The tracking only runs in debug mode: in profile and release builds,
-/// [ProviderDebug.enable] does nothing.
 void main() {
   ProviderDebug.enable();
   runApp(const MaterialApp(home: CounterPage()));

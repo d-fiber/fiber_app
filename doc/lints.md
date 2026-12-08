@@ -2,7 +2,7 @@
 
 The analyzer plugin of `fiber_app`, `fiber_app_lints`, for the app side of a Fiber project: its screens, providers, routes, texts and assets. It holds the rules of how a Fiber app is written, so `dart analyze` and your editor point at a broken rule while you type, instead of a review weeks later.
 
-It also holds the rules of [provider](provider.md) itself, such as a `select` that misses what its builder reads: they hold in any code that uses provider, so they run wherever the plugin does. The rules of a Fiber app only run in a package that lists `fiber_app` under `dependencies`, so a package that uses provider without being an app, such as the [example](../lints/example/README.md), gets nothing but the rules about provider.
+It also holds the rules of [provider](provider.md) itself, such as a `select` that misses what its builder reads: they hold in any code that uses provider, so they run wherever the plugin does. The rules of a Fiber app only run in a package that lists `fiber_app` under `dependencies`, so a package that uses provider without being an app, such as the [example](../lints/example), gets nothing but the rules about provider.
 
 ## Install
 
@@ -731,7 +731,7 @@ A `removeListener` in a method of the class that `dispose()` calls, such as `_st
 
 `unguarded_notify` and `unremoved_listener` are off by default because they are style rules more than bugs. A notify without a check is wasteful, not wrong, and the listener rule matches by source text, so it can miss a removal written differently. Turn them on when your team agrees on them.
 
-The [example](../lints/example/README.md) holds one small file per rule about provider, with the mistake and its fix. It does not depend on `fiber_app`, so it also shows that the rules of a Fiber app stay quiet there.
+The [example](../lints/example) holds one small file per rule about provider, with the mistake and its fix. It does not depend on `fiber_app`, so it also shows that the rules of a Fiber app stay quiet there.
 
 ## Add a rule
 

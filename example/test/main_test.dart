@@ -35,18 +35,15 @@ import 'package:flutter/services.dart';
 void main() {
   group('widgetsExample', () {
     testWidgets('names the system it behaves like', (tester) async {
-      // Act
       await tester.pumpFiberApp(widgetsExample());
       await tester.pumpAndSettle();
 
-      // Assert
       expect(find.text('Behaves like linux'), findsOneWidget);
     }, variant: TargetPlatformVariant.only(TargetPlatform.linux));
 
     testWidgets(
       'opens a row and goes back with Command+[ on macOS',
       (tester) async {
-        // Arrange
         await tester.pumpFiberApp(widgetsExample());
         await tester.pumpAndSettle();
         await tester.tap(find.text('Row 3'));
@@ -56,13 +53,11 @@ void main() {
             .evaluate()
             .length;
 
-        // Act
         await tester.sendKeyDownEvent(LogicalKeyboardKey.metaLeft);
         await tester.sendKeyEvent(LogicalKeyboardKey.bracketLeft);
         await tester.sendKeyUpEvent(LogicalKeyboardKey.metaLeft);
         await tester.pumpAndSettle();
 
-        // Assert
         expect(opened, 1);
         expect(find.text('Row 3'), findsOneWidget);
         expect(find.textContaining('Go back'), findsNothing);
@@ -72,17 +67,14 @@ void main() {
     );
 
     testWidgets('goes back with a tap on iOS', (tester) async {
-      // Arrange
       await tester.pumpFiberApp(widgetsExample());
       await tester.pumpAndSettle();
       await tester.tap(find.text('Row 2'));
       await tester.pumpAndSettle();
 
-      // Act
       await tester.tap(find.text('Go back with a tap here'));
       await tester.pumpAndSettle();
 
-      // Assert
       expect(find.textContaining('Go back'), findsNothing);
     }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
   });

@@ -44,17 +44,14 @@ void main() {
   testWidgets('a tap on plus rebuilds the count and skips the name', (
     tester,
   ) async {
-    // Arrange
     await tester.pumpWidget(const MaterialApp(home: CounterPage()));
 
-    // Act
     await expectRebuilds(
       tester: tester,
       action: () => tester.tap(find.byTooltip('Add')),
       exactly: {'count': 1, 'name': 0},
     );
 
-    // Assert
     expect(_consumer('name').skippedNotifies, 1);
     expectNoUselessNotifies();
   });
@@ -62,14 +59,11 @@ void main() {
   testWidgets('refresh is a useless notify from CounterViewModel.refresh', (
     tester,
   ) async {
-    // Arrange
     await tester.pumpWidget(const MaterialApp(home: CounterPage()));
 
-    // Act
     await tester.tap(find.byTooltip('Refresh'));
     await tester.pump();
 
-    // Assert
     final counter = _counter();
     expect(counter.uselessNotifies, 1);
     expect(
@@ -81,10 +75,8 @@ void main() {
   testWidgets('both builders point to the counter in the graph', (
     tester,
   ) async {
-    // Act
     await tester.pumpWidget(const MaterialApp(home: CounterPage()));
 
-    // Assert
     final counter = _counter();
     expect(_consumer('name').notifierId, counter.id);
     expect(_consumer('count').notifierId, counter.id);
