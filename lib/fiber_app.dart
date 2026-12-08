@@ -34,7 +34,7 @@
 /// of Flutter an app may use, chosen in `src/flutter/flutter_surface.dart`,
 /// and the runtime: `provider` (MVVM state), `navigator` (routes generated
 /// from the views), `format` (dates, numbers, prices and measures,
-/// with `money` and `measure`), the writing of `logan` (the logs), the
+/// with `money` and `measure`), the tags of `logan` (the logs), the
 /// capture of the analytics (the screens, taps and scrolls, and the
 /// `Tracked` widgets that name them), `observable`, `parity` (the value
 /// equality of the state and the models), `network_image` (the images
@@ -45,9 +45,11 @@
 /// that depends on it gets `lib/gen/app_routes.g.dart` with nothing to set
 /// up.
 ///
-/// Once `main` started the services, then the `FiberApp` below, a view
-/// or a provider logs with `logan`, and the capture records the screens
-/// and the taps, with nothing to set up. The app can only write logs and
+/// Once `main` started the services, then the `FiberApp` below, a
+/// provider logs with its `logan` getter, and the capture records the
+/// screens and the taps, with nothing to set up. A provider is the only
+/// part of the app that writes logs: a view calls its provider, which
+/// decides what is worth an entry. The app can only write logs and
 /// capture what the user does: reading, sending and clearing the logs, the
 /// consent to the analytics, the custom events and the reports belong to
 /// the services, so no view can read or delete what the user did. A
@@ -62,8 +64,10 @@
 ///   await runApp(FiberApp(router: router(), title: () => S.app.title));
 /// }
 ///
-/// // In a view or a provider.
+/// // In a provider.
 /// logan.info(message: 'Cart opened.', tag: AppTags.cart);
+///
+/// // In a view.
 /// Tracked(id: const AnalytikaId('pay'), child: payButton);
 /// ```
 library;
@@ -204,7 +208,7 @@ export 'package:fiber_app/src/values/money/currency/currency.g.dart';
 export 'package:fiber_app/src/values/money/errors/money_division_by_zero_dividend.dart';
 export 'package:fiber_app/src/values/money/errors/money_error.dart';
 export 'package:fiber_app/src/values/money/money/money.dart';
-export 'package:fiber_logan/write.dart';
+export 'package:fiber_logan/write.dart' show LogTag;
 export 'package:fiber_network_media_app/network_media_app.dart';
 export 'package:fiber_observable/observable.dart';
 export 'package:fiber_parity/parity.dart';

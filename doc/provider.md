@@ -1006,8 +1006,9 @@ needed. Set `updateWhenHidden: true` to keep updating while hidden.
 ### How does a view model write logs or analytics?
 
 provider does not depend on any logging or analytics package. In a Fiber app,
-`package:fiber_app/fiber_app.dart` exports the `logan` writer, so a view model
-calls `logan.info(message: 'Cart paid.')` with nothing to declare. It records no
+every `ProviderNotifier` has a protected `logan` getter, so a view model calls
+`logan.info(message: 'Cart paid.')` with nothing to declare. A provider is the
+only part of the app that writes logs: a view calls its provider. It records no
 analytics itself: the capture of `fiber_app` records the taps and the screens,
 and a custom event is recorded by the service the view model calls, with the
 `analytika` getter of `ServiceImpl`.

@@ -59,15 +59,16 @@ Each URI of a conditional import (`if (dart.library.io) '...'`) is checked too, 
 
 ### services_only_import
 
-An app built on `fiber_app` only writes logs: `fiber_app` exports `package:fiber_logan/write.dart`, with `logan`, `LogWriter`,
-`LogTag` and `LoganNavigatorObserver`, and nothing that starts, reads, sends or clears
-the logs. Those belong to the services package of the app. The full libraries are
+An app built on `fiber_app` only writes logs, from its providers: `fiber_app` exports
+`LogTag` alone of logan, a provider writes with the `logan` getter of `ProviderNotifier`,
+and nothing in the app starts, reads, sends or clears the logs. Those belong to the services package of the app. The full libraries are
 still reachable, because logan and fiber_services come in through the
 services package, so the rule reports an app that imports or exports them.
 
 It reports every library of `fiber_services` (its preferences, jobs and device
-included), `logan`, `database`, `daemon`, `analytika` and `analytika_d`, except
-`package:fiber_logan/write.dart`. Of the analytics, an app gets only the capture,
+included), `logan`, `database`, `daemon`, `analytika` and `analytika_d`, and
+`package:fiber_logan/write.dart` too: a view or a helper that imports it to log on
+its own is reported. Of the analytics, an app gets only the capture,
 which `fiber_app` holds: the consent, the custom events and the
 reports belong to a service, which records with its `analytika` getter.
 The device, read by `daemon`, belongs to the services too: a service reads it through
@@ -92,7 +93,11 @@ Good:
 ```dart
 import 'package:fiber_app/fiber_app.dart';
 
-logan.info(message: 'Cart paid.', tag: AppTags.payment);
+final class CartProvider extends ProviderNotifier<CartState> {
+  CartProvider() : super(CartState());
+
+  void pay() => logan.info(message: 'Cart paid.', tag: AppTags.payment);
+}
 ```
 
 The URIs of a conditional import, such as `if (dart.library.io) 'package:fiber_logan/logan.dart'`, are checked too.

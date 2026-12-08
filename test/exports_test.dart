@@ -40,13 +40,11 @@ final class _CartState {
 }
 
 final class _CartViewModel extends ProviderNotifier<_CartState> {
-  static const LogWriter _log = LogWriter(_cartTag);
-
   _CartViewModel() : super(_CartState());
 
   void open() {
     state.opens += 1;
-    _log.info(message: 'Cart opened.');
+    logan.info(message: 'Cart opened.', tag: _cartTag);
     notifyListeners();
   }
 }
@@ -60,13 +58,7 @@ final class _CartView extends StatelessWidget {
   Widget build(BuildContext context) => MaterialApp(
     home: Tracked(
       id: const AnalytikaId('open_cart'),
-      child: TextButton(
-        onPressed: () {
-          logan.info(message: 'Cart tapped.', tag: _cartTag);
-          viewModel.open();
-        },
-        child: const Text('cart'),
-      ),
+      child: TextButton(onPressed: viewModel.open, child: const Text('cart')),
     ),
   );
 }
@@ -84,21 +76,21 @@ final class _CartLine with Parity {
 }
 
 void main() {
-  test('the one import gives the writer of logan and the capture', () {
+  test('the one import gives the tags of logan and the capture', () {
     // Arrange
-    const writer = LogWriter(_cartTag);
+    const tag = LogTag('cart');
 
     // Act
     const screen = ScreenDescription(name: ScreenName('/cart'));
 
     // Assert
-    expect(writer.tag, _cartTag);
+    expect(tag, _cartTag);
     expect(screen.name.value, '/cart');
     expect(const AnalytikaId('open_cart').name, 'open_cart');
     expect(CapturePart.every, isNotEmpty);
   });
 
-  testWidgets('a view and its ViewModel log and record with the one import', (
+  testWidgets('a view records and its ViewModel logs with the one import', (
     tester,
   ) async {
     // Arrange
@@ -115,7 +107,7 @@ void main() {
     expect(viewModel.state.opens, 1);
   });
 
-  test('of logan, the library exports only the writing', () {
+  test('of logan, the library exports only the tags', () {
     // Arrange
     final library = File('lib/fiber_app.dart').readAsLinesSync();
 
@@ -125,7 +117,9 @@ void main() {
     );
 
     // Assert
-    expect(loganExports, ["export 'package:fiber_logan/write.dart';"]);
+    expect(loganExports, [
+      "export 'package:fiber_logan/write.dart' show LogTag;",
+    ]);
   });
 
   test('of analytika, the library exports only the app package', () {

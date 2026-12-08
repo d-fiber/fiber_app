@@ -1,6 +1,6 @@
 # fiber_app
 
-The app side of a Fiber app in one dependency. `fiber_app` gives your views and your providers what they use: provider, navigator, format with money and measure, network_image and the capture of analytika, and the writing of logan, observable and parity, re-exported. It applies the routes builders of navigator to your app, and it gives you `runApp` and `FiberApp`, which start the widget side, then the first frame, once `main` started the services.
+The app side of a Fiber app in one dependency. `fiber_app` gives your views and your providers what they use: provider, navigator, format with money and measure, network_image and the capture of analytika, the tags of logan, observable and parity, re-exported, and a `logan` getter on every provider, the only place of the app that writes logs. It applies the routes builders of navigator to your app, and it gives you `runApp` and `FiberApp`, which start the widget side, then the first frame, once `main` started the services.
 
 It also brings the tools around the code: the test kit of provider in one test import, the lint rules of the repository with the `fiber_app_lints` plugin in one `include`, the provider tab of DevTools, and the commands that generate the assets, the strings and the routes under `dart run fiber_app:<command>`.
 
@@ -209,21 +209,20 @@ A widget missing from the list is added there, in its group, rather than importe
 | [format](doc/format.md) | `Format.date`, `Format.number`, `Format.currency`, `Format.duration`, `Format.unit`, `Format.relative`, `Format.languageOf` |
 | [money](doc/money.md) | `Money`, `Currency`, `RoundingMode` |
 | [measure](doc/measure.md) | `Length`, `Mass`, `Temperature`, `Volume`, `Speed`, `DataSize` and the other measures, `MeasureError` |
-| [logan](../../packages/core/logan/README.md) | Only the writing, from `package:fiber_logan/write.dart`: `logan`, `LogWriter`, `LogTag`, `LoganNavigatorObserver` |
+| [logan](../../packages/core/logan/README.md) | `LogTag` alone: a provider writes with its `logan` getter |
 | [analytika_app](../../packages/shared/analytika/app/README.md) | Only the capture: `AnalytikaCapture`, `AnalytikaCaptureException`, `CapturePart`, `RageTapOptions`, `AnalytikaRoot`, `AnalytikaNavigatorObserver`, `Tracked`, `TrackedForm`, `TrackedTabs`, `AnalytikaName`, `AnalytikaIgnore`, `ScreenDescription`, and the values they take, `AnalytikaId`, `SectionName`, `ScreenName` |
 | [observable](../../packages/core/observable/README.md) | `Observable`, `ObservableValue`, `ObservableList`, `ObservableMap`, `ObservableSet` |
 | [network_image](../../packages/shared/network_media/app/README.md) | `NetworkImageView`, `CachedImageProvider`, `NetworkImageCache`, `NetworkImageCacheOptions`, `NetworkImageViewController`, `ImageDownloadController`, `CachedImage`, `BlurHash` |
 
 Plus what this package adds: `runApp`, `FiberApp` and `FiberWidgetsApp`.
 
-Once `runApp` started the app, a view logs and names what the capture records with nothing else to set up:
+Once `runApp` started the app, a view names what the capture records with nothing else to set up:
 
 ```dart
-logan.info(message: 'Cart opened.', tag: AppTags.cart);
 Tracked(id: const AnalytikaId('pay'), child: payButton);
 ```
 
-A provider writes logs the same way, with no field and no import beyond `fiber_app`:
+A provider writes logs with its `logan` getter, with no field and no import beyond `fiber_app`:
 
 ```dart
 final class CartProvider extends ProviderNotifier<CartState> {
@@ -257,13 +256,13 @@ final class CartServiceImpl extends ServiceImpl implements CartService {
 
 The consent is read and set through a service of your own too, which calls `Analytika.consent`; the example app does it with its `ConsentService`. The `services_only_import` rule reports an app that imports any library of `fiber_analytika_services` or `fiber_analytika_foundation`.
 
-### The app only writes logs
+### The app only writes logs, from its providers
 
-Of logan, `fiber_app` exports `package:fiber_logan/write.dart` and nothing else. The app writes entries with `logan` or a `LogWriter` of its own, and a plain `MaterialApp` follows its screens with a `LoganNavigatorObserver`. That is all it can do: the `Logan` class is not visible from the app, so starting, stopping, reading, exporting and clearing the logs (`Logan.initialize`, `Logan.logs`, `Logan.run`, `Logan.contextProviders`, `LogBook`...) stay on the services side.
+Of logan, `fiber_app` exports `LogTag` and nothing else. A provider writes entries with the `logan` getter of `ProviderNotifier`, which is protected: a view, a widget or a helper cannot log. A view that has something worth a log entry calls a method of its provider, which decides what to write, so the logs of a screen are all in one class and its tests. Writing is all the app can do: the `Logan` class is not visible from the app, so starting, stopping, reading, exporting and clearing the logs (`Logan.initialize`, `Logan.logs`, `Logan.run`, `Logan.contextProviders`, `LogBook`...) stay on the services side.
 
 The logs describe what the user did on their device. Your services package decides what is read and what leaves the device, for example when it sends a report to support; a screen should not be able to read or delete them on its own. Keeping the app on the writing side also keeps one place to review for anything that touches the logs.
 
-The full library is still in the dependency graph of the app, through its services package. The `services_only_import` rule of the [lints](doc/lints.md), which `lints.yaml` turns on, reports an app that imports `package:fiber_logan/logan.dart`, or any library of fiber_services, service_core (its preferences and jobs included), daemon or analytika. Keep your services package from re-exporting them too: its `services.dart` exports the generated `FiberServices` and `Services`, your interfaces and your models. A test of the app that checks what was logged reads `Logan.logs` from `package:fiber_services/testing.dart`, which the `testing.dart` of the services package exports.
+The full library is still in the dependency graph of the app, through its services package. The `services_only_import` rule of the [lints](doc/lints.md), which `lints.yaml` turns on, reports an app that imports any library of logan, `package:fiber_logan/write.dart` included, or any library of fiber_services, service_core (its preferences and jobs included), daemon or analytika. Keep your services package from re-exporting them too: its `services.dart` exports the generated `FiberServices` and `Services`, your interfaces and your models. A test of the app that checks what was logged reads `Logan.logs` from `package:fiber_services/testing.dart`, which the `testing.dart` of the services package exports.
 
 ## Provider
 
@@ -598,13 +597,7 @@ The redirect reads a service: the services started in `main`, before `app()` ran
 
 ### My router does not log the screens. Why?
 
-A router reads `AppRouter.defaultObservers` when it builds its navigator, and `runApp` adds the observers of the logs and the analytics before it shows the app, so any `AppRouter` shown by a `FiberApp` gets them, wherever it was created. A `MaterialApp` without an `AppRouter` does not read `defaultObservers` at all, so it adds the observers itself. `LoganNavigatorObserver` is part of the writing side, so `fiber_app` exports it:
-
-```dart
-MaterialApp(
-  navigatorObservers: [LoganNavigatorObserver(), AnalytikaNavigatorObserver()],
-);
-```
+A router reads `AppRouter.defaultObservers` when it builds its navigator, and `runApp` adds the observers of the logs and the analytics before it shows the app, so any `AppRouter` shown by a `FiberApp` gets them, wherever it was created. A `MaterialApp` without an `AppRouter` does not read `defaultObservers` at all, and `fiber_app` does not export `LoganNavigatorObserver`, since only the providers write logs: show your screens through a `FiberApp` and its `AppRouter`, and the logs name them.
 
 ### `visible` and `hidden` of my provider never run.
 
@@ -655,7 +648,7 @@ lib/src/
 | `FiberLocalization` | The languages of a `FiberApp` or a `FiberWidgetsApp` |
 | `AnalytikaCapture.configure`, `NetworkImageCache.configure` | What the capture records and how the images are kept, set in `main` before `runApp` |
 | `tester.pumpFiberApp(FiberApp app)` | In a test, starts the app side of `app` and shows it, and disposes it at the end of the test |
-| `logan` | The `const LogWriter` with no tag, from `package:fiber_logan/write.dart`, the only part of logan the app sees |
+| `ProviderNotifier.logan` | The writer of the logs, protected: only a provider writes logs |
 | `package:fiber_app/testing.dart` | `flutter_test`, the test kit of provider, `pumpFiberApp` and `startNetworkImageCacheForTest`, for the tests of the app |
 | `package:fiber_app/lints.yaml` | The lint rules and the `fiber_app_lints` plugin, for `include:` |
 | `fiber_app:assets`, `assets_unused`, `assets_clean` | The commands of assets |

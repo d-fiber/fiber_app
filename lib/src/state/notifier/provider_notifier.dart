@@ -33,6 +33,7 @@ import 'package:fiber_app/src/state/notifier/lifecycle/notify_after_dispose_warn
 import 'package:fiber_app/src/state/notifier/resources/notifier_resources.dart';
 import 'package:fiber_app/src/state/notifier/resources/select_listener.dart';
 import 'package:fiber_app/src/state/select/versioned.dart';
+import 'package:fiber_logan/write.dart' show LogWriter;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
@@ -73,6 +74,10 @@ import 'package:flutter/widgets.dart';
 /// [listenTo] are released by [dispose]. A `notifyListeners()` that arrives
 /// after [dispose], from a late `await` or a forgotten timer, is ignored,
 /// with a debug warning naming the calling line.
+///
+/// A provider is the only place of the app that writes logs, with [logan]:
+/// a view reports what the user did to its provider, which decides what is
+/// worth a log entry.
 abstract class ProviderNotifier<T> with ChangeNotifier {
   /// Whether a `notifyListeners()` received after [dispose] prints a
   /// warning in debug mode, once per calling line. `true` by default.
@@ -93,6 +98,23 @@ abstract class ProviderNotifier<T> with ChangeNotifier {
 
   /// Whether [dispose] was called.
   bool get disposed => _disposed;
+
+  /// Writes the logs of this provider, the only part of the app that can.
+  ///
+  /// Give each entry a tag so the logs of a feature can be found together:
+  ///
+  /// ```dart
+  /// Future<void> pay() async {
+  ///   logan.info(message: 'Cart paid.', tag: AppTags.payment);
+  ///   await _cart.pay();
+  /// }
+  /// ```
+  ///
+  /// The entries go to the logs the services opened in `main`; reading,
+  /// sending and clearing them belongs to the services. A view does not log:
+  /// it calls a method of its provider, which writes the entry.
+  @protected
+  LogWriter get logan => const LogWriter();
 
   /// Tells the view that [state] changed, unless this notifier is disposed.
   ///

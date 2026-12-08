@@ -30,8 +30,11 @@
 import 'package:fiber_app/fiber_app.dart';
 import 'package:fiber_app/src/state/notifier/lifecycle/notifier_lifecycle_listener.dart';
 import 'package:fiber_app/src/state/notifier/resources/debug_live_subscriptions.dart';
+import 'package:fiber_logan/logan.dart' show Logan;
+import 'package:fiber_logan/testing.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:sqlite3/sqlite3.dart';
 
 final class _CountState {
   int value = 0;
@@ -66,6 +69,14 @@ final class _Follower extends ProviderNotifier<_CountState> {
   );
 }
 
+final class _Cart extends ProviderNotifier<_CountState> {
+  static const LogTag tag = LogTag('cart');
+
+  _Cart() : super(_CountState());
+
+  void pay() => logan.info(message: 'Cart paid.', tag: tag);
+}
+
 /// Collects what [FlutterError.reportError] receives until the test ends.
 List<Object> _captureReportedErrors() {
   final reported = <Object>[];
@@ -76,6 +87,28 @@ List<Object> _captureReportedErrors() {
 }
 
 void main() {
+  group('logan', () {
+    setUp(() {
+      TestWidgetsFlutterBinding.ensureInitialized();
+      return startLoganForTest(database: sqlite3.openInMemory());
+    });
+    tearDown(Logan.dispose);
+
+    test('a provider writes an entry with its logan getter', () {
+      // Arrange
+      final cart = _Cart();
+      addTearDown(cart.dispose);
+
+      // Act
+      cart.pay();
+
+      // Assert
+      final entry = Logan.logs.ofCurrentRun.value.single;
+      expect(entry.message, 'Cart paid.');
+      expect(entry.tag, _Cart.tag);
+    });
+  });
+
   group('dispose', () {
     test('a dispose refused during a notify leaves the notifier working, a later dispose releases it', () {
       // Arrange
