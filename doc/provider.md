@@ -1123,8 +1123,7 @@ The tests under `test/src/state` and `test/src/testing` mirror
 `lib/src/state` and `lib/src/testing` file by file.
 `test/provider` holds the rest: the scenarios, the integration and release
 checks, and `fuzz`, the fuzz tests and the benchmarks, run with
-`--dart-define=BENCH=true`. The history of provider, from before it moved
-into `fiber_app`, is in [provider_changelog.md](provider_changelog.md).
+`--dart-define=BENCH=true`.
 
 ## Example
 

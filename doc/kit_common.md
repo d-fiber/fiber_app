@@ -15,9 +15,6 @@ not the job of the kit that held it. Without it, measure would reach into
 money only to round, money would declare the language of the app, and
 format would hold the generator of the currencies of money.
 
-It was a package of its own until it moved into `fiber_app`. Its
-history before the move is in [kit_common_changelog.md](kit_common_changelog.md).
-
 ## What an app sees
 
 An app imports `package:fiber_app/fiber_app.dart`, which exports two names
