@@ -314,7 +314,7 @@ AppRouter.defaultObservers.add(LoganNavigatorObserver.new);
 
 Each `AppRouter` creates a new observer from each factory, before its own `observers`. It reads the factories each time it builds its `Navigator`, not when it is created: a router created in `main`, before the startup adds the factories, still gets their observers, as long as they are added before the app shows. An observer is created once per factory and kept across the rebuilds; a removed factory loses its observer at the next build. Adding the same factory twice does nothing.
 
-An observer reads the screen of each route from the route itself: the `AppRouter` gives every route it shows its `RouteState` as `RouteSettings.arguments`, with `pattern` (`/store/:storeId`), `pathParameters` and `queryParameters`. That is how `fiber_app` tells [analytika](../../../packages/services/analytika/README.md) the pattern and the parameters of each screen, while the navigator knows nothing of the analytics:
+An observer reads the screen of each route from the route itself: the `AppRouter` gives every route it shows its `RouteState` as `RouteSettings.arguments`, with `pattern` (`/store/:storeId`), `pathParameters` and `queryParameters`. That is how `fiber_app` tells [analytika](../../../packages/shared/analytika/app/README.md) the pattern and the parameters of each screen, while the navigator knows nothing of the analytics:
 
 ```dart
 @override
@@ -325,7 +325,7 @@ void didPush(Route<Object?> route, Route<Object?>? previousRoute) {
 }
 ```
 
-You rarely write this yourself: the `runApp` of fiber_app adds `LoganNavigatorObserver.new` and `AnalytikaNavigatorObserver.new`, so every router of a Fiber app tells [logan](../../../packages/core/logan/README.md) and [analytika](../../../packages/services/analytika/README.md) which screen is shown. Create the router after the `runApp` of fiber_app, for example in the `State` of your app widget as above, so that it picks them up.
+You rarely write this yourself: the `runApp` of fiber_app adds `LoganNavigatorObserver.new` and `AnalytikaNavigatorObserver.new`, so every router of a Fiber app tells [logan](../../../packages/core/logan/README.md) and [analytika](../../../packages/shared/analytika/app/README.md) which screen is shown. Create the router after the `runApp` of fiber_app, for example in the `State` of your app widget as above, so that it picks them up.
 
 ### Deep links and URLs
 

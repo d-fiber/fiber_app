@@ -128,7 +128,7 @@ void main() {
     expect(loganExports, ["export 'package:fiber_logan/write.dart';"]);
   });
 
-  test('of analytika, the library exports only the values of the capture', () {
+  test('of analytika, the library exports only the app package', () {
     // Arrange
     final library = File('lib/fiber_app.dart').readAsStringSync();
 
@@ -139,26 +139,26 @@ void main() {
 
     // Assert
     expect(analytikaExports, [
-      "export 'package:fiber_analytika/analytika.dart' show AnalytikaId, SectionOptions;",
-      "export 'package:fiber_analytika_d/analytika_d.dart' show ScreenName, ScreenParameter, ScreenParameterName, ScreenParameterSource, SectionName;",
+      "export 'package:fiber_analytika_app/analytika_app.dart';",
     ]);
   });
 
-  test('the capture comes from lib/src/analytics', () {
+  test('the capture comes from fiber_analytika_app, not from lib/src', () {
     // Arrange
-    const capture = "export 'package:fiber_app/src/analytics/";
     final library = File('lib/fiber_app.dart').readAsLinesSync();
+    final pubspec = File('pubspec.yaml').readAsStringSync();
 
     // Act
-    final captureExports = library.where((line) => line.startsWith(capture));
+    final ownCapture = library.where(
+      (line) => line.contains("'package:fiber_app/src/analytics/"),
+    );
 
     // Assert
-    expect(captureExports, hasLength(16));
-    for (final line in captureExports) {
-      final path = line.substring("export 'package:fiber_app/".length);
-      final file = File('lib/${path.substring(0, path.indexOf("'"))}');
-      expect(file.existsSync(), isTrue, reason: line);
-    }
+    expect(ownCapture, isEmpty);
+    expect(Directory('lib/src/analytics').existsSync(), isFalse);
+    expect(pubspec, contains('fiber_analytika_app:'));
+    expect(pubspec, isNot(contains('fiber_analytika_services:')));
+    expect(pubspec, isNot(contains('fiber_analytika_foundation:')));
   });
 
   test('the one import gives the capture of the analytics', () {

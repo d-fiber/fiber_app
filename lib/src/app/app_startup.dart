@@ -27,8 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/analytics/analytika_capture.dart';
-import 'package:fiber_app/src/analytics/screen/navigation/analytika_navigator_observer.dart';
+import 'package:fiber_analytika_app/analytika_app.dart';
 import 'package:fiber_app/src/navigation/router/app_router.dart';
 import 'package:fiber_app/src/values/format/format.dart';
 import 'package:fiber_app/src/values/money/currency/currency.g.dart';

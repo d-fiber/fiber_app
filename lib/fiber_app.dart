@@ -68,34 +68,8 @@
 /// ```
 library;
 
-export 'package:fiber_analytika/analytika.dart'
-    show AnalytikaId, SectionOptions;
-export 'package:fiber_analytika_d/analytika_d.dart'
-    show
-        ScreenName,
-        ScreenParameter,
-        ScreenParameterName,
-        ScreenParameterSource,
-        SectionName;
+export 'package:fiber_analytika_app/analytika_app.dart';
 export 'package:fiber_app/fiber_app.dart';
-export 'package:fiber_app/src/analytics/analytika_capture.dart';
-export 'package:fiber_app/src/analytics/capture/capture_part.dart';
-export 'package:fiber_app/src/analytics/capture/capture_part_control.dart';
-export 'package:fiber_app/src/analytics/errors/analytika_capture_error_code.dart';
-export 'package:fiber_app/src/analytics/errors/analytika_capture_exception.dart';
-export 'package:fiber_app/src/analytics/model/screen_description.dart';
-export 'package:fiber_app/src/analytics/model/tracked_arguments.dart';
-export 'package:fiber_app/src/analytics/options/rage_tap_options.dart';
-export 'package:fiber_app/src/analytics/screen/navigation/analytika_navigator_observer.dart';
-export 'package:fiber_app/src/analytics/screen/navigation/screen_describer.dart';
-export 'package:fiber_app/src/analytics/widgets/analytika_ignore.dart'
-    show AnalytikaIgnore;
-export 'package:fiber_app/src/analytics/widgets/analytika_name.dart';
-export 'package:fiber_app/src/analytics/widgets/analytika_root.dart';
-export 'package:fiber_app/src/analytics/widgets/tracked.dart';
-export 'package:fiber_app/src/analytics/widgets/tracked_form.dart'
-    show TrackedForm;
-export 'package:fiber_app/src/analytics/widgets/tracked_tabs.dart';
 export 'package:fiber_app/src/app/fiber_app.dart';
 export 'package:fiber_app/src/app/platform/fiber_platform.dart';
 export 'package:fiber_app/src/app/platform/fiber_platform_scope.dart';

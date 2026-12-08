@@ -4944,8 +4944,8 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 --------------------------------------------------------------------------------
-fiber_analytika
-fiber_analytika_d
+fiber_analytika_app
+fiber_analytika_foundation
 fiber_app
 fiber_app_lints
 fiber_common_lints

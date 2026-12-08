@@ -138,7 +138,7 @@ Future<void> main() async {
 }
 ```
 
-- `AnalytikaCapture.configure` takes the `parts`, the `rageTaps`, the `ignoreParameters` and the `sections` of the capture, see [the guide of the capture](doc/analytika.md#changing-what-is-recorded).
+- `AnalytikaCapture.configure` takes the `parts`, the `rageTaps`, the `ignoreParameters` and the `sections` of the capture, see [the guide of the capture](../../packages/shared/analytika/app/README.md#changing-what-is-recorded).
 - `NetworkImageCache.configure` takes the `ttl`, `maxBytes`, `maxConcurrentDownloads`, `timeout`, `headers` and `blurHashHeader` of the image cache, see [network_image](../../packages/shared/network_media/app/README.md).
 - `ProviderDebug.enable()` follows the providers for the provider tab of DevTools, in a debug build only. `runApp` does not turn it on.
 
@@ -210,7 +210,7 @@ A widget missing from the list is added there, in its group, rather than importe
 | [money](doc/money.md) | `Money`, `Currency`, `RoundingMode` |
 | [measure](doc/measure.md) | `Length`, `Mass`, `Temperature`, `Volume`, `Speed`, `DataSize` and the other measures, `MeasureError` |
 | [logan](../../packages/core/logan/README.md) | Only the writing, from `package:fiber_logan/write.dart`: `logan`, `LogWriter`, `LogTag`, `LoganNavigatorObserver` |
-| [analytika capture](doc/analytika.md) | Only the capture: `AnalytikaCapture`, `AnalytikaCaptureException`, `CapturePart`, `RageTapOptions`, `AnalytikaRoot`, `AnalytikaNavigatorObserver`, `Tracked`, `TrackedForm`, `TrackedTabs`, `AnalytikaName`, `AnalytikaIgnore`, `ScreenDescription`, and the values they take, `AnalytikaId`, `SectionName`, `ScreenName` |
+| [analytika_app](../../packages/shared/analytika/app/README.md) | Only the capture: `AnalytikaCapture`, `AnalytikaCaptureException`, `CapturePart`, `RageTapOptions`, `AnalytikaRoot`, `AnalytikaNavigatorObserver`, `Tracked`, `TrackedForm`, `TrackedTabs`, `AnalytikaName`, `AnalytikaIgnore`, `ScreenDescription`, and the values they take, `AnalytikaId`, `SectionName`, `ScreenName` |
 | [observable](../../packages/core/observable/README.md) | `Observable`, `ObservableValue`, `ObservableList`, `ObservableMap`, `ObservableSet` |
 | [network_image](../../packages/shared/network_media/app/README.md) | `NetworkImageView`, `CachedImageProvider`, `NetworkImageCache`, `NetworkImageCacheOptions`, `NetworkImageViewController`, `ImageDownloadController`, `CachedImage`, `BlurHash` |
 
@@ -240,7 +240,7 @@ final class CartProvider extends ProviderNotifier<CartState> {
 
 ### The analytics are recorded by the services
 
-Of the analytics, `fiber_app` exports only the capture, which it holds in `lib/src/analytics`: the taps, the scrolls, the focus, the screens and the sections, which it records on its own once the user consented. `Analytika` itself is not visible from the app: the consent, the custom events, the errors shown, the retries, the reads and the reports stay on the services side, in `fiber_analytika`.
+Of the analytics, `fiber_app` exports only the capture, from `fiber_analytika_app`: the taps, the scrolls, the focus, the screens and the sections, which it writes on its own into the sessions the services record once the user consented, and never reads back. `Analytika` itself is not visible from the app: the sessions, the consent, the custom events, the errors shown, the retries, the reads and the reports stay on the services side, in `fiber_analytika_services`.
 
 A custom event is recorded by the service that knows it happened, with the `analytika` getter of `ServiceImpl`. The provider calls the service, as for anything else:
 
@@ -255,7 +255,7 @@ final class CartServiceImpl extends ServiceImpl implements CartService {
 }
 ```
 
-The consent is read and set through a service of your own too, which calls `Analytika.consent`; the example app does it with its `ConsentService`. The `services_only_import` rule reports an app that imports any library of `fiber_analytika`.
+The consent is read and set through a service of your own too, which calls `Analytika.consent`; the example app does it with its `ConsentService`. The `services_only_import` rule reports an app that imports any library of `fiber_analytika_services` or `fiber_analytika_foundation`.
 
 ### The app only writes logs
 
@@ -271,7 +271,7 @@ provider, the state of the screens, is part of `fiber_app`, in `lib/src/state`. 
 
 ## Analytics capture
 
-The capture of the analytics is part of `fiber_app`, in `lib/src/analytics`. Once `runApp` started it, it records the taps, the rage taps, the scrolls, the focus of the text fields, the screens and the sections people see, and analytika, on the services side, keeps them once the user consented. `Tracked`, `TrackedForm` and `TrackedTabs` give stable names to what your funnels count. The guide, with the parts of the capture, the edge cases and the FAQ, is [doc/analytika.md](doc/analytika.md).
+The capture of the analytics is the package `fiber_analytika_app`, in `packages/shared/analytika/app`, which `fiber_app` exports; `fiber_app` keeps only its wiring: the `AnalytikaRoot` of `FiberApp`, and the observer and the start and stop of the capture in `runApp`. Once `runApp` started it, it records the taps, the rage taps, the scrolls, the focus of the text fields, the screens and the sections people see, into the sessions the services record once the user consented. `Tracked`, `TrackedForm` and `TrackedTabs` give stable names to what your funnels count. The guide, with the parts of the capture, the edge cases and the FAQ, is [the README of analytika_app](../../packages/shared/analytika/app/README.md).
 
 ## Navigator
 
