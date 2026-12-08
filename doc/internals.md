@@ -6,7 +6,7 @@ For the people who change this package: where each part lives, what checks the l
 
 | Library | What it holds |
 | --- | --- |
-| `lib/fiber_app.dart` | Everything an app sees: the part of Flutter chosen in `lib/src/flutter/flutter_surface.dart`, `runApp`, `FiberApp`, provider, navigator, the typed assets, format, money and measure, and the packages it re-exports (`fiber_analytika_app`, `fiber_network_media_app`, `fiber_observable`, `fiber_parity`, and `LogTag` alone of `fiber_log`). |
+| `lib/fiber_app.dart` | Everything an app sees: the part of Flutter chosen in `lib/src/flutter/flutter_surface.dart`, `runApp`, `FiberApp`, provider, navigator, the typed assets, format, money and measure, and the packages it re-exports (`fiber_analytika_app`, `fiber_network_media_app`, `fiber_observable`, `fiber_parity`, and of `fiber_log` the annotations of the log messages, `LogGroups` and `LogGroupWriter`). |
 | `lib/testing.dart` | `flutter_test`, `pumpFiberApp`, the test kit of provider and `startNetworkImageCacheForTest`. |
 | `lib/builder.dart` | The builders of the routes, named by `build.yaml`. An app never imports it. |
 | `lib/lints.yaml` | Includes the `analysis_options.yaml` at the root of the repository and declares the plugin `fiber_app_lints` by path, `../lints`. |

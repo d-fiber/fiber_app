@@ -30,7 +30,7 @@
 import 'package:fiber_app/fiber_app.dart';
 import 'package:fiber_app/src/state/notifier/lifecycle/notifier_lifecycle_listener.dart';
 import 'package:fiber_app/src/state/notifier/resources/debug_live_subscriptions.dart';
-import 'package:fiber_log/log.dart' show Log;
+import 'package:fiber_log/log.dart' show Log, LogTag;
 import 'package:fiber_log/testing.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -69,12 +69,39 @@ final class _Follower extends ProviderNotifier<_CountState> {
   );
 }
 
-final class _Cart extends ProviderNotifier<_CountState> {
-  static const LogTag tag = LogTag('cart');
+@LogMessages(tag: 'cart')
+abstract final class _CartLogs {
+  @InfoLog('Cart {action}.')
+  void changed({required String action});
 
+  @WarningLog('Cart refused.')
+  void refused({Object? error});
+}
+
+/// The getter and the class the builder writes for [_CartLogs], by hand:
+/// the builder of the log messages leaves this package alone.
+extension _CartLogsExtension on LogGroups {
+  _CartLogs get cart => const _CartLogsWriter();
+}
+
+final class _CartLogsWriter extends LogGroupWriter implements _CartLogs {
+  const _CartLogsWriter() : super('cart');
+
+  @override
+  void changed({required String action}) => super.writeInfo(
+    message: 'Cart $action.',
+    data: <String, Object?>{'action': action},
+  );
+
+  @override
+  void refused({Object? error}) =>
+      super.writeWarning(message: 'Cart refused.', error: error);
+}
+
+final class _Cart extends ProviderNotifier<_CountState> {
   _Cart() : super(_CountState());
 
-  void pay() => log.info(message: 'Cart paid.', tag: tag);
+  void pay() => log.cart.changed(action: 'paid');
 }
 
 /// Collects what [FlutterError.reportError] receives until the test ends.
@@ -94,7 +121,7 @@ void main() {
     });
     tearDown(Log.dispose);
 
-    test('a provider writes an entry with its log getter', () {
+    test('a provider writes the message of a group with its log getter', () {
       // Arrange
       final cart = _Cart();
       addTearDown(cart.dispose);
@@ -105,7 +132,8 @@ void main() {
       // Assert
       final entry = Log.logs.ofCurrentRun.value.single;
       expect(entry.message, 'Cart paid.');
-      expect(entry.tag, _Cart.tag);
+      expect(entry.tag, const LogTag('cart'));
+      expect(entry.data, {'action': 'paid'});
     });
   });
 

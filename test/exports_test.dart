@@ -33,7 +33,34 @@ import 'package:fiber_app/fiber_app.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-const LogTag _cartTag = LogTag('cart');
+@LogMessages(tag: 'cart')
+abstract final class _CartLogs {
+  @InfoLog('Cart {action}.')
+  void changed({required String action});
+
+  @WarningLog('Cart refused.')
+  void refused({Object? error});
+}
+
+/// The getter and the class the builder writes for [_CartLogs], by hand:
+/// the builder of the log messages leaves this package alone.
+extension _CartLogsExtension on LogGroups {
+  _CartLogs get cart => const _CartLogsWriter();
+}
+
+final class _CartLogsWriter extends LogGroupWriter implements _CartLogs {
+  const _CartLogsWriter() : super('cart');
+
+  @override
+  void changed({required String action}) => super.writeInfo(
+    message: 'Cart $action.',
+    data: <String, Object?>{'action': action},
+  );
+
+  @override
+  void refused({Object? error}) =>
+      super.writeWarning(message: 'Cart refused.', error: error);
+}
 
 final class _CartState {
   int opens = 0;
@@ -44,7 +71,7 @@ final class _CartViewModel extends ProviderNotifier<_CartState> {
 
   void open() {
     state.opens += 1;
-    log.info(message: 'Cart opened.', tag: _cartTag);
+    log.cart.changed(action: 'opened');
     notifyListeners();
   }
 }
@@ -76,15 +103,15 @@ final class _CartLine with Parity {
 }
 
 void main() {
-  test('the one import gives the tags of log and the capture', () {
+  test('the one import gives the groups of log and the capture', () {
     // Arrange
-    const tag = LogTag('cart');
+    const _CartLogs logs = _CartLogsWriter();
 
     // Act
     const screen = ScreenDescription(name: ScreenName('/cart'));
 
     // Assert
-    expect(tag, _cartTag);
+    expect(logs, isA<LogGroupWriter>());
     expect(screen.name.value, '/cart');
     expect(const AnalytikaId('open_cart').name, 'open_cart');
     expect(CapturePart.every, isNotEmpty);
@@ -107,7 +134,7 @@ void main() {
     expect(viewModel.state.opens, 1);
   });
 
-  test('of log, the library exports the writing and nothing else', () {
+  test('of log, the library exports the log messages and nothing else', () {
     // Arrange
     final library = File('lib/fiber_app.dart').readAsStringSync();
 
@@ -119,8 +146,8 @@ void main() {
     // Assert
     const expected =
         "export 'package:fiber_log/write.dart' show DebugLog, ErrorLog, "
-        'FatalLog, InfoLog, LogMessages, LogTag, LogWriter, TraceLog, '
-        'WarningLog;';
+        'FatalLog, InfoLog, LogGroupWriter, LogGroups, LogMessages, '
+        'TraceLog, WarningLog;';
     expect(logExports, [expected]);
   });
 

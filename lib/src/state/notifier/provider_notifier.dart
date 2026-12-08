@@ -33,7 +33,7 @@ import 'package:fiber_app/src/state/notifier/lifecycle/notify_after_dispose_warn
 import 'package:fiber_app/src/state/notifier/resources/notifier_resources.dart';
 import 'package:fiber_app/src/state/notifier/resources/select_listener.dart';
 import 'package:fiber_app/src/state/select/versioned.dart';
-import 'package:fiber_log/write.dart' show LogWriter;
+import 'package:fiber_log/write.dart' show LogGroups, LogWriter;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
@@ -101,12 +101,22 @@ abstract class ProviderNotifier<T> with ChangeNotifier {
 
   /// Writes the logs of this provider, the only part of the app that can.
   ///
-  /// Give each entry a tag so the logs of a feature can be found together:
+  /// It offers only the groups of log messages of the app: each event is
+  /// declared once in a `@LogMessages` group, with its severity, its text,
+  /// its values and the tag of its feature, and `fiber build` writes the
+  /// getter of the group. There is no free text to write, so an event keeps
+  /// one wording and its values stay in the data of the entry:
   ///
   /// ```dart
+  /// @LogMessages(tag: 'cart')
+  /// abstract final class CartLogs {
+  ///   @InfoLog('Cart paid: {items} items.')
+  ///   void paid({required int items});
+  /// }
+  ///
   /// Future<void> pay() async {
-  ///   log.info(message: 'Cart paid.', tag: AppTags.payment);
   ///   await _cart.pay();
+  ///   log.cart.paid(items: state.items.length);
   /// }
   /// ```
   ///
@@ -114,7 +124,7 @@ abstract class ProviderNotifier<T> with ChangeNotifier {
   /// sending and clearing them belongs to the services. A view does not log:
   /// it calls a method of its provider, which writes the entry.
   @protected
-  LogWriter get log => const LogWriter();
+  LogGroups get log => const LogWriter();
 
   /// Tells the view that [state] changed, unless this notifier is disposed.
   ///

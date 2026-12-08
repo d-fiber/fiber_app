@@ -62,8 +62,8 @@ Each URI of a conditional import (`if (dart.library.io) '...'`) is checked too, 
 ### services_only_import
 
 An app built on `fiber_app` only writes logs, from its providers: `fiber_app` exports
-`LogTag` alone of log, a provider writes with the `log` getter of `ProviderNotifier`,
-and nothing in the app starts, reads, sends or clears the logs. Those belong to the services package of the app. The full libraries are
+of log only what its log messages need, a provider writes them with the `log` getter of
+`ProviderNotifier`, and nothing in the app starts, reads, sends or clears the logs. Those belong to the services package of the app. The full libraries are
 still reachable, because log and fiber_services come in through the
 services package, so the rule reports an app that imports or exports them.
 
@@ -98,7 +98,7 @@ import 'package:fiber_app/fiber_app.dart';
 final class CartProvider extends ProviderNotifier<CartState> {
   CartProvider() : super(CartState());
 
-  void pay() => log.info(message: 'Cart paid.', tag: AppTags.payment);
+  void pay() => log.cart.paid(items: state.items.length);
 }
 ```
 

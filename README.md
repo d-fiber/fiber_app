@@ -214,37 +214,37 @@ To write one text in another language than the app's, use `Format.languageOf(Lan
 
 ## Writing logs
 
-A provider writes logs with its `log` getter, and nothing else in the app can:
+A provider writes logs with its `log` getter, and nothing else in the app can. It writes only typed messages: each event is declared once in a `@LogMessages` group of the provider file, with its severity, its text, its values and its tag, `fiber build` writes its part, and `log.` offers the groups alone, `log.cart`, with no `info`, `error` or free text. See [log messages](../../packages/core/log/README.md#log-messages).
 
 ```dart
+part '../../../gen/log/cart/cart_provider.g.dart';
+
+@LogMessages(tag: 'cart')
+abstract final class CartLogs {
+  @InfoLog('Cart paid: {items} items.')
+  void paid({required int items});
+
+  @WarningLog('Payment refused.')
+  void refused({required PaymentError reason, Object? error});
+}
+
 final class CartProvider extends ProviderNotifier<CartState> {
   final _cart = Services.shop.cart;
 
   CartProvider() : super(CartState());
 
   Future<void> pay() async {
-    log.info(message: 'Cart paid.', tag: AppTags.payment);
-    await _cart.pay();
+    try {
+      await _cart.pay();
+      log.cart.paid(items: state.items.length);
+    } on PaymentException catch (error) {
+      log.cart.refused(reason: error.reason, error: error);
+    }
   }
 }
 ```
 
-An event written from several places, or with values worth keeping, gets a typed message: declare a `@LogMessages` group in the provider file, run `fiber build`, and write `log.cart.paid(items: 3)`. See [log messages](../../packages/core/log/README.md#log-messages).
-
-```dart
-part '../../../gen/log/src/features/cart/cart_provider.g.dart';
-
-@LogMessages(tag: 'cart')
-abstract final class CartLogs {
-  @InfoLog('Cart paid.')
-  void paid({required int items});
-
-  @WarningLog('Payment refused.')
-  void refused({required PaymentError reason});
-}
-```
-
-The getter is protected, and `fiber_app.dart` exports of the logs only `LogTag`, `LogWriter`, which the generated code names, and the annotations of the messages. A view with something worth a log entry calls a method of its provider. Reading, exporting and clearing the logs belong to your services package, which gets them from `fiber_services`: the `services_only_import` lint rule reports an app that imports a library of the logs, of the services or of the analytics. Each entry names the screen it came from, since `runApp` adds the observer of the logs to every `AppRouter`.
+The part of `lib/src/features/cart/cart_provider.dart` is `lib/gen/log/cart/cart_provider.g.dart`: the tree of `lib/src/features/`, without `src/features/`. The getter is protected, and `fiber_app.dart` exports of the logs only `LogGroups`, the type of `log`, `LogGroupWriter`, which the generated code extends, and the annotations of the messages: an app cannot build a `LogWriter` of its own. A view with something worth a log entry calls a method of its provider. Reading, exporting and clearing the logs belong to your services package, which gets them from `fiber_services`: the `services_only_import` lint rule reports an app that imports a library of the logs, of the services or of the analytics. Each entry names the screen it came from, since `runApp` adds the observer of the logs to every `AppRouter`.
 
 ## Recording the analytics
 

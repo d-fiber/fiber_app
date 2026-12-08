@@ -1006,18 +1006,20 @@ needed. Set `updateWhenHidden: true` to keep updating while hidden.
 ### How does a view model write logs or analytics?
 
 provider does not depend on any logging or analytics package. In a Fiber app,
-every `ProviderNotifier` has a protected `log` getter, so a view model calls
-`log.info(message: 'Cart paid.')` with nothing to declare. An event worth a
-name gets a typed message, `log.cart.paid(items: 3)`, declared once in a
-`@LogMessages` group of the provider file (see
-[log messages](../../../packages/core/log/README.md#log-messages)). A provider
-is the only part of the app that writes logs: a view calls its provider. So
-the group is declared only in the file of a provider, one per provider, above
-its state, as `log_messages_in_provider` and `log_messages_at_top` check:
+every `ProviderNotifier` has a protected `log` getter, which offers only the
+typed messages of the app: a view model calls `log.cart.paid(items: 3)`, an
+event declared once in a `@LogMessages` group of the provider file, whose
+part `fiber build` writes (see
+[log messages](../../../packages/core/log/README.md#log-messages)). `log` has
+no `info` or `error` of its own, so every entry has a name, a tag and its
+values in its data. A provider is the only part of the app that writes logs:
+a view calls its provider. So the group is declared only in the file of a
+provider, one per provider, above its state, as `log_messages_in_provider` and
+`log_messages_at_top` check:
 
 ```dart
 // settings_provider.dart
-part '../../../gen/log/src/features/settings/settings_provider.g.dart';
+part '../../../gen/log/settings/settings_provider.g.dart';
 
 @LogMessages(tag: 'settings')
 abstract final class SettingsLogs {
