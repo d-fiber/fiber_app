@@ -229,7 +229,22 @@ final class CartProvider extends ProviderNotifier<CartState> {
 }
 ```
 
-The getter is protected, and `fiber_app.dart` exports only `LogTag` of the logs. A view with something worth a log entry calls a method of its provider. Reading, exporting and clearing the logs belong to your services package, which gets them from `fiber_services`: the `services_only_import` lint rule reports an app that imports a library of the logs, of the services or of the analytics. Each entry names the screen it came from, since `runApp` adds the observer of the logs to every `AppRouter`.
+An event written from several places, or with values worth keeping, gets a typed message: declare a `@LogMessages` group in the provider file, run `fiber build`, and write `log.cart.paid(items: 3)`. See [log messages](../../packages/core/log/README.md#log-messages).
+
+```dart
+part '../../../gen/log/src/features/cart/cart_provider.g.dart';
+
+@LogMessages(tag: 'cart')
+abstract final class CartLogs {
+  @InfoLog('Cart paid.')
+  void paid({required int items});
+
+  @WarningLog('Payment refused.')
+  void refused({required PaymentError reason});
+}
+```
+
+The getter is protected, and `fiber_app.dart` exports of the logs only `LogTag`, `LogWriter`, which the generated code names, and the annotations of the messages. A view with something worth a log entry calls a method of its provider. Reading, exporting and clearing the logs belong to your services package, which gets them from `fiber_services`: the `services_only_import` lint rule reports an app that imports a library of the logs, of the services or of the analytics. Each entry names the screen it came from, since `runApp` adds the observer of the logs to every `AppRouter`.
 
 ## Recording the analytics
 

@@ -208,7 +208,17 @@ export 'package:fiber_app/src/values/money/currency/currency.g.dart';
 export 'package:fiber_app/src/values/money/errors/money_division_by_zero_dividend.dart';
 export 'package:fiber_app/src/values/money/errors/money_error.dart';
 export 'package:fiber_app/src/values/money/money/money.dart';
-export 'package:fiber_log/write.dart' show LogTag;
+export 'package:fiber_log/write.dart'
+    show
+        DebugLog,
+        ErrorLog,
+        FatalLog,
+        InfoLog,
+        LogMessages,
+        LogTag,
+        LogWriter,
+        TraceLog,
+        WarningLog;
 export 'package:fiber_network_media_app/network_media_app.dart';
 export 'package:fiber_observable/observable.dart';
 export 'package:fiber_parity/parity.dart';

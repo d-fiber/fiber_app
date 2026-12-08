@@ -32,8 +32,10 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:yaml/yaml.dart';
 
-YamlMap _builders(String path) =>
-    (loadYaml(File(path).readAsStringSync()) as YamlMap)['builders'] as YamlMap;
+YamlMap _yaml(String path) =>
+    loadYaml(File(path).readAsStringSync()) as YamlMap;
+
+YamlMap _builders(String path) => _yaml(path)['builders'] as YamlMap;
 
 void main() {
   test('each builder names a factory of builder.dart and applies to apps', () {
@@ -44,8 +46,8 @@ void main() {
     final own = _builders('build.yaml');
 
     // Assert
-    expect(own.keys, unorderedEquals(['views', 'routes']));
-    for (final name in own.keys) {
+    expect(own.keys, unorderedEquals(['log', 'views', 'routes']));
+    for (final name in ['views', 'routes']) {
       final builder = own[name] as YamlMap;
       final factories = builder['builder_factories'] as YamlList;
       expect(builder['import'], 'package:fiber_app/builder.dart');
@@ -80,5 +82,34 @@ void main() {
 
     // Assert
     expect(views['runs_before'], ['fiber_app|routes']);
+  });
+
+  test('the log messages reuse the builder of fiber_log', () {
+    // Arrange
+    final source = _builders('../../packages/core/log/build.yaml');
+
+    // Act
+    final own = _builders('build.yaml')['log'] as YamlMap;
+
+    // Assert
+    final theirs = source['log'] as YamlMap;
+    expect(own['import'], theirs['import']);
+    expect(own['builder_factories'], theirs['builder_factories']);
+    expect(own['build_extensions'], theirs['build_extensions']);
+    expect(own['build_to'], theirs['build_to']);
+    expect(own['auto_apply'], 'dependents');
+    expect(own['runs_before'], ['fiber_app|views']);
+  });
+
+  test('the builder of fiber_log leaves this package alone', () {
+    // Arrange
+    final targets = _yaml('build.yaml')['targets'] as YamlMap;
+
+    // Act
+    final builders = (targets[r'$default'] as YamlMap)['builders'] as YamlMap;
+    final log = builders['fiber_log:log'] as YamlMap;
+
+    // Assert
+    expect(log['enabled'], isFalse);
   });
 }

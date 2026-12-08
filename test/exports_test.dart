@@ -107,17 +107,21 @@ void main() {
     expect(viewModel.state.opens, 1);
   });
 
-  test('of log, the library exports only the tags', () {
+  test('of log, the library exports the writing and nothing else', () {
     // Arrange
-    final library = File('lib/fiber_app.dart').readAsLinesSync();
+    final library = File('lib/fiber_app.dart').readAsStringSync();
 
     // Act
-    final logExports = library.where(
-      (line) => line.startsWith("export 'package:fiber_log/"),
-    );
+    final logExports = RegExp("export 'package:fiber_log/[^;]*;")
+        .allMatches(library)
+        .map((match) => match[0]!.replaceAll(RegExp(r'\s+'), ' '));
 
     // Assert
-    expect(logExports, ["export 'package:fiber_log/write.dart' show LogTag;"]);
+    const expected =
+        "export 'package:fiber_log/write.dart' show DebugLog, ErrorLog, "
+        'FatalLog, InfoLog, LogMessages, LogTag, LogWriter, TraceLog, '
+        'WarningLog;';
+    expect(logExports, [expected]);
   });
 
   test('of analytika, the library exports only the app package', () {
