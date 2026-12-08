@@ -66,7 +66,7 @@ still reachable, because logan, service_core and fiber_services come in through 
 services package, so the rule reports an app that imports or exports them.
 
 It reports every library of `fiber_services`, `service_core`, `logan`,
-`preferences`, `jobs`, `database`, `daemon`, `analytika` and `analytika_d`, except
+`preferences`, `database`, `daemon`, `analytika` and `analytika_d`, except
 `package:fiber_logan/write.dart`. Of the analytics, an app gets only the capture,
 which `fiber_app` holds: the consent, the custom events and the
 reports belong to a service, which records with its `analytika` getter.
