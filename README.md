@@ -211,7 +211,7 @@ A widget missing from the list is added there, in its group, rather than importe
 | [measure](doc/measure.md) | `Length`, `Mass`, `Temperature`, `Volume`, `Speed`, `DataSize` and the other measures, `MeasureError` |
 | [logan](../../packages/core/log/README.md) | `LogTag` alone: a provider writes with its `logan` getter |
 | [analytika_app](../../packages/shared/analytika/app/README.md) | Only the capture: `AnalytikaCapture`, `AnalytikaCaptureException`, `CapturePart`, `RageTapOptions`, `AnalytikaRoot`, `AnalytikaNavigatorObserver`, `Tracked`, `TrackedForm`, `TrackedTabs`, `AnalytikaName`, `AnalytikaIgnore`, `ScreenDescription`, and the values they take, `AnalytikaId`, `SectionName`, `ScreenName` |
-| [observable](../../packages/core/observable/README.md) | `Observable`, `ObservableValue`, `ObservableList`, `ObservableMap`, `ObservableSet` |
+| [observable](../../packages/core/observable/README.md) | `Observable`, `ObservableBoolean`, `ObservableInt`, `ObservableObject` and their `OrNull` variants, `ObservableDerived`, `ObservableList`, `ObservableMap`, `ObservableSet` |
 | [network_image](../../packages/shared/network_media/app/README.md) | `NetworkImageView`, `CachedImageProvider`, `NetworkImageCache`, `NetworkImageCacheOptions`, `NetworkImageViewController`, `ImageDownloadController`, `CachedImage`, `BlurHash` |
 
 Plus what this package adds: `runApp`, `FiberApp` and `FiberWidgetsApp`.
