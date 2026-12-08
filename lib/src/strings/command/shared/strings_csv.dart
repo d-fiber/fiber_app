@@ -96,7 +96,7 @@ final class StringsCsv {
 
   /// Writes the getters of [table] to the Dart file at [output], creating
   /// its folder when needed. Its `Language` implements `TaggedLanguage`
-  /// when the package of [output] depends on `fiber_app` or `fiber_format`.
+  /// when the package of [output] depends on `fiber_app`.
   Future<void> writeGeneratedFile(String output) async {
     final file = File(output);
     final format = await formatLibraryFor(output);

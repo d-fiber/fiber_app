@@ -208,7 +208,6 @@ void main() {
     expect(code, contains('enum Language {'));
     expect(code, isNot(contains('TaggedLanguage')));
     expect(code, isNot(contains('package:fiber_app/')));
-    expect(code, isNot(contains('fiber_format')));
   });
 
   test('with fiber_app, Language implements its TaggedLanguage', () {
@@ -233,28 +232,6 @@ void main() {
     expect(code, contains('enum Language implements TaggedLanguage {'));
     expect(code, contains('  @override\n  final String tag;'));
     expect(code, contains('`Format.languageOf(Language.fr)` takes it too'));
-  });
-
-  test('with fiber_format alone, Language implements its TaggedLanguage', () {
-    // Arrange
-    const csv = 'group;id;en\ncommon;next;Next\n';
-
-    // Act
-    final code = writeStrings(
-      table: StringTable.parse(csv),
-      csvPath: 'strings.csv',
-      format: FormatLibrary.fiberFormat,
-    );
-
-    // Assert
-    expect(
-      code,
-      contains(
-        "import 'package:fiber_format/format.dart' show Currency, Format, TaggedLanguage;",
-      ),
-    );
-    expect(code, contains('enum Language implements TaggedLanguage {'));
-    expect(code, isNot(contains('package:fiber_app/')));
   });
 
   test('without format, the delegate only tells S the language', () {
@@ -298,27 +275,5 @@ void main() {
       contains('PlatformDispatcher.instance.locale.countryCode;'),
       reason: 'the region is read without the binding of Flutter',
     );
-  });
-
-  test('with fiber_format alone, the delegate ties Format and Currency', () {
-    // Arrange
-    const csv = 'group;id;en\ncommon;next;Next\n';
-
-    // Act
-    final code = writeStrings(
-      table: StringTable.parse(csv),
-      csvPath: 'strings.csv',
-      format: FormatLibrary.fiberFormat,
-    );
-
-    // Assert
-    expect(code, contains('    Format.set(_currentTag);\n'));
-    expect(
-      code,
-      contains(
-        '    Currency.useLocale(region: _phoneRegion, language: _currentTag);',
-      ),
-    );
-    expect(code, contains('It also makes `Format` write in that language'));
   });
 }

@@ -131,9 +131,7 @@ void main() {
             'name: shop\n'
             'dependencies:\n'
             '  fiber_app:\n'
-            '    path: ../fiber_app\n'
-            'dev_dependencies:\n'
-            '  fiber_format: any\n',
+            '    path: ../fiber_app\n',
         'assets/strings.csv': _csv,
       });
 
@@ -167,7 +165,7 @@ void main() {
           '  flutter:\n'
           '    sdk: flutter\n'
           'dev_dependencies:\n'
-          '  fiber_format: any\n',
+          '  fiber_app: any\n',
       'assets/strings.csv': _csv,
     });
 
@@ -189,7 +187,7 @@ void main() {
   test('reads the pubspec above an output in a subfolder', () async {
     // Arrange
     final package = packageWith({
-      'pubspec.yaml': 'name: shop\ndependencies:\n  fiber_format: any\n',
+      'pubspec.yaml': 'name: shop\ndependencies:\n  fiber_app: any\n',
       'assets/strings.csv': _csv,
     });
 
@@ -211,7 +209,7 @@ void main() {
     expect(
       code,
       contains(
-        "import 'package:fiber_format/format.dart' show Currency, Format, TaggedLanguage;",
+        "import 'package:fiber_app/fiber_app.dart' show Currency, Format, TaggedLanguage;",
       ),
     );
   });

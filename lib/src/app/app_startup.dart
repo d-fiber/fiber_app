@@ -29,10 +29,11 @@
 
 import 'package:fiber_app/src/analytika/analytika_capture.dart';
 import 'package:fiber_app/src/analytika/screen/navigation/analytika_navigator_observer.dart';
+import 'package:fiber_app/src/format/format.dart';
+import 'package:fiber_app/src/money/currency/currency.g.dart';
 import 'package:fiber_app/src/navigator/runtime/router/app_router.dart';
-import 'package:fiber_format/format.dart';
+import 'package:fiber_app/src/network_image/cache/network_image_cache.dart';
 import 'package:fiber_logan/logan.dart' show LoganNavigatorObserver;
-import 'package:fiber_network_image/network_image.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 

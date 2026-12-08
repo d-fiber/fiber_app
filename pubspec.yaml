@@ -1,11 +1,12 @@
 name: fiber_app
 description: >-
   The app side of a Fiber app in one dependency: provider, navigator and its
-  routes builder, the typed assets and strings with their commands, format,
-  the writing of logan, the capture of the analytics, observable and parity,
-  re-exported, network_image for the images of URLs, runApp and the FiberApp
-  widget for the start of the app, the test kit and the DevTools tab of
-  provider, and the lints with the fiber_app_lints plugin.
+  routes builder, the typed assets and strings with their commands, format
+  with money and measure, network_image for the images of URLs, the capture
+  of the analytics, the writing of logan, observable and parity re-exported,
+  runApp and the FiberApp widget for the start of the app, the test kit and
+  the DevTools tab of provider, and the lints with the fiber_app_lints
+  plugin.
 version: 1.0.0
 publish_to: none
 
@@ -17,7 +18,7 @@ dependencies:
   analyzer: ^14.7.0
   build: ^4.0.9
   build_runner: ">=2.16.2 <2.17.0"
-  clock: ^1.1.1
+  clock: ^1.1.2
   dart_style: ^3.1.13
   fake_async: ^1.3.0
   fiber_analytika:
@@ -28,16 +29,10 @@ dependencies:
     path: lints
   fiber_common_lints:
     path: ../../packages/lints/common
-  fiber_format:
-    path: ../../packages/app/kit/format
   fiber_logan:
     path: ../../packages/core/logan
-  fiber_measure:
-    path: ../../packages/app/kit/measure
-  fiber_money:
-    path: ../../packages/app/kit/money
-  fiber_network_image:
-    path: ../../packages/app/ui/network_image
+  fiber_network_media_d:
+    path: ../../packages/data/network_media
   fiber_observable:
     path: ../../packages/core/observable
   fiber_parity:
@@ -50,9 +45,13 @@ dependencies:
   flutter_test:
     sdk: flutter
   glob: ^2.1.3
+  http: ^1.6.0
+  http_parser: ^4.1.2
+  intl: ^0.20.2
   lottie: ^3.8.2
   meta: ^1.16.0
   path: ^1.9.1
+  path_provider: ^2.1.6
   source_gen: ^4.3.1
   yaml: ^3.1.4
   yaml_edit: ^2.2.2

@@ -31,9 +31,9 @@ import 'package:fiber_app_lints/strings.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  test('prefers fiber_app, which an app depends on', () {
+  test('takes fiber_app, which an app depends on', () {
     // Arrange
-    const dependencies = ['flutter', 'fiber_format', 'fiber_app'];
+    const dependencies = ['flutter', 'fiber_app'];
 
     // Act
     final library = FormatLibrary.ofDependencies(dependencies);
@@ -41,18 +41,6 @@ void main() {
     // Assert
     expect(library, FormatLibrary.fiberApp);
     expect(library.uri, 'package:fiber_app/fiber_app.dart');
-  });
-
-  test('takes fiber_format when the package has no fiber_app', () {
-    // Arrange
-    const dependencies = ['flutter', 'fiber_format'];
-
-    // Act
-    final library = FormatLibrary.ofDependencies(dependencies);
-
-    // Assert
-    expect(library, FormatLibrary.fiberFormat);
-    expect(library.uri, 'package:fiber_format/format.dart');
   });
 
   test('gives none without format', () {

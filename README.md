@@ -1,6 +1,6 @@
 # fiber_app
 
-The app side of a Fiber app in one dependency. `fiber_app` re-exports the packages your views and your providers use (provider, navigator, format with money and measure, the writing of logan, the capture of analytika, observable and network_image). It applies the routes builders of navigator to your app, and it gives you `runApp` and `FiberApp`, which start the widget side, then the first frame, once `main` started the services.
+The app side of a Fiber app in one dependency. `fiber_app` gives your views and your providers what they use: provider, navigator, format with money and measure, network_image and the capture of analytika, and the writing of logan, observable and parity, re-exported. It applies the routes builders of navigator to your app, and it gives you `runApp` and `FiberApp`, which start the widget side, then the first frame, once `main` started the services.
 
 It also brings the tools around the code: the test kit of provider in one test import, the lint rules of the repository with the `fiber_app_lints` plugin in one `include`, the provider tab of DevTools, and the commands that generate the assets, the strings and the routes under `dart run fiber_app:<command>`.
 
@@ -139,7 +139,7 @@ Future<void> main() async {
 ```
 
 - `AnalytikaCapture.configure` takes the `parts`, the `rageTaps`, the `ignoreParameters` and the `sections` of the capture, see [the guide of the capture](doc/analytika.md#changing-what-is-recorded).
-- `NetworkImageCache.configure` takes the `ttl`, `maxSize`, `maxConcurrentDownloads`, `timeout`, `headers` and `blurHashHeader` of the image cache, see [network_image](../../packages/app/ui/network_image/README.md).
+- `NetworkImageCache.configure` takes the `ttl`, `maxSize`, `maxConcurrentDownloads`, `timeout`, `headers` and `blurHashHeader` of the image cache, see [network_image](doc/network_image.md).
 - `ProviderDebug.enable()` follows the providers for the provider tab of DevTools, in a debug build only. `runApp` does not turn it on.
 
 Both `configure` throw when they come too late, once `runApp` started what they set: an `AnalytikaCaptureException` of code `alreadyRunning`, a `NetworkImageException` of code `alreadyInitialized`. A value given then would be silently ignored, so the mistake shows on the line that made it.
@@ -206,13 +206,13 @@ A widget missing from the list is added there, in its group, rather than importe
 | --- | --- |
 | [provider](doc/provider.md) | `Provider`, `ProviderNotifier`, `ProviderBuilder`, `ProviderMulti2` to `ProviderMulti6`, `ProviderRouteObserver`, `ProviderDebug` |
 | [navigator](doc/navigator.md) | `@NavigatorView`, `AppRouter`, `NavigatorTransition`, the types behind `context.navigator` |
-| [format](../../packages/app/kit/format/README.md) | `Format.date`, `Format.number`, `Format.currency`, `Format.duration`, `Format.unit`, `Format.relative`, `Format.languageOf` |
-| [money](../../packages/app/kit/money/README.md) | `Money`, `Currency`, `RoundingMode` (through `format`) |
-| [measure](../../packages/app/kit/measure/README.md) | `Length`, `Mass`, `Temperature`, `Volume`, `Speed`, `DataSize` and the other measures, `MeasureError` (through `format`) |
+| [format](doc/format.md) | `Format.date`, `Format.number`, `Format.currency`, `Format.duration`, `Format.unit`, `Format.relative`, `Format.languageOf` |
+| [money](doc/money.md) | `Money`, `Currency`, `RoundingMode` |
+| [measure](doc/measure.md) | `Length`, `Mass`, `Temperature`, `Volume`, `Speed`, `DataSize` and the other measures, `MeasureError` |
 | [logan](../../packages/core/logan/README.md) | Only the writing, from `package:fiber_logan/write.dart`: `logan`, `LogWriter`, `LogTag`, `LoganNavigatorObserver` |
 | [analytika capture](doc/analytika.md) | Only the capture: `AnalytikaCapture`, `AnalytikaCaptureException`, `CapturePart`, `RageTapOptions`, `AnalytikaRoot`, `AnalytikaNavigatorObserver`, `Tracked`, `TrackedForm`, `TrackedTabs`, `AnalytikaName`, `AnalytikaIgnore`, `ScreenDescription`, and the values they take, `AnalytikaId`, `SectionName`, `ScreenName` |
 | [observable](../../packages/core/observable/README.md) | `Observable`, `ObservableValue`, `ObservableList`, `ObservableMap`, `ObservableSet` |
-| [network_image](../../packages/app/ui/network_image/README.md) | `NetworkImageView`, `CachedImageProvider`, `NetworkImageCache`, `NetworkImageCacheOptions`, `NetworkImageViewController`, `ImageDownloadController`, `CachedImage`, `BlurHash` |
+| [network_image](doc/network_image.md) | `NetworkImageView`, `CachedImageProvider`, `NetworkImageCache`, `NetworkImageCacheOptions`, `NetworkImageViewController`, `ImageDownloadController`, `CachedImage`, `BlurHash` |
 
 Plus what this package adds: `runApp`, `FiberApp` and `FiberWidgetsApp`.
 
@@ -284,6 +284,14 @@ The typed assets are part of `fiber_app`, in `lib/src/assets`. `dart run fiber_a
 ## Strings
 
 The texts of the app are part of `fiber_app`, in `lib/src/strings`. `dart run fiber_app:strings` turns a CSV file, one column per language, into typed getters such as `S.common.next`, with the delegate that tells `Format` the language of the app. The guide is [doc/strings.md](doc/strings.md), and its history before the move [doc/strings_changelog.md](doc/strings_changelog.md). A small app that shows it runs in [example/strings](example/strings/README.md).
+
+## Format, money and measure
+
+format, money and measure, the kits of the app, are part of `fiber_app`, in `lib/src/format`, `lib/src/money` and `lib/src/measure`. `Format` writes dates, numbers, prices, durations and measures in the language of the app, `Money` counts amounts in whole minor units of a `Currency`, and `Length`, `Mass`, `DataSize` and the other measures carry their unit. What the three share, the language of the app, exact rounding and the download of Unicode CLDR for their generators, is in `lib/src/kit_common`. The guides are [doc/format.md](doc/format.md), [doc/money.md](doc/money.md), [doc/measure.md](doc/measure.md) and [doc/kit_common.md](doc/kit_common.md), and their history before the move is in `doc/<name>_changelog.md`. The generated CLDR data is written again with `dart run tool/generate_cldr.dart` and `dart run tool/generate_currencies.dart`, from this folder.
+
+## Network images
+
+network_image, the images of URLs kept on the device with their blurhash, is part of `fiber_app`, in `lib/src/network_image`. `runApp` starts its cache, with the options `main` gave to `NetworkImageCache.configure`. The guide is [doc/network_image.md](doc/network_image.md), and its history before the move [doc/network_image_changelog.md](doc/network_image_changelog.md). A small app that shows it runs in [example/network_image](example/network_image/README.md).
 
 ## FiberWidgetsApp
 
@@ -519,7 +527,7 @@ import 'package:fiber_app/fiber_app.dart';
 import 'package:fiber_app/testing.dart';
 ```
 
-`package:fiber_app/testing.dart` exports `flutter_test` (`testWidgets`, `expect`, `find`...), `tester.pumpFiberApp`, and the test kit of provider (see [Testing](doc/provider.md#testing)): `notifierTest`, `expectRebuilds`, `expectNoUselessNotifies`, `expectRebuildProfile`, `expectBudget`, `notifierModelTest` and `monkeyTest`. That is why the pubspec of your app has no `dev_dependencies`. Keep this import in `test/`: it is built on `flutter_test`, which has no place in the code of the app.
+`package:fiber_app/testing.dart` exports `flutter_test` (`testWidgets`, `expect`, `find`...), `tester.pumpFiberApp`, `startNetworkImageCacheForTest`, which starts the image cache on a fake client and a folder of the test, and the test kit of provider (see [Testing](doc/provider.md#testing)): `notifierTest`, `expectRebuilds`, `expectNoUselessNotifies`, `expectRebuildProfile`, `expectBudget`, `notifierModelTest` and `monkeyTest`. That is why the pubspec of your app has no `dev_dependencies`. Keep this import in `test/`: it is built on `flutter_test`, which has no place in the code of the app.
 
 ```dart
 void main() {
@@ -628,7 +636,7 @@ Yes. `Format` asks the function the `S.delegate` gave it, `() => S.current.tag`,
 | `AnalytikaCapture.configure`, `NetworkImageCache.configure` | What the capture records and how the images are kept, set in `main` before `runApp` |
 | `tester.pumpFiberApp(FiberApp app)` | In a test, starts the app side of `app` and shows it, and disposes it at the end of the test |
 | `logan` | The `const LogWriter` with no tag, from `package:fiber_logan/write.dart`, the only part of logan the app sees |
-| `package:fiber_app/testing.dart` | `flutter_test`, the test kit of provider and `pumpFiberApp`, for the tests of the app |
+| `package:fiber_app/testing.dart` | `flutter_test`, the test kit of provider, `pumpFiberApp` and `startNetworkImageCacheForTest`, for the tests of the app |
 | `package:fiber_app/lints.yaml` | The lint rules and the `fiber_app_lints` plugin, for `include:` |
 | `fiber_app:assets`, `assets_unused`, `assets_clean` | The commands of assets |
 | `fiber_app:strings`, `strings_unused`, `strings_clean`, `strings_common` | The commands of strings |

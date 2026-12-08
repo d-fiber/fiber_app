@@ -33,8 +33,9 @@
 /// its pubspec. It gives `testWidgets`, `expect` and `find`, and the tests
 /// of ViewModels: `notifierTest`, `expectRebuilds`, `expectNoUselessNotifies`,
 /// `expectRebuildProfile`, `expectBudget`, `notifierModelTest` and
-/// `monkeyTest`, and `tester.pumpFiberApp`, which starts a `FiberApp` as
-/// `runApp` does:
+/// `monkeyTest`, `startNetworkImageCacheForTest`, which starts the cache of
+/// `NetworkImageView` on a fake client and a folder of the test, and
+/// `tester.pumpFiberApp`, which starts a `FiberApp` as `runApp` does:
 ///
 /// ```dart
 /// import 'package:fiber_app/fiber_app.dart';
@@ -54,6 +55,7 @@
 /// Import it from the `test` folder only, never from `lib`.
 library;
 
+export 'package:fiber_app/src/network_image/testing/start_network_image_cache_for_test.dart';
 export 'package:fiber_app/src/provider/testing/budget/budget.dart' show Budget;
 export 'package:fiber_app/src/provider/testing/budget/budget_report.dart'
     show BudgetReport;

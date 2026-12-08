@@ -43,7 +43,7 @@ const String _csv =
 
 /// The widget test run inside the generated app.
 const String _appTest = '''
-import 'package:fiber_format/format.dart';
+import 'package:fiber_app/fiber_app.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:scenario_app/gen/strings.g.dart';
@@ -92,16 +92,16 @@ void main() {
         'lib/gen/strings.g.dart': writeStrings(
           table: StringTable.parse(_csv),
           csvPath: 'assets/strings.csv',
-          format: FormatLibrary.fiberFormat,
+          format: FormatLibrary.fiberApp,
         ),
         'test/format_test.dart': _appTest,
       };
-      final format = p.normalize(p.absolute('../../packages/app/kit/format'));
+      final app = p.normalize(p.absolute('.'));
 
       // Act
       final output = await runFlutterApp(
         files,
-        pathDependencies: {'fiber_format': format},
+        pathDependencies: {'fiber_app': app},
       );
 
       // Assert

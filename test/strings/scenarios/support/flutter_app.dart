@@ -58,7 +58,7 @@ String _flutterAbove(String folder) {
 /// test of the app fails.
 ///
 /// [pathDependencies] gives the app more dependencies, each name with the
-/// folder of its package, such as `fiber_format` and its absolute path.
+/// folder of its package, such as `fiber_app` and its absolute path.
 Future<String> runFlutterApp(
   Map<String, String> files, {
   Map<String, String> pathDependencies = const {},

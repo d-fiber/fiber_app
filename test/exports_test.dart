@@ -398,4 +398,60 @@ void main() {
       expect(file.existsSync(), isTrue, reason: line);
     }
   });
+
+  test('the kits and network_image come from lib/src, not their tools', () {
+    // Arrange
+    const folders = ['format', 'measure', 'money', 'network_image'];
+    final app = File('lib/fiber_app.dart').readAsStringSync();
+    final exports = RegExp("export 'package:fiber_app/src/([a-z_]+)/([^']+)'")
+        .allMatches(app)
+        .where((match) => [...folders, 'kit_common'].contains(match[1]));
+
+    // Act
+    final paths = [
+      for (final match in exports) 'lib/src/${match[1]}/${match[2]}',
+    ];
+
+    // Assert
+    for (final folder in folders) {
+      expect(paths, contains(startsWith('lib/src/$folder/')), reason: folder);
+    }
+    expect(paths, everyElement(isNot(contains('/generator/'))));
+    expect(paths, everyElement(isNot(contains('/testing/'))));
+    expect(paths.where((path) => path.startsWith('lib/src/kit_common/')), [
+      'lib/src/kit_common/arithmetic/rounding_mode.dart',
+      'lib/src/kit_common/language/tagged_language.dart',
+    ]);
+    for (final path in paths) {
+      expect(File(path).existsSync(), isTrue, reason: path);
+    }
+  });
+
+  test('the one import gives format, money, measure and network_image', () {
+    // Act
+    final price = Money.parse(text: '12.50', currency: Currency.eur);
+    final leg = Length.kilometers(2) + Length.meters(500);
+    const types = <Type>[
+      Format,
+      FormatError,
+      Money,
+      Currency,
+      RoundingMode,
+      TaggedLanguage,
+      Length,
+      Mass,
+      Temperature,
+      DataSize,
+      MeasureError,
+      NetworkImageView,
+      NetworkImageCache,
+      CachedImageProvider,
+      BlurHash,
+    ];
+
+    // Assert
+    expect(price.minorUnits, 1250);
+    expect(leg.meters, 2500);
+    expect(types, hasLength(15));
+  });
 }

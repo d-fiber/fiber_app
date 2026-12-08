@@ -42,9 +42,8 @@ pubspec. The commands run under the names of `fiber_app`:
 
 The [fiber_app README](../README.md) shows the whole setup.
 
-The generated file only needs Flutter, and `fiber_format` when the app has
-it, which `fiber_app` brings. Your app never imports the code of the
-commands.
+The generated file only needs Flutter, and `fiber_app` when the app has
+it. Your app never imports the code of the commands.
 
 The commands are also classes of `fiber_app`, in `lib/src/strings/command`
 (`GenerateStringsCommand`, `UnusedStringsCommand`, `CleanStringsCommand`,
@@ -371,7 +370,7 @@ its name.
 
 ### How do dates and prices follow the same language?
 
-On their own. When your package depends on `fiber_app` or `fiber_format`,
+On their own. When your package depends on `fiber_app`,
 the generated `S.delegate` also gives the language to `format` each time
 Flutter resolves it: it calls `Format.set(() => S.current.tag)`, and
 ties `Currency.current` to the region of the phone and to `S.current`. There
@@ -380,8 +379,8 @@ is nothing to write in `main`, as long as `S.delegate` is in the
 
 The region is read from `PlatformDispatcher.instance`, which exists before
 the binding of Flutter, so a test that calls `S.delegate.load` on its own
-works too. A package that sees neither `fiber_app` nor `fiber_format` gets a
-delegate that only tells `S` the language.
+works too. A package that does not depend on `fiber_app` gets a delegate
+that only tells `S` the language.
 
 For one date or price in another language, pass the generated `Language` to
 `Format.languageOf`:
@@ -393,10 +392,10 @@ Format.languageOf(Language.fr).currency.format(money: total); // 12,50 €
 This works because `Language` implements `TaggedLanguage`, an interface of
 `format` with one getter, `tag`. The command adds `implements TaggedLanguage`
 only when the app can see `format`: it reads the `dependencies` of the
-`pubspec.yaml` above the generated file, imports `TaggedLanguage` from
-`package:fiber_app/fiber_app.dart` when `fiber_app` is there, else from
-`package:fiber_format/format.dart` when `fiber_format` is. An app with neither
-gets a `Language` that implements nothing, and its file compiles as before.
+`pubspec.yaml` above the generated file, and imports `TaggedLanguage` from
+`package:fiber_app/fiber_app.dart` when `fiber_app` is there. A package
+without it gets a `Language` that implements nothing, and its file compiles
+as before.
 
 ### What does the tool refuse, and why?
 
@@ -473,7 +472,7 @@ the end to end cases, some of which compile a real Flutter app.
 
 ## Related guides
 
-- [format](../../../packages/app/kit/format/README.md) writes dates, prices, durations and
-  units in the same language as your strings.
+- [format](format.md) writes dates, prices, durations and units in the
+  same language as your strings.
 - [assets](assets.md) generates typed accessors for your assets, with
   the same `unused` and `clean` commands.
