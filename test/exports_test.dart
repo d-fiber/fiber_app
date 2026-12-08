@@ -399,14 +399,9 @@ void main() {
     }
   });
 
-  test('the kits and network_image come from lib/src, not their tools', () {
+  test('the kits come from lib/src, not their tools', () {
     // Arrange
-    const folders = [
-      'values/format',
-      'values/measure',
-      'values/money',
-      'ui/network_image',
-    ];
+    const folders = ['values/format', 'values/measure', 'values/money'];
     final app = File('lib/fiber_app.dart').readAsStringSync();
     final exports =
         RegExp("export 'package:fiber_app/src/([a-z_]+/[a-z_]+)/([^']+)'")
@@ -436,6 +431,23 @@ void main() {
     for (final path in paths) {
       expect(File(path).existsSync(), isTrue, reason: path);
     }
+  });
+
+  test('network_image comes from fiber_network_media_app as a whole', () {
+    // Arrange
+    final app = File('lib/fiber_app.dart').readAsLinesSync();
+    final testing = File('lib/testing.dart').readAsLinesSync();
+
+    // Act
+    final images = app.where((line) => line.contains('network_media'));
+    final helpers = testing.where((line) => line.contains('network_media'));
+
+    // Assert
+    expect(images, [
+      "export 'package:fiber_network_media_app/network_media_app.dart';",
+    ]);
+    expect(helpers, ["export 'package:fiber_network_media_app/testing.dart';"]);
+    expect(Directory('lib/src/ui').existsSync(), isFalse);
   });
 
   test('the one import gives format, money, measure and network_image', () {

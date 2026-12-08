@@ -82,7 +82,6 @@ export 'package:fiber_app/src/testing/monkey/monkey_report.dart'
 export 'package:fiber_app/src/testing/monkey/monkey_test.dart' show monkeyTest;
 export 'package:fiber_app/src/testing/monkey/monkey_weights.dart'
     show MonkeyWeights;
-export 'package:fiber_app/src/testing/network_image/start_network_image_cache_for_test.dart';
 export 'package:fiber_app/src/testing/notifier_test/notifier_test.dart'
     show notifierTest, runNotifierTest;
 export 'package:fiber_app/src/testing/rebuilds/expect_rebuilds.dart'
@@ -97,4 +96,5 @@ export 'package:fiber_app/src/testing/stats/expect_no_useless_notifies.dart'
     show expectNoUselessNotifies;
 export 'package:fiber_app/src/testing/stats/reset_provider_stats.dart'
     show resetProviderStats;
+export 'package:fiber_network_media_app/testing.dart';
 export 'package:flutter_test/flutter_test.dart';

@@ -4952,7 +4952,8 @@ fiber_common_lints
 fiber_database
 fiber_json
 fiber_logan
-fiber_network_media_d
+fiber_network_media_app
+fiber_network_media_foundation
 fiber_observable
 fiber_parity
 fiber_provider_devtools

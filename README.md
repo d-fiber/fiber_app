@@ -118,7 +118,7 @@ The app owns its router. `app()` creates it once, since `main` calls it once, an
 1. Makes `Format` write in the language of the device, and `Currency.current` give the currency of its region, until the `S.delegate` of strings hands them the language the app resolves. The delegate loads with the first frame, always after this step, so the language of the app always replaces the one of the device. An app without strings calls `Format.set` after `await runApp(...)`, since this step replaces a language given before it.
 2. Adds `LoganNavigatorObserver.new` and `AnalytikaNavigatorObserver.new` to `AppRouter.defaultObservers`, so every `AppRouter` follows the screens for the logs and the analytics, the one created before `runApp` included.
 3. Starts the capture of the analytics with `AnalytikaCapture.start()`: every part, finding the rage taps by the default rule, unless `main` called `AnalytikaCapture.configure` before.
-4. Starts `NetworkImageCache`, so that `NetworkImageView` and `CachedImageProvider` work anywhere, with the defaults unless `main` called `NetworkImageCache.configure` before. It opens nothing yet: its entries, kept in the table of media of [network_media_d](../../packages/data/network_media/README.md), join the database that `FiberServices.initialize()` opened the first time an image is asked, so an app that shows no image pays nothing at launch.
+4. Starts `NetworkImageCache`, so that `NetworkImageView` and `CachedImageProvider` work anywhere, with the defaults unless `main` called `NetworkImageCache.configure` before. It opens nothing yet: its entries, kept in the table of media of [network_media_foundation](../../packages/shared/network_media/foundation/README.md), join the database that `FiberServices.initialize()` opened the first time an image is asked, so an app that shows no image pays nothing at launch.
 
 ### Changing what the app side records
 
@@ -139,7 +139,7 @@ Future<void> main() async {
 ```
 
 - `AnalytikaCapture.configure` takes the `parts`, the `rageTaps`, the `ignoreParameters` and the `sections` of the capture, see [the guide of the capture](doc/analytika.md#changing-what-is-recorded).
-- `NetworkImageCache.configure` takes the `ttl`, `maxSize`, `maxConcurrentDownloads`, `timeout`, `headers` and `blurHashHeader` of the image cache, see [network_image](doc/network_image.md).
+- `NetworkImageCache.configure` takes the `ttl`, `maxBytes`, `maxConcurrentDownloads`, `timeout`, `headers` and `blurHashHeader` of the image cache, see [network_image](../../packages/shared/network_media/app/README.md).
 - `ProviderDebug.enable()` follows the providers for the provider tab of DevTools, in a debug build only. `runApp` does not turn it on.
 
 Both `configure` throw when they come too late, once `runApp` started what they set: an `AnalytikaCaptureException` of code `alreadyRunning`, a `NetworkImageException` of code `alreadyInitialized`. A value given then would be silently ignored, so the mistake shows on the line that made it.
@@ -155,7 +155,7 @@ AnalytikaCapture.describer = (settings) => switch (settings.arguments) {
 };
 ```
 
-The image cache belongs to the app side because only widgets show images, and the services never see a widget. Its options go to `NetworkImageCache.configure` rather than to `FiberServices.initialize()`, and the generated code of the services stays as it is.
+The image cache belongs to the app side because only widgets show images, and the services never see a widget. Its options go to `NetworkImageCache.configure` rather than to `FiberServices.initialize()`, and the generated code of the services stays as it is. Listing, counting and clearing the images the app keeps belongs to the services, through `NetworkMediaStore` of `fiber_services`: a settings screen asks a service for the size of the cache and to clear it, and the images it cleared are downloaded again the next time they are shown.
 
 There is no language to give. Put the `S.delegate` of [strings](doc/strings.md) in the `delegates` of the `localization` of your `FiberApp`: each time Flutter resolves the language of the app, at the start or when the user picks another one, the delegate points `Format` to `S.current` and `Currency.current` to the region of the device and that language. Prices and dates follow with nothing else to call. An app without the delegate keeps the locale of the device.
 
@@ -212,7 +212,7 @@ A widget missing from the list is added there, in its group, rather than importe
 | [logan](../../packages/core/logan/README.md) | Only the writing, from `package:fiber_logan/write.dart`: `logan`, `LogWriter`, `LogTag`, `LoganNavigatorObserver` |
 | [analytika capture](doc/analytika.md) | Only the capture: `AnalytikaCapture`, `AnalytikaCaptureException`, `CapturePart`, `RageTapOptions`, `AnalytikaRoot`, `AnalytikaNavigatorObserver`, `Tracked`, `TrackedForm`, `TrackedTabs`, `AnalytikaName`, `AnalytikaIgnore`, `ScreenDescription`, and the values they take, `AnalytikaId`, `SectionName`, `ScreenName` |
 | [observable](../../packages/core/observable/README.md) | `Observable`, `ObservableValue`, `ObservableList`, `ObservableMap`, `ObservableSet` |
-| [network_image](doc/network_image.md) | `NetworkImageView`, `CachedImageProvider`, `NetworkImageCache`, `NetworkImageCacheOptions`, `NetworkImageViewController`, `ImageDownloadController`, `CachedImage`, `BlurHash` |
+| [network_image](../../packages/shared/network_media/app/README.md) | `NetworkImageView`, `CachedImageProvider`, `NetworkImageCache`, `NetworkImageCacheOptions`, `NetworkImageViewController`, `ImageDownloadController`, `CachedImage`, `BlurHash` |
 
 Plus what this package adds: `runApp`, `FiberApp` and `FiberWidgetsApp`.
 
@@ -291,7 +291,7 @@ format, money and measure, the kits of the app, are part of `fiber_app`, in `lib
 
 ## Network images
 
-network_image, the images of URLs kept on the device with their blurhash, is part of `fiber_app`, in `lib/src/ui/network_image`. `runApp` starts its cache, with the options `main` gave to `NetworkImageCache.configure`. The guide is [doc/network_image.md](doc/network_image.md), and its history before the move [doc/network_image_changelog.md](doc/network_image_changelog.md). A small app that shows it runs in [example/network_image](example/network_image/README.md).
+network_image, the images of URLs kept on the device with their blurhash, comes from `fiber_network_media_app`, in `packages/shared/network_media/app`, which `fiber_app` exports whole, with its `startNetworkImageCacheForTest` in `package:fiber_app/testing.dart`. `runApp` starts its cache, with the options `main` gave to `NetworkImageCache.configure`. The guide, its history and a small app that shows it are in [that package](../../packages/shared/network_media/app/README.md).
 
 ## FiberWidgetsApp
 
@@ -633,7 +633,6 @@ Yes. `Format` asks the function the `S.delegate` gave it, `() => S.current.tag`,
 lib/src/
   run_app.dart   runApp, which starts the app side and shows FiberApp
   app/           FiberApp, its start, widgets_app/, platform/, shortcuts/ (intents/, actions/)
-  ui/            the widgets of the app side: network_image/
   state/         provider: notifier/, scope/, propagation/, consumer/, select/, navigation/, debug/
   navigation/    the router of navigator: router/, routes/, locations/, matching/, intents/, stack/, ...
   media/         the typed assets: assets/, one folder per kind
