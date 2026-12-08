@@ -208,7 +208,7 @@ Text(Format.number.decimal(value: ratio, digits: 2))
 
 A `toString()` or a `toStringAsPrecision` of such a value is reported as well, such as `date.toString()` or `'${date.day.toString().padLeft(2, '0')}'`.
 
-A log is for the developer, not the user, so what a `log` call writes is left alone: `log.info(message: 'Synced at ${date.toIso8601String()}.')` stays as it is.
+A log is for the developer, not the user, so what a `log` call writes is left alone: a message of a `@LogMessages` group such as `log.sync.done(at: date.toIso8601String())`, or `log.info` in a service, stays as it is. A message can also take the value itself as a typed parameter, such as `log.sync.done(at: date)` with a `DateTime`: the entry keeps it in its data, in UTC.
 
 ### app_layout
 
