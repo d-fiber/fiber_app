@@ -287,7 +287,7 @@ The values of Flutter, such as `EdgeInsets.all(8)`, are not a family.
 
 ### Providers
 
-A provider and its state live in one file named after them. Fifteen rules check it:
+A provider and its state live in one file named after them. Twenty-three rules check it:
 
 | Rule | What it reports |
 | --- | --- |
@@ -295,6 +295,8 @@ A provider and its state live in one file named after them. Fifteen rules check 
 | `provider_naming` | A provider or a state that does not take the name of its file: `counter_provider.dart` holds `CounterProvider` and `CounterState`. |
 | `state_in_provider_file` | A state declared in another file than its provider. |
 | `state_types_in_provider_file` | An enum or a class of the app that a state uses, declared in its own file or below the state. It goes in the file of the provider, above the state, such as `AddTaskError` above `AddTaskState`. |
+| `log_messages_in_provider` | A group of log messages, a class annotated with `@LogMessages`, declared in a file that declares no provider: a view, a widget, a state in its own file, a helper. A view calls its provider, which decides what is worth a log entry, so the messages are declared where they are written, in the file of the provider, above its state. The message names the provider file of the folder, such as `tasks_provider.dart`. |
+| `log_messages_at_top` | A group of log messages in the file of a provider declared below the state or the provider, or a second group. A provider has one group, above its state, like `SettingsLogs` above `SettingsState`; the types it uses, such as an enum given as a reason, may come before it, and a provider whose state is declared elsewhere keeps it above the provider. The quick fix moves a group declared too low above the state; the messages of a second group go into the first one by hand. |
 | `unused_provider_member` | A public member of the provider, its state or `<State>Extension` that the views of the folder never read as `provider.<member>` or `provider.state.<member>`: make it private when only the provider uses it, or remove it. A private member, or one of the extension without a name, that the file never reads again: remove it. |
 | `provider_parameter_name` | A parameter that holds a provider named other than `provider`, such as `(vm) => vm.state.count`. Every screen reads `provider.state...` and `provider.save(...)`. |
 | `simple_provider_state` | A state that holds more than its variables: a method or a getter, a value given to the constructor that is not `final` although nothing changes it, a value written in place that is `final`. A controller of Flutter created with the state stays `final`. A `List`, a `Set` or a `Map` that the provider changes in place stays `final`. |

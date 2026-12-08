@@ -1011,10 +1011,28 @@ every `ProviderNotifier` has a protected `log` getter, so a view model calls
 name gets a typed message, `log.cart.paid(items: 3)`, declared once in a
 `@LogMessages` group of the provider file (see
 [log messages](../../../packages/core/log/README.md#log-messages)). A provider
-is the only part of the app that writes logs: a view calls its provider. It records no
-analytics itself: the capture of `fiber_app` records the taps and the screens,
-and a custom event is recorded by the service the view model calls, with the
-`analytika` getter of `ServiceImpl`.
+is the only part of the app that writes logs: a view calls its provider. So
+the group is declared only in the file of a provider, one per provider, above
+its state, as `log_messages_in_provider` and `log_messages_at_top` check:
+
+```dart
+// settings_provider.dart
+part '../../../gen/log/src/features/settings/settings_provider.g.dart';
+
+@LogMessages(tag: 'settings')
+abstract final class SettingsLogs {
+  @InfoLog('Sync asked from the settings.')
+  void syncAsked({required int sent});
+}
+
+final class SettingsState { ... }
+
+final class SettingsProvider extends ProviderNotifier<SettingsState> { ... }
+```
+
+A provider records no analytics itself: the capture of `fiber_app` records
+the taps and the screens, and a custom event is recorded by the service the
+view model calls, with the `analytika` getter of `ServiceImpl`.
 
 ### How is this different from the provider package of pub.dev?
 
