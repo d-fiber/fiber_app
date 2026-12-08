@@ -4,11 +4,11 @@ The widget side of a Fiber app in one dependency: screens and their state, route
 
 Your app imports `package:fiber_app/fiber_app.dart` and nothing else, not even `package:flutter`: the lints report any other import in `lib/`. `fiber_app` never starts your services. It always comes with its sibling, [fiber_services](../services/README.md), and `main` starts the services before the app. It draws nothing either: the root widget behaves like the system it runs on and leaves the look to your screens.
 
-|             | Android | iOS   | Linux | macOS  | Windows |
-|-------------|---------|-------|-------|--------|---------|
-| **Support** | SDK 24+ | 13.0+ | Any   | 10.15+ | Any     |
+|             | Android | iOS   | Linux | macOS  | Web | Windows |
+|-------------|---------|-------|-------|--------|-----|---------|
+| **Support** | SDK 24+ | 13.0+ | Any   | 10.15+ | Any | Any     |
 
-These are the platforms and minimum versions of `fiber_services`, whose native code reads the device and has no web implementation. `fiber_app` alone also runs in a browser, as its [example](example/lib/main.dart) does.
+These are the platforms and minimum versions of `fiber_services`, whose native code reads the device. On the web, the browser reads it, and the database and the preferences are kept unencrypted.
 
 ## Usage
 
