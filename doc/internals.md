@@ -65,7 +65,7 @@ dart run tool/generate_currencies.dart
 Two packages live inside `fiber_app`, each with its own pubspec:
 
 - `lints/`, [fiber_app_lints](../lints/README.md), the analyzer plugin. It is pure Dart because the analysis server compiles a plugin with `dart compile`, which refuses Flutter and any package with build hooks; `fiber_app` depends on it, never the other way round. Its [internals](../lints/doc/internals.md) say more.
-- `devtools/`, [fiber_provider_devtools](../devtools/README.md), the Flutter web app of the provider tab of DevTools. It is built into `extension/devtools/`, which `fiber_app` ships.
+- `devtools/`, [fiber_provider_devtools](../devtools/README.md), the Flutter web app of the provider tab of DevTools. It is built into `extension/devtools/`, which `fiber_app` ships, and its [internals](../devtools/doc/internals.md) say how.
 
 ## The tests
 
