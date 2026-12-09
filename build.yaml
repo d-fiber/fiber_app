@@ -6,6 +6,13 @@ builders:
     auto_apply: dependents
     build_to: source
     runs_before: ["fiber_app|views"]
+  env:
+    import: "package:fiber_env/builder.dart"
+    builder_factories: ["envBuilder"]
+    build_extensions: {"^lib/src/features/{{}}.dart": ["lib/gen/env/{{}}.g.dart"], "^lib/src/{{}}.dart": ["lib/gen/env/{{}}.g.dart"], "^lib/{{}}.dart": ["lib/gen/env/{{}}.g.dart"], "^test/src/features/{{}}.dart": ["test/gen/env/{{}}.g.dart"], "^test/src/{{}}.dart": ["test/gen/env/{{}}.g.dart"], "^test/{{}}.dart": ["test/gen/env/{{}}.g.dart"]}
+    auto_apply: dependents
+    build_to: source
+    runs_before: ["fiber_app|views"]
   views:
     import: "package:fiber_app/builder.dart"
     builder_factories: ["viewCollector"]
@@ -29,4 +36,6 @@ targets:
   $default:
     builders:
       fiber_log:log:
+        enabled: false
+      fiber_env:env:
         enabled: false

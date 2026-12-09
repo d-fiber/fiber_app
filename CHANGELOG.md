@@ -17,6 +17,7 @@
 * Exports the analytics of the screens of `fiber_analytika_app`: `AnalytikaApp`, `Tracked`, `TrackedForm`, `TrackedTabs` and the values they take.
 * Exports `NetworkImageView`, `CachedImageProvider` and `NetworkImageCache` of `fiber_network_media_app`, for the images of URLs kept on the device with their blurhash.
 * Exports `fiber_observable` and `fiber_parity`.
+* Exports `@Env` and `@EnvKey` of `fiber_env`, and declares the builder `fiber_app|env`, which writes the values of the `.env` file of each `@Env` class of an app as typed constants in `lib/gen/env/`.
 * Adds `package:fiber_app/testing.dart`: `flutter_test`, `tester.pumpFiberApp`, `startNetworkImageCacheForTest`, and the test kit of provider, `notifierTest`, `expectRebuilds`, `expectNoUselessNotifies`, `expectRebuildProfile`, `expectBudget`, `notifierModelTest` and `monkeyTest`.
 * Adds `package:fiber_app/lints.yaml`, which turns on the lint rules of the repository and the `fiber_app_lints` plugin, and `dart run fiber_app:fix`, which applies their quick fixes.
 * Adds `dart run fiber_app:build` and `dart run fiber_app:watch`, which write every generated file of the app, those of `fiber_services` included.

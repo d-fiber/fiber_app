@@ -6,7 +6,7 @@ For the people who change this package: where each part lives, what checks the l
 
 | Library | What it holds |
 | --- | --- |
-| `lib/fiber_app.dart` | Everything an app sees: the part of Flutter chosen in `lib/src/flutter/flutter_surface.dart`, `runApp`, `FiberApp`, provider, navigator, the typed assets, format, money and measure, and the packages it re-exports (`fiber_analytika_app`, `fiber_network_media_app`, `fiber_observable`, `fiber_parity`, and of `fiber_log` the annotations of the log messages, `LogGroups` and `LogGroupWriter`). |
+| `lib/fiber_app.dart` | Everything an app sees: the part of Flutter chosen in `lib/src/flutter/flutter_surface.dart`, `runApp`, `FiberApp`, provider, navigator, the typed assets, format, money and measure, and the packages it re-exports (`fiber_analytika_app`, `fiber_network_media_app`, `fiber_observable`, `fiber_parity`, the annotations `Env` and `EnvKey` of `fiber_env`, and of `fiber_log` the annotations of the log messages, `LogGroups` and `LogGroupWriter`). |
 | `lib/testing.dart` | `flutter_test`, `pumpFiberApp`, the test kit of provider and `startNetworkImageCacheForTest`. |
 | `lib/builder.dart` | The builders of the routes, named by `build.yaml`. An app never imports it. |
 | `lib/lints.yaml` | Includes the `analysis_options.yaml` at the root of the repository and declares the plugin `fiber_app_lints` by path, `../lints`. |
@@ -45,7 +45,7 @@ lib/src/
 - `fiber_app|views` reads each library under `lib/src/features` (its `root` option) and writes the `@NavigatorView` classes it finds to a `.view.json` file in the build cache.
 - `fiber_app|routes` reads every `.view.json` and writes `lib/gen/app_routes.g.dart`.
 
-Their code lives in `lib/src/tooling/navigator`. `bin/build.dart` and `bin/watch.dart` run `build_runner` in the package, so an app builds the builders of `fiber_app` and `fiber_services` with one command.
+Their code lives in `lib/src/tooling/navigator`. `build.yaml` also declares `fiber_app|log` and `fiber_app|env`, the builders of `fiber_log` and `fiber_env`, so that an app gets the parts of its `@LogMessages` groups and `@Env` classes without depending on those packages; both run before `views`. `bin/build.dart` and `bin/watch.dart` run `build_runner` in the package, so an app builds the builders of `fiber_app` and `fiber_services` with one command.
 
 The other files of `bin/` are thin: each one runs a command of `lib/src/tooling/assets` or `lib/src/tooling/strings`, or, for `fix`, the quick fixes of `fiber_lint_foundation` and `fiber_app_lints`. The reading of the assets and the strings lives in `fiber_app_lints` (`package:fiber_app_lints/assets.dart` and `strings.dart`), so the commands and the lint rules always agree.
 

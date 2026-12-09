@@ -147,6 +147,19 @@ void main() {
     expect(logExports, [expected]);
   });
 
+  test('of env, the library exports the annotations of the @Env classes', () {
+    // Arrange
+    const env = Env(path: '.env');
+
+    // Act
+    const key = EnvKey('API_URL', defaultValue: 'http://localhost');
+
+    // Assert
+    expect(env.path, '.env');
+    expect(key.name, 'API_URL');
+    expect(key.defaultValue, 'http://localhost');
+  });
+
   test('of analytika, the library exports only the app package', () {
     // Arrange
     final library = File('lib/fiber_app.dart').readAsStringSync();

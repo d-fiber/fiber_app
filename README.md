@@ -245,6 +245,10 @@ final class CartProvider extends ProviderNotifier<CartState> {
 
 The part of `lib/src/features/cart/cart_provider.dart` is `lib/gen/log/cart/cart_provider.g.dart`: the tree of `lib/src/features/`, without `src/features/`. The getter is protected, and `fiber_app.dart` exports of the logs only `LogGroups`, the type of `log`, `LogGroupWriter`, which the generated code extends, and the annotations of the messages: an app cannot build a `LogWriter` of its own. A view with something worth a log entry calls a method of its provider. Reading, exporting and clearing the logs belong to your services package, which gets them from `fiber_services`: the `services_only_import` lint rule reports an app that imports a library of the logs, of the services or of the analytics. Each entry names the screen it came from, since `runApp` adds the observer of the logs to every `AppRouter`.
 
+## Reading a .env file
+
+An `@Env` class reads the configuration of the app, such as the URL of its server, from a `.env` file at build time, and `fiber build` writes each value as a typed constant: `static const String apiUrl = _$Configuration.apiUrl;`. The values end up in the app in clear, so keep secrets out of it. See [env](../../packages/core/env/README.md).
+
 ## Recording the analytics
 
 Once `runApp` started `AnalytikaApp`, it records the taps, the rage taps, the scrolls, the focus of the text fields, the screens and the sections people see, with no code in your views. `Tracked`, `TrackedForm` and `TrackedTabs` give stable names to what your funnels count:

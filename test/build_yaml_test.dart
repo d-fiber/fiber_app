@@ -45,7 +45,7 @@ void main() {
     final own = _builders('build.yaml');
 
     // Assert
-    expect(own.keys, unorderedEquals(['log', 'views', 'routes']));
+    expect(own.keys, unorderedEquals(['log', 'env', 'views', 'routes']));
     for (final name in ['views', 'routes']) {
       final builder = own[name] as YamlMap;
       final factories = builder['builder_factories'] as YamlList;
@@ -110,5 +110,34 @@ void main() {
 
     // Assert
     expect(log['enabled'], isFalse);
+  });
+
+  test('the env classes reuse the builder of fiber_env', () {
+    // Arrange
+    final source = _builders('../../packages/core/env/build.yaml');
+
+    // Act
+    final own = _builders('build.yaml')['env'] as YamlMap;
+
+    // Assert
+    final theirs = source['env'] as YamlMap;
+    expect(own['import'], theirs['import']);
+    expect(own['builder_factories'], theirs['builder_factories']);
+    expect(own['build_extensions'], theirs['build_extensions']);
+    expect(own['build_to'], theirs['build_to']);
+    expect(own['auto_apply'], 'dependents');
+    expect(own['runs_before'], ['fiber_app|views']);
+  });
+
+  test('the builder of fiber_env leaves this package alone', () {
+    // Arrange
+    final targets = _yaml('build.yaml')['targets'] as YamlMap;
+
+    // Act
+    final builders = (targets[r'$default'] as YamlMap)['builders'] as YamlMap;
+    final env = builders['fiber_env:env'] as YamlMap;
+
+    // Assert
+    expect(env['enabled'], isFalse);
   });
 }
