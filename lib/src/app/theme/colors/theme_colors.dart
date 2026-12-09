@@ -28,110 +28,110 @@
 // in legal action.
 
 import 'package:fiber_app/src/app/theme/colors/theme_color.dart';
+import 'package:fiber_app/src/app/theme/theme_screen.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 
 /// The colors of a theme, in eight families, each read by its role rather
 /// than by its value: `context.theme.colors.text.primary`, not "dark grey".
 ///
-/// Three families are required, since no default could match a brand:
-/// [action], [background] and [text], and each of them only asks for its
-/// `primary` color. The five others have defaults that suit any palette,
-/// and [navigation] follows the raised background unless it is given.
+/// Three colors are required, since no default could match a brand: the
+/// `primary` of [action], of [background] and of [text]. Every other color
+/// has a default, in the light and the dark mode, and is given only to
+/// change it.
 ///
-/// An app writes its colors once, in `lib/src/common/theme/colors.dart`,
-/// and gives them to its `FiberTheme`:
+/// An app writes its colors in `lib/src/common/theme/colors.dart`. Its
+/// constructor takes the [ThemeScreen] the theme shows and hands it on,
+/// and the theme names it, `colors: AppColors.new`, to build the colors of
+/// each mode. A color of the app's own is a getter that gives a
+/// [ThemeColor] to [resolve], and is read like the others, in the mode on
+/// screen:
 ///
 /// ```dart
 /// final class AppColors extends ThemeColors {
-///   const AppColors()
+///   const AppColors(super.screen)
 ///     : super(
-///         action: const ActionColors(
-///           primary: ThemeColor(light: Color(0xFF4F46E5), dark: Color(0xFF818CF8)),
-///         ),
-///         background: const BackgroundColors(
-///           primary: ThemeColor(light: Color(0xFFF8FAFC), dark: Color(0xFF0B1120)),
-///         ),
-///         text: const TextColors(
-///           primary: ThemeColor(light: Color(0xFF0F172A), dark: Color(0xFFF1F5F9)),
-///         ),
+///         action: const ActionColors(primary: ThemeColor(light: Color(0xFF4F46E5), dark: Color(0xFF818CF8))),
+///         background: const BackgroundColors(primary: ThemeColor(light: Color(0xFFF8FAFC), dark: Color(0xFF0B1120))),
+///         text: const TextColors(primary: ThemeColor(light: Color(0xFF0F172A), dark: Color(0xFFF1F5F9))),
 ///       );
+///
+///   Color get brand => resolve(const ThemeColor(light: Color(0xFF7C3AED), dark: Color(0xFFA78BFA)));
 /// }
-/// ```
 ///
-/// A screen reads them with `context.theme.colors`, in the mode on screen:
-///
-/// ```dart
 /// Text('Saved', style: TextStyle(color: context.theme.colors.feedback.success));
+/// Icon(Icons.star, color: context.theme.colors.brand);
 /// ```
 base class ThemeColors {
+  final ThemeScreen _screen;
+  final ActionColors _action;
+  final BackgroundColors _background;
+  final TextColors _text;
+  final FeedbackColors _feedback;
+  final OutlineColors _outline;
+  final ShadowColors _shadow;
+  final SurfaceColors _surface;
+  final NavigationColors _navigation;
+
+  /// The colors of a theme on the screen it shows: [action], [background]
+  /// and [text] are required, the others have defaults.
+  const ThemeColors(
+    this._screen, {
+    required this._action,
+    required this._background,
+    required this._text,
+    this._feedback = const FeedbackColors(),
+    this._outline = const OutlineColors(),
+    this._shadow = const ShadowColors(),
+    this._surface = const SurfaceColors(),
+    this._navigation = const NavigationColors(),
+  });
+
   /// The colors of what the user acts on: a button, a link.
-  final ActionColors action;
+  ActionColors get action => _action._at(_screen.darkness);
 
   /// The colors behind the screens and their sections.
-  final BackgroundColors background;
+  BackgroundColors get background => _background._at(_screen.darkness);
 
   /// The colors of the texts.
-  final TextColors text;
+  TextColors get text => _text._at(_screen.darkness);
 
   /// The colors of the states: an error, a success, a warning, a piece of
   /// information.
-  final FeedbackColors feedback;
+  FeedbackColors get feedback => _feedback._at(_screen.darkness);
 
   /// The colors of the borders and the lines between two items.
-  final OutlineColors outline;
+  OutlineColors get outline => _outline._at(_screen.darkness);
 
   /// The colors of the shadows.
-  final ShadowColors shadow;
+  ShadowColors get shadow => _shadow._at(_screen.darkness);
 
   /// The colors of the cards and of the filled controls.
-  final SurfaceColors surface;
+  SurfaceColors get surface => _surface._at(_screen.darkness);
 
-  final NavigationColors? _navigation;
+  /// The colors of the top bar and of the bottom bar.
+  NavigationColors get navigation => _navigation._at(_screen.darkness);
 
-  /// The colors of a theme: [action], [background] and [text] are
-  /// required, the others have defaults.
-  const ThemeColors({
-    required this.action,
-    required this.background,
-    required this.text,
-    this.feedback = const FeedbackColors(),
-    this.outline = const OutlineColors(),
-    this.shadow = const ShadowColors(),
-    this.surface = const SurfaceColors(),
-    this._navigation,
-  });
-
-  /// The colors of the top bar and the bottom bar: the raised background,
-  /// [BackgroundColors.secondary], unless given.
-  NavigationColors get navigation =>
-      _navigation ??
-      NavigationColors._(
-        topBar: background._secondary,
-        bottomBar: background._secondary,
-        darkness: background._darkness,
-      );
-
-  /// These colors as shown when the app is [darkness] of the way from the
-  /// light mode, 0, to the dark mode, 1.
+  /// The color of the brand, in both modes, from which the theme fades the
+  /// colors of a pressed, hovered or focused control.
   @internal
-  ThemeColors resolve(double darkness) => ThemeColors(
-    action: action._at(darkness),
-    background: background._at(darkness),
-    text: text._at(darkness),
-    feedback: feedback._at(darkness),
-    outline: outline._at(darkness),
-    shadow: shadow._at(darkness),
-    surface: surface._at(darkness),
-    navigation: _navigation?._at(darkness),
-  );
+  ThemeColor get brand => _action._primary;
+
+  /// [color] in the mode on screen, for a color the app adds:
+  ///
+  /// ```dart
+  /// Color get brand => resolve(const ThemeColor(light: Color(0xFF7C3AED), dark: Color(0xFFA78BFA)));
+  /// ```
+  @protected
+  Color resolve(ThemeColor color) => _screen.resolve(color);
 }
 
 /// The colors of what the user acts on: a filled button, a link, a selected
 /// item.
 ///
 /// [primary] is required: it is the color of the brand. The others have
-/// defaults: [onPrimary] is white, [link] is [primary].
+/// defaults: [onPrimary] is white and [link] a blue, `0xFF1680D1`, in both
+/// modes.
 ///
 /// ```dart
 /// const ActionColors(
@@ -142,12 +142,15 @@ base class ThemeColors {
 final class ActionColors {
   final ThemeColor _primary;
   final ThemeColor _onPrimary;
-  final ThemeColor? _link;
+  final ThemeColor _link;
   final double _darkness;
 
   /// The colors of the actions, from the color of the brand.
-  const ActionColors({required this._primary, this._onPrimary = const ThemeColor.both(Color(0xFFFFFFFF)), this._link})
-    : _darkness = 0;
+  const ActionColors({
+    required this._primary,
+    this._onPrimary = const ThemeColor.both(Color(0xFFFFFFFF)),
+    this._link = const ThemeColor.both(Color(0xFF1680D1)),
+  }) : _darkness = 0;
 
   const ActionColors._({
     required this._primary,
@@ -165,15 +168,11 @@ final class ActionColors {
   Color get onPrimary => _onPrimary.resolve(_darkness);
 
   /// The color of a text the user taps, such as a link.
-  Color get link => (_link ?? _primary).resolve(_darkness);
+  Color get link => _link.resolve(_darkness);
 
-  /// [primary] at half its opacity, behind a pressed or a selected item.
-  Color get highlight => _primary.withOpacity(0.5).resolve(_darkness);
-
-  /// The color of the brand, in both modes, from which the theme fades the
-  /// colors of a pressed, hovered or focused control.
-  @internal
-  ThemeColor get brand => _primary;
+  /// [primary] at an alpha of 125 out of 255, behind a pressed or a
+  /// selected item. It always follows [primary].
+  Color get highlight => primary.withAlpha(125);
 
   ActionColors _at(double darkness) =>
       ActionColors._(primary: _primary, onPrimary: _onPrimary, link: _link, darkness: darkness);
@@ -182,8 +181,8 @@ final class ActionColors {
 /// The colors behind the screens and their sections.
 ///
 /// [primary] is required. [secondary], the color of a section raised above
-/// it, is white in the light mode and a dark grey in the dark mode unless
-/// given.
+/// it, is `0xFFFCFAFC` in the light mode and `0xFF252525` in the dark mode
+/// unless given.
 ///
 /// ```dart
 /// const BackgroundColors(
@@ -198,7 +197,7 @@ final class BackgroundColors {
   /// The colors of the backgrounds, from the one behind every screen.
   const BackgroundColors({
     required this._primary,
-    this._secondary = const ThemeColor(light: Color(0xFFFFFFFF), dark: Color(0xFF1C1C1E)),
+    this._secondary = const ThemeColor(light: Color(0xFFFCFAFC), dark: Color(0xFF252525)),
   }) : _darkness = 0;
 
   const BackgroundColors._({required this._primary, required this._secondary, required this._darkness});
@@ -217,8 +216,9 @@ final class BackgroundColors {
 /// The colors of the texts.
 ///
 /// [primary] is required: `FiberApp` writes every text in it unless told
-/// otherwise. The others are [primary], softer: [secondary] at 60%,
-/// [placeholder] at 45% and [tertiary] at 30%, unless given.
+/// otherwise. The others are greys made for both modes unless given:
+/// [secondary] `0xFF797979` and `0xB3F1F2F4`, [tertiary] `0xFFCDCCCE` and
+/// `0xFF5A5960`, [placeholder] `0xFF8B8B90` and `0xFF7D7D80`.
 ///
 /// ```dart
 /// const TextColors(
@@ -227,13 +227,18 @@ final class BackgroundColors {
 /// ```
 final class TextColors {
   final ThemeColor _primary;
-  final ThemeColor? _secondary;
-  final ThemeColor? _tertiary;
-  final ThemeColor? _placeholder;
+  final ThemeColor _secondary;
+  final ThemeColor _tertiary;
+  final ThemeColor _placeholder;
   final double _darkness;
 
   /// The colors of the texts, from the main one.
-  const TextColors({required this._primary, this._secondary, this._tertiary, this._placeholder}) : _darkness = 0;
+  const TextColors({
+    required this._primary,
+    this._secondary = const ThemeColor(light: Color(0xFF797979), dark: Color(0xB3F1F2F4)),
+    this._tertiary = const ThemeColor(light: Color(0xFFCDCCCE), dark: Color(0xFF5A5960)),
+    this._placeholder = const ThemeColor(light: Color(0xFF8B8B90), dark: Color(0xFF7D7D80)),
+  }) : _darkness = 0;
 
   const TextColors._({
     required this._primary,
@@ -247,13 +252,13 @@ final class TextColors {
   Color get primary => _primary.resolve(_darkness);
 
   /// The color of a text that goes with a main one, such as a subtitle.
-  Color get secondary => (_secondary ?? _primary.withOpacity(0.6)).resolve(_darkness);
+  Color get secondary => _secondary.resolve(_darkness);
 
   /// The color of the least important texts, such as a disabled label.
-  Color get tertiary => (_tertiary ?? _primary.withOpacity(0.3)).resolve(_darkness);
+  Color get tertiary => _tertiary.resolve(_darkness);
 
   /// The color of the hint of an empty field.
-  Color get placeholder => (_placeholder ?? _primary.withOpacity(0.45)).resolve(_darkness);
+  Color get placeholder => _placeholder.resolve(_darkness);
 
   TextColors _at(double darkness) => TextColors._(
     primary: _primary,
@@ -407,15 +412,12 @@ final class SurfaceColors {
       SurfaceColors._(section: _section, fill: _fill, inactive: _inactive, darkness: darkness);
 }
 
-/// The colors of the top bar and of the bottom bar.
-///
-/// Both are required when it is given; left out of [ThemeColors], both
-/// follow [BackgroundColors.secondary].
+/// The colors of the top bar and of the bottom bar, `0xFFFCFAFC` in the
+/// light mode and `0xFF252525` in the dark mode unless given.
 ///
 /// ```dart
 /// const NavigationColors(
 ///   topBar: ThemeColor(light: Color(0xFFFFFFFF), dark: Color(0xFF111827)),
-///   bottomBar: ThemeColor(light: Color(0xFFFFFFFF), dark: Color(0xFF111827)),
 /// );
 /// ```
 final class NavigationColors {
@@ -423,8 +425,11 @@ final class NavigationColors {
   final ThemeColor _bottomBar;
   final double _darkness;
 
-  /// The colors of the bars.
-  const NavigationColors({required this._topBar, required this._bottomBar}) : _darkness = 0;
+  /// The colors of the bars, each with its default.
+  const NavigationColors({
+    this._topBar = const ThemeColor(light: Color(0xFFFCFAFC), dark: Color(0xFF252525)),
+    this._bottomBar = const ThemeColor(light: Color(0xFFFCFAFC), dark: Color(0xFF252525)),
+  }) : _darkness = 0;
 
   const NavigationColors._({required this._topBar, required this._bottomBar, required this._darkness});
 

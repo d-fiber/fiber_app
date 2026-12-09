@@ -27,89 +27,24 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/app/platform/fiber_platform_family.dart';
-import 'package:fiber_app/src/app/platform/fiber_platform_scope.dart';
-import 'package:fiber_app/src/app/theme/fiber_theme.dart';
+import 'package:fiber_app/src/app/theme/fiber_app_theme.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
-/// Hands the theme `FiberApp` shows to the widgets below it.
+/// Hands the theme `FiberApp` shows to the widgets below it, which read it
+/// with the `FiberTheme.of` of their theme library.
 @internal
 final class FiberThemeScope extends InheritedWidget {
   /// The theme, in the mode and on the system on screen.
-  final FiberTheme theme;
+  final FiberAppTheme theme;
 
   /// Makes [theme] the one of [child] and the widgets below it.
   const FiberThemeScope({super.key, required this.theme, required super.child});
 
-  /// The theme above [context], or the standard theme of the family the app
-  /// runs in, in the light mode, outside a `FiberApp`.
-  static FiberTheme of(BuildContext context) =>
-      context.dependOnInheritedWidgetOfExactType<FiberThemeScope>()?.theme ??
-      FiberTheme.standardOf(FiberPlatformFamily.current).resolve(darkness: 0, platform: FiberPlatformScope.of(context));
+  /// The theme above [context], or null outside a `FiberApp`.
+  static FiberAppTheme? maybeOf(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<FiberThemeScope>()?.theme;
 
   @override
   bool updateShouldNotify(FiberThemeScope oldWidget) => !identical(theme, oldWidget.theme);
-}
-
-/// The theme of the app, read from any widget below `FiberApp`.
-extension FiberThemeContextExtension on BuildContext {
-  /// The theme `FiberApp` shows, in the mode on screen and for the system
-  /// the app runs on: its colors are the light or the dark ones, its fonts
-  /// and its sizes the ones of the system, such as iOS or Windows, within
-  /// the family of the theme.
-  ///
-  /// The widget that reads it is built again when the mode changes, frame
-  /// by frame while the colors move from one mode to the other.
-  ///
-  /// ```dart
-  /// Text(S.home.title, style: context.theme.fonts.title1);
-  /// ColoredBox(color: context.theme.colors.surface.section, child: card);
-  /// SizedBox(height: context.theme.spacing.medium);
-  /// ```
-  FiberTheme get theme => FiberThemeScope.of(this);
-
-  /// [theme] in a mobile app, with the styles of text of its family, such
-  /// as `body2`:
-  ///
-  /// ```dart
-  /// Text(task.note, style: context.mobileTheme.fonts.body2);
-  /// ```
-  ///
-  /// It throws in an app whose theme is not a `MobileTheme`.
-  MobileTheme get mobileTheme => switch (theme) {
-    final MobileTheme theme => theme,
-    final FiberTheme other => throw _otherFamily(theme: other, asked: FiberPlatformFamily.mobile),
-  };
-
-  /// [theme] in a desktop app, with the styles of text of its family, such
-  /// as `subtitle1` and `title1Strong`:
-  ///
-  /// ```dart
-  /// Text(S.settings.title, style: context.desktopTheme.fonts.title1Strong);
-  /// ```
-  ///
-  /// It throws in an app whose theme is not a `DesktopTheme`.
-  DesktopTheme get desktopTheme => switch (theme) {
-    final DesktopTheme theme => theme,
-    final FiberTheme other => throw _otherFamily(theme: other, asked: FiberPlatformFamily.desktop),
-  };
-
-  /// [theme] in a web app, with the styles of text of its family, such as
-  /// `subtitle1` and `body1Stronger`:
-  ///
-  /// ```dart
-  /// Text(S.home.title, style: context.webTheme.fonts.subtitle1);
-  /// ```
-  ///
-  /// It throws in an app whose theme is not a `WebTheme`.
-  WebTheme get webTheme => switch (theme) {
-    final WebTheme theme => theme,
-    final FiberTheme other => throw _otherFamily(theme: other, asked: FiberPlatformFamily.web),
-  };
-
-  static FlutterError _otherFamily({required FiberTheme theme, required FiberPlatformFamily asked}) => FlutterError(
-    'The theme of this app is made for ${theme.family.name}, not ${asked.name}: '
-    'read context.${theme.family.name}Theme.',
-  );
 }

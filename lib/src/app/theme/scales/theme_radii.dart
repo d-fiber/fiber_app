@@ -36,12 +36,17 @@
 /// BorderRadius.circular(context.theme.radii.medium);
 /// ```
 ///
-/// An app gives its own in `lib/src/common/theme/radii.dart`:
+/// An app gives its own in `lib/src/common/theme/radii.dart`, and adds
+/// those it needs as getters, read like the others:
 ///
 /// ```dart
 /// final class AppRadii extends ThemeRadii {
 ///   const AppRadii() : super(medium: 12);
+///
+///   double get avatar => 20;
 /// }
+///
+/// context.theme.radii.avatar;
 /// ```
 base class ThemeRadii {
   /// The corners of a small element, such as a badge or a check box, 4

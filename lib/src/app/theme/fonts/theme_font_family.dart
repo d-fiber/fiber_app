@@ -38,8 +38,8 @@ import 'package:meta/meta.dart';
 /// system with no error:
 ///
 /// ```dart
-/// MobileFonts(family: FontFamily.inter);
-/// MobileFonts(family: Assets.fonts.poppins);
+/// ThemeFonts(family: FontFamily.inter);
+/// ThemeFonts(family: Assets.fonts.poppins);
 /// ```
 // ignore: one_member_abstracts, implemented by FontFamily and the fonts of the assets
 abstract interface class ThemeFontFamily {

@@ -28,103 +28,144 @@
 // in legal action.
 
 import 'package:fiber_app/fiber_app.dart';
+import 'package:fiber_app/theme/mobile.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 const ThemeColor _brand = ThemeColor(light: Color(0xFF4F46E5), dark: Color(0xFF818CF8));
 const ThemeColor _page = ThemeColor(light: Color(0xFFF8FAFC), dark: Color(0xFF0B1120));
 const ThemeColor _ink = ThemeColor(light: Color(0xFF0F172A), dark: Color(0xFFF1F5F9));
+const ThemeColor _accent = ThemeColor(light: Color(0xFF7C3AED), dark: Color(0xFFA78BFA));
 
-const ThemeColors _colors = ThemeColors(
-  action: ActionColors(primary: _brand),
-  background: BackgroundColors(primary: _page),
-  text: TextColors(primary: _ink),
-);
+const ThemeScreen _light = ThemeScreen(darkness: 0, platform: FiberPlatform.ios);
+const ThemeScreen _dark = ThemeScreen(darkness: 1, platform: FiberPlatform.ios);
+
+final class _Colors extends ThemeColors {
+  const _Colors(super.screen)
+    : super(
+        action: const ActionColors(primary: _brand),
+        background: const BackgroundColors(primary: _page),
+        text: const TextColors(primary: _ink),
+      );
+
+  Color get accent => resolve(_accent);
+}
+
+/// Each default color of [light] and [dark] as `light/dark`, in the order
+/// the families list them.
+List<String> _pairs({required ThemeColors light, required ThemeColors dark}) {
+  List<Color> all(ThemeColors colors) => <Color>[
+    colors.action.onPrimary,
+    colors.action.link,
+    colors.background.secondary,
+    colors.text.secondary,
+    colors.text.tertiary,
+    colors.text.placeholder,
+    colors.feedback.error,
+    colors.feedback.success,
+    colors.feedback.warning,
+    colors.feedback.info,
+    colors.outline.border,
+    colors.outline.separator,
+    colors.shadow.primary,
+    colors.shadow.secondary,
+    colors.surface.section,
+    colors.surface.fill,
+    colors.surface.inactive,
+    colors.navigation.topBar,
+    colors.navigation.bottomBar,
+  ];
+  final lights = all(light);
+  final darks = all(dark);
+  return <String>[
+    for (var index = 0; index < lights.length; index++)
+      '${lights[index].toARGB32().toRadixString(16)}/${darks[index].toARGB32().toRadixString(16)}',
+  ];
+}
 
 void main() {
-  test('reads the required colors in the light mode before any resolution', () {
+  test('reads the required colors in the mode of the screen', () {
     // Act
-    final primary = _colors.action.primary;
-
-    // Assert
-    expect(primary, _brand.light);
-    expect(_colors.background.primary, _page.light);
-    expect(_colors.text.primary, _ink.light);
-  });
-
-  test('resolves every family in the dark mode', () {
-    // Act
-    final dark = _colors.resolve(1);
+    const dark = _Colors(_dark);
 
     // Assert
     expect(dark.action.primary, _brand.dark);
     expect(dark.background.primary, _page.dark);
     expect(dark.text.primary, _ink.dark);
-    expect(dark.feedback.info, const Color(0xFF5AC8FA));
-    expect(dark.surface.section, const Color(0xFF1C1C1E));
   });
 
-  test('derives the softer texts from the main text color', () {
+  test('gives every other color its default in both modes', () {
     // Act
-    final dark = _colors.resolve(1).text;
+    final pairs = _pairs(light: const _Colors(_light), dark: const _Colors(_dark));
 
     // Assert
-    expect(dark.secondary, _ink.withOpacity(0.6).dark);
-    expect(dark.placeholder, _ink.withOpacity(0.45).dark);
-    expect(dark.tertiary, _ink.withOpacity(0.3).dark);
+    expect(pairs, <String>[
+      'ffffffff/ffffffff',
+      'ff1680d1/ff1680d1',
+      'fffcfafc/ff252525',
+      'ff797979/b3f1f2f4',
+      'ffcdccce/ff5a5960',
+      'ff8b8b90/ff7d7d80',
+      'ffe34f45/ffe34f45',
+      'ff34c175/ff34c175',
+      'fffd7f2b/fffd7f2b',
+      'ff007aff/ff5ac8fa',
+      'ffdcdede/ff333333',
+      '6696969c/ff2b303b',
+      '32000000/32000000',
+      '1a000000/0',
+      'ffffffff/ff1c1c1e',
+      '1e767680/3d767680',
+      'ffbbbcc1/ffbbbcc1',
+      'fffcfafc/ff252525',
+      'fffcfafc/ff252525',
+    ]);
   });
 
-  test('keeps a softer text that is given', () {
+  test('derives the highlight from the color of the brand', () {
+    // Act
+    final highlight = const _Colors(_dark).action.highlight;
+
+    // Assert
+    expect(highlight, _brand.dark.withAlpha(125));
+  });
+
+  test('keeps a color that is given', () {
     // Arrange
-    const colors = TextColors(primary: _ink, secondary: ThemeColor.both(Color(0xFF64748B)));
+    const text = TextColors(primary: _ink, secondary: ThemeColor.both(Color(0xFF64748B)));
+    const bars = NavigationColors(topBar: ThemeColor.both(Color(0xFF123456)));
+    const colors = ThemeColors(
+      _dark,
+      action: ActionColors(primary: _brand),
+      background: BackgroundColors(primary: _page),
+      text: text,
+      navigation: bars,
+    );
 
     // Act
-    final secondary = colors.secondary;
+    final secondary = colors.text.secondary;
 
     // Assert
     expect(secondary, const Color(0xFF64748B));
+    expect(colors.navigation.topBar, const Color(0xFF123456));
+    expect(colors.navigation.bottomBar, const Color(0xFF252525));
   });
 
-  test('derives the link and the highlight from the color of the brand', () {
+  test('reads a color the app adds in the mode of the screen', () {
     // Act
-    final action = _colors.resolve(1).action;
+    final accents = <Color>[const _Colors(_light).accent, const _Colors(_dark).accent];
 
     // Assert
-    expect(action.link, _brand.dark);
-    expect(action.highlight, _brand.withOpacity(0.5).dark);
-    expect(action.onPrimary, const Color(0xFFFFFFFF));
+    expect(accents, <Color>[_accent.light, _accent.dark]);
   });
 
-  test('gives the bars the raised background unless given', () {
+  test('gives a color between the two modes while the mode changes', () {
     // Arrange
-    const raised = ThemeColor(light: Color(0xFFFFFFFF), dark: Color(0xFF111827));
-    const colors = ThemeColors(
-      action: ActionColors(primary: _brand),
-      background: BackgroundColors(primary: _page, secondary: raised),
-      text: TextColors(primary: _ink),
-    );
+    const middle = ThemeScreen(darkness: 0.5, platform: FiberPlatform.android);
 
     // Act
-    final navigation = colors.resolve(1).navigation;
+    final accent = const _Colors(middle).accent;
 
     // Assert
-    expect(navigation.topBar, raised.dark);
-    expect(navigation.bottomBar, raised.dark);
-  });
-
-  test('keeps the bars that are given', () {
-    // Arrange
-    const bar = ThemeColor.both(Color(0xFF123456));
-    const colors = ThemeColors(
-      action: ActionColors(primary: _brand),
-      background: BackgroundColors(primary: _page),
-      text: TextColors(primary: _ink),
-      navigation: NavigationColors(topBar: bar, bottomBar: bar),
-    );
-
-    // Act
-    final navigation = colors.resolve(1).navigation;
-
-    // Assert
-    expect(navigation.topBar, const Color(0xFF123456));
+    expect(accent, Color.lerp(_accent.light, _accent.dark, 0.5));
   });
 }

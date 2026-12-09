@@ -29,7 +29,8 @@
 
 import 'package:fiber_analytika_app/analytika_app.dart';
 import 'package:fiber_app/src/app/platform/fiber_platform_family.dart';
-import 'package:fiber_app/src/app/theme/fiber_theme.dart';
+import 'package:fiber_app/src/app/theme/fiber_app_theme.dart';
+import 'package:fiber_app/src/app/theme/standard_theme.dart';
 import 'package:fiber_app/src/app/theme/widgets/fiber_theme_host.dart';
 import 'package:fiber_app/src/app/widgets_app/fiber_localization.dart';
 import 'package:fiber_app/src/app/widgets_app/fiber_widgets_app.dart';
@@ -88,7 +89,8 @@ import 'package:flutter/widgets.dart';
 /// and main text color for every text. It follows the light or dark mode
 /// of the system by itself, with an animation when the system switches,
 /// and gives the fonts and the sizes of the system the app runs on, within
-/// the family of the theme. A widget reads it with `context.theme`.
+/// the family of the theme. A widget reads it with `context.theme`, the
+/// getter the `theme.dart` of the app declares.
 ///
 /// `FiberWidgetsApp` brings no design of Material. Material widgets, such
 /// as `AppBar` or `TextField`, need the texts of Material: give them with
@@ -137,7 +139,7 @@ final class FiberApp extends StatelessWidget {
   /// The look of the app, such as the `AppTheme` of
   /// `lib/src/common/theme/theme.dart`, or the standard theme of the family
   /// the app runs in when none is given.
-  final FiberTheme? theme;
+  final FiberAppTheme? theme;
 
   /// The app whose pages come from [router], named by [title].
   const FiberApp({
@@ -156,7 +158,7 @@ final class FiberApp extends StatelessWidget {
 
   /// The pages in [theme], wrapped by [builder].
   Widget _themed(BuildContext context, Widget? child) => FiberThemeHost(
-    theme: theme ?? FiberTheme.standardOf(FiberPlatformFamily.current),
+    theme: theme ?? standardThemeOf(FiberPlatformFamily.current),
     child: Builder(builder: (context) => builder?.call(context, child) ?? child ?? const SizedBox.shrink()),
   );
 }

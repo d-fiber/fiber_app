@@ -27,36 +27,103 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/fiber_app.dart';
+import 'package:fiber_app/theme/mobile.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+final class _Durations extends ThemeDurations {
+  const _Durations() : super(d250: const Duration(milliseconds: 220));
+
+  Duration get splash => const Duration(milliseconds: 1200);
+}
+
+final class _Spacing extends ThemeSpacing {
+  const _Spacing() : super(pagePadding: 20);
+
+  double get gutter => 12;
+}
+
+final class _Radii extends ThemeRadii {
+  const _Radii() : super(medium: 12);
+
+  double get avatar => 20;
+}
+
 void main() {
-  test('the space around a screen is the medium one unless given', () {
+  test('names each duration after its length, with the change of mode at 300 milliseconds', () {
     // Act
-    const spacing = ThemeSpacing(medium: 20);
+    const durations = ThemeDurations();
 
     // Assert
-    expect(spacing.page, 20);
-    expect(const ThemeSpacing(page: 12).page, 12);
-    expect(const ThemeSpacing().small, 8);
+    expect(
+      [
+        for (final duration in <Duration>[
+          durations.d50,
+          durations.d100,
+          durations.d200,
+          durations.d250,
+          durations.d300,
+          durations.d500,
+          durations.d1000,
+          durations.d1500,
+        ])
+          duration.inMilliseconds,
+      ],
+      <int>[50, 100, 200, 250, 300, 500, 1000, 1500],
+    );
+    expect(durations.themeChange, const Duration(milliseconds: 300));
   });
 
-  test('the change of mode takes the slow duration unless given', () {
+  test('keeps a change of mode that is given, even none', () {
     // Act
-    const durations = ThemeDurations(slow: Duration(milliseconds: 600));
+    const durations = ThemeDurations(themeChange: Duration.zero);
 
     // Assert
-    expect(durations.themeChange, const Duration(milliseconds: 600));
-    expect(const ThemeDurations(themeChange: Duration.zero).themeChange, Duration.zero);
+    expect(durations.themeChange, Duration.zero);
   });
 
-  test('every radius has a default', () {
+  test('gives every space its default, from size0 to size64 and the paddings', () {
     // Act
-    const radii = ThemeRadii(medium: 12);
+    const spacing = ThemeSpacing();
 
     // Assert
-    expect(radii.small, 4);
+    expect(
+      <double>[
+        spacing.size0,
+        spacing.size4,
+        spacing.size8,
+        spacing.size12,
+        spacing.size16,
+        spacing.size24,
+        spacing.size32,
+        spacing.size40,
+        spacing.size64,
+        spacing.padding,
+        spacing.pagePadding,
+      ],
+      <double>[0, 4, 8, 12, 16, 24, 32, 40, 64, 10, 16],
+    );
+  });
+
+  test('gives every radius its default', () {
+    // Act
+    const radii = ThemeRadii();
+
+    // Assert
+    expect(<double>[radii.small, radii.medium, radii.large, radii.full], <double>[4, 8, 16, 999]);
+  });
+
+  test('reads the values an app adds next to those it changes', () {
+    // Act
+    const durations = _Durations();
+    const spacing = _Spacing();
+    const radii = _Radii();
+
+    // Assert
+    expect(durations.splash, const Duration(milliseconds: 1200));
+    expect(durations.d250, const Duration(milliseconds: 220));
+    expect(spacing.gutter, 12);
+    expect(spacing.pagePadding, 20);
+    expect(radii.avatar, 20);
     expect(radii.medium, 12);
-    expect(radii.large, 16);
   });
 }

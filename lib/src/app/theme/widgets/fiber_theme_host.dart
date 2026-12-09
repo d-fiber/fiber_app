@@ -31,7 +31,7 @@ import 'dart:async';
 
 import 'package:fiber_app/src/app/platform/fiber_platform.dart';
 import 'package:fiber_app/src/app/platform/fiber_platform_scope.dart';
-import 'package:fiber_app/src/app/theme/fiber_theme.dart';
+import 'package:fiber_app/src/app/theme/fiber_app_theme.dart';
 import 'package:fiber_app/src/app/theme/widgets/fiber_theme_scope.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
@@ -46,7 +46,7 @@ import 'package:flutter/widgets.dart';
 @internal
 final class FiberThemeHost extends StatefulWidget {
   /// The theme shown.
-  final FiberTheme theme;
+  final FiberAppTheme theme;
 
   /// The pages of the app.
   final Widget child;
@@ -62,7 +62,7 @@ final class _FiberThemeHostState extends State<FiberThemeHost> with SingleTicker
   /// How far the colors are from the light mode, 0, to the dark mode, 1.
   late final AnimationController _darkness = AnimationController(vsync: this);
   bool _isShown = false;
-  FiberTheme? _resolved;
+  FiberAppTheme? _resolved;
   double? _resolvedDarkness;
   FiberPlatform? _resolvedPlatform;
 
@@ -95,8 +95,8 @@ final class _FiberThemeHostState extends State<FiberThemeHost> with SingleTicker
         return FiberThemeScope(
           theme: theme,
           child: DefaultTextStyle(
-            style: theme.fonts.body1.copyWith(color: theme.colors.text.primary),
-            child: ColoredBox(color: theme.colors.background.primary, child: child),
+            style: theme.textStyle,
+            child: ColoredBox(color: theme.pageColor, child: child),
           ),
         );
       },
@@ -107,7 +107,7 @@ final class _FiberThemeHostState extends State<FiberThemeHost> with SingleTicker
   /// frame or when the system asks for less motion.
   void _follow() {
     final target = MediaQuery.platformBrightnessOf(context) == Brightness.dark ? 1.0 : 0.0;
-    final duration = widget.theme.durations.themeChange;
+    final duration = widget.theme.themeChange;
     if (!_isShown || duration == Duration.zero || MediaQuery.disableAnimationsOf(context)) {
       _isShown = true;
       _darkness.value = target;
@@ -119,7 +119,7 @@ final class _FiberThemeHostState extends State<FiberThemeHost> with SingleTicker
 
   /// The theme at [darkness] on [platform], kept while neither changes so
   /// that the widgets that read it are not built again for nothing.
-  FiberTheme _themeAt({required double darkness, required FiberPlatform platform}) {
+  FiberAppTheme _themeAt({required double darkness, required FiberPlatform platform}) {
     final resolved = _resolved;
     if (resolved != null && _resolvedDarkness == darkness && _resolvedPlatform == platform) return resolved;
     _resolvedDarkness = darkness;

@@ -29,27 +29,41 @@
 
 import 'package:fiber_app/fiber_app.dart';
 import 'package:fiber_app/testing.dart';
-import 'package:flutter/foundation.dart' show FlutterError, TargetPlatform;
+import 'package:fiber_app/theme/mobile.dart';
+import 'package:flutter/foundation.dart' show TargetPlatform;
 import 'package:flutter/widgets.dart' show Brightness, Builder, ColoredBox, DefaultTextStyle;
 
 const ThemeColor _brand = ThemeColor(light: Color(0xFF4F46E5), dark: Color(0xFF818CF8));
 const ThemeColor _page = ThemeColor(light: Color(0xFFF8FAFC), dark: Color(0xFF0B1120));
 const ThemeColor _ink = ThemeColor(light: Color(0xFF0F172A), dark: Color(0xFFF1F5F9));
+const ThemeColor _accent = ThemeColor(light: Color(0xFF7C3AED), dark: Color(0xFFA78BFA));
 
-final class _Theme extends MobileTheme {
-  const _Theme({super.durations})
+final class _Colors extends ThemeColors {
+  const _Colors(super.screen)
     : super(
-        colors: const ThemeColors(
-          action: ActionColors(primary: _brand),
-          background: BackgroundColors(primary: _page),
-          text: TextColors(primary: _ink),
-        ),
-        fonts: const MobileFonts(family: GenAssetFont('Inter')),
+        action: const ActionColors(primary: _brand),
+        background: const BackgroundColors(primary: _page),
+        text: const TextColors(primary: _ink),
+      );
+
+  Color get accent => resolve(_accent);
+}
+
+typedef _Shown = FiberTheme<_Colors, ThemeInteraction, ThemeSpacing, ThemeRadii, ThemeDurations>;
+
+final class _Theme extends FiberTheme<_Colors, ThemeInteraction, ThemeSpacing, ThemeRadii, ThemeDurations> {
+  const _Theme({super.durations = const ThemeDurations()})
+    : super(
+        colors: _Colors.new,
+        fonts: const ThemeFonts(family: GenAssetFont('Inter')),
+        interaction: ThemeInteraction.new,
+        spacing: const ThemeSpacing(),
+        radii: const ThemeRadii(),
       );
 }
 
-/// The theme the page last read with `context.theme`.
-FiberTheme? _seen;
+/// The theme the page last read.
+_Shown? _seen;
 
 AppRouter _router() {
   final router = AppRouter(
@@ -60,7 +74,7 @@ AppRouter _router() {
         view: Text,
         build: (_) => Builder(
           builder: (context) {
-            _seen = context.theme;
+            _seen = FiberTheme.of(context);
             return const Text('home');
           },
         ),
@@ -71,7 +85,7 @@ AppRouter _router() {
   return router;
 }
 
-Future<void> _pump(WidgetTester tester, {FiberTheme theme = const _Theme()}) async {
+Future<void> _pump(WidgetTester tester, {_Theme theme = const _Theme()}) async {
   _seen = null;
   await tester.pumpFiberApp(FiberApp(router: _router(), title: () => 'Home', theme: theme));
   await tester.pumpAndSettle();
@@ -161,59 +175,22 @@ void main() {
     expect(_seen?.interaction.minTarget, 44);
   }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
 
-  testWidgets('shows the standard theme of the family when FiberApp is given none', (tester) async {
-    // Act
-    await tester.pumpFiberApp(FiberApp(router: _router(), title: () => 'Home'));
-    await tester.pumpAndSettle();
-
-    // Assert
-    expect(_seen?.family, FiberPlatformFamily.desktop);
-    expect(_seen?.colors.action.primary, DesktopTheme.standard.colors.action.primary);
-  }, variant: TargetPlatformVariant.only(TargetPlatform.macOS));
-
-  testWidgets('gives the standard theme outside a FiberApp', (tester) async {
-    // Act
-    await tester.pumpWidget(
-      Builder(
-        builder: (context) {
-          _seen = context.theme;
-          return const SizedBox();
-        },
-      ),
-    );
-
-    // Assert
-    expect(_seen?.colors.text.primary, MobileTheme.standard.colors.text.primary);
-    expect(_seen?.isDark, isFalse);
-  });
-
-  testWidgets('gives the styles of its family to a mobile app, and refuses another family', (tester) async {
+  testWidgets('moves a color the app adds with the others', (tester) async {
     // Arrange
-    MobileTheme? mobile;
-    DesktopTheme Function()? readDesktop;
+    await _pump(tester);
 
     // Act
-    await tester.pumpFiberApp(
-      FiberApp(
-        router: _router(),
-        title: () => 'Home',
-        theme: const _Theme(),
-        builder: (context, child) {
-          mobile = context.mobileTheme;
-          readDesktop = () => context.desktopTheme;
-          return child ?? const SizedBox();
-        },
-      ),
-    );
+    tester.platformDispatcher.platformBrightnessTestValue = Brightness.dark;
+    addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 150));
+    final middle = _seen?.colors.accent;
     await tester.pumpAndSettle();
 
     // Assert
-    expect(mobile?.fonts.body2.fontSize, 15);
-    expect(mobile?.fonts.body2.fontFamily, 'Inter');
-    expect(
-      readDesktop,
-      throwsA(isA<FlutterError>().having((error) => error.message, 'message', contains('mobileTheme'))),
-    );
+    expect(middle, isNot(_accent.light));
+    expect(middle, isNot(_accent.dark));
+    expect(_seen?.colors.accent, _accent.dark);
   });
 
   testWidgets('the builder of FiberApp reads the theme', (tester) async {
@@ -227,7 +204,9 @@ void main() {
         title: () => 'Home',
         theme: const _Theme(),
         builder: (context, child) {
-          seenByBuilder = context.theme.colors.action.primary;
+          seenByBuilder = FiberTheme.of<_Colors, ThemeInteraction, ThemeSpacing, ThemeRadii, ThemeDurations>(context)
+              .colors
+              .accent;
           return child ?? const SizedBox();
         },
       ),
@@ -235,6 +214,6 @@ void main() {
     await tester.pumpAndSettle();
 
     // Assert
-    expect(seenByBuilder, _brand.light);
+    expect(seenByBuilder, _accent.light);
   });
 }

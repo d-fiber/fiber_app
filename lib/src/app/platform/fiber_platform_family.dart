@@ -34,10 +34,11 @@ import 'package:flutter/foundation.dart';
 /// computers, or browsers.
 ///
 /// A project is made for one family, chosen when `fiber create` asks for
-/// it: its theme is a `MobileTheme`, a `DesktopTheme` or a `WebTheme`, and
-/// adapts to each system of the family, such as the fonts of Android and
-/// of iOS. A Fiber capability ships for a family only when it works on
-/// every system of it.
+/// it and kept under `fiber: family:` in the `pubspec.yaml` of the app: its
+/// theme comes from the theme library of that family, such as
+/// `package:fiber_app/theme/mobile.dart`, and adapts to each system of the
+/// family, such as the fonts of Android and of iOS. A Fiber capability
+/// ships for a family only when it works on every system of it.
 ///
 /// ```dart
 /// if (FiberPlatformFamily.current == FiberPlatformFamily.desktop) {

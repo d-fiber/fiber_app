@@ -27,63 +27,48 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'package:fiber_app/src/app/theme/fonts/font_weights.dart';
 import 'package:fiber_app/src/app/theme/fonts/theme_font_family.dart';
 import 'package:fiber_parity/parity.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 
-/// A style of text of the theme: its size, its weight, the height of its
-/// lines and the space between its letters.
+/// What a style of text changes on one system, such as a body a little
+/// smaller on Android than on iOS.
 ///
-/// Only [size] is required. The family is the one of the theme unless
-/// [family] is given, for a title in another font for instance.
+/// Every value is optional: the style keeps its own where none is given.
 ///
 /// ```dart
-/// const ThemeFont(size: 28, weight: FontWeight.w700, height: 34 / 28, letterSpacing: -0.4);
+/// const ThemeFont(size: 17, height: 22 / 17, android: FontOverride(size: 16, height: 24 / 16));
 /// ```
-final class ThemeFont with Parity {
-  /// The size of the letters, in logical pixels.
-  final double size;
+final class FontOverride with Parity {
+  /// The size of the letters on this system, in logical pixels.
+  final double? size;
 
-  /// The weight of the letters, regular unless given.
-  final FontWeight weight;
+  /// The weight of the letters on this system.
+  final FontWeight? weight;
 
-  /// The height of a line, as a multiple of [size], or the one of the font
-  /// when null.
+  /// The height of a line on this system, as a multiple of the size.
   final double? height;
 
-  /// The space added between two letters, in logical pixels, none unless
-  /// given.
-  final double letterSpacing;
+  /// The space added between two letters on this system, in logical pixels.
+  final double? letterSpacing;
 
-  /// The family of this style, or the one of the theme when null.
+  /// The family of the style on this system.
   final ThemeFontFamily? family;
 
-  /// A style of text of [size] pixels.
-  const ThemeFont({
-    required this.size,
-    this.weight = FontWeight.w400,
-    this.height,
-    this.letterSpacing = 0,
-    this.family,
-  });
+  /// A change of the style on one system: only the values given change.
+  const FontOverride({this.size, this.weight, this.height, this.letterSpacing, this.family});
 
-  /// This style, two weights heavier: regular becomes semi-bold, medium
-  /// becomes bold.
-  ///
-  /// The theme writes its strong styles this way unless they are given.
-  ThemeFont get strong => ThemeFont(
+  /// This change, two weights heavier when it gives a weight.
+  FontOverride get strong => FontOverride(
     size: size,
-    weight: FontWeight.values[(weight.value + 200).clamp(100, 900) ~/ 100 - 1],
+    weight: switch (weight) {
+      final FontWeight weight => strongerWeight(weight),
+      null => null,
+    },
     height: height,
     letterSpacing: letterSpacing,
     family: family,
-  );
-
-  /// The text style of this font, in [family] or else in [fallback].
-  @internal
-  TextStyle style(ThemeFontFamily fallback) => (family ?? fallback).styled(
-    TextStyle(fontSize: size, fontWeight: weight, height: height, letterSpacing: letterSpacing),
   );
 
   @override

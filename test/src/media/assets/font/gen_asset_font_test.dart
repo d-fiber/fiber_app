@@ -28,6 +28,7 @@
 // in legal action.
 
 import 'package:fiber_app/fiber_app.dart';
+import 'package:fiber_app/theme/web.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -57,7 +58,7 @@ void main() {
 
   test('is the font family of a theme', () {
     // Arrange
-    final fonts = const WebFonts(family: GenAssetFont('Poppins')).resolve(FiberPlatform.linux);
+    final fonts = const ThemeFonts(family: GenAssetFont('Poppins')).resolve(FiberPlatform.linux);
 
     // Act
     final body = fonts.body1;
