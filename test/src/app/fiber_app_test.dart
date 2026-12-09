@@ -321,7 +321,12 @@ void main() {
   group('FiberApp', () {
     testWidgets('gives every parameter to FiberWidgetsApp', (tester) async {
       // Arrange
-      Widget builder(BuildContext context, Widget? child) => child ?? const SizedBox();
+      var isBuilt = false;
+      Widget builder(BuildContext context, Widget? child) {
+        isBuilt = true;
+        return child ?? const SizedBox();
+      }
+
       final router = _router();
       const localization = FiberLocalization(
         locale: Locale('fr'),
@@ -338,7 +343,8 @@ void main() {
       expect(root.routerConfig, same(router));
       expect(root.title, same(_title));
       expect(root.localization, same(localization));
-      expect(root.builder, same(builder));
+      expect(root.builder, isNotNull);
+      expect(isBuilt, isTrue);
     });
 
     testWidgets('puts its pages under an AnalytikaRoot', (tester) async {

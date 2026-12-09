@@ -27,8 +27,10 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'package:fiber_app/src/app/theme/fonts/theme_font_family.dart';
 import 'package:fiber_parity/parity.dart';
 import 'package:flutter/painting.dart';
+import 'package:meta/meta.dart';
 
 /// A font family of the app, made of the font files of `Assets` that share
 /// it (`Poppins-Regular.ttf`, `Poppins-Bold.ttf`, `Poppins-Italic.ttf`).
@@ -43,7 +45,13 @@ import 'package:flutter/painting.dart';
 /// Text('Hello', style: Assets.fonts.poppins.style(fontSize: 18));
 /// Text('Bold', style: TextStyle(fontFamily: Assets.fonts.poppins.family));
 /// ```
-final class GenAssetFont with Parity {
+///
+/// It is also the font family of a theme:
+///
+/// ```dart
+/// MobileFonts(family: Assets.fonts.poppins);
+/// ```
+final class GenAssetFont with Parity implements ThemeFontFamily {
   /// The family, as `pubspec.yaml` declares it (`Poppins`).
   final String family;
 
@@ -78,6 +86,10 @@ final class GenAssetFont with Parity {
     letterSpacing: letterSpacing,
     decoration: decoration,
   );
+
+  @internal
+  @override
+  TextStyle styled(TextStyle style) => style.copyWith(fontFamily: family);
 
   @override
   void props(ParityProps props) => props.value('family', family);

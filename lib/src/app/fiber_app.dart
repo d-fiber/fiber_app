@@ -28,6 +28,9 @@
 // in legal action.
 
 import 'package:fiber_analytika_app/analytika_app.dart';
+import 'package:fiber_app/src/app/platform/fiber_platform_family.dart';
+import 'package:fiber_app/src/app/theme/fiber_theme.dart';
+import 'package:fiber_app/src/app/theme/widgets/fiber_theme_host.dart';
 import 'package:fiber_app/src/app/widgets_app/fiber_localization.dart';
 import 'package:fiber_app/src/app/widgets_app/fiber_widgets_app.dart';
 import 'package:fiber_app/src/navigation/router/app_router.dart';
@@ -54,11 +57,18 @@ import 'package:flutter/widgets.dart';
 ///   return FiberApp(
 ///     router: router(),
 ///     title: () => S.common.tasks,
+///     theme: const AppTheme(),
 ///     localization: const FiberLocalization(
 ///       delegates: GlobalMaterialLocalizations.delegates,
 ///     ),
-///     builder: (_, child) {
-///       return Theme(data: theme, child: child ?? const SizedBox());
+///     builder: (context, child) {
+///       return Theme(
+///         data: ThemeData(
+///           colorSchemeSeed: context.theme.colors.action.primary,
+///           brightness: context.theme.brightness,
+///         ),
+///         child: child ?? const SizedBox(),
+///       );
 ///     },
 ///   );
 /// }
@@ -74,9 +84,16 @@ import 'package:flutter/widgets.dart';
 /// The app follows the system it runs on: a test or a preview shows
 /// another one with `debugDefaultTargetPlatformOverride`.
 ///
-/// `FiberWidgetsApp` brings no design. Material widgets, such as `AppBar`
-/// or `TextField`, need the texts of Material: give them with
-/// the delegates of [localization], and a theme with [builder].
+/// It shows [theme] behind every page: its background, and its body style
+/// and main text color for every text. It follows the light or dark mode
+/// of the system by itself, with an animation when the system switches,
+/// and gives the fonts and the sizes of the system the app runs on, within
+/// the family of the theme. A widget reads it with `context.theme`.
+///
+/// `FiberWidgetsApp` brings no design of Material. Material widgets, such
+/// as `AppBar` or `TextField`, need the texts of Material: give them with
+/// the delegates of [localization], and a theme of Material made from
+/// [theme] with [builder].
 final class FiberApp extends StatelessWidget {
   /// The router of the app, which gives the pages, such as the one the
   /// generated `router()` creates.
@@ -110,9 +127,17 @@ final class FiberApp extends StatelessWidget {
   /// `GlobalMaterialLocalizations.delegates`.
   final FiberLocalization localization;
 
-  /// Wraps every page, below the localizations: a theme, a banner that
-  /// shows the network is down.
+  /// Wraps every page, below the localizations and the [theme]: a theme of
+  /// Material, a banner that shows the network is down.
+  ///
+  /// Its context reads the theme, so a theme of Material can follow it:
+  /// `context.theme.colors.action.primary`.
   final TransitionBuilder? builder;
+
+  /// The look of the app, such as the `AppTheme` of
+  /// `lib/src/common/theme/theme.dart`, or the standard theme of the family
+  /// the app runs in when none is given.
+  final FiberTheme? theme;
 
   /// The app whose pages come from [router], named by [title].
   const FiberApp({
@@ -121,10 +146,17 @@ final class FiberApp extends StatelessWidget {
     required this.title,
     this.localization = const FiberLocalization(),
     this.builder,
+    this.theme,
   });
 
   @override
   Widget build(BuildContext context) => AnalytikaRoot(
-    child: FiberWidgetsApp(routerConfig: router, title: title, localization: localization, builder: builder),
+    child: FiberWidgetsApp(routerConfig: router, title: title, localization: localization, builder: _themed),
+  );
+
+  /// The pages in [theme], wrapped by [builder].
+  Widget _themed(BuildContext context, Widget? child) => FiberThemeHost(
+    theme: theme ?? FiberTheme.standardOf(FiberPlatformFamily.current),
+    child: Builder(builder: (context) => builder?.call(context, child) ?? child ?? const SizedBox.shrink()),
   );
 }

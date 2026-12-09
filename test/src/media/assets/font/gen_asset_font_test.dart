@@ -28,7 +28,6 @@
 // in legal action.
 
 import 'package:fiber_app/fiber_app.dart';
-import 'package:flutter/painting.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -54,5 +53,17 @@ void main() {
     // Assert
     expect(isEqual, isTrue);
     expect(first, isNot(const GenAssetFont('Inter')));
+  });
+
+  test('is the font family of a theme', () {
+    // Arrange
+    final fonts = const WebFonts(family: GenAssetFont('Poppins')).resolve(FiberPlatform.linux);
+
+    // Act
+    final body = fonts.body1;
+
+    // Assert
+    expect(body.fontFamily, 'Poppins');
+    expect(body.fontSize, 14);
   });
 }
