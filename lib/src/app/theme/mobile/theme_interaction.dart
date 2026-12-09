@@ -29,49 +29,46 @@
 
 import 'package:fiber_app/src/app/theme/interaction/family_interaction.dart';
 
-/// How the controls of the app answer a finger, as `context.theme`
-/// gives it: their smallest size, the colors laid over them when they are
-/// pressed or focused, and the thickness of the scroll bars.
+/// How the controls of the app answer a finger: their smallest size, the
+/// colors laid over them when they are pressed or focused, and the
+/// thickness of the scroll bars.
 ///
-/// Every value has a default: a control is at least 48 pixels on Android
-/// and 44 on iOS, as each system asks, and the scroll bars are 4 pixels
-/// thin. The colors are the color of the brand, faded: 16% when pressed and
-/// 12% when focused. A finger does not hover, so the hovered color only
-/// shows with the pointer of a tablet.
+/// Every value is a getter with a default: a control is at least 48 pixels
+/// on Android and 44 on iOS, as each system asks, and the scroll bars are
+/// 4 pixels thin. The colors are the color of the brand, faded: 16% when
+/// pressed and 12% when focused. A finger does not hover, so the hovered
+/// color only shows with the pointer of a tablet.
 ///
-/// An app writes its own in `lib/src/common/theme/interaction.dart`. Its
-/// constructor takes the screen the theme shows and hands it on, and a
-/// value of its own is a getter, read like the others:
+/// An app writes its own in `lib/src/common/theme/interaction.dart`: it
+/// overrides the values it changes and adds its own as new getters:
 ///
 /// ```dart
 /// final class AppInteraction extends ThemeInteraction {
-///   const AppInteraction(super.screen) : super(pressed: const ThemeColor.both(Color(0x29000000)));
+///   const AppInteraction();
+///
+///   @override
+///   Color get pressed => const ThemeColor.both(Color(0x29000000)).color;
 ///
 ///   double get swipeThreshold => 64;
 /// }
 ///
-/// SizedBox.square(dimension: context.theme.interaction.minTarget, child: icon);
+/// SizedBox.square(dimension: AppTheme.interaction.minTarget, child: icon);
 /// ```
 base class ThemeInteraction extends FamilyInteraction {
-  /// The smallest side of a control on Android.
-  final double androidTarget;
+  /// The interaction of the app, each value with its default.
+  const ThemeInteraction();
 
-  /// The smallest side of a control on iOS.
-  final double iosTarget;
+  /// The smallest side of a control on Android, 48 unless overridden.
+  double get androidTarget => 48;
 
-  /// The interaction of the app on the screen the theme shows, each value
-  /// with its default.
-  const ThemeInteraction(
-    super.screen, {
-    this.androidTarget = 48,
-    this.iosTarget = 44,
-    super.pressed,
-    super.focused,
-    super.scrollbarThickness = 4,
-  });
+  /// The smallest side of a control on iOS, 44 unless overridden.
+  double get iosTarget => 44;
 
   @override
-  double get minTarget => screen.platform.isApple ? iosTarget : androidTarget;
+  double get scrollbarThickness => 4;
+
+  @override
+  double get minTarget => platform.isApple ? iosTarget : androidTarget;
 
   @override
   bool get hasPointer => false;

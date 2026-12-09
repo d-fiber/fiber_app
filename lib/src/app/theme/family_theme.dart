@@ -27,113 +27,39 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/app/platform/fiber_platform.dart';
 import 'package:fiber_app/src/app/theme/colors/theme_colors.dart';
 import 'package:fiber_app/src/app/theme/fiber_app_theme.dart';
 import 'package:fiber_app/src/app/theme/fonts/family_fonts.dart';
-import 'package:fiber_app/src/app/theme/interaction/family_interaction.dart';
 import 'package:fiber_app/src/app/theme/scales/theme_durations.dart';
-import 'package:fiber_app/src/app/theme/scales/theme_radii.dart';
-import 'package:fiber_app/src/app/theme/scales/theme_spacing.dart';
-import 'package:fiber_app/src/app/theme/theme_screen.dart';
 import 'package:flutter/painting.dart';
 
-/// The look of an app made for one family of devices: its colors in the
-/// light and the dark mode, its fonts, how its controls answer the user,
-/// its spaces, the radii of its corners and the pace of its animations.
+/// The look of an app made for one family of devices, as `FiberApp` reads
+/// it: its colors, its fonts and the pace of its animations.
 ///
-/// Each theme library names it `FiberTheme`, with the fonts [F] of its
-/// family. The other parts are the app's own classes, [C], [I], [S], [R]
-/// and [D], so that a screen reads the values the app adds as typed as the
-/// others, such as `context.theme.colors.brand`.
+/// Each theme library names it `FiberTheme`. The app declares every part
+/// of its theme as a constant of its `AppTheme`, which the screens read,
+/// and gives `FiberApp` the parts it reads too.
 ///
-/// The colors and the interaction change with the mode and the system, so
-/// the theme takes their constructors and builds them for the screen it
-/// shows. The spaces, the radii and the durations never change, and are
-/// given as they are.
-abstract base class FamilyTheme<
-  F extends FamilyFonts,
-  C extends ThemeColors,
-  I extends FamilyInteraction,
-  S extends ThemeSpacing,
-  R extends ThemeRadii,
-  D extends ThemeDurations
->
-    extends FiberAppTheme {
-  /// The spaces, such as the one around the content of a screen.
-  final S spacing;
-
-  /// The radii of the corners.
-  final R radii;
-
-  /// The durations of the animations.
-  final D durations;
-
-  final C Function(ThemeScreen screen) _colorsOf;
+/// [F] is the fonts of the family, so that a mobile app only gives the
+/// fonts of the mobile theme library.
+abstract base class FamilyTheme<F extends FamilyFonts> extends FiberAppTheme {
+  final ThemeColors _colors;
   final F _fonts;
-  final I Function(ThemeScreen screen) _interactionOf;
-  final ThemeScreen? _screen;
-  final C? _colors;
-  final I? _interaction;
+  final ThemeDurations _durations;
 
-  /// The theme of an app: [colors] and [interaction] are the constructors
-  /// of the app's classes, which the theme calls for each screen.
-  const FamilyTheme({
-    required C Function(ThemeScreen screen) colors,
-    required this._fonts,
-    required I Function(ThemeScreen screen) interaction,
-    required this.spacing,
-    required this.radii,
-    required this.durations,
-  }) : _colorsOf = colors,
-       _interactionOf = interaction,
-       _screen = null,
-       _colors = null,
-       _interaction = null;
-
-  /// [theme] as shown on [screen], with [fonts] resolved for its system.
-  FamilyTheme.on(FamilyTheme<F, C, I, S, R, D> theme, {required ThemeScreen screen, required F fonts})
-    : this._shown(theme, screen: screen, fonts: fonts, colors: theme._colorsOf(screen));
-
-  FamilyTheme._shown(
-    FamilyTheme<F, C, I, S, R, D> theme, {
-    required ThemeScreen screen,
-    required this._fonts,
-    required C colors,
-  }) : spacing = theme.spacing,
-       radii = theme.radii,
-       durations = theme.durations,
-       _colorsOf = theme._colorsOf,
-       _interactionOf = theme._interactionOf,
-       _screen = screen,
-       _colors = colors,
-       _interaction = theme._interactionOf(screen.withBrand(colors.brand));
-
-  /// The colors, in eight families such as `action` and `text`, and those
-  /// the app adds, in the mode on screen.
-  C get colors => _colors ?? _colorsOf(_lightScreen);
-
-  /// The styles of text of the family, in the sizes of the system the app
-  /// runs on.
-  F get fonts => _fonts;
-
-  /// How the controls answer the user: their smallest size and the colors
-  /// laid over them when pressed, hovered or focused.
-  I get interaction => _interaction ?? _interactionOf(_lightScreen.withBrand(colors.brand));
+  /// The theme of an app, from its `colors`, its `fonts` and its
+  /// `durations`.
+  const FamilyTheme({required this._colors, required this._fonts, required this._durations});
 
   @override
-  bool get isDark => _screen?.isDark ?? false;
+  Duration get themeChange => _durations.themeChange;
 
   @override
-  Duration get themeChange => durations.themeChange;
+  TextStyle get textStyle => _fonts.body1.copyWith(color: _colors.text.primary);
 
   @override
-  TextStyle get textStyle => fonts.body1.copyWith(color: colors.text.primary);
+  Color get pageColor => _colors.background.primary;
 
   @override
-  Color get pageColor => colors.background.primary;
-
-  /// The screen of a theme not shown yet: the light mode, on the system the
-  /// app runs on.
-  static ThemeScreen get _lightScreen => ThemeScreen(darkness: 0, platform: FiberPlatform.current);
+  Color get brand => _colors.action.primary;
 }

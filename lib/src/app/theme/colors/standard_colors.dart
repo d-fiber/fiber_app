@@ -29,20 +29,43 @@
 
 import 'package:fiber_app/src/app/theme/colors/theme_color.dart';
 import 'package:fiber_app/src/app/theme/colors/theme_colors.dart';
-import 'package:fiber_app/src/app/theme/theme_screen.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 
-/// The colors of an app that gives no theme on [screen]: a red brand on a
-/// light grey background, every other color at its default.
+/// The colors of an app that gives no theme: a red brand on a light grey
+/// background, every other color at its default.
 @internal
-ThemeColors standardColors(ThemeScreen screen) => ThemeColors(
-  screen,
-  action: const ActionColors(primary: ThemeColor.both(Color(0xFFFA062B))),
-  background: const BackgroundColors(
-    primary: ThemeColor(light: Color(0xFFF2F1F6), dark: Color(0xFF0B0B0C)),
-  ),
-  text: const TextColors(
-    primary: ThemeColor(light: Color(0xFF1C1D27), dark: Color(0xFFF1F2F4)),
-  ),
-);
+final class StandardColors extends ThemeColors {
+  /// The colors of the standard theme.
+  const StandardColors();
+
+  @override
+  ActionColors get action => const _Action();
+
+  @override
+  BackgroundColors get background => const _Background();
+
+  @override
+  TextColors get text => const _Text();
+}
+
+final class _Action extends ActionColors {
+  const _Action();
+
+  @override
+  Color get primary => const Color(0xFFFA062B);
+}
+
+final class _Background extends BackgroundColors {
+  const _Background();
+
+  @override
+  Color get primary => const ThemeColor(light: Color(0xFFF2F1F6), dark: Color(0xFF0B0B0C)).color;
+}
+
+final class _Text extends TextColors {
+  const _Text();
+
+  @override
+  Color get primary => const ThemeColor(light: Color(0xFF1C1D27), dark: Color(0xFFF1F2F4)).color;
+}

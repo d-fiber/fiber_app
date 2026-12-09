@@ -27,8 +27,8 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/app/theme/colors/theme_color.dart';
-import 'package:fiber_app/src/app/theme/theme_screen.dart';
+import 'package:fiber_app/src/app/platform/fiber_platform.dart';
+import 'package:fiber_app/src/app/theme/shown_theme.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 
@@ -38,25 +38,15 @@ import 'package:flutter/painting.dart';
 ///
 /// Each theme library names it `ThemeInteraction`, with the sizes of its
 /// family, since a finger, a mouse and a page do not ask for the same. The
-/// colors are the color of the brand, faded, unless given: 16% when
-/// pressed, 8% when hovered and 12% when focused.
+/// colors are the color of the brand, the `primary` of the action colors,
+/// faded, unless overridden: 16% when pressed, 8% when hovered and 12% when
+/// focused.
 abstract base class FamilyInteraction {
+  /// The interaction of a family of devices.
+  const FamilyInteraction();
+
   /// The thickness of a scroll bar, in logical pixels.
-  final double scrollbarThickness;
-
-  final ThemeScreen _screen;
-  final ThemeColor? _pressed;
-  final ThemeColor? _hovered;
-  final ThemeColor? _focused;
-
-  /// The interaction on the screen the theme shows.
-  const FamilyInteraction(
-    this._screen, {
-    required this.scrollbarThickness,
-    this._pressed,
-    this._hovered,
-    this._focused,
-  });
+  double get scrollbarThickness;
 
   /// The smallest side of a control the user taps or clicks, in logical
   /// pixels, on the system the app runs on.
@@ -67,24 +57,21 @@ abstract base class FamilyInteraction {
   bool get hasPointer;
 
   /// The color laid over a control while it is pressed.
-  Color get pressed => resolve(_pressed ?? _screen.brand.withOpacity(0.16));
+  Color get pressed => _brandAt(0.16);
 
   /// The color laid over a control while the mouse is over it.
-  Color get hovered => resolve(_hovered ?? _screen.brand.withOpacity(0.08));
+  Color get hovered => _brandAt(0.08);
 
   /// The color laid over a control that has the focus of the keyboard.
-  Color get focused => resolve(_focused ?? _screen.brand.withOpacity(0.12));
+  Color get focused => _brandAt(0.12);
 
-  /// The screen this interaction is shown on, whose system gives the
-  /// smallest size of a control.
+  /// The system `FiberApp` adapts to, which gives the smallest size of a
+  /// control.
   @protected
-  ThemeScreen get screen => _screen;
+  FiberPlatform get platform => ShownTheme.current.platform;
 
-  /// [color] in the mode on screen, for a color the app adds:
-  ///
-  /// ```dart
-  /// Color get dragged => resolve(const ThemeColor(light: Color(0x14000000), dark: Color(0x14FFFFFF)));
-  /// ```
-  @protected
-  Color resolve(ThemeColor color) => _screen.resolve(color);
+  static Color _brandAt(double opacity) {
+    final brand = ShownTheme.current.brand;
+    return brand.withValues(alpha: brand.a * opacity);
+  }
 }

@@ -31,6 +31,13 @@ import 'package:fiber_app/fiber_app.dart';
 import 'package:fiber_app/theme/web.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+final class _Fonts extends ThemeFonts {
+  const _Fonts();
+
+  @override
+  ThemeFontFamily get family => const GenAssetFont('Poppins');
+}
+
 void main() {
   test('gives a text style in its family', () {
     // Arrange
@@ -58,7 +65,7 @@ void main() {
 
   test('is the font family of a theme', () {
     // Arrange
-    final fonts = const ThemeFonts(family: GenAssetFont('Poppins')).resolve(FiberPlatform.linux);
+    const fonts = _Fonts();
 
     // Act
     final body = fonts.body1;

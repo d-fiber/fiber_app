@@ -27,24 +27,51 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'package:fiber_app/src/app/platform/fiber_platform.dart';
 import 'package:fiber_app/src/app/theme/fiber_app_theme.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/widgets.dart';
+import 'package:flutter/painting.dart';
 
-/// Hands the theme `FiberApp` shows to the widgets below it, which read it
-/// with the `FiberTheme.of` of their theme library.
+/// What `FiberApp` shows now: how far it is from the light mode to the
+/// dark mode, the system it adapts to and its theme.
+///
+/// The values of a theme are read without a `BuildContext`, such as
+/// `AppTheme.colors.text.primary`, so they read the mode and the system
+/// here. `FiberApp` writes them, and builds every widget again when they
+/// change. Outside a `FiberApp`, the theme shows in the light mode, on the
+/// system the app runs on.
 @internal
-final class FiberThemeScope extends InheritedWidget {
-  /// The theme, in the mode and on the system on screen.
-  final FiberAppTheme theme;
+final class ShownTheme {
+  /// What `FiberApp` shows now.
+  static final ShownTheme current = ShownTheme._();
 
-  /// Makes [theme] the one of [child] and the widgets below it.
-  const FiberThemeScope({super.key, required this.theme, required super.child});
+  ShownTheme._();
 
-  /// The theme above [context], or null outside a `FiberApp`.
-  static FiberAppTheme? maybeOf(BuildContext context) =>
-      context.dependOnInheritedWidgetOfExactType<FiberThemeScope>()?.theme;
+  /// How far the app is from the light mode, 0, to the dark mode, 1, in
+  /// between while it moves from one to the other.
+  double darkness = 0;
 
-  @override
-  bool updateShouldNotify(FiberThemeScope oldWidget) => !identical(theme, oldWidget.theme);
+  /// The system `FiberApp` adapts to, or null outside a `FiberApp`.
+  FiberPlatform? adaptedPlatform;
+
+  /// The theme `FiberApp` shows, or null outside a `FiberApp`.
+  FiberAppTheme? theme;
+
+  /// The system the theme adapts to.
+  FiberPlatform get platform => adaptedPlatform ?? FiberPlatform.current;
+
+  /// Whether the dark colors show, past the middle of the move from one
+  /// mode to the other.
+  bool get isDark => darkness >= 0.5;
+
+  /// The color of the brand of the theme on screen, the red of the
+  /// standard theme outside a `FiberApp`.
+  Color get brand => theme?.brand ?? const Color(0xFFFA062B);
+
+  /// Forgets the app, when its `FiberApp` leaves the screen.
+  void reset() {
+    darkness = 0;
+    adaptedPlatform = null;
+    theme = null;
+  }
 }

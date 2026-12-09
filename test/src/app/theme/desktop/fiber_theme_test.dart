@@ -28,58 +28,106 @@
 // in legal action.
 
 import 'package:fiber_app/fiber_app.dart';
+import 'package:fiber_app/src/app/theme/shown_theme.dart';
 import 'package:fiber_app/testing.dart';
 import 'package:fiber_app/theme/desktop.dart';
 import 'package:flutter/foundation.dart' show TargetPlatform;
-import 'package:flutter/widgets.dart' show Builder;
+import 'package:flutter/widgets.dart' show Builder, DefaultTextStyle;
 
 const ThemeColor _brand = ThemeColor(light: Color(0xFF4F46E5), dark: Color(0xFF818CF8));
 
 final class _Colors extends ThemeColors {
-  const _Colors(super.screen)
-    : super(
-        action: const ActionColors(primary: _brand),
-        background: const BackgroundColors(primary: ThemeColor.both(Color(0xFFFFFFFF))),
-        text: const TextColors(primary: ThemeColor.both(Color(0xFF000000))),
-      );
+  const _Colors();
 
-  Color get sidebar => resolve(const ThemeColor(light: Color(0xFFF1F5F9), dark: Color(0xFF111827)));
+  @override
+  ActionColors get action => const _ActionColors();
+
+  @override
+  BackgroundColors get background => const _BackgroundColors();
+
+  @override
+  TextColors get text => const _TextColors();
+
+  Color get sidebar => const ThemeColor(light: Color(0xFFF1F5F9), dark: Color(0xFF111827)).color;
+}
+
+final class _ActionColors extends ActionColors {
+  const _ActionColors();
+
+  @override
+  Color get primary => _brand.color;
+}
+
+final class _BackgroundColors extends BackgroundColors {
+  const _BackgroundColors();
+
+  @override
+  Color get primary => const Color(0xFFFFFFFF);
+}
+
+final class _TextColors extends TextColors {
+  const _TextColors();
+
+  @override
+  Color get primary => const Color(0xFF000000);
+}
+
+final class _Fonts extends ThemeFonts {
+  const _Fonts();
+
+  @override
+  ThemeFontFamily get family => FontFamily.system;
+
+  @override
+  TextStyle get title1 => styleOf(
+    const ThemeFont(size: 22, weight: FontWeight.w700, macos: FontOverride(size: 20), windows: FontOverride(size: 24)),
+  );
 }
 
 final class _Interaction extends ThemeInteraction {
-  const _Interaction(super.screen);
+  const _Interaction();
 
   double get dragThreshold => 4;
 }
 
-final class _Theme extends FiberTheme<_Colors, _Interaction, ThemeSpacing, ThemeRadii, ThemeDurations> {
-  const _Theme()
-    : super(
-        colors: _Colors.new,
-        fonts: const ThemeFonts(family: FontFamily.system),
-        interaction: _Interaction.new,
-        spacing: const ThemeSpacing(),
-        radii: const ThemeRadii(),
-        durations: const ThemeDurations(),
-      );
+final class _Theme extends FiberTheme {
+  static const _Colors colors = _Colors();
+  static const _Fonts fonts = _Fonts();
+  static const _Interaction interaction = _Interaction();
+
+  const _Theme() : super(colors: colors, fonts: fonts);
+}
+
+/// Shows [_Theme] in [darkness] on [platform], as `FiberApp` would.
+void _show({required double darkness, required FiberPlatform platform}) {
+  ShownTheme.current
+    ..darkness = darkness
+    ..adaptedPlatform = platform
+    ..theme = const _Theme();
+  addTearDown(ShownTheme.current.reset);
 }
 
 void main() {
   group('FiberTheme', () {
-    test('gives the values the app adds, typed and in the mode of the screen', () {
+    test('gives the values the app adds, typed and in the mode shown', () {
+      // Arrange
+      _show(darkness: 1, platform: FiberPlatform.windows);
+
       // Act
-      final shown = const _Theme().resolve(darkness: 1, platform: FiberPlatform.windows);
+      final sidebar = _Theme.colors.sidebar;
 
       // Assert
-      expect(shown.colors.sidebar, const Color(0xFF111827));
-      expect(shown.interaction.dragThreshold, 4);
-      expect(shown.interaction.minTarget, 32);
-      expect(shown.fonts.title1Strong.fontWeight, FontWeight.w700);
+      expect(sidebar, const Color(0xFF111827));
+      expect(_Theme.interaction.dragThreshold, 4);
+      expect(_Theme.interaction.minTarget, 32);
+      expect(_Theme.fonts.title1Strong.fontWeight, FontWeight.w700);
     });
 
     testWidgets('FiberApp shows the standard desktop theme when it is given none on a computer', (tester) async {
       // Arrange
-      FiberTheme<ThemeColors, ThemeInteraction, ThemeSpacing, ThemeRadii, ThemeDurations>? seen;
+      TextStyle? style;
+      double? target;
+      Color? pressed;
       final router = AppRouter(
         initialLocation: '/home',
         routes: [
@@ -88,7 +136,9 @@ void main() {
             view: Text,
             build: (_) => Builder(
               builder: (context) {
-                seen = FiberTheme.of(context);
+                style = DefaultTextStyle.of(context).style;
+                target = const ThemeInteraction().minTarget;
+                pressed = const ThemeInteraction().pressed;
                 return const Text('home');
               },
             ),
@@ -102,16 +152,17 @@ void main() {
       await tester.pumpAndSettle();
 
       // Assert
-      expect(seen?.fonts.body1.fontSize, 13);
-      expect(seen?.interaction.minTarget, 28);
-      expect(seen?.colors.action.primary, const Color(0xFFFA062B));
+      expect(style?.fontSize, 13);
+      expect(target, 28);
+      expect(pressed, const Color(0xFFFA062B).withValues(alpha: 0.16));
     }, variant: TargetPlatformVariant.only(TargetPlatform.macOS));
   });
 
   group('ThemeFonts', () {
     test('follows the scale of macOS from caption 1 to display', () {
       // Arrange
-      final fonts = const ThemeFonts(family: FontFamily.system).resolve(FiberPlatform.windows);
+      _show(darkness: 0, platform: FiberPlatform.windows);
+      const fonts = _Fonts();
 
       // Act
       final scale = <TextStyle>[
@@ -125,39 +176,24 @@ void main() {
         fonts.title3Strong,
         fonts.title2,
         fonts.title2Strong,
-        fonts.title1,
         fonts.title1Strong,
         fonts.largeTitle,
         fonts.display,
       ];
 
       // Assert
-      expect(
-        [for (final style in scale) style.fontSize],
-        <double>[10, 10, 13, 13, 11, 13, 15, 15, 17, 17, 22, 22, 26, 30],
-      );
+      expect([for (final style in scale) style.fontSize], <double>[10, 10, 13, 13, 11, 13, 15, 15, 17, 17, 22, 26, 30]);
       expect(
         [for (final style in scale) style.fontWeight?.value],
-        <int>[400, 600, 400, 600, 400, 700, 400, 600, 400, 700, 400, 700, 400, 700],
+        <int>[400, 600, 400, 600, 400, 700, 400, 600, 400, 700, 700, 400, 700],
       );
     });
 
     test('changes a style on one computer only', () {
-      // Arrange
-      const fonts = ThemeFonts(
-        family: FontFamily.system,
-        title1: ThemeFont(
-          size: 22,
-          weight: FontWeight.w700,
-          macos: FontOverride(size: 20),
-          windows: FontOverride(size: 24),
-        ),
-      );
-
       // Act
       final sizes = <double?>[
         for (final platform in <FiberPlatform>[FiberPlatform.macos, FiberPlatform.windows, FiberPlatform.linux])
-          fonts.resolve(platform).title1.fontSize,
+          _titleSizeOn(platform),
       ];
 
       // Assert
@@ -167,25 +203,23 @@ void main() {
 
   group('ThemeInteraction', () {
     test('a control is 28 pixels on macOS and 32 elsewhere, and answers the pointer', () {
-      // Arrange
-      const macos = ThemeScreen(darkness: 0, platform: FiberPlatform.macos, brand: _brand);
-      const linux = ThemeScreen(darkness: 0, platform: FiberPlatform.linux, brand: _brand);
-
       // Act
-      final targets = <double>[const ThemeInteraction(macos).minTarget, const ThemeInteraction(linux).minTarget];
+      final targets = <double>[
+        for (final platform in <FiberPlatform>[FiberPlatform.macos, FiberPlatform.linux]) _targetOn(platform),
+      ];
 
       // Assert
       expect(targets, <double>[28, 32]);
-      expect(const ThemeInteraction(linux).hasPointer, isTrue);
-      expect(const ThemeInteraction(linux).scrollbarThickness, 8);
+      expect(const ThemeInteraction().hasPointer, isTrue);
+      expect(const ThemeInteraction().scrollbarThickness, 8);
     });
 
     test('fades the color of the brand over a pressed, hovered or focused control', () {
       // Arrange
-      const screen = ThemeScreen(darkness: 1, platform: FiberPlatform.linux, brand: _brand);
+      _show(darkness: 1, platform: FiberPlatform.linux);
 
       // Act
-      const interaction = ThemeInteraction(screen);
+      const interaction = ThemeInteraction();
 
       // Assert
       expect(interaction.pressed, _brand.withOpacity(0.16).dark);
@@ -193,4 +227,14 @@ void main() {
       expect(interaction.focused, _brand.withOpacity(0.12).dark);
     });
   });
+}
+
+double? _titleSizeOn(FiberPlatform platform) {
+  _show(darkness: 0, platform: platform);
+  return _Theme.fonts.title1.fontSize;
+}
+
+double _targetOn(FiberPlatform platform) {
+  _show(darkness: 0, platform: platform);
+  return const ThemeInteraction().minTarget;
 }

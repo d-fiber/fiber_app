@@ -27,7 +27,6 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/app/platform/fiber_platform.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 
@@ -48,17 +47,6 @@ abstract base class FiberAppTheme {
   @internal
   const FiberAppTheme();
 
-  /// Whether the screen shows the dark colors, past the middle of the
-  /// animation when the mode changes.
-  bool get isDark;
-
-  /// [isDark] as Flutter names it, for a widget of Flutter that asks for it:
-  ///
-  /// ```dart
-  /// ThemeData(brightness: context.theme.brightness);
-  /// ```
-  Brightness get brightness => isDark ? Brightness.dark : Brightness.light;
-
   /// The time the colors take to move from one mode to the other.
   @internal
   Duration get themeChange;
@@ -72,8 +60,8 @@ abstract base class FiberAppTheme {
   @internal
   Color get pageColor;
 
-  /// This theme as shown on [platform] when the app is [darkness] of the
-  /// way from the light mode, 0, to the dark mode, 1.
+  /// The color of the brand, from which the interaction fades the colors of
+  /// a pressed, hovered or focused control.
   @internal
-  FiberAppTheme resolve({required double darkness, required FiberPlatform platform});
+  Color get brand;
 }

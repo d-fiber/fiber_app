@@ -28,58 +28,109 @@
 // in legal action.
 
 import 'package:fiber_app/fiber_app.dart';
+import 'package:fiber_app/src/app/theme/shown_theme.dart';
 import 'package:fiber_app/theme/web.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 const ThemeColor _brand = ThemeColor(light: Color(0xFF4F46E5), dark: Color(0xFF818CF8));
 
 final class _Colors extends ThemeColors {
-  const _Colors(super.screen)
-    : super(
-        action: const ActionColors(primary: _brand),
-        background: const BackgroundColors(primary: ThemeColor.both(Color(0xFFFFFFFF))),
-        text: const TextColors(primary: ThemeColor.both(Color(0xFF000000))),
-      );
+  const _Colors();
 
-  Color get banner => resolve(const ThemeColor(light: Color(0xFFFEF3C7), dark: Color(0xFF78350F)));
+  @override
+  ActionColors get action => const _ActionColors();
+
+  @override
+  BackgroundColors get background => const _BackgroundColors();
+
+  @override
+  TextColors get text => const _TextColors();
+
+  Color get banner => const ThemeColor(light: Color(0xFFFEF3C7), dark: Color(0xFF78350F)).color;
+}
+
+final class _ActionColors extends ActionColors {
+  const _ActionColors();
+
+  @override
+  Color get primary => _brand.color;
+}
+
+final class _BackgroundColors extends BackgroundColors {
+  const _BackgroundColors();
+
+  @override
+  Color get primary => const Color(0xFFFFFFFF);
+}
+
+final class _TextColors extends TextColors {
+  const _TextColors();
+
+  @override
+  Color get primary => const Color(0xFF000000);
+}
+
+final class _Fonts extends ThemeFonts {
+  const _Fonts();
+
+  @override
+  ThemeFontFamily get family => const GenAssetFont('Inter');
 }
 
 final class _Spacing extends ThemeSpacing {
-  const _Spacing() : super(pagePadding: 24);
+  const _Spacing();
+
+  @override
+  double get pagePadding => 24;
 
   double get column => 320;
 }
 
-final class _Theme extends FiberTheme<_Colors, ThemeInteraction, _Spacing, ThemeRadii, ThemeDurations> {
-  const _Theme()
-    : super(
-        colors: _Colors.new,
-        fonts: const ThemeFonts(family: GenAssetFont('Inter')),
-        interaction: ThemeInteraction.new,
-        spacing: const _Spacing(),
-        radii: const ThemeRadii(),
-        durations: const ThemeDurations(),
-      );
+final class _Interaction extends ThemeInteraction {
+  const _Interaction();
+
+  @override
+  Color get hovered => const Color(0x14000000);
+}
+
+final class _Theme extends FiberTheme {
+  static const _Colors colors = _Colors();
+  static const _Fonts fonts = _Fonts();
+  static const _Spacing spacing = _Spacing();
+
+  const _Theme() : super(colors: colors, fonts: fonts);
+}
+
+/// Shows [_Theme] in [darkness] on [platform], as `FiberApp` would.
+void _show({required double darkness, required FiberPlatform platform}) {
+  ShownTheme.current
+    ..darkness = darkness
+    ..adaptedPlatform = platform
+    ..theme = const _Theme();
+  addTearDown(ShownTheme.current.reset);
 }
 
 void main() {
   group('FiberTheme', () {
-    test('gives the values the app adds, typed and in the mode of the screen', () {
+    test('gives the values the app adds, typed and in the mode shown', () {
+      // Arrange
+      _show(darkness: 1, platform: FiberPlatform.macos);
+
       // Act
-      final shown = const _Theme().resolve(darkness: 1, platform: FiberPlatform.macos);
+      final banner = _Theme.colors.banner;
 
       // Assert
-      expect(shown.colors.banner, const Color(0xFF78350F));
-      expect(shown.spacing.column, 320);
-      expect(shown.spacing.pagePadding, 24);
-      expect(shown.fonts.subtitle1.fontFamily, 'Inter');
+      expect(banner, const Color(0xFF78350F));
+      expect(_Theme.spacing.column, 320);
+      expect(_Theme.spacing.pagePadding, 24);
+      expect(_Theme.fonts.subtitle1.fontFamily, 'Inter');
     });
   });
 
   group('ThemeFonts', () {
     test('follows its scale from caption 2 to display', () {
       // Arrange
-      final fonts = const ThemeFonts(family: FontFamily.system).resolve(FiberPlatform.macos);
+      const fonts = _Fonts();
 
       // Act
       final scale = <TextStyle>[
@@ -111,11 +162,8 @@ void main() {
     });
 
     test('gives one style in every browser', () {
-      // Arrange
-      const fonts = ThemeFonts(family: GenAssetFont('Inter'));
-
       // Act
-      final sizes = [for (final platform in FiberPlatform.values) fonts.resolve(platform).body1.fontSize];
+      final sizes = <double?>[for (final platform in FiberPlatform.values) _bodySizeOn(platform)];
 
       // Assert
       expect(sizes, <double>[14, 14, 14, 14, 14]);
@@ -134,21 +182,24 @@ void main() {
   });
 
   group('ThemeInteraction', () {
-    test('a control is 40 pixels in every browser, and keeps a color that is given', () {
-      // Arrange
-      final screens = <ThemeScreen>[
-        for (final platform in FiberPlatform.values) ThemeScreen(darkness: 1, platform: platform, brand: _brand),
-      ];
-
+    test('a control is 40 pixels in every browser, and keeps a color the app overrides', () {
       // Act
-      final interactions = <ThemeInteraction>[
-        for (final screen in screens) ThemeInteraction(screen, hovered: const ThemeColor.both(Color(0x14000000))),
-      ];
+      final targets = <double>[for (final platform in FiberPlatform.values) _targetOn(platform)];
 
       // Assert
-      expect([for (final interaction in interactions) interaction.minTarget], <double>[40, 40, 40, 40, 40]);
-      expect(interactions.first.hovered, const Color(0x14000000));
-      expect(interactions.first.hasPointer, isTrue);
+      expect(targets, <double>[40, 40, 40, 40, 40]);
+      expect(const _Interaction().hovered, const Color(0x14000000));
+      expect(const _Interaction().hasPointer, isTrue);
     });
   });
+}
+
+double? _bodySizeOn(FiberPlatform platform) {
+  _show(darkness: 0, platform: platform);
+  return _Theme.fonts.body1.fontSize;
+}
+
+double _targetOn(FiberPlatform platform) {
+  _show(darkness: 1, platform: platform);
+  return const _Interaction().minTarget;
 }

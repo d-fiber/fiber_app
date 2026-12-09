@@ -27,21 +27,12 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/app/platform/fiber_platform.dart';
-import 'package:fiber_app/src/app/platform/fiber_platform_scope.dart';
 import 'package:fiber_app/src/app/theme/colors/standard_colors.dart';
-import 'package:fiber_app/src/app/theme/colors/theme_colors.dart';
 import 'package:fiber_app/src/app/theme/desktop/theme_fonts.dart';
-import 'package:fiber_app/src/app/theme/desktop/theme_interaction.dart';
 import 'package:fiber_app/src/app/theme/family_theme.dart';
 import 'package:fiber_app/src/app/theme/fonts/font_family.dart';
+import 'package:fiber_app/src/app/theme/fonts/theme_font_family.dart';
 import 'package:fiber_app/src/app/theme/scales/theme_durations.dart';
-import 'package:fiber_app/src/app/theme/scales/theme_radii.dart';
-import 'package:fiber_app/src/app/theme/scales/theme_spacing.dart';
-import 'package:fiber_app/src/app/theme/theme_screen.dart';
-import 'package:fiber_app/src/app/theme/widgets/fiber_theme_scope.dart';
-import 'package:flutter/foundation.dart';
-import 'package:flutter/widgets.dart';
 
 /// The look of the app, for macOS, Windows and Linux computers: its
 /// colors in the light and the dark mode, its fonts, how its controls
@@ -49,110 +40,51 @@ import 'package:flutter/widgets.dart';
 /// the pace of its animations.
 ///
 /// `fiber create` writes it in `lib/src/common/theme/`, one file for each
-/// part, each the app's own class, so that the app adds the values it
-/// needs. `FiberApp` takes it and adapts it alone: it follows the light or
-/// dark mode of the system, moves from one to the other with an animation,
-/// and gives the fonts and the sizes of the system the app runs on.
-///
-/// The colors and the interaction change with the mode, so the theme takes
-/// their constructors, `AppColors.new`, and builds them for the screen it
-/// shows. `theme.dart` also declares `context.theme`, typed with the
-/// classes of the app:
+/// part, each the app's own class, so that the app overrides the values it
+/// changes and adds those it needs. `theme.dart` declares `AppTheme`, which
+/// holds every part as a constant, so that any code reads the theme with
+/// no `BuildContext`, typed with the classes of the app. It gives
+/// `FiberApp` the parts `FiberApp` reads: the colors, the fonts and the
+/// durations.
 ///
 /// ```dart
-/// final class AppTheme extends FiberTheme<AppColors, AppInteraction, AppSpacing, AppRadii, AppDurations> {
-///   const AppTheme()
-///     : super(
-///         colors: AppColors.new,
-///         fonts: const AppFonts(),
-///         interaction: AppInteraction.new,
-///         spacing: const AppSpacing(),
-///         radii: const AppRadii(),
-///         durations: const AppDurations(),
-///       );
-/// }
+/// final class AppTheme extends FiberTheme {
+///   static const AppColors colors = AppColors();
+///   static const AppFonts fonts = AppFonts();
+///   static const AppInteraction interaction = AppInteraction();
+///   static const AppSpacing spacing = AppSpacing();
+///   static const AppRadii radii = AppRadii();
+///   static const AppDurations durations = AppDurations();
 ///
-/// extension AppThemeContextExtension on BuildContext {
-///   FiberTheme<AppColors, AppInteraction, AppSpacing, AppRadii, AppDurations> get theme => FiberTheme.of(this);
+///   const AppTheme() : super(colors: colors, fonts: fonts, durations: durations);
 /// }
 ///
 /// FiberApp(router: router(), title: () => S.app.title, theme: const AppTheme());
 /// ```
 ///
-/// A screen reads it with `context.theme`, in the mode and on the system on
-/// screen, and is built again when the mode changes:
+/// `FiberApp` adapts it alone: it follows the light or dark mode of the
+/// system, moves from one to the other with an animation, and gives the
+/// fonts and the sizes of the system the app runs on. A screen reads it in
+/// its `build`, and `FiberApp` builds every widget again, keeping their
+/// state, when the mode changes:
 ///
 /// ```dart
-/// Text(S.home.title, style: context.theme.fonts.title1.copyWith(color: context.theme.colors.brand));
+/// Text(S.home.title, style: AppTheme.fonts.title1.copyWith(color: AppTheme.colors.accent));
 /// ```
-base class FiberTheme<
-  C extends ThemeColors,
-  I extends ThemeInteraction,
-  S extends ThemeSpacing,
-  R extends ThemeRadii,
-  D extends ThemeDurations
->
-    extends FamilyTheme<ThemeFonts, C, I, S, R, D> {
+base class FiberTheme extends FamilyTheme<ThemeFonts> {
   /// The theme of an app that gives none: a red brand on a light grey
   /// background, in the font of the system, every other value at its
   /// default.
-  static const FiberTheme<ThemeColors, ThemeInteraction, ThemeSpacing, ThemeRadii, ThemeDurations> standard =
-      FiberTheme(
-        colors: standardColors,
-        fonts: ThemeFonts(family: FontFamily.system),
-        interaction: ThemeInteraction.new,
-        spacing: ThemeSpacing(),
-        radii: ThemeRadii(),
-        durations: ThemeDurations(),
-      );
+  static const FiberTheme standard = FiberTheme(colors: StandardColors(), fonts: _StandardFonts());
 
-  /// The theme of the app, from the constructors of its [colors] and its
-  /// [interaction], and its other parts.
-  const FiberTheme({
-    required super.colors,
-    required super.fonts,
-    required super.interaction,
-    required super.spacing,
-    required super.radii,
-    required super.durations,
-  });
+  /// The theme of the app, from the parts `FiberApp` reads: its [colors],
+  /// its [fonts] and its [durations], the default ones unless given.
+  const FiberTheme({required super.colors, required super.fonts, super.durations = const ThemeDurations()});
+}
 
-  FiberTheme._on(FiberTheme<C, I, S, R, D> super.theme, {required super.screen, required super.fonts}) : super.on();
+final class _StandardFonts extends ThemeFonts {
+  const _StandardFonts();
 
-  /// The theme `FiberApp` shows above [context], in the mode and on the
-  /// system on screen, typed with the classes of the app.
-  ///
-  /// `theme.dart` reads it once, in the getter `context.theme`, and the
-  /// types come from that getter:
-  ///
-  /// ```dart
-  /// FiberTheme<AppColors, AppInteraction, AppSpacing, AppRadii, AppDurations> get theme => FiberTheme.of(this);
-  /// ```
-  ///
-  /// Outside a `FiberApp`, it is the [standard] theme in the light mode. It
-  /// throws when the theme on screen is not made of these classes, such as
-  /// a `FiberApp` given no theme while the app reads its own colors.
-  static FiberTheme<C, I, S, R, D> of<
-    C extends ThemeColors,
-    I extends ThemeInteraction,
-    S extends ThemeSpacing,
-    R extends ThemeRadii,
-    D extends ThemeDurations
-  >(BuildContext context) {
-    final theme =
-        FiberThemeScope.maybeOf(context) ?? standard.resolve(darkness: 0, platform: FiberPlatformScope.of(context));
-    if (theme is FiberTheme<C, I, S, R, D>) return theme;
-    throw FlutterError(
-      'The theme on screen is not a FiberTheme<$C, $I, $S, $R, $D>: give FiberApp the theme of the app, '
-      'such as theme: const AppTheme(), and read it with the theme library of its family.',
-    );
-  }
-
-  @internal
   @override
-  FiberTheme<C, I, S, R, D> resolve({required double darkness, required FiberPlatform platform}) => FiberTheme._on(
-    this,
-    screen: ThemeScreen(darkness: darkness, platform: platform),
-    fonts: fonts.resolve(platform),
-  );
+  ThemeFontFamily get family => FontFamily.system;
 }

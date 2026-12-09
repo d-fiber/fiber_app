@@ -62,11 +62,11 @@ import 'package:flutter/widgets.dart';
 ///     localization: const FiberLocalization(
 ///       delegates: GlobalMaterialLocalizations.delegates,
 ///     ),
-///     builder: (context, child) {
+///     builder: (_, child) {
 ///       return Theme(
 ///         data: ThemeData(
-///           colorSchemeSeed: context.theme.colors.action.primary,
-///           brightness: context.theme.brightness,
+///           colorSchemeSeed: AppTheme.colors.action.primary,
+///           brightness: AppTheme.colors.brightness,
 ///         ),
 ///         child: child ?? const SizedBox(),
 ///       );
@@ -89,8 +89,11 @@ import 'package:flutter/widgets.dart';
 /// and main text color for every text. It follows the light or dark mode
 /// of the system by itself, with an animation when the system switches,
 /// and gives the fonts and the sizes of the system the app runs on, within
-/// the family of the theme. A widget reads it with `context.theme`, the
-/// getter the `theme.dart` of the app declares.
+/// the family of the theme. A widget reads it with no `BuildContext`
+/// through the `AppTheme` of the app, such as `AppTheme.colors.accent`:
+/// when the mode or the system changes, `FiberApp` builds every widget
+/// below it again, each keeping its state, so that each reads the new
+/// values.
 ///
 /// `FiberWidgetsApp` brings no design of Material. Material widgets, such
 /// as `AppBar` or `TextField`, need the texts of Material: give them with
@@ -132,8 +135,8 @@ final class FiberApp extends StatelessWidget {
   /// Wraps every page, below the localizations and the [theme]: a theme of
   /// Material, a banner that shows the network is down.
   ///
-  /// Its context reads the theme, so a theme of Material can follow it:
-  /// `context.theme.colors.action.primary`.
+  /// It is built again when the mode changes, so a theme of Material made
+  /// here follows the theme: `AppTheme.colors.action.primary`.
   final TransitionBuilder? builder;
 
   /// The look of the app, such as the `AppTheme` of

@@ -28,31 +28,67 @@
 // in legal action.
 
 import 'package:fiber_app/fiber_app.dart';
+import 'package:fiber_app/src/app/theme/shown_theme.dart';
 import 'package:fiber_app/testing.dart';
 import 'package:fiber_app/theme/mobile.dart';
-import 'package:flutter/foundation.dart' show FlutterError, TargetPlatform;
-import 'package:flutter/widgets.dart' show Builder;
+import 'package:flutter/foundation.dart' show TargetPlatform;
+import 'package:flutter/widgets.dart' show Brightness, Builder, DefaultTextStyle;
 
 const ThemeColor _brand = ThemeColor(light: Color(0xFF4F46E5), dark: Color(0xFF818CF8));
 const ThemeColor _accent = ThemeColor(light: Color(0xFF7C3AED), dark: Color(0xFFA78BFA));
 
 final class _Colors extends ThemeColors {
-  const _Colors(super.screen)
-    : super(
-        action: const ActionColors(primary: _brand),
-        background: const BackgroundColors(
-          primary: ThemeColor(light: Color(0xFFF8FAFC), dark: Color(0xFF0B1120)),
-        ),
-        text: const TextColors(
-          primary: ThemeColor(light: Color(0xFF0F172A), dark: Color(0xFFF1F5F9)),
-        ),
-      );
+  const _Colors();
 
-  Color get accent => resolve(_accent);
+  @override
+  _ActionColors get action => const _ActionColors();
+
+  @override
+  BackgroundColors get background => const _BackgroundColors();
+
+  @override
+  TextColors get text => const _TextColors();
+
+  Color get accent => _accent.color;
+}
+
+final class _ActionColors extends ActionColors {
+  const _ActionColors();
+
+  @override
+  Color get primary => _brand.color;
+
+  Color get danger => const ThemeColor(light: Color(0xFFB91C1C), dark: Color(0xFFFCA5A5)).color;
+}
+
+final class _BackgroundColors extends BackgroundColors {
+  const _BackgroundColors();
+
+  @override
+  Color get primary => const ThemeColor(light: Color(0xFFF8FAFC), dark: Color(0xFF0B1120)).color;
+}
+
+final class _TextColors extends TextColors {
+  const _TextColors();
+
+  @override
+  Color get primary => const ThemeColor(light: Color(0xFF0F172A), dark: Color(0xFFF1F5F9)).color;
+}
+
+final class _Fonts extends ThemeFonts {
+  const _Fonts();
+
+  @override
+  ThemeFontFamily get family => const GenAssetFont('Inter');
+
+  TextStyle get price => styleOf(const ThemeFont(size: 20, weight: FontWeight.w700, android: FontOverride(size: 19)));
 }
 
 final class _Interaction extends ThemeInteraction {
-  const _Interaction(super.screen) : super(iosTarget: 46);
+  const _Interaction();
+
+  @override
+  double get iosTarget => 46;
 
   double get swipeThreshold => 64;
 }
@@ -63,18 +99,29 @@ final class _Durations extends ThemeDurations {
   Duration get splash => const Duration(milliseconds: 1200);
 }
 
-typedef _Shown = FiberTheme<_Colors, _Interaction, ThemeSpacing, ThemeRadii, _Durations>;
+final class _Theme extends FiberTheme {
+  static const _Colors colors = _Colors();
+  static const _Fonts fonts = _Fonts();
+  static const _Interaction interaction = _Interaction();
+  static const _Durations durations = _Durations();
 
-final class _Theme extends FiberTheme<_Colors, _Interaction, ThemeSpacing, ThemeRadii, _Durations> {
-  const _Theme()
-    : super(
-        colors: _Colors.new,
-        fonts: const ThemeFonts(family: GenAssetFont('Inter')),
-        interaction: _Interaction.new,
-        spacing: const ThemeSpacing(),
-        radii: const ThemeRadii(),
-        durations: const _Durations(),
-      );
+  const _Theme() : super(colors: colors, fonts: fonts, durations: durations);
+}
+
+final class _SystemFonts extends ThemeFonts {
+  const _SystemFonts();
+
+  @override
+  ThemeFontFamily get family => FontFamily.system;
+}
+
+/// Shows [_Theme] in [darkness] on [platform], as `FiberApp` would.
+void _show({required double darkness, required FiberPlatform platform}) {
+  ShownTheme.current
+    ..darkness = darkness
+    ..adaptedPlatform = platform
+    ..theme = const _Theme();
+  addTearDown(ShownTheme.current.reset);
 }
 
 AppRouter _router({required void Function(BuildContext context) read}) {
@@ -99,49 +146,67 @@ AppRouter _router({required void Function(BuildContext context) read}) {
 
 void main() {
   group('FiberTheme', () {
-    test('gives the values the app adds, typed and in the mode of the screen', () {
-      // Act
-      final shown = const _Theme().resolve(darkness: 1, platform: FiberPlatform.ios);
-
-      // Assert
-      expect(shown.isDark, isTrue);
-      expect(shown.colors.accent, _accent.dark);
-      expect(shown.colors.action.primary, _brand.dark);
-      expect(shown.interaction.swipeThreshold, 64);
-      expect(shown.interaction.minTarget, 46);
-      expect(shown.durations.splash, const Duration(milliseconds: 1200));
-      expect(shown.fonts.body1.fontFamily, 'Inter');
-    });
-
-    test('reads a theme not shown yet in the light mode', () {
-      // Act
-      const theme = _Theme();
-
-      // Assert
-      expect(theme.isDark, isFalse);
-      expect(theme.colors.accent, _accent.light);
-      expect(theme.interaction.pressed, _brand.withOpacity(0.16).light);
-    });
-
-    test('gives a red brand on a light grey background when the app gives no theme', () {
-      // Act
-      final shown = FiberTheme.standard.resolve(darkness: 1, platform: FiberPlatform.android);
-
-      // Assert
-      expect(shown.colors.action.primary, const Color(0xFFFA062B));
-      expect(shown.colors.background.primary, const Color(0xFF0B0B0C));
-      expect(shown.colors.text.primary, const Color(0xFFF1F2F4));
-      expect(shown.fonts.body1.fontFamily, isNull);
-    });
-
-    testWidgets('of gives the theme of FiberApp typed with the classes of the app', (tester) async {
+    test('gives the values the app adds, typed and in the mode shown', () {
       // Arrange
-      _Shown? seen;
+      _show(darkness: 1, platform: FiberPlatform.ios);
+
+      // Act
+      const colors = _Theme.colors;
+
+      // Assert
+      expect(colors.isDark, isTrue);
+      expect(colors.brightness, Brightness.dark);
+      expect(colors.accent, _accent.dark);
+      expect(colors.action.primary, _brand.dark);
+      expect(colors.action.danger, const Color(0xFFFCA5A5));
+      expect(_Theme.interaction.swipeThreshold, 64);
+      expect(_Theme.interaction.minTarget, 46);
+      expect(_Theme.durations.splash, const Duration(milliseconds: 1200));
+      expect(_Theme.fonts.body1.fontFamily, 'Inter');
+      expect(_Theme.fonts.price.fontSize, 20);
+    });
+
+    test('reads the theme in the light mode outside a FiberApp', () {
+      // Act
+      const colors = _Theme.colors;
+
+      // Assert
+      expect(colors.isDark, isFalse);
+      expect(colors.accent, _accent.light);
+    });
+
+    testWidgets('FiberApp shows a red brand on a light grey background when the app gives no theme', (tester) async {
+      // Arrange
+      TextStyle? style;
 
       // Act
       await tester.pumpFiberApp(
         FiberApp(
-          router: _router(read: (context) => seen = FiberTheme.of(context)),
+          router: _router(read: (context) => style = DefaultTextStyle.of(context).style),
+          title: () => 'Home',
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // Assert
+      expect(style?.color, const Color(0xFF1C1D27));
+      expect(style?.fontFamily, isNull);
+    });
+
+    testWidgets('FiberApp adapts the values read without a context to the system', (tester) async {
+      // Arrange
+      double? target;
+      double? price;
+
+      // Act
+      await tester.pumpFiberApp(
+        FiberApp(
+          router: _router(
+            read: (_) {
+              target = _Theme.interaction.minTarget;
+              price = _Theme.fonts.price.fontSize;
+            },
+          ),
           title: () => 'Home',
           theme: const _Theme(),
         ),
@@ -149,57 +214,18 @@ void main() {
       await tester.pumpAndSettle();
 
       // Assert
-      expect(seen?.colors.accent, _accent.light);
-      expect(seen?.interaction.minTarget, 46);
-    }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
-
-    testWidgets('of refuses classes the theme on screen is not made of', (tester) async {
-      // Arrange
-      _Shown Function()? read;
-
-      // Act
-      await tester.pumpFiberApp(
-        FiberApp(
-          router: _router(read: (context) => read = () => FiberTheme.of(context)),
-          title: () => 'Home',
-        ),
-      );
-      await tester.pumpAndSettle();
-
-      // Assert
-      expect(
-        read,
-        throwsA(isA<FlutterError>().having((error) => error.message, 'message', contains('theme: const AppTheme()'))),
-      );
-    });
-
-    testWidgets('of gives the standard theme in the light mode outside a FiberApp', (tester) async {
-      // Arrange
-      FiberTheme<ThemeColors, ThemeInteraction, ThemeSpacing, ThemeRadii, ThemeDurations>? seen;
-
-      // Act
-      await tester.pumpWidget(
-        Builder(
-          builder: (context) {
-            seen = FiberTheme.of(context);
-            return const SizedBox();
-          },
-        ),
-      );
-
-      // Assert
-      expect(seen?.colors.action.primary, const Color(0xFFFA062B));
-      expect(seen?.isDark, isFalse);
-    });
+      expect(target, 48);
+      expect(price, 19);
+    }, variant: TargetPlatformVariant.only(TargetPlatform.android));
   });
 
   group('ThemeFonts', () {
     test('writes every style in the family of the theme', () {
       // Arrange
-      const fonts = ThemeFonts(family: GenAssetFont('Inter'));
+      _show(darkness: 0, platform: FiberPlatform.android);
 
       // Act
-      final body = fonts.resolve(FiberPlatform.android).body1;
+      final body = _Theme.fonts.body1;
 
       // Assert
       expect(body.fontFamily, 'Inter');
@@ -208,11 +234,8 @@ void main() {
     });
 
     test('leaves the family to the system with FontFamily.system', () {
-      // Arrange
-      const fonts = ThemeFonts(family: FontFamily.system);
-
       // Act
-      final title = fonts.resolve(FiberPlatform.android).title1;
+      final title = const _SystemFonts().title1;
 
       // Assert
       expect(title.fontFamily, isNull);
@@ -220,11 +243,8 @@ void main() {
     });
 
     testWidgets('writes the styles in a font of Google Fonts', (tester) async {
-      // Arrange
-      const fonts = ThemeFonts(family: FontFamily.inter);
-
       // Act
-      final body = fonts.resolve(FiberPlatform.ios).body1;
+      final body = const _InterFonts().body1;
 
       // Assert
       expect(body.fontFamily, 'Inter_regular');
@@ -232,14 +252,8 @@ void main() {
     });
 
     test('keeps the family of a style that names its own', () {
-      // Arrange
-      const fonts = ThemeFonts(
-        family: GenAssetFont('Inter'),
-        display: ThemeFont(size: 40, weight: FontWeight.w800, family: GenAssetFont('Lora')),
-      );
-
       // Act
-      final display = fonts.resolve(FiberPlatform.ios).display;
+      final display = const _LoraDisplayFonts().display;
 
       // Assert
       expect(display.fontFamily, 'Lora');
@@ -248,7 +262,8 @@ void main() {
 
     test('follows the scale of iOS from caption 2 to display', () {
       // Arrange
-      final fonts = const ThemeFonts(family: FontFamily.system).resolve(FiberPlatform.ios);
+      _show(darkness: 0, platform: FiberPlatform.ios);
+      const fonts = _SystemFonts();
 
       // Act
       final scale = <TextStyle>[
@@ -276,18 +291,13 @@ void main() {
     });
 
     test('changes a style on Android only, and keeps the rest of it', () {
-      // Arrange
-      const fonts = ThemeFonts(
-        family: FontFamily.system,
-        body1: ThemeFont(size: 17, height: 22 / 17, android: FontOverride(size: 16)),
-      );
-
       // Act
-      final sizes = [for (final platform in FiberPlatform.values) fonts.resolve(platform).body1.fontSize];
+      final sizes = <double?>[
+        for (final platform in FiberPlatform.values) _sizeOn(platform: platform, read: () => _Theme.fonts.price),
+      ];
 
       // Assert
-      expect(sizes, <double>[16, 17, 17, 16, 16]);
-      expect(fonts.resolve(FiberPlatform.android).body1.height, 22 / 17);
+      expect(sizes, <double>[19, 20, 20, 19, 19]);
     });
 
     test('a strong font is two weights heavier on both systems', () {
@@ -310,29 +320,63 @@ void main() {
 
   group('ThemeInteraction', () {
     test('a control is 48 pixels on Android and 44 on iOS, with no pointer', () {
-      // Arrange
-      const android = ThemeScreen(darkness: 0, platform: FiberPlatform.android, brand: _brand);
-      const ios = ThemeScreen(darkness: 0, platform: FiberPlatform.ios, brand: _brand);
-
       // Act
-      final targets = <double>[const ThemeInteraction(android).minTarget, const ThemeInteraction(ios).minTarget];
+      final targets = <double>[
+        for (final platform in <FiberPlatform>[FiberPlatform.android, FiberPlatform.ios]) _targetOn(platform: platform),
+      ];
 
       // Assert
       expect(targets, <double>[48, 44]);
-      expect(const ThemeInteraction(android).hasPointer, isFalse);
-      expect(const ThemeInteraction(android).scrollbarThickness, 4);
+      expect(const ThemeInteraction().hasPointer, isFalse);
+      expect(const ThemeInteraction().scrollbarThickness, 4);
     });
 
-    test('fades the color of the brand over a pressed or focused control, unless given', () {
+    test('fades the color of the brand over a pressed or focused control, unless overridden', () {
       // Arrange
-      const screen = ThemeScreen(darkness: 1, platform: FiberPlatform.android, brand: _brand);
+      _show(darkness: 1, platform: FiberPlatform.android);
 
       // Act
-      const interaction = ThemeInteraction(screen, focused: ThemeColor.both(Color(0x14000000)));
+      const interaction = _FocusedInteraction();
 
       // Assert
       expect(interaction.pressed, _brand.withOpacity(0.16).dark);
       expect(interaction.focused, const Color(0x14000000));
     });
   });
+}
+
+final class _InterFonts extends ThemeFonts {
+  const _InterFonts();
+
+  @override
+  ThemeFontFamily get family => FontFamily.inter;
+}
+
+final class _LoraDisplayFonts extends ThemeFonts {
+  const _LoraDisplayFonts();
+
+  @override
+  ThemeFontFamily get family => const GenAssetFont('Inter');
+
+  @override
+  TextStyle get display => styleOf(const ThemeFont(size: 40, weight: FontWeight.w800, family: GenAssetFont('Lora')));
+}
+
+final class _FocusedInteraction extends ThemeInteraction {
+  const _FocusedInteraction();
+
+  @override
+  Color get focused => const Color(0x14000000);
+}
+
+double? _sizeOn({required FiberPlatform platform, required TextStyle Function() read}) {
+  ShownTheme.current.adaptedPlatform = platform;
+  addTearDown(ShownTheme.current.reset);
+  return read().fontSize;
+}
+
+double _targetOn({required FiberPlatform platform}) {
+  ShownTheme.current.adaptedPlatform = platform;
+  addTearDown(ShownTheme.current.reset);
+  return const ThemeInteraction().minTarget;
 }

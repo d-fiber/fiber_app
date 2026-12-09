@@ -27,19 +27,22 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'package:fiber_app/src/app/theme/shown_theme.dart';
 import 'package:fiber_parity/parity.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 
 /// A color of the theme, written once for the light mode and the dark mode.
 ///
-/// A screen never asks which mode the app is in: it reads its colors with
-/// `context.theme`, which gives the value of the mode on screen, and moves
-/// from one to the other while the app switches.
+/// A theme declares each of its colors as a getter that gives the [color]
+/// of a constant [ThemeColor]: the screen reads a plain [Color], in the
+/// mode on screen, and `FiberApp` builds the screens again when the mode
+/// changes, moving from one color to the other.
 ///
 /// ```dart
-/// const brand = ThemeColor(light: Color(0xFF4F46E5), dark: Color(0xFF818CF8));
-/// const white = ThemeColor.both(Color(0xFFFFFFFF));
+/// Color get accent => const ThemeColor(light: Color(0xFF7C3AED), dark: Color(0xFFA78BFA)).color;
+///
+/// Icon(Icons.star, color: AppTheme.colors.accent);
 /// ```
 final class ThemeColor with Parity {
   /// The color in the light mode.
@@ -55,13 +58,22 @@ final class ThemeColor with Parity {
   /// on a button.
   const ThemeColor.both(Color color) : light = color, dark = color;
 
+  /// This color in the mode `FiberApp` shows: [light] in the light mode,
+  /// [dark] in the dark mode, and the colors between while the app moves
+  /// from one to the other.
+  ///
+  /// Read it in the `build` of a widget, or in a getter the widget reads
+  /// there, so that it follows the mode when `FiberApp` builds the widget
+  /// again.
+  Color get color => resolve(ShownTheme.current.darkness);
+
   /// This color with [opacity] times its own opacity, in both modes.
   ///
   /// The theme writes its softer colors this way, such as a secondary text
   /// at 60% of the main one:
   ///
   /// ```dart
-  /// ThemeColor(light: Color(0xFF111827), dark: Color(0xFFF9FAFB)).withOpacity(0.6);
+  /// const ThemeColor(light: Color(0xFF111827), dark: Color(0xFFF9FAFB)).withOpacity(0.6).color;
   /// ```
   ThemeColor withOpacity(double opacity) => ThemeColor(
     light: _faded(color: light, opacity: opacity),

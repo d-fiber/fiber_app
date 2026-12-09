@@ -27,82 +27,78 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/app/platform/fiber_platform.dart';
 import 'package:fiber_app/src/app/theme/desktop/theme_font.dart';
 import 'package:fiber_app/src/app/theme/fonts/family_fonts.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 
 /// The styles of text of the app, each a [ThemeFont] that may change on
 /// macOS, on Windows or on Linux.
 ///
-/// Only `family` is required: `FontFamily.system`, a font of Google Fonts
-/// such as `FontFamily.inter`, or a font the app ships in `assets/fonts/`,
-/// such as `Assets.fonts.poppins`. The defaults follow the scale of macOS,
-/// denser than on a phone, as a computer is read closer and with a mouse:
-/// from `caption1`, 10 points, to `display`, 30, with a body of 13. Each
-/// title has a regular and a strong weight.
-///
-/// A screen reads them with `context.theme.fonts`, as the [TextStyle] of
-/// the system it runs on:
+/// Only `family` is required, an abstract getter the app must override:
+/// `FontFamily.system`, a font of Google Fonts such as `FontFamily.inter`,
+/// or a font the app ships in `assets/fonts/`, such as
+/// `Assets.fonts.poppins`. Every style is a getter with a default, which
+/// follows the scale of macOS, denser than on a phone, as a computer is
+/// read closer and with a mouse: from `caption1`, 10 points, to `display`,
+/// 30, with a body of 13. Each title has a regular and a strong weight. The
+/// app overrides a style to change it, and adds its own as new getters:
 ///
 /// ```dart
 /// final class AppFonts extends ThemeFonts {
-///   const AppFonts() : super(family: FontFamily.system);
+///   const AppFonts();
+///
+///   @override
+///   ThemeFontFamily get family => FontFamily.system;
+///
+///   @override
+///   TextStyle get body1 => styleOf(const ThemeFont(size: 13, height: 16 / 13, windows: FontOverride(size: 14)));
 /// }
 ///
-/// Text(S.settings.title, style: context.theme.fonts.title1Strong);
+/// Text(S.settings.title, style: AppTheme.fonts.title1Strong);
 /// ```
-base class ThemeFonts extends FamilyFonts {
-  final ThemeFont _title1Strong;
-  final ThemeFont _title2Strong;
-  final ThemeFont _title3Strong;
-  final ThemeFont _subtitle1;
-  final ThemeFont _subtitle2;
+abstract base class ThemeFonts extends FamilyFonts {
+  /// The styles of the app: every style has a default.
+  const ThemeFonts();
 
-  /// The styles of the app, in `family`: every style has a default.
-  const ThemeFonts({
-    required super.family,
-    ThemeFont super.display = const ThemeFont(size: 30, weight: FontWeight.w700, height: 40 / 30),
-    ThemeFont super.largeTitle = const ThemeFont(size: 26, height: 32 / 26),
-    ThemeFont super.title1 = const ThemeFont(size: 22, height: 26 / 22),
-    this._title1Strong = const ThemeFont(size: 22, weight: FontWeight.w700, height: 26 / 22),
-    ThemeFont super.title2 = const ThemeFont(size: 17, height: 22 / 17),
-    this._title2Strong = const ThemeFont(size: 17, weight: FontWeight.w700, height: 22 / 17),
-    ThemeFont super.title3 = const ThemeFont(size: 15, height: 20 / 15),
-    this._title3Strong = const ThemeFont(size: 15, weight: FontWeight.w600, height: 20 / 15),
-    this._subtitle1 = const ThemeFont(size: 13, weight: FontWeight.w700, height: 16 / 13),
-    this._subtitle2 = const ThemeFont(size: 11, height: 14 / 11),
-    ThemeFont super.body1 = const ThemeFont(size: 13, height: 16 / 13),
-    ThemeFont super.body1Strong = const ThemeFont(size: 13, weight: FontWeight.w600, height: 16 / 13),
-    ThemeFont super.caption1 = const ThemeFont(size: 10, height: 13 / 10),
-    ThemeFont super.caption1Strong = const ThemeFont(size: 10, weight: FontWeight.w600, height: 13 / 10),
-  });
+  @override
+  TextStyle get display => styleOf(const ThemeFont(size: 30, weight: FontWeight.w700, height: 40 / 30));
 
-  ThemeFonts._on(ThemeFonts fonts, FiberPlatform platform)
-    : _title1Strong = fonts._title1Strong,
-      _title2Strong = fonts._title2Strong,
-      _title3Strong = fonts._title3Strong,
-      _subtitle1 = fonts._subtitle1,
-      _subtitle2 = fonts._subtitle2,
-      super.on(fonts, platform);
+  @override
+  TextStyle get largeTitle => styleOf(const ThemeFont(size: 26, height: 32 / 26));
+
+  @override
+  TextStyle get title1 => styleOf(const ThemeFont(size: 22, height: 26 / 22));
 
   /// `title1`, bold.
-  TextStyle get title1Strong => styleOf(_title1Strong);
+  TextStyle get title1Strong => styleOf(const ThemeFont(size: 22, weight: FontWeight.w700, height: 26 / 22));
+
+  @override
+  TextStyle get title2 => styleOf(const ThemeFont(size: 17, height: 22 / 17));
 
   /// `title2`, bold.
-  TextStyle get title2Strong => styleOf(_title2Strong);
+  TextStyle get title2Strong => styleOf(const ThemeFont(size: 17, weight: FontWeight.w700, height: 22 / 17));
+
+  @override
+  TextStyle get title3 => styleOf(const ThemeFont(size: 15, height: 20 / 15));
 
   /// `title3`, semi-bold.
-  TextStyle get title3Strong => styleOf(_title3Strong);
+  TextStyle get title3Strong => styleOf(const ThemeFont(size: 15, weight: FontWeight.w600, height: 20 / 15));
 
   /// The title of a group, one step above [subtitle2].
-  TextStyle get subtitle1 => styleOf(_subtitle1);
+  TextStyle get subtitle1 => styleOf(const ThemeFont(size: 13, weight: FontWeight.w700, height: 16 / 13));
 
   /// The title of a small group, such as a list or a form.
-  TextStyle get subtitle2 => styleOf(_subtitle2);
+  TextStyle get subtitle2 => styleOf(const ThemeFont(size: 11, height: 14 / 11));
 
-  /// These styles as shown on [platform].
-  @internal
-  ThemeFonts resolve(FiberPlatform platform) => ThemeFonts._on(this, platform);
+  @override
+  TextStyle get body1 => styleOf(const ThemeFont(size: 13, height: 16 / 13));
+
+  @override
+  TextStyle get body1Strong => styleOf(const ThemeFont(size: 13, weight: FontWeight.w600, height: 16 / 13));
+
+  @override
+  TextStyle get caption1 => styleOf(const ThemeFont(size: 10, height: 13 / 10));
+
+  @override
+  TextStyle get caption1Strong => styleOf(const ThemeFont(size: 10, weight: FontWeight.w600, height: 13 / 10));
 }

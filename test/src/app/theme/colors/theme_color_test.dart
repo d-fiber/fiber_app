@@ -28,11 +28,17 @@
 // in legal action.
 
 import 'package:fiber_app/fiber_app.dart';
+import 'package:fiber_app/src/app/theme/shown_theme.dart';
 import 'package:fiber_app/theme/mobile.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 const Color _white = Color(0xFFFFFFFF);
 const Color _black = Color(0xFF000000);
+
+void _showDarkness(double darkness) {
+  ShownTheme.current.darkness = darkness;
+  addTearDown(ShownTheme.current.reset);
+}
 
 void main() {
   test('gives the light color in the light mode and the dark one in the dark mode', () {
@@ -40,8 +46,9 @@ void main() {
     const color = ThemeColor(light: _white, dark: _black);
 
     // Act
-    final light = color.resolve(0);
-    final dark = color.resolve(1);
+    final light = color.color;
+    _showDarkness(1);
+    final dark = color.color;
 
     // Assert
     expect(light, _white);
@@ -51,20 +58,24 @@ void main() {
   test('gives a color between the two while the mode changes', () {
     // Arrange
     const color = ThemeColor(light: _white, dark: _black);
+    _showDarkness(0.5);
 
     // Act
-    final middle = color.resolve(0.5);
+    final middle = color.color;
 
     // Assert
     expect(middle, Color.lerp(_white, _black, 0.5));
   });
 
   test('both gives one color in the two modes', () {
+    // Arrange
+    _showDarkness(1);
+
     // Act
     const color = ThemeColor.both(_white);
 
     // Assert
-    expect(color.resolve(1), _white);
+    expect(color.color, _white);
     expect(color, const ThemeColor(light: _white, dark: _white));
   });
 

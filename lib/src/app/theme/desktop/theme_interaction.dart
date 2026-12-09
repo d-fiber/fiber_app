@@ -29,51 +29,46 @@
 
 import 'package:fiber_app/src/app/theme/interaction/family_interaction.dart';
 
-/// How the controls of the app answer a mouse and a keyboard, as
-/// `context.theme` gives it: their smallest size, the colors laid over
-/// them when they are pressed, hovered or focused, and the thickness of the
-/// scroll bars.
+/// How the controls of the app answer a mouse and a keyboard: their
+/// smallest size, the colors laid over them when they are pressed, hovered
+/// or focused, and the thickness of the scroll bars.
 ///
-/// Every value has a default: a control is at least 28 pixels on macOS and
-/// 32 on Windows and Linux, denser than on a phone, and the scroll bars are
-/// 8 pixels thick. The colors are the color of the brand, faded: 16% when
-/// pressed, 8% when hovered and 12% when focused.
+/// Every value is a getter with a default: a control is at least 28 pixels
+/// on macOS and 32 on Windows and Linux, denser than on a phone, and the
+/// scroll bars are 8 pixels thick. The colors are the color of the brand,
+/// faded: 16% when pressed, 8% when hovered and 12% when focused.
 ///
-/// An app writes its own in `lib/src/common/theme/interaction.dart`. Its
-/// constructor takes the screen the theme shows and hands it on, and a
-/// value of its own is a getter, read like the others:
+/// An app writes its own in `lib/src/common/theme/interaction.dart`: it
+/// overrides the values it changes and adds its own as new getters:
 ///
 /// ```dart
 /// final class AppInteraction extends ThemeInteraction {
-///   const AppInteraction(super.screen)
-///     : super(hovered: const ThemeColor(light: Color(0x0F000000), dark: Color(0x14FFFFFF)));
+///   const AppInteraction();
+///
+///   @override
+///   Color get hovered => const ThemeColor(light: Color(0x0F000000), dark: Color(0x14FFFFFF)).color;
 ///
 ///   double get dragThreshold => 4;
 /// }
 ///
-/// ColoredBox(color: context.theme.interaction.hovered, child: row);
+/// ColoredBox(color: AppTheme.interaction.hovered, child: row);
 /// ```
 base class ThemeInteraction extends FamilyInteraction {
-  /// The smallest side of a control on macOS.
-  final double macosTarget;
+  /// The interaction of the app, each value with its default.
+  const ThemeInteraction();
 
-  /// The smallest side of a control on Windows and Linux.
-  final double target;
+  /// The smallest side of a control on macOS, 28 unless overridden.
+  double get macosTarget => 28;
 
-  /// The interaction of the app on the screen the theme shows, each value
-  /// with its default.
-  const ThemeInteraction(
-    super.screen, {
-    this.macosTarget = 28,
-    this.target = 32,
-    super.pressed,
-    super.hovered,
-    super.focused,
-    super.scrollbarThickness = 8,
-  });
+  /// The smallest side of a control on Windows and Linux, 32 unless
+  /// overridden.
+  double get target => 32;
 
   @override
-  double get minTarget => screen.platform.isApple ? macosTarget : target;
+  double get scrollbarThickness => 8;
+
+  @override
+  double get minTarget => platform.isApple ? macosTarget : target;
 
   @override
   bool get hasPointer => true;

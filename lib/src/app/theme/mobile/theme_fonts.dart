@@ -27,76 +27,81 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/app/platform/fiber_platform.dart';
 import 'package:fiber_app/src/app/theme/fonts/family_fonts.dart';
 import 'package:fiber_app/src/app/theme/mobile/theme_font.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 
 /// The styles of text of the app, each a [ThemeFont] that may change on
 /// Android or on iOS.
 ///
-/// Only `family` is required: `FontFamily.system`, a font of Google Fonts
-/// such as `FontFamily.inter`, or a font the app ships in `assets/fonts/`,
-/// such as `Assets.fonts.poppins`. The defaults follow the scale of iOS,
-/// from [caption2], 12 points, to `display`, 60, with a body of 17, on both
-/// systems: give a style an `android` change to make it differ on Android
-/// only.
-///
-/// A screen reads them with `context.theme.fonts`, as the [TextStyle] of
-/// the system it runs on:
+/// Only `family` is required, an abstract getter the app must override:
+/// `FontFamily.system`, a font of Google Fonts such as `FontFamily.inter`,
+/// or a font the app ships in `assets/fonts/`, such as
+/// `Assets.fonts.poppins`. Every style is a getter with a default, which
+/// follows the scale of iOS, from [caption2], 12 points, to `display`, 60,
+/// with a body of 17, on both systems. The app overrides a style to change
+/// it, and adds its own as new getters, each the `styleOf` a constant
+/// [ThemeFont]:
 ///
 /// ```dart
 /// final class AppFonts extends ThemeFonts {
-///   const AppFonts()
-///     : super(
-///         family: FontFamily.inter,
-///         body1: const ThemeFont(size: 17, height: 22 / 17, android: FontOverride(size: 16, height: 24 / 16)),
-///       );
-/// }
+///   const AppFonts();
 ///
-/// Text('Tasks', style: context.theme.fonts.title1);
-/// Text('3 left', style: context.theme.fonts.caption2.copyWith(color: context.theme.colors.text.secondary));
+///   @override
+///   ThemeFontFamily get family => FontFamily.inter;
+///
+///   @override
+///   TextStyle get body1 => styleOf(const ThemeFont(size: 17, height: 22 / 17, android: FontOverride(size: 16)));
+///
+///   TextStyle get price => styleOf(const ThemeFont(size: 20, weight: FontWeight.w700));
+/// }
 /// ```
-base class ThemeFonts extends FamilyFonts {
-  final ThemeFont _body2;
-  final ThemeFont _body2Strong;
-  final ThemeFont _caption2;
+///
+/// A screen reads them through the `AppTheme` of the app, as the
+/// [TextStyle] of the system it runs on:
+///
+/// ```dart
+/// Text('Tasks', style: AppTheme.fonts.title1);
+/// Text('3 left', style: AppTheme.fonts.caption2.copyWith(color: AppTheme.colors.text.secondary));
+/// ```
+abstract base class ThemeFonts extends FamilyFonts {
+  /// The styles of the app: every style has a default.
+  const ThemeFonts();
 
-  /// The styles of the app, in `family`: every style has a default.
-  const ThemeFonts({
-    required super.family,
-    ThemeFont super.display = const ThemeFont(size: 60, weight: FontWeight.w700, height: 70 / 60),
-    ThemeFont super.largeTitle = const ThemeFont(size: 34, weight: FontWeight.w700, height: 41 / 34),
-    ThemeFont super.title1 = const ThemeFont(size: 28, weight: FontWeight.w700, height: 34 / 28),
-    ThemeFont super.title2 = const ThemeFont(size: 22, weight: FontWeight.w600, height: 28 / 22),
-    ThemeFont super.title3 = const ThemeFont(size: 20, weight: FontWeight.w600, height: 25 / 20),
-    ThemeFont super.body1 = const ThemeFont(size: 17, height: 22 / 17),
-    ThemeFont super.body1Strong = const ThemeFont(size: 17, weight: FontWeight.w600, height: 22 / 17),
-    this._body2 = const ThemeFont(size: 15, height: 20 / 15),
-    this._body2Strong = const ThemeFont(size: 15, weight: FontWeight.w600, height: 20 / 15),
-    ThemeFont super.caption1 = const ThemeFont(size: 13, height: 18 / 13),
-    ThemeFont super.caption1Strong = const ThemeFont(size: 13, weight: FontWeight.w600, height: 18 / 13),
-    this._caption2 = const ThemeFont(size: 12, height: 16 / 12),
-  });
+  @override
+  TextStyle get display => styleOf(const ThemeFont(size: 60, weight: FontWeight.w700, height: 70 / 60));
 
-  ThemeFonts._on(ThemeFonts fonts, FiberPlatform platform)
-    : _body2 = fonts._body2,
-      _body2Strong = fonts._body2Strong,
-      _caption2 = fonts._caption2,
-      super.on(fonts, platform);
+  @override
+  TextStyle get largeTitle => styleOf(const ThemeFont(size: 34, weight: FontWeight.w700, height: 41 / 34));
+
+  @override
+  TextStyle get title1 => styleOf(const ThemeFont(size: 28, weight: FontWeight.w700, height: 34 / 28));
+
+  @override
+  TextStyle get title2 => styleOf(const ThemeFont(size: 22, weight: FontWeight.w600, height: 28 / 22));
+
+  @override
+  TextStyle get title3 => styleOf(const ThemeFont(size: 20, weight: FontWeight.w600, height: 25 / 20));
+
+  @override
+  TextStyle get body1 => styleOf(const ThemeFont(size: 17, height: 22 / 17));
+
+  @override
+  TextStyle get body1Strong => styleOf(const ThemeFont(size: 17, weight: FontWeight.w600, height: 22 / 17));
 
   /// A secondary paragraph, one step below `body1`, such as the detail of an
   /// item.
-  TextStyle get body2 => styleOf(_body2);
+  TextStyle get body2 => styleOf(const ThemeFont(size: 15, height: 20 / 15));
 
   /// [body2], semi-bold.
-  TextStyle get body2Strong => styleOf(_body2Strong);
+  TextStyle get body2Strong => styleOf(const ThemeFont(size: 15, weight: FontWeight.w600, height: 20 / 15));
+
+  @override
+  TextStyle get caption1 => styleOf(const ThemeFont(size: 13, height: 18 / 13));
+
+  @override
+  TextStyle get caption1Strong => styleOf(const ThemeFont(size: 13, weight: FontWeight.w600, height: 18 / 13));
 
   /// The smallest text, such as a date, a badge or a legal mention.
-  TextStyle get caption2 => styleOf(_caption2);
-
-  /// These styles as shown on [platform].
-  @internal
-  ThemeFonts resolve(FiberPlatform platform) => ThemeFonts._on(this, platform);
+  TextStyle get caption2 => styleOf(const ThemeFont(size: 12, height: 16 / 12));
 }

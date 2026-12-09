@@ -31,7 +31,7 @@ import 'package:fiber_app/fiber_app.dart';
 import 'package:fiber_app/testing.dart';
 import 'package:fiber_app/theme/mobile.dart';
 import 'package:flutter/foundation.dart' show TargetPlatform;
-import 'package:flutter/widgets.dart' show Brightness, Builder, ColoredBox, DefaultTextStyle;
+import 'package:flutter/widgets.dart' show Brightness, ColoredBox, DefaultTextStyle, State, StatefulWidget;
 
 const ThemeColor _brand = ThemeColor(light: Color(0xFF4F46E5), dark: Color(0xFF818CF8));
 const ThemeColor _page = ThemeColor(light: Color(0xFFF8FAFC), dark: Color(0xFF0B1120));
@@ -39,54 +39,108 @@ const ThemeColor _ink = ThemeColor(light: Color(0xFF0F172A), dark: Color(0xFFF1F
 const ThemeColor _accent = ThemeColor(light: Color(0xFF7C3AED), dark: Color(0xFFA78BFA));
 
 final class _Colors extends ThemeColors {
-  const _Colors(super.screen)
-    : super(
-        action: const ActionColors(primary: _brand),
-        background: const BackgroundColors(primary: _page),
-        text: const TextColors(primary: _ink),
-      );
+  const _Colors();
 
-  Color get accent => resolve(_accent);
+  @override
+  ActionColors get action => const _ActionColors();
+
+  @override
+  BackgroundColors get background => const _BackgroundColors();
+
+  @override
+  TextColors get text => const _TextColors();
+
+  Color get accent => _accent.color;
 }
 
-typedef _Shown = FiberTheme<_Colors, ThemeInteraction, ThemeSpacing, ThemeRadii, ThemeDurations>;
+final class _ActionColors extends ActionColors {
+  const _ActionColors();
 
-final class _Theme extends FiberTheme<_Colors, ThemeInteraction, ThemeSpacing, ThemeRadii, ThemeDurations> {
-  const _Theme({super.durations = const ThemeDurations()})
-    : super(
-        colors: _Colors.new,
-        fonts: const ThemeFonts(family: GenAssetFont('Inter')),
-        interaction: ThemeInteraction.new,
-        spacing: const ThemeSpacing(),
-        radii: const ThemeRadii(),
-      );
+  @override
+  Color get primary => _brand.color;
 }
 
-/// The theme the page last read.
-_Shown? _seen;
+final class _BackgroundColors extends BackgroundColors {
+  const _BackgroundColors();
+
+  @override
+  Color get primary => _page.color;
+}
+
+final class _TextColors extends TextColors {
+  const _TextColors();
+
+  @override
+  Color get primary => _ink.color;
+}
+
+final class _Fonts extends ThemeFonts {
+  const _Fonts();
+
+  @override
+  ThemeFontFamily get family => const GenAssetFont('Inter');
+}
+
+final class _InstantDurations extends ThemeDurations {
+  const _InstantDurations();
+
+  @override
+  Duration get themeChange => Duration.zero;
+}
+
+final class _Theme extends FiberTheme {
+  static const _Colors colors = _Colors();
+  static const _Fonts fonts = _Fonts();
+  static const ThemeInteraction interaction = ThemeInteraction();
+
+  const _Theme() : super(colors: colors, fonts: fonts);
+}
+
+final class _InstantTheme extends FiberTheme {
+  const _InstantTheme() : super(colors: _Theme.colors, fonts: _Theme.fonts, durations: const _InstantDurations());
+}
+
+/// The accent the page last read, on each of its builds.
+final List<Color> _accents = <Color>[];
+
+/// The states of the page created so far.
+final List<State<_Page>> _states = <State<_Page>>[];
+
+/// A page that reads the theme with no context, and is built from a
+/// constant, which nothing but `FiberApp` builds again.
+final class _Page extends StatefulWidget {
+  const _Page();
+
+  @override
+  State<_Page> createState() => _PageState();
+}
+
+final class _PageState extends State<_Page> {
+  @override
+  void initState() {
+    super.initState();
+    _states.add(this);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    _accents.add(_Theme.colors.accent);
+    return Text('home', style: TextStyle(color: _Theme.colors.accent));
+  }
+}
 
 AppRouter _router() {
   final router = AppRouter(
     initialLocation: '/home',
-    routes: [
-      ViewRoute(
-        path: '/home',
-        view: Text,
-        build: (_) => Builder(
-          builder: (context) {
-            _seen = FiberTheme.of(context);
-            return const Text('home');
-          },
-        ),
-      ),
-    ],
+    routes: [ViewRoute(path: '/home', view: _Page, build: (_) => const _Page())],
   );
   addTearDown(router.dispose);
   return router;
 }
 
-Future<void> _pump(WidgetTester tester, {_Theme theme = const _Theme()}) async {
-  _seen = null;
+Future<void> _pump(WidgetTester tester, {FiberTheme theme = const _Theme()}) async {
+  _accents.clear();
+  _states.clear();
   await tester.pumpFiberApp(FiberApp(router: _router(), title: () => 'Home', theme: theme));
   await tester.pumpAndSettle();
 }
@@ -96,15 +150,17 @@ void _darkSystem(WidgetTester tester) {
   addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
 }
 
+Color? _shownAccent(WidgetTester tester) => tester.widget<Text>(find.text('home')).style?.color;
+
 void main() {
-  testWidgets('gives the theme of FiberApp to the pages, in the light mode of the system', (tester) async {
+  testWidgets('shows the theme of FiberApp in the light mode of the system', (tester) async {
     // Act
     await _pump(tester);
 
     // Assert
-    expect(_seen?.colors.action.primary, _brand.light);
-    expect(_seen?.isDark, isFalse);
-    expect(_seen?.fonts.body1.fontFamily, 'Inter');
+    expect(_shownAccent(tester), _accent.light);
+    expect(_Theme.colors.isDark, isFalse);
+    expect(_Theme.fonts.body1.fontFamily, 'Inter');
   });
 
   testWidgets('starts in the dark colors on a dark system', (tester) async {
@@ -115,8 +171,8 @@ void main() {
     await _pump(tester);
 
     // Assert
-    expect(_seen?.colors.background.primary, _page.dark);
-    expect(_seen?.brightness, Brightness.dark);
+    expect(_shownAccent(tester), _accent.dark);
+    expect(_Theme.colors.brightness, Brightness.dark);
   });
 
   testWidgets('paints the background and writes the texts in the body style and the text color', (tester) async {
@@ -131,89 +187,100 @@ void main() {
     expect(style.fontSize, 17);
   });
 
-  testWidgets('follows the system to the dark mode, through the colors between', (tester) async {
+  testWidgets('builds a constant widget again through the colors between, and keeps its state', (tester) async {
     // Arrange
     await _pump(tester);
+    final state = _states.single;
 
     // Act
-    tester.platformDispatcher.platformBrightnessTestValue = Brightness.dark;
-    addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 200));
-    final middle = _seen?.colors.action.primary;
-    await tester.pumpAndSettle();
-
-    // Assert
-    expect(middle, isNot(_brand.light));
-    expect(middle, isNot(_brand.dark));
-    expect(_seen?.colors.action.primary, _brand.dark);
-    expect(_seen?.isDark, isTrue);
-  });
-
-  testWidgets('switches at once when the change of mode takes no time', (tester) async {
-    // Arrange
-    await _pump(
-      tester,
-      theme: const _Theme(durations: ThemeDurations(themeChange: Duration.zero)),
-    );
-
-    // Act
-    tester.platformDispatcher.platformBrightnessTestValue = Brightness.dark;
-    addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
-    await tester.pump();
-
-    // Assert
-    expect(_seen?.colors.action.primary, _brand.dark);
-  });
-
-  testWidgets('gives the cupertino fonts on an Apple device', (tester) async {
-    // Act
-    await _pump(tester);
-
-    // Assert
-    expect(_seen?.fonts.body1.fontSize, 17);
-    expect(_seen?.interaction.minTarget, 44);
-  }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
-
-  testWidgets('moves a color the app adds with the others', (tester) async {
-    // Arrange
-    await _pump(tester);
-
-    // Act
-    tester.platformDispatcher.platformBrightnessTestValue = Brightness.dark;
-    addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
+    _darkSystem(tester);
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 150));
-    final middle = _seen?.colors.accent;
+    final middle = _shownAccent(tester);
     await tester.pumpAndSettle();
 
     // Assert
     expect(middle, isNot(_accent.light));
     expect(middle, isNot(_accent.dark));
-    expect(_seen?.colors.accent, _accent.dark);
+    expect(_shownAccent(tester), _accent.dark);
+    expect(_accents.last, _accent.dark);
+    expect(_states, <State<_Page>>[state]);
+    expect(state.mounted, isTrue);
+    final background = tester.widget<ColoredBox>(find.byType(ColoredBox).first);
+    expect(background.color, _page.dark);
   });
 
-  testWidgets('the builder of FiberApp reads the theme', (tester) async {
+  testWidgets('switches at once when the change of mode takes no time', (tester) async {
     // Arrange
-    Color? seenByBuilder;
+    await _pump(tester, theme: const _InstantTheme());
 
     // Act
+    _darkSystem(tester);
+    await tester.pump();
+
+    // Assert
+    expect(_shownAccent(tester), _accent.dark);
+    expect(_Theme.colors.isDark, isTrue);
+  });
+
+  testWidgets('switches at once when the system asks for less motion', (tester) async {
+    // Arrange
+    tester.platformDispatcher.accessibilityFeaturesTestValue = const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+    await _pump(tester);
+
+    // Act
+    _darkSystem(tester);
+    await tester.pump();
+
+    // Assert
+    expect(_shownAccent(tester), _accent.dark);
+  });
+
+  testWidgets('gives the sizes of the system the app runs on', (tester) async {
+    // Act
+    await _pump(tester);
+
+    // Assert
+    expect(_Theme.fonts.body1.fontSize, 17);
+    expect(_Theme.interaction.minTarget, 44);
+  }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
+
+  testWidgets('the builder of FiberApp reads the theme and follows the mode', (tester) async {
+    // Arrange
+    final seen = <Color>[];
     await tester.pumpFiberApp(
       FiberApp(
         router: _router(),
         title: () => 'Home',
-        theme: const _Theme(),
+        theme: const _InstantTheme(),
         builder: (context, child) {
-          seenByBuilder = FiberTheme.of<_Colors, ThemeInteraction, ThemeSpacing, ThemeRadii, ThemeDurations>(context)
-              .colors
-              .accent;
+          seen.add(_Theme.colors.action.primary);
           return child ?? const SizedBox();
         },
       ),
     );
     await tester.pumpAndSettle();
 
+    // Act
+    _darkSystem(tester);
+    await tester.pump();
+
     // Assert
-    expect(seenByBuilder, _accent.light);
+    expect(seen.first, _brand.light);
+    expect(seen.last, _brand.dark);
+  });
+
+  testWidgets('shows the theme in the light mode again once FiberApp is gone', (tester) async {
+    // Arrange
+    _darkSystem(tester);
+    await _pump(tester);
+
+    // Act
+    await tester.pumpWidget(const SizedBox());
+
+    // Assert
+    expect(_Theme.colors.isDark, isFalse);
+    expect(_Theme.colors.accent, _accent.light);
   });
 }

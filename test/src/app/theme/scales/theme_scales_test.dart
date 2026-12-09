@@ -31,19 +31,35 @@ import 'package:fiber_app/theme/mobile.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 final class _Durations extends ThemeDurations {
-  const _Durations() : super(d250: const Duration(milliseconds: 220));
+  const _Durations();
+
+  @override
+  Duration get d250 => const Duration(milliseconds: 220);
 
   Duration get splash => const Duration(milliseconds: 1200);
 }
 
+final class _InstantDurations extends ThemeDurations {
+  const _InstantDurations();
+
+  @override
+  Duration get themeChange => Duration.zero;
+}
+
 final class _Spacing extends ThemeSpacing {
-  const _Spacing() : super(pagePadding: 20);
+  const _Spacing();
+
+  @override
+  double get pagePadding => 20;
 
   double get gutter => 12;
 }
 
 final class _Radii extends ThemeRadii {
-  const _Radii() : super(medium: 12);
+  const _Radii();
+
+  @override
+  double get medium => 12;
 
   double get avatar => 20;
 }
@@ -73,9 +89,9 @@ void main() {
     expect(durations.themeChange, const Duration(milliseconds: 300));
   });
 
-  test('keeps a change of mode that is given, even none', () {
+  test('keeps a change of mode the app overrides, even none', () {
     // Act
-    const durations = ThemeDurations(themeChange: Duration.zero);
+    const durations = _InstantDurations();
 
     // Assert
     expect(durations.themeChange, Duration.zero);

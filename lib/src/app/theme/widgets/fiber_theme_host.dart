@@ -29,15 +29,22 @@
 
 import 'dart:async';
 
-import 'package:fiber_app/src/app/platform/fiber_platform.dart';
 import 'package:fiber_app/src/app/platform/fiber_platform_scope.dart';
 import 'package:fiber_app/src/app/theme/fiber_app_theme.dart';
-import 'package:fiber_app/src/app/theme/widgets/fiber_theme_scope.dart';
+import 'package:fiber_app/src/app/theme/shown_theme.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
 /// Shows [theme] in the light or the dark mode of the system, and moves
 /// from one mode to the other with an animation when the system switches.
+///
+/// The screens read the theme with no `BuildContext`, such as
+/// `AppTheme.colors.text.primary`, so nothing tells Flutter that they
+/// depend on it. Each time the mode or the system changes, this widget
+/// writes the new one where the theme reads it, then marks every widget
+/// below it to be built again, as a hot reload does: every widget reads
+/// the new values, and keeps its state. While the mode moves, that happens
+/// on each frame of the animation.
 ///
 /// `FiberApp` puts it below the localizations, where it can read the mode
 /// of the system and its wish for less motion. It paints the background of
@@ -60,48 +67,46 @@ final class FiberThemeHost extends StatefulWidget {
 
 final class _FiberThemeHostState extends State<FiberThemeHost> with SingleTickerProviderStateMixin {
   /// How far the colors are from the light mode, 0, to the dark mode, 1.
-  late final AnimationController _darkness = AnimationController(vsync: this);
+  late final AnimationController _darkness = AnimationController(vsync: this)..addListener(_showDarkness);
   bool _isShown = false;
-  FiberAppTheme? _resolved;
-  double? _resolvedDarkness;
-  FiberPlatform? _resolvedPlatform;
+
+  @override
+  void initState() {
+    super.initState();
+    ShownTheme.current.theme = widget.theme;
+  }
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+    final platform = FiberPlatformScope.of(context);
+    if (platform != ShownTheme.current.adaptedPlatform) {
+      ShownTheme.current.adaptedPlatform = platform;
+      _rebuildAll();
+    }
     _follow();
   }
 
   @override
   void didUpdateWidget(FiberThemeHost oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (!identical(widget.theme, oldWidget.theme)) _resolved = null;
+    if (identical(widget.theme, oldWidget.theme)) return;
+    ShownTheme.current.theme = widget.theme;
+    _rebuildAll();
   }
 
   @override
   void dispose() {
     _darkness.dispose();
+    if (identical(ShownTheme.current.theme, widget.theme)) ShownTheme.current.reset();
     super.dispose();
   }
 
   @override
-  Widget build(BuildContext context) {
-    final platform = FiberPlatformScope.of(context);
-    return AnimatedBuilder(
-      animation: _darkness,
-      child: widget.child,
-      builder: (context, child) {
-        final theme = _themeAt(darkness: _darkness.value, platform: platform);
-        return FiberThemeScope(
-          theme: theme,
-          child: DefaultTextStyle(
-            style: theme.textStyle,
-            child: ColoredBox(color: theme.pageColor, child: child),
-          ),
-        );
-      },
-    );
-  }
+  Widget build(BuildContext context) => DefaultTextStyle(
+    style: widget.theme.textStyle,
+    child: ColoredBox(color: widget.theme.pageColor, child: widget.child),
+  );
 
   /// Moves the colors to the mode of the system, at once on the first
   /// frame or when the system asks for less motion.
@@ -117,13 +122,23 @@ final class _FiberThemeHostState extends State<FiberThemeHost> with SingleTicker
     unawaited(_darkness.animateTo(target, duration: duration, curve: Curves.easeInOut));
   }
 
-  /// The theme at [darkness] on [platform], kept while neither changes so
-  /// that the widgets that read it are not built again for nothing.
-  FiberAppTheme _themeAt({required double darkness, required FiberPlatform platform}) {
-    final resolved = _resolved;
-    if (resolved != null && _resolvedDarkness == darkness && _resolvedPlatform == platform) return resolved;
-    _resolvedDarkness = darkness;
-    _resolvedPlatform = platform;
-    return _resolved = widget.theme.resolve(darkness: darkness, platform: platform);
+  /// Writes the darkness of the animation where the theme reads it, and
+  /// builds every widget below again.
+  void _showDarkness() {
+    if (ShownTheme.current.darkness == _darkness.value) return;
+    ShownTheme.current.darkness = _darkness.value;
+    _rebuildAll();
+  }
+
+  /// Marks this widget and every widget below it to be built again on the
+  /// next frame, each keeping its state.
+  void _rebuildAll() {
+    void mark(Element element) {
+      element
+        ..markNeedsBuild()
+        ..visitChildren(mark);
+    }
+
+    mark(context as Element);
   }
 }

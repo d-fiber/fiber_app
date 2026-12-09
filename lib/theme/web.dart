@@ -33,7 +33,7 @@
 /// theme, `lib/src/common/theme/`, and no other theme library: its fonts
 /// are written once for every browser. The names are the same in every
 /// theme library, `FiberTheme`, `ThemeFonts`, `ThemeFont` and
-/// `ThemeInteraction`, so a screen reads `context.theme` the same way
+/// `ThemeInteraction`, so a screen reads `AppTheme` the same way
 /// whatever the devices. `fiber create --family web` writes the import,
 /// and records the family in the `pubspec.yaml` of the app, which the lint
 /// `theme_of_project_family` reads.
@@ -43,7 +43,13 @@
 /// import 'package:fiber_app/theme/web.dart';
 ///
 /// final class AppFonts extends ThemeFonts {
-///   const AppFonts() : super(family: FontFamily.inter, body1: const ThemeFont(size: 16, height: 24 / 16));
+///   const AppFonts();
+///
+///   @override
+///   ThemeFontFamily get family => FontFamily.inter;
+///
+///   @override
+///   TextStyle get body1 => styleOf(const ThemeFont(size: 16, height: 24 / 16));
 /// }
 /// ```
 library;
@@ -55,7 +61,6 @@ export 'package:fiber_app/src/app/theme/fonts/theme_font_family.dart';
 export 'package:fiber_app/src/app/theme/scales/theme_durations.dart';
 export 'package:fiber_app/src/app/theme/scales/theme_radii.dart';
 export 'package:fiber_app/src/app/theme/scales/theme_spacing.dart';
-export 'package:fiber_app/src/app/theme/theme_screen.dart';
 export 'package:fiber_app/src/app/theme/web/fiber_theme.dart';
 export 'package:fiber_app/src/app/theme/web/theme_font.dart';
 export 'package:fiber_app/src/app/theme/web/theme_fonts.dart';

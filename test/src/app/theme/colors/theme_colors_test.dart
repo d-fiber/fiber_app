@@ -28,6 +28,7 @@
 // in legal action.
 
 import 'package:fiber_app/fiber_app.dart';
+import 'package:fiber_app/src/app/theme/shown_theme.dart';
 import 'package:fiber_app/theme/mobile.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -36,24 +37,77 @@ const ThemeColor _page = ThemeColor(light: Color(0xFFF8FAFC), dark: Color(0xFF0B
 const ThemeColor _ink = ThemeColor(light: Color(0xFF0F172A), dark: Color(0xFFF1F5F9));
 const ThemeColor _accent = ThemeColor(light: Color(0xFF7C3AED), dark: Color(0xFFA78BFA));
 
-const ThemeScreen _light = ThemeScreen(darkness: 0, platform: FiberPlatform.ios);
-const ThemeScreen _dark = ThemeScreen(darkness: 1, platform: FiberPlatform.ios);
-
 final class _Colors extends ThemeColors {
-  const _Colors(super.screen)
-    : super(
-        action: const ActionColors(primary: _brand),
-        background: const BackgroundColors(primary: _page),
-        text: const TextColors(primary: _ink),
-      );
+  const _Colors();
 
-  Color get accent => resolve(_accent);
+  @override
+  ActionColors get action => const _ActionColors();
+
+  @override
+  BackgroundColors get background => const _BackgroundColors();
+
+  @override
+  _TextColors get text => const _TextColors();
+
+  Color get accent => _accent.color;
 }
 
-/// Each default color of [light] and [dark] as `light/dark`, in the order
-/// the families list them.
-List<String> _pairs({required ThemeColors light, required ThemeColors dark}) {
-  List<Color> all(ThemeColors colors) => <Color>[
+final class _ActionColors extends ActionColors {
+  const _ActionColors();
+
+  @override
+  Color get primary => _brand.color;
+}
+
+final class _BackgroundColors extends BackgroundColors {
+  const _BackgroundColors();
+
+  @override
+  Color get primary => _page.color;
+}
+
+final class _TextColors extends TextColors {
+  const _TextColors();
+
+  @override
+  Color get primary => _ink.color;
+
+  Color get muted => const Color(0xFF94A3B8);
+}
+
+final class _ChangedColors extends _Colors {
+  const _ChangedColors();
+
+  @override
+  _ChangedTextColors get text => const _ChangedTextColors();
+
+  @override
+  NavigationColors get navigation => const _ChangedNavigationColors();
+}
+
+final class _ChangedTextColors extends _TextColors {
+  const _ChangedTextColors();
+
+  @override
+  Color get secondary => const Color(0xFF64748B);
+}
+
+final class _ChangedNavigationColors extends NavigationColors {
+  const _ChangedNavigationColors();
+
+  @override
+  Color get topBar => const Color(0xFF123456);
+}
+
+void _showDarkness(double darkness) {
+  ShownTheme.current.darkness = darkness;
+  addTearDown(ShownTheme.current.reset);
+}
+
+/// Each default color of [colors] as `light/dark`, in the order the
+/// families list them.
+List<String> _pairs(ThemeColors colors) {
+  List<Color> all() => <Color>[
     colors.action.onPrimary,
     colors.action.link,
     colors.background.secondary,
@@ -74,8 +128,10 @@ List<String> _pairs({required ThemeColors light, required ThemeColors dark}) {
     colors.navigation.topBar,
     colors.navigation.bottomBar,
   ];
-  final lights = all(light);
-  final darks = all(dark);
+  _showDarkness(0);
+  final lights = all();
+  _showDarkness(1);
+  final darks = all();
   return <String>[
     for (var index = 0; index < lights.length; index++)
       '${lights[index].toARGB32().toRadixString(16)}/${darks[index].toARGB32().toRadixString(16)}',
@@ -83,19 +139,22 @@ List<String> _pairs({required ThemeColors light, required ThemeColors dark}) {
 }
 
 void main() {
-  test('reads the required colors in the mode of the screen', () {
+  test('reads the required colors in the mode shown', () {
+    // Arrange
+    _showDarkness(1);
+
     // Act
-    const dark = _Colors(_dark);
+    const colors = _Colors();
 
     // Assert
-    expect(dark.action.primary, _brand.dark);
-    expect(dark.background.primary, _page.dark);
-    expect(dark.text.primary, _ink.dark);
+    expect(colors.action.primary, _brand.dark);
+    expect(colors.background.primary, _page.dark);
+    expect(colors.text.primary, _ink.dark);
   });
 
   test('gives every other color its default in both modes', () {
     // Act
-    final pairs = _pairs(light: const _Colors(_light), dark: const _Colors(_dark));
+    final pairs = _pairs(const _Colors());
 
     // Assert
     expect(pairs, <String>[
@@ -122,50 +181,50 @@ void main() {
   });
 
   test('derives the highlight from the color of the brand', () {
+    // Arrange
+    _showDarkness(1);
+
     // Act
-    final highlight = const _Colors(_dark).action.highlight;
+    final highlight = const _Colors().action.highlight;
 
     // Assert
     expect(highlight, _brand.dark.withAlpha(125));
   });
 
-  test('keeps a color that is given', () {
+  test('keeps a color the app overrides, and the defaults of the others', () {
     // Arrange
-    const text = TextColors(primary: _ink, secondary: ThemeColor.both(Color(0xFF64748B)));
-    const bars = NavigationColors(topBar: ThemeColor.both(Color(0xFF123456)));
-    const colors = ThemeColors(
-      _dark,
-      action: ActionColors(primary: _brand),
-      background: BackgroundColors(primary: _page),
-      text: text,
-      navigation: bars,
-    );
+    _showDarkness(1);
 
     // Act
-    final secondary = colors.text.secondary;
+    const colors = _ChangedColors();
 
     // Assert
-    expect(secondary, const Color(0xFF64748B));
+    expect(colors.text.secondary, const Color(0xFF64748B));
+    expect(colors.text.tertiary, const Color(0xFF5A5960));
     expect(colors.navigation.topBar, const Color(0xFF123456));
     expect(colors.navigation.bottomBar, const Color(0xFF252525));
   });
 
-  test('reads a color the app adds in the mode of the screen', () {
+  test('reads a color the app adds, to the theme or to a family, in the mode shown', () {
     // Act
-    final accents = <Color>[const _Colors(_light).accent, const _Colors(_dark).accent];
+    final light = const _Colors().accent;
+    _showDarkness(1);
+    final dark = const _Colors().accent;
 
     // Assert
-    expect(accents, <Color>[_accent.light, _accent.dark]);
+    expect(<Color>[light, dark], <Color>[_accent.light, _accent.dark]);
+    expect(const _Colors().text.muted, const Color(0xFF94A3B8));
   });
 
   test('gives a color between the two modes while the mode changes', () {
     // Arrange
-    const middle = ThemeScreen(darkness: 0.5, platform: FiberPlatform.android);
+    _showDarkness(0.5);
 
     // Act
-    final accent = const _Colors(middle).accent;
+    final accent = const _Colors().accent;
 
     // Assert
     expect(accent, Color.lerp(_accent.light, _accent.dark, 0.5));
+    expect(const _Colors().isDark, isTrue);
   });
 }
