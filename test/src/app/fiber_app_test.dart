@@ -110,7 +110,7 @@ void main() {
       final router = AppRouter(
         initialLocation: '/home',
         redirect: (state) =>
-            AnalytikaCapture.isRunning.value && state.location != '/ready'
+            AnalytikaApp.isRunning.value && state.location != '/ready'
             ? '/ready'
             : null,
         routes: [
@@ -132,25 +132,12 @@ void main() {
       expect(find.text('ready'), findsOneWidget);
     });
 
-    testWidgets('starts every part of the capture', (tester) async {
+    testWidgets('starts AnalytikaApp, with no call of main', (tester) async {
       // Act
       await _run(tester, _app());
 
       // Assert
-      expect(AnalytikaCapture.running.value, CapturePart.every);
-    });
-
-    testWidgets('starts the parts of the capture main configured', (
-      tester,
-    ) async {
-      // Arrange
-      AnalytikaCapture.configure(parts: [CapturePart.screens]);
-
-      // Act
-      await _run(tester, _app());
-
-      // Assert
-      expect(AnalytikaCapture.running.value, {CapturePart.screens});
+      expect(AnalytikaApp.isRunning.value, isTrue);
     });
 
     testWidgets('gives one observer of the logs and one of the analytics to '
@@ -322,31 +309,25 @@ void main() {
       await tester.runAsync(AppStartup.dispose);
 
       // Assert
-      expect(AnalytikaCapture.isRunning.value, isFalse);
+      expect(AnalytikaApp.isRunning.value, isFalse);
       expect(AppRouter.defaultObservers.factories, isEmpty);
       expect(NetworkImageCache.isInitialized.value, isFalse);
     });
 
-    testWidgets('gives the capture and the image cache their defaults again', (
-      tester,
-    ) async {
+    testWidgets('gives the image cache its defaults again', (tester) async {
       // Arrange
-      AnalytikaCapture.configure(parts: [CapturePart.screens]);
       NetworkImageCache.configure(ttl: const Duration(days: 7));
       await _run(tester, _app());
 
       // Act
       await tester.runAsync(AppStartup.dispose);
-      AnalytikaCapture.start();
       NetworkImageCache.initialize();
 
       // Assert
-      expect(AnalytikaCapture.running.value, CapturePart.every);
       expect(
         NetworkImageCache.instance.options.ttl,
         NetworkImageCacheOptions.defaultTtl,
       );
-      AnalytikaCapture.stop();
       await tester.runAsync(NetworkImageCache.dispose);
     });
 
@@ -359,7 +340,7 @@ void main() {
       await _run(tester, _app());
 
       // Assert
-      expect(AnalytikaCapture.isRunning.value, isTrue);
+      expect(AnalytikaApp.isRunning.value, isTrue);
       expect(AppRouter.defaultObservers.factories, hasLength(2));
     });
 
@@ -368,7 +349,7 @@ void main() {
       await tester.runAsync(AppStartup.dispose);
 
       // Assert
-      expect(AnalytikaCapture.isRunning.value, isFalse);
+      expect(AnalytikaApp.isRunning.value, isFalse);
       expect(NetworkImageCache.isInitialized.value, isFalse);
     });
   });

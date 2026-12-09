@@ -58,8 +58,9 @@ abstract final class AppStartup {
   /// - Makes every `AppRouter` report its screens to the logs and the
   ///   analytics, the ones created before included, since a router reads
   ///   its observers when it first shows.
-  /// - Starts the capture as `AnalytikaCapture.configure` set it, every
-  ///   part by default.
+  /// - Starts `AnalytikaApp`, which records everything it can on every
+  ///   screen, and writes nothing until the services started the
+  ///   analytics.
   /// - Starts `NetworkImageCache` with the options of
   ///   `NetworkImageCache.configure`, the defaults otherwise.
   ///
@@ -71,11 +72,10 @@ abstract final class AppStartup {
         Error.throwWithStackTrace(error, stackTrace);
       });
 
-  /// Undoes [start]: stops the capture, removes the observers of the logs
-  /// and the analytics from `AppRouter.defaultObservers`, disposes
-  /// `NetworkImageCache`, and gives the capture and the cache their
-  /// default options again, so that a test that configured them leaves
-  /// nothing to the next one. The language of `Format` and the locale of
+  /// Undoes [start]: stops `AnalytikaApp`, removes the observers of the
+  /// logs and the analytics from `AppRouter.defaultObservers`, disposes
+  /// `NetworkImageCache`, and gives the cache its default options again,
+  /// so that a test that configured it leaves nothing to the next one. The language of `Format` and the locale of
   /// `Currency` stay. Does nothing before [start].
   static Future<void> dispose() async {
     final starting = _starting;
@@ -89,8 +89,7 @@ abstract final class AppStartup {
       }
     }
     _isStarted = false;
-    AnalytikaCapture.stop();
-    AnalytikaCapture.configure();
+    AnalytikaApp.stop();
     AppRouter.defaultObservers
       ..remove(LogNavigatorObserver.new)
       ..remove(AnalytikaNavigatorObserver.new);
@@ -104,7 +103,7 @@ abstract final class AppStartup {
     AppRouter.defaultObservers
       ..add(LogNavigatorObserver.new)
       ..add(AnalytikaNavigatorObserver.new);
-    AnalytikaCapture.start();
+    AnalytikaApp.start();
     _isStarted = true;
   }
 

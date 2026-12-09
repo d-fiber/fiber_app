@@ -36,7 +36,7 @@ lib/src/
 
 ## The start of the app side
 
-`runApp` and `tester.pumpFiberApp` both call `AppStartup.start`, in `lib/src/app/app_startup.dart`, which points `Format` and `Currency` to the locale of the device, adds `LogNavigatorObserver.new` and `AnalytikaNavigatorObserver.new` to `AppRouter.defaultObservers`, starts the capture and initializes `NetworkImageCache`. `AppStartup.dispose` undoes each step and gives the capture and the cache their default options again; only `pumpFiberApp` calls it, in a tear down. A start that throws is forgotten, so the next one starts over.
+`runApp` and `tester.pumpFiberApp` both call `AppStartup.start`, in `lib/src/app/app_startup.dart`, which points `Format` and `Currency` to the locale of the device, adds `LogNavigatorObserver.new` and `AnalytikaNavigatorObserver.new` to `AppRouter.defaultObservers`, starts `AnalytikaApp` and initializes `NetworkImageCache`. `AppStartup.dispose` undoes each step, stops `AnalytikaApp` and gives the cache its default options again; only `pumpFiberApp` calls it, in a tear down. A start that throws is forgotten, so the next one starts over.
 
 ## The builders and the commands
 

@@ -1,6 +1,6 @@
 # fiber_app
 
-The widget side of a Fiber app in one dependency: screens and their state, routes, texts, assets, dates and prices, the capture of the analytics, and the tools that generate, check and test them.
+The widget side of a Fiber app in one dependency: screens and their state, routes, texts, assets, dates and prices, the analytics of the screens, and the tools that generate, check and test them.
 
 Your app imports `package:fiber_app/fiber_app.dart` and nothing else, not even `package:flutter`: the lints report any other import in `lib/`. `fiber_app` never starts your services. It always comes with its sibling, [fiber_services](../services/README.md), and `main` starts the services before the app. It draws nothing either: the root widget behaves like the system it runs on and leaves the look to your screens.
 
@@ -98,11 +98,11 @@ The [fiber](../cli/README.md) command writes all of this for you with `fiber cre
 
 ## Starting the app
 
-`main` awaits `FiberServices.initialize()` first: it opens the database, the logs, the preferences and the storage of the analytics, then creates your services. Then `runApp`, in this order:
+`main` awaits `FiberServices.initialize()` first: it opens the database, the logs and the preferences, then creates your services, one of which starts the analytics. Then `runApp`, in this order:
 
 1. Makes `Format` write in the language of the device, and `Currency.current` give the currency of its region, until `S.delegate` hands them the language the app resolves.
 2. Adds the observers of the logs and the analytics to `AppRouter.defaultObservers`, so every router reports its screens, the one created before `runApp` included.
-3. Starts the capture of the analytics with `AnalytikaCapture.start()`.
+3. Starts `AnalytikaApp`, which records everything it can on every screen, with nothing to configure.
 4. Starts `NetworkImageCache`, which opens nothing until the first image is asked.
 5. Shows the `FiberApp`.
 
@@ -111,7 +111,6 @@ Every option has a default. To change one, call `configure` after the services a
 ```dart
 Future<void> main() async {
   await FiberServices.initialize();
-  AnalytikaCapture.configure(rageTaps: const RageTapOptions(taps: 5));
   NetworkImageCache.configure(ttl: const Duration(days: 7));
   ProviderDebug.enable();
   await runApp(app());
@@ -248,13 +247,13 @@ The part of `lib/src/features/cart/cart_provider.dart` is `lib/gen/log/cart/cart
 
 ## Recording the analytics
 
-Once `runApp` started the capture, it records the taps, the rage taps, the scrolls, the focus of the text fields, the screens and the sections people see, with no code in your views. `Tracked`, `TrackedForm` and `TrackedTabs` give stable names to what your funnels count:
+Once `runApp` started `AnalytikaApp`, it records the taps, the rage taps, the scrolls, the focus of the text fields, the screens and the sections people see, with no code in your views. `Tracked`, `TrackedForm` and `TrackedTabs` give stable names to what your funnels count:
 
 ```dart
 Tracked(id: const AnalytikaId('pay'), child: payButton);
 ```
 
-The app only writes: the consent, the custom events and the reports belong to a service, which records with the `analytika` getter of `ServiceImpl`. Nothing is recorded until the user consented. See [analytika_app](../../packages/shared/analytika/app/README.md) for what is recorded and the options of `AnalytikaCapture.configure`.
+The app only writes: the custom events and the reports belong to a service, which records with the `analytika` getter of `ServiceImpl`. Nothing is recorded until a service calls `Analytika.initialize()`, and an app whose services never call it records nothing and runs the same. See [analytika_app](../../packages/shared/analytika/app/README.md) for what is recorded, and [analytika_services](../../packages/shared/analytika/services/README.md#turning-the-analytics-off) to turn the analytics off.
 
 ## Showing images from the network
 
@@ -365,9 +364,9 @@ targets:
 
 ## FAQ
 
-### `AnalytikaCaptureException(alreadyRunning): The capture already runs, so it cannot take new options`
+### `NetworkImageException(alreadyInitialized): The image cache already runs, so it cannot take new options`
 
-`AnalytikaCapture.configure` was called after `runApp` started the capture, and the options would be ignored. Call it in `main`, before `runApp`. `NetworkImageCache.configure` throws `NetworkImageException(alreadyInitialized)` for the same reason.
+`NetworkImageCache.configure` was called after `runApp` started the cache, and the options would be ignored. Call it in `main`, before `runApp`.
 
 ### No MaterialLocalizations found.
 

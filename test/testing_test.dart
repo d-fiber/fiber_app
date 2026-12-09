@@ -87,7 +87,7 @@ void main() {
     tester,
   ) async {
     // Arrange
-    addTearDown(() => expect(AnalytikaCapture.isRunning.value, isFalse));
+    addTearDown(() => expect(AnalytikaApp.isRunning.value, isFalse));
 
     // Act
     final router = _router();
@@ -95,7 +95,7 @@ void main() {
     await tester.pumpFiberApp(FiberApp(router: router, title: () => 'Home'));
 
     // Assert
-    expect(AnalytikaCapture.isRunning.value, isTrue);
+    expect(AnalytikaApp.isRunning.value, isTrue);
     expect(NetworkImageCache.isInitialized.value, isTrue);
     expect(find.text('home'), findsOneWidget);
   });

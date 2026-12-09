@@ -37,8 +37,7 @@ import 'package:flutter/widgets.dart';
 ///
 /// A Fiber app starts in an order that matters: its services first, in
 /// `main`, which open the database, the logs and the analytics, then the
-/// app side, which `runApp` starts: the capture of the analytics, the
-/// observers that report every screen, the cache of the images. Then the
+/// app side, which `runApp` starts: `AnalytikaApp`, the observers that report every screen, the cache of the images. Then the
 /// first frame, whose screens read the services.
 ///
 /// It builds a [FiberWidgetsApp], the root that behaves like the system it
@@ -68,7 +67,6 @@ import 'package:flutter/widgets.dart';
 /// It takes only what the screens need. What the app side records and
 /// keeps is set in `main`, before `runApp`, and every value has a default:
 ///
-/// - `AnalytikaCapture.configure` sets what the capture records;
 /// - `NetworkImageCache.configure` sets how long the images are kept;
 /// - `ProviderDebug.enable` follows the providers in the DevTools of a
 ///   debug build.

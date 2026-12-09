@@ -37,13 +37,13 @@ import 'package:flutter/widgets.dart' show WidgetsFlutterBinding;
 /// The services start first, in `main`: `FiberServices.initialize`, which
 /// the build of the services package generates, makes sure the binding of
 /// Flutter exists, since the plugins of the services need it, then opens
-/// the database, the logs and the analytics. `main` awaits it, sets what
-/// it changes of the app side, then hands [app] to `runApp`:
+/// the database and the logs, and creates the services, one of which
+/// starts the analytics. `main` awaits it, sets what it changes of the app
+/// side, then hands [app] to `runApp`:
 ///
 /// ```dart
 /// Future<void> main() async {
 ///   await FiberServices.initialize();
-///   AnalytikaCapture.configure(rageTaps: const RageTapOptions(taps: 5));
 ///   NetworkImageCache.configure(ttl: const Duration(days: 7));
 ///   await runApp(app());
 /// }
@@ -51,8 +51,9 @@ import 'package:flutter/widgets.dart' show WidgetsFlutterBinding;
 ///
 /// `runApp` then points `Format` and `Currency` to the locale of the
 /// device, makes every router report its screens to the logs and the
-/// analytics, the router of [app] included, starts the capture of the
-/// analytics and the cache of the images as `configure` set them, every
+/// analytics, the router of [app] included, starts `AnalytikaApp`, which
+/// records everything it can on every screen once the services started
+/// the analytics, and the cache of the images as `configure` set it, every
 /// default otherwise. Only then does it show [app].
 ///
 /// It turns no debug tool on: an app that wants the provider tab of the
@@ -61,7 +62,7 @@ import 'package:flutter/widgets.dart' show WidgetsFlutterBinding;
 ///
 /// Keep the services first: the first screen reads them, and the getters
 /// of `Services` throw until they are started. Started late, nothing is
-/// lost on the app side: what the capture records and the logs write waits
+/// lost on the app side: what `AnalytikaApp` records and the logs write waits
 /// in memory until they open, and an image asked first opens the database
 /// itself, the same file the services open later.
 ///

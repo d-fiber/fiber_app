@@ -1,6 +1,6 @@
 ## 1.0.0
 
-* Adds `runApp`, which starts the app side once `main` awaited `FiberServices.initialize()`, then shows a `FiberApp`: it points `Format` and `Currency.current` to the language of the device, adds the observers of the logs and the analytics to `AppRouter.defaultObservers`, starts the capture of the analytics and the cache of the images. An error of the start fails the returned future, and stops what had started.
+* Adds `runApp`, which starts the app side once `main` awaited `FiberServices.initialize()`, then shows a `FiberApp`: it points `Format` and `Currency.current` to the language of the device, adds the observers of the logs and the analytics to `AppRouter.defaultObservers`, starts `AnalytikaApp` and the cache of the images. An error of the start fails the returned future, and stops what had started.
 * Adds `FiberApp`, the root of an app, with its `router`, its `title`, its `localization` and a `builder` that wraps every page, inside an `AnalytikaRoot`.
 * Adds `FiberWidgetsApp`, `FiberLocalization`, `FiberPlatform`, `FiberPlatformScope` and `FiberScrollBehavior`: a root with no design that scrolls, goes back and closes like the system it runs on, the visitor's system in a browser included.
 * Exports from `package:fiber_app/fiber_app.dart` the part of Flutter an app uses, listed in `lib/src/flutter/flutter_surface.dart`, so an app imports no other library.
@@ -14,7 +14,7 @@
 * Adds `Format`: dates, relative times, numbers, prices, durations and units in the language of the app, from Unicode CLDR, and `Format.languageOf` for one text in another language.
 * Adds `Money`, `Currency` and `RoundingMode`: exact amounts in minor units, their arithmetic, sharing and parsing.
 * Adds the measures, such as `Length`, `Mass`, `Temperature`, `Volume`, `Speed` and `DataSize`, with their units, conversions, arithmetic, rounding to a step and parsing, and `MeasureError`.
-* Exports the capture of the analytics of `fiber_analytika_app`: `AnalytikaCapture`, `Tracked`, `TrackedForm`, `TrackedTabs` and the values they take.
+* Exports the analytics of the screens of `fiber_analytika_app`: `AnalytikaApp`, `Tracked`, `TrackedForm`, `TrackedTabs` and the values they take.
 * Exports `NetworkImageView`, `CachedImageProvider` and `NetworkImageCache` of `fiber_network_media_app`, for the images of URLs kept on the device with their blurhash.
 * Exports `fiber_observable` and `fiber_parity`.
 * Adds `package:fiber_app/testing.dart`: `flutter_test`, `tester.pumpFiberApp`, `startNetworkImageCacheForTest`, and the test kit of provider, `notifierTest`, `expectRebuilds`, `expectNoUselessNotifies`, `expectRebuildProfile`, `expectBudget`, `notifierModelTest` and `monkeyTest`.

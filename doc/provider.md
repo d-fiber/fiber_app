@@ -1032,7 +1032,7 @@ final class SettingsState { ... }
 final class SettingsProvider extends ProviderNotifier<SettingsState> { ... }
 ```
 
-A provider records no analytics itself: the capture of `fiber_app` records
+A provider records no analytics itself: the `AnalytikaApp` of `fiber_app` records
 the taps and the screens, and a custom event is recorded by the service the
 view model calls, with the `analytika` getter of `ServiceImpl`.
 

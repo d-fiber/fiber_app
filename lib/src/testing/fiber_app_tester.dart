@@ -37,11 +37,10 @@ extension FiberAppTesterExtension on WidgetTester {
   /// undoes the start at the end of the test.
   ///
   /// It is the only way a test starts and stops the app side. At the end
-  /// of the test it stops the capture, removes the observers of the
-  /// routers, releases the cache of the images, and gives the capture and
-  /// the cache their default options again, so that the next test starts
-  /// from nothing. A test that sets them calls `AnalytikaCapture.configure`
-  /// or `NetworkImageCache.configure` before it.
+  /// of the test it stops `AnalytikaApp`, removes the observers of the
+  /// routers, releases the cache of the images, and gives the cache its
+  /// default options again, so that the next test starts from nothing. A
+  /// test that sets them calls `NetworkImageCache.configure` before it.
   ///
   /// It does not start the services: a test starts them itself, in memory
   /// with `FiberServicesTestBed`, or puts fakes in their place with

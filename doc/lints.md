@@ -70,8 +70,8 @@ services package, so the rule reports an app that imports or exports them.
 It reports every library of `fiber_services` (its preferences, jobs and device
 included), `log`, `database`, `daemon`, `analytika` and `analytika_d`, and
 `package:fiber_log/write.dart` too: a view or a helper that imports it to log on
-its own is reported. Of the analytics, an app gets only the capture,
-which `fiber_app` holds: the consent, the custom events and the
+its own is reported. Of the analytics, an app gets only `AnalytikaApp` and its widgets,
+which `fiber_app` holds: the custom events and the
 reports belong to a service, which records with its `analytika` getter.
 The device, read by `daemon`, belongs to the services too: a service reads it through
 the `daemon` getter of `ServiceImpl`, and the screen gets from that service what it

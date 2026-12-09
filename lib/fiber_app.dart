@@ -35,9 +35,10 @@
 /// and the runtime: `provider` (MVVM state), `navigator` (routes generated
 /// from the views), `format` (dates, numbers, prices and measures,
 /// with `money` and `measure`), the log messages of `log` (the logs), the
-/// capture of the analytics (the screens, taps and scrolls, and the
-/// `Tracked` widgets that name them), `observable`, `parity` (the value
-/// equality of the state and the models), `network_image` (the images
+/// app side of the analytics (`AnalytikaApp`, which records the screens,
+/// taps and scrolls, and the `Tracked` widgets that name them),
+/// `observable`, `parity` (the value equality of the state and the
+/// models), `network_image` (the images
 /// of URLs, kept with their blurhash), and the typed assets of
 /// `lib/gen/assets.g.dart` (`GenAssetImage`, `GenAssetSvg` and the files
 /// whose `get()` decodes them). This package also declares the builders of
@@ -47,15 +48,15 @@
 ///
 /// Once `main` started the services, then the `FiberApp` below, a
 /// provider logs the messages of its `@LogMessages` groups with its `log`
-/// getter, and the capture records the
-/// screens and the taps, with nothing to set up. A provider is the only
-/// part of the app that writes logs: a view calls its provider, which
-/// decides what is worth an entry. The app can only write logs and
-/// capture what the user does: reading, sending and clearing the logs, the
-/// consent to the analytics, the custom events and the reports belong to
-/// the services, so no view can read or delete what the user did. A
-/// provider that wants an event recorded calls a service, which writes it
-/// with its `analytika` getter. The device (network, battery, window...)
+/// getter, and `AnalytikaApp` records the screens and the taps, with
+/// nothing to set up, as soon as a service called `Analytika.initialize()`.
+/// A provider is the only part of the app that writes logs: a view calls
+/// its provider, which decides what is worth an entry. The app can only
+/// write logs and record what the user does: reading, sending and clearing
+/// the logs, turning the analytics on, the custom events and the reports
+/// belong to the services, so no view can read or delete what the user
+/// did. A provider that wants an event recorded calls a service, which
+/// writes it with its `analytika` getter. The device (network, battery, window...)
 /// belongs to the services too: a service reads it through its `daemon`
 /// getter and hands the screen what it shows.
 ///

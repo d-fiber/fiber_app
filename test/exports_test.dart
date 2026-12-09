@@ -103,7 +103,8 @@ final class _CartLine with Parity {
 }
 
 void main() {
-  test('the one import gives the groups of log and the capture', () {
+  test('the one import gives the groups of log and the app side of the '
+      'analytics', () {
     // Arrange
     const _CartLogs logs = _CartLogsWriter();
 
@@ -114,7 +115,7 @@ void main() {
     expect(logs, isA<LogGroupWriter>());
     expect(screen.name.value, '/cart');
     expect(const AnalytikaId('open_cart').name, 'open_cart');
-    expect(CapturePart.every, isNotEmpty);
+    expect(AnalytikaApp.isRunning.value, isFalse);
   });
 
   testWidgets('a view records and its ViewModel logs with the one import', (
@@ -166,7 +167,8 @@ void main() {
     ]);
   });
 
-  test('the capture comes from fiber_analytika_app, not from lib/src', () {
+  test('the app side of the analytics comes from fiber_analytika_app, not '
+      'from lib/src', () {
     // Arrange
     final library = File('lib/fiber_app.dart').readAsLinesSync();
     final pubspec = File('pubspec.yaml').readAsStringSync();
@@ -184,15 +186,10 @@ void main() {
     expect(pubspec, isNot(contains('fiber_analytika_foundation:')));
   });
 
-  test('the one import gives the capture of the analytics', () {
+  test('the one import gives the app side of the analytics', () {
     // Act
     const types = <Type>[
-      AnalytikaCapture,
-      AnalytikaCaptureException,
-      AnalytikaCaptureErrorCode,
-      CapturePart,
-      CapturePartControl,
-      RageTapOptions,
+      AnalytikaApp,
       AnalytikaRoot,
       AnalytikaNavigatorObserver,
       ScreenDescriber,
@@ -204,7 +201,6 @@ void main() {
       AnalytikaName,
       AnalytikaIgnore,
       AnalytikaId,
-      SectionOptions,
       ScreenName,
       ScreenParameter,
       ScreenParameterName,
@@ -213,7 +209,7 @@ void main() {
     ];
 
     // Assert
-    expect(types, hasLength(23));
+    expect(types, hasLength(17));
   });
 
   test('the one import gives the value equality of parity', () {
