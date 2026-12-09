@@ -27,7 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:assets_example/gen/assets.g.dart';
+import 'package:assets_example/gen/app/assets.g.dart';
 import 'package:fiber_app/fiber_app.dart' hide runApp;
 import 'package:flutter/material.dart';
 

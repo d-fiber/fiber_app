@@ -49,9 +49,9 @@ void main() {
 
     // Assert
     expect(result.exitCode, 0);
-    expect(result.stdout, contains('Wrote 1 assets to lib/gen/assets.g.dart'));
+    expect(result.stdout, contains('Wrote 1 assets to lib/gen/app/assets.g.dart'));
     expect(result.stdout, contains('Added to pubspec.yaml:'));
-    expect(File(p.join(app, 'lib/gen/assets.g.dart')).readAsStringSync(), contains('logo'));
+    expect(File(p.join(app, 'lib/gen/app/assets.g.dart')).readAsStringSync(), contains('logo'));
   });
 
   test('a wrong option prints the usage line of assets', () async {
@@ -118,7 +118,7 @@ void main() {
     // Assert
     expect(result.exitCode, 65);
     expect(result.stderr, contains('The folder assets/images/logo/ and'));
-    expect(File(p.join(app, 'lib/gen/assets.g.dart')).existsSync(), isFalse);
+    expect(File(p.join(app, 'lib/gen/app/assets.g.dart')).existsSync(), isFalse);
   });
 
   test('clean turns a group left with one file into a plain getter', () async {
@@ -136,7 +136,7 @@ void main() {
     expect(File(p.join(app, 'assets/images/logo.svg')).existsSync(), isFalse);
     expect(File(p.join(app, 'lib/main.dart')).readAsStringSync(), 'final logo = Assets.images.logo;\n');
     expect(
-      File(p.join(app, 'lib/gen/assets.g.dart')).readAsStringSync(),
+      File(p.join(app, 'lib/gen/app/assets.g.dart')).readAsStringSync(),
       contains("GenAssetImage get logo => const GenAssetImage('assets/images/logo.png');"),
     );
   });

@@ -35,7 +35,7 @@ import 'package:path/path.dart' as p;
 
 import 'scenario_project.dart';
 
-const String _generated = 'lib/gen/assets.g.dart';
+const String _generated = 'lib/gen/app/assets.g.dart';
 
 /// An app with `assets/images/logo.png`, used by `lib/main.dart`, and the
 /// unused `assets/images/old.png`.
@@ -227,7 +227,7 @@ void main() {
         ..writeAll({
           'pubspec.yaml': 'name: shop\n',
           'lib/main.dart':
-              "import 'gen/assets.g.dart' as gen;\n"
+              "import 'gen/app/assets.g.dart' as gen;\n"
               'final a = Assets.logo.png;\n'
               'final b = Assets\n    .logo\n    .png;\n'
               'final c = Assets /* brand */ .logo.png;\n'
@@ -245,7 +245,7 @@ void main() {
       expect(run.exit, CommandExit.success);
       expect(
         app.read('lib/main.dart'),
-        "import 'gen/assets.g.dart' as gen;\n"
+        "import 'gen/app/assets.g.dart' as gen;\n"
         'final a = Assets.logo;\n'
         'final b = Assets\n    .logo;\n'
         'final c = Assets /* brand */ .logo;\n'

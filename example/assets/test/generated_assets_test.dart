@@ -29,7 +29,7 @@
 
 import 'dart:io';
 
-import 'package:assets_example/gen/assets.g.dart';
+import 'package:assets_example/gen/app/assets.g.dart';
 import 'package:fiber_app/fiber_app.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';

@@ -36,12 +36,12 @@ import 'package:fiber_app/src/tooling/strings/options/string_option.dart';
 final class StringOptions {
   /// The generated file when no `--output` is given, from the root of the
   /// package.
-  static const String defaultOutput = 'lib/gen/strings.g.dart';
+  static const String defaultOutput = 'lib/gen/app/strings.g.dart';
 
   /// The CSV file of the strings.
   final String csv;
 
-  /// The generated file (`lib/gen/strings.g.dart`).
+  /// The generated file (`lib/gen/app/strings.g.dart`).
   final String output;
 
   /// Whether the tests also count as users of the strings.

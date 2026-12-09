@@ -76,7 +76,7 @@ void main() {
     expect(options.includeTests, isFalse);
   });
 
-  test('writes lib/gen/strings.g.dart without --output', () {
+  test('writes lib/gen/app/strings.g.dart without --output', () {
     // Arrange
     const arguments = ['strings.csv'];
 
@@ -84,7 +84,7 @@ void main() {
     final options = parse(arguments);
 
     // Assert
-    expect(options.output, 'lib/gen/strings.g.dart');
+    expect(options.output, 'lib/gen/app/strings.g.dart');
   });
 
   test('refuses an option the command does not accept', () {

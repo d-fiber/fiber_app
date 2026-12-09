@@ -32,7 +32,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'scenario_project.dart';
 
-const String _generated = 'lib/gen/assets.g.dart';
+const String _generated = 'lib/gen/app/assets.g.dart';
 
 void main() {
   test('two extensions make a group with a getter each', () async {

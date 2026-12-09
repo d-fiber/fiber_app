@@ -29,11 +29,11 @@
 
 import 'package:fiber_app/src/tooling/assets/command/generate_assets_command.dart';
 
-/// Generates `lib/gen/assets.g.dart` from the assets folder of the app, and
+/// Generates `lib/gen/app/assets.g.dart` from the assets folder of the app, and
 /// declares in `pubspec.yaml` the folders it does not list yet.
 ///
 /// ```sh
 /// dart run fiber_app:assets
-/// dart run fiber_app:assets --root assets --output lib/gen/assets.g.dart
+/// dart run fiber_app:assets --root assets --output lib/gen/app/assets.g.dart
 /// ```
 Future<void> main(List<String> arguments) => const GenerateAssetsCommand().run(arguments);

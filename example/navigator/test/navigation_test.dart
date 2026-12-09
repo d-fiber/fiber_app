@@ -32,7 +32,7 @@ import 'dart:async';
 import 'package:fiber_app/fiber_app.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:navigator_example/color_view.dart';
-import 'package:navigator_example/gen/app_routes.g.dart';
+import 'package:navigator_example/gen/app/routes.g.dart';
 import 'package:navigator_example/home_view.dart';
 import 'package:navigator_example/shade.dart';
 

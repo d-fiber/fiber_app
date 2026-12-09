@@ -34,7 +34,7 @@ import '../support/fixtures.dart';
 import 'scenario_project.dart';
 
 /// The generated file of every scenario.
-const String _generated = 'lib/gen/assets.g.dart';
+const String _generated = 'lib/gen/app/assets.g.dart';
 
 /// An app holding two Poppins fonts, a shader and an image.
 ScenarioProject _appWithFontsAndShader({String pubspec = 'name: shop\n'}) => ScenarioProject.create()

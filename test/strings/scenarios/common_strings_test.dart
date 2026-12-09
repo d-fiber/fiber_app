@@ -82,7 +82,7 @@ void main() {
     expect(read('lib/src/features/tasks/tasks_view.dart'), 'final a = S.common.settings;\nfinal b = S.tasks.remove;\n');
     expect(read('lib/src/features/settings/settings_view.dart'), 'final title = S.common.settings;\n');
     expect(read('test/settings_test.dart'), 'final t = S.common.settings;\n');
-    expect(read('lib/gen/strings.g.dart'), contains('final class _Common {'));
+    expect(read('lib/gen/app/strings.g.dart'), contains('final class _Common {'));
   });
 
   test('a group the code reads whole keeps its strings', () async {

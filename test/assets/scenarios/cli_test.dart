@@ -70,7 +70,7 @@ void main() {
 
     // Assert
     expect(result.exitCode, 0, reason: '${result.stderr}');
-    expect(result.stdout, contains('Wrote 1 assets to lib/gen/assets.g.dart'));
+    expect(result.stdout, contains('Wrote 1 assets to lib/gen/app/assets.g.dart'));
     expect(app.read('pubspec.yaml'), endsWith('    - assets/images/\n'));
   });
 
@@ -114,15 +114,15 @@ void main() {
 
   test('a read-only generated file exits with 73 and a message', () async {
     // Arrange
-    final app = await _appWithAssets({'assets/logo.png': '', 'lib/gen/assets.g.dart': ''});
-    Process.runSync('chmod', ['444', p.join(app.path, 'lib/gen/assets.g.dart')]);
+    final app = await _appWithAssets({'assets/logo.png': '', 'lib/gen/app/assets.g.dart': ''});
+    Process.runSync('chmod', ['444', p.join(app.path, 'lib/gen/app/assets.g.dart')]);
 
     // Act
     final result = await _runDart(arguments: ['run', 'fiber_app:assets'], folder: app.path);
 
     // Assert
     expect(result.exitCode, 73);
-    expect(result.stderr, contains('Cannot write lib/gen/assets.g.dart'));
+    expect(result.stderr, contains('Cannot write lib/gen/app/assets.g.dart'));
     expect(result.stderr, isNot(contains('Unhandled exception')));
   }, skip: Platform.isWindows ? 'chmod is not available' : false);
 

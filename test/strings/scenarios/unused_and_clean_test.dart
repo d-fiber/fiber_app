@@ -91,7 +91,7 @@ void main() {
   test('a string read through an import prefix is used', () {
     // Arrange
     const source =
-        "import 'gen/strings.g.dart' as strings;\n"
+        "import 'gen/app/strings.g.dart' as strings;\n"
         'final a = strings.S.common.next;\n'
         'final b = strings.S.auth;\n';
 
@@ -193,7 +193,7 @@ void main() {
       'lib/main.dart': 'final a = S.common.next;\nfinal b = S.auth;\n',
     });
     final csv = File(p.join(app, 'assets/strings.csv'));
-    final generated = File(p.join(app, 'lib/gen/strings.g.dart'));
+    final generated = File(p.join(app, 'lib/gen/app/strings.g.dart'));
 
     // Act
     final clean = await runScript(script: 'strings_clean', arguments: ['assets/strings.csv', '--yes'], package: app);
@@ -247,7 +247,7 @@ void main() {
   test('generating twice gives the same file', () async {
     // Arrange
     final app = packageWith({'assets/strings.csv': _csv});
-    final generated = File(p.join(app, 'lib/gen/strings.g.dart'));
+    final generated = File(p.join(app, 'lib/gen/app/strings.g.dart'));
 
     // Act
     await runScript(script: 'strings', arguments: ['assets/strings.csv'], package: app);

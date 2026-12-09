@@ -29,7 +29,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:strings_example/gen/strings.g.dart';
+import 'package:strings_example/gen/app/strings.g.dart';
 import 'package:strings_example/main.dart';
 
 void main() {

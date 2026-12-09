@@ -28,7 +28,7 @@
 // in legal action.
 
 import 'package:flutter/material.dart';
-import 'package:strings_example/gen/strings.g.dart';
+import 'package:strings_example/gen/app/strings.g.dart';
 
 final class HomePage extends StatelessWidget {
   final ValueChanged<Language?> onLanguageChosen;

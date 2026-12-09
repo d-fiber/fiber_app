@@ -29,7 +29,7 @@
 
 import 'package:fiber_app/fiber_app.dart';
 import 'package:flutter/material.dart';
-import 'package:navigator_example/gen/app_routes.g.dart';
+import 'package:navigator_example/gen/app/routes.g.dart';
 import 'package:navigator_example/shade.dart';
 
 @NavigatorView(name: 'home', initial: true)

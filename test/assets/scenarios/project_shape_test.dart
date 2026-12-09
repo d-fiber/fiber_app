@@ -37,7 +37,7 @@ import 'package:path/path.dart' as p;
 
 import 'scenario_project.dart';
 
-const String _generated = 'lib/gen/assets.g.dart';
+const String _generated = 'lib/gen/app/assets.g.dart';
 
 void main() {
   group('the assets folder', () {
@@ -460,7 +460,7 @@ void main() {
   });
 
   group('the generated file', () {
-    test('a missing lib/gen folder is created', () async {
+    test('a missing lib/gen/app folder is created', () async {
       // Arrange
       final app = ScenarioProject.create()
         ..write(file: 'pubspec.yaml', text: 'name: a\n')

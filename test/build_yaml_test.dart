@@ -68,7 +68,7 @@ void main() {
     expect(views['build_to'], 'cache');
     expect(routes['build_to'], 'source');
     expect(routes['build_extensions'], {
-      r'$lib$': ['gen/app_routes.g.dart'],
+      r'$lib$': ['gen/app/routes.g.dart'],
     });
   });
 

@@ -68,7 +68,7 @@ void main() {
     // Assert
     expect(result.exitCode, 0, reason: '${result.stderr}');
     expect(
-      File(p.join(app, 'lib/gen/assets.g.dart')).readAsStringSync(),
+      File(p.join(app, 'lib/gen/app/assets.g.dart')).readAsStringSync(),
       contains("GenAssetSvg get svg => const GenAssetSvg('assets/images/logo.svg');"),
     );
     expect(
@@ -106,7 +106,7 @@ void main() {
       'assets/videos/intro.mp4': '',
       'lib/use.dart':
           "import 'package:fiber_app/fiber_app.dart';\n\n"
-          "import 'gen/assets.g.dart';\n\n"
+          "import 'gen/app/assets.g.dart';\n\n"
           'Widget logo() => Assets.images.logo.png.image(fit: BoxFit.contain);\n'
           'Widget icon() => Assets.images.logo.svg.svg(height: 24);\n'
           'Future<int> count() async =>\n'
@@ -125,7 +125,7 @@ void main() {
     // Assert
     expect(generate.exitCode, 0, reason: '${generate.stderr}');
     expect(
-      File(p.join(app, 'lib/gen/assets.g.dart')).readAsStringSync(),
+      File(p.join(app, 'lib/gen/app/assets.g.dart')).readAsStringSync(),
       contains("import 'package:fiber_app/fiber_app.dart';"),
     );
     expect(analysis.stdout, contains('No issues found'), reason: '${analysis.stdout}');
@@ -141,6 +141,6 @@ void main() {
     // Assert
     expect(result.exitCode, 65);
     expect(result.stderr, contains('rename one of them'));
-    expect(File(p.join(app, 'lib/gen/assets.g.dart')).existsSync(), isFalse);
+    expect(File(p.join(app, 'lib/gen/app/assets.g.dart')).existsSync(), isFalse);
   });
 }

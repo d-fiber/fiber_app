@@ -48,7 +48,7 @@ final class BuildOutcome {
   /// The message the build stopped with, `null` when it went through.
   final String? error;
 
-  /// The generated `app_routes.g.dart`, `null` when the build stopped or
+  /// The generated `app/routes.g.dart`, `null` when the build stopped or
   /// found no view.
   final String? code;
 
@@ -104,14 +104,14 @@ final class ViewFixture {
   /// Writes [files] (paths relative to `lib/<scenario>/`) and runs the
   /// builder on them, with `lib/<scenario>` as its root. [usage], when
   /// given, is a library that uses the generated code, checked with it:
-  /// it imports `gen/app_routes.g.dart` as `package:app/<scenario>/gen/...`.
+  /// it imports `gen/app/routes.g.dart` as `package:app/<scenario>/gen/...`.
   Future<BuildOutcome> build({required String scenario, required Map<String, String> files, String? usage}) async {
     final folder = 'lib/$scenario';
     final paths = <String>[];
     for (final MapEntry(:key, :value) in files.entries) {
       paths.add(_write(relative: '$folder/$key', content: value));
     }
-    final generated = p.join(_root, folder, 'gen', 'app_routes.g.dart');
+    final generated = p.join(_root, folder, 'gen', 'app', 'routes.g.dart');
     final usagePath = p.join(_root, folder, 'usage.dart');
     await _context.applyPendingFileChanges();
     final views = <ViewDeclaration>[];
@@ -129,7 +129,7 @@ final class ViewFixture {
         return BuildOutcome(views: views, error: null, code: null, compileErrors: const []);
       }
       final code = writeRoutes(views);
-      _write(relative: '$folder/gen/app_routes.g.dart', content: code);
+      _write(relative: '$folder/gen/app/routes.g.dart', content: code);
       if (usage != null) {
         _write(relative: '$folder/usage.dart', content: usage);
       }
@@ -205,7 +205,7 @@ String _lowerFirst(String text) => text.substring(0, 1).toLowerCase() + text.sub
 /// code, with [imports] of its own.
 String usageOf({required String scenario, required String body, List<String> imports = const []}) => [
   "import 'package:flutter/widgets.dart';",
-  "import 'package:app/$scenario/gen/app_routes.g.dart';",
+  "import 'package:app/$scenario/gen/app/routes.g.dart';",
   for (final import in imports) "import '$import';",
   '',
   'void use(BuildContext context) {',

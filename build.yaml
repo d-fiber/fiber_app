@@ -27,7 +27,7 @@ builders:
   routes:
     import: "package:fiber_app/builder.dart"
     builder_factories: ["routesBuilder"]
-    build_extensions: {"$lib$": ["gen/app_routes.g.dart"]}
+    build_extensions: {"$lib$": ["gen/app/routes.g.dart"]}
     required_inputs: [".view.json"]
     auto_apply: dependents
     build_to: source

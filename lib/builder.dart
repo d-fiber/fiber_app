@@ -27,7 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-/// The code generation of `navigator`: it writes `lib/gen/app_routes.g.dart`
+/// The code generation of `navigator`: it writes `lib/gen/app/routes.g.dart`
 /// from the `@NavigatorView` screens each time the app runs
 /// `dart run fiber_app:build`.
 ///
@@ -43,5 +43,5 @@ import 'package:fiber_app/src/tooling/navigator/passes/view_collector.dart';
 /// sets the folder the routes start from (`lib` by default).
 Builder viewCollector(BuilderOptions options) => ViewCollector(options.config['root'] as String? ?? 'lib');
 
-/// Writes `lib/gen/app_routes.g.dart` from every view.
+/// Writes `lib/gen/app/routes.g.dart` from every view.
 Builder routesBuilder(BuilderOptions options) => RoutesBuilder();

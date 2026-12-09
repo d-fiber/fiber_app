@@ -46,7 +46,7 @@ const String _appTest = '''
 import 'package:fiber_app/fiber_app.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:scenario_app/gen/strings.g.dart';
+import 'package:scenario_app/gen/app/strings.g.dart';
 
 Widget app(Locale locale) => Localizations(
   locale: locale,
@@ -87,7 +87,7 @@ void main() {
   test('the generated delegate ties Format and Currency to the app language', () async {
     // Arrange
     final files = {
-      'lib/gen/strings.g.dart': writeStrings(
+      'lib/gen/app/strings.g.dart': writeStrings(
         table: StringTable.parse(_csv),
         csvPath: 'assets/strings.csv',
         format: FormatLibrary.fiberApp,

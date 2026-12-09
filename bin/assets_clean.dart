@@ -30,7 +30,7 @@
 import 'package:fiber_app/src/tooling/assets/command/clean_assets_command.dart';
 
 /// Deletes the assets of the app nothing uses, after asking, and generates
-/// `lib/gen/assets.g.dart` again.
+/// `lib/gen/app/assets.g.dart` again.
 ///
 /// `--dry-run` only lists them, `--yes` deletes them without asking:
 ///

@@ -179,7 +179,7 @@ void main() {
     final table = StringTable.parse(_csv);
     final moved = CommonStrings.of(csv: _csv, repeated: RepeatedString.allIn(table));
     const source = '''
-import '../../../strings/sharing/gen/strings.g.dart' as strings;
+import '../../../strings/sharing/gen/app/strings.g.dart' as strings;
 
 final a = S.tasks.settings;
 final b = S.settings.title.length;
@@ -194,7 +194,7 @@ final e = S.languageOf(Language.fr).tasks.settings;
 
     // Assert
     expect(renamed, '''
-import '../../../strings/sharing/gen/strings.g.dart' as strings;
+import '../../../strings/sharing/gen/app/strings.g.dart' as strings;
 
 final a = S.common.settings;
 final b = S.common.settings.length;

@@ -76,7 +76,7 @@ void main() {
       'assets/strings.csv': _csv,
       'lib/main.dart':
           "import 'package:fiber_app/fiber_app.dart';\n"
-          "import 'package:shop/gen/strings.g.dart';\n"
+          "import 'package:shop/gen/app/strings.g.dart';\n"
           '\n'
           'final label = S.common.next;\n'
           'final date = Format.languageOf(Language.fr).date.long(\n'
@@ -104,7 +104,7 @@ void main() {
     expect(wrong.exitCode, 64);
     expect(wrong.stderr, contains('Usage: dart run fiber_app:strings'));
     expect(
-      File(p.join(app, 'lib/gen/strings.g.dart')).readAsStringSync(),
+      File(p.join(app, 'lib/gen/app/strings.g.dart')).readAsStringSync(),
       contains('enum Language implements TaggedLanguage {'),
     );
     expect(analysis.exitCode, 0, reason: '${analysis.stdout}');
@@ -123,7 +123,7 @@ void main() {
           '    sdk: flutter\n',
       'assets/strings.csv': _csv,
       'lib/main.dart':
-          "import 'package:plain/gen/strings.g.dart';\n"
+          "import 'package:plain/gen/app/strings.g.dart';\n"
           '\n'
           'final label = S.languageOf(Language.fr).common.next;\n',
     });
@@ -136,7 +136,7 @@ void main() {
     // Assert
     expect(pubGet.exitCode, 0, reason: '${pubGet.stderr}');
     expect(strings.exitCode, 0, reason: '${strings.stderr}');
-    expect(File(p.join(app, 'lib/gen/strings.g.dart')).readAsStringSync(), isNot(contains('TaggedLanguage')));
+    expect(File(p.join(app, 'lib/gen/app/strings.g.dart')).readAsStringSync(), isNot(contains('TaggedLanguage')));
     expect(analysis.exitCode, 0, reason: '${analysis.stdout}');
   });
 }

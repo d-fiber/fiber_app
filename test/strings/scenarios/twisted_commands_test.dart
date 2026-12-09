@@ -112,7 +112,7 @@ void main() {
   test('generating twice from repeated names gives the same file', () async {
     // Arrange
     final app = packageWith({'assets/strings.csv': _repeatedCsv});
-    final generated = File(p.join(app, 'lib/gen/strings.g.dart'));
+    final generated = File(p.join(app, 'lib/gen/app/strings.g.dart'));
 
     // Act
     await runScript(script: 'strings', arguments: ['assets/strings.csv'], package: app);

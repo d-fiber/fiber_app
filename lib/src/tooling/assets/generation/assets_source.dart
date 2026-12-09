@@ -32,7 +32,7 @@ import 'package:fiber_app/src/tooling/assets/generation/generated_class.dart';
 import 'package:fiber_app/src/tooling/assets/generation/generated_imports.dart';
 import 'package:fiber_app_lints/assets.dart';
 
-/// The formatted source of `lib/gen/assets.g.dart` for the assets folder
+/// The formatted source of `lib/gen/app/assets.g.dart` for the assets folder
 /// [root]: the class `Assets`, then a private class per sub-folder and per
 /// group of files that share a name, each folder followed by its groups.
 ///

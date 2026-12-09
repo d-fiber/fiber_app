@@ -54,8 +54,8 @@ void main() {
 
     // Assert
     expect(result.exitCode, 0);
-    expect(result.stdout, contains('Wrote 1 assets to lib/gen/assets.g.dart'));
-    expect(File(p.join(app, 'lib/gen/assets.g.dart')).existsSync(), isTrue);
+    expect(result.stdout, contains('Wrote 1 assets to lib/gen/app/assets.g.dart'));
+    expect(File(p.join(app, 'lib/gen/app/assets.g.dart')).existsSync(), isTrue);
   });
 
   test('assets_unused lists the asset the code never names', () async {
@@ -91,7 +91,7 @@ void main() {
 
     // Assert
     expect(result.exitCode, 0);
-    expect(File(p.join(app, 'lib/gen/strings.g.dart')).existsSync(), isTrue);
+    expect(File(p.join(app, 'lib/gen/app/strings.g.dart')).existsSync(), isTrue);
   });
 
   test('strings stops on the CSV file at the former place of an app', () async {
@@ -104,7 +104,7 @@ void main() {
     // Assert
     expect(result.exitCode, 66);
     expect(result.stderr, contains('git mv lib/src/common/strings.csv lib/src/common/strings/strings.csv'));
-    expect(File(p.join(app, 'lib/gen/strings.g.dart')).existsSync(), isFalse);
+    expect(File(p.join(app, 'lib/gen/app/strings.g.dart')).existsSync(), isFalse);
   });
 
   test('strings_unused lists the string the code never reaches', () async {

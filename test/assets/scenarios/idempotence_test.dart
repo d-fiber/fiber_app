@@ -32,7 +32,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'scenario_project.dart';
 
-const String _generated = 'lib/gen/assets.g.dart';
+const String _generated = 'lib/gen/app/assets.g.dart';
 
 /// An app with folders, a group, variants, unicode names and code that
 /// uses part of them.

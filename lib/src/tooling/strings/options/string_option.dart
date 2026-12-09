@@ -32,7 +32,7 @@
 /// Each command accepts only the options it uses, and its usage line lists
 /// them with [usage].
 enum StringOption {
-  /// `--output <file.dart>`: the generated file, `lib/gen/strings.g.dart`
+  /// `--output <file.dart>`: the generated file, `lib/gen/app/strings.g.dart`
   /// by default.
   output(flag: '--output', valueName: '<file.dart>'),
 

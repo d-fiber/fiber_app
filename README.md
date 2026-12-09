@@ -14,8 +14,8 @@ Your app imports `package:fiber_app/fiber_app.dart` and nothing else, not even `
 import 'package:fiber_app/fiber_app.dart';
 import 'package:services/services.dart';
 
-import 'gen/app_routes.g.dart';
-import 'gen/strings.g.dart';
+import 'gen/app/routes.g.dart';
+import 'gen/app/strings.g.dart';
 
 Future<void> main() async {
   await FiberServices.initialize();

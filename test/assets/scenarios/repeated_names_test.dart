@@ -40,7 +40,7 @@ import 'package:path/path.dart' as p;
 import '../../support/sdk_tools.dart';
 import 'scenario_project.dart';
 
-const String _generated = 'lib/gen/assets.g.dart';
+const String _generated = 'lib/gen/app/assets.g.dart';
 
 /// An app holding the empty assets [files], paths under `assets/`.
 ScenarioProject _appWith(List<String> files) => ScenarioProject.create()
@@ -535,7 +535,7 @@ void main() {
       ..write(
         file: 'bin/paths.dart',
         text:
-            "import '../lib/gen/assets.g.dart';\n\n"
+            "import '../lib/gen/app/assets.g.dart';\n\n"
             'void main() {\n'
             '  for (final file in [\n'
             '${[for (final chain in paths.keys) '    $chain,\n'].join()}'

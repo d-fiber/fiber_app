@@ -35,17 +35,17 @@ import 'package:fiber_app/src/tooling/navigator/writing/routes_library_writer.da
 import 'package:glob/glob.dart';
 
 /// The second pass of the builder: gathers the views every library saved
-/// in the first pass, and writes `lib/gen/app_routes.g.dart`.
+/// in the first pass, and writes `lib/gen/app/routes.g.dart`.
 ///
 /// It writes nothing for an app without views, and a file written by an
 /// earlier build goes away.
 final class RoutesBuilder implements Builder {
   static final Glob _savedViews = Glob('lib/**.view.json');
-  static const String _output = 'lib/gen/app_routes.g.dart';
+  static const String _output = 'lib/gen/app/routes.g.dart';
 
   @override
   Map<String, List<String>> get buildExtensions => const {
-    r'$lib$': ['gen/app_routes.g.dart'],
+    r'$lib$': ['gen/app/routes.g.dart'],
   };
 
   @override

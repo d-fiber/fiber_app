@@ -40,10 +40,10 @@
 /// `env` (the `@Env` constants read from a `.env` file), `observable`,
 /// `parity` (the value equality of the state and the models), `network_image` (the images
 /// of URLs, kept with their blurhash), and the typed assets of
-/// `lib/gen/assets.g.dart` (`GenAssetImage`, `GenAssetSvg` and the files
+/// `lib/gen/app/assets.g.dart` (`GenAssetImage`, `GenAssetSvg` and the files
 /// whose `get()` decodes them). This package also declares the builders of
 /// the routes, `fiber_app|views` and `fiber_app|routes`, so that an app
-/// that depends on it gets `lib/gen/app_routes.g.dart` with nothing to set
+/// that depends on it gets `lib/gen/app/routes.g.dart` with nothing to set
 /// up, and those of the log messages and of the `@Env` classes.
 ///
 /// Once `main` started the services, then the `FiberApp` below, a

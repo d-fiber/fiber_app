@@ -39,7 +39,7 @@ import 'package:path/path.dart' as p;
 import '../../support/sdk_tools.dart';
 import 'scenario_project.dart';
 
-const String _generated = 'lib/gen/assets.g.dart';
+const String _generated = 'lib/gen/app/assets.g.dart';
 
 void main() {
   final names = <String, String>{
@@ -258,7 +258,7 @@ void main() {
     app.write(
       file: 'lib/use.dart',
       text:
-          "import 'gen/assets.g.dart';\n\n"
+          "import 'gen/app/assets.g.dart';\n\n"
           'Future<List<Object>> use() async => [\n'
           '  Assets.assetAwait,\n  Assets.assetYield,\n  Assets.get,\n'
           '  Assets.function,\n'

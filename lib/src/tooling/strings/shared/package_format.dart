@@ -41,7 +41,7 @@ import 'package:yaml/yaml.dart';
 /// [FormatLibrary.none], so the generated file still compiles.
 ///
 /// ```dart
-/// await formatLibraryFor('lib/gen/strings.g.dart'); // FormatLibrary.fiberApp in an app
+/// await formatLibraryFor('lib/gen/app/strings.g.dart'); // FormatLibrary.fiberApp in an app
 /// ```
 Future<FormatLibrary> formatLibraryFor(String output) async {
   final pubspec = _pubspecAbove(p.dirname(p.absolute(output)));

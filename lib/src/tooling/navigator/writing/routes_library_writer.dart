@@ -42,7 +42,7 @@ import 'package:fiber_app/src/tooling/navigator/writing/route_entry_code.dart';
 import 'package:fiber_app/src/tooling/navigator/writing/route_order.dart';
 import 'package:fiber_app/src/tooling/navigator/writing/router_factory_template.dart';
 
-/// The source of `lib/gen/app_routes.g.dart` for the views [found], in any
+/// The source of `lib/gen/app/routes.g.dart` for the views [found], in any
 /// order, formatted.
 ///
 /// The file holds the routes, the location the app starts on, the

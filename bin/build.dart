@@ -33,7 +33,7 @@ import 'dart:io';
 import 'package:build_runner/src/build_runner.dart';
 
 /// Writes the generated files of the app once, such as
-/// `lib/gen/app_routes.g.dart` from the `@NavigatorView` screens.
+/// `lib/gen/app/routes.g.dart` from the `@NavigatorView` screens.
 ///
 /// Extra [arguments], such as `--verbose`, are passed on:
 ///

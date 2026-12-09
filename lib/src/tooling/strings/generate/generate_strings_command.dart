@@ -36,14 +36,14 @@ import 'package:fiber_app/src/tooling/strings/shared/csv_command.dart';
 import 'package:fiber_app/src/tooling/strings/shared/strings_csv.dart';
 
 /// The `generate` command: writes the strings of a CSV file as Dart
-/// getters, in `lib/gen/strings.g.dart` unless `--output` names another
+/// getters, in `lib/gen/app/strings.g.dart` unless `--output` names another
 /// file.
 ///
 /// `dart run fiber_app:strings` runs it.
 ///
 /// ```sh
 /// dart run fiber_app:strings assets/strings.csv
-/// # Wrote 12 strings in 3 groups and 2 languages to lib/gen/strings.g.dart
+/// # Wrote 12 strings in 3 groups and 2 languages to lib/gen/app/strings.g.dart
 /// ```
 final class GenerateStringsCommand extends CsvCommand {
   /// The command, run by [name].

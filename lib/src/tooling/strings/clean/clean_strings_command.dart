@@ -50,7 +50,7 @@ import 'package:fiber_app/src/tooling/strings/shared/strings_csv.dart';
 /// dart run fiber_app:strings_clean assets/strings.csv --yes
 /// # 1 rows to remove from assets/strings.csv:
 /// #   S.common.cancel
-/// # Removed 1 rows, wrote lib/gen/strings.g.dart
+/// # Removed 1 rows, wrote lib/gen/app/strings.g.dart
 /// ```
 final class CleanStringsCommand extends CsvCommand {
   /// The command, run by [name].

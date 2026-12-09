@@ -28,7 +28,7 @@
 // in legal action.
 
 import 'package:flutter/material.dart';
-import 'package:navigator_example/gen/app_routes.g.dart';
+import 'package:navigator_example/gen/app/routes.g.dart';
 
 void main() => runApp(const ExampleApp());
 

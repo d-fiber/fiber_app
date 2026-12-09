@@ -54,7 +54,7 @@ void main() {
     'an interpolated folder': r"final a = 'assets/images/$name.png';",
     'an interpolated name from a slash': r"final a = '$folder/logo.png';",
     'a folder read through a variable': 'final images = Assets.images;\nfinal a = images.logo;',
-    'an aliased import': "import 'gen/assets.g.dart' as gen;\nfinal a = gen.Assets.images.logo;",
+    'an aliased import': "import 'gen/app/assets.g.dart' as gen;\nfinal a = gen.Assets.images.logo;",
     'a file with syntax errors': 'final a = Assets.images.logo;\nvoid (',
   };
   for (final MapEntry(key: way, value: code) in usedBy.entries) {

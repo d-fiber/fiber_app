@@ -56,10 +56,10 @@ void main() {
       result.stdout,
       contains(
         'Wrote 2 strings in 1 groups and 2 languages to '
-        'lib/gen/strings.g.dart',
+        'lib/gen/app/strings.g.dart',
       ),
     );
-    expect(File(p.join(package, 'lib/gen/strings.g.dart')).existsSync(), isTrue);
+    expect(File(p.join(package, 'lib/gen/app/strings.g.dart')).existsSync(), isTrue);
   });
 
   test('without a CSV file prints why and its usage line', () async {
@@ -122,7 +122,7 @@ void main() {
     final result = await runScript(script: 'strings', arguments: ['assets/strings.csv'], package: package);
 
     // Assert
-    final code = File(p.join(package, 'lib/gen/strings.g.dart')).readAsStringSync();
+    final code = File(p.join(package, 'lib/gen/app/strings.g.dart')).readAsStringSync();
     expect(result.exitCode, 0, reason: '${result.stderr}');
     expect(code, contains("import 'package:fiber_app/fiber_app.dart' show Currency, Format, TaggedLanguage;"));
     expect(code, contains('enum Language implements TaggedLanguage {'));
@@ -145,7 +145,7 @@ void main() {
     final result = await runScript(script: 'strings', arguments: ['assets/strings.csv'], package: package);
 
     // Assert
-    final code = File(p.join(package, 'lib/gen/strings.g.dart')).readAsStringSync();
+    final code = File(p.join(package, 'lib/gen/app/strings.g.dart')).readAsStringSync();
     expect(result.exitCode, 0, reason: '${result.stderr}');
     expect(code, contains('enum Language {'));
     expect(code, isNot(contains('TaggedLanguage')));

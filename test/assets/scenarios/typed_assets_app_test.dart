@@ -46,7 +46,7 @@ const String _appTest = '''
 import 'package:fiber_app/fiber_app.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:shop/gen/assets.g.dart';
+import 'package:shop/gen/app/assets.g.dart';
 
 void main() {
   test('the files load and decode', () async {
@@ -184,7 +184,7 @@ void main() {
     // Assert
     expect(pubGet.exitCode, 0, reason: '${pubGet.stderr}');
     expect(generate.exitCode, 0, reason: '${generate.stderr}');
-    expect(app.read('lib/gen/assets.g.dart'), contains("import 'package:fiber_app/fiber_app.dart';"));
+    expect(app.read('lib/gen/app/assets.g.dart'), contains("import 'package:fiber_app/fiber_app.dart';"));
     expect(analysis.exitCode, 0, reason: '${analysis.stdout}');
     expect(tests.exitCode, 0, reason: '${tests.stdout}${tests.stderr}');
   });

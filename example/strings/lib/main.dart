@@ -29,7 +29,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:strings_example/gen/strings.g.dart';
+import 'package:strings_example/gen/app/strings.g.dart';
 import 'package:strings_example/home_page.dart';
 
 void main() => runApp(const ExampleApp());
