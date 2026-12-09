@@ -19,4 +19,4 @@ Call `ProviderDebug.enable()` in `main`, run the app in debug mode with `flutter
 
 The [Provider DevTools documentation](https://docs.page/d-fiber/fiber_flutter/app/devtools) describes each view of the tab and how to find useless rebuilds and notifies.
 
-For maintainers, [doc/internals.md](doc/internals.md) describes how the tab is built. The changes are in [CHANGELOG.md](CHANGELOG.md).
+For maintainers, [fiber_provider_devtools internals](https://docs.page/d-fiber/fiber_flutter/contributing/app/devtools) describes how the tab is built. The changes are in [CHANGELOG.md](CHANGELOG.md).
