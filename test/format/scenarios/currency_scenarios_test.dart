@@ -90,7 +90,7 @@ void main() {
         if (currencies.length > 1) symbol: currencies,
     };
 
-    test('the shared symbols are the ones the README lists', () {
+    test('the shared symbols are the ones the format guide lists', () {
       // Arrange
       const listed = {r'$', '£', '¥', 'kr', 'din', 'Rial', 'Riyal', 'Rs', '₩', 'dh'};
 

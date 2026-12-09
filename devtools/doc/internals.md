@@ -1,6 +1,6 @@
 # fiber_provider_devtools internals
 
-For the people who change this package: how the tab talks to the app, where each part lives, and how it is built into `fiber_app`. The [README](../README.md) is for the people who use it.
+For the people who change this package: how the tab talks to the app, where each part lives, and how it is built into `fiber_app`. The [README](../README.md) and the docs site are for the people who use it.
 
 ## How it talks to the app
 

@@ -1,6 +1,6 @@
 # fiber_app internals
 
-For the people who change this package: where each part lives, what checks the layout, and how the generated data and the nested packages are built. The [README](../README.md) is for the people who use it.
+For the people who change this package: where each part lives, what checks the layout, and how the generated data and the nested packages are built. The [README](../README.md) and the docs site are for the people who use it.
 
 ## The public libraries
 
@@ -58,7 +58,7 @@ dart run tool/generate_cldr.dart
 dart run tool/generate_currencies.dart
 ```
 
-`generate_cldr.dart` writes `lib/src/values/format/cldr/`, and `generate_currencies.dart` writes `lib/src/values/money/currency/currency.g.dart`. [kit_common](kit_common.md) describes the download they share.
+`generate_cldr.dart` writes `lib/src/values/format/cldr/`, and `generate_currencies.dart` writes `lib/src/values/money/currency/currency.g.dart`. [kit_common](https://docs.page/d-fiber/fiber_flutter/app/kit-common) describes the download they share.
 
 ## The nested packages
 
@@ -74,7 +74,7 @@ flutter test
 flutter test --platform chrome test/web
 ```
 
-`test/web` runs the detection of the system in Chrome for each visitor of the [widgets app guide](widgets_app.md#in-a-browser). The CI runs it in Chrome, with and without `--wasm`.
+`test/web` runs the detection of the system in Chrome for each visitor of the [widgets app guide](https://docs.page/d-fiber/fiber_flutter/app/widgets-app#in-a-browser). The CI runs it in Chrome, with and without `--wasm`.
 
 ## The release
 
