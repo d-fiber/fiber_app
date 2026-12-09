@@ -106,8 +106,7 @@ abstract base class ThemeColors {
   /// The colors of the top bar and of the bottom bar.
   NavigationColors get navigation => const NavigationColors();
 
-  /// Whether the dark colors show, past the middle of the animation when
-  /// the mode changes.
+  /// Whether the dark colors show.
   bool get isDark => ShownTheme.current.isDark;
 
   /// [isDark] as Flutter names it, for a widget of Flutter that asks for it:

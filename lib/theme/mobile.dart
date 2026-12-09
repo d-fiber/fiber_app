@@ -67,3 +67,4 @@ export 'package:fiber_app/src/app/theme/mobile/theme_interaction.dart';
 export 'package:fiber_app/src/app/theme/scales/theme_durations.dart';
 export 'package:fiber_app/src/app/theme/scales/theme_radii.dart';
 export 'package:fiber_app/src/app/theme/scales/theme_spacing.dart';
+export 'package:fiber_app/src/app/theme/theme_change_animation.dart';

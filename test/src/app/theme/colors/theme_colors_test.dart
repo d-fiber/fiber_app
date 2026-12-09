@@ -99,8 +99,8 @@ final class _ChangedNavigationColors extends NavigationColors {
   Color get topBar => const Color(0xFF123456);
 }
 
-void _showDarkness(double darkness) {
-  ShownTheme.current.darkness = darkness;
+void _showDark(bool isDark) {
+  ShownTheme.current.isDark = isDark;
   addTearDown(ShownTheme.current.reset);
 }
 
@@ -128,9 +128,9 @@ List<String> _pairs(ThemeColors colors) {
     colors.navigation.topBar,
     colors.navigation.bottomBar,
   ];
-  _showDarkness(0);
+  _showDark(false);
   final lights = all();
-  _showDarkness(1);
+  _showDark(true);
   final darks = all();
   return <String>[
     for (var index = 0; index < lights.length; index++)
@@ -141,7 +141,7 @@ List<String> _pairs(ThemeColors colors) {
 void main() {
   test('reads the required colors in the mode shown', () {
     // Arrange
-    _showDarkness(1);
+    _showDark(true);
 
     // Act
     const colors = _Colors();
@@ -182,7 +182,7 @@ void main() {
 
   test('derives the highlight from the color of the brand', () {
     // Arrange
-    _showDarkness(1);
+    _showDark(true);
 
     // Act
     final highlight = const _Colors().action.highlight;
@@ -193,7 +193,7 @@ void main() {
 
   test('keeps a color the app overrides, and the defaults of the others', () {
     // Arrange
-    _showDarkness(1);
+    _showDark(true);
 
     // Act
     const colors = _ChangedColors();
@@ -208,23 +208,11 @@ void main() {
   test('reads a color the app adds, to the theme or to a family, in the mode shown', () {
     // Act
     final light = const _Colors().accent;
-    _showDarkness(1);
+    _showDark(true);
     final dark = const _Colors().accent;
 
     // Assert
     expect(<Color>[light, dark], <Color>[_accent.light, _accent.dark]);
     expect(const _Colors().text.muted, const Color(0xFF94A3B8));
-  });
-
-  test('gives a color between the two modes while the mode changes', () {
-    // Arrange
-    _showDarkness(0.5);
-
-    // Act
-    final accent = const _Colors().accent;
-
-    // Assert
-    expect(accent, Color.lerp(_accent.light, _accent.dark, 0.5));
-    expect(const _Colors().isDark, isTrue);
   });
 }

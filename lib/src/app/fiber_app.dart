@@ -27,22 +27,29 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'dart:async';
+
 import 'package:fiber_analytika_app/analytika_app.dart';
+import 'package:fiber_app/src/app/platform/fiber_orientation.dart';
 import 'package:fiber_app/src/app/platform/fiber_platform_family.dart';
 import 'package:fiber_app/src/app/theme/fiber_app_theme.dart';
 import 'package:fiber_app/src/app/theme/standard_theme.dart';
 import 'package:fiber_app/src/app/theme/widgets/fiber_theme_host.dart';
 import 'package:fiber_app/src/app/widgets_app/fiber_localization.dart';
+import 'package:fiber_app/src/app/widgets_app/fiber_strings_delegate.dart';
 import 'package:fiber_app/src/app/widgets_app/fiber_widgets_app.dart';
 import 'package:fiber_app/src/navigation/router/app_router.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 
 /// The root of a Fiber app, which Fiber's `runApp` starts, then shows.
 ///
 /// A Fiber app starts in an order that matters: its services first, in
 /// `main`, which open the database, the logs and the analytics, then the
-/// app side, which `runApp` starts: `AnalytikaApp`, the observers that report every screen, the cache of the images. Then the
-/// first frame, whose screens read the services.
+/// app side, which `runApp` starts: `AnalytikaApp`, the observers that
+/// report every screen, the cache of the images. Then the first frame,
+/// whose screens read the services.
 ///
 /// It builds a [FiberWidgetsApp], the root that behaves like the system it
 /// runs on, inside an `AnalytikaRoot` that follows the sections, the
@@ -55,23 +62,7 @@ import 'package:flutter/widgets.dart';
 /// }
 ///
 /// FiberApp app() {
-///   return FiberApp(
-///     router: router(),
-///     title: () => S.common.tasks,
-///     theme: const AppTheme(),
-///     localization: const FiberLocalization(
-///       delegates: GlobalMaterialLocalizations.delegates,
-///     ),
-///     builder: (_, child) {
-///       return Theme(
-///         data: ThemeData(
-///           colorSchemeSeed: AppTheme.colors.action.primary,
-///           brightness: AppTheme.colors.brightness,
-///         ),
-///         child: child ?? const SizedBox(),
-///       );
-///     },
-///   );
+///   return FiberApp(router: router(), title: () => S.common.tasks, theme: const AppTheme(), strings: S.delegate);
 /// }
 /// ```
 ///
@@ -85,21 +76,29 @@ import 'package:flutter/widgets.dart';
 /// The app follows the system it runs on: a test or a preview shows
 /// another one with `debugDefaultTargetPlatformOverride`.
 ///
-/// It shows [theme] behind every page: its background, and its body style
-/// and main text color for every text. It follows the light or dark mode
-/// of the system by itself, with an animation when the system switches,
-/// and gives the fonts and the sizes of the system the app runs on, within
-/// the family of the theme. A widget reads it with no `BuildContext`
-/// through the `AppTheme` of the app, such as `AppTheme.colors.accent`:
-/// when the mode or the system changes, `FiberApp` builds every widget
-/// below it again, each keeping its state, so that each reads the new
-/// values.
+/// It follows the device by itself, with nothing to wire in `main`:
 ///
-/// `FiberWidgetsApp` brings no design of Material. Material widgets, such
-/// as `AppBar` or `TextField`, need the texts of Material: give them with
-/// the delegates of [localization], and a theme of Material made from
-/// [theme] with [builder].
-final class FiberApp extends StatelessWidget {
+/// - the light or dark mode of the system, in [theme]: the screen in the
+///   old mode leaves as the theme says, a circle that grows from the last
+///   touch by default, in the `themeChange` of its durations, or at once
+///   when the system asks for less motion;
+/// - the language of the device, among the languages of [strings], or
+///   the first of them when the device speaks none;
+/// - on a phone, the [orientation] of the screens.
+///
+/// It shows [theme] behind every page: its background, and its body style
+/// and main text color for every text, and gives the fonts and the sizes
+/// of the system the app runs on, within the family of the theme. A widget
+/// reads the theme and the strings with no `BuildContext`, such as
+/// `AppTheme.colors.accent` and `S.common.tasks`: when the mode, the system
+/// or the language changes, `FiberApp` builds every widget below it again,
+/// each keeping its state, so that each reads the new values.
+///
+/// `FiberWidgetsApp` brings no design of Material, but the widgets of
+/// Material and Cupertino work below it: `FiberApp` gives them their texts
+/// in every language Flutter knows, and a theme of Material made from the
+/// colors of [theme], which follows the mode.
+final class FiberApp extends StatefulWidget {
   /// The router of the app, which gives the pages, such as the one the
   /// generated `router()` creates.
   ///
@@ -128,40 +127,86 @@ final class FiberApp extends StatelessWidget {
   /// reads the strings: `title: () => S.common.tasks`.
   final String Function() title;
 
-  /// The languages of the app and their texts, such as `S.delegate` and
-  /// `GlobalMaterialLocalizations.delegates`.
-  final FiberLocalization localization;
-
-  /// Wraps every page, below the localizations and the [theme]: a theme of
-  /// Material, a banner that shows the network is down.
+  /// The texts of the app, the `S.delegate` of `lib/gen/app/strings.g.dart`,
+  /// or none for an app in American English only.
   ///
-  /// It is built again when the mode changes, so a theme of Material made
-  /// here follows the theme: `AppTheme.colors.action.primary`.
-  final TransitionBuilder? builder;
+  /// Its languages are the ones the app shows: the language of the device
+  /// when the strings have it, else their first one.
+  final FiberStringsDelegate<Object?>? strings;
 
   /// The look of the app, such as the `AppTheme` of
   /// `lib/src/common/theme/theme.dart`, or the standard theme of the family
   /// the app runs in when none is given.
   final FiberAppTheme? theme;
 
+  /// The ways the screens turn on a phone, upright only unless given.
+  final FiberOrientation orientation;
+
+  /// Wraps every page, below the localizations and the [theme]: a banner
+  /// that shows the network is down.
+  ///
+  /// It is built again when the mode or the language changes, so it reads
+  /// the theme and the strings: `AppTheme.colors.feedback.error`.
+  final TransitionBuilder? builder;
+
   /// The app whose pages come from [router], named by [title].
   const FiberApp({
     super.key,
     required this.router,
     required this.title,
-    this.localization = const FiberLocalization(),
-    this.builder,
+    this.strings,
     this.theme,
+    this.orientation = FiberOrientation.portrait,
+    this.builder,
   });
 
   @override
+  State<FiberApp> createState() => _FiberAppState();
+}
+
+final class _FiberAppState extends State<FiberApp> {
+  @override
+  void initState() {
+    super.initState();
+    _turn();
+  }
+
+  @override
+  void didUpdateWidget(FiberApp oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.orientation != oldWidget.orientation) _turn();
+  }
+
+  @override
   Widget build(BuildContext context) => AnalytikaRoot(
-    child: FiberWidgetsApp(routerConfig: router, title: title, localization: localization, builder: _themed),
+    child: FiberWidgetsApp(
+      routerConfig: widget.router,
+      title: widget.title,
+      localization: _localization(),
+      builder: _themed,
+    ),
   );
 
-  /// The pages in [theme], wrapped by [builder].
+  /// The languages of [FiberApp.strings], with the texts of the widgets of
+  /// Flutter in each of them.
+  FiberLocalization _localization() {
+    final strings = widget.strings;
+    if (strings == null) return const FiberLocalization(delegates: GlobalMaterialLocalizations.delegates);
+    return FiberLocalization(
+      supportedLocales: strings.supportedLocales,
+      delegates: <LocalizationsDelegate<Object?>>[strings, ...GlobalMaterialLocalizations.delegates],
+    );
+  }
+
+  /// Asks a phone for the [FiberApp.orientation] of the app.
+  void _turn() {
+    if (FiberPlatformFamily.current != FiberPlatformFamily.mobile) return;
+    unawaited(SystemChrome.setPreferredOrientations(widget.orientation.deviceOrientations));
+  }
+
+  /// The pages in [FiberApp.theme], wrapped by [FiberApp.builder].
   Widget _themed(BuildContext context, Widget? child) => FiberThemeHost(
-    theme: theme ?? standardThemeOf(FiberPlatformFamily.current),
-    child: Builder(builder: (context) => builder?.call(context, child) ?? child ?? const SizedBox.shrink()),
+    theme: widget.theme ?? standardThemeOf(FiberPlatformFamily.current),
+    child: Builder(builder: (context) => widget.builder?.call(context, child) ?? child ?? const SizedBox.shrink()),
   );
 }

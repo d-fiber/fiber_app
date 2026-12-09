@@ -32,8 +32,8 @@ import 'package:fiber_app/src/app/theme/fiber_app_theme.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 
-/// What `FiberApp` shows now: how far it is from the light mode to the
-/// dark mode, the system it adapts to and its theme.
+/// What `FiberApp` shows now: the light or the dark mode, the system it
+/// adapts to and its theme.
 ///
 /// The values of a theme are read without a `BuildContext`, such as
 /// `AppTheme.colors.text.primary`, so they read the mode and the system
@@ -47,9 +47,8 @@ final class ShownTheme {
 
   ShownTheme._();
 
-  /// How far the app is from the light mode, 0, to the dark mode, 1, in
-  /// between while it moves from one to the other.
-  double darkness = 0;
+  /// Whether the app shows the dark colors.
+  bool isDark = false;
 
   /// The system `FiberApp` adapts to, or null outside a `FiberApp`.
   FiberPlatform? adaptedPlatform;
@@ -60,17 +59,13 @@ final class ShownTheme {
   /// The system the theme adapts to.
   FiberPlatform get platform => adaptedPlatform ?? FiberPlatform.current;
 
-  /// Whether the dark colors show, past the middle of the move from one
-  /// mode to the other.
-  bool get isDark => darkness >= 0.5;
-
   /// The color of the brand of the theme on screen, the red of the
   /// standard theme outside a `FiberApp`.
   Color get brand => theme?.brand ?? const Color(0xFFFA062B);
 
   /// Forgets the app, when its `FiberApp` leaves the screen.
   void reset() {
-    darkness = 0;
+    isDark = false;
     adaptedPlatform = null;
     theme = null;
   }

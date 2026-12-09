@@ -35,8 +35,8 @@ import 'package:flutter_test/flutter_test.dart';
 const Color _white = Color(0xFFFFFFFF);
 const Color _black = Color(0xFF000000);
 
-void _showDarkness(double darkness) {
-  ShownTheme.current.darkness = darkness;
+void _showDark(bool isDark) {
+  ShownTheme.current.isDark = isDark;
   addTearDown(ShownTheme.current.reset);
 }
 
@@ -47,7 +47,7 @@ void main() {
 
     // Act
     final light = color.color;
-    _showDarkness(1);
+    _showDark(true);
     final dark = color.color;
 
     // Assert
@@ -55,21 +55,9 @@ void main() {
     expect(dark, _black);
   });
 
-  test('gives a color between the two while the mode changes', () {
-    // Arrange
-    const color = ThemeColor(light: _white, dark: _black);
-    _showDarkness(0.5);
-
-    // Act
-    final middle = color.color;
-
-    // Assert
-    expect(middle, Color.lerp(_white, _black, 0.5));
-  });
-
   test('both gives one color in the two modes', () {
     // Arrange
-    _showDarkness(1);
+    _showDark(true);
 
     // Act
     const color = ThemeColor.both(_white);

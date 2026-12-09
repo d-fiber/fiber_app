@@ -31,6 +31,7 @@ import 'package:fiber_app/src/app/theme/colors/theme_colors.dart';
 import 'package:fiber_app/src/app/theme/fiber_app_theme.dart';
 import 'package:fiber_app/src/app/theme/fonts/family_fonts.dart';
 import 'package:fiber_app/src/app/theme/scales/theme_durations.dart';
+import 'package:fiber_app/src/app/theme/theme_change_animation.dart';
 import 'package:flutter/painting.dart';
 
 /// The look of an app made for one family of devices, as `FiberApp` reads
@@ -53,6 +54,12 @@ abstract base class FamilyTheme<F extends FamilyFonts> extends FiberAppTheme {
 
   @override
   Duration get themeChange => _durations.themeChange;
+
+  /// How the app moves from the light mode to the dark mode, or back, when
+  /// the system switches: a circle that grows from the last touch unless
+  /// overridden.
+  @override
+  ThemeChangeAnimation get themeChangeAnimation => ThemeChangeAnimation.circle;
 
   @override
   TextStyle get textStyle => _fonts.body1.copyWith(color: _colors.text.primary);

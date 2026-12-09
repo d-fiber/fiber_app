@@ -101,10 +101,10 @@ final class _Theme extends FiberTheme {
   const _Theme() : super(colors: colors, fonts: fonts);
 }
 
-/// Shows [_Theme] in [darkness] on [platform], as `FiberApp` would.
-void _show({required double darkness, required FiberPlatform platform}) {
+/// Shows [_Theme] in the dark mode when [isDark], on [platform], as `FiberApp` would.
+void _show({required bool isDark, required FiberPlatform platform}) {
   ShownTheme.current
-    ..darkness = darkness
+    ..isDark = isDark
     ..adaptedPlatform = platform
     ..theme = const _Theme();
   addTearDown(ShownTheme.current.reset);
@@ -114,7 +114,7 @@ void main() {
   group('FiberTheme', () {
     test('gives the values the app adds, typed and in the mode shown', () {
       // Arrange
-      _show(darkness: 1, platform: FiberPlatform.macos);
+      _show(isDark: true, platform: FiberPlatform.macos);
 
       // Act
       final banner = _Theme.colors.banner;
@@ -195,11 +195,11 @@ void main() {
 }
 
 double? _bodySizeOn(FiberPlatform platform) {
-  _show(darkness: 0, platform: platform);
+  _show(isDark: false, platform: platform);
   return _Theme.fonts.body1.fontSize;
 }
 
 double _targetOn(FiberPlatform platform) {
-  _show(darkness: 1, platform: platform);
+  _show(isDark: true, platform: platform);
   return const _Interaction().minTarget;
 }

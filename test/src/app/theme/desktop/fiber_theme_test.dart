@@ -98,10 +98,10 @@ final class _Theme extends FiberTheme {
   const _Theme() : super(colors: colors, fonts: fonts);
 }
 
-/// Shows [_Theme] in [darkness] on [platform], as `FiberApp` would.
-void _show({required double darkness, required FiberPlatform platform}) {
+/// Shows [_Theme] in the dark mode when [isDark], on [platform], as `FiberApp` would.
+void _show({required bool isDark, required FiberPlatform platform}) {
   ShownTheme.current
-    ..darkness = darkness
+    ..isDark = isDark
     ..adaptedPlatform = platform
     ..theme = const _Theme();
   addTearDown(ShownTheme.current.reset);
@@ -111,7 +111,7 @@ void main() {
   group('FiberTheme', () {
     test('gives the values the app adds, typed and in the mode shown', () {
       // Arrange
-      _show(darkness: 1, platform: FiberPlatform.windows);
+      _show(isDark: true, platform: FiberPlatform.windows);
 
       // Act
       final sidebar = _Theme.colors.sidebar;
@@ -161,7 +161,7 @@ void main() {
   group('ThemeFonts', () {
     test('follows the scale of macOS from caption 1 to display', () {
       // Arrange
-      _show(darkness: 0, platform: FiberPlatform.windows);
+      _show(isDark: false, platform: FiberPlatform.windows);
       const fonts = _Fonts();
 
       // Act
@@ -216,7 +216,7 @@ void main() {
 
     test('fades the color of the brand over a pressed, hovered or focused control', () {
       // Arrange
-      _show(darkness: 1, platform: FiberPlatform.linux);
+      _show(isDark: true, platform: FiberPlatform.linux);
 
       // Act
       const interaction = ThemeInteraction();
@@ -230,11 +230,11 @@ void main() {
 }
 
 double? _titleSizeOn(FiberPlatform platform) {
-  _show(darkness: 0, platform: platform);
+  _show(isDark: false, platform: platform);
   return _Theme.fonts.title1.fontSize;
 }
 
 double _targetOn(FiberPlatform platform) {
-  _show(darkness: 0, platform: platform);
+  _show(isDark: false, platform: platform);
   return const ThemeInteraction().minTarget;
 }

@@ -28,10 +28,12 @@
 // in legal action.
 
 import 'package:fiber_app/fiber_app.dart';
+import 'package:fiber_app/src/app/theme/shown_theme.dart';
 import 'package:fiber_app/testing.dart';
 import 'package:fiber_app/theme/mobile.dart';
 import 'package:flutter/foundation.dart' show TargetPlatform;
-import 'package:flutter/widgets.dart' show Brightness, ColoredBox, DefaultTextStyle, State, StatefulWidget;
+import 'package:flutter/widgets.dart'
+    show AppLifecycleState, Brightness, ColoredBox, DefaultTextStyle, IgnorePointer, Positioned, State, StatefulWidget;
 
 const ThemeColor _brand = ThemeColor(light: Color(0xFF4F46E5), dark: Color(0xFF818CF8));
 const ThemeColor _page = ThemeColor(light: Color(0xFFF8FAFC), dark: Color(0xFF0B1120));
@@ -96,6 +98,13 @@ final class _Theme extends FiberTheme {
   const _Theme() : super(colors: colors, fonts: fonts);
 }
 
+final class _FadingTheme extends FiberTheme {
+  const _FadingTheme() : super(colors: _Theme.colors, fonts: _Theme.fonts);
+
+  @override
+  ThemeChangeAnimation get themeChangeAnimation => ThemeChangeAnimation.fade;
+}
+
 final class _InstantTheme extends FiberTheme {
   const _InstantTheme() : super(colors: _Theme.colors, fonts: _Theme.fonts, durations: const _InstantDurations());
 }
@@ -150,6 +159,9 @@ void _darkSystem(WidgetTester tester) {
   addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
 }
 
+/// The picture of the screen in the old mode, while it leaves.
+final Finder _oldScreen = find.byWidgetPredicate((widget) => widget is Positioned && widget.child is IgnorePointer);
+
 Color? _shownAccent(WidgetTester tester) => tester.widget<Text>(find.text('home')).style?.color;
 
 void main() {
@@ -187,27 +199,92 @@ void main() {
     expect(style.fontSize, 17);
   });
 
-  testWidgets('builds a constant widget again through the colors between, and keeps its state', (tester) async {
+  testWidgets('builds a constant widget again in the new mode once, under the old screen, and keeps its state', (
+    tester,
+  ) async {
     // Arrange
     await _pump(tester);
     final state = _states.single;
+    final builds = _accents.length;
 
     // Act
     _darkSystem(tester);
     await tester.pump();
-    await tester.pump(const Duration(milliseconds: 150));
-    final middle = _shownAccent(tester);
+    await tester.pump();
+    final duringChange = _shownAccent(tester);
+    final hasOldScreen = _oldScreen.evaluate().isNotEmpty;
     await tester.pumpAndSettle();
 
     // Assert
-    expect(middle, isNot(_accent.light));
-    expect(middle, isNot(_accent.dark));
-    expect(_shownAccent(tester), _accent.dark);
-    expect(_accents.last, _accent.dark);
+    expect(duringChange, _accent.dark);
+    expect(hasOldScreen, isTrue);
+    expect(_oldScreen, findsNothing);
+    expect(_accents.sublist(builds), <Color>[_accent.dark]);
     expect(_states, <State<_Page>>[state]);
     expect(state.mounted, isTrue);
     final background = tester.widget<ColoredBox>(find.byType(ColoredBox).first);
     expect(background.color, _page.dark);
+  });
+
+  testWidgets('fades the old screen out when the theme asks for it', (tester) async {
+    // Arrange
+    await _pump(tester, theme: const _FadingTheme());
+
+    // Act
+    _darkSystem(tester);
+    await tester.pump();
+    await tester.pump();
+    final hasOldScreen = _oldScreen.evaluate().isNotEmpty;
+    await tester.pumpAndSettle();
+
+    // Assert
+    expect(hasOldScreen, isTrue);
+    expect(_shownAccent(tester), _accent.dark);
+    expect(_oldScreen, findsNothing);
+  });
+
+  testWidgets('goes back to the light mode when the system does', (tester) async {
+    // Arrange
+    _darkSystem(tester);
+    await _pump(tester);
+
+    // Act
+    tester.platformDispatcher.platformBrightnessTestValue = Brightness.light;
+    await tester.pumpAndSettle();
+
+    // Assert
+    expect(_shownAccent(tester), _accent.light);
+    expect(_Theme.colors.isDark, isFalse);
+  });
+
+  testWidgets('checks the mode of the system again when the app comes back', (tester) async {
+    // Arrange
+    await _pump(tester);
+    ShownTheme.current.isDark = true;
+
+    // Act
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await tester.pumpAndSettle();
+
+    // Assert
+    expect(_Theme.colors.isDark, isFalse);
+  });
+
+  testWidgets('gives the widgets of Material a theme from the colors, in the mode shown', (tester) async {
+    // Arrange
+    await _pump(tester, theme: const _InstantTheme());
+    final light = Theme.of(tester.element(find.text('home')));
+
+    // Act
+    _darkSystem(tester);
+    await tester.pump();
+    final dark = Theme.of(tester.element(find.text('home')));
+
+    // Assert
+    expect(light.brightness, Brightness.light);
+    expect(light.scaffoldBackgroundColor, _page.light);
+    expect(dark.brightness, Brightness.dark);
+    expect(dark.scaffoldBackgroundColor, _page.dark);
   });
 
   testWidgets('switches at once when the change of mode takes no time', (tester) async {
@@ -235,6 +312,7 @@ void main() {
 
     // Assert
     expect(_shownAccent(tester), _accent.dark);
+    expect(_oldScreen, findsNothing);
   });
 
   testWidgets('gives the sizes of the system the app runs on', (tester) async {

@@ -19,7 +19,7 @@ import 'gen/app/strings.g.dart';
 
 Future<void> main() async {
   await FiberServices.initialize();
-  await runApp(FiberApp(router: router(), title: () => S.app.title));
+  await runApp(FiberApp(router: router(), title: () => S.app.title, strings: S.delegate));
 }
 ```
 

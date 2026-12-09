@@ -61,6 +61,7 @@ export 'package:fiber_app/src/app/theme/fonts/theme_font_family.dart';
 export 'package:fiber_app/src/app/theme/scales/theme_durations.dart';
 export 'package:fiber_app/src/app/theme/scales/theme_radii.dart';
 export 'package:fiber_app/src/app/theme/scales/theme_spacing.dart';
+export 'package:fiber_app/src/app/theme/theme_change_animation.dart';
 export 'package:fiber_app/src/app/theme/web/fiber_theme.dart';
 export 'package:fiber_app/src/app/theme/web/theme_font.dart';
 export 'package:fiber_app/src/app/theme/web/theme_fonts.dart';

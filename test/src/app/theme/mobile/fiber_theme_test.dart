@@ -115,10 +115,10 @@ final class _SystemFonts extends ThemeFonts {
   ThemeFontFamily get family => FontFamily.system;
 }
 
-/// Shows [_Theme] in [darkness] on [platform], as `FiberApp` would.
-void _show({required double darkness, required FiberPlatform platform}) {
+/// Shows [_Theme] in the dark mode when [isDark], on [platform], as `FiberApp` would.
+void _show({required bool isDark, required FiberPlatform platform}) {
   ShownTheme.current
-    ..darkness = darkness
+    ..isDark = isDark
     ..adaptedPlatform = platform
     ..theme = const _Theme();
   addTearDown(ShownTheme.current.reset);
@@ -148,7 +148,7 @@ void main() {
   group('FiberTheme', () {
     test('gives the values the app adds, typed and in the mode shown', () {
       // Arrange
-      _show(darkness: 1, platform: FiberPlatform.ios);
+      _show(isDark: true, platform: FiberPlatform.ios);
 
       // Act
       const colors = _Theme.colors;
@@ -222,7 +222,7 @@ void main() {
   group('ThemeFonts', () {
     test('writes every style in the family of the theme', () {
       // Arrange
-      _show(darkness: 0, platform: FiberPlatform.android);
+      _show(isDark: false, platform: FiberPlatform.android);
 
       // Act
       final body = _Theme.fonts.body1;
@@ -262,7 +262,7 @@ void main() {
 
     test('follows the scale of iOS from caption 2 to display', () {
       // Arrange
-      _show(darkness: 0, platform: FiberPlatform.ios);
+      _show(isDark: false, platform: FiberPlatform.ios);
       const fonts = _SystemFonts();
 
       // Act
@@ -333,7 +333,7 @@ void main() {
 
     test('fades the color of the brand over a pressed or focused control, unless overridden', () {
       // Arrange
-      _show(darkness: 1, platform: FiberPlatform.android);
+      _show(isDark: true, platform: FiberPlatform.android);
 
       // Act
       const interaction = _FocusedInteraction();

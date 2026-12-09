@@ -33,6 +33,7 @@ import 'package:fiber_app/testing.dart';
 import 'package:fiber_log/write.dart' show LogNavigatorObserver;
 import 'package:flutter/foundation.dart' show SynchronousFuture;
 import 'package:flutter/material.dart' hide runApp;
+import 'package:flutter/services.dart' show SystemChannels;
 
 const String _home = 'home';
 
@@ -54,8 +55,11 @@ final DateTime _friday = DateTime(2026, 11, 27);
 
 /// Gives `Format` German when it loads, as the `S.delegate` of strings gives
 /// the language of the app.
-final class _GermanDelegate extends LocalizationsDelegate<_German> {
+final class _GermanDelegate extends FiberStringsDelegate<_German> {
   const _GermanDelegate();
+
+  @override
+  List<Locale> get supportedLocales => const <Locale>[Locale('de')];
 
   @override
   bool isSupported(Locale locale) => true;
@@ -77,12 +81,94 @@ final class _German {
 
 FiberApp _app({AppRouter? router}) => FiberApp(router: router ?? _router(), title: _title);
 
+/// The language [_StringsDelegate] last loaded, which [_hello] reads with
+/// no context, as the generated `S` reads its strings.
+String _language = 'en';
+
+String get _hello => _language == 'fr' ? 'Bonjour' : 'Hello';
+
+/// What [_StringsDelegate] loads.
+final class _Strings {
+  const _Strings();
+}
+
+final class _StringsDelegate extends FiberStringsDelegate<_Strings> {
+  const _StringsDelegate();
+
+  @override
+  List<Locale> get supportedLocales => const <Locale>[Locale('en'), Locale('fr')];
+
+  @override
+  bool isSupported(Locale locale) => supportedLocales.any((supported) => supported.languageCode == locale.languageCode);
+
+  @override
+  Future<_Strings> load(Locale locale) {
+    _language = locale.languageCode;
+    return SynchronousFuture<_Strings>(const _Strings());
+  }
+
+  @override
+  bool shouldReload(_StringsDelegate old) => false;
+}
+
+/// The states of the page created so far.
+final List<State<_Greeting>> _greetings = <State<_Greeting>>[];
+
+/// A page that reads the strings with no context, built from a constant
+/// that nothing but `FiberApp` builds again.
+final class _Greeting extends StatefulWidget {
+  const _Greeting();
+
+  @override
+  State<_Greeting> createState() => _GreetingState();
+}
+
+final class _GreetingState extends State<_Greeting> {
+  @override
+  void initState() {
+    super.initState();
+    _greetings.add(this);
+  }
+
+  @override
+  Widget build(BuildContext context) => Text(_hello);
+}
+
+/// An app whose page greets in the language of [_StringsDelegate].
+FiberApp _greetingApp() {
+  _greetings.clear();
+  final router = AppRouter(
+    initialLocation: '/home',
+    routes: [ViewRoute(path: '/home', view: _Greeting, build: (_) => const _Greeting())],
+  );
+  addTearDown(router.dispose);
+  return FiberApp(router: router, title: _title, strings: const _StringsDelegate());
+}
+
+/// Sets the languages of the device to [locales] until the end of the test.
+void _deviceSpeaks(WidgetTester tester, List<Locale> locales) {
+  tester.platformDispatcher.localesTestValue = locales;
+  addTearDown(tester.platformDispatcher.clearLocalesTestValue);
+}
+
 /// Runs [app] as `main` does, inside the real time a start awaits, then
 /// draws its first frame.
 Future<void> _run(WidgetTester tester, FiberApp app) async {
   addTearDown(() => tester.runAsync(AppStartup.dispose));
   await tester.runAsync(() => runApp(app));
   await tester.pump();
+}
+
+/// The orientations the app asks the system for, recorded until the end
+/// of the test.
+List<Object?> _orientationCalls(WidgetTester tester) {
+  final calls = <Object?>[];
+  tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
+    if (call.method == 'SystemChrome.setPreferredOrientations') calls.add(call.arguments);
+    return null;
+  });
+  addTearDown(() => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, null));
+  return calls;
 }
 
 void main() {
@@ -196,11 +282,7 @@ void main() {
       // Arrange
       tester.platformDispatcher.localeTestValue = const Locale('fr', 'FR');
       addTearDown(tester.platformDispatcher.clearLocaleTestValue);
-      final app = FiberApp(
-        router: _router(),
-        title: _title,
-        localization: const FiberLocalization(delegates: [_GermanDelegate()]),
-      );
+      final app = FiberApp(router: _router(), title: _title, strings: const _GermanDelegate());
       addTearDown(() => Format.set(() => tester.platformDispatcher.locale.toLanguageTag()));
 
       // Act
@@ -328,12 +410,7 @@ void main() {
       }
 
       final router = _router();
-      const localization = FiberLocalization(
-        locale: Locale('fr'),
-        supportedLocales: [Locale('en'), Locale('fr')],
-        delegates: GlobalMaterialLocalizations.delegates,
-      );
-      final app = FiberApp(router: router, title: _title, localization: localization, builder: builder);
+      final app = FiberApp(router: router, title: _title, strings: const _StringsDelegate(), builder: builder);
 
       // Act
       await tester.pumpWidget(app);
@@ -342,10 +419,99 @@ void main() {
       final root = tester.widget<FiberWidgetsApp>(find.byType(FiberWidgetsApp));
       expect(root.routerConfig, same(router));
       expect(root.title, same(_title));
-      expect(root.localization, same(localization));
+      expect(root.localization.supportedLocales, const <Locale>[Locale('en'), Locale('fr')]);
+      expect(root.localization.delegates, <LocalizationsDelegate<Object?>>[
+        const _StringsDelegate(),
+        ...GlobalMaterialLocalizations.delegates,
+      ]);
       expect(root.builder, isNotNull);
       expect(isBuilt, isTrue);
     });
+
+    testWidgets('gives the texts of Material and Cupertino without strings', (tester) async {
+      // Act
+      await tester.pumpWidget(_app());
+
+      // Assert
+      final root = tester.widget<FiberWidgetsApp>(find.byType(FiberWidgetsApp));
+      expect(root.localization, const FiberLocalization(delegates: GlobalMaterialLocalizations.delegates));
+    });
+
+    testWidgets('shows the language of the device the strings have', (tester) async {
+      // Arrange
+      _deviceSpeaks(tester, const <Locale>[Locale('de'), Locale('fr', 'CA')]);
+
+      // Act
+      await tester.pumpWidget(_greetingApp());
+      await tester.pumpAndSettle();
+
+      // Assert
+      expect(find.text('Bonjour'), findsOneWidget);
+    });
+
+    testWidgets('shows the first language of the strings when the device speaks none of them', (tester) async {
+      // Arrange
+      _deviceSpeaks(tester, const <Locale>[Locale('ja')]);
+
+      // Act
+      await tester.pumpWidget(_greetingApp());
+      await tester.pumpAndSettle();
+
+      // Assert
+      expect(find.text('Hello'), findsOneWidget);
+    });
+
+    testWidgets('builds a constant page again in the new language of the device, and keeps its state', (tester) async {
+      // Arrange
+      _deviceSpeaks(tester, const <Locale>[Locale('en')]);
+      await tester.pumpWidget(_greetingApp());
+      await tester.pumpAndSettle();
+      final state = _greetings.single;
+
+      // Act
+      tester.platformDispatcher.localesTestValue = const <Locale>[Locale('fr', 'FR')];
+      await tester.pump();
+
+      // Assert
+      expect(find.text('Bonjour'), findsOneWidget);
+      expect(_greetings, <State<_Greeting>>[state]);
+      expect(state.mounted, isTrue);
+    });
+
+    testWidgets('keeps a phone upright unless told otherwise', (tester) async {
+      // Arrange
+      final calls = _orientationCalls(tester);
+
+      // Act
+      await tester.pumpWidget(_app());
+
+      // Assert
+      expect(calls, <Object?>[
+        <String>['DeviceOrientation.portraitUp'],
+      ]);
+    });
+
+    testWidgets('lets a phone turn every way when asked', (tester) async {
+      // Arrange
+      final calls = _orientationCalls(tester);
+
+      // Act
+      await tester.pumpWidget(FiberApp(router: _router(), title: _title, orientation: FiberOrientation.any));
+
+      // Assert
+      expect(calls, <Object?>[<String>[]]);
+    });
+
+    testWidgets('leaves the orientation of a computer alone', (tester) async {
+      // Arrange
+      final calls = _orientationCalls(tester);
+
+      // Act
+      await tester.pumpWidget(_app());
+
+      // Assert
+      expect(calls, isEmpty);
+    }, variant: TargetPlatformVariant.only(TargetPlatform.macOS));
 
     testWidgets('puts its pages under an AnalytikaRoot', (tester) async {
       // Act

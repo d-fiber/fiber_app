@@ -27,6 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'package:fiber_app/src/app/theme/theme_change_animation.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 
@@ -47,9 +48,13 @@ abstract base class FiberAppTheme {
   @internal
   const FiberAppTheme();
 
-  /// The time the colors take to move from one mode to the other.
+  /// The time the app takes to move from one mode to the other.
   @internal
   Duration get themeChange;
+
+  /// How the app moves from one mode to the other.
+  @internal
+  ThemeChangeAnimation get themeChangeAnimation;
 
   /// The style of every text that gives none: the body style, in the main
   /// text color.

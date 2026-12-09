@@ -88,7 +88,8 @@ base class ThemeDurations {
   /// seconds unless overridden.
   Duration get d1500 => const Duration(milliseconds: 1500);
 
-  /// The time the colors take to move from one mode to the other, [d300]
-  /// unless overridden. [Duration.zero] switches at once.
+  /// The time the screen in the old mode takes to leave when the system
+  /// switches between the light and the dark mode, [d300] unless
+  /// overridden. [Duration.zero] switches at once.
   Duration get themeChange => d300;
 }

@@ -140,6 +140,30 @@ void main() {
       expect(Localizations.of<String>(context, String), 'greeting fr');
     });
 
+    testWidgets('follows the language of the device when it changes, and when the app comes back', (tester) async {
+      // Arrange
+      tester.platformDispatcher.localesTestValue = const <Locale>[Locale('en')];
+      addTearDown(tester.platformDispatcher.clearLocalesTestValue);
+      await tester.pumpWidget(
+        FiberWidgetsApp(
+          routerConfig: _router(),
+          title: _title,
+          localization: const FiberLocalization(supportedLocales: <Locale>[Locale('en'), Locale('fr')]),
+        ),
+      );
+
+      // Act
+      tester.platformDispatcher.localesTestValue = const <Locale>[Locale('fr', 'FR')];
+      await tester.pump();
+      final changed = Localizations.localeOf(tester.element(find.byKey(_homeKey)));
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await tester.pump();
+
+      // Assert
+      expect(changed, const Locale('fr'));
+      expect(Localizations.localeOf(tester.element(find.byKey(_homeKey))), const Locale('fr'));
+    });
+
     testWidgets('reads Arabic from right to left', (tester) async {
       // Arrange
       final router = _router();

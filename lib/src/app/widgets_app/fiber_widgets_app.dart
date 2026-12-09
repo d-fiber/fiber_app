@@ -59,7 +59,10 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 /// - in a browser the page keeps the browser's own keys, its text selection,
 ///   its right click and its address bar, which the router follows;
 /// - the texts are read in the direction of the language, from right to
-///   left in Arabic or Hebrew, for every language Flutter knows.
+///   left in Arabic or Hebrew, for every language Flutter knows;
+/// - the language follows the one of the device when the app is written in
+///   it, as [FiberLocalization.resolve] picks it, again each time the
+///   device changes it and when the app comes back to the screen.
 ///
 /// The pages come from [routerConfig], the generated `AppRouter` of a Fiber
 /// app or any other `RouterConfig`. The widgets below read the system with
@@ -121,9 +124,26 @@ final class FiberWidgetsApp extends StatefulWidget {
   State<FiberWidgetsApp> createState() => _FiberWidgetsAppState();
 }
 
-final class _FiberWidgetsAppState extends State<FiberWidgetsApp> {
+final class _FiberWidgetsAppState extends State<FiberWidgetsApp> with WidgetsBindingObserver {
   FiberPlatform _platform = FiberPlatform.current;
   late HeroController _heroController = _heroControllerOf(_platform);
+
+  /// The languages of the device, its favorite first, as last read.
+  List<Locale> _deviceLocales = WidgetsBinding.instance.platformDispatcher.locales;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void didChangeLocales(List<Locale>? locales) => _followDevice(locales ?? const <Locale>[]);
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) _followDevice(WidgetsBinding.instance.platformDispatcher.locales);
+  }
 
   @override
   void didUpdateWidget(FiberWidgetsApp oldWidget) {
@@ -138,8 +158,17 @@ final class _FiberWidgetsAppState extends State<FiberWidgetsApp> {
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _heroController.dispose();
     super.dispose();
+  }
+
+  /// Shows the language of the device again when it changed: when the
+  /// system says so, and when the app comes back, in case the change was
+  /// missed while it was hidden.
+  void _followDevice(List<Locale> locales) {
+    if (listEquals(locales, _deviceLocales)) return;
+    setState(() => _deviceLocales = locales);
   }
 
   @override
@@ -154,7 +183,7 @@ final class _FiberWidgetsAppState extends State<FiberWidgetsApp> {
           routerConfig: widget.routerConfig,
           onGenerateTitle: (_) => widget.title(),
           color: FiberWidgetsApp._color,
-          locale: widget.localization.locale,
+          locale: widget.localization.resolve(_deviceLocales),
           supportedLocales: widget.localization.supportedLocales,
           localizationsDelegates: <LocalizationsDelegate<Object?>>[
             ...widget.localization.delegates,

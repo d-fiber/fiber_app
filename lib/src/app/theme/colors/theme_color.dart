@@ -29,7 +29,6 @@
 
 import 'package:fiber_app/src/app/theme/shown_theme.dart';
 import 'package:fiber_parity/parity.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 
 /// A color of the theme, written once for the light mode and the dark mode.
@@ -37,7 +36,7 @@ import 'package:flutter/painting.dart';
 /// A theme declares each of its colors as a getter that gives the [color]
 /// of a constant [ThemeColor]: the screen reads a plain [Color], in the
 /// mode on screen, and `FiberApp` builds the screens again when the mode
-/// changes, moving from one color to the other.
+/// changes.
 ///
 /// ```dart
 /// Color get accent => const ThemeColor(light: Color(0xFF7C3AED), dark: Color(0xFFA78BFA)).color;
@@ -59,13 +58,12 @@ final class ThemeColor with Parity {
   const ThemeColor.both(Color color) : light = color, dark = color;
 
   /// This color in the mode `FiberApp` shows: [light] in the light mode,
-  /// [dark] in the dark mode, and the colors between while the app moves
-  /// from one to the other.
+  /// [dark] in the dark mode.
   ///
   /// Read it in the `build` of a widget, or in a getter the widget reads
   /// there, so that it follows the mode when `FiberApp` builds the widget
   /// again.
-  Color get color => resolve(ShownTheme.current.darkness);
+  Color get color => ShownTheme.current.isDark ? dark : light;
 
   /// This color with [opacity] times its own opacity, in both modes.
   ///
@@ -79,15 +77,6 @@ final class ThemeColor with Parity {
     light: _faded(color: light, opacity: opacity),
     dark: _faded(color: dark, opacity: opacity),
   );
-
-  /// The color shown when the app is [darkness] of the way from the light
-  /// mode, 0, to the dark mode, 1.
-  @internal
-  Color resolve(double darkness) => switch (darkness) {
-    <= 0 => light,
-    >= 1 => dark,
-    _ => Color.lerp(light, dark, darkness) ?? light,
-  };
 
   @override
   void props(ParityProps props) => props

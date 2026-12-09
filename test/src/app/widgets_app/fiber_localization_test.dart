@@ -66,5 +66,46 @@ void main() {
       expect(first.hashCode, second.hashCode);
       expect(first, isNot(const FiberLocalization(locale: Locale('fr'))));
     });
+
+    group('resolve', () {
+      const localization = FiberLocalization(
+        supportedLocales: <Locale>[Locale('en'), Locale('fr'), Locale('pt', 'BR')],
+      );
+
+      test('picks the favorite language of the device the app is written in', () {
+        // Act
+        final locale = localization.resolve(const <Locale>[Locale('de'), Locale('fr')]);
+
+        // Assert
+        expect(locale, const Locale('fr'));
+      });
+
+      test('picks a language of the app with the same language code', () {
+        // Act
+        final locale = localization.resolve(const <Locale>[Locale('pt', 'PT')]);
+
+        // Assert
+        expect(locale, const Locale('pt', 'BR'));
+      });
+
+      test('falls back to the first language of the app', () {
+        // Act
+        final locale = localization.resolve(const <Locale>[Locale('ja'), Locale('de')]);
+
+        // Assert
+        expect(locale, const Locale('en'));
+      });
+
+      test('keeps the language the app gives, whatever the device speaks', () {
+        // Arrange
+        const fixed = FiberLocalization(locale: Locale('fr'), supportedLocales: <Locale>[Locale('en'), Locale('fr')]);
+
+        // Act
+        final locale = fixed.resolve(const <Locale>[Locale('en')]);
+
+        // Assert
+        expect(locale, const Locale('fr'));
+      });
+    });
   });
 }

@@ -40,7 +40,8 @@ import 'package:flutter/widgets.dart';
 /// place, to `FiberApp` or to `FiberWidgetsApp`.
 ///
 /// When [locale] is null, the app picks the first language of the device
-/// it supports, or the first of [supportedLocales] when it supports none.
+/// it supports, or the first of [supportedLocales] when it supports none,
+/// see [resolve], and picks again when the language of the device changes.
 /// The direction of the texts of every language Flutter knows is always
 /// added after [delegates], so a language read from right to left needs
 /// nothing more.
@@ -75,6 +76,31 @@ final class FiberLocalization with Parity {
     this.supportedLocales = const <Locale>[Locale('en', 'US')],
     this.delegates = const <LocalizationsDelegate<Object?>>[],
   });
+
+  /// The language the app shows on a device that speaks [preferred], its
+  /// favorite first.
+  ///
+  /// It is [locale] when given. Else it is the first language of
+  /// [preferred] the app is written in: the same locale, or the first of
+  /// [supportedLocales] with the same language, so that a device in
+  /// Canadian French shows the French of the app. When the device speaks
+  /// none of them, it is the first of [supportedLocales].
+  ///
+  /// ```dart
+  /// const FiberLocalization(supportedLocales: [Locale('en'), Locale('fr')])
+  ///     .resolve(const [Locale('de'), Locale('fr', 'CA')]); // Locale('fr')
+  /// ```
+  Locale resolve(List<Locale> preferred) {
+    final fixed = locale;
+    if (fixed != null) return fixed;
+    for (final wanted in preferred) {
+      if (supportedLocales.contains(wanted)) return wanted;
+      for (final supported in supportedLocales) {
+        if (supported.languageCode == wanted.languageCode) return supported;
+      }
+    }
+    return supportedLocales.first;
+  }
 
   @override
   void props(ParityProps props) => props
