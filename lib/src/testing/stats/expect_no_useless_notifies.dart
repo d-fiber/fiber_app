@@ -27,10 +27,8 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/state/debug/provider_debug.dart'
-    show ProviderDebug;
-import 'package:fiber_app/src/state/debug/stats/notifier_stats.dart'
-    show NotifierStats;
+import 'package:fiber_app/src/state/debug/provider_debug.dart' show ProviderDebug;
+import 'package:fiber_app/src/state/debug/stats/notifier_stats.dart' show NotifierStats;
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -56,9 +54,7 @@ void expectNoUselessNotifies({ChangeNotifier? notifier, String? reason}) {
       'Call resetProviderStats() (e.g. in setUp) first.',
     );
   }
-  final offenders = _checkedNotifiers(notifier)
-      .where((stats) => stats.uselessNotifies > 0)
-      .toList();
+  final offenders = _checkedNotifiers(notifier).where((stats) => stats.uselessNotifies > 0).toList();
   if (offenders.isNotEmpty) {
     fail(_describeUselessNotifies(offenders: offenders, reason: reason));
   }
@@ -77,10 +73,7 @@ List<NotifierStats> _checkedNotifiers(ChangeNotifier? notifier) {
   return [stats];
 }
 
-String _describeUselessNotifies({
-  required List<NotifierStats> offenders,
-  required String? reason,
-}) {
+String _describeUselessNotifies({required List<NotifierStats> offenders, required String? reason}) {
   final buffer = StringBuffer('Expected no useless notifyListeners()');
   if (reason != null) {
     buffer.write(' ($reason)');

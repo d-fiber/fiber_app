@@ -47,17 +47,12 @@ final class ImportPrefixes {
   /// The prefixes of the libraries [code] names.
   factory ImportPrefixes.of(DartCode code) {
     final libraries = code.libraries.toList()..sort();
-    return ImportPrefixes._({
-      for (var index = 0; index < libraries.length; index++)
-        libraries[index]: '_i$index',
-    });
+    return ImportPrefixes._({for (var index = 0; index < libraries.length; index++) libraries[index]: '_i$index'});
   }
 
   const ImportPrefixes._(this.byLibrary);
 
   /// The import directives of the libraries, one per line.
-  String get directives => [
-    for (final MapEntry(key: library, value: prefix) in byLibrary.entries)
-      "import '$library' as $prefix;\n",
-  ].join();
+  String get directives =>
+      [for (final MapEntry(key: library, value: prefix) in byLibrary.entries) "import '$library' as $prefix;\n"].join();
 }

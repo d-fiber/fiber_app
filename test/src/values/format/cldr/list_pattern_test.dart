@@ -30,12 +30,7 @@
 import 'package:fiber_app/src/values/format/cldr/list_pattern.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-const ListPattern _french = ListPattern(
-  two: '{0} et {1}',
-  start: '{0}, {1}',
-  middle: '{0}, {1}',
-  end: '{0} et {1}',
-);
+const ListPattern _french = ListPattern(two: '{0} et {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0} et {1}');
 
 void main() {
   test('joins nothing and one part', () {
@@ -64,12 +59,7 @@ void main() {
 
   test('joins four parts with start, middle and end', () {
     // Arrange
-    const pattern = ListPattern(
-      two: '{0}+{1}',
-      start: '{0}<{1}',
-      middle: '{0}|{1}',
-      end: '{0}>{1}',
-    );
+    const pattern = ListPattern(two: '{0}+{1}', start: '{0}<{1}', middle: '{0}|{1}', end: '{0}>{1}');
 
     // Act
     final text = pattern.join(['a', 'b', 'c', 'd']);

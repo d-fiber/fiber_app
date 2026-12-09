@@ -46,13 +46,10 @@ import 'package:fiber_app_lints/assets.dart';
 /// `dart run fiber_app:assets` runs it.
 final class GenerateAssetsCommand extends AssetsCommand {
   /// Creates the command, run by [name].
-  const GenerateAssetsCommand([
-    super.name = const CommandName('fiber_app:assets'),
-  ]);
+  const GenerateAssetsCommand([super.name = const CommandName('fiber_app:assets')]);
 
   @override
-  String get optionsUsage =>
-      '[--root <folder>] [--output <file.dart>] [--import <library>]';
+  String get optionsUsage => '[--root <folder>] [--output <file.dart>] [--import <library>]';
 
   @override
   CommandAccess get access => CommandAccess.writes;
@@ -64,24 +61,16 @@ final class GenerateAssetsCommand extends AssetsCommand {
   /// Throws a [ShaderDeclaredAsAsset] before writing anything when
   /// `flutter: assets:` declares a shader, which Flutter refuses.
   @override
-  Future<CommandExit> perform({
-    required AssetsInput input,
-    required CommandConsole console,
-  }) async {
+  Future<CommandExit> perform({required AssetsInput input, required CommandConsole console}) async {
     final pubspec = await pubspecFileOf(input.project).readAsString();
     checkShadersOutsideAssets(root: input.assets, yaml: pubspec);
     final output = input.options.output;
     await writeProjectFile(
       project: input.project,
       path: output,
-      text: assetsSourceOf(
-        root: input.assets,
-        runtimeImport: input.runtimeImport,
-      ),
+      text: assetsSourceOf(root: input.assets, runtimeImport: input.runtimeImport),
     );
-    console.out.writeln(
-      'Wrote ${input.assets.allFiles.length} assets to $output',
-    );
+    console.out.writeln('Wrote ${input.assets.allFiles.length} assets to $output');
     _warnAboutUnloadedVariants(assets: input.assets, console: console);
     await _declareMissing(input: input, pubspec: pubspec, console: console);
     return CommandExit.success;
@@ -90,10 +79,7 @@ final class GenerateAssetsCommand extends AssetsCommand {
   /// Warns on the errors of [console] about each file of [assets] that
   /// Flutter never loads: a resolution variant without its main file, or a
   /// file under a sub-folder of a variant folder.
-  void _warnAboutUnloadedVariants({
-    required AssetFolder assets,
-    required CommandConsole console,
-  }) {
+  void _warnAboutUnloadedVariants({required AssetFolder assets, required CommandConsole console}) {
     for (final variant in assets.allOrphanVariants) {
       console.err.writeln(
         'Warning: $variant is a resolution variant without its main file, '

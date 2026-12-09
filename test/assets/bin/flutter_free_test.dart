@@ -38,8 +38,7 @@ void main() {
     // Arrange
     final starts = [
       for (final entity in Directory('bin').listSync())
-        if (RegExp(r'(assets|strings)\w*\.dart$').hasMatch(entity.path))
-          entity.path,
+        if (RegExp(r'(assets|strings)\w*\.dart$').hasMatch(entity.path)) entity.path,
     ];
 
     // Act
@@ -56,11 +55,6 @@ void main() {
       ),
       isEmpty,
     );
-    expect(
-      imports,
-      contains(
-        'package:fiber_app/src/tooling/assets/command/generate_assets_command.dart',
-      ),
-    );
+    expect(imports, contains('package:fiber_app/src/tooling/assets/command/generate_assets_command.dart'));
   });
 }

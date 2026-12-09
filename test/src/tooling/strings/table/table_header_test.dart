@@ -83,13 +83,7 @@ void main() {
     // Assert
     expect(
       parse,
-      throwsA(
-        isA<InvalidHeader>().having(
-          (refusal) => refusal.message,
-          'message',
-          isNot(contains('separated by')),
-        ),
-      ),
+      throwsA(isA<InvalidHeader>().having((refusal) => refusal.message, 'message', isNot(contains('separated by')))),
     );
   });
 }

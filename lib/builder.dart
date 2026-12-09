@@ -41,8 +41,7 @@ import 'package:fiber_app/src/tooling/navigator/passes/view_collector.dart';
 
 /// Reads the `@NavigatorView` classes of each library. The `root` option
 /// sets the folder the routes start from (`lib` by default).
-Builder viewCollector(BuilderOptions options) =>
-    ViewCollector(options.config['root'] as String? ?? 'lib');
+Builder viewCollector(BuilderOptions options) => ViewCollector(options.config['root'] as String? ?? 'lib');
 
 /// Writes `lib/gen/app_routes.g.dart` from every view.
 Builder routesBuilder(BuilderOptions options) => RoutesBuilder();

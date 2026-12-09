@@ -55,16 +55,12 @@ final class TypeNamer {
   /// extension type, an [UnnamableParameterTypeRefusal] for a type that is
   /// not a declaration.
   DartCode nameOf(DartType type) {
-    if (type.alias case final alias?
-        when alias.element.isPublic && alias.typeArguments.isEmpty) {
+    if (type.alias case final alias? when alias.element.isPublic && alias.typeArguments.isEmpty) {
       return _named(alias.element);
     }
     return switch (type) {
       InterfaceType(:final element) => _named(element),
-      _ => throw UnnamableParameterTypeRefusal(
-        parameter: parameter,
-        view: view,
-      ),
+      _ => throw UnnamableParameterTypeRefusal(parameter: parameter, view: view),
     };
   }
 
@@ -73,11 +69,7 @@ final class TypeNamer {
   DartCode _named(Element element) {
     final name = element.name ?? '';
     if (!element.isPublic) {
-      throw PrivateParameterTypeRefusal(
-        parameter: parameter,
-        view: view,
-        type: name,
-      );
+      throw PrivateParameterTypeRefusal(parameter: parameter, view: view, type: name);
     }
     final library = element.library;
     return library == null || library.isDartCore

@@ -43,11 +43,7 @@ import 'package:path/path.dart' as p;
 Future<List<AssetFile>> findUnusedAssets(AssetsInput input) async {
   final project = input.project;
   final usages = AssetUsages();
-  final files = dartFilesOf(
-    project: project,
-    folders: input.options.codeFolders,
-    generated: input.options.output,
-  );
+  final files = dartFilesOf(project: project, folders: input.options.codeFolders, generated: input.options.output);
   for (final file in files) {
     try {
       usages.addSource(await file.readAsString());

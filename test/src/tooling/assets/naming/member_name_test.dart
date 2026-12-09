@@ -50,13 +50,7 @@ void main() {
     final getters = names.map((name) => memberNameOf(text: name));
 
     // Assert
-    expect(getters, [
-      'asset1x',
-      'assetClass',
-      'assetAwait',
-      'assetToString',
-      'asset',
-    ]);
+    expect(getters, ['asset1x', 'assetClass', 'assetAwait', 'assetToString', 'asset']);
   });
 
   test('puts asset in front of a reserved name', () {

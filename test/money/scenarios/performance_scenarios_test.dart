@@ -48,26 +48,14 @@ Duration _timeOf(void Function(int index) call) {
 void main() {
   final calls = <String, void Function(int index)>{
     'addition': (index) =>
-        Money.minor(minorUnits: index, currency: Currency.eur) +
-        Money.minor(minorUnits: index, currency: Currency.eur),
-    'multiply': (index) => Money.minor(
-      minorUnits: index,
-      currency: Currency.eur,
-    ).multiply(factor: 1.2),
-    'percent': (index) => Money.minor(
-      minorUnits: index,
-      currency: Currency.eur,
-    ).percent(percent: 19.6),
-    'split': (index) =>
-        Money.minor(minorUnits: index, currency: Currency.eur).split(3),
-    'allocate': (index) => Money.minor(
-      minorUnits: index,
-      currency: Currency.eur,
-    ).allocate(const [5, 3, 2]),
+        Money.minor(minorUnits: index, currency: Currency.eur) + Money.minor(minorUnits: index, currency: Currency.eur),
+    'multiply': (index) => Money.minor(minorUnits: index, currency: Currency.eur).multiply(factor: 1.2),
+    'percent': (index) => Money.minor(minorUnits: index, currency: Currency.eur).percent(percent: 19.6),
+    'split': (index) => Money.minor(minorUnits: index, currency: Currency.eur).split(3),
+    'allocate': (index) => Money.minor(minorUnits: index, currency: Currency.eur).allocate(const [5, 3, 2]),
     'parse': (index) => Money.parse(text: '12.34', currency: .eur),
     'of': (index) => Money.of(amount: 12.34, currency: .eur),
-    'toString': (index) =>
-        Money.minor(minorUnits: index, currency: Currency.eur).toString(),
+    'toString': (index) => Money.minor(minorUnits: index, currency: Currency.eur).toString(),
   };
 
   for (final MapEntry(key: name, value: call) in calls.entries) {

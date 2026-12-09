@@ -35,9 +35,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  testWidgets('the screen draws its images and shows its data files', (
-    tester,
-  ) async {
+  testWidgets('the screen draws its images and shows its data files', (tester) async {
     await tester.pumpWidget(
       const ExampleApp(
         message: GenAssetText('message.txt', text: 'Hello'),
@@ -67,10 +65,7 @@ void main() {
     expect(find.text('Hello'), findsOneWidget);
     expect(find.text('Tea'), findsOneWidget);
     expect(find.text('Lyon'), findsOneWidget);
-    expect(
-      tester.widget<Text>(find.text('A')).style?.fontFamily,
-      Assets.fonts.poppins.family,
-    );
+    expect(tester.widget<Text>(find.text('A')).style?.fontFamily, Assets.fonts.poppins.family);
     expect(find.text(Assets.images.logo.svg.path), findsOneWidget);
   });
 }

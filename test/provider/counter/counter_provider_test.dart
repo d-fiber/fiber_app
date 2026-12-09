@@ -60,23 +60,13 @@ void main() {
     build: CounterProvider.new,
     // Act
     actions: [
-      NotifierAction(
-        name: 'increment',
-        run: (notifier, random) => notifier.increment(),
-        weight: 3,
-      ),
-      NotifierAction(
-        name: 'reset',
-        run: (notifier, random) => notifier.reset(),
-      ),
+      NotifierAction(name: 'increment', run: (notifier, random) => notifier.increment(), weight: 3),
+      NotifierAction(name: 'reset', run: (notifier, random) => notifier.reset()),
     ],
     seed: 1,
     checkLeaks: true,
     // Assert
     invariants: [(counter) => expect(counter.state.count, isNonNegative)],
-    uselessNotifySnapshot: (counter) => [
-      counter.state.count,
-      counter.state.seconds,
-    ],
+    uselessNotifySnapshot: (counter) => [counter.state.count, counter.state.seconds],
   );
 }

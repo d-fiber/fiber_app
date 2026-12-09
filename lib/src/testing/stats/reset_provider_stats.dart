@@ -27,8 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/state/debug/provider_debug.dart'
-    show ProviderDebug;
+import 'package:fiber_app/src/state/debug/provider_debug.dart' show ProviderDebug;
 
 /// Starts each test from zero notifies and rebuilds, and turns the counting
 /// on unless [enable] is `false`.

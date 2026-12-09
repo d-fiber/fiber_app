@@ -58,8 +58,7 @@ final class Energy extends Quantity<Energy, EnergyUnit> {
   /// [value] of [unit]: `Energy.of(value: 3, unit: EnergyUnit.kilojoule)`.
   ///
   /// Throws a [NonFiniteMeasureError] when [value] is `NaN` or infinite.
-  Energy.of({required num value, required EnergyUnit unit})
-    : super(value: finiteValue(value), unit: unit);
+  Energy.of({required num value, required EnergyUnit unit}) : super(value: finiteValue(value), unit: unit);
 
   /// [value] joules.
   Energy.joules(num value) : this.of(value: value, unit: .joule);
@@ -75,8 +74,7 @@ final class Energy extends Quantity<Energy, EnergyUnit> {
 
   /// The sum of [energies], in the unit of the first one, or [zero] when there is
   /// none.
-  factory Energy.sum(Iterable<Energy> energies) =>
-      sumOf(measures: energies, zero: zero);
+  factory Energy.sum(Iterable<Energy> energies) => sumOf(measures: energies, zero: zero);
 
   /// The measure written [text], a number followed by a unit, such as
   /// `12 kWh`.
@@ -106,6 +104,5 @@ final class Energy extends Quantity<Energy, EnergyUnit> {
   double get kilocalories => inUnit(.kilocalorie);
 
   @override
-  Energy create({required double value, required EnergyUnit unit}) =>
-      Energy._(value: value, unit: unit);
+  Energy create({required double value, required EnergyUnit unit}) => Energy._(value: value, unit: unit);
 }

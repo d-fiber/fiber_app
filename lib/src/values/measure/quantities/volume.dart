@@ -59,8 +59,7 @@ final class Volume extends Quantity<Volume, VolumeUnit> {
   /// [value] of [unit]: `Volume.of(value: 3, unit: VolumeUnit.milliliter)`.
   ///
   /// Throws a [NonFiniteMeasureError] when [value] is `NaN` or infinite.
-  Volume.of({required num value, required VolumeUnit unit})
-    : super(value: finiteValue(value), unit: unit);
+  Volume.of({required num value, required VolumeUnit unit}) : super(value: finiteValue(value), unit: unit);
 
   /// [value] liters.
   Volume.liters(num value) : this.of(value: value, unit: .liter);
@@ -73,8 +72,7 @@ final class Volume extends Quantity<Volume, VolumeUnit> {
 
   /// The sum of [volumes], in the unit of the first one, or [zero] when there is
   /// none.
-  factory Volume.sum(Iterable<Volume> volumes) =>
-      sumOf(measures: volumes, zero: zero);
+  factory Volume.sum(Iterable<Volume> volumes) => sumOf(measures: volumes, zero: zero);
 
   /// The measure written [text], a number followed by a unit, such as
   /// `1.5 L`.
@@ -101,6 +99,5 @@ final class Volume extends Quantity<Volume, VolumeUnit> {
   double get cubicMeters => inUnit(.cubicMeter);
 
   @override
-  Volume create({required double value, required VolumeUnit unit}) =>
-      Volume._(value: value, unit: unit);
+  Volume create({required double value, required VolumeUnit unit}) => Volume._(value: value, unit: unit);
 }

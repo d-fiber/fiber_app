@@ -40,10 +40,7 @@ void main() {
     final operands = PluralOperands.parse(number);
 
     // Assert
-    expect(
-      [operands.n, operands.i, operands.v, operands.w, operands.f, operands.t],
-      [1234.5, 1234, 2, 1, 50, 5],
-    );
+    expect([operands.n, operands.i, operands.v, operands.w, operands.f, operands.t], [1234.5, 1234, 2, 1, 50, 5]);
   });
 
   test('tells 1 from 1.0 by the decimals shown', () {
@@ -63,10 +60,7 @@ void main() {
     final symbols = NumberFormat.decimalPattern('fr').symbols;
 
     // Act
-    final operands = PluralOperands.written(
-      text: '-1\u{202F}234,50',
-      symbols: symbols,
-    );
+    final operands = PluralOperands.written(text: '-1\u{202F}234,50', symbols: symbols);
 
     // Assert
     expect([operands.i, operands.v, operands.f], [1234, 2, 50]);
@@ -77,10 +71,7 @@ void main() {
     final symbols = NumberFormat.decimalPattern('ar_EG').symbols;
 
     // Act
-    final operands = PluralOperands.written(
-      text: '\u{0661}\u{066B}\u{0665}',
-      symbols: symbols,
-    );
+    final operands = PluralOperands.written(text: '\u{0661}\u{066B}\u{0665}', symbols: symbols);
 
     // Assert
     expect([operands.i, operands.v, operands.f], [1, 1, 5]);

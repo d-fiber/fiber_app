@@ -41,8 +41,5 @@ import 'package:build_runner/src/build_runner.dart';
 /// dart run fiber_app:build
 /// ```
 Future<void> main(List<String> arguments) async {
-  exitCode = await BuildRunner(
-    arguments: ['build', ...arguments],
-    builderFactories: null,
-  ).run();
+  exitCode = await BuildRunner(arguments: ['build', ...arguments], builderFactories: null).run();
 }

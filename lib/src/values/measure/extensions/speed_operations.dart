@@ -41,14 +41,12 @@ import 'package:fiber_app/src/values/measure/time/duration_seconds.dart';
 /// ```
 extension SpeedOperationsExtension on Speed {
   /// The length covered at this speed during [duration], in meters.
-  Length over(Duration duration) =>
-      Length.meters(baseValue * secondsOf(duration));
+  Length over(Duration duration) => Length.meters(baseValue * secondsOf(duration));
 
   /// The acceleration that reaches this speed from rest in [duration], in
   /// meters per second squared.
   ///
   /// Throws a [MeasureDivisionByZeroError] when [duration] is zero.
-  Acceleration per(Duration duration) => Acceleration.metersPerSecondSquared(
-    baseValue / divisorSecondsOf(duration: duration, measure: '$this'),
-  );
+  Acceleration per(Duration duration) =>
+      Acceleration.metersPerSecondSquared(baseValue / divisorSecondsOf(duration: duration, measure: '$this'));
 }

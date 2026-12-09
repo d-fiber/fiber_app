@@ -57,32 +57,23 @@ void main() {
       ];
 
       // Assert
-      expect(faces, [
-        const FontFace(family: 'Poppins', weight: 700),
-        const FontFace(family: 'Poppins', weight: 700),
-      ]);
+      expect(faces, [const FontFace(family: 'Poppins', weight: 700), const FontFace(family: 'Poppins', weight: 700)]);
     });
 
-    test(
-      'takes the typographic family that groups the weights beyond bold',
-      () {
-        // Arrange
-        final bytes = fixtureBytes('fonts/Poppins-SemiBoldItalic.ttf');
+    test('takes the typographic family that groups the weights beyond bold', () {
+      // Arrange
+      final bytes = fixtureBytes('fonts/Poppins-SemiBoldItalic.ttf');
 
-        // Act
-        final face = fontFaceOf(
-          bytes: bytes,
-          fileName: 'Poppins-SemiBoldItalic.ttf',
-        );
+      // Act
+      final face = fontFaceOf(bytes: bytes, fileName: 'Poppins-SemiBoldItalic.ttf');
 
-        // Assert
-        expect(
-          face,
-          const FontFace(family: 'Poppins', weight: 600, isItalic: true),
-          reason: 'the legacy family of this file is "Poppins SemiBold"',
-        );
-      },
-    );
+      // Assert
+      expect(
+        face,
+        const FontFace(family: 'Poppins', weight: 600, isItalic: true),
+        reason: 'the legacy family of this file is "Poppins SemiBold"',
+      );
+    });
 
     test('believes the tables of the file over its name', () {
       // Arrange
@@ -92,10 +83,7 @@ void main() {
       final face = fontFaceOf(bytes: bytes, fileName: 'Brand-Light.ttf');
 
       // Assert
-      expect(
-        face,
-        const FontFace(family: 'Poppins', weight: 600, isItalic: true),
-      );
+      expect(face, const FontFace(family: 'Poppins', weight: 600, isItalic: true));
     });
 
     test('falls back on the name of a file it cannot read as a font', () {
@@ -106,10 +94,7 @@ void main() {
       final face = fontFaceOf(bytes: bytes, fileName: 'Inter-BoldItalic.ttf');
 
       // Assert
-      expect(
-        face,
-        const FontFace(family: 'Inter', weight: 700, isItalic: true),
-      );
+      expect(face, const FontFace(family: 'Inter', weight: 700, isItalic: true));
     });
   });
 
@@ -120,11 +105,7 @@ void main() {
         'Inter-Regular.ttf': FontFace(family: 'Inter'),
         'Inter-Bold.ttf': FontFace(family: 'Inter', weight: 700),
         'Inter-Italic.otf': FontFace(family: 'Inter', isItalic: true),
-        'Inter-ExtraLightItalic.ttf': FontFace(
-          family: 'Inter',
-          weight: 200,
-          isItalic: true,
-        ),
+        'Inter-ExtraLightItalic.ttf': FontFace(family: 'Inter', weight: 200, isItalic: true),
         'Inter-Black.ttf': FontFace(family: 'Inter', weight: 900),
         'Inter[wght].ttf': FontFace(family: 'Inter'),
         'Roboto_Mono-Light.otf': FontFace(family: 'Roboto Mono', weight: 300),

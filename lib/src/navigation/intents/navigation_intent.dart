@@ -63,11 +63,7 @@ sealed class NavigationIntent {
 
   /// The stack once [uri] is opened, from the [current] one; [resolver]
   /// builds the new screens.
-  RouteStack stackFor({
-    required Uri uri,
-    required RouteResolver resolver,
-    required RouteStack current,
-  });
+  RouteStack stackFor({required Uri uri, required RouteResolver resolver, required RouteStack current});
 
   /// The screen of [uri] built by [resolver], with the animation and the
   /// completer of this intent.
@@ -86,11 +82,8 @@ final class GoIntent extends NavigationIntent {
   const GoIntent([super.transition]);
 
   @override
-  RouteStack stackFor({
-    required Uri uri,
-    required RouteResolver resolver,
-    required RouteStack current,
-  }) => RouteStack([_resolve(uri: uri, resolver: resolver)]);
+  RouteStack stackFor({required Uri uri, required RouteResolver resolver, required RouteStack current}) =>
+      RouteStack([_resolve(uri: uri, resolver: resolver)]);
 }
 
 /// A navigation whose caller waits for the result of the screen, on top
@@ -102,15 +95,13 @@ sealed class AwaitedIntent extends NavigationIntent {
   final Completer<Object?> _completer = Completer<Object?>();
 
   /// Opens the location from the stack [base].
-  AwaitedIntent({required this.base, NavigatorTransition? transition})
-    : super(transition);
+  AwaitedIntent({required this.base, NavigatorTransition? transition}) : super(transition);
 
   @override
   Completer<Object?> get completer => _completer;
 
   /// The result of the screen, `null` when closed without one.
-  Future<T?> result<T extends Object?>() =>
-      _completer.future.then((result) => result is T ? result : null);
+  Future<T?> result<T extends Object?>() => _completer.future.then((result) => result is T ? result : null);
 
   @override
   void cancel() {
@@ -127,11 +118,8 @@ final class PushIntent extends AwaitedIntent {
   PushIntent({required super.base, super.transition});
 
   @override
-  RouteStack stackFor({
-    required Uri uri,
-    required RouteResolver resolver,
-    required RouteStack current,
-  }) => base.pushed(_resolve(uri: uri, resolver: resolver));
+  RouteStack stackFor({required Uri uri, required RouteResolver resolver, required RouteStack current}) =>
+      base.pushed(_resolve(uri: uri, resolver: resolver));
 }
 
 /// The location replaces the top of the stack.
@@ -141,11 +129,8 @@ final class ReplaceIntent extends AwaitedIntent {
   ReplaceIntent({required super.base, super.transition});
 
   @override
-  RouteStack stackFor({
-    required Uri uri,
-    required RouteResolver resolver,
-    required RouteStack current,
-  }) => base.replacedTop(_resolve(uri: uri, resolver: resolver));
+  RouteStack stackFor({required Uri uri, required RouteResolver resolver, required RouteStack current}) =>
+      base.replacedTop(_resolve(uri: uri, resolver: resolver));
 }
 
 /// A stack saved in the browser history (back and forward): the screens
@@ -160,24 +145,13 @@ final class RestoreIntent extends NavigationIntent {
   const RestoreIntent(this.locations);
 
   @override
-  RouteStack stackFor({
-    required Uri uri,
-    required RouteResolver resolver,
-    required RouteStack current,
-  }) {
+  RouteStack stackFor({required Uri uri, required RouteResolver resolver, required RouteStack current}) {
     final entries = <RouteEntry>[];
     var isStillOpen = true;
     for (var index = 0; index < locations.length; index++) {
       final location = locations[index];
-      isStillOpen =
-          isStillOpen &&
-          index < current.entries.length &&
-          '${current.entries[index].uri}' == location;
-      entries.add(
-        isStillOpen
-            ? current.entries[index]
-            : _resolve(uri: Uri.parse(location), resolver: resolver),
-      );
+      isStillOpen = isStillOpen && index < current.entries.length && '${current.entries[index].uri}' == location;
+      entries.add(isStillOpen ? current.entries[index] : _resolve(uri: Uri.parse(location), resolver: resolver));
     }
     return RouteStack(entries);
   }

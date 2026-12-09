@@ -49,9 +49,7 @@ void main() {
     const names = ['pt-BR', 'en', 'is'];
 
     // Act
-    final members = [
-      for (final name in names) LanguageTag.parse(name).memberName,
-    ];
+    final members = [for (final name in names) LanguageTag.parse(name).memberName];
 
     // Assert
     expect(members, ['ptBr', 'en', 'languageIs']);
@@ -87,9 +85,6 @@ void main() {
     LanguageTag parse() => LanguageTag.parse(name);
 
     // Assert
-    expect(
-      parse,
-      throwsA(isRefusal<UnsupportedLanguageTag>(['"en-x-test"', 'BCP 47'])),
-    );
+    expect(parse, throwsA(isRefusal<UnsupportedLanguageTag>(['"en-x-test"', 'BCP 47'])));
   });
 }

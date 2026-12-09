@@ -54,11 +54,7 @@ final class CldrFolder {
   final Map<FormatStyle, ListPatternParts> lists;
 
   /// A folder of [relative] times, [units] and unit [lists].
-  const CldrFolder({
-    required this.relative,
-    required this.units,
-    required this.lists,
-  });
+  const CldrFolder({required this.relative, required this.units, required this.lists});
 
   /// The `fields` of `dateFields.json`, `units` of `units.json` and
   /// `listPatterns` of `listPatterns.json`.
@@ -71,10 +67,7 @@ final class CldrFolder {
       for (final unit in TimeUnit.values)
         unit: {
           for (final style in FormatStyle.values)
-            if (fields[style == .long
-                    ? unit.name
-                    : '${unit.name}-${style.name}']
-                case final Map<String, Object?> field)
+            if (fields[style == .long ? unit.name : '${unit.name}-${style.name}'] case final Map<String, Object?> field)
               style: RelativeField.fromJson(field),
         },
     },
@@ -82,19 +75,13 @@ final class CldrFolder {
       for (final style in FormatStyle.values)
         style: {
           for (final unit in MeasureUnit.values)
-            if (jsonObjectOf(units[style.name])[unit.cldrKey]
-                case final Map<String, Object?> patterns)
-              unit: PluralPatterns.fromJson(
-                json: patterns,
-                prefix: 'unitPattern',
-              ),
+            if (jsonObjectOf(units[style.name])[unit.cldrKey] case final Map<String, Object?> patterns)
+              unit: PluralPatterns.fromJson(json: patterns, prefix: 'unitPattern'),
         },
     },
     lists: {
       for (final style in FormatStyle.values)
-        if (lists[style == .long
-                ? 'listPattern-type-unit'
-                : 'listPattern-type-unit-${style.name}']
+        if (lists[style == .long ? 'listPattern-type-unit' : 'listPattern-type-unit-${style.name}']
             case final Map<String, Object?> pattern)
           style: ListPatternParts.fromJson(pattern),
     },

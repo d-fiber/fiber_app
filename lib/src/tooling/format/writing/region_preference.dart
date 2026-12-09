@@ -72,12 +72,7 @@ enum RegionPreference {
     measures: 'fluid volumes',
     category: 'volume',
     usage: 'fluid',
-    units: {
-      MeasureUnit.fluidOunce,
-      MeasureUnit.gallon,
-      MeasureUnit.fluidOunceImperial,
-      MeasureUnit.gallonImperial,
-    },
+    units: {MeasureUnit.fluidOunce, MeasureUnit.gallon, MeasureUnit.fluidOunceImperial, MeasureUnit.gallonImperial},
   ),
 
   /// The regions that measure areas in square feet, acres and square miles.

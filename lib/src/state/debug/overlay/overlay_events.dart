@@ -36,8 +36,7 @@ const _maxEvents = 64;
 /// The frame time of now, which dates the builds and updates for the
 /// rebuild overlay.
 @internal
-Duration debugOverlayNow() =>
-    SchedulerBinding.instance.currentSystemFrameTimeStamp;
+Duration debugOverlayNow() => SchedulerBinding.instance.currentSystemFrameTimeStamp;
 
 /// The build or update times of one target of the rebuild overlay, the last
 /// 64 at most.

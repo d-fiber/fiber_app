@@ -50,22 +50,10 @@ void main() {
   test('gives one getter per font family, named after the family', () {
     // Arrange
     final app = _appWith()
-      ..writeBytes(
-        file: 'assets/fonts/Poppins-Regular.ttf',
-        bytes: fixtureBytes('fonts/Poppins-Regular.ttf'),
-      )
-      ..writeBytes(
-        file: 'assets/fonts/Poppins-Bold.ttf',
-        bytes: fixtureBytes('fonts/Poppins-Bold.ttf'),
-      )
-      ..writeBytes(
-        file: 'assets/fonts/brand.ttf',
-        bytes: fixtureBytes('fonts/Poppins-SemiBoldItalic.ttf'),
-      )
-      ..touch([
-        'assets/fonts/Inter-Bold.otf',
-        'assets/fonts/Inter-Regular.otf',
-      ]);
+      ..writeBytes(file: 'assets/fonts/Poppins-Regular.ttf', bytes: fixtureBytes('fonts/Poppins-Regular.ttf'))
+      ..writeBytes(file: 'assets/fonts/Poppins-Bold.ttf', bytes: fixtureBytes('fonts/Poppins-Bold.ttf'))
+      ..writeBytes(file: 'assets/fonts/brand.ttf', bytes: fixtureBytes('fonts/Poppins-SemiBoldItalic.ttf'))
+      ..touch(['assets/fonts/Inter-Bold.otf', 'assets/fonts/Inter-Regular.otf']);
 
     // Act
     final code = _sourceOf(app);
@@ -79,10 +67,7 @@ void main() {
         "  GenAssetFont get inter => const GenAssetFont('Inter');\n",
       ),
     );
-    expect(
-      code,
-      contains("GenAssetFont get poppins => const GenAssetFont('Poppins');"),
-    );
+    expect(code, contains("GenAssetFont get poppins => const GenAssetFont('Poppins');"));
     expect(
       code,
       contains(
@@ -106,44 +91,25 @@ void main() {
     final code = _sourceOf(app);
 
     // Assert
-    expect(
-      code,
-      contains("GenAssetFont get brand => const GenAssetFont('Brand');"),
-    );
+    expect(code, contains("GenAssetFont get brand => const GenAssetFont('Brand');"));
   });
 
   test('a font family and a file of the same name collide', () {
     // Arrange
-    final app = _appWith()
-      ..touch(['assets/fonts/Inter-Bold.ttf', 'assets/fonts/inter.png']);
+    final app = _appWith()..touch(['assets/fonts/Inter-Bold.ttf', 'assets/fonts/inter.png']);
 
     // Act
     String generate() => _sourceOf(app);
 
     // Assert
-    expect(
-      generate,
-      throwsA(
-        isA<AssetNameCollision>().having(
-          (error) => error.chain,
-          'chain',
-          'Assets.fonts.inter',
-        ),
-      ),
-    );
+    expect(generate, throwsA(isA<AssetNameCollision>().having((error) => error.chain, 'chain', 'Assets.fonts.inter')));
   });
 
   test('types shaders, sounds, Lottie animations and other files', () {
     // Arrange
     final app = _appWith()
-      ..writeBytes(
-        file: 'assets/animations/dot.json',
-        bytes: fixtureBytes('lottie/dot.json'),
-      )
-      ..writeBytes(
-        file: 'assets/animations/dot_archive.lottie',
-        bytes: fixtureBytes('lottie/dot.lottie'),
-      )
+      ..writeBytes(file: 'assets/animations/dot.json', bytes: fixtureBytes('lottie/dot.json'))
+      ..writeBytes(file: 'assets/animations/dot_archive.lottie', bytes: fixtureBytes('lottie/dot.lottie'))
       ..writeAll({'assets/data/menu.json': '{"v": 1, "layers": []}'})
       ..touch([
         'assets/shaders/ripple.frag',
@@ -156,32 +122,11 @@ void main() {
     final code = _sourceOf(app);
 
     // Assert
-    expect(
-      code,
-      contains(
-        "GenAssetLottie get dot => const GenAssetLottie('assets/animations/dot.json');",
-      ),
-    );
-    expect(
-      code,
-      contains("const GenAssetLottie('assets/animations/dot_archive.lottie')"),
-    );
-    expect(
-      code,
-      contains(
-        "GenAssetJsonFile get menu => const GenAssetJsonFile('assets/data/menu.json');",
-      ),
-    );
-    expect(
-      code,
-      contains("const GenAssetShader('assets/shaders/ripple.frag')"),
-    );
-    expect(
-      code,
-      contains(
-        "GenAssetAudio get ding => const GenAssetAudio('assets/sounds/ding.mp3');",
-      ),
-    );
+    expect(code, contains("GenAssetLottie get dot => const GenAssetLottie('assets/animations/dot.json');"));
+    expect(code, contains("const GenAssetLottie('assets/animations/dot_archive.lottie')"));
+    expect(code, contains("GenAssetJsonFile get menu => const GenAssetJsonFile('assets/data/menu.json');"));
+    expect(code, contains("const GenAssetShader('assets/shaders/ripple.frag')"));
+    expect(code, contains("GenAssetAudio get ding => const GenAssetAudio('assets/sounds/ding.mp3');"));
     expect(code, contains("const GenAssetAudio('assets/sounds/rain.FLAC')"));
     expect(code, contains("const GenAssetBinary('assets/videos/intro.mp4')"));
   });
@@ -233,28 +178,18 @@ void main() {
     expect(
       code,
       contains(
-        'GenAssetModelFile<models1.Shop> get shop => const GenAssetModelFile(\n'
-        "    'assets/data/shop.json',\n"
-        '    decode: models1.Shop.fromJson,\n'
-        '  );',
+        'GenAssetModelFile<models1.Shop> get shop =>\n'
+        "      const GenAssetModelFile('assets/data/shop.json', decode: models1.Shop.fromJson);",
       ),
     );
     expect(
       code,
       contains(
         'GenAssetModelListFile<models2.Product> get products =>\n'
-        '      const GenAssetModelListFile(\n'
-        "        'assets/data/products.json',\n"
-        '        decode: models2.Product.fromJson,\n'
-        '      );',
+        "      const GenAssetModelListFile('assets/data/products.json', decode: models2.Product.fromJson);",
       ),
     );
-    expect(
-      code,
-      contains(
-        "GenAssetJsonFile get raw => const GenAssetJsonFile('assets/data/raw.json');",
-      ),
-    );
+    expect(code, contains("GenAssetJsonFile get raw => const GenAssetJsonFile('assets/data/raw.json');"));
   });
 
   test('a JSON mapped to a model must hold an object or an array', () {

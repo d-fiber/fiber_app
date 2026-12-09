@@ -62,9 +62,7 @@ RebuildExplanation explainRebuild({
     _countSelectChange(record: record, changes: changes);
   }
   final isOriginKept =
-      reason == RebuildReason.selectChanged ||
-      reason == RebuildReason.noSelect ||
-      reason == RebuildReason.shownAgain;
+      reason == RebuildReason.selectChanged || reason == RebuildReason.noSelect || reason == RebuildReason.shownAgain;
   return RebuildExplanation(
     consumerId: record.id,
     label: build.debugLabel ?? record.label,
@@ -95,14 +93,8 @@ final class _Reason {
   const _Reason({required this.reason, this.changes, this.childNote});
 }
 
-_Reason _reasonOf({
-  required ConsumerRecord record,
-  required NotifierRecord notifier,
-  required DebugBuild build,
-}) {
-  DebugSnapshotDiff? diff() =>
-      build.hasSelect &&
-          !debugSnapshotsEqual(a: build.previousSnapshot, b: build.snapshot)
+_Reason _reasonOf({required ConsumerRecord record, required NotifierRecord notifier, required DebugBuild build}) {
+  DebugSnapshotDiff? diff() => build.hasSelect && !debugSnapshotsEqual(a: build.previousSnapshot, b: build.snapshot)
       ? debugSnapshotDiff(before: build.previousSnapshot, after: build.snapshot)
       : null;
 
@@ -139,10 +131,7 @@ _Reason _reasonOf({
   return const _Reason(reason: RebuildReason.other);
 }
 
-void _countSelectChange({
-  required ConsumerRecord record,
-  required DebugSnapshotDiff changes,
-}) {
+void _countSelectChange({required ConsumerRecord record, required DebugSnapshotDiff changes}) {
   record.selectChanges++;
   if (changes.sameText) {
     record

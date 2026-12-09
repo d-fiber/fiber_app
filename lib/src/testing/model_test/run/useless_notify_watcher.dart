@@ -27,8 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/state/debug/trace/stack_frames.dart'
-    show debugNotifyOrigin;
+import 'package:fiber_app/src/state/debug/trace/stack_frames.dart' show debugNotifyOrigin;
 import 'package:fiber_app/src/testing/model_test/notifier_snapshot.dart';
 import 'package:flutter/foundation.dart';
 
@@ -49,12 +48,10 @@ final class UselessNotifyWatcher<T extends ChangeNotifier> {
   final List<String> origins = [];
 
   /// Starts watching a notifier, whose state the snapshot function copies.
-  UselessNotifyWatcher({
-    required T notifier,
-    required NotifierSnapshot<T> snapshot,
-  }) : _notifier = notifier,
-       _snapshot = snapshot,
-       _last = snapshot(notifier) {
+  UselessNotifyWatcher({required T notifier, required NotifierSnapshot<T> snapshot})
+    : _notifier = notifier,
+      _snapshot = snapshot,
+      _last = snapshot(notifier) {
     _notifier.addListener(_onNotify);
   }
 
@@ -90,10 +87,7 @@ bool _listEquals({required List<Object?> a, required List<Object?> b}) {
   return true;
 }
 
-bool _mapEquals({
-  required Map<Object?, Object?> a,
-  required Map<Object?, Object?> b,
-}) {
+bool _mapEquals({required Map<Object?, Object?> a, required Map<Object?, Object?> b}) {
   if (a.length != b.length) return false;
   for (final key in a.keys) {
     if (!b.containsKey(key) || !_deepEquals(a: a[key], b: b[key])) return false;

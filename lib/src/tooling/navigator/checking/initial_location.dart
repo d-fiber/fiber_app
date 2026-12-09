@@ -43,8 +43,7 @@ String initialLocationOf(List<ViewDeclaration> views) {
   ];
   return switch (initials) {
     [] => '/',
-    [final view] when view.pathParameters.isNotEmpty =>
-      throw InitialViewWithPathParametersRefusal(view),
+    [final view] when view.pathParameters.isNotEmpty => throw InitialViewWithPathParametersRefusal(view),
     [final view] => view.path.pattern,
     _ => throw SeveralInitialViewsRefusal(initials),
   };

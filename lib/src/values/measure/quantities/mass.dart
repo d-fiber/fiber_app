@@ -59,8 +59,7 @@ final class Mass extends Quantity<Mass, MassUnit> {
   /// [value] of [unit]: `Mass.of(value: 3, unit: MassUnit.kilogram)`.
   ///
   /// Throws a [NonFiniteMeasureError] when [value] is `NaN` or infinite.
-  Mass.of({required num value, required MassUnit unit})
-    : super(value: finiteValue(value), unit: unit);
+  Mass.of({required num value, required MassUnit unit}) : super(value: finiteValue(value), unit: unit);
 
   /// [value] grams.
   Mass.grams(num value) : this.of(value: value, unit: .gram);
@@ -82,8 +81,7 @@ final class Mass extends Quantity<Mass, MassUnit> {
 
   /// The sum of [masses], in the unit of the first one, or [zero] when there is
   /// none.
-  factory Mass.sum(Iterable<Mass> masses) =>
-      sumOf(measures: masses, zero: zero);
+  factory Mass.sum(Iterable<Mass> masses) => sumOf(measures: masses, zero: zero);
 
   /// The measure written [text], a number followed by a unit, such as
   /// `2.5 kg`.
@@ -119,6 +117,5 @@ final class Mass extends Quantity<Mass, MassUnit> {
   double get pounds => inUnit(.pound);
 
   @override
-  Mass create({required double value, required MassUnit unit}) =>
-      Mass._(value: value, unit: unit);
+  Mass create({required double value, required MassUnit unit}) => Mass._(value: value, unit: unit);
 }

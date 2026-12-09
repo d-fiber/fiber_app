@@ -49,11 +49,7 @@ final class RowsPage extends StatelessWidget {
               children: <Widget>[
                 Hero(
                   tag: row,
-                  child: Container(
-                    width: 24,
-                    height: 24,
-                    color: const Color(0xFF3F51B5),
-                  ),
+                  child: Container(width: 24, height: 24, color: const Color(0xFF3F51B5)),
                 ),
                 const SizedBox(width: 16),
                 Text(row == 0 ? 'Behaves like ${platform.name}' : 'Row $row'),

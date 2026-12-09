@@ -50,16 +50,10 @@ import 'package:fiber_app/src/tooling/strings/shared/strings_csv.dart';
 /// ```
 final class UnusedStringsCommand extends CsvCommand {
   /// The command, run by [name].
-  const UnusedStringsCommand([
-    super.name = const CommandName('fiber_app:strings_unused'),
-  ]);
+  const UnusedStringsCommand([super.name = const CommandName('fiber_app:strings_unused')]);
 
   @override
-  List<StringOption> get acceptedOptions => const [
-    StringOption.output,
-    StringOption.includeTest,
-    StringOption.fail,
-  ];
+  List<StringOption> get acceptedOptions => const [StringOption.output, StringOption.includeTest, StringOption.fail];
 
   @override
   Future<void> runWith(StringOptions options) async {

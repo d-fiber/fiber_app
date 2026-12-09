@@ -60,8 +60,7 @@ final class RebuildTile extends StatelessWidget {
             padding: const EdgeInsets.only(top: 2),
             child: SelectableText(change, style: monospace),
           ),
-        if (event.hiddenChanges > 0)
-          Text('... ${event.hiddenChanges} more changes', style: hintStyle),
+        if (event.hiddenChanges > 0) Text('... ${event.hiddenChanges} more changes', style: hintStyle),
         if (event.detail case final detail?) Text(detail, style: hintStyle),
         if (event.origin case final origin?) _OriginLine(origin),
       ],
@@ -84,10 +83,8 @@ final class _RebuildHeader extends StatelessWidget {
       children: [
         Text(event.label, style: const TextStyle(fontWeight: FontWeight.bold)),
         ReasonChip(event: event),
-        if (notifier case final notifier?)
-          Text(notifier.label, style: hintStyle),
-        if (event.notifies > 1)
-          Text('${event.notifies} notifies', style: hintStyle),
+        if (notifier case final notifier?) Text(notifier.label, style: hintStyle),
+        if (event.notifies > 1) Text('${event.notifies} notifies', style: hintStyle),
       ],
     );
   }

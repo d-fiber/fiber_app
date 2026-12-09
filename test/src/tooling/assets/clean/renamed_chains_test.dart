@@ -66,11 +66,7 @@ void main() {
 
   test('keeps the group of the files left when one of three goes', () {
     // Arrange
-    final app = appWith([
-      'assets/logo.png',
-      'assets/logo.svg',
-      'assets/logo.webp',
-    ]);
+    final app = appWith(['assets/logo.png', 'assets/logo.svg', 'assets/logo.webp']);
     final before = readAssetTree(project: app, root: 'assets');
     File(p.join(app, 'assets/logo.webp')).deleteSync();
     final after = readAssetTree(project: app, root: 'assets');
@@ -80,10 +76,7 @@ void main() {
 
     // Assert
     expect(renamed, isEmpty);
-    expect(after.groups.single.files.map((file) => file.chain), [
-      'Assets.logo.png',
-      'Assets.logo.svg',
-    ]);
+    expect(after.groups.single.files.map((file) => file.chain), ['Assets.logo.png', 'Assets.logo.svg']);
   });
 
   test('drops the extension of a file once the folder of its name goes', () {

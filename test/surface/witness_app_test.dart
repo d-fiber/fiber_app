@@ -27,8 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/testing.dart'
-    show expect, find, findsOneWidget, testWidgets;
+import 'package:fiber_app/testing.dart' show expect, find, findsOneWidget, testWidgets;
 
 import 'witness_app.dart';
 

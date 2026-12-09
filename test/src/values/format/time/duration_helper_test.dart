@@ -55,9 +55,7 @@ void main() {
       final helper = _helper('en');
 
       // Act
-      final text = helper.clock(
-        -const Duration(hours: 1, minutes: 5, seconds: 9),
-      );
+      final text = helper.clock(-const Duration(hours: 1, minutes: 5, seconds: 9));
 
       // Assert
       expect(text, '-1:05:09');
@@ -81,10 +79,7 @@ void main() {
       final helper = _helper('fr');
 
       // Act
-      final text = helper.format(
-        duration: const Duration(days: 2, hours: 3, minutes: 4),
-        maxUnits: 3,
-      );
+      final text = helper.format(duration: const Duration(days: 2, hours: 3, minutes: 4), maxUnits: 3);
 
       // Assert
       expect(normalize(text), '2 jours, 3 heures et 4 minutes');
@@ -123,10 +118,7 @@ void main() {
       final helper = _helper('de');
 
       // Act
-      final text = helper.format(
-        duration: const Duration(hours: 2, minutes: 1, seconds: 3),
-        maxUnits: 3,
-      );
+      final text = helper.format(duration: const Duration(hours: 2, minutes: 1, seconds: 3), maxUnits: 3);
 
       // Assert
       expect(text, '2 Stunden, 1 Minute und 3 Sekunden');
@@ -159,9 +151,7 @@ void main() {
       final helper = _helper('en');
 
       // Act
-      final text = helper.long(
-        duration: const Duration(days: 1, minutes: 5, seconds: 9),
-      );
+      final text = helper.long(duration: const Duration(days: 1, minutes: 5, seconds: 9));
 
       // Assert
       expect(text, '1 day, 5 minutes');

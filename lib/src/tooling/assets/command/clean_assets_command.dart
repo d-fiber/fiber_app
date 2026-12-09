@@ -44,9 +44,7 @@ import 'package:fiber_app_lints/assets.dart';
 /// `dart run fiber_app:assets_clean` runs it.
 final class CleanAssetsCommand extends AssetsCommand {
   /// Creates the command, run by [name].
-  const CleanAssetsCommand([
-    super.name = const CommandName('fiber_app:assets_clean'),
-  ]);
+  const CleanAssetsCommand([super.name = const CommandName('fiber_app:assets_clean')]);
 
   @override
   String get optionsUsage =>
@@ -64,10 +62,7 @@ final class CleanAssetsCommand extends AssetsCommand {
   /// it cannot delete is reported, the rest of the work is done for the
   /// files it deleted, and it returns [CommandExit.cannotWrite].
   @override
-  Future<CommandExit> perform({
-    required AssetsInput input,
-    required CommandConsole console,
-  }) async {
+  Future<CommandExit> perform({required AssetsInput input, required CommandConsole console}) async {
     final unused = await findUnusedAssets(input);
     if (unused.isEmpty) {
       console.out.writeln('Every asset is used: nothing to clean.');
@@ -98,10 +93,7 @@ final class CleanAssetsCommand extends AssetsCommand {
   /// Lists on [console] the unused files [kept] since they are under a
   /// symbolic link to a folder: deleting them would delete files outside
   /// the app.
-  void _reportKept({
-    required List<AssetFile> kept,
-    required CommandConsole console,
-  }) {
+  void _reportKept({required List<AssetFile> kept, required CommandConsole console}) {
     if (kept.isEmpty) return;
     console.out.writeln(
       '${kept.length} unused assets kept, as they are under a symbolic '
@@ -113,10 +105,7 @@ final class CleanAssetsCommand extends AssetsCommand {
   }
 
   /// Lists on [console] the [files] to delete.
-  void _listFiles({
-    required List<AssetPath> files,
-    required CommandConsole console,
-  }) {
+  void _listFiles({required List<AssetPath> files, required CommandConsole console}) {
     console.out.writeln('${files.length} files to delete:');
     for (final file in files) {
       console.out.writeln('  $file');
@@ -125,10 +114,7 @@ final class CleanAssetsCommand extends AssetsCommand {
 
   /// Whether [mode] lets the command delete, asking [console] when it is
   /// [CleanMode.ask], and saying so on [console] when it does not.
-  bool _isDeletionAllowed({
-    required CleanMode mode,
-    required CommandConsole console,
-  }) {
+  bool _isDeletionAllowed({required CleanMode mode, required CommandConsole console}) {
     switch (mode) {
       case CleanMode.dryRun:
         console.out.writeln('Dry run: nothing deleted.');

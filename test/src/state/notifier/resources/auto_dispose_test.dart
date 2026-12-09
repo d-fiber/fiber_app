@@ -55,57 +55,46 @@ final class _ProviderServer extends ProviderNotifier<_ServerState> {
   }
 }
 
-Future<void> deliverTheStreamEvent(WidgetTester tester) =>
-    tester.pump(Duration.zero);
+Future<void> deliverTheStreamEvent(WidgetTester tester) => tester.pump(Duration.zero);
 
-Widget _wrap(Widget child) =>
-    Directionality(textDirection: TextDirection.ltr, child: child);
+Widget _wrap(Widget child) => Directionality(textDirection: TextDirection.ltr, child: child);
 
 void main() {
   group('AutoDisposeExtension', () {
-    testWidgets(
-      'a stored stream updates the view, its subscription is cancelled on dispose',
-      (tester) async {
-        // Arrange
-        var cancelled = false;
-        final controller = StreamController<_Status>(
-          onCancel: () => cancelled = true,
-        );
-        await tester.pumpWidget(
-          _wrap(
-            stateView<_ProviderServer, _ServerState>(
-              create: () => _ProviderServer(controller.stream),
-              builder: (context, provider, state) => provider.watch(
-                select: (s) => s.status,
-                builder: (s) => Text(s.name),
-              ),
-            ),
+    testWidgets('a stored stream updates the view, its subscription is cancelled on dispose', (tester) async {
+      // Arrange
+      var cancelled = false;
+      final controller = StreamController<_Status>(onCancel: () => cancelled = true);
+      await tester.pumpWidget(
+        _wrap(
+          stateView<_ProviderServer, _ServerState>(
+            create: () => _ProviderServer(controller.stream),
+            builder: (context, provider, state) =>
+                provider.watch(select: (s) => s.status, builder: (s) => Text(s.name)),
           ),
-        );
+        ),
+      );
 
-        // Act
-        controller.add(_Status.running);
-        await deliverTheStreamEvent(tester);
-        await tester.pump();
+      // Act
+      controller.add(_Status.running);
+      await deliverTheStreamEvent(tester);
+      await tester.pump();
 
-        // Assert
-        expect(find.text('running'), findsOneWidget);
+      // Assert
+      expect(find.text('running'), findsOneWidget);
 
-        // Act
-        await tester.pumpWidget(const SizedBox());
+      // Act
+      await tester.pumpWidget(const SizedBox());
 
-        // Assert
-        expect(cancelled, isTrue);
-        unawaited(controller.close());
-      },
-    );
+      // Assert
+      expect(cancelled, isTrue);
+      unawaited(controller.close());
+    });
 
     test('store after dispose cancels right away', () async {
       // Arrange
       var cancelled = false;
-      final controller = StreamController<int>(
-        onCancel: () => cancelled = true,
-      );
+      final controller = StreamController<int>(onCancel: () => cancelled = true);
       final provider = _ProviderServer()..dispose();
 
       // Act
@@ -120,9 +109,7 @@ void main() {
     test('a cancel that fails is reported to the zone, the other subscriptions are still cancelled', () async {
       // Arrange
       final errors = <Object>[];
-      final failing = StreamController<_Status>(
-        onCancel: () => throw StateError('cancel failed'),
-      );
+      final failing = StreamController<_Status>(onCancel: () => throw StateError('cancel failed'));
       final healthy = StreamController<_Status>();
 
       // Act

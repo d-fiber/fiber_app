@@ -38,8 +38,7 @@ import 'package:flutter/widgets.dart';
 /// forward), and gives the platform the location the router shows (the
 /// URL of the browser).
 @internal
-final class AppRouteInformationProvider extends RouteInformationProvider
-    with WidgetsBindingObserver, ChangeNotifier {
+final class AppRouteInformationProvider extends RouteInformationProvider with WidgetsBindingObserver, ChangeNotifier {
   RouteInformation _value;
 
   /// The location last reported to the platform, to replace its history
@@ -47,8 +46,7 @@ final class AppRouteInformationProvider extends RouteInformationProvider
   Uri? _reported;
 
   /// A provider that starts on [initial], opened alone.
-  AppRouteInformationProvider(Uri initial)
-    : _value = RouteInformation(uri: initial, state: const GoIntent());
+  AppRouteInformationProvider(Uri initial) : _value = RouteInformation(uri: initial, state: const GoIntent());
 
   @override
   RouteInformation get value => _value;
@@ -80,15 +78,10 @@ final class AppRouteInformationProvider extends RouteInformationProvider
     final replace = switch (type) {
       RouteInformationReportingType.neglect => true,
       RouteInformationReportingType.navigate => false,
-      RouteInformationReportingType.none =>
-        _reported == null || _reported == routeInformation.uri,
+      RouteInformationReportingType.none => _reported == null || _reported == routeInformation.uri,
     };
     SystemNavigator.selectMultiEntryHistory();
-    SystemNavigator.routeInformationUpdated(
-      uri: routeInformation.uri,
-      state: routeInformation.state,
-      replace: replace,
-    );
+    SystemNavigator.routeInformationUpdated(uri: routeInformation.uri, state: routeInformation.state, replace: replace);
     _reported = routeInformation.uri;
     _value = routeInformation;
   }

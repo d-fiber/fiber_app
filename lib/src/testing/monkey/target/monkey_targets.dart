@@ -57,25 +57,14 @@ final class MonkeyTargets {
     required MonkeyWeights weights,
     required MonkeyTargetFilter filter,
   }) {
-    List<Element> allowed(Finder finder) =>
-        finder.hitTestable().evaluate().where(filter.allows).toList();
+    List<Element> allowed(Finder finder) => finder.hitTestable().evaluate().where(filter.allows).toList();
     return MonkeyTargets._(
-      tappable: weights.tap > 0 || weights.longPress > 0
-          ? allowed(find.byType(RawGestureDetector))
-          : const [],
-      scrollable: weights.scroll > 0
-          ? allowed(find.byType(Scrollable))
-          : const [],
+      tappable: weights.tap > 0 || weights.longPress > 0 ? allowed(find.byType(RawGestureDetector)) : const [],
+      scrollable: weights.scroll > 0 ? allowed(find.byType(Scrollable)) : const [],
       editable: weights.enterText > 0
-          ? allowed(
-              find.byWidgetPredicate(
-                (widget) => widget is EditableText && !widget.readOnly,
-              ),
-            )
+          ? allowed(find.byWidgetPredicate((widget) => widget is EditableText && !widget.readOnly))
           : const [],
-      navigators: weights.back > 0
-          ? tester.stateList<NavigatorState>(find.byType(Navigator)).toList()
-          : const [],
+      navigators: weights.back > 0 ? tester.stateList<NavigatorState>(find.byType(Navigator)).toList() : const [],
     );
   }
 

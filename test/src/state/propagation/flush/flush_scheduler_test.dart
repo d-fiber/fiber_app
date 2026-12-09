@@ -57,14 +57,11 @@ final class _M extends ProviderNotifier<_S> {
   }
 }
 
-Widget _wrap(Widget child) =>
-    Directionality(textDirection: TextDirection.ltr, child: child);
+Widget _wrap(Widget child) => Directionality(textDirection: TextDirection.ltr, child: child);
 
 void main() {
   group('re-entrant select', () {
-    testWidgets('a select that notifies does not loop synchronously', (
-      tester,
-    ) async {
+    testWidgets('a select that notifies does not loop synchronously', (tester) async {
       // Arrange
       final n = _N();
       var calls = 0;
@@ -126,10 +123,7 @@ void main() {
         // Assert
         expect(find.text('1'), findsOneWidget);
         expect(calls, lessThan(20));
-        expect(
-          logs.where((l) => l.contains('was called while its')),
-          hasLength(lessThanOrEqualTo(1)),
-        );
+        expect(logs.where((l) => l.contains('was called while its')), hasLength(lessThanOrEqualTo(1)));
         stopTheEndlessFrames();
         await tester.pumpAndSettle();
       } finally {
@@ -137,9 +131,7 @@ void main() {
       }
     });
 
-    testWidgets('a listener of A notifying B is flushed in the same frame', (
-      tester,
-    ) async {
+    testWidgets('a listener of A notifying B is flushed in the same frame', (tester) async {
       // Arrange
       final a = _N();
       final b = _M();
@@ -151,14 +143,8 @@ void main() {
             create2: () => b,
             builder: (context, provider1, provider2) => Column(
               children: [
-                ProviderBuilder<_N>(
-                  select: (p) => p.state.v,
-                  builder: (p) => Text('a${p.state.v}'),
-                ),
-                ProviderBuilder<_M>(
-                  select: (p) => p.state.v,
-                  builder: (p) => Text('b${p.state.v}'),
-                ),
+                ProviderBuilder<_N>(select: (p) => p.state.v, builder: (p) => Text('a${p.state.v}')),
+                ProviderBuilder<_M>(select: (p) => p.state.v, builder: (p) => Text('b${p.state.v}')),
               ],
             ),
           ),

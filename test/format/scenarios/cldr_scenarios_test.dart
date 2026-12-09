@@ -82,10 +82,7 @@ void main() {
     for (final MapEntry(key: locale, value: data) in cldrLocales.entries) {
       for (final style in FormatStyle.values) {
         final joined = data.unitLists.of(style).join(['A', 'B', 'C', 'D']);
-        if (!joined.contains('A') ||
-            !joined.contains('B') ||
-            !joined.contains('C') ||
-            !joined.contains('D')) {
+        if (!joined.contains('A') || !joined.contains('B') || !joined.contains('C') || !joined.contains('D')) {
           broken.add('$locale $style: $joined');
         }
       }

@@ -97,42 +97,24 @@ final class _NodeAppearance {
     required this.tooltip,
   });
 
-  factory _NodeAppearance.of({
-    required GraphNode node,
-    required ThemeData theme,
-  }) => switch (node) {
-    NotifierNode(:final notifier) => _NodeAppearance.notifier(
-      notifier: notifier,
-      theme: theme,
-    ),
-    BuilderNode(:final consumer) => _NodeAppearance.builder(
-      consumer: consumer,
-      theme: theme,
-    ),
+  factory _NodeAppearance.of({required GraphNode node, required ThemeData theme}) => switch (node) {
+    NotifierNode(:final notifier) => _NodeAppearance.notifier(notifier: notifier, theme: theme),
+    BuilderNode(:final consumer) => _NodeAppearance.builder(consumer: consumer, theme: theme),
   };
 
-  factory _NodeAppearance.notifier({
-    required NotifierInfo notifier,
-    required ThemeData theme,
-  }) => _NodeAppearance(
-    borderColor: notifier.uselessNotifies > 0
-        ? uselessColor
-        : theme.colorScheme.primary,
+  factory _NodeAppearance.notifier({required NotifierInfo notifier, required ThemeData theme}) => _NodeAppearance(
+    borderColor: notifier.uselessNotifies > 0 ? uselessColor : theme.colorScheme.primary,
     cornerRadius: 22,
     subtitle:
         '${notifier.notifies} notifies, '
         '${notifier.uselessNotifies} useless',
     tooltip: [
       notifier.label,
-      for (final site in notifier.uselessSites)
-        'useless ×${site.count} ${site.origin}',
+      for (final site in notifier.uselessSites) 'useless ×${site.count} ${site.origin}',
     ].join('\n'),
   );
 
-  factory _NodeAppearance.builder({
-    required ConsumerInfo consumer,
-    required ThemeData theme,
-  }) {
+  factory _NodeAppearance.builder({required ConsumerInfo consumer, required ThemeData theme}) {
     final lastRebuild = consumer.lastRebuild;
     return _NodeAppearance(
       borderColor: lastRebuild?.reason.color ?? theme.dividerColor,

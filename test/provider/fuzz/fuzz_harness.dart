@@ -148,10 +148,7 @@ final class Runner {
           'mounted ${slot.mounted})';
       if (!slot.present) {
         if (w != absent || r != absent) {
-          throw FuzzFailure(
-            category: 'not-removed',
-            message: '$where: watch "$w", reference "$r", expected nothing',
-          );
+          throw FuzzFailure(category: 'not-removed', message: '$where: watch "$w", reference "$r", expected nothing');
         }
         continue;
       }
@@ -182,8 +179,7 @@ final class Runner {
           if (opacity != fromReference) {
             throw FuzzFailure(
               category: 'opacity!=reference ${spec.name}',
-              message:
-                  '$where: opacity $opacity, reference "$r" gives $fromReference',
+              message: '$where: opacity $opacity, reference "$r" gives $fromReference',
             );
           }
         }
@@ -192,8 +188,7 @@ final class Runner {
           if (paintedValue != r) {
             throw FuzzFailure(
               category: 'paint!=reference ${spec.name}',
-              message:
-                  '$where: painted "$paintedValue", reference renders "$r"',
+              message: '$where: painted "$paintedValue", reference renders "$r"',
             );
           }
         }
@@ -207,10 +202,7 @@ final class Runner {
           expected = absent;
         }
         if (w != expected) {
-          throw FuzzFailure(
-            category: 'stale ${spec.name}',
-            message: '$where: renders "$w", state gives "$expected"',
-          );
+          throw FuzzFailure(category: 'stale ${spec.name}', message: '$where: renders "$w", state gives "$expected"');
         }
         if (paintedValue != null && paintedValue != expected) {
           throw FuzzFailure(
@@ -218,9 +210,7 @@ final class Runner {
             message: '$where: painted "$paintedValue", state gives "$expected"',
           );
         }
-        final expectedOpacity = expected == absent
-            ? null
-            : opacityFor(expected);
+        final expectedOpacity = expected == absent ? null : opacityFor(expected);
         if (opacity != expectedOpacity) {
           throw FuzzFailure(
             category: 'stale opacity ${spec.name}',
@@ -235,8 +225,7 @@ final class Runner {
         ..silentSinceSettle = world.mutatedSilently.isNotEmpty;
       final all = {...world.ns.nonNulls, ...world.retired};
       for (final n in all) {
-        final expected =
-            (expectedListeners[n] ?? 0) + (dispatched.contains(n) ? 1 : 0);
+        final expected = (expectedListeners[n] ?? 0) + (dispatched.contains(n) ? 1 : 0);
         if (n.listenerCount != expected || n.listened != (expected > 0)) {
           throw FuzzFailure(
             category: 'listeners',
@@ -311,10 +300,7 @@ final class Runner {
       }
     }
     if (owned != null && !owned.disposed) {
-      throw FuzzFailure(
-        category: 'dispose',
-        message: 'Provider notifier not disposed',
-      );
+      throw FuzzFailure(category: 'dispose', message: 'Provider notifier not disposed');
     }
     owned?.notify();
   }
@@ -343,20 +329,11 @@ Future<String?> runSeed({
   int maxOps = 100,
   bool precision = false,
 }) async {
-  final ops = generateOps(
-    seed: seed,
-    minOps: minOps,
-    maxOps: maxOps,
-    precision: precision,
-  );
+  final ops = generateOps(seed: seed, minOps: minOps, maxOps: maxOps, precision: precision);
   stats.sequences++;
   final failure = await Runner(tester: tester, stats: stats).run(ops);
   if (failure == null) return null;
-  final shrunk = await shrink(
-    tester: tester,
-    ops: ops,
-    category: failure.category,
-  );
+  final shrunk = await shrink(tester: tester, ops: ops, category: failure.category);
   final last = await Runner(tester: tester, stats: Stats()).run(shrunk);
   return 'FUZZ FAILURE seed=$seed (${ops.length} ops): $failure\n'
       'Shrunk to ${shrunk.length} ops (${last ?? 'no longer fails?'}):\n'
@@ -367,11 +344,7 @@ Future<String?> runSeed({
 
 /// Greedy delta debugging: removes chunks of ops while the run still fails
 /// with the same category.
-Future<List<Op>> shrink({
-  required WidgetTester tester,
-  required List<Op> ops,
-  required String category,
-}) async {
+Future<List<Op>> shrink({required WidgetTester tester, required List<Op> ops, required String category}) async {
   var current = ops;
   Future<bool> fails(List<Op> candidate) async {
     final f = await Runner(tester: tester, stats: Stats()).run(candidate);
@@ -382,10 +355,7 @@ Future<List<Op>> shrink({
   while (chunk >= 1) {
     var removed = false;
     for (var start = 0; start + chunk <= current.length;) {
-      final candidate = [
-        ...current.sublist(0, start),
-        ...current.sublist(start + chunk),
-      ];
+      final candidate = [...current.sublist(0, start), ...current.sublist(start + chunk)];
       if (await fails(candidate)) {
         current = candidate;
         removed = true;

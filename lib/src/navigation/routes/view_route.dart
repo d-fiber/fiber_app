@@ -56,13 +56,8 @@ final class ViewRoute {
 
   /// The screen [view] built by [build], opened by [path]
   /// (`/store/:storeId`).
-  ViewRoute({
-    required String path,
-    required this.view,
-    required this.build,
-    this.transition,
-    this.gesturePop = true,
-  }) : pattern = RoutePattern(path);
+  ViewRoute({required String path, required this.view, required this.build, this.transition, this.gesturePop = true})
+    : pattern = RoutePattern(path);
 
   @override
   String toString() => 'ViewRoute(${pattern.path})';

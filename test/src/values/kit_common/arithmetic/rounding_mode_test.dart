@@ -60,38 +60,27 @@ void main() {
   });
 
   for (final expectation in _expectations) {
-    test(
-      '${expectation.mode.name} divides positive and negative whole numbers',
-      () {
-        // Arrange
-        final mode = expectation.mode;
-        final numerators = [25, 35, 24, 26, -25, -35, -24, -26];
+    test('${expectation.mode.name} divides positive and negative whole numbers', () {
+      // Arrange
+      final mode = expectation.mode;
+      final numerators = [25, 35, 24, 26, -25, -35, -24, -26];
 
-        // Act
-        final results = [
-          for (final numerator in numerators)
-            mode
-                .divide(
-                  numerator: BigInt.from(numerator),
-                  denominator: BigInt.from(10),
-                )
-                .toInt(),
-        ];
+      // Act
+      final results = [
+        for (final numerator in numerators)
+          mode.divide(numerator: BigInt.from(numerator), denominator: BigInt.from(10)).toInt(),
+      ];
 
-        // Assert
-        expect(results, expectation.results);
-      },
-    );
+      // Assert
+      expect(results, expectation.results);
+    });
   }
   test('divide by a negative denominator flips both signs first', () {
     // Arrange
     const mode = RoundingMode.floor;
 
     // Act
-    final quotient = mode.divide(
-      numerator: BigInt.from(5),
-      denominator: BigInt.from(-2),
-    );
+    final quotient = mode.divide(numerator: BigInt.from(5), denominator: BigInt.from(-2));
 
     // Assert
     expect(quotient, BigInt.from(-3));
@@ -103,8 +92,7 @@ void main() {
 
     // Act
     final quotients = {
-      for (final mode in RoundingMode.values)
-        mode.divide(numerator: numerator, denominator: BigInt.from(4)),
+      for (final mode in RoundingMode.values) mode.divide(numerator: numerator, denominator: BigInt.from(4)),
     };
 
     // Assert

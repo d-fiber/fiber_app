@@ -488,16 +488,13 @@ enum Currency {
 
   /// The currency of [region], an ISO 3166 code such as `FR` or `br`, `null` for a region
   /// with no currency of its own.
-  static Currency? ofRegion(String region) =>
-      _regionCurrencies[region.toUpperCase()];
+  static Currency? ofRegion(String region) => _regionCurrencies[region.toUpperCase()];
 
   /// The currency of the ISO 4217 [code], in any case, `null` when no region uses it today.
   static Currency? ofCode(String code) => _byCode[code.toUpperCase()];
 
   /// Every currency by its ISO 4217 code.
-  static final Map<String, Currency> _byCode = {
-    for (final currency in values) currency.code: currency,
-  };
+  static final Map<String, Currency> _byCode = {for (final currency in values) currency.code: currency};
 
   /// The currency of the user: the one of the region of the device, such as
   /// the Swiss franc in Switzerland, else the one of the country of the
@@ -515,9 +512,7 @@ enum Currency {
   /// the language of the app, and the `runApp` of fiber_app to the locale of
   /// the device until then. Without either, it reads the locale of the
   /// system.
-  static Currency get current =>
-      ofRegion(CurrencyLocale.region() ?? '') ??
-      _ofTag(CurrencyLocale.language());
+  static Currency get current => ofRegion(CurrencyLocale.region() ?? '') ?? _ofTag(CurrencyLocale.language());
 
   /// The currency of the country of [language], whatever the device says:
   /// the euro for `fr`, the Swiss franc for `fr-CH`, the dollar for `en`.
@@ -545,20 +540,14 @@ enum Currency {
   /// Currency.useLocale(region: () => 'CH', language: () => 'fr');
   /// Currency.current; // Currency.chf
   /// ```
-  static void useLocale({
-    required String? Function() region,
-    required String Function() language,
-  }) {
+  static void useLocale({required String? Function() region, required String Function() language}) {
     CurrencyLocale.region = region;
     CurrencyLocale.language = language;
   }
 
   /// The currency of the country of [tag], else the euro.
   static Currency _ofTag(String tag) =>
-      ofRegion(
-        CurrencyLocale.regionOf(tag: tag, likely: _languageRegions) ?? '',
-      ) ??
-      eur;
+      ofRegion(CurrencyLocale.regionOf(tag: tag, likely: _languageRegions) ?? '') ?? eur;
 }
 
 const Map<String, Currency> _regionCurrencies = {

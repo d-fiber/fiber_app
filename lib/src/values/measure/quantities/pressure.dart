@@ -58,8 +58,7 @@ final class Pressure extends Quantity<Pressure, PressureUnit> {
   /// [value] of [unit]: `Pressure.of(value: 3, unit: PressureUnit.hectopascal)`.
   ///
   /// Throws a [NonFiniteMeasureError] when [value] is `NaN` or infinite.
-  Pressure.of({required num value, required PressureUnit unit})
-    : super(value: finiteValue(value), unit: unit);
+  Pressure.of({required num value, required PressureUnit unit}) : super(value: finiteValue(value), unit: unit);
 
   /// [value] pascals.
   Pressure.pascals(num value) : this.of(value: value, unit: .pascal);
@@ -77,13 +76,11 @@ final class Pressure extends Quantity<Pressure, PressureUnit> {
   Pressure.atmospheres(num value) : this.of(value: value, unit: .atmosphere);
 
   /// [value] pounds per square inch.
-  Pressure.poundsPerSquareInch(num value)
-    : this.of(value: value, unit: .poundPerSquareInch);
+  Pressure.poundsPerSquareInch(num value) : this.of(value: value, unit: .poundPerSquareInch);
 
   /// The sum of [pressures], in the unit of the first one, or [zero] when there
   /// is none.
-  factory Pressure.sum(Iterable<Pressure> pressures) =>
-      sumOf(measures: pressures, zero: zero);
+  factory Pressure.sum(Iterable<Pressure> pressures) => sumOf(measures: pressures, zero: zero);
 
   /// The measure written [text], a number followed by a unit, such as
   /// `2.2 bar`.
@@ -119,6 +116,5 @@ final class Pressure extends Quantity<Pressure, PressureUnit> {
   double get poundsPerSquareInch => inUnit(.poundPerSquareInch);
 
   @override
-  Pressure create({required double value, required PressureUnit unit}) =>
-      Pressure._(value: value, unit: unit);
+  Pressure create({required double value, required PressureUnit unit}) => Pressure._(value: value, unit: unit);
 }

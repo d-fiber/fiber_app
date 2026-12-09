@@ -47,10 +47,7 @@ import 'dart:io';
 import 'package:fiber_app/fiber_app.dart';
 // ignore: implementation_imports
 import 'package:fiber_app/src/state/debug/provider_debug.dart'
-    show
-        debugExplainRebuildsExtension,
-        debugProviderPostEvent,
-        debugRebuildOverlayExtension;
+    show debugExplainRebuildsExtension, debugProviderPostEvent, debugRebuildOverlayExtension;
 import 'package:fiber_provider_devtools/src/model/events/provider_event.dart';
 import 'package:fiber_provider_devtools/src/model/events/rebuild_time_source.dart';
 import 'package:fiber_provider_devtools/src/model/overlay/overlay_badge_kind.dart';
@@ -150,21 +147,15 @@ Widget _app({required CartVM cart, required CounterVM counter}) {
   );
 }
 
-Map<String, Object?> _json(Object? value) =>
-    decodeExtensionResult(jsonEncode(value));
+Map<String, Object?> _json(Object? value) => decodeExtensionResult(jsonEncode(value));
 
 /// The file of the `package:` [uri], found in the package config of this
 /// package, as the VM of the app finds it.
 File _resolvePackageUri(Uri uri) {
   final config = File('.dart_tool/package_config.json');
-  final packages =
-      (jsonDecode(config.readAsStringSync())
-              as Map<String, Object?>)['packages']
-          as List<Object?>;
+  final packages = (jsonDecode(config.readAsStringSync()) as Map<String, Object?>)['packages'] as List<Object?>;
   final name = uri.pathSegments.first;
-  final package = packages.cast<Map<String, Object?>>().singleWhere(
-    (entry) => entry['name'] == name,
-  );
+  final package = packages.cast<Map<String, Object?>>().singleWhere((entry) => entry['name'] == name);
   final root = config.absolute.uri.resolve('${package['rootUri']}/');
   final lib = root.resolve('${package['packageUri']}');
   return File.fromUri(lib.resolve(uri.pathSegments.skip(1).join('/')));
@@ -184,8 +175,7 @@ void _writeSessionIfAsked({
       'stats': stats,
       'overlay': overlay,
       'events': [
-        for (final e in events)
-          {'kind': e.kind, 'offsetMs': e.offset.inMilliseconds, 'data': e.data},
+        for (final e in events) {'kind': e.kind, 'offsetMs': e.offset.inMilliseconds, 'data': e.data},
       ],
     }),
   );
@@ -201,8 +191,7 @@ void main() {
     ProviderDebug.reset();
     ProviderDebug.enable();
     final previous = debugProviderPostEvent;
-    debugProviderPostEvent = (kind, data) =>
-        events.add(RecordedEvent(kind: kind, data: _json(data), offset: clock));
+    debugProviderPostEvent = (kind, data) => events.add(RecordedEvent(kind: kind, data: _json(data), offset: clock));
     addTearDown(() {
       debugProviderPostEvent = previous;
       ProviderDebug.showRebuildOverlay = false;
@@ -230,24 +219,12 @@ void main() {
     // Assert
     expect(ProviderExtension.stats.method, ProviderDebug.statsExtension);
     expect(ProviderExtension.reset.method, ProviderDebug.resetExtension);
-    expect(
-      ProviderExtension.setEnabled.method,
-      ProviderDebug.setEnabledExtension,
-    );
+    expect(ProviderExtension.setEnabled.method, ProviderDebug.setEnabledExtension);
     expect(ProviderExtension.overlay.method, ProviderDebug.overlayExtension);
-    expect(
-      ProviderExtension.explainRebuilds.method,
-      ProviderDebug.explainRebuildsExtension,
-    );
-    expect(
-      ProviderExtension.warnOnUselessNotify.method,
-      ProviderDebug.warnOnUselessNotifyExtension,
-    );
+    expect(ProviderExtension.explainRebuilds.method, ProviderDebug.explainRebuildsExtension);
+    expect(ProviderExtension.warnOnUselessNotify.method, ProviderDebug.warnOnUselessNotifyExtension);
     expect(ProviderEventKind.rebuild.wireName, ProviderDebug.rebuildEvent);
-    expect(
-      ProviderEventKind.uselessNotify.wireName,
-      ProviderDebug.uselessNotifyEvent,
-    );
+    expect(ProviderEventKind.uselessNotify.wireName, ProviderDebug.uselessNotifyEvent);
   });
 
   test('the debug library is the one that declares ProviderDebug', () {
@@ -291,22 +268,14 @@ void main() {
 
     // Assert
     expect(stats.isTracking, isTrue);
-    expect(stats.consumers.map((c) => c.label), [
-      'cart',
-      'title',
-      'everything',
-      'fresh',
-      'tens',
-    ]);
+    expect(stats.consumers.map((c) => c.label), ['cart', 'title', 'everything', 'fresh', 'tens']);
     final cartStats = stats.consumers.firstWhere((c) => c.label == 'cart');
     expect(cartStats.hasSelect, isTrue);
     expect(cartStats.builds, 3);
     expect(cartStats.rebuildReasons, {'firstBuild': 1, 'selectChanged': 2});
     expect(cartStats.lastRebuild?.reason, RebuildReasonKind.selectChanged);
     expect(cartStats.lastRebuild?.changes, ['select[1] true → false']);
-    final everything = stats.consumers.firstWhere(
-      (c) => c.label == 'everything',
-    );
+    final everything = stats.consumers.firstWhere((c) => c.label == 'everything');
     expect(everything.hasSelect, isFalse);
     expect(everything.rebuildReasons['noSelect'], 3);
     final fresh = stats.consumers.firstWhere((c) => c.label == 'fresh');
@@ -317,15 +286,10 @@ void main() {
     expect(tens.filterRate, closeTo(11 / 12, 1e-9));
     expect(tens.efficacy, Efficacy.good);
     expect(stats.hints, contains(startsWith('fresh: ')));
-    final counterStats = stats.notifiers.firstWhere(
-      (n) => n.type == 'CounterVM',
-    );
+    final counterStats = stats.notifiers.firstWhere((n) => n.type == 'CounterVM');
     expect(counterStats.notifies, 12);
     expect(counterStats.uselessNotifies, 11);
-    expect(
-      counterStats.uselessSites.single.origin,
-      startsWith('CounterVM.increment'),
-    );
+    expect(counterStats.uselessSites.single.origin, startsWith('CounterVM.increment'));
     expect(counterStats.uselessSites.single.count, 11);
     expect(tens.notifierId, counterStats.id);
     expect(stats.consumersOf(counterStats.id).map((c) => c.label), ['tens']);
@@ -333,13 +297,8 @@ void main() {
     expect(parsed, everyElement(isNotNull));
     final rebuilds = parsed.whereType<RebuildEvent>().toList();
     final useless = parsed.whereType<UselessNotifyEvent>().toList();
-    expect(
-      rebuilds.where((e) => e.reason == RebuildReasonKind.firstBuild),
-      hasLength(5),
-    );
-    final toggle = rebuilds.firstWhere(
-      (e) => e.label == 'cart' && e.reason == RebuildReasonKind.selectChanged,
-    );
+    expect(rebuilds.where((e) => e.reason == RebuildReasonKind.firstBuild), hasLength(5));
+    final toggle = rebuilds.firstWhere((e) => e.label == 'cart' && e.reason == RebuildReasonKind.selectChanged);
     expect(toggle.changes, ['select[1] false → true']);
     expect(toggle.origin, startsWith('CartVM.toggle'));
     expect(toggle.message, contains('after CartVM.toggle'));
@@ -350,16 +309,10 @@ void main() {
       stats.notifier(cartStats.notifierId)?.id,
       reason: 'the runtime sends notifierId in the event',
     );
-    expect(
-      toggle.timeSource,
-      RebuildTimeSource.build,
-      reason: 'the runtime sends the build timestamp in the event',
-    );
+    expect(toggle.timeSource, RebuildTimeSource.build, reason: 'the runtime sends the build timestamp in the event');
     final tensEvent = rebuilds.lastWhere((e) => e.label == 'tens');
     expect(tensEvent.notifierId, counterStats.id);
-    final raw = events.firstWhere(
-      (e) => e.kind == ProviderEventKind.rebuild.wireName,
-    );
+    final raw = events.firstWhere((e) => e.kind == ProviderEventKind.rebuild.wireName);
     expect(raw.data['timestamp'], isA<int>());
     expect(raw.data['notifierId'], isA<int>());
     expect(
@@ -380,10 +333,7 @@ void main() {
     expect(useless.last.notifierType, 'CounterVM');
     expect(useless.last.count, 11);
     expect(useless.last.origin, startsWith('CounterVM.increment'));
-    expect(
-      rebuilds.map((e) => e.reason),
-      everyElement(isNot(RebuildReasonKind.unknown)),
-    );
+    expect(rebuilds.map((e) => e.reason), everyElement(isNot(RebuildReasonKind.unknown)));
 
     expect(overlay.isShown, isTrue);
     final badge = overlay.entries.firstWhere((e) => e.label == 'cart');
@@ -401,21 +351,14 @@ void main() {
     expect(explainOn['tracking'], isTrue);
 
     // Act
-    final explainOff = _json(
-      debugExplainRebuildsExtension({'enabled': 'false'}),
-    );
+    final explainOff = _json(debugExplainRebuildsExtension({'enabled': 'false'}));
 
     // Assert
     expect(explainOff['enabled'], isFalse);
 
     // Act
     final file = File('assets/recorded/session.json');
-    _writeSessionIfAsked(
-      file: file,
-      stats: statsJson,
-      overlay: overlayJson,
-      events: events,
-    );
+    _writeSessionIfAsked(file: file, stats: statsJson, overlay: overlayJson, events: events);
     final session = RecordedSession.decode(file.readAsStringSync());
 
     // Assert

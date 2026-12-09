@@ -53,9 +53,7 @@ import 'package:path/path.dart' as p;
 /// S.tasks;`, stays where it is: moving it would break that code.
 final class CommonStringsCommand extends CsvCommand {
   /// The command, named [name] in its usage line.
-  const CommonStringsCommand([
-    super.name = const CommandName('fiber_app:strings_common'),
-  ]);
+  const CommonStringsCommand([super.name = const CommandName('fiber_app:strings_common')]);
 
   @override
   List<StringOption> get acceptedOptions => const <StringOption>[
@@ -79,9 +77,7 @@ final class CommonStringsCommand extends CsvCommand {
     final wholeGroups = {for (final source in chains) ...source.wholeGroups};
     final repeated = <RepeatedString>[];
     for (final string in RepeatedString.allIn(csv.table)) {
-      final whole = string.moved.where(
-        (key) => wholeGroups.contains(key.group),
-      );
+      final whole = string.moved.where((key) => wholeGroups.contains(key.group));
       if (whole.isEmpty) {
         repeated.add(string);
       } else {
@@ -132,18 +128,14 @@ final class CommonStringsCommand extends CsvCommand {
 
   /// The text of every Dart file of `lib/` and `test/`, by path, the
   /// generated file of the strings left out.
-  static Future<Map<String, String>> _dartFiles({
-    required String generated,
-  }) async {
+  static Future<Map<String, String>> _dartFiles({required String generated}) async {
     final skipped = p.normalize(generated);
     final files = <String, String>{};
     for (final folder in const <String>['lib', 'test']) {
       final directory = Directory(folder);
       if (!directory.existsSync()) continue;
       await for (final entity in directory.list(recursive: true)) {
-        if (entity is File &&
-            entity.path.endsWith('.dart') &&
-            p.normalize(entity.path) != skipped) {
+        if (entity is File && entity.path.endsWith('.dart') && p.normalize(entity.path) != skipped) {
           files[entity.path] = await entity.readAsString();
         }
       }

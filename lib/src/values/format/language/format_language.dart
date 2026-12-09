@@ -115,9 +115,7 @@ final class FormatLanguage {
   /// [tag], or the closest language numbers can be written in, else `en`.
   String get numberLocale {
     final locale = _locale;
-    return _numberLocales[locale.name] ??= locale.resolve(
-      NumberFormat.localeExists,
-    );
+    return _numberLocales[locale.name] ??= locale.resolve(NumberFormat.localeExists);
   }
 
   /// The phrases of [tag]: relative times, unit words and unit lists.
@@ -137,11 +135,10 @@ final class FormatLanguage {
   @internal
   NumberFormat decimalFormatWith(int digits) {
     final locale = numberLocale;
-    return _digitFormats['$locale $digits'] ??=
-        NumberFormat.decimalPatternDigits(
-          locale: locale,
-          decimalDigits: digits,
-        );
+    return _digitFormats['$locale $digits'] ??= NumberFormat.decimalPatternDigits(
+      locale: locale,
+      decimalDigits: digits,
+    );
   }
 
   /// [tag], or the closest language dates can be written in, else `en`.
@@ -151,9 +148,7 @@ final class FormatLanguage {
   String get dateLocale {
     _loadDateData();
     final locale = _locale;
-    return _dateLocales[locale.name] ??= locale.resolve(
-      DateFormat.localeExists,
-    );
+    return _dateLocales[locale.name] ??= locale.resolve(DateFormat.localeExists);
   }
 
   /// Loads the date data of intl for every language, once.
@@ -167,11 +162,7 @@ final class FormatLanguage {
     final symbols = dateTimeSymbolMap();
     final patterns = dateTimePatternMap();
     for (final locale in symbols.keys) {
-      initializeDateFormattingCustom(
-        locale: locale,
-        symbols: symbols[locale],
-        patterns: patterns[locale],
-      );
+      initializeDateFormattingCustom(locale: locale, symbols: symbols[locale], patterns: patterns[locale]);
     }
     _isDateDataLoaded = true;
   }

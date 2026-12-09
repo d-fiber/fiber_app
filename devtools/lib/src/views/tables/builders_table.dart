@@ -70,9 +70,7 @@ final class BuildersTable extends StatelessWidget {
           DataRow(
             cells: [
               DataCell(_BuilderName(consumer)),
-              DataCell(
-                Text(stats.notifier(consumer.notifierId)?.label ?? noValue),
-              ),
+              DataCell(Text(stats.notifier(consumer.notifierId)?.label ?? noValue)),
               DataCell(Text('${consumer.builds}')),
               DataCell(Text('${consumer.skippedNotifies}')),
               DataCell(Text('${consumer.selectEvaluations}')),
@@ -101,9 +99,7 @@ final class _BuilderName extends StatelessWidget {
       child: Text(
         '${consumer.label}${consumer.hasSelect ? '' : ' (no select)'}'
         '${consumer.isMounted ? '' : ' (disposed)'}',
-        style: TextStyle(
-          decoration: consumer.isMounted ? null : TextDecoration.lineThrough,
-        ),
+        style: TextStyle(decoration: consumer.isMounted ? null : TextDecoration.lineThrough),
       ),
     );
   }

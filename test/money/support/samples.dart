@@ -50,9 +50,7 @@ final class Samples {
 
   /// 0.10 plus 0.20, which is exactly 0.30, unlike with a `double`.
   List<String> exactSum() {
-    final sum =
-        Money.parse(text: '0.10', currency: .eur) +
-        Money.parse(text: '0.20', currency: .eur);
+    final sum = Money.parse(text: '0.10', currency: .eur) + Money.parse(text: '0.20', currency: .eur);
     return ['$sum', '${sum == Money.parse(text: '0.30', currency: .eur)}'];
   }
 

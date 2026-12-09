@@ -50,18 +50,10 @@ enum PowerUnit implements ScaledUnit {
   megawatt(factor: 1000000, symbol: 'MW', names: ['megawatt', 'megawatts']),
 
   /// A mechanical horsepower, about 745.7 watts.
-  horsepower(
-    factor: 550 * 0.3048 * 0.45359237 * 9.80665,
-    symbol: 'hp',
-    names: ['horsepower'],
-  ),
+  horsepower(factor: 550 * 0.3048 * 0.45359237 * 9.80665, symbol: 'hp', names: ['horsepower']),
 
   /// A metric horsepower, exactly 735.49875 watts.
-  metricHorsepower(
-    factor: 75 * 9.80665,
-    symbol: 'PS',
-    names: ['CV', 'metric horsepower'],
-  );
+  metricHorsepower(factor: 75 * 9.80665, symbol: 'PS', names: ['CV', 'metric horsepower']);
 
   @override
   final double factor;
@@ -71,9 +63,5 @@ enum PowerUnit implements ScaledUnit {
   final List<String> names;
 
   /// A unit of [factor] watts, written [symbol] and read by [names].
-  const PowerUnit({
-    required this.factor,
-    required this.symbol,
-    required this.names,
-  });
+  const PowerUnit({required this.factor, required this.symbol, required this.names});
 }

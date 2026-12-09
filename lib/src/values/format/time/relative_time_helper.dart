@@ -103,79 +103,37 @@ final class RelativeTimeHelper {
   /// Format.relative.from(time: DateTime(2026, 11, 26, 9), now: now); // hier
   /// Format.relative.from(time: DateTime(2026, 12, 4), now: now);     // la semaine prochaine
   /// ```
-  String from({
-    required DateTime time,
-    DateTime? now,
-    FormatStyle style = .long,
-    RelativeNumeric numeric = .auto,
-  }) {
+  String from({required DateTime time, DateTime? now, FormatStyle style = .long, RelativeNumeric numeric = .auto}) {
     final reference = now ?? DateTime.now();
     final moment = reference.isUtc ? time.toUtc() : time.toLocal();
     final distance = moment.difference(reference);
     if (distance.inSeconds.abs() < Duration.secondsPerMinute) {
       final seconds = numeric == .auto ? 0 : distance.inSeconds;
-      return format(
-        value: seconds,
-        unit: .second,
-        style: style,
-        numeric: numeric,
-      );
+      return format(value: seconds, unit: .second, style: style, numeric: numeric);
     }
     if (distance.inMinutes.abs() < Duration.minutesPerHour) {
-      return format(
-        value: distance.inMinutes,
-        unit: .minute,
-        style: style,
-        numeric: numeric,
-      );
+      return format(value: distance.inMinutes, unit: .minute, style: style, numeric: numeric);
     }
     final days = _calendarDays(from: reference, to: moment);
     if (days == 0) {
-      return format(
-        value: distance.inHours,
-        unit: .hour,
-        style: style,
-        numeric: numeric,
-      );
+      return format(value: distance.inHours, unit: .hour, style: style, numeric: numeric);
     }
     if (days.abs() < DateTime.daysPerWeek) {
       return format(value: days, unit: .day, style: style, numeric: numeric);
     }
-    final months =
-        (moment.year - reference.year) * DateTime.monthsPerYear +
-        moment.month -
-        reference.month;
+    final months = (moment.year - reference.year) * DateTime.monthsPerYear + moment.month - reference.month;
     if (days.abs() < _daysInFourWeeks || months == 0) {
-      return format(
-        value: days ~/ DateTime.daysPerWeek,
-        unit: .week,
-        style: style,
-        numeric: numeric,
-      );
+      return format(value: days ~/ DateTime.daysPerWeek, unit: .week, style: style, numeric: numeric);
     }
     if (months.abs() < DateTime.monthsPerYear) {
-      return format(
-        value: months,
-        unit: .month,
-        style: style,
-        numeric: numeric,
-      );
+      return format(value: months, unit: .month, style: style, numeric: numeric);
     }
-    return format(
-      value: moment.year - reference.year,
-      unit: .year,
-      style: style,
-      numeric: numeric,
-    );
+    return format(value: moment.year - reference.year, unit: .year, style: style, numeric: numeric);
   }
 
   /// The calendar days from the day of [from] to the day of [to], negative
   /// when [to] comes first, counted in UTC so that a change of daylight
   /// saving time does not shorten a day.
   static int _calendarDays({required DateTime from, required DateTime to}) =>
-      DateTime.utc(
-        to.year,
-        to.month,
-        to.day,
-      ).difference(DateTime.utc(from.year, from.month, from.day)).inDays;
+      DateTime.utc(to.year, to.month, to.day).difference(DateTime.utc(from.year, from.month, from.day)).inDays;
 }

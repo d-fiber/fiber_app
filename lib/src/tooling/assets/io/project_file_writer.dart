@@ -35,19 +35,12 @@ import 'package:path/path.dart' as p;
 /// Writes [text] to [path] in the app at [project], creating its folders.
 ///
 /// Throws a [WriteFailure] when the file or its folder is read-only.
-Future<void> writeProjectFile({
-  required String project,
-  required String path,
-  required String text,
-}) async {
+Future<void> writeProjectFile({required String project, required String path, required String text}) async {
   final file = File(p.join(project, path));
   try {
     await file.parent.create(recursive: true);
     await file.writeAsString(text);
   } on FileSystemException catch (error) {
-    throw WriteFailure(
-      path: path,
-      reason: error.osError?.message ?? error.message,
-    );
+    throw WriteFailure(path: path, reason: error.osError?.message ?? error.message);
   }
 }

@@ -59,8 +59,7 @@ import 'package:meta/meta.dart';
 /// leg.ratio(Length.meters(250));                            // 7.0
 /// ```
 @immutable
-abstract base class Quantity<Q extends Quantity<Q, U>, U extends ScaledUnit>
-    implements Comparable<Q> {
+abstract base class Quantity<Q extends Quantity<Q, U>, U extends ScaledUnit> implements Comparable<Q> {
   /// The number of [unit]s the measure holds, exactly as it was given or
   /// computed.
   final double value;
@@ -95,8 +94,7 @@ abstract base class Quantity<Q extends Quantity<Q, U>, U extends ScaledUnit>
   /// is 1500.
   ///
   /// The measure's own unit gives [value] back exactly.
-  double inUnit(U unit) =>
-      identical(unit, this.unit) ? value : baseValue / unit.factor;
+  double inUnit(U unit) => identical(unit, this.unit) ? value : baseValue / unit.factor;
 
   /// The same measure expressed in [unit]: `Length.meters(1500)` becomes
   /// `1.5 km`.
@@ -193,11 +191,7 @@ abstract base class Quantity<Q extends Quantity<Q, U>, U extends ScaledUnit>
   /// ```
   Q roundTo({required Q step, RoundingMode rounding = .halfEven}) {
     final size = _stepSize(step);
-    final count = stepCount(
-      value: inUnit(step.unit),
-      step: size,
-      rounding: rounding,
-    );
+    final count = stepCount(value: inUnit(step.unit), step: size, rounding: rounding);
     return _ofSteps(count: count, step: step);
   }
 
@@ -214,21 +208,10 @@ abstract base class Quantity<Q extends Quantity<Q, U>, U extends ScaledUnit>
   /// Mass.kilograms(10).allocate(ratios: [2, 1, 1], step: Mass.grams(1)); // 5000 g, 2500 g, 2500 g
   /// Mass.kilograms(1).allocate(ratios: [1, 1, 1], step: Mass.grams(1));  // 334 g, 333 g, 333 g
   /// ```
-  List<Q> allocate({
-    required List<int> ratios,
-    required Q step,
-    RoundingMode rounding = .halfEven,
-  }) {
+  List<Q> allocate({required List<int> ratios, required Q step, RoundingMode rounding = .halfEven}) {
     final size = _stepSize(step);
-    final total = stepCount(
-      value: inUnit(step.unit),
-      step: size,
-      rounding: rounding,
-    );
-    return [
-      for (final count in sharesOf(total: total, ratios: ratios))
-        _ofSteps(count: count, step: step),
-    ];
+    final total = stepCount(value: inUnit(step.unit), step: size, rounding: rounding);
+    return [for (final count in sharesOf(total: total, ratios: ratios)) _ofSteps(count: count, step: step)];
   }
 
   /// This measure shared in [parts] equal shares of whole [step]s, which
@@ -239,11 +222,8 @@ abstract base class Quantity<Q extends Quantity<Q, U>, U extends ScaledUnit>
   /// ```dart
   /// Length.meters(10).split(parts: 3, step: Length.centimeters(1)); // 334 cm, 333 cm, 333 cm
   /// ```
-  List<Q> split({
-    required int parts,
-    required Q step,
-    RoundingMode rounding = .halfEven,
-  }) => allocate(ratios: equalRatios(parts), step: step, rounding: rounding);
+  List<Q> split({required int parts, required Q step, RoundingMode rounding = .halfEven}) =>
+      allocate(ratios: equalRatios(parts), step: step, rounding: rounding);
 
   /// A negative number when this measure is less than [other], zero when
   /// they hold the same amount, a positive number otherwise.

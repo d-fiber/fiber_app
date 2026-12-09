@@ -41,9 +41,7 @@ const GenAssetSvg _icon = GenAssetSvg('assets/icons/cart.svg');
 void main() {
   final bundle = FakeAssetBundle({_icon.path: utf8.encode(squareSvg)});
 
-  testWidgets('svg() draws the file with the options it is given', (
-    tester,
-  ) async {
+  testWidgets('svg() draws the file with the options it is given', (tester) async {
     // Arrange
     final widget = _icon.svg(
       width: 24,
@@ -66,17 +64,12 @@ void main() {
     expect(picture.width, 24);
     expect(picture.height, 12);
     expect(picture.fit, BoxFit.fill);
-    expect(
-      picture.colorFilter,
-      const ColorFilter.mode(Colors.indigo, BlendMode.srcIn),
-    );
+    expect(picture.colorFilter, const ColorFilter.mode(Colors.indigo, BlendMode.srcIn));
     expect(picture.semanticsLabel, 'Cart');
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('svg() keeps the colors of the file without a color', (
-    tester,
-  ) async {
+  testWidgets('svg() keeps the colors of the file without a color', (tester) async {
     // Act
     await tester.pumpWidget(_icon.svg(bundle: bundle));
 
@@ -86,9 +79,7 @@ void main() {
     expect(picture.fit, BoxFit.contain);
   });
 
-  testWidgets('precache() parses the file ahead into the SVG cache', (
-    tester,
-  ) async {
+  testWidgets('precache() parses the file ahead into the SVG cache', (tester) async {
     // Arrange
     svg.cache.clear();
     late BuildContext context;

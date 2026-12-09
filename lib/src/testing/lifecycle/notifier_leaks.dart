@@ -27,8 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/state/notifier/provider_notifier.dart'
-    show ProviderNotifier;
+import 'package:fiber_app/src/state/notifier/provider_notifier.dart' show ProviderNotifier;
 import 'package:fiber_app/src/state/notifier/resources/debug_live_subscriptions.dart';
 import 'package:flutter/foundation.dart';
 
@@ -40,10 +39,7 @@ import 'package:flutter/foundation.dart';
 /// subscriptions usually has a `dispose()` override that does not call
 /// `super.dispose()`.
 @internal
-List<String> describeLeaks({
-  required Iterable<ProviderNotifier<Object?>> notifiers,
-  required bool requireDisposed,
-}) => [
+List<String> describeLeaks({required Iterable<ProviderNotifier<Object?>> notifiers, required bool requireDisposed}) => [
   for (final notifier in notifiers)
     if (!notifier.disposed && requireDisposed)
       '${describeIdentity(notifier)} was created and never disposed'

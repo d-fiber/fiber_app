@@ -51,33 +51,20 @@ enum EnergyUnit implements ScaledUnit {
   megajoule(factor: 1000000, symbol: 'MJ', names: ['megajoule', 'megajoules']),
 
   /// A watt hour, exactly 3600 joules.
-  wattHour(
-    factor: 3600,
-    symbol: 'Wh',
-    names: ['watt hour', 'watt hours', 'watt-hour', 'watt-hours'],
-  ),
+  wattHour(factor: 3600, symbol: 'Wh', names: ['watt hour', 'watt hours', 'watt-hour', 'watt-hours']),
 
   /// A kilowatt hour, exactly 3.6 megajoules.
   kilowattHour(
     factor: 3600000,
     symbol: 'kWh',
-    names: [
-      'kilowatt hour',
-      'kilowatt hours',
-      'kilowatt-hour',
-      'kilowatt-hours',
-    ],
+    names: ['kilowatt hour', 'kilowatt hours', 'kilowatt-hour', 'kilowatt-hours'],
   ),
 
   /// A thermochemical calorie, exactly 4.184 joules.
   calorie(factor: 4.184, symbol: 'cal', names: ['calorie', 'calories']),
 
   /// A kilocalorie, the calorie of food labels, exactly 4184 joules.
-  kilocalorie(
-    factor: 4184,
-    symbol: 'kcal',
-    names: ['Cal', 'kilocalorie', 'kilocalories'],
-  ),
+  kilocalorie(factor: 4184, symbol: 'kcal', names: ['Cal', 'kilocalorie', 'kilocalories']),
 
   /// An International Table British thermal unit, exactly 1055.05585262 joules.
   britishThermalUnit(
@@ -94,9 +81,5 @@ enum EnergyUnit implements ScaledUnit {
   final List<String> names;
 
   /// A unit of [factor] joules, written [symbol] and read by [names].
-  const EnergyUnit({
-    required this.factor,
-    required this.symbol,
-    required this.names,
-  });
+  const EnergyUnit({required this.factor, required this.symbol, required this.names});
 }

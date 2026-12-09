@@ -49,15 +49,13 @@ final class RouteStack {
   RouteEntry? get top => entries.lastOrNull;
 
   /// The screen under the top one, `null` when there is none.
-  RouteEntry? get below =>
-      entries.length < 2 ? null : entries[entries.length - 2];
+  RouteEntry? get below => entries.length < 2 ? null : entries[entries.length - 2];
 
   /// This stack with [entry] on top.
   RouteStack pushed(RouteEntry entry) => RouteStack([...entries, entry]);
 
   /// This stack with [entry] in place of the top one.
-  RouteStack replacedTop(RouteEntry entry) =>
-      RouteStack([...entries.take(entries.length - 1), entry]);
+  RouteStack replacedTop(RouteEntry entry) => RouteStack([...entries.take(entries.length - 1), entry]);
 
   /// This stack without [entry].
   RouteStack without(RouteEntry entry) => RouteStack([
@@ -74,13 +72,12 @@ final class RouteStack {
   /// The locations a stack saved in [historyState] with [toJson], bottom
   /// first, `null` when [historyState] holds no saved stack, or an empty
   /// one.
-  static List<String>? locationsSavedIn(Object? historyState) =>
-      switch (historyState) {
-        {_locationsKey: final List<Object?> locations}
-            when locations.isNotEmpty =>
-          [for (final location in locations) '$location'],
-        _ => null,
-      };
+  static List<String>? locationsSavedIn(Object? historyState) => switch (historyState) {
+    {_locationsKey: final List<Object?> locations} when locations.isNotEmpty => [
+      for (final location in locations) '$location',
+    ],
+    _ => null,
+  };
 
   @override
   String toString() => 'RouteStack(${entries.map((entry) => entry.uri)})';

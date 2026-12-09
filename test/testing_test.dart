@@ -46,9 +46,7 @@ final class _BasketViewModel extends ProviderNotifier<_Basket> {
 
 AppRouter _router() => AppRouter(
   initialLocation: '/home',
-  routes: [
-    ViewRoute(path: '/home', view: Text, build: (_) => const Text('home')),
-  ],
+  routes: [ViewRoute(path: '/home', view: Text, build: (_) => const Text('home'))],
 );
 
 void main() {
@@ -72,9 +70,7 @@ void main() {
         child: Provider<_BasketViewModel>.value(
           value: basket,
           builder: (context, provider, child) =>
-              ProviderBuilder<_BasketViewModel>(
-                builder: (basket) => Text('${basket.state.items}'),
-              ),
+              ProviderBuilder<_BasketViewModel>(builder: (basket) => Text('${basket.state.items}')),
         ),
       ),
     );
@@ -83,9 +79,7 @@ void main() {
     expect(find.text('0'), findsOneWidget);
   });
 
-  testWidgets('pumpFiberApp starts the app side and shows the app', (
-    tester,
-  ) async {
+  testWidgets('pumpFiberApp starts the app side and shows the app', (tester) async {
     // Arrange
     addTearDown(() => expect(AnalytikaApp.isRunning.value, isFalse));
 

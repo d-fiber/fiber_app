@@ -105,13 +105,11 @@ final class SystemNavigatorTransition extends NavigatorTransition {
   const SystemNavigatorTransition();
 
   @override
-  Route<Object?> createRoute(EntryRoutePage page) => _isApple
-      ? AppleSystemEntryRoute(page)
-      : FadeEntryRoute(page: page, curve: Curves.linear);
+  Route<Object?> createRoute(EntryRoutePage page) =>
+      _isApple ? AppleSystemEntryRoute(page) : FadeEntryRoute(page: page, curve: Curves.linear);
 
   /// iOS only: the web on an iPhone keeps the gestures of the browser.
-  static bool get _isApple =>
-      !kIsWeb && defaultTargetPlatform == TargetPlatform.iOS;
+  static bool get _isApple => !kIsWeb && defaultTargetPlatform == TargetPlatform.iOS;
 
   @override
   String toString() => 'NavigatorTransition.system';
@@ -123,8 +121,7 @@ final class FadeNavigatorTransition extends NavigatorTransition {
   const FadeNavigatorTransition();
 
   @override
-  Route<Object?> createRoute(EntryRoutePage page) =>
-      FadeEntryRoute(page: page, curve: Curves.easeInCubic);
+  Route<Object?> createRoute(EntryRoutePage page) => FadeEntryRoute(page: page, curve: Curves.easeInCubic);
 
   @override
   String toString() => 'NavigatorTransition.fade';

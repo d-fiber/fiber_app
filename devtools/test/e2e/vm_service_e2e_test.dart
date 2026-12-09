@@ -102,28 +102,13 @@ Future<OwnVmService?> connectToOwnVmService() async {
 /// The result of [request], run with real async since the VM service is real
 /// I/O, failing after [requestTimeout] with a [TimeoutException] named
 /// [what].
-Future<T?> runReal<T>({
-  required WidgetTester tester,
-  required String what,
-  required Future<T> Function() request,
-}) => tester.runAsync(
-  () => request().timeout(
-    requestTimeout,
-    onTimeout: () => throw TimeoutException(what),
-  ),
-);
+Future<T?> runReal<T>({required WidgetTester tester, required String what, required Future<T> Function() request}) =>
+    tester.runAsync(() => request().timeout(requestTimeout, onTimeout: () => throw TimeoutException(what)));
 
 /// Waits, a second at most, until [events] holds [count] useless notifies:
 /// they arrive through the `Extension` stream of the VM, after the frames.
-Future<void> waitForUselessNotifies({
-  required List<ProviderEvent> events,
-  required int count,
-}) async {
-  for (
-    var i = 0;
-    i < 50 && events.whereType<UselessNotifyEvent>().length < count;
-    i++
-  ) {
+Future<void> waitForUselessNotifies({required List<ProviderEvent> events, required int count}) async {
+  for (var i = 0; i < 50 && events.whereType<UselessNotifyEvent>().length < count; i++) {
     await Future<void>.delayed(const Duration(milliseconds: 20));
   }
 }
@@ -143,15 +128,11 @@ void main() {
 
   tearDownAll(() async => vm?.dispose());
 
-  testWidgets('stats, events and controls over a real VM service', (
-    tester,
-  ) async {
+  testWidgets('stats, events and controls over a real VM service', (tester) async {
     // Arrange
     final connectedManager = manager;
     if (connectedManager == null) {
-      markTestSkipped(
-        'No VM service: run with `flutter test --enable-vmservice test/e2e`.',
-      );
+      markTestSkipped('No VM service: run with `flutter test --enable-vmservice test/e2e`.');
       return;
     }
     final service = VmProviderService(connectedManager);
@@ -167,11 +148,7 @@ void main() {
     expect(service.connected.value, isTrue);
 
     // Act
-    final enabled = await runReal(
-      tester: tester,
-      what: 'setEnabled',
-      request: () => service.setTracking(true),
-    );
+    final enabled = await runReal(tester: tester, what: 'setEnabled', request: () => service.setTracking(true));
 
     // Assert
     expect(enabled, isTrue);
@@ -195,11 +172,7 @@ void main() {
       counter.increment();
       await tester.pump();
     }
-    final stats = await runReal(
-      tester: tester,
-      what: 'stats',
-      request: service.fetchStats,
-    );
+    final stats = await runReal(tester: tester, what: 'stats', request: service.fetchStats);
     await runReal(
       tester: tester,
       what: 'events',
@@ -220,45 +193,22 @@ void main() {
     expect(rebuild.timeSource, RebuildTimeSource.build);
 
     // Act
-    final overlay = await runReal(
-      tester: tester,
-      what: 'overlay',
-      request: () => service.setOverlay(true),
-    );
+    final overlay = await runReal(tester: tester, what: 'overlay', request: () => service.setOverlay(true));
 
     // Assert
     expect(overlay?.isShown, isTrue);
     expect(ProviderDebug.showRebuildOverlay, isTrue);
 
     // Act
-    final explainOn = await runReal(
-      tester: tester,
-      what: 'explain',
-      request: () => service.setExplainRebuilds(true),
-    );
+    final explainOn = await runReal(tester: tester, what: 'explain', request: () => service.setExplainRebuilds(true));
 
     // Assert
-    expect(
-      explainOn,
-      isTrue,
-      reason: 'answered by ext.provider.explainRebuilds, no evaluation',
-    );
+    expect(explainOn, isTrue, reason: 'answered by ext.provider.explainRebuilds, no evaluation');
     expect(ProviderDebug.explainRebuilds, isTrue);
-    expect(
-      await runReal(
-        tester: tester,
-        what: 'explain',
-        request: service.fetchExplainRebuilds,
-      ),
-      isTrue,
-    );
+    expect(await runReal(tester: tester, what: 'explain', request: service.fetchExplainRebuilds), isTrue);
 
     // Act
-    final explainOff = await runReal(
-      tester: tester,
-      what: 'explain',
-      request: () => service.setExplainRebuilds(false),
-    );
+    final explainOff = await runReal(tester: tester, what: 'explain', request: () => service.setExplainRebuilds(false));
 
     // Assert
     expect(explainOff, isFalse);
@@ -266,11 +216,7 @@ void main() {
 
     // Act
     await runReal(tester: tester, what: 'reset', request: service.resetStats);
-    final afterReset = await runReal(
-      tester: tester,
-      what: 'stats',
-      request: service.fetchStats,
-    );
+    final afterReset = await runReal(tester: tester, what: 'stats', request: service.fetchStats);
 
     // Assert
     expect(afterReset?.consumers.every((c) => c.builds == 0), isTrue);

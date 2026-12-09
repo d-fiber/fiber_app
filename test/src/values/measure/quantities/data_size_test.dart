@@ -36,9 +36,7 @@ void main() {
     const units = DataSizeUnit.values;
 
     // Act
-    final sizes = [
-      for (final unit in units) DataSize.of(value: 1, unit: unit).bytes,
-    ];
+    final sizes = [for (final unit in units) DataSize.of(value: 1, unit: unit).bytes];
 
     // Assert
     expect(sizes, [
@@ -101,11 +99,7 @@ void main() {
 
   test('sums, differences and opposites are exact', () {
     // Arrange
-    final sizes = [
-      DataSize.kibibytes(4),
-      const DataSize.bytes(512),
-      const DataSize.bytes(-100),
-    ];
+    final sizes = [DataSize.kibibytes(4), const DataSize.bytes(512), const DataSize.bytes(-100)];
 
     // Act
     final total = DataSize.sum(sizes);
@@ -152,10 +146,7 @@ void main() {
     expect(third, const DataSize.bytes(3));
     expect(up, const DataSize.bytes(4));
     expect(size * 1.25, const DataSize.bytes(12));
-    expect(
-      size.multiply(factor: 1.25, rounding: .halfUp),
-      const DataSize.bytes(13),
-    );
+    expect(size.multiply(factor: 1.25, rounding: .halfUp), const DataSize.bytes(13));
   });
 
   test('dividing by zero throws a MeasureDivisionByZeroError', () {
@@ -191,14 +182,8 @@ void main() {
 
     // Assert
     expect(blocks, const DataSize.bytes(8192));
-    expect(
-      size.roundTo(step: DataSize.kibibytes(4)),
-      const DataSize.bytes(4096),
-    );
-    expect(
-      () => size.roundTo(step: DataSize.zero),
-      throwsA(isA<InvalidStepError>()),
-    );
+    expect(size.roundTo(step: DataSize.kibibytes(4)), const DataSize.bytes(4096));
+    expect(() => size.roundTo(step: DataSize.zero), throwsA(isA<InvalidStepError>()));
   });
 
   test('split and allocate keep every byte', () {
@@ -209,11 +194,7 @@ void main() {
     final shares = size.split(3);
 
     // Assert
-    expect(shares, [
-      const DataSize.bytes(4),
-      const DataSize.bytes(3),
-      const DataSize.bytes(3),
-    ]);
+    expect(shares, [const DataSize.bytes(4), const DataSize.bytes(3), const DataSize.bytes(3)]);
     expect(DataSize.sum(size.allocate([1, 2, 3, 4])), size);
     expect(() => size.split(0), throwsA(isA<InvalidMeasurePartsError>()));
     expect(() => size.allocate([]), throwsA(isA<InvalidMeasureRatiosError>()));
@@ -221,11 +202,7 @@ void main() {
 
   test('sizes compare, sort and hash by their bytes', () {
     // Arrange
-    final sizes = [
-      DataSize.megabytes(1),
-      DataSize.mebibytes(1),
-      const DataSize.bytes(1),
-    ];
+    final sizes = [DataSize.megabytes(1), DataSize.mebibytes(1), const DataSize.bytes(1)];
 
     // Act
     final sorted = [...sizes]..sort();

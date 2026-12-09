@@ -62,12 +62,8 @@ final class DurationHelper {
   String clock(Duration duration) {
     final sign = duration.inSeconds < 0 ? '-' : '';
     final hours = duration.inHours.abs();
-    final minutes = _two(
-      duration.inMinutes.remainder(Duration.minutesPerHour).abs(),
-    );
-    final seconds = _two(
-      duration.inSeconds.remainder(Duration.secondsPerMinute).abs(),
-    );
+    final minutes = _two(duration.inMinutes.remainder(Duration.minutesPerHour).abs());
+    final seconds = _two(duration.inSeconds.remainder(Duration.secondsPerMinute).abs());
     if (hours == 0) return '$sign$minutes:$seconds';
     return '$sign$hours:$minutes:$seconds';
   }
@@ -85,11 +81,7 @@ final class DurationHelper {
   /// Format.duration.format(duration: duration);              // 2 jours et 3 heures
   /// Format.duration.format(duration: duration, maxUnits: 3); // 2 jours, 3 heures et 4 minutes
   /// ```
-  String format({
-    required Duration duration,
-    FormatStyle style = .long,
-    int maxUnits = 2,
-  }) {
+  String format({required Duration duration, FormatStyle style = .long, int maxUnits = 2}) {
     if (maxUnits < 1) {
       throw InvalidMaxUnitsError(maxUnits);
     }
@@ -98,18 +90,9 @@ final class DurationHelper {
     final isNegative = duration.inSeconds < 0;
     final counts = [
       _UnitCount(unit: .day, count: duration.inDays.abs()),
-      _UnitCount(
-        unit: .hour,
-        count: duration.inHours.remainder(Duration.hoursPerDay).abs(),
-      ),
-      _UnitCount(
-        unit: .minute,
-        count: duration.inMinutes.remainder(Duration.minutesPerHour).abs(),
-      ),
-      _UnitCount(
-        unit: .second,
-        count: duration.inSeconds.remainder(Duration.secondsPerMinute).abs(),
-      ),
+      _UnitCount(unit: .hour, count: duration.inHours.remainder(Duration.hoursPerDay).abs()),
+      _UnitCount(unit: .minute, count: duration.inMinutes.remainder(Duration.minutesPerHour).abs()),
+      _UnitCount(unit: .second, count: duration.inSeconds.remainder(Duration.secondsPerMinute).abs()),
     ];
     final parts = <String>[];
     for (final _UnitCount(:unit, :count) in counts) {
@@ -126,18 +109,13 @@ final class DurationHelper {
       }
     }
     if (parts.isEmpty) {
-      return data.plural(
-        forms: data.units.second.of(style),
-        number: numbers.format(0),
-        symbols: numbers.symbols,
-      );
+      return data.plural(forms: data.units.second.of(style), number: numbers.format(0), symbols: numbers.symbols);
     }
     return data.unitLists.of(style).join(parts);
   }
 
   /// The duration with every word spelled: `1 heure et 5 minutes`.
-  String long({required Duration duration, int maxUnits = 2}) =>
-      format(duration: duration, maxUnits: maxUnits);
+  String long({required Duration duration, int maxUnits = 2}) => format(duration: duration, maxUnits: maxUnits);
 
   /// The duration with abbreviated units: `1 h et 5 min`, `1 hr, 5 min`.
   String short({required Duration duration, int maxUnits = 2}) =>

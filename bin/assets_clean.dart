@@ -39,5 +39,4 @@ import 'package:fiber_app/src/tooling/assets/command/clean_assets_command.dart';
 /// dart run fiber_app:assets_clean --dry-run
 /// dart run fiber_app:assets_clean --yes
 /// ```
-Future<void> main(List<String> arguments) =>
-    const CleanAssetsCommand().run(arguments);
+Future<void> main(List<String> arguments) => const CleanAssetsCommand().run(arguments);

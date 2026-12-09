@@ -38,10 +38,7 @@ import 'package:fiber_app/src/tooling/navigator/writing/location_code.dart';
 ///
 /// Throws a [PositionalParameterRefusal], a [ReservedParameterNameRefusal]
 /// or an [UnresolvedParameterTypeRefusal] otherwise, in this order.
-void checkParameter({
-  required FormalParameterElement parameter,
-  required String view,
-}) {
+void checkParameter({required FormalParameterElement parameter, required String view}) {
   final name = parameter.name ?? '';
   if (parameter.isPositional) {
     throw PositionalParameterRefusal(parameter: parameter, view: view);

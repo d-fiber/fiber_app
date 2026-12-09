@@ -56,8 +56,7 @@ final class NotifierNode extends GraphNode {
   final NotifierInfo notifier;
 
   /// The node of [notifier] drawn in [rect].
-  const NotifierNode({required this.notifier, required Rect rect})
-    : super(rect);
+  const NotifierNode({required this.notifier, required Rect rect}) : super(rect);
 
   @override
   GraphNodeKey get key => GraphNodeKey.notifier(notifier.id);

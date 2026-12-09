@@ -33,12 +33,7 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   test('holds a measure that stays under the next rung once rounded', () {
     // Arrange
-    const rung = UnitRung(
-      unit: .milliliter,
-      value: 999.4,
-      digits: 0,
-      next: 1000,
-    );
+    const rung = UnitRung(unit: .milliliter, value: 999.4, digits: 0, next: 1000);
 
     // Act
     final holds = rung.holdsTheMeasure;
@@ -49,12 +44,7 @@ void main() {
 
   test('passes a measure that rounds up to the next rung', () {
     // Arrange
-    const rung = UnitRung(
-      unit: .milliliter,
-      value: 999.6,
-      digits: 0,
-      next: 1000,
-    );
+    const rung = UnitRung(unit: .milliliter, value: 999.6, digits: 0, next: 1000);
 
     // Act
     final holds = rung.holdsTheMeasure;
@@ -79,9 +69,7 @@ void main() {
     const values = [-2.449, 2.45, double.infinity, 1e300];
 
     // Act
-    final magnitudes = [
-      for (final value in values) roundedMagnitude(value: value, digits: 1),
-    ];
+    final magnitudes = [for (final value in values) roundedMagnitude(value: value, digits: 1)];
 
     // Assert
     expect(magnitudes, [2.4, 2.5, double.infinity, 1e300]);

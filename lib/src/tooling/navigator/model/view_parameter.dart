@@ -117,11 +117,10 @@ sealed class ViewParameter {
   };
 
   /// The representation field saved in [json], `null` when there is none.
-  static String? _representationFieldIn(Map<String, Object?> json) =>
-      switch (json['representationField']) {
-        final String field => field,
-        _ => null,
-      };
+  static String? _representationFieldIn(Map<String, Object?> json) => switch (json['representationField']) {
+    final String field => field,
+    _ => null,
+  };
 
   /// This parameter as the first pass of the builder saves it for the
   /// second one.
@@ -147,10 +146,7 @@ final class PathParameter extends ViewParameter {
   });
 
   @override
-  Map<String, Object?> toJson() => {
-    ...super.toJson(),
-    ViewParameter._sourceKey: ViewParameter._pathSource,
-  };
+  Map<String, Object?> toJson() => {...super.toJson(), ViewParameter._sourceKey: ViewParameter._pathSource};
 }
 
 /// A parameter that goes in the query of the URL (`?tab=2`): it is

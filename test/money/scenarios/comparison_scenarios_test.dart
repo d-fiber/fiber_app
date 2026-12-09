@@ -42,10 +42,7 @@ void main() {
 
     // Act
     for (var round = 0; round < 10000; round++) {
-      final first = Money.minor(
-        minorUnits: randomMinorUnits(random),
-        currency: .eur,
-      );
+      final first = Money.minor(minorUnits: randomMinorUnits(random), currency: .eur);
       final second = random.nextBool()
           ? Money.minor(minorUnits: first.minorUnits, currency: .eur)
           : Money.minor(minorUnits: randomMinorUnits(random), currency: .eur);
@@ -65,18 +62,14 @@ void main() {
     // Arrange
     final random = Random(61);
     final amounts = [
-      for (var index = 0; index < 1000; index++)
-        Money.minor(minorUnits: randomMinorUnits(random), currency: .eur),
+      for (var index = 0; index < 1000; index++) Money.minor(minorUnits: randomMinorUnits(random), currency: .eur),
     ];
 
     // Act
     final sorted = [...amounts]..sort();
 
     // Assert
-    expect(
-      sorted.map((amount) => amount.minorUnits),
-      [...amounts.map((amount) => amount.minorUnits)]..sort(),
-    );
+    expect(sorted.map((amount) => amount.minorUnits), [...amounts.map((amount) => amount.minorUnits)]..sort());
   });
 
   test('amounts in two currencies are never equal and never compared', () {

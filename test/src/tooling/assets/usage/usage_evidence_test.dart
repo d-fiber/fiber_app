@@ -40,8 +40,7 @@ void main() {
   test('a chain covers its file, alone or followed by more', () {
     // Arrange
     final exact = ReachedChains()..add(_logo.chain);
-    final longer = ReachedChains()
-      ..add(const AssetChain('Assets.images.logo.png.length'));
+    final longer = ReachedChains()..add(const AssetChain('Assets.images.logo.png.length'));
 
     // Act
     final coverage = [exact.covers(_logo), longer.covers(_logo)];
@@ -78,8 +77,7 @@ void main() {
   test('a written path covers its file, also from a package', () {
     // Arrange
     final plain = WrittenPaths()..add('assets/images/logo.png');
-    final fromPackage = WrittenPaths()
-      ..add('packages/shop/assets/images/logo.png');
+    final fromPackage = WrittenPaths()..add('packages/shop/assets/images/logo.png');
 
     // Act
     final coverage = [plain.covers(_logo), fromPackage.covers(_logo)];
@@ -95,11 +93,7 @@ void main() {
     final otherEnd = PathEnds()..add('/logo.svg');
 
     // Act
-    final coverage = [
-      starts.covers(_logo),
-      ends.covers(_logo),
-      otherEnd.covers(_logo),
-    ];
+    final coverage = [starts.covers(_logo), ends.covers(_logo), otherEnd.covers(_logo)];
 
     // Assert
     expect(coverage, [isTrue, isTrue, isFalse]);

@@ -39,10 +39,7 @@ import '../../../../assets/support/fixtures.dart';
 AssetFolder _fonts() {
   final app = ScenarioProject.create()
     ..write(file: 'pubspec.yaml', text: 'name: shop\n')
-    ..writeBytes(
-      file: 'assets/fonts/Poppins-Regular.ttf',
-      bytes: fixtureBytes('fonts/Poppins-Regular.ttf'),
-    )
+    ..writeBytes(file: 'assets/fonts/Poppins-Regular.ttf', bytes: fixtureBytes('fonts/Poppins-Regular.ttf'))
     ..writeBytes(
       file: 'assets/fonts/Poppins-SemiBoldItalic.ttf',
       bytes: fixtureBytes('fonts/Poppins-SemiBoldItalic.ttf'),

@@ -48,11 +48,7 @@ final class AppRouteParser extends RouteInformationParser<RouteStack> {
 
   /// A parser that redirects with `redirector`, builds the screens with
   /// `resolver`, and reads the stack shown from `current`.
-  AppRouteParser({
-    required this._resolver,
-    required this._redirector,
-    required this._current,
-  });
+  AppRouteParser({required this._resolver, required this._redirector, required this._current});
 
   @override
   Future<RouteStack> parseRouteInformation(RouteInformation routeInformation) {
@@ -61,13 +57,10 @@ final class AppRouteParser extends RouteInformationParser<RouteStack> {
     if (_targetOf(uri: uri, intent: intent) case final target?) {
       intent.cancel();
       return SynchronousFuture(
-        GoIntent(intent.transition)
-            .stackFor(uri: target, resolver: _resolver, current: _current()),
+        GoIntent(intent.transition).stackFor(uri: target, resolver: _resolver, current: _current()),
       );
     }
-    return SynchronousFuture(
-      intent.stackFor(uri: uri, resolver: _resolver, current: _current()),
-    );
+    return SynchronousFuture(intent.stackFor(uri: uri, resolver: _resolver, current: _current()));
   }
 
   /// Where the redirects send [uri], `null` when it stays.
@@ -85,9 +78,8 @@ final class AppRouteParser extends RouteInformationParser<RouteStack> {
   }
 
   @override
-  RouteInformation restoreRouteInformation(RouteStack configuration) =>
-      RouteInformation(
-        uri: configuration.top?.uri ?? Uri(path: '/'),
-        state: configuration.toJson(),
-      );
+  RouteInformation restoreRouteInformation(RouteStack configuration) => RouteInformation(
+    uri: configuration.top?.uri ?? Uri(path: '/'),
+    state: configuration.toJson(),
+  );
 }

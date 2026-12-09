@@ -39,10 +39,7 @@ import 'scenario_project.dart';
 
 /// The time [action] takes, written to stdout under [label] for the
 /// report of the run.
-Future<T> _timed<T>({
-  required String label,
-  required Future<T> Function() action,
-}) async {
+Future<T> _timed<T>({required String label, required Future<T> Function() action}) async {
   final watch = Stopwatch()..start();
   final result = await action();
   stdout.writeln('$label: ${watch.elapsedMilliseconds} ms');
@@ -51,13 +48,8 @@ Future<T> _timed<T>({
 
 /// An app with [folders] folders of [perFolder] images each, the code of
 /// `lib/` using one image out of two, and a pubspec of [pubspec].
-ScenarioProject _bigApp({
-  required int folders,
-  required int perFolder,
-  required String pubspec,
-}) {
-  final app = ScenarioProject.create()
-    ..write(file: 'pubspec.yaml', text: pubspec);
+ScenarioProject _bigApp({required int folders, required int perFolder, required String pubspec}) {
+  final app = ScenarioProject.create()..write(file: 'pubspec.yaml', text: pubspec);
   final uses = StringBuffer('final used = [\n');
   for (var folder = 0; folder < folders; folder++) {
     for (var image = 0; image < perFolder; image++) {
@@ -77,14 +69,8 @@ void main() {
     final app = _bigApp(folders: 50, perFolder: 100, pubspec: 'name: big\n');
 
     // Act
-    final assets = await _timed(
-      label: 'assets, 5000 assets',
-      action: app.assets,
-    );
-    final unused = await _timed(
-      label: 'unused, 5000 assets',
-      action: app.unused,
-    );
+    final assets = await _timed(label: 'assets, 5000 assets', action: app.assets);
+    final unused = await _timed(label: 'unused, 5000 assets', action: app.unused);
     final clean = await _timed(
       label: 'clean, 2500 of 5000 assets',
       action: () => app.clean(arguments: ['--yes']),
@@ -103,17 +89,11 @@ void main() {
     final app = _bigApp(folders: 500, perFolder: 10, pubspec: 'name: big\n');
 
     // Act
-    final run = await _timed(
-      label: 'assets, 500 new folders',
-      action: app.assets,
-    );
+    final run = await _timed(label: 'assets, 500 new folders', action: app.assets);
 
     // Assert
     expect(run.exit, CommandExit.success);
-    expect(
-      RegExp('- assets/f').allMatches(app.read('pubspec.yaml')),
-      hasLength(500),
-    );
+    expect(RegExp('- assets/f').allMatches(app.read('pubspec.yaml')), hasLength(500));
   });
 
   test('a pubspec declaring 5,000 files one by one', () async {
@@ -124,17 +104,10 @@ void main() {
         pubspec.writeln('    - assets/f$folder/img_$image.png');
       }
     }
-    final app = _bigApp(
-      folders: 50,
-      perFolder: 100,
-      pubspec: pubspec.toString(),
-    );
+    final app = _bigApp(folders: 50, perFolder: 100, pubspec: pubspec.toString());
 
     // Act
-    final assets = await _timed(
-      label: 'assets, 5000-line pubspec',
-      action: app.assets,
-    );
+    final assets = await _timed(label: 'assets, 5000-line pubspec', action: app.assets);
     final clean = await _timed(
       label: 'clean, 2500 lines out of a 5000-line pubspec',
       action: () => app.clean(arguments: ['--yes']),
@@ -143,9 +116,6 @@ void main() {
     // Assert
     expect(assets.out, contains('Every asset is already'));
     expect(clean.exit, CommandExit.success);
-    expect(
-      RegExp('- assets/f').allMatches(app.read('pubspec.yaml')),
-      hasLength(2500),
-    );
+    expect(RegExp('- assets/f').allMatches(app.read('pubspec.yaml')), hasLength(2500));
   });
 }

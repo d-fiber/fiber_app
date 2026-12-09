@@ -36,5 +36,4 @@ import 'package:path/path.dart' as p;
 ///
 /// The fonts are subsets of Poppins, under the SIL Open Font License that
 /// `test/assets/fixtures/fonts/OFL.txt` holds.
-List<int> fixtureBytes(String name) =>
-    File(p.join('test', 'assets', 'fixtures', name)).readAsBytesSync();
+List<int> fixtureBytes(String name) => File(p.join('test', 'assets', 'fixtures', name)).readAsBytesSync();

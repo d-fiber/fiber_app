@@ -49,10 +49,7 @@ final class _ExampleAppState extends State<ExampleApp> {
   @override
   Widget build(BuildContext context) => MaterialApp(
     locale: _choice?.locale,
-    localizationsDelegates: const [
-      S.delegate,
-      ...GlobalMaterialLocalizations.delegates,
-    ],
+    localizationsDelegates: const [S.delegate, ...GlobalMaterialLocalizations.delegates],
     supportedLocales: S.delegate.supportedLocales,
     home: HomePage(onLanguageChosen: _choose),
   );

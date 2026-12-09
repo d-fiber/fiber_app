@@ -38,9 +38,7 @@ import 'package:flutter/widgets.dart';
 /// instead of the one of its builder, a `Provider<T>` in another route, or
 /// a Provider of a subtype or a supertype of `T`.
 @internal
-FlutterError providerNotFoundError<T extends ChangeNotifier>(
-  BuildContext context,
-) {
+FlutterError providerNotFoundError<T extends ChangeNotifier>(BuildContext context) {
   final asking = context.widget.runtimeType;
   if (kReleaseMode) return FlutterError('No Provider<$T> found above $asking.');
   return FlutterError.fromParts([
@@ -56,9 +54,7 @@ FlutterError providerNotFoundError<T extends ChangeNotifier>(
   ]);
 }
 
-List<DiagnosticsNode> _debugCauses<T extends ChangeNotifier>(
-  BuildContext context,
-) {
+List<DiagnosticsNode> _debugCauses<T extends ChangeNotifier>(BuildContext context) {
   if (T == ChangeNotifier) {
     return [
       ErrorHint(

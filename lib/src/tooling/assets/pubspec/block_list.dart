@@ -40,11 +40,7 @@ import 'package:yaml/yaml.dart';
 ///
 /// Returns `null` when [list] is empty or written as a flow list
 /// (`[a, b]`), which the caller edits another way.
-String? appendToBlockList({
-  required String yaml,
-  required YamlList list,
-  required List<String> lines,
-}) {
+String? appendToBlockList({required String yaml, required YamlList list, required List<String> lines}) {
   if (list.style != CollectionStyle.BLOCK || list.nodes.isEmpty) return null;
   final first = list.nodes.first.span.start;
   final dash = yaml.lastIndexOf('-', first.offset);
@@ -70,8 +66,6 @@ String? appendToBlockList({
 /// yamlScalar('Inter[wght].ttf'); // 'Inter[wght].ttf'
 /// ```
 String yamlScalar(String text) =>
-    loadYaml(text) == text &&
-        RegExp(r'^[A-Za-z0-9_./][A-Za-z0-9_./ \-]*$').hasMatch(text) &&
-        !text.endsWith(' ')
+    loadYaml(text) == text && RegExp(r'^[A-Za-z0-9_./][A-Za-z0-9_./ \-]*$').hasMatch(text) && !text.endsWith(' ')
     ? text
     : "'${text.replaceAll("'", "''")}'";

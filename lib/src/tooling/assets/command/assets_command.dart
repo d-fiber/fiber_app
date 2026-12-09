@@ -70,11 +70,7 @@ abstract base class AssetsCommand {
   /// Runs the command in the current folder with the options of
   /// [arguments], on the terminal, and sets [exitCode] to how it ended.
   Future<void> run(List<String> arguments) async {
-    final exit = await execute(
-      arguments: arguments,
-      project: '.',
-      console: CommandConsole.terminal(),
-    );
+    final exit = await execute(arguments: arguments, project: '.', console: CommandConsole.terminal());
     exitCode = exit.code;
   }
 
@@ -88,11 +84,7 @@ abstract base class AssetsCommand {
     required CommandConsole console,
   }) async {
     try {
-      final input = readAssetsInput(
-        arguments: arguments,
-        project: project,
-        access: access,
-      );
+      final input = readAssetsInput(arguments: arguments, project: project, access: access);
       return await perform(input: input, console: console);
     } on FormatException catch (error) {
       console.err
@@ -109,8 +101,5 @@ abstract base class AssetsCommand {
   /// what it does to [console], and returns how it ended.
   ///
   /// Throws an [AssetsException] when it has to stop.
-  Future<CommandExit> perform({
-    required AssetsInput input,
-    required CommandConsole console,
-  });
+  Future<CommandExit> perform({required AssetsInput input, required CommandConsole console});
 }

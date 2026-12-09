@@ -42,51 +42,26 @@ import 'package:fiber_app/src/values/measure/units/scaled_unit.dart';
 /// ```
 enum LengthUnit implements ScaledUnit {
   /// A nanometer, a billionth of a meter.
-  nanometer(
-    factor: 1e-9,
-    symbol: 'nm',
-    names: ['nanometer', 'nanometers', 'nanometre', 'nanometres'],
-  ),
+  nanometer(factor: 1e-9, symbol: 'nm', names: ['nanometer', 'nanometers', 'nanometre', 'nanometres']),
 
   /// A micrometer, a millionth of a meter.
   micrometer(
     factor: 1e-6,
     symbol: 'µm',
-    names: [
-      'μm',
-      'um',
-      'micrometer',
-      'micrometers',
-      'micrometre',
-      'micrometres',
-      'micron',
-      'microns',
-    ],
+    names: ['μm', 'um', 'micrometer', 'micrometers', 'micrometre', 'micrometres', 'micron', 'microns'],
   ),
 
   /// A millimeter, a thousandth of a meter.
-  millimeter(
-    factor: 1e-3,
-    symbol: 'mm',
-    names: ['millimeter', 'millimeters', 'millimetre', 'millimetres'],
-  ),
+  millimeter(factor: 1e-3, symbol: 'mm', names: ['millimeter', 'millimeters', 'millimetre', 'millimetres']),
 
   /// A centimeter, a hundredth of a meter.
-  centimeter(
-    factor: 1e-2,
-    symbol: 'cm',
-    names: ['centimeter', 'centimeters', 'centimetre', 'centimetres'],
-  ),
+  centimeter(factor: 1e-2, symbol: 'cm', names: ['centimeter', 'centimeters', 'centimetre', 'centimetres']),
 
   /// A meter, the SI base unit of length.
   meter(factor: 1, symbol: 'm', names: ['meter', 'meters', 'metre', 'metres']),
 
   /// A kilometer, 1000 meters.
-  kilometer(
-    factor: 1000,
-    symbol: 'km',
-    names: ['kilometer', 'kilometers', 'kilometre', 'kilometres'],
-  ),
+  kilometer(factor: 1000, symbol: 'km', names: ['kilometer', 'kilometers', 'kilometre', 'kilometres']),
 
   /// An inch, exactly 0.0254 meter.
   inch(factor: 0.0254, symbol: 'in', names: ['"', '″', 'inch', 'inches']),
@@ -101,11 +76,7 @@ enum LengthUnit implements ScaledUnit {
   mile(factor: 1609.344, symbol: 'mi', names: ['mile', 'miles']),
 
   /// A nautical mile, exactly 1852 meters.
-  nauticalMile(
-    factor: 1852,
-    symbol: 'nmi',
-    names: ['NM', 'nautical mile', 'nautical miles'],
-  );
+  nauticalMile(factor: 1852, symbol: 'nmi', names: ['NM', 'nautical mile', 'nautical miles']);
 
   @override
   final double factor;
@@ -115,9 +86,5 @@ enum LengthUnit implements ScaledUnit {
   final List<String> names;
 
   /// A unit of [factor] meters, written [symbol] and read by [names].
-  const LengthUnit({
-    required this.factor,
-    required this.symbol,
-    required this.names,
-  });
+  const LengthUnit({required this.factor, required this.symbol, required this.names});
 }

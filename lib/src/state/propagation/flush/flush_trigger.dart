@@ -55,8 +55,6 @@ enum FlushTrigger {
 
 void _inMicrotask(VoidCallback callback) => scheduleMicrotask(callback);
 
-void _atFrameStart(VoidCallback callback) =>
-    SchedulerBinding.instance.scheduleFrameCallback((_) => callback());
+void _atFrameStart(VoidCallback callback) => SchedulerBinding.instance.scheduleFrameCallback((_) => callback());
 
-void _afterFrame(VoidCallback callback) =>
-    SchedulerBinding.instance.addPostFrameCallback((_) => callback());
+void _afterFrame(VoidCallback callback) => SchedulerBinding.instance.addPostFrameCallback((_) => callback());

@@ -45,81 +45,37 @@ import 'package:fiber_app/src/values/measure/units/scaled_unit.dart';
 /// ```
 enum VolumeUnit implements ScaledUnit {
   /// A milliliter, a thousandth of a liter.
-  milliliter(
-    factor: 1e-3,
-    symbol: 'mL',
-    names: ['ml', 'milliliter', 'milliliters', 'millilitre', 'millilitres'],
-  ),
+  milliliter(factor: 1e-3, symbol: 'mL', names: ['ml', 'milliliter', 'milliliters', 'millilitre', 'millilitres']),
 
   /// A centiliter, a hundredth of a liter.
-  centiliter(
-    factor: 1e-2,
-    symbol: 'cL',
-    names: ['cl', 'centiliter', 'centiliters', 'centilitre', 'centilitres'],
-  ),
+  centiliter(factor: 1e-2, symbol: 'cL', names: ['cl', 'centiliter', 'centiliters', 'centilitre', 'centilitres']),
 
   /// A deciliter, a tenth of a liter.
-  deciliter(
-    factor: 0.1,
-    symbol: 'dL',
-    names: ['dl', 'deciliter', 'deciliters', 'decilitre', 'decilitres'],
-  ),
+  deciliter(factor: 0.1, symbol: 'dL', names: ['dl', 'deciliter', 'deciliters', 'decilitre', 'decilitres']),
 
   /// A liter, a cubic decimeter.
-  liter(
-    factor: 1,
-    symbol: 'L',
-    names: ['l', 'ℓ', 'liter', 'liters', 'litre', 'litres'],
-  ),
+  liter(factor: 1, symbol: 'L', names: ['l', 'ℓ', 'liter', 'liters', 'litre', 'litres']),
 
   /// A cubic centimeter, a milliliter.
-  cubicCentimeter(
-    factor: 1e-3,
-    symbol: 'cm³',
-    names: ['cm3', 'cc', 'cubic centimeter', 'cubic centimeters'],
-  ),
+  cubicCentimeter(factor: 1e-3, symbol: 'cm³', names: ['cm3', 'cc', 'cubic centimeter', 'cubic centimeters']),
 
   /// A cubic meter, the coherent SI unit of volume, 1000 liters.
-  cubicMeter(
-    factor: 1000,
-    symbol: 'm³',
-    names: ['m3', 'cubic meter', 'cubic meters', 'cubic metre', 'cubic metres'],
-  ),
+  cubicMeter(factor: 1000, symbol: 'm³', names: ['m3', 'cubic meter', 'cubic meters', 'cubic metre', 'cubic metres']),
 
   /// A cubic inch, exactly 16.387064 milliliters.
-  cubicInch(
-    factor: 0.016387064,
-    symbol: 'in³',
-    names: ['in3', 'cu in', 'cubic inch', 'cubic inches'],
-  ),
+  cubicInch(factor: 0.016387064, symbol: 'in³', names: ['in3', 'cu in', 'cubic inch', 'cubic inches']),
 
   /// A cubic foot, exactly 28.316846592 liters.
-  cubicFoot(
-    factor: 28.316846592,
-    symbol: 'ft³',
-    names: ['ft3', 'cu ft', 'cubic foot', 'cubic feet'],
-  ),
+  cubicFoot(factor: 28.316846592, symbol: 'ft³', names: ['ft3', 'cu ft', 'cubic foot', 'cubic feet']),
 
   /// A US teaspoon, a sixth of a US fluid ounce.
-  teaspoonUs(
-    factor: 4.92892159375e-3,
-    symbol: 'tsp',
-    names: ['teaspoon', 'teaspoons'],
-  ),
+  teaspoonUs(factor: 4.92892159375e-3, symbol: 'tsp', names: ['teaspoon', 'teaspoons']),
 
   /// A US tablespoon, half a US fluid ounce.
-  tablespoonUs(
-    factor: 0.01478676478125,
-    symbol: 'tbsp',
-    names: ['tablespoon', 'tablespoons'],
-  ),
+  tablespoonUs(factor: 0.01478676478125, symbol: 'tbsp', names: ['tablespoon', 'tablespoons']),
 
   /// A US fluid ounce, a 128th of a US gallon.
-  fluidOunceUs(
-    factor: 0.0295735295625,
-    symbol: 'fl oz',
-    names: ['US fl oz', 'fluid ounce', 'fluid ounces'],
-  ),
+  fluidOunceUs(factor: 0.0295735295625, symbol: 'fl oz', names: ['US fl oz', 'fluid ounce', 'fluid ounces']),
 
   /// A US cup, 8 US fluid ounces.
   cupUs(factor: 0.2365882365, symbol: 'cup', names: ['cups']),
@@ -128,18 +84,10 @@ enum VolumeUnit implements ScaledUnit {
   pintUs(factor: 0.473176473, symbol: 'pt', names: ['US pt', 'pint', 'pints']),
 
   /// A US liquid quart, a quarter of a US gallon.
-  quartUs(
-    factor: 0.946352946,
-    symbol: 'qt',
-    names: ['US qt', 'quart', 'quarts'],
-  ),
+  quartUs(factor: 0.946352946, symbol: 'qt', names: ['US qt', 'quart', 'quarts']),
 
   /// A US gallon, exactly 231 cubic inches.
-  gallonUs(
-    factor: 3.785411784,
-    symbol: 'gal',
-    names: ['US gal', 'gallon', 'gallons'],
-  ),
+  gallonUs(factor: 3.785411784, symbol: 'gal', names: ['US gal', 'gallon', 'gallons']),
 
   /// An imperial fluid ounce, a 160th of an imperial gallon.
   fluidOunceImperial(
@@ -149,25 +97,13 @@ enum VolumeUnit implements ScaledUnit {
   ),
 
   /// An imperial pint, an eighth of an imperial gallon.
-  pintImperial(
-    factor: 0.56826125,
-    symbol: 'imp pt',
-    names: ['imperial pint', 'imperial pints'],
-  ),
+  pintImperial(factor: 0.56826125, symbol: 'imp pt', names: ['imperial pint', 'imperial pints']),
 
   /// An imperial quart, a quarter of an imperial gallon.
-  quartImperial(
-    factor: 1.1365225,
-    symbol: 'imp qt',
-    names: ['imperial quart', 'imperial quarts'],
-  ),
+  quartImperial(factor: 1.1365225, symbol: 'imp qt', names: ['imperial quart', 'imperial quarts']),
 
   /// An imperial gallon, exactly 4.54609 liters.
-  gallonImperial(
-    factor: 4.54609,
-    symbol: 'imp gal',
-    names: ['imperial gallon', 'imperial gallons'],
-  );
+  gallonImperial(factor: 4.54609, symbol: 'imp gal', names: ['imperial gallon', 'imperial gallons']);
 
   @override
   final double factor;
@@ -177,9 +113,5 @@ enum VolumeUnit implements ScaledUnit {
   final List<String> names;
 
   /// A unit of [factor] liters, written [symbol] and read by [names].
-  const VolumeUnit({
-    required this.factor,
-    required this.symbol,
-    required this.names,
-  });
+  const VolumeUnit({required this.factor, required this.symbol, required this.names});
 }

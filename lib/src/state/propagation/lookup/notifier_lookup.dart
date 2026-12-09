@@ -49,14 +49,10 @@ T lookUpNotifier<T extends ChangeNotifier>(BuildContext context) {
 /// when it is replaced: for a callback, a `create`, or a builder that runs
 /// once.
 @internal
-T findNotifier<T extends ChangeNotifier>(BuildContext context) =>
-    _scopeOf<T>(context).notifier;
+T findNotifier<T extends ChangeNotifier>(BuildContext context) => _scopeOf<T>(context).notifier;
 
-NotifierScopeElement<T> _scopeOf<T extends ChangeNotifier>(
-  BuildContext context,
-) {
-  final scope = context
-      .getElementForInheritedWidgetOfExactType<NotifierScope<T>>();
+NotifierScopeElement<T> _scopeOf<T extends ChangeNotifier>(BuildContext context) {
+  final scope = context.getElementForInheritedWidgetOfExactType<NotifierScope<T>>();
   if (scope is NotifierScopeElement<T>) return scope;
   throw providerNotFoundError<T>(context);
 }

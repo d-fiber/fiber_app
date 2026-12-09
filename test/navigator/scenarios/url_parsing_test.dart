@@ -67,9 +67,7 @@ void main() {
       });
     }
 
-    testWidgets('a broken escape in the path shows the not found screen', (
-      tester,
-    ) async {
+    testWidgets('a broken escape in the path shows the not found screen', (tester) async {
       // Arrange
       final router = await pumpRouter(tester: tester, router: sampleRouter());
 
@@ -82,9 +80,7 @@ void main() {
       expect(find.textContaining('No screen at'), findsOneWidget);
     });
 
-    testWidgets('a broken escape in the query reads as no value', (
-      tester,
-    ) async {
+    testWidgets('a broken escape in the query reads as no value', (tester) async {
       // Arrange
       final router = await pumpRouter(tester: tester, router: sampleRouter());
 
@@ -119,9 +115,7 @@ void main() {
       });
     }
 
-    testWidgets('an impossible date is carried over, as DateTime.parse does', (
-      tester,
-    ) async {
+    testWidgets('an impossible date is carried over, as DateTime.parse does', (tester) async {
       // Arrange
       await pumpRouter(tester: tester, router: sampleRouter());
 
@@ -141,10 +135,7 @@ void main() {
       _Link(location: '/item/3/', shows: 'item 3 tab null'),
       _Link(location: '/home/', shows: 'home'),
       _Link(location: '/', shows: 'root'),
-      _Link(
-        location: 'https://example.com/item/4?tab=1',
-        shows: 'item 4 tab 1',
-      ),
+      _Link(location: 'https://example.com/item/4?tab=1', shows: 'item 4 tab 1'),
     ]) {
       testWidgets('${link.location} opens its screen', (tester) async {
         // Arrange
@@ -184,9 +175,7 @@ void main() {
       expect(router.current.value?.path('value'), long);
     });
 
-    testWidgets('the app starts on the root when it is the initial location', (
-      tester,
-    ) async {
+    testWidgets('the app starts on the root when it is the initial location', (tester) async {
       // Arrange
       final router = sampleRouter(initialLocation: '/');
 
@@ -199,15 +188,11 @@ void main() {
   });
 
   group('not found', () {
-    testWidgets('the notFound builder of the app shows an unknown location', (
-      tester,
-    ) async {
+    testWidgets('the notFound builder of the app shows an unknown location', (tester) async {
       // Arrange
       await pumpRouter(
         tester: tester,
-        router: sampleRouter(
-          notFound: (state) => Text('lost at ${state.uri.path}'),
-        ),
+        router: sampleRouter(notFound: (state) => Text('lost at ${state.uri.path}')),
       );
 
       // Act
@@ -217,9 +202,7 @@ void main() {
       expect(find.text('lost at /nowhere/at/all'), findsOneWidget);
     });
 
-    testWidgets('the not found screen can be closed back to the stack', (
-      tester,
-    ) async {
+    testWidgets('the not found screen can be closed back to the stack', (tester) async {
       // Arrange
       final router = await pumpRouter(tester: tester, router: sampleRouter());
       final result = router.push<Object?>(location: '/nowhere');

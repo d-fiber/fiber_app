@@ -51,11 +51,7 @@ import 'package:flutter/widgets.dart';
 ///
 /// Each notifier can also be read lower in the tree with
 /// `context.read<P1>()`. The three types must be different.
-final class ProviderMulti3<
-  P1 extends ChangeNotifier,
-  P2 extends ChangeNotifier,
-  P3 extends ChangeNotifier
->
+final class ProviderMulti3<P1 extends ChangeNotifier, P2 extends ChangeNotifier, P3 extends ChangeNotifier>
     extends ProviderMulti {
   /// Creates notifier 1, once.
   final P1 Function() create1;
@@ -67,13 +63,7 @@ final class ProviderMulti3<
   final P3 Function() create3;
 
   /// Builds the screen once. Never rebuilt by `notifyListeners()`.
-  final Widget Function(
-    BuildContext context,
-    P1 provider1,
-    P2 provider2,
-    P3 provider3,
-  )
-  builder;
+  final Widget Function(BuildContext context, P1 provider1, P2 provider2, P3 provider3) builder;
 
   /// The notifiers created by the `create` functions, given to [builder].
   const ProviderMulti3({
@@ -92,10 +82,6 @@ final class ProviderMulti3<
   ];
 
   @override
-  Widget buildScreen(BuildContext context) => builder(
-    context,
-    findNotifier<P1>(context),
-    findNotifier<P2>(context),
-    findNotifier<P3>(context),
-  );
+  Widget buildScreen(BuildContext context) =>
+      builder(context, findNotifier<P1>(context), findNotifier<P2>(context), findNotifier<P3>(context));
 }

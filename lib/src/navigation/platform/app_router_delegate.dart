@@ -50,11 +50,7 @@ final class AppRouterDelegate extends RouterDelegate<RouteStack>
   /// The delegate whose navigator reports to an observer of each factory
   /// of `defaults`, then to `observers`, and is wrapped in `scope`, which
   /// gives the router to the screens.
-  AppRouterDelegate({
-    required this._scope,
-    required this._defaults,
-    required this._observers,
-  });
+  AppRouterDelegate({required this._scope, required this._defaults, required this._observers});
 
   @override
   RouteStack get currentConfiguration => _stack;
@@ -81,10 +77,7 @@ final class AppRouterDelegate extends RouterDelegate<RouteStack>
         observers: _observersNow(),
         pages: [
           for (var index = 0; index < entries.length; index++)
-            EntryPage(
-              entry: entries[index],
-              isCovered: index < entries.length - 1,
-            ),
+            EntryPage(entry: entries[index], isCovered: index < entries.length - 1),
         ],
         onDidRemovePage: _onDidRemovePage,
       ),
@@ -126,10 +119,7 @@ final class AppRouterDelegate extends RouterDelegate<RouteStack>
   List<NavigatorObserver> _observersNow() {
     final factories = _defaults.factories;
     _created.removeWhere((factory, _) => !factories.contains(factory));
-    final observers = [
-      for (final factory in factories) _created[factory] ??= factory(),
-      ..._observers,
-    ];
+    final observers = [for (final factory in factories) _created[factory] ??= factory(), ..._observers];
     if (!listEquals(observers, _navigatorObservers)) {
       _navigatorObservers = observers;
     }

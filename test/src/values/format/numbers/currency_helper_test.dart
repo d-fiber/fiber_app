@@ -33,8 +33,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../../../../format/support/normalize.dart';
 
-CurrencyHelper _helper(String tag) =>
-    CurrencyHelper(language: FormatLanguage.fixed(tag));
+CurrencyHelper _helper(String tag) => CurrencyHelper(language: FormatLanguage.fixed(tag));
 
 void main() {
   test('writes a price in euros by default', () {
@@ -188,18 +187,14 @@ void main() {
   test('writes a money in its own currency from its minor units', () {
     // Arrange
     final helper = _helper('fr');
-    final total =
-        Money.of(amount: 0.1, currency: .eur) +
-        Money.of(amount: 0.2, currency: .eur);
+    final total = Money.of(amount: 0.1, currency: .eur) + Money.of(amount: 0.2, currency: .eur);
 
     // Act
     final euros = helper.format(money: total);
     final dinars = helper.format(
       money: Money.parse(text: '1234.5', currency: .kwd),
     );
-    final yens = helper.format(
-      money: const Money.minor(minorUnits: 1234, currency: Currency.jpy),
-    );
+    final yens = helper.format(money: const Money.minor(minorUnits: 1234, currency: Currency.jpy));
 
     // Assert
     expect(normalize(euros), '0,30 €');
@@ -253,12 +248,8 @@ void main() {
     final helper = _helper('fr');
 
     // Act
-    final euros = helper.formatCompact(
-      Money.of(amount: 1250000, currency: .eur),
-    );
-    final dinars = helper.formatCompact(
-      Money.of(amount: 1250000, currency: .kwd),
-    );
+    final euros = helper.formatCompact(Money.of(amount: 1250000, currency: .eur));
+    final dinars = helper.formatCompact(Money.of(amount: 1250000, currency: .kwd));
 
     // Assert
     expect(normalize(euros), '1,25 M €');

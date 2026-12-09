@@ -32,10 +32,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/intl.dart';
 
 void main() {
-  final english = NumberFormat.decimalPatternDigits(
-    locale: 'en',
-    decimalDigits: 1,
-  );
+  final english = NumberFormat.decimalPatternDigits(locale: 'en', decimalDigits: 1);
 
   test('writes a negative number that rounds to zero without its sign', () {
     // Arrange
@@ -64,10 +61,7 @@ void main() {
     const core = '12';
 
     // Act
-    final texts = [
-      english.affixed(core: core, isNegative: true),
-      english.affixed(core: core, isNegative: false),
-    ];
+    final texts = [english.affixed(core: core, isNegative: true), english.affixed(core: core, isNegative: false)];
 
     // Assert
     expect(texts, ['-12', '12']);

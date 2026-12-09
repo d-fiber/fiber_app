@@ -59,8 +59,7 @@ const String providerExplainRebuildsExtension = 'ext.provider.explainRebuilds';
 /// The service extension of the useless notify warnings, see
 /// `ProviderDebug.warnOnUselessNotifyExtension`.
 @internal
-const String providerWarnOnUselessNotifyExtension =
-    'ext.provider.warnOnUselessNotify';
+const String providerWarnOnUselessNotifyExtension = 'ext.provider.warnOnUselessNotify';
 
 /// The event posted for each useless notify, see
 /// `ProviderDebug.uselessNotifyEvent`.
@@ -74,13 +73,10 @@ const String providerRebuildEvent = 'provider:rebuild';
 /// Sends the tracking events to DevTools. Tests replace it to read the
 /// events.
 @visibleForTesting
-void Function(String eventKind, Map<Object?, Object?> eventData)
-debugProviderPostEvent = developer.postEvent;
+void Function(String eventKind, Map<Object?, Object?> eventData) debugProviderPostEvent = developer.postEvent;
 
 /// Posts [eventData] to DevTools as an event of [eventKind], through
 /// [debugProviderPostEvent].
 @internal
-void postProviderEvent({
-  required String eventKind,
-  required Map<Object?, Object?> eventData,
-}) => debugProviderPostEvent(eventKind, eventData);
+void postProviderEvent({required String eventKind, required Map<Object?, Object?> eventData}) =>
+    debugProviderPostEvent(eventKind, eventData);

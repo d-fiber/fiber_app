@@ -60,18 +60,10 @@ void main() {
     const regions = ['FR', 'ch', 'US', 'JP', 'BR'];
 
     // Act
-    final currencies = [
-      for (final region in regions) Currency.ofRegion(region),
-    ];
+    final currencies = [for (final region in regions) Currency.ofRegion(region)];
 
     // Assert
-    expect(currencies, [
-      Currency.eur,
-      Currency.chf,
-      Currency.usd,
-      Currency.jpy,
-      Currency.brl,
-    ]);
+    expect(currencies, [Currency.eur, Currency.chf, Currency.usd, Currency.jpy, Currency.brl]);
   });
 
   test('gives null for an unknown region or code', () {

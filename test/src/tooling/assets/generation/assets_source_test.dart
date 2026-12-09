@@ -36,10 +36,7 @@ import '../../../../assets/support/temporary_app.dart';
 
 /// The source generated for an app holding the empty files [paths],
 /// importing the typed assets from [runtimeImport].
-String _sourceOf(
-  List<String> paths, {
-  String runtimeImport = fiberAppLibrary,
-}) => assetsSourceOf(
+String _sourceOf(List<String> paths, {String runtimeImport = fiberAppLibrary}) => assetsSourceOf(
   root: readAssetTree(project: appWith(paths), root: 'assets'),
   runtimeImport: runtimeImport,
 );
@@ -88,12 +85,7 @@ void main() {
         '}\n',
       ),
     );
-    expect(
-      code,
-      contains(
-        "GenAssetImage get icon => const GenAssetImage('assets/images/icon.png');",
-      ),
-    );
+    expect(code, contains("GenAssetImage get icon => const GenAssetImage('assets/images/icon.png');"));
     expect(
       code,
       contains(
@@ -135,40 +127,18 @@ void main() {
     final code = _sourceOf(paths);
 
     // Assert
-    expect(
-      code,
-      contains("static const GenAssetImage a = GenAssetImage('assets/a.png');"),
-    );
-    expect(
-      code,
-      contains("static const GenAssetImage b = GenAssetImage('assets/b.JPG');"),
-    );
+    expect(code, contains("static const GenAssetImage a = GenAssetImage('assets/a.png');"));
+    expect(code, contains("static const GenAssetImage b = GenAssetImage('assets/b.JPG');"));
     for (final name in ['c', 'd', 'e', 'f', 'g']) {
       expect(code, contains('static const GenAssetImage $name = '));
     }
-    expect(
-      code,
-      contains("static const GenAssetSvg h = GenAssetSvg('assets/h.svg');"),
-    );
-    expect(
-      code,
-      contains(
-        "static const GenAssetJsonFile i = GenAssetJsonFile('assets/i.json');",
-      ),
-    );
+    expect(code, contains("static const GenAssetSvg h = GenAssetSvg('assets/h.svg');"));
+    expect(code, contains("static const GenAssetJsonFile i = GenAssetJsonFile('assets/i.json');"));
+    expect(code, contains("static const GenAssetCsvFile j = GenAssetCsvFile('assets/j.csv');"));
     expect(
       code,
       contains(
-        "static const GenAssetCsvFile j = GenAssetCsvFile('assets/j.csv');",
-      ),
-    );
-    expect(
-      code,
-      contains(
-        'static const GenAssetCsvFile k = GenAssetCsvFile(\n'
-        "    'assets/k.tsv',\n"
-        '    delimiter: GenAssetCsvDelimiter.tab,\n'
-        '  );',
+        "static const GenAssetCsvFile k = GenAssetCsvFile('assets/k.tsv', delimiter: GenAssetCsvDelimiter.tab);",
       ),
     );
     for (final name in ['l', 'm', 'n', 'o', 'p', 'q', 'r']) {
@@ -178,41 +148,16 @@ void main() {
 
   test('gives the bytes of a file no other kind claims, and of a sound', () {
     // Arrange
-    final paths = [
-      'assets/intro.mp4',
-      'assets/media/click.mp3',
-      'assets/media/guide.pdf',
-      'assets/media/README',
-    ];
+    final paths = ['assets/intro.mp4', 'assets/media/click.mp3', 'assets/media/guide.pdf', 'assets/media/README'];
 
     // Act
     final code = _sourceOf(paths);
 
     // Assert
-    expect(
-      code,
-      contains(
-        "static const GenAssetBinary intro = GenAssetBinary('assets/intro.mp4');",
-      ),
-    );
-    expect(
-      code,
-      contains(
-        "GenAssetAudio get click => const GenAssetAudio('assets/media/click.mp3');",
-      ),
-    );
-    expect(
-      code,
-      contains(
-        "GenAssetBinary get guide => const GenAssetBinary('assets/media/guide.pdf');",
-      ),
-    );
-    expect(
-      code,
-      contains(
-        "GenAssetBinary get readme => const GenAssetBinary('assets/media/README');",
-      ),
-    );
+    expect(code, contains("static const GenAssetBinary intro = GenAssetBinary('assets/intro.mp4');"));
+    expect(code, contains("GenAssetAudio get click => const GenAssetAudio('assets/media/click.mp3');"));
+    expect(code, contains("GenAssetBinary get guide => const GenAssetBinary('assets/media/guide.pdf');"));
+    expect(code, contains("GenAssetBinary get readme => const GenAssetBinary('assets/media/README');"));
     expect(code, isNot(contains('String get')));
     expect(code, isNot(contains('allImages')));
   });
@@ -225,18 +170,8 @@ void main() {
     final code = _sourceOf(paths);
 
     // Assert
-    expect(
-      code,
-      contains(
-        "GenAssetBinary get mp4 => const GenAssetBinary('assets/intro.mp4');",
-      ),
-    );
-    expect(
-      code,
-      contains(
-        "GenAssetImage get png => const GenAssetImage('assets/intro.png');",
-      ),
-    );
+    expect(code, contains("GenAssetBinary get mp4 => const GenAssetBinary('assets/intro.mp4');"));
+    expect(code, contains("GenAssetImage get png => const GenAssetImage('assets/intro.png');"));
   });
 
   test('imports the typed assets from the library it is given', () {
@@ -261,12 +196,7 @@ void main() {
 
   test('lists every image, and only the images, in allImages', () {
     // Arrange
-    final paths = [
-      'assets/logo.png',
-      'assets/logo.svg',
-      'assets/data/a.json',
-      'assets/images/b.jpg',
-    ];
+    final paths = ['assets/logo.png', 'assets/logo.svg', 'assets/data/a.json', 'assets/images/b.jpg'];
 
     // Act
     final code = _sourceOf(paths);
@@ -275,17 +205,15 @@ void main() {
     expect(
       code,
       contains(
-        '  static const List<GenAssetImage> allImages = [\n'
-        "    GenAssetImage('assets/logo.png'),\n"
-        "    GenAssetImage('assets/images/b.jpg'),\n"
-        '  ];\n',
+        "  static const List<GenAssetImage> allImages = [GenAssetImage('assets/logo.png'), "
+        "GenAssetImage('assets/images/b.jpg')];\n",
       ),
     );
   });
 
   test('wraps a long typed getter as dart format does', () {
     // Arrange
-    final paths = ['assets/illustrations/onboarding/welcome_screen.png'];
+    final paths = ['assets/illustrations/onboarding/first_launch/seasonal/welcome_screen.png'];
 
     // Act
     final code = _sourceOf(paths);
@@ -295,7 +223,7 @@ void main() {
       code,
       contains(
         '  GenAssetImage get welcomeScreen =>\n'
-        "      const GenAssetImage('assets/illustrations/onboarding/welcome_screen.png');\n",
+        "      const GenAssetImage('assets/illustrations/onboarding/first_launch/seasonal/welcome_screen.png');\n",
       ),
     );
   });

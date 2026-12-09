@@ -80,10 +80,7 @@ Future<ModelTestResult> findNotifierModelFailure<T extends ChangeNotifier>({
     actions.map((action) => action.name).toSet().length == actions.length,
     'notifierModelTest: action names must be unique',
   );
-  assert(
-    maxElapse == null || fakeAsync,
-    'notifierModelTest: maxElapse needs fakeAsync: true',
-  );
+  assert(maxElapse == null || fakeAsync, 'notifierModelTest: maxElapse needs fakeAsync: true');
   assert(runs > 0 && maxSteps > 0, 'runs and maxSteps must be positive');
   final actualSeed = seed ?? math.Random().nextInt(1 << 32);
   final mode = ModelRunMode.of(fakeAsync: fakeAsync, maxElapse: maxElapse);
@@ -120,23 +117,15 @@ final class _FailureSearch<T extends ChangeNotifier> {
   final int runs;
   final int maxShrinks;
 
-  _FailureSearch({
-    required this.runner,
-    required this.seed,
-    required this.runs,
-    required this.maxShrinks,
-  });
+  _FailureSearch({required this.runner, required this.seed, required this.runs, required this.maxShrinks});
 
   Future<ModelTestResult> run(int maxSteps) async {
     final master = math.Random(seed);
     var totalSteps = 0;
     for (var run = 1; run <= runs; run++) {
       final runSeed = master.nextInt(1 << 32);
-      final length =
-          1 + math.Random(runSeed ^ _lengthSeedSalt).nextInt(maxSteps);
-      final outcome = await runner.execute(
-        GeneratedSteps<T>(random: math.Random(runSeed), length: length),
-      );
+      final length = 1 + math.Random(runSeed ^ _lengthSeedSalt).nextInt(maxSteps);
+      final outcome = await runner.execute(GeneratedSteps<T>(random: math.Random(runSeed), length: length));
       totalSteps += outcome.steps.length;
       if (outcome.failure case final failure?) {
         return ModelTestResult.fromRuns(
@@ -158,11 +147,7 @@ final class _FailureSearch<T extends ChangeNotifier> {
   }) async {
     final replay = await runner.execute(ReplayedSteps<T>(outcome.steps));
     final isReproducible = replay.hasFailed;
-    final shrinker = ModelShrinker<T>(
-      runner: runner,
-      failing: outcome,
-      maxReplays: maxShrinks,
-    );
+    final shrinker = ModelShrinker<T>(runner: runner, failing: outcome, maxReplays: maxShrinks);
     if (isReproducible) {
       await shrinker.shrink();
     }

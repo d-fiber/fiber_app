@@ -64,19 +64,13 @@ final class DebugRegistry {
   bool isEnabled = false;
 
   /// The builders by state.
-  final Expando<ConsumerRecord> consumerRecords = Expando<ConsumerRecord>(
-    'provider consumer',
-  );
+  final Expando<ConsumerRecord> consumerRecords = Expando<ConsumerRecord>('provider consumer');
 
   /// The notifiers by notifier.
-  final Expando<NotifierRecord> notifierRecords = Expando<NotifierRecord>(
-    'provider notifier',
-  );
+  final Expando<NotifierRecord> notifierRecords = Expando<NotifierRecord>('provider notifier');
 
   /// The `ProviderOpacity` and `ProviderPaint` widgets by state.
-  final Expando<RenderRecord> renderRecords = Expando<RenderRecord>(
-    'provider render',
-  );
+  final Expando<RenderRecord> renderRecords = Expando<RenderRecord>('provider render');
 
   /// The tracked `ProviderOpacity` and `ProviderPaint` widgets, in the order
   /// they were seen.
@@ -123,10 +117,7 @@ final class DebugRegistry {
 
   /// The record of a `ProviderOpacity` or `ProviderPaint` [state], created if
   /// needed with [kind].
-  RenderRecord renderRecord({
-    required State state,
-    required RebuildOverlayKind kind,
-  }) {
+  RenderRecord renderRecord({required State state, required RebuildOverlayKind kind}) {
     if (renderRecords[state] case final record?) return record;
     final record = RenderRecord(id: ++_nextRenderId, state: state, kind: kind);
     renderRecords[state] = record;
@@ -148,11 +139,7 @@ final class DebugRegistry {
   /// Tracks a `ProviderBuilder` [state] built before the tracking was
   /// enabled, with its [debugLabel] and [child]: its next build is
   /// explained as a rebuild.
-  void adoptConsumer({
-    required State state,
-    String? debugLabel,
-    Widget? child,
-  }) {
+  void adoptConsumer({required State state, String? debugLabel, Widget? child}) {
     if (consumerRecords[state] != null) return;
     _addConsumer(state)
       ..debugLabel = debugLabel
@@ -166,11 +153,7 @@ final class DebugRegistry {
     final state = build.state;
     final record = consumerRecords[state] ?? _addConsumer(state);
     final notifier = notifierRecord(build.notifier);
-    final explanation = explainRebuild(
-      record: record,
-      notifier: notifier,
-      build: build,
-    );
+    final explanation = explainRebuild(record: record, notifier: notifier, build: build);
     record
       ..debugLabel = build.debugLabel
       ..hasSelect = build.hasSelect
@@ -183,8 +166,7 @@ final class DebugRegistry {
       ..isShown = false
       ..lastRebuild = explanation;
     _judge.settleCheckOnBuild(record);
-    record.reasons[explanation.reason] =
-        (record.reasons[explanation.reason] ?? 0) + 1;
+    record.reasons[explanation.reason] = (record.reasons[explanation.reason] ?? 0) + 1;
     record.onEvent();
     if (!notifier.isListed) {
       notifier.isListed = true;
@@ -216,10 +198,7 @@ final class DebugRegistry {
   /// tracked builder listens to [record]; otherwise it is only remembered
   /// for the rebuild explanations.
   void onNotify({required NotifierRecord record, bool isCounted = true}) {
-    final notify = PendingNotify(
-      sequence: ++_sequence,
-      stack: StackTrace.current,
-    );
+    final notify = PendingNotify(sequence: ++_sequence, stack: StackTrace.current);
     record
       ..totalNotifies += 1
       ..lastNotify = notify;
@@ -298,10 +277,7 @@ final class DebugRegistry {
 
   /// Tracks the `ProviderBuilder` [state] and returns its new record.
   ConsumerRecord _addConsumer(State state) {
-    final record = ConsumerRecord(
-      id: DebugConsumerId(++_nextConsumerId),
-      state: state,
-    );
+    final record = ConsumerRecord(id: DebugConsumerId(++_nextConsumerId), state: state);
     consumerRecords[state] = record;
     _consumers.add(record);
     return record;
@@ -329,9 +305,7 @@ final class DebugRegistry {
   /// builder follows and that have no notify left to judge.
   void _pruneUnusedNotifiers() {
     bool isUnused(NotifierRecord notifier) =>
-        notifier.consumers.isEmpty &&
-        notifier.pending.isEmpty &&
-        notifier.awaiting.isEmpty;
+        notifier.consumers.isEmpty && notifier.pending.isEmpty && notifier.awaiting.isEmpty;
     var extra = -_maxUnusedNotifiers;
     for (final notifier in _notifiers) {
       if (isUnused(notifier)) {

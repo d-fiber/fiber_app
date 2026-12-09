@@ -44,17 +44,11 @@ final class TimelineToolbar extends StatelessWidget {
   final int shown;
 
   /// The toolbar of [controller], [shown] events being visible.
-  const TimelineToolbar({
-    super.key,
-    required this.controller,
-    required this.shown,
-  });
+  const TimelineToolbar({super.key, required this.controller, required this.shown});
 
   @override
   Widget build(BuildContext context) {
-    final pauseNote = controller.isPaused
-        ? ', paused (${controller.droppedEvents} ignored)'
-        : '';
+    final pauseNote = controller.isPaused ? ', paused (${controller.droppedEvents} ignored)' : '';
     return Padding(
       padding: const EdgeInsets.all(8),
       child: Wrap(
@@ -95,10 +89,7 @@ final class TimelineToolbar extends StatelessWidget {
             icon: const Icon(Icons.delete_sweep_outlined),
             onPressed: controller.clearTimeline,
           ),
-          Text(
-            '$shown / ${controller.events.length} events$pauseNote',
-            key: const Key('timeline-count'),
-          ),
+          Text('$shown / ${controller.events.length} events$pauseNote', key: const Key('timeline-count')),
         ],
       ),
     );
@@ -116,9 +107,7 @@ final class _NotifierFilter extends StatelessWidget {
   Widget build(BuildContext context) {
     final notifiers = controller.stats?.notifiers ?? const <NotifierInfo>[];
     final filter = controller.notifierFilter;
-    final selected = notifiers.any((notifier) => notifier.id == filter)
-        ? filter
-        : null;
+    final selected = notifiers.any((notifier) => notifier.id == filter) ? filter : null;
     return DropdownButton<NotifierId?>(
       key: const Key('notifier-filter'),
       value: selected,
@@ -126,10 +115,7 @@ final class _NotifierFilter extends StatelessWidget {
       items: [
         const DropdownMenuItem<NotifierId?>(child: Text('All notifiers')),
         for (final notifier in notifiers)
-          DropdownMenuItem<NotifierId?>(
-            value: notifier.id,
-            child: Text(notifier.label),
-          ),
+          DropdownMenuItem<NotifierId?>(value: notifier.id, child: Text(notifier.label)),
       ],
       onChanged: (value) => controller.notifierFilter = value,
     );
@@ -149,10 +135,7 @@ final class _KindFilter extends StatelessWidget {
       segments: const [
         ButtonSegment(value: TimelineKind.all, label: Text('All')),
         ButtonSegment(value: TimelineKind.rebuilds, label: Text('Rebuilds')),
-        ButtonSegment(
-          value: TimelineKind.uselessNotifies,
-          label: Text('Useless notifies'),
-        ),
+        ButtonSegment(value: TimelineKind.uselessNotifies, label: Text('Useless notifies')),
       ],
       selected: {controller.kind},
       onSelectionChanged: (selection) => controller.kind = selection.single,

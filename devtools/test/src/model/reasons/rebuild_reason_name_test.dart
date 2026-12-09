@@ -34,13 +34,7 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   test('RebuildReasonName.kind', () {
     // Assert
-    expect(
-      const RebuildReasonName('selectChanged').kind,
-      RebuildReasonKind.selectChanged,
-    );
-    expect(
-      const RebuildReasonName('teleported').kind,
-      RebuildReasonKind.unknown,
-    );
+    expect(const RebuildReasonName('selectChanged').kind, RebuildReasonKind.selectChanged);
+    expect(const RebuildReasonName('teleported').kind, RebuildReasonKind.unknown);
   });
 }

@@ -31,8 +31,7 @@ import 'package:fiber_app_lints/strings.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  String write(String csv) =>
-      writeStrings(table: StringTable.parse(csv), csvPath: 'strings.csv');
+  String write(String csv) => writeStrings(table: StringTable.parse(csv), csvPath: 'strings.csv');
 
   test('writes S with one field per group and a getter per string', () {
     // Arrange
@@ -57,10 +56,7 @@ void main() {
     const csv = 'group;id;en\n';
 
     // Act
-    final code = writeStrings(
-      table: StringTable.parse(csv),
-      csvPath: 'assets/texts.csv',
-    );
+    final code = writeStrings(table: StringTable.parse(csv), csvPath: 'assets/texts.csv');
 
     // Assert
     expect(
@@ -92,14 +88,8 @@ void main() {
       ),
     );
     expect(code, contains("Locale.fromSubtags(languageCode: 'en')"));
-    expect(
-      code,
-      contains("Locale.fromSubtags(languageCode: 'pt', countryCode: 'BR')"),
-    );
-    expect(
-      code,
-      contains("Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hant')"),
-    );
+    expect(code, contains("Locale.fromSubtags(languageCode: 'pt', countryCode: 'BR')"));
+    expect(code, contains("Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hant')"));
   });
 
   test('resolves the phone language again only for new locales', () {
@@ -178,10 +168,7 @@ void main() {
     final code = write(csv);
 
     // Assert
-    expect(
-      code,
-      contains('static Language get current => _fromApp ?? _phoneLanguage();'),
-    );
+    expect(code, contains('static Language get current => _fromApp ?? _phoneLanguage();'));
     expect(code, isNot(contains('_forced')));
     expect(code, isNot(contains('static set')));
   });
@@ -215,11 +202,7 @@ void main() {
     const csv = 'group;id;en;fr\ncommon;next;Next;Suivant\n';
 
     // Act
-    final code = writeStrings(
-      table: StringTable.parse(csv),
-      csvPath: 'strings.csv',
-      format: FormatLibrary.fiberApp,
-    );
+    final code = writeStrings(table: StringTable.parse(csv), csvPath: 'strings.csv', format: FormatLibrary.fiberApp);
 
     // Assert
     expect(
@@ -253,11 +236,7 @@ void main() {
     const csv = 'group;id;en;fr\ncommon;next;Next;Suivant\n';
 
     // Act
-    final code = writeStrings(
-      table: StringTable.parse(csv),
-      csvPath: 'strings.csv',
-      format: FormatLibrary.fiberApp,
-    );
+    final code = writeStrings(table: StringTable.parse(csv), csvPath: 'strings.csv', format: FormatLibrary.fiberApp);
 
     // Assert
     expect(

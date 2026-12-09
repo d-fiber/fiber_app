@@ -72,36 +72,24 @@ final class Budget {
   final int? maxNotifies;
 
   /// A budget with the given caps; the ones left `null` are not checked.
-  const Budget({
-    this.maxBuilds,
-    this.maxSelectEvaluations,
-    this.maxFrames,
-    this.maxWidgetBuilds,
-    this.maxNotifies,
-  });
+  const Budget({this.maxBuilds, this.maxSelectEvaluations, this.maxFrames, this.maxWidgetBuilds, this.maxNotifies});
 
   /// The caps exceeded by [report], one line each such as `builds: 3 > 1`,
   /// empty when [report] is within this budget.
   List<String> violations(BudgetReport report) => [
-    if (maxBuilds case final max? when report.builds > max)
-      'builds: ${report.builds} > $max',
-    if (maxSelectEvaluations case final max?
-        when report.selectEvaluations > max)
+    if (maxBuilds case final max? when report.builds > max) 'builds: ${report.builds} > $max',
+    if (maxSelectEvaluations case final max? when report.selectEvaluations > max)
       'select evaluations: ${report.selectEvaluations} > $max',
-    if (maxFrames case final max? when report.frames > max)
-      'frames: ${report.frames} > $max',
-    if (maxWidgetBuilds case final max? when report.widgetBuilds > max)
-      'widget builds: ${report.widgetBuilds} > $max',
-    if (maxNotifies case final max? when report.notifies > max)
-      'notifies: ${report.notifies} > $max',
+    if (maxFrames case final max? when report.frames > max) 'frames: ${report.frames} > $max',
+    if (maxWidgetBuilds case final max? when report.widgetBuilds > max) 'widget builds: ${report.widgetBuilds} > $max',
+    if (maxNotifies case final max? when report.notifies > max) 'notifies: ${report.notifies} > $max',
   ];
 
   @override
   String toString() {
     final caps = [
       if (maxBuilds != null) 'maxBuilds: $maxBuilds',
-      if (maxSelectEvaluations != null)
-        'maxSelectEvaluations: $maxSelectEvaluations',
+      if (maxSelectEvaluations != null) 'maxSelectEvaluations: $maxSelectEvaluations',
       if (maxFrames != null) 'maxFrames: $maxFrames',
       if (maxWidgetBuilds != null) 'maxWidgetBuilds: $maxWidgetBuilds',
       if (maxNotifies != null) 'maxNotifies: $maxNotifies',

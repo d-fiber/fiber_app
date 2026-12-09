@@ -36,8 +36,7 @@ import 'support/tricky_texts.dart';
 /// The texts of the only language of [table], by `group.id`.
 Map<String, String> _textsOf(StringTable table) => {
   for (final group in table.groups)
-    for (final string in group.strings)
-      '${group.name}.${string.id}': string.texts.single,
+    for (final string in group.strings) '${group.name}.${string.id}': string.texts.single,
 };
 
 void main() {
@@ -49,10 +48,7 @@ void main() {
     final texts = _textsOf(StringTable.parse(csv));
 
     // Assert
-    expect(texts, {
-      for (final MapEntry(key: id, value: text) in trickyTexts.entries)
-        'content.$id': text,
-    });
+    expect(texts, {for (final MapEntry(key: id, value: text) in trickyTexts.entries) 'content.$id': text});
   });
 
   test(r'a $ and a backslash are escaped in the generated literal', () {
@@ -63,10 +59,7 @@ void main() {
     final generated = generatedOf(csv);
 
     // Assert
-    expect(
-      generated,
-      containsCode(r"String get dollar => 'Price: \$price or \${total} \$';"),
-    );
+    expect(generated, containsCode(r"String get dollar => 'Price: \$price or \${total} \$';"));
     expect(generated, contains(r"'C:\\Users\\new\\table \\n is not"));
   });
 

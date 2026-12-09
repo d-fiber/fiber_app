@@ -117,8 +117,7 @@ final class ViewDeclaration {
         folders: [for (final folder in folders) '$folder'],
         parameters: [
           for (final parameter in parameters)
-            if (parameter case final Map<String, Object?> saved)
-              ViewParameter.fromJson(saved),
+            if (parameter case final Map<String, Object?> saved) ViewParameter.fromJson(saved),
         ],
         transition: switch (json['transition']) {
           final String code => DartCode(code),
@@ -135,16 +134,13 @@ final class ViewDeclaration {
   String get description => '$className ($library)';
 
   /// The class of the screen, named through its library.
-  DartCode get classCode =>
-      DartCode.reference(name: className, library: library);
+  DartCode get classCode => DartCode.reference(name: className, library: library);
 
   /// The parameters that go in the path, in their order.
-  Iterable<PathParameter> get pathParameters =>
-      parameters.whereType<PathParameter>();
+  Iterable<PathParameter> get pathParameters => parameters.whereType<PathParameter>();
 
   /// The parameters that go in the query, in their order.
-  Iterable<QueryParameter> get queryParameters =>
-      parameters.whereType<QueryParameter>();
+  Iterable<QueryParameter> get queryParameters => parameters.whereType<QueryParameter>();
 
   /// This view as the first pass of the builder saves it for the second
   /// one.

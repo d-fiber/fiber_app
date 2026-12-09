@@ -48,18 +48,10 @@ void main() {
     expect(run.exit, CommandExit.success);
     expect(
       unwrapped(app.read(_generated)),
-      contains(
-        "GenAssetImage get deep => const GenAssetImage('assets/a/b/c/d/e/f/g/h/i/j/deep.png');",
-      ),
+      contains("GenAssetImage get deep => const GenAssetImage('assets/a/b/c/d/e/f/g/h/i/j/deep.png');"),
     );
-    expect(
-      unwrapped(app.read(_generated)),
-      contains('final class _ABCDEFGHIJ {'),
-    );
-    expect(
-      app.read('pubspec.yaml'),
-      'name: a\nflutter:\n  assets:\n    - assets/a/b/c/d/e/f/g/h/i/j/\n',
-    );
+    expect(unwrapped(app.read(_generated)), contains('final class _ABCDEFGHIJ {'));
+    expect(app.read('pubspec.yaml'), 'name: a\nflutter:\n  assets:\n    - assets/a/b/c/d/e/f/g/h/i/j/\n');
   });
 
   test('a file alone next to the folder of its name takes its extension', () async {
@@ -138,10 +130,7 @@ void main() {
       'static const _Images images = _Images._();',
       "GenAssetImage get logo => const GenAssetImage('assets/images/logo.png');",
     ]);
-    expect(
-      app.read('pubspec.yaml'),
-      'name: a\nflutter:\n  assets:\n    - assets/images/\n',
-    );
+    expect(app.read('pubspec.yaml'), 'name: a\nflutter:\n  assets:\n    - assets/images/\n');
   });
 
   test('a variant without its main file is reported, not named', () async {
@@ -155,10 +144,7 @@ void main() {
 
     // Assert
     expect(run.exit, CommandExit.success);
-    expect(
-      run.err,
-      contains('Warning: assets/images/2.0x/badge.png is a resolution variant'),
-    );
+    expect(run.err, contains('Warning: assets/images/2.0x/badge.png is a resolution variant'));
     expect(unwrapped(app.read(_generated)), isNot(contains('badge')));
   });
 
@@ -208,10 +194,7 @@ void main() {
 
     // Assert
     expect(run.exit, CommandExit.invalidProject);
-    expect(
-      run.err,
-      contains('The link assets/images/loop/ points to a folder'),
-    );
+    expect(run.err, contains('The link assets/images/loop/ points to a folder'));
     expect(app.exists(_generated), isFalse);
     expect(app.read('pubspec.yaml'), 'name: a\n');
   });

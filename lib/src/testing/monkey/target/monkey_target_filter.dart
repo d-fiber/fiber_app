@@ -46,9 +46,7 @@ final class MonkeyTargetFilter {
 
   /// The filter of [exclude] and [only] on the current tree.
   MonkeyTargetFilter({required List<Finder> exclude, required Finder? only})
-    : _excluded = _withTargets([
-        for (final finder in exclude) ...finder.evaluate(),
-      ]),
+    : _excluded = _withTargets([for (final finder in exclude) ...finder.evaluate()]),
       _allowed = only == null ? null : _withTargets(only.evaluate());
 
   /// Whether the monkey may touch [element].
@@ -91,7 +89,4 @@ Set<Element> _withTargets(Iterable<Element> elements) {
   return result;
 }
 
-bool _isTarget(Widget widget) =>
-    widget is RawGestureDetector ||
-    widget is Scrollable ||
-    widget is EditableText;
+bool _isTarget(Widget widget) => widget is RawGestureDetector || widget is Scrollable || widget is EditableText;

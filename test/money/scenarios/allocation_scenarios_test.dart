@@ -36,16 +36,10 @@ import '../support/exact_rounding.dart';
 
 const int _rounds = 5000;
 
-BigInt _total(List<Money> shares) => shares.fold(
-  BigInt.zero,
-  (total, share) => total + BigInt.from(share.minorUnits),
-);
+BigInt _total(List<Money> shares) => shares.fold(BigInt.zero, (total, share) => total + BigInt.from(share.minorUnits));
 
 List<int> _randomRatios(Random random) {
-  final ratios = List<int>.generate(
-    1 + random.nextInt(8),
-    (_) => random.nextInt(5) == 0 ? 0 : random.nextInt(1000),
-  );
+  final ratios = List<int>.generate(1 + random.nextInt(8), (_) => random.nextInt(5) == 0 ? 0 : random.nextInt(1000));
   if (ratios.every((ratio) => ratio == 0)) {
     ratios[0] = 1;
   }
@@ -60,10 +54,7 @@ void main() {
 
     // Act
     for (var round = 0; round < _rounds; round++) {
-      final amount = Money.minor(
-        minorUnits: randomMinorUnits(random),
-        currency: .eur,
-      );
+      final amount = Money.minor(minorUnits: randomMinorUnits(random), currency: .eur);
       final ratios = _randomRatios(random);
       if (_total(amount.allocate(ratios)) != BigInt.from(amount.minorUnits)) {
         lost.add('$amount by $ratios');
@@ -81,10 +72,7 @@ void main() {
 
     // Act
     for (var round = 0; round < _rounds; round++) {
-      final amount = Money.minor(
-        minorUnits: randomMinorUnits(random).abs(),
-        currency: .eur,
-      );
+      final amount = Money.minor(minorUnits: randomMinorUnits(random).abs(), currency: .eur);
       final ratios = _randomRatios(random);
       if (amount.allocate(ratios).any((share) => share.isNegative)) {
         negative.add('$amount by $ratios');
@@ -102,16 +90,12 @@ void main() {
 
     // Act
     for (var round = 0; round < _rounds; round++) {
-      final amount = Money.minor(
-        minorUnits: randomMinorUnits(random),
-        currency: .eur,
-      );
+      final amount = Money.minor(minorUnits: randomMinorUnits(random), currency: .eur);
       final ratios = _randomRatios(random);
       final sum = BigInt.from(ratios.fold(0, (sum, ratio) => sum + ratio));
       final shares = amount.allocate(ratios);
       for (var index = 0; index < ratios.length; index++) {
-        final exact =
-            BigInt.from(amount.minorUnits) * BigInt.from(ratios[index]);
+        final exact = BigInt.from(amount.minorUnits) * BigInt.from(ratios[index]);
         final gap = BigInt.from(shares[index].minorUnits) * sum - exact;
         if (gap.abs() >= sum) {
           unfair.add('$amount by $ratios, share $index');
@@ -130,10 +114,7 @@ void main() {
 
     // Act
     for (var round = 0; round < _rounds; round++) {
-      final amount = Money.minor(
-        minorUnits: randomMinorUnits(random),
-        currency: .eur,
-      );
+      final amount = Money.minor(minorUnits: randomMinorUnits(random), currency: .eur);
       final ratios = _randomRatios(random);
       final shares = amount.allocate(ratios);
       for (var index = 0; index < ratios.length; index++) {
@@ -180,15 +161,11 @@ void main() {
 
     // Act
     for (var round = 0; round < _rounds; round++) {
-      final amount = Money.minor(
-        minorUnits: randomMinorUnits(random),
-        currency: .eur,
-      );
+      final amount = Money.minor(minorUnits: randomMinorUnits(random), currency: .eur);
       final parts = 1 + random.nextInt(12);
       final shares = amount.split(parts);
       final units = shares.map((share) => share.minorUnits);
-      if (_total(shares) != BigInt.from(amount.minorUnits) ||
-          units.reduce(max) - units.reduce(min) > 1) {
+      if (_total(shares) != BigInt.from(amount.minorUnits) || units.reduce(max) - units.reduce(min) > 1) {
         wrong.add('$amount in $parts');
       }
     }
@@ -214,10 +191,7 @@ void main() {
 
   test('the largest amount allocates without overflow', () {
     // Arrange
-    const amount = Money.minor(
-      minorUnits: 9223372036854775807,
-      currency: Currency.eur,
-    );
+    const amount = Money.minor(minorUnits: 9223372036854775807, currency: Currency.eur);
 
     // Act
     final shares = amount.allocate([1, 1, 1]);

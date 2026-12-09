@@ -79,8 +79,7 @@ final class _CartVM extends ProviderNotifier<_CartState> {
   void touch() => notifyListeners();
 }
 
-Widget _wrap(Widget child) =>
-    Directionality(textDirection: TextDirection.ltr, child: child);
+Widget _wrap(Widget child) => Directionality(textDirection: TextDirection.ltr, child: child);
 
 final class _Rebuilder extends StatefulWidget {
   final WidgetBuilder builder;
@@ -122,10 +121,7 @@ Widget _cartApp({required _CartVM vm, Widget? extra}) {
   );
 }
 
-Widget _outerBuilderAroundTheSameInnerInstance({
-  required _OuterNotifier n,
-  required _InnerNotifier m,
-}) {
+Widget _outerBuilderAroundTheSameInnerInstance({required _OuterNotifier n, required _InnerNotifier m}) {
   final innerNotRebuiltByTheOuter = ProviderBuilder<_InnerNotifier>(
     debugLabel: 'inner',
     select: (p) => p.state.v,
@@ -135,22 +131,17 @@ Widget _outerBuilderAroundTheSameInnerInstance({
     ProviderMulti2(
       create1: () => n,
       create2: () => m,
-      builder: (context, provider1, provider2) =>
-          ProviderBuilder<_OuterNotifier>(
-            debugLabel: 'outer',
-            select: (p) => p.state.v,
-            builder: (p) => Column(
-              children: [Text('n${p.state.v}'), innerNotRebuiltByTheOuter],
-            ),
-          ),
+      builder: (context, provider1, provider2) => ProviderBuilder<_OuterNotifier>(
+        debugLabel: 'outer',
+        select: (p) => p.state.v,
+        builder: (p) => Column(children: [Text('n${p.state.v}'), innerNotRebuiltByTheOuter]),
+      ),
     ),
   );
 }
 
 void main() {
-  testWidgets('debug stats keep a bounded number of disposed consumers', (
-    tester,
-  ) async {
+  testWidgets('debug stats keep a bounded number of disposed consumers', (tester) async {
     // Arrange
     resetProviderStats();
     addTearDown(() {
@@ -201,44 +192,35 @@ void main() {
     });
     tearDown(ProviderDebug.disable);
 
-    testWidgets(
-      'a builder checked on build that returns its last child does not '
-      'make the notify useful',
-      (tester) async {
-        // Arrange
-        final n = _OuterNotifier();
-        final m = _InnerNotifier();
-        await tester.pumpWidget(
-          _outerBuilderAroundTheSameInnerInstance(n: n, m: m),
-        );
-
-        // Act
-        n.inc();
-        m.touch();
-        await tester.pump();
-
-        // Assert
-        expect(find.text('n1'), findsOneWidget);
-        expect(
-          ProviderDebug.statsFor(m)?.uselessNotifies,
-          1,
-          reason:
-              'the outer builder is dirty, so the inner one checks its select '
-              'on build, then returns its last child',
-        );
-        expect(ProviderDebug.statsFor(n)?.uselessNotifies, 0);
-      },
-    );
-
-    testWidgets('a builder checked on build that rebuilds makes it useful', (
-      tester,
-    ) async {
+    testWidgets('a builder checked on build that returns its last child does not '
+        'make the notify useful', (tester) async {
       // Arrange
       final n = _OuterNotifier();
       final m = _InnerNotifier();
-      await tester.pumpWidget(
-        _outerBuilderAroundTheSameInnerInstance(n: n, m: m),
+      await tester.pumpWidget(_outerBuilderAroundTheSameInnerInstance(n: n, m: m));
+
+      // Act
+      n.inc();
+      m.touch();
+      await tester.pump();
+
+      // Assert
+      expect(find.text('n1'), findsOneWidget);
+      expect(
+        ProviderDebug.statsFor(m)?.uselessNotifies,
+        1,
+        reason:
+            'the outer builder is dirty, so the inner one checks its select '
+            'on build, then returns its last child',
       );
+      expect(ProviderDebug.statsFor(n)?.uselessNotifies, 0);
+    });
+
+    testWidgets('a builder checked on build that rebuilds makes it useful', (tester) async {
+      // Arrange
+      final n = _OuterNotifier();
+      final m = _InnerNotifier();
+      await tester.pumpWidget(_outerBuilderAroundTheSameInnerInstance(n: n, m: m));
 
       // Act
       n.inc();
@@ -258,53 +240,44 @@ void main() {
       ProviderDebug.reset();
     });
 
-    testWidgets(
-      'a notify only changing a ProviderPaint is useful, a notify changing '
-      'nothing is useless',
-      (tester) async {
-        // Arrange
-        final vm = _CartVM();
-        var paints = 0;
-        await tester.pumpWidget(
-          _cartApp(
-            vm: vm,
-            extra: Column(
-              children: [
-                ProviderOpacity<_CartVM>(
-                  opacity: (p) => p.state.title == 'cart' ? 1 : 0.5,
-                  child: const SizedBox(),
-                ),
-                ProviderPaint<_CartVM>(
-                  select: (p) => p.state.counts,
-                  painter: (provider, canvas, size) => paints++,
-                ),
-              ],
-            ),
+    testWidgets('a notify only changing a ProviderPaint is useful, a notify changing '
+        'nothing is useless', (tester) async {
+      // Arrange
+      final vm = _CartVM();
+      var paints = 0;
+      await tester.pumpWidget(
+        _cartApp(
+          vm: vm,
+          extra: Column(
+            children: [
+              ProviderOpacity<_CartVM>(opacity: (p) => p.state.title == 'cart' ? 1 : 0.5, child: const SizedBox()),
+              ProviderPaint<_CartVM>(select: (p) => p.state.counts, painter: (provider, canvas, size) => paints++),
+            ],
           ),
-        );
-        final paintsBefore = paints;
+        ),
+      );
+      final paintsBefore = paints;
 
-        // Act
-        vm.state.counts = {'a': 2};
-        vm.touch();
-        await tester.pump();
+      // Act
+      vm.state.counts = {'a': 2};
+      vm.touch();
+      await tester.pump();
 
-        // Assert
-        expect(
-          ProviderDebug.statsFor(vm)?.uselessNotifies,
-          0,
-          reason: 'only the ProviderPaint select changed, no builder rebuilt',
-        );
-        expect(paints, greaterThan(paintsBefore));
+      // Assert
+      expect(
+        ProviderDebug.statsFor(vm)?.uselessNotifies,
+        0,
+        reason: 'only the ProviderPaint select changed, no builder rebuilt',
+      );
+      expect(paints, greaterThan(paintsBefore));
 
-        // Act
-        vm.touch();
-        await tester.pump();
+      // Act
+      vm.touch();
+      await tester.pump();
 
-        // Assert
-        expect(ProviderDebug.statsFor(vm)?.uselessNotifies, 1);
-      },
-    );
+      // Assert
+      expect(ProviderDebug.statsFor(vm)?.uselessNotifies, 1);
+    });
 
     testWidgets('a ProviderOpacity change alone is useful', (tester) async {
       // Arrange
@@ -312,10 +285,7 @@ void main() {
       await tester.pumpWidget(
         _cartApp(
           vm: vm,
-          extra: ProviderOpacity<_CartVM>(
-            opacity: (p) => p.state.counts['a'] == 1 ? 1 : 0.5,
-            child: const SizedBox(),
-          ),
+          extra: ProviderOpacity<_CartVM>(opacity: (p) => p.state.counts['a'] == 1 ? 1 : 0.5, child: const SizedBox()),
         ),
       );
 
@@ -329,46 +299,40 @@ void main() {
     });
   });
 
-  testWidgets(
-    'debug stats keep a bounded number of notifiers no builder follows',
-    (tester) async {
-      // Arrange
-      resetProviderStats();
-      addTearDown(() {
-        ProviderDebug.disable();
-        ProviderDebug.reset();
-      });
-      Widget screen(int session) => _wrap(
-        Provider<_SelectedNotifier>(
-          key: ValueKey(session),
-          create: (_) => _SelectedNotifier(),
-          builder: (context, provider, child) =>
-              ProviderBuilder<_SelectedNotifier>(
-                select: (p) => p.state.a,
-                builder: (p) => Text('${p.state.a}'),
-              ),
-        ),
-      );
+  testWidgets('debug stats keep a bounded number of notifiers no builder follows', (tester) async {
+    // Arrange
+    resetProviderStats();
+    addTearDown(() {
+      ProviderDebug.disable();
+      ProviderDebug.reset();
+    });
+    Widget screen(int session) => _wrap(
+      Provider<_SelectedNotifier>(
+        key: ValueKey(session),
+        create: (_) => _SelectedNotifier(),
+        builder: (context, provider, child) =>
+            ProviderBuilder<_SelectedNotifier>(select: (p) => p.state.a, builder: (p) => Text('${p.state.a}')),
+      ),
+    );
 
-      // Act
-      for (var session = 0; session < 300; session++) {
-        await tester.pumpWidget(screen(session));
-      }
-      final lastShown = tester.element(find.text('0'));
+    // Act
+    for (var session = 0; session < 300; session++) {
+      await tester.pumpWidget(screen(session));
+    }
+    final lastShown = tester.element(find.text('0'));
 
-      // Assert
-      expect(
-        ProviderDebug.stats.notifiers.length,
-        lessThanOrEqualTo(_maxKeptUnusedNotifiers + 1),
-        reason:
-            'each screen opened brings a new notifier, a long session must '
-            'not grow',
-      );
-      expect(
-        ProviderDebug.statsFor(lastShown.read<_SelectedNotifier>()),
-        isNotNull,
-        reason: 'the notifier still shown is kept',
-      );
-    },
-  );
+    // Assert
+    expect(
+      ProviderDebug.stats.notifiers.length,
+      lessThanOrEqualTo(_maxKeptUnusedNotifiers + 1),
+      reason:
+          'each screen opened brings a new notifier, a long session must '
+          'not grow',
+    );
+    expect(
+      ProviderDebug.statsFor(lastShown.read<_SelectedNotifier>()),
+      isNotNull,
+      reason: 'the notifier still shown is kept',
+    );
+  });
 }

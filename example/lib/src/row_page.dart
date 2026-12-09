@@ -52,19 +52,12 @@ final class RowPage extends StatelessWidget {
             children: <Widget>[
               Hero(
                 tag: row,
-                child: Container(
-                  width: 120,
-                  height: 120,
-                  color: const Color(0xFF3F51B5),
-                ),
+                child: Container(width: 120, height: 120, color: const Color(0xFF3F51B5)),
               ),
               const SizedBox(height: 24),
               Text('Row $row'),
               const SizedBox(height: 8),
-              GestureDetector(
-                onTap: () => Navigator.maybePop(context),
-                child: Text('Go back with $back'),
-              ),
+              GestureDetector(onTap: () => Navigator.maybePop(context), child: Text('Go back with $back')),
             ],
           ),
         ),

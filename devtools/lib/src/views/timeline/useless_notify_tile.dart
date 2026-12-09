@@ -53,10 +53,7 @@ final class UselessNotifyTile extends StatelessWidget {
           spacing: 8,
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
-            Text(
-              event.notifierLabel,
-              style: const TextStyle(fontWeight: FontWeight.bold),
-            ),
+            Text(event.notifierLabel, style: const TextStyle(fontWeight: FontWeight.bold)),
             const ColorTag(color: uselessColor, text: 'useless notify'),
             Text('×${event.count} from this site'),
           ],

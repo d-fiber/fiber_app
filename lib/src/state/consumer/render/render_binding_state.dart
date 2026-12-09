@@ -41,11 +41,7 @@ import 'package:flutter/widgets.dart';
 /// A change updates the render object directly, an opacity or a repaint,
 /// instead of calling `setState`.
 @internal
-abstract base class RenderBindingState<
-  T extends ChangeNotifier,
-  W extends StatefulWidget
->
-    extends State<W>
+abstract base class RenderBindingState<T extends ChangeNotifier, W extends StatefulWidget> extends State<W>
     implements DispatcherMember, DebugTrackedState {
   T? _notifier;
   Dispatcher? _dispatcher;
@@ -70,8 +66,7 @@ abstract base class RenderBindingState<
   /// `ProviderBuilder.updateWhenHidden`.
   bool get updateWhenHidden;
 
-  bool get _isHidden =>
-      !updateWhenHidden && _tickerMode?.value.enabled == false;
+  bool get _isHidden => !updateWhenHidden && _tickerMode?.value.enabled == false;
 
   bool get _isDirty => switch (context) {
     Element(:final dirty) => dirty,

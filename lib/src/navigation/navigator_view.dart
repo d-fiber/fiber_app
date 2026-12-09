@@ -84,10 +84,5 @@ final class NavigatorView {
   final bool gesturePop;
 
   /// A screen called [name] in `context.navigator`.
-  const NavigatorView({
-    required this.name,
-    this.initial = false,
-    this.transition,
-    this.gesturePop = true,
-  });
+  const NavigatorView({required this.name, this.initial = false, this.transition, this.gesturePop = true});
 }

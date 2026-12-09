@@ -68,8 +68,7 @@ final class CartRows extends StatelessWidget {
             ),
             ProviderBuilder<CartVM>(
               select: (p) => p.state.selected.where((s) => s).length,
-              builder: (p) =>
-                  Text('${p.state.selected.where((s) => s).length}'),
+              builder: (p) => Text('${p.state.selected.where((s) => s).length}'),
             ),
           ],
         ),

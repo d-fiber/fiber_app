@@ -31,28 +31,15 @@ import 'package:fiber_app/src/values/format/cldr/plural_category.dart';
 import 'package:fiber_app/src/values/format/cldr/plural_forms.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-const PluralForms _years = PluralForms(
-  one: '{0} rok',
-  few: '{0} lata',
-  many: '{0} lat',
-  other: '{0} roku',
-);
+const PluralForms _years = PluralForms(one: '{0} rok', few: '{0} lata', many: '{0} lat', other: '{0} roku');
 
 void main() {
   test('writes the form of each category', () {
     // Arrange
-    const categories = [
-      PluralCategory.one,
-      PluralCategory.few,
-      PluralCategory.many,
-      PluralCategory.other,
-    ];
+    const categories = [PluralCategory.one, PluralCategory.few, PluralCategory.many, PluralCategory.other];
 
     // Act
-    final texts = [
-      for (final category in categories)
-        _years.format(category: category, number: '2'),
-    ];
+    final texts = [for (final category in categories) _years.format(category: category, number: '2')];
 
     // Assert
     expect(texts, ['2 rok', '2 lata', '2 lat', '2 roku']);
@@ -63,9 +50,7 @@ void main() {
     const forms = PluralForms(other: '{0} h');
 
     // Act
-    final texts = [
-      for (final category in PluralCategory.values) forms.select(category),
-    ];
+    final texts = [for (final category in PluralCategory.values) forms.select(category)];
 
     // Assert
     expect(texts, everyElement('{0} h'));

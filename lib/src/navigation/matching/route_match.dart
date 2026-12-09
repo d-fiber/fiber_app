@@ -46,10 +46,6 @@ final class RouteMatch {
   const RouteMatch({required this.route, required this.pathParameters});
 
   /// The state of [uri], the location this match was found for.
-  RouteState stateOf(Uri uri) => RouteState(
-    uri: uri,
-    pathParameters: pathParameters,
-    view: route.view,
-    pattern: route.pattern,
-  );
+  RouteState stateOf(Uri uri) =>
+      RouteState(uri: uri, pathParameters: pathParameters, view: route.view, pattern: route.pattern);
 }

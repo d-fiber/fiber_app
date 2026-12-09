@@ -67,12 +67,7 @@ void main() {
     Future<void> writeProfile(WidgetTester tester) async {
       await withGoldenUpdates(
         isUpdating: true,
-        body: () => expectRebuildProfile(
-          tester: tester,
-          name: 'cart',
-          steps: steps(),
-          directory: dir.path,
-        ),
+        body: () => expectRebuildProfile(tester: tester, name: 'cart', steps: steps(), directory: dir.path),
       );
       await tester.pumpWidget(const SizedBox());
       vm = CartVM();
@@ -88,12 +83,7 @@ void main() {
         isUpdating: false,
         body: () async {
           message = await failureMessageOf(
-            expectRebuildProfile(
-              tester: tester,
-              name: name,
-              steps: steps,
-              directory: dir.path,
-            ),
+            expectRebuildProfile(tester: tester, name: name, steps: steps, directory: dir.path),
           );
         },
       );
@@ -132,12 +122,7 @@ void main() {
       // Act
       Future<void> check() => withGoldenUpdates(
         isUpdating: false,
-        body: () => expectRebuildProfile(
-          tester: tester,
-          name: 'cart',
-          steps: steps(),
-          directory: dir.path,
-        ),
+        body: () => expectRebuildProfile(tester: tester, name: 'cart', steps: steps(), directory: dir.path),
       );
 
       // Assert
@@ -149,20 +134,11 @@ void main() {
       await writeProfile(tester);
 
       // Act
-      final message = await failureAgainstProfile(
-        tester: tester,
-        name: 'cart',
-        steps: steps(true),
-      );
+      final message = await failureAgainstProfile(tester: tester, name: 'cart', steps: steps(true));
 
       // Assert
       expect(message, startsWith('Rebuild profile "cart" changed ('));
-      expect(
-        message,
-        contains(
-          '  toggle now rebuilds 4 builders (was 2), 4 builds (was 2)\n',
-        ),
-      );
+      expect(message, contains('  toggle now rebuilds 4 builders (was 2), 4 builds (was 2)\n'));
       expect(
         message,
         contains(
@@ -171,12 +147,7 @@ void main() {
         ),
       );
       expect(message, contains('  rename now rebuilds 4 builders (was 1)'));
-      expect(
-        message,
-        endsWith(
-          'Run `flutter test --update-goldens` to accept the new profile.',
-        ),
-      );
+      expect(message, endsWith('Run `flutter test --update-goldens` to accept the new profile.'));
     });
 
     testWidgets('lists added and removed steps', (tester) async {
@@ -195,19 +166,11 @@ void main() {
 
       // Assert
       expect(message, contains('  new step "toggle 1": 2 builders, 2 builds'));
-      expect(
-        message,
-        contains('  step "toggle" removed (was 2 builders, 2 builds)'),
-      );
-      expect(
-        message,
-        contains('  step "rename" removed (was 1 builder, 1 build)'),
-      );
+      expect(message, contains('  step "toggle" removed (was 2 builders, 2 builds)'));
+      expect(message, contains('  step "rename" removed (was 1 builder, 1 build)'));
     });
 
-    testWidgets('a relative directory is relative to the test file', (
-      tester,
-    ) async {
+    testWidgets('a relative directory is relative to the test file', (tester) async {
       // Arrange
       final relative = Directory('$_testDirectory/tmp_rebuild_profiles');
       addTearDown(() {
@@ -219,12 +182,8 @@ void main() {
       // Act
       await withGoldenUpdates(
         isUpdating: true,
-        body: () => expectRebuildProfile(
-          tester: tester,
-          name: 'cart',
-          steps: steps(),
-          directory: 'tmp_rebuild_profiles',
-        ),
+        body: () =>
+            expectRebuildProfile(tester: tester, name: 'cart', steps: steps(), directory: 'tmp_rebuild_profiles'),
       );
 
       // Assert
@@ -233,11 +192,7 @@ void main() {
 
     testWidgets('a missing profile fails with the current one', (tester) async {
       // Act
-      final message = await failureAgainstProfile(
-        tester: tester,
-        name: 'missing',
-        steps: steps(),
-      );
+      final message = await failureAgainstProfile(tester: tester, name: 'missing', steps: steps());
 
       // Assert
       expect(message, startsWith('No rebuild profile "missing" at '));
@@ -252,11 +207,7 @@ void main() {
     setUp(() => dir = Directory.systemTemp.createTempSync('budget_profile'));
     tearDown(() => dir.deleteSync(recursive: true));
 
-    Future<void> profile({
-      required WidgetTester tester,
-      required bool isSloppy,
-      required bool isUpdating,
-    }) {
+    Future<void> profile({required WidgetTester tester, required bool isSloppy, required bool isUpdating}) {
       final vm = CartVM();
       return withGoldenUpdates(
         isUpdating: isUpdating,
@@ -285,20 +236,15 @@ void main() {
       await tester.pumpWidget(const SizedBox());
 
       // Act
-      Future<void> check() =>
-          profile(tester: tester, isSloppy: false, isUpdating: false);
+      Future<void> check() => profile(tester: tester, isSloppy: false, isUpdating: false);
 
       // Assert
       await check();
     });
 
-    testWidgets('over budget fails, even with --update-goldens', (
-      tester,
-    ) async {
+    testWidgets('over budget fails, even with --update-goldens', (tester) async {
       // Act
-      final message = await failureMessageOf(
-        profile(tester: tester, isSloppy: true, isUpdating: true),
-      );
+      final message = await failureMessageOf(profile(tester: tester, isSloppy: true, isUpdating: true));
 
       // Assert
       expect(message, startsWith('Rebuild profile "cart": budget exceeded:'));
@@ -317,9 +263,7 @@ void main() {
       await tester.pumpWidget(const SizedBox());
 
       // Act
-      final message = await failureMessageOf(
-        profile(tester: tester, isSloppy: true, isUpdating: false),
-      );
+      final message = await failureMessageOf(profile(tester: tester, isSloppy: true, isUpdating: false));
 
       // Assert
       expect(message, startsWith('Rebuild profile "cart" changed'));
@@ -327,13 +271,9 @@ void main() {
     });
   });
 
-  testWidgets('expectRebuildProfile fails with a clear message on the web', (
-    tester,
-  ) async {
+  testWidgets('expectRebuildProfile fails with a clear message on the web', (tester) async {
     // Act
-    final message = await failureMessageOf(
-      expectRebuildProfile(tester: tester, name: 'cart', steps: const []),
-    );
+    final message = await failureMessageOf(expectRebuildProfile(tester: tester, name: 'cart', steps: const []));
 
     // Assert
     expect(message, contains('not supported on the web'));

@@ -70,8 +70,7 @@ final class StackRouter extends RouterDelegate<Object>
   Widget build(BuildContext context) => Navigator(
     key: navigatorKey,
     pages: <Page<Object?>>[
-      for (var depth = 0; depth < _pages.length; depth++)
-        _PlainPage(key: ValueKey<int>(depth), child: _pages[depth]),
+      for (var depth = 0; depth < _pages.length; depth++) _PlainPage(key: ValueKey<int>(depth), child: _pages[depth]),
     ],
     onDidRemovePage: (page) {
       _pages.removeLast();
@@ -86,8 +85,6 @@ final class _PlainPage extends Page<Object?> {
   const _PlainPage({required super.key, required this.child});
 
   @override
-  Route<Object?> createRoute(BuildContext context) => PageRouteBuilder<Object?>(
-    settings: this,
-    pageBuilder: (context, animation, secondaryAnimation) => child,
-  );
+  Route<Object?> createRoute(BuildContext context) =>
+      PageRouteBuilder<Object?>(settings: this, pageBuilder: (context, animation, secondaryAnimation) => child);
 }

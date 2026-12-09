@@ -58,11 +58,7 @@ void main() {
     final units = [for (final text in texts) reader.parse(text).unit];
 
     // Assert
-    expect(units, [
-      LengthUnit.millimeter,
-      LengthUnit.millimeter,
-      LengthUnit.kilometer,
-    ]);
+    expect(units, [LengthUnit.millimeter, LengthUnit.millimeter, LengthUnit.kilometer]);
   });
 
   test('throws the error of a text that holds no measure', () {
@@ -79,12 +75,7 @@ void main() {
     ];
 
     // Assert
-    expect(errors, [
-      MalformedMeasureError,
-      MalformedMeasureError,
-      UnknownUnitError,
-      NonFiniteMeasureError,
-    ]);
+    expect(errors, [MalformedMeasureError, MalformedMeasureError, UnknownUnitError, NonFiniteMeasureError]);
     expect(() => reader.parse('12 parsecs'), throwsA(isA<UnknownUnitError>()));
   });
 

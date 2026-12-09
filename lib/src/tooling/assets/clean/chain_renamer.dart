@@ -29,10 +29,8 @@
 
 /// [source] with each `Assets` chain of [renamed] replaced by its new
 /// chain, as [ChainRenamer.rename] does.
-String renameChains({
-  required String source,
-  required Map<String, String> renamed,
-}) => ChainRenamer(renamed).rename(source);
+String renameChains({required String source, required Map<String, String> renamed}) =>
+    ChainRenamer(renamed).rename(source);
 
 /// Renames old `Assets` chains into new ones in Dart sources.
 ///
@@ -53,9 +51,7 @@ final class ChainRenamer {
   final RegExp? _pattern;
 
   /// Creates a renamer of each key of [renamed] into its value.
-  ChainRenamer(Map<String, String> renamed)
-    : _renamed = Map.of(renamed),
-      _pattern = _patternOf(renamed.keys);
+  ChainRenamer(Map<String, String> renamed) : _renamed = Map.of(renamed), _pattern = _patternOf(renamed.keys);
 
   /// [source] with each old chain replaced by its new chain.
   ///
@@ -66,10 +62,7 @@ final class ChainRenamer {
   String rename(String source) {
     final pattern = _pattern;
     if (pattern == null) return source;
-    return source.replaceAllMapped(
-      pattern,
-      (match) => _renamedText(match.group(0) ?? ''),
-    );
+    return source.replaceAllMapped(pattern, (match) => _renamedText(match.group(0) ?? ''));
   }
 
   /// [text], an old chain as written in the source, turned into its new
@@ -86,9 +79,7 @@ final class ChainRenamer {
     final newMembers = newChain.split('.');
     final buffer = StringBuffer();
     var cursor = 0;
-    final keptCount = oldMembers.length < newMembers.length
-        ? oldMembers.length
-        : newMembers.length;
+    final keptCount = oldMembers.length < newMembers.length ? oldMembers.length : newMembers.length;
     for (var index = 0; index < keptCount; index++) {
       buffer
         ..write(text.substring(cursor, oldMembers[index].start))
@@ -111,12 +102,8 @@ final class ChainRenamer {
   /// `null` when [chains] is empty.
   static RegExp? _patternOf(Iterable<String> chains) {
     if (chains.isEmpty) return null;
-    final longestFirst = chains.toList()
-      ..sort((first, second) => second.length.compareTo(first.length));
-    final alternatives = [
-      for (final chain in longestFirst)
-        chain.split('.').map(RegExp.escape).join('$_gap\\.$_gap'),
-    ];
+    final longestFirst = chains.toList()..sort((first, second) => second.length.compareTo(first.length));
+    final alternatives = [for (final chain in longestFirst) chain.split('.').map(RegExp.escape).join('$_gap\\.$_gap')];
     return RegExp('(?<![\\w\$])(?:${alternatives.join('|')})(?![\\w\$])');
   }
 }

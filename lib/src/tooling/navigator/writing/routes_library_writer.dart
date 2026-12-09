@@ -60,13 +60,7 @@ String writeRoutes(List<ViewDeclaration> found) {
   final root = RootViewFolder.of(views);
   checkMemberNames(root);
   checkClassNames(root);
-  final body = DartCode(
-    _bodyOf(
-      views: views,
-      root: root,
-      initialLocation: initialLocationOf(views),
-    ),
-  );
+  final body = DartCode(_bodyOf(views: views, root: root, initialLocation: initialLocationOf(views)));
   final imports = ImportPrefixes.of(body);
   final library = StringBuffer()
     ..writeln('// GENERATED CODE - DO NOT MODIFY BY HAND')
@@ -80,21 +74,14 @@ String writeRoutes(List<ViewDeclaration> found) {
     ..write(imports.directives)
     ..writeln()
     ..write(body.resolvedWith(imports.byLibrary));
-  return DartFormatter(languageVersion: DartFormatter.latestLanguageVersion)
-      .format(library.toString());
+  return DartFormatter(languageVersion: DartFormatter.latestLanguageVersion, pageWidth: 120).format(library.toString());
 }
 
 /// The declarations of the file, before the imports are resolved.
-String _bodyOf({
-  required List<ViewDeclaration> views,
-  required RootViewFolder root,
-  required String initialLocation,
-}) {
+String _bodyOf({required List<ViewDeclaration> views, required RootViewFolder root, required String initialLocation}) {
   final body = StringBuffer()
     ..writeln('/// Every screen of the app, one per `@NavigatorView`, the most')
-    ..writeln(
-      '/// precise paths first (`/store/map` before `/store/:storeId`).',
-    )
+    ..writeln('/// precise paths first (`/store/map` before `/store/:storeId`).')
     ..writeln('final List<ViewRoute> _appRoutes = [')
     ..writeAll(([...views]..sort(bySpecificity)).map(routeEntryCode))
     ..writeln('];')

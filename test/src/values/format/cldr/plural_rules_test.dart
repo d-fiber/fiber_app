@@ -32,12 +32,8 @@ import 'package:fiber_app/src/values/format/cldr/plural_category.dart';
 import 'package:fiber_app/src/values/format/cldr/plural_operands.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-List<PluralCategory> _categories({
-  required String tag,
-  required List<String> numbers,
-}) => [
-  for (final number in numbers)
-    CldrLocaleData.of(tag).pluralRule(PluralOperands.parse(number)),
+List<PluralCategory> _categories({required String tag, required List<String> numbers}) => [
+  for (final number in numbers) CldrLocaleData.of(tag).pluralRule(PluralOperands.parse(number)),
 ];
 
 void main() {
@@ -65,10 +61,7 @@ void main() {
     final categories = _categories(tag: 'en', numbers: numbers);
 
     // Assert
-    expect(categories, [
-      PluralCategory.one,
-      ...List.filled(4, PluralCategory.other),
-    ]);
+    expect(categories, [PluralCategory.one, ...List.filled(4, PluralCategory.other)]);
   });
 
   test('Portuguese of Portugal and of Brazil differ on 0 and 1.5', () {
@@ -156,17 +149,7 @@ void main() {
     final icelandicCategories = _categories(tag: 'is', numbers: icelandic);
 
     // Assert
-    expect(latvianCategories, [
-      PluralCategory.one,
-      PluralCategory.other,
-      PluralCategory.zero,
-      PluralCategory.zero,
-    ]);
-    expect(icelandicCategories, [
-      PluralCategory.one,
-      PluralCategory.other,
-      PluralCategory.one,
-      PluralCategory.other,
-    ]);
+    expect(latvianCategories, [PluralCategory.one, PluralCategory.other, PluralCategory.zero, PluralCategory.zero]);
+    expect(icelandicCategories, [PluralCategory.one, PluralCategory.other, PluralCategory.one, PluralCategory.other]);
   });
 }

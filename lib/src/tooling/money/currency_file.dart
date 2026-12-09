@@ -180,12 +180,7 @@ final class CurrencyFile {
   /// named in its comment by the English [names] of `currencies.json`, with
   /// the most likely country of each language read from the [likely]
   /// subtags, for the languages of the [available] locales.
-  CurrencyFile({
-    required this.currencyData,
-    required this.names,
-    required this.likely,
-    required this.available,
-  });
+  CurrencyFile({required this.currencyData, required this.names, required this.likely, required this.available});
 
   /// How many currencies the enum declares, once [render] ran.
   int get count => _count;
@@ -246,10 +241,7 @@ final class CurrencyFile {
   /// Writes the most likely country of each language, and of each language
   /// with its script, kept only when that country has a currency of its
   /// own among [regionCurrencies].
-  void _writeLanguageRegions({
-    required StringBuffer file,
-    required Map<String, String> regionCurrencies,
-  }) {
+  void _writeLanguageRegions({required StringBuffer file, required Map<String, String> regionCurrencies}) {
     final languages = {for (final locale in available) locale.split('-').first};
     file
       ..writeln()
@@ -268,14 +260,10 @@ final class CurrencyFile {
   /// The currency of [code] as the enum declares it.
   _CurrencyEntry _entryOf(String code) {
     final fractions = jsonObjectOf(currencyData['fractions']);
-    final defaultDigits = int.parse(
-      jsonObjectOf(fractions['DEFAULT'])['_digits'].toString(),
-    );
+    final defaultDigits = int.parse(jsonObjectOf(fractions['DEFAULT'])['_digits'].toString());
     return _CurrencyEntry(
       code: code,
-      digits:
-          int.tryParse('${jsonObjectOf(fractions[code])['_digits']}') ??
-          defaultDigits,
+      digits: int.tryParse('${jsonObjectOf(fractions[code])['_digits']}') ?? defaultDigits,
       name: jsonObjectOf(names[code])['displayName']?.toString() ?? code,
     );
   }
@@ -304,9 +292,5 @@ final class _CurrencyEntry {
   /// The English name, such as `Euro`.
   final String name;
 
-  const _CurrencyEntry({
-    required this.code,
-    required this.digits,
-    required this.name,
-  });
+  const _CurrencyEntry({required this.code, required this.digits, required this.name});
 }

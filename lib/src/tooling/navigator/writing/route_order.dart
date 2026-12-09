@@ -33,13 +33,10 @@ import 'package:fiber_app/src/tooling/navigator/model/view_declaration.dart';
 /// so that a fixed segment wins over a parameter (`/store/map` before
 /// `/store/:storeId`), then by path.
 int bySpecificity(ViewDeclaration a, ViewDeclaration b) {
-  final byParameterCount = a.path.parameterCount.compareTo(
-    b.path.parameterCount,
-  );
+  final byParameterCount = a.path.parameterCount.compareTo(b.path.parameterCount);
   return byParameterCount != 0 ? byParameterCount : byPath(a, b);
 }
 
 /// The order of the views by path, the order of the generated classes and
 /// of the messages of the build.
-int byPath(ViewDeclaration a, ViewDeclaration b) =>
-    a.path.pattern.compareTo(b.path.pattern);
+int byPath(ViewDeclaration a, ViewDeclaration b) => a.path.pattern.compareTo(b.path.pattern);

@@ -49,16 +49,12 @@ void main() {
     'a getter split over lines': 'final a = Assets\n    .images\n    .logo;',
     'its whole folder': 'void f() => show(Assets.images);',
     'a raw path': "final a = 'assets/images/logo.png';",
-    'a path split in adjacent strings':
-        "final a = 'assets/' 'images/logo.png';",
-    'a raw path of a package':
-        "final a = 'packages/shop/assets/images/logo.png';",
+    'a path split in adjacent strings': "final a = 'assets/' 'images/logo.png';",
+    'a raw path of a package': "final a = 'packages/shop/assets/images/logo.png';",
     'an interpolated folder': r"final a = 'assets/images/$name.png';",
     'an interpolated name from a slash': r"final a = '$folder/logo.png';",
-    'a folder read through a variable':
-        'final images = Assets.images;\nfinal a = images.logo;',
-    'an aliased import':
-        "import 'gen/assets.g.dart' as gen;\nfinal a = gen.Assets.images.logo;",
+    'a folder read through a variable': 'final images = Assets.images;\nfinal a = images.logo;',
+    'an aliased import': "import 'gen/assets.g.dart' as gen;\nfinal a = gen.Assets.images.logo;",
     'a file with syntax errors': 'final a = Assets.images.logo;\nvoid (',
   };
   for (final MapEntry(key: way, value: code) in usedBy.entries) {
@@ -97,24 +93,18 @@ void main() {
     });
   }
 
-  test(
-    'the generated file does not count, another generated file does',
-    () async {
-      // Arrange
-      final app = _appUsing('')..touch(['assets/images/icon.png']);
-      await app.assets();
-      app.write(
-        file: 'lib/model.g.dart',
-        text: "const icon = 'assets/images/icon.png';\n",
-      );
+  test('the generated file does not count, another generated file does', () async {
+    // Arrange
+    final app = _appUsing('')..touch(['assets/images/icon.png']);
+    await app.assets();
+    app.write(file: 'lib/model.g.dart', text: "const icon = 'assets/images/icon.png';\n");
 
-      // Act
-      final run = await app.unused();
+    // Act
+    final run = await app.unused();
 
-      // Assert
-      expect(run.out, '1 unused assets:\n  assets/images/logo.png\n');
-    },
-  );
+    // Assert
+    expect(run.out, '1 unused assets:\n  assets/images/logo.png\n');
+  });
 
   test('test/ and integration_test/ count with --include-test only', () async {
     // Arrange
@@ -157,8 +147,7 @@ void main() {
         'shop/pubspec.yaml': 'name: shop\n',
         'shop/lib/main.dart': '',
         'admin/pubspec.yaml': 'name: admin\n',
-        'admin/lib/main.dart':
-            "final a = 'packages/shop/assets/images/logo.png';",
+        'admin/lib/main.dart': "final a = 'packages/shop/assets/images/logo.png';",
       })
       ..touch(['shop/assets/images/logo.png']);
 
@@ -166,11 +155,7 @@ void main() {
     final run = await const UnusedAssetsCommand().execute(
       arguments: const [],
       project: p.join(repo.path, 'shop'),
-      console: CommandConsole(
-        out: StringBuffer(),
-        err: StringBuffer(),
-        confirm: (_) => false,
-      ),
+      console: CommandConsole(out: StringBuffer(), err: StringBuffer(), confirm: (_) => false),
     );
 
     // Assert
@@ -189,11 +174,7 @@ void main() {
             '      fonts:\n        - asset: assets/fonts/Inter.ttf\n',
         'lib/main.dart': "const family = 'Inter';\n",
       })
-      ..touch([
-        'assets/icon/app.png',
-        'assets/icon/old.png',
-        'assets/fonts/Inter.ttf',
-      ]);
+      ..touch(['assets/icon/app.png', 'assets/icon/old.png', 'assets/fonts/Inter.ttf']);
 
     // Act
     final run = await app.unused();
@@ -205,8 +186,7 @@ void main() {
   test('a Dart file that is not UTF-8 stops unused', () async {
     // Arrange
     final app = _appUsing('');
-    File(p.join(app.path, 'lib/latin1.dart'))
-        .writeAsBytesSync([0x2F, 0x2F, 0x20, 0xE9, 0xE8, 0x0A]);
+    File(p.join(app.path, 'lib/latin1.dart')).writeAsBytesSync([0x2F, 0x2F, 0x20, 0xE9, 0xE8, 0x0A]);
 
     // Act
     final run = await app.unused();

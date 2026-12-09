@@ -57,10 +57,7 @@ void main() {
     String decode() => decodeCsv(bytes);
 
     // Assert
-    expect(
-      decode,
-      throwsA(isRefusal<NotUtf8CsvFile>(['Line 2', 'not UTF-8', 'CSV UTF-8'])),
-    );
+    expect(decode, throwsA(isRefusal<NotUtf8CsvFile>(['Line 2', 'not UTF-8', 'CSV UTF-8'])));
   });
 
   test('the line counts CRLF and lone CR ends like the reader', () {
@@ -71,10 +68,7 @@ void main() {
     String decode() => decodeCsv(bytes);
 
     // Assert
-    expect(
-      decode,
-      throwsA(isA<NotUtf8CsvFile>().having((error) => error.line, 'line', 3)),
-    );
+    expect(decode, throwsA(isA<NotUtf8CsvFile>().having((error) => error.line, 'line', 3)));
   });
 
   test('a UTF-16 file is refused on its first line', () {

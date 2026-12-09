@@ -51,10 +51,7 @@ void main() {
     StringTable parse() => StringTable.parse(csv);
 
     // Assert
-    expect(
-      parse,
-      throwsA(isRefusal<DuplicateId>(['Line 4', 'line 2', '"next"'])),
-    );
+    expect(parse, throwsA(isRefusal<DuplicateId>(['Line 4', 'line 2', '"next"'])));
   });
 
   test('the same id in two groups is two strings', () {
@@ -77,10 +74,7 @@ void main() {
       StringTable parse() => StringTable.parse(csv);
 
       // Assert
-      expect(
-        parse,
-        throwsA(isRefusal<InvalidKeyName>(['Line 2', '"$keyword"'])),
-      );
+      expect(parse, throwsA(isRefusal<InvalidKeyName>(['Line 2', '"$keyword"'])));
     });
   }
 
@@ -92,10 +86,7 @@ void main() {
     StringTable parse() => StringTable.parse(csv);
 
     // Assert
-    expect(
-      parse,
-      throwsA(isRefusal<InvalidKeyName>(['Line 2', 'group', '"class"'])),
-    );
+    expect(parse, throwsA(isRefusal<InvalidKeyName>(['Line 2', 'group', '"class"'])));
   });
 
   test('a name starting with a digit is refused', () {
@@ -106,10 +97,7 @@ void main() {
     StringTable parse() => StringTable.parse(csv);
 
     // Assert
-    expect(
-      parse,
-      throwsA(isRefusal<InvalidKeyName>(['Line 2', '"1st_place"'])),
-    );
+    expect(parse, throwsA(isRefusal<InvalidKeyName>(['Line 2', '"1st_place"'])));
   });
 
   test('a name with accents or other scripts is refused', () {
@@ -120,10 +108,7 @@ void main() {
     StringTable parse() => StringTable.parse(csv);
 
     // Assert
-    expect(
-      parse,
-      throwsA(isRefusal<InvalidKeyName>(['Line 2', '"café"', 'letters'])),
-    );
+    expect(parse, throwsA(isRefusal<InvalidKeyName>(['Line 2', '"café"', 'letters'])));
   });
 
   test('dashes and spaces in names become lowerCamelCase', () {
@@ -137,10 +122,7 @@ void main() {
     final table = StringTable.parse(csv);
 
     // Assert
-    expect(_keysOf(table), [
-      'signInPage.forgotPassword',
-      'signInPage.emailHint',
-    ]);
+    expect(_keysOf(table), ['signInPage.forgotPassword', 'signInPage.emailHint']);
   });
 
   test('two ids equal after lowerCamelCase are refused, naming both', () {
@@ -154,12 +136,7 @@ void main() {
     StringTable parse() => StringTable.parse(csv);
 
     // Assert
-    expect(
-      parse,
-      throwsA(
-        isRefusal<DuplicateId>(['Line 3', '"sign-in"', 'signIn', 'line 2']),
-      ),
-    );
+    expect(parse, throwsA(isRefusal<DuplicateId>(['Line 3', '"sign-in"', 'signIn', 'line 2'])));
   });
 
   test('two groups equal after lowerCamelCase are one group', () {
@@ -194,10 +171,7 @@ void main() {
       StringTable parse() => StringTable.parse(csv);
 
       // Assert
-      expect(
-        parse,
-        throwsA(isRefusal<StringTableException>(['Line 2', '"$reserved"'])),
-      );
+      expect(parse, throwsA(isRefusal<StringTableException>(['Line 2', '"$reserved"'])));
     });
   }
 
@@ -220,10 +194,7 @@ void main() {
     StringTable parse() => StringTable.parse(csv);
 
     // Assert
-    expect(
-      parse,
-      throwsA(isRefusal<InvalidKeyName>(['Line 2', '"__"', 'cannot name'])),
-    );
+    expect(parse, throwsA(isRefusal<InvalidKeyName>(['Line 2', '"__"', 'cannot name'])));
   });
 
   test('very long names are kept', () {

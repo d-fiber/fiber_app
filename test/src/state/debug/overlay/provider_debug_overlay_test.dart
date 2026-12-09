@@ -43,12 +43,11 @@ final class _VM extends ChangeNotifier {
   }
 }
 
-RenderRebuildOverlay _shownOverlay(WidgetTester tester) => tester
-    .renderObject<RenderRebuildOverlay>(find.byType(RebuildOverlayLayer).first);
+RenderRebuildOverlay _shownOverlay(WidgetTester tester) =>
+    tester.renderObject<RenderRebuildOverlay>(find.byType(RebuildOverlayLayer).first);
 
 Map<String, DebugOverlayTarget> _paintedBadgesByLabel(WidgetTester tester) => {
-  for (final badge in _shownOverlay(tester).debugBadges)
-    badge.target.label: badge.target,
+  for (final badge in _shownOverlay(tester).debugBadges) badge.target.label: badge.target,
 };
 
 Future<void> _show(WidgetTester tester) async {

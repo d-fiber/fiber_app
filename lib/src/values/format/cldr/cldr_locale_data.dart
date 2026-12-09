@@ -104,9 +104,7 @@ final class CldrLocaleData {
     required NumberSymbols symbols,
     bool needsNumber = false,
   }) => forms.format(
-    category: pluralRule(
-      PluralOperands.written(text: number, symbols: symbols),
-    ),
+    category: pluralRule(PluralOperands.written(text: number, symbols: symbols)),
     number: number,
     needsNumber: needsNumber,
   );
@@ -115,11 +113,9 @@ final class CldrLocaleData {
   /// when there is one, else the closest one `LocaleTag.resolve` finds,
   /// else English.
 
-  static CldrLocaleData of(String tag) => _byTag[tag] ??=
-      cldrLocales[LocaleTag.parse(tag).resolve(cldrLocales.containsKey)] ??
-      _english;
+  static CldrLocaleData of(String tag) =>
+      _byTag[tag] ??= cldrLocales[LocaleTag.parse(tag).resolve(cldrLocales.containsKey)] ?? _english;
 
   /// The English data, which a tag no locale is close to falls back on.
-  static CldrLocaleData get _english =>
-      cldrLocales['en'] ?? cldrLocales.values.first;
+  static CldrLocaleData get _english => cldrLocales['en'] ?? cldrLocales.values.first;
 }

@@ -75,8 +75,7 @@ final class _DemoExtensionBodyState extends State<DemoExtensionBody> {
     final json = await rootBundle.loadString('assets/recorded/session.json');
     if (!mounted) return;
     setState(() {
-      _service = FakeProviderService.fromSession(RecordedSession.decode(json))
-        ..replay();
+      _service = FakeProviderService.fromSession(RecordedSession.decode(json))..replay();
     });
   }
 }

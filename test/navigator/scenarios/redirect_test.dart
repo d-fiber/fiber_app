@@ -56,9 +56,7 @@ void main() {
       expect(router.location.value, Uri.parse('/b'));
     });
 
-    testWidgets('a redirect to the same location lets it through', (
-      tester,
-    ) async {
+    testWidgets('a redirect to the same location lets it through', (tester) async {
       // Arrange
       final router = await pumpRouter(
         tester: tester,
@@ -73,9 +71,7 @@ void main() {
       expect(router.location.value, Uri.parse('/a'));
     });
 
-    testWidgets('a chain of redirects ends on its last location', (
-      tester,
-    ) async {
+    testWidgets('a chain of redirects ends on its last location', (tester) async {
       // Arrange
       final router = await pumpRouter(
         tester: tester,
@@ -196,17 +192,12 @@ void main() {
       });
     }
 
-    testWidgets('a redirect that loops on the query alone throws', (
-      tester,
-    ) async {
+    testWidgets('a redirect that loops on the query alone throws', (tester) async {
       // Arrange
       var count = 0;
       final router = await pumpRouter(
         tester: tester,
-        router: sampleRouter(
-          redirect: (state) =>
-              state.uri.path == '/a' ? '/a?n=${count++}' : null,
-        ),
+        router: sampleRouter(redirect: (state) => state.uri.path == '/a' ? '/a?n=${count++}' : null),
       );
 
       // Act
@@ -217,19 +208,12 @@ void main() {
       expect(tester.takeException(), isA<RedirectLoopError>());
     });
 
-    testWidgets('a redirect that loops at start reports a RedirectLoopError', (
-      tester,
-    ) async {
+    testWidgets('a redirect that loops at start reports a RedirectLoopError', (tester) async {
       // Arrange
-      final router = sampleRouter(
-        initialLocation: '/a',
-        redirect: _following({'/a': '/b', '/b': '/a'}),
-      );
+      final router = sampleRouter(initialLocation: '/a', redirect: _following({'/a': '/b', '/b': '/a'}));
 
       // Act
-      await tester.pumpWidget(
-        WidgetsApp.router(routerConfig: router, color: const Color(0xFF000000)),
-      );
+      await tester.pumpWidget(WidgetsApp.router(routerConfig: router, color: const Color(0xFF000000)));
 
       // Assert
       expect(tester.takeException(), isA<RedirectLoopError>());
@@ -246,8 +230,7 @@ void main() {
         tester: tester,
         router: sampleRouter(
           refresh: isSignedIn,
-          redirect: (state) =>
-              !isSignedIn.value && state.uri.path != '/a' ? '/a' : null,
+          redirect: (state) => !isSignedIn.value && state.uri.path != '/a' ? '/a' : null,
         ),
       );
       router.go(location: '/item/2');
@@ -262,9 +245,7 @@ void main() {
       expect(router.stack.value, hasLength(1));
     });
 
-    testWidgets('a change that redirects nowhere keeps the stack', (
-      tester,
-    ) async {
+    testWidgets('a change that redirects nowhere keeps the stack', (tester) async {
       // Arrange
       final ticks = ObservableInt(value: 0);
       addTearDown(ticks.close);
@@ -283,18 +264,11 @@ void main() {
       expect(router.stack.value, hasLength(2));
     });
 
-    testWidgets('a change after the router is disposed does nothing', (
-      tester,
-    ) async {
+    testWidgets('a change after the router is disposed does nothing', (tester) async {
       // Arrange
       final ticks = ObservableInt(value: 0);
       addTearDown(ticks.close);
-      final router = AppRouter(
-        routes: sampleRoutes(),
-        initialLocation: '/home',
-        refresh: ticks,
-        redirect: (_) => '/a',
-      );
+      final router = AppRouter(routes: sampleRoutes(), initialLocation: '/home', refresh: ticks, redirect: (_) => '/a');
       await pumpRouter(tester: tester, router: router);
       await tester.pumpWidget(const SizedBox());
       router.dispose();

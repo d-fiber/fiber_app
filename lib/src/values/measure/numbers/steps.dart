@@ -38,11 +38,7 @@ import 'package:meta/meta.dart';
 /// `stepCount(2.25, 0.5, .halfUp)` is 5, since 2.25 is 4.5 steps of 0.5.
 /// [step] must be above zero.
 @internal
-BigInt stepCount({
-  required double value,
-  required double step,
-  required RoundingMode rounding,
-}) {
+BigInt stepCount({required double value, required double step, required RoundingMode rounding}) {
   final exactValue = finiteDecimal(value);
   final exactStep = finiteDecimal(step);
   return rounding.divide(
@@ -56,8 +52,5 @@ BigInt stepCount({
 @internal
 double stepMultiple({required BigInt count, required double step}) {
   final exactStep = finiteDecimal(step);
-  return ExactDecimal(
-    unscaled: count * exactStep.unscaled,
-    scale: exactStep.scale,
-  ).toDouble();
+  return ExactDecimal(unscaled: count * exactStep.unscaled, scale: exactStep.scale).toDouble();
 }

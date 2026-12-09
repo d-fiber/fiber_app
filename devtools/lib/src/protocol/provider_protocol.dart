@@ -33,6 +33,5 @@ abstract final class ProviderProtocol {
   /// The library that declares `ProviderDebug`, used to evaluate
   /// `ProviderDebug.explainRebuilds` when the connected runtime has no
   /// `ProviderExtension.explainRebuilds`.
-  static const debugLibrary =
-      'package:fiber_app/src/state/debug/provider_debug.dart';
+  static const debugLibrary = 'package:fiber_app/src/state/debug/provider_debug.dart';
 }

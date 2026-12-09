@@ -58,25 +58,17 @@ final class RecordedSession {
 
   /// A session ending with [stats] and [overlay], during which [events] were
   /// posted.
-  const RecordedSession({
-    required this.stats,
-    required this.overlay,
-    required this.events,
-  });
+  const RecordedSession({required this.stats, required this.overlay, required this.events});
 
   /// The session described by [json] (`stats`, `overlay`, `events`).
   factory RecordedSession.fromJson(Map<String, Object?> json) {
     return RecordedSession(
       stats: StatsSnapshot.fromJson(decodeExtensionResult(json['stats'])),
       overlay: OverlayStatus.fromJson(decodeExtensionResult(json['overlay'])),
-      events: [
-        for (final event in lenientObjects(json['events']))
-          RecordedEvent.fromJson(event),
-      ],
+      events: [for (final event in lenientObjects(json['events'])) RecordedEvent.fromJson(event)],
     );
   }
 
   /// The session written as JSON text in [source].
-  factory RecordedSession.decode(String source) =>
-      RecordedSession.fromJson(decodeExtensionResult(source));
+  factory RecordedSession.decode(String source) => RecordedSession.fromJson(decodeExtensionResult(source));
 }

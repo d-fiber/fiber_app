@@ -106,11 +106,6 @@ void main() {
     expect(source, contains('static Currency get current'));
     expect(source, contains('static Currency languageOf(TaggedLanguage'));
     expect(source, contains('static void useLocale('));
-    expect(
-      source,
-      contains(
-        "import 'package:fiber_app/src/values/money/currency/currency_locale.dart';",
-      ),
-    );
+    expect(source, contains("import 'package:fiber_app/src/values/money/currency/currency_locale.dart';"));
   });
 }

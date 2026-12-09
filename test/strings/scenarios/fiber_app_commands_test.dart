@@ -89,36 +89,18 @@ void main() {
 
     // Act
     final strings = await run(['fiber_app:strings', 'assets/strings.csv']);
-    final unused = await run([
-      'fiber_app:strings_unused',
-      'assets/strings.csv',
-      '--fail',
-    ]);
-    final clean = await run([
-      'fiber_app:strings_clean',
-      'assets/strings.csv',
-      '--yes',
-    ]);
+    final unused = await run(['fiber_app:strings_unused', 'assets/strings.csv', '--fail']);
+    final clean = await run(['fiber_app:strings_clean', 'assets/strings.csv', '--yes']);
     final wrong = await run(['fiber_app:strings']);
-    final analysis = await Process.run(dartTool, [
-      'analyze',
-      '--no-fatal-warnings',
-    ], workingDirectory: app);
+    final analysis = await Process.run(dartTool, ['analyze', '--no-fatal-warnings'], workingDirectory: app);
 
     // Assert
     expect(pubGet.exitCode, 0, reason: '${pubGet.stderr}');
-    expect(
-      strings.stdout,
-      contains('Wrote 2 strings'),
-      reason: '${strings.stderr}',
-    );
+    expect(strings.stdout, contains('Wrote 2 strings'), reason: '${strings.stderr}');
     expect(unused.exitCode, 1);
     expect(unused.stdout, contains('S.common.cancel'));
     expect(clean.stdout, contains('Removed 1 rows'));
-    expect(
-      File(p.join(app, 'assets/strings.csv')).readAsStringSync(),
-      'group;id;en;fr\ncommon;next;Next;Suivant\n',
-    );
+    expect(File(p.join(app, 'assets/strings.csv')).readAsStringSync(), 'group;id;en;fr\ncommon;next;Next;Suivant\n');
     expect(wrong.exitCode, 64);
     expect(wrong.stderr, contains('Usage: dart run fiber_app:strings'));
     expect(
@@ -148,23 +130,13 @@ void main() {
     final pubGet = await _pubGet(app);
 
     // Act
-    final strings = await runScript(
-      script: 'strings',
-      arguments: ['assets/strings.csv'],
-      package: app,
-    );
-    final analysis = await Process.run(dartTool, [
-      'analyze',
-      '--no-fatal-warnings',
-    ], workingDirectory: app);
+    final strings = await runScript(script: 'strings', arguments: ['assets/strings.csv'], package: app);
+    final analysis = await Process.run(dartTool, ['analyze', '--no-fatal-warnings'], workingDirectory: app);
 
     // Assert
     expect(pubGet.exitCode, 0, reason: '${pubGet.stderr}');
     expect(strings.exitCode, 0, reason: '${strings.stderr}');
-    expect(
-      File(p.join(app, 'lib/gen/strings.g.dart')).readAsStringSync(),
-      isNot(contains('TaggedLanguage')),
-    );
+    expect(File(p.join(app, 'lib/gen/strings.g.dart')).readAsStringSync(), isNot(contains('TaggedLanguage')));
     expect(analysis.exitCode, 0, reason: '${analysis.stdout}');
   });
 }
@@ -173,11 +145,7 @@ void main() {
 /// when the cache misses one, as on a fresh CI runner whose cache only holds
 /// the dependencies of this package.
 Future<ProcessResult> _pubGet(String app) async {
-  final offline = await Process.run(flutterTool, [
-    'pub',
-    'get',
-    '--offline',
-  ], workingDirectory: app);
+  final offline = await Process.run(flutterTool, ['pub', 'get', '--offline'], workingDirectory: app);
   if (offline.exitCode == 0) return offline;
   return Process.run(flutterTool, ['pub', 'get'], workingDirectory: app);
 }

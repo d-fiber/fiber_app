@@ -34,11 +34,7 @@ import 'package:path/path.dart' as p;
 /// The Dart files under [folders] (`lib`, `test`) of the app at [project],
 /// at any depth, the generated file [generated] aside, sorted by path
 /// folder by folder. A missing folder is skipped.
-List<File> dartFilesOf({
-  required String project,
-  required List<String> folders,
-  required String generated,
-}) {
+List<File> dartFilesOf({required String project, required List<String> folders, required String generated}) {
   final skipped = p.normalize(p.join(project, generated));
   return [
     for (final folder in folders)
@@ -54,15 +50,11 @@ List<File> dartFilesOf({
 /// other folder, but the hidden ones (`.dart_tool`), `build/`, and the
 /// folders that hold a package of their own (`example/` with its
 /// `pubspec.yaml`), which have their own `Assets`.
-List<File> packageDartFiles({
-  required String project,
-  required String generated,
-}) {
+List<File> packageDartFiles({required String project, required String generated}) {
   final skipped = p.normalize(p.join(project, generated));
   final files = <File>[];
   void visit({required Directory directory, required bool isRoot}) {
-    final entries = directory.listSync(followLinks: false)
-      ..sort((first, second) => first.path.compareTo(second.path));
+    final entries = directory.listSync(followLinks: false)..sort((first, second) => first.path.compareTo(second.path));
     for (final entry in entries) {
       final base = p.basename(entry.path);
       switch (entry) {

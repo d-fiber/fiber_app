@@ -78,16 +78,10 @@ void main() {
 
     test('tells its dependents only when the platform changes', () {
       // Arrange
-      const before = FiberPlatformScope(
-        platform: FiberPlatform.ios,
-        child: SizedBox(),
-      );
+      const before = FiberPlatformScope(platform: FiberPlatform.ios, child: SizedBox());
 
       // Act
-      final same = const FiberPlatformScope(
-        platform: FiberPlatform.ios,
-        child: SizedBox(),
-      ).updateShouldNotify(before);
+      final same = const FiberPlatformScope(platform: FiberPlatform.ios, child: SizedBox()).updateShouldNotify(before);
       final other = const FiberPlatformScope(
         platform: FiberPlatform.android,
         child: SizedBox(),

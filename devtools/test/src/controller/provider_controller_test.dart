@@ -90,11 +90,7 @@ void main() {
 
   test('keeps at most maxEvents', () async {
     // Arrange
-    final small = ProviderController(
-      service: service,
-      pollInterval: null,
-      maxEvents: 3,
-    );
+    final small = ProviderController(service: service, pollInterval: null, maxEvents: 3);
     addTearDown(small.dispose);
 
     // Act
@@ -104,11 +100,7 @@ void main() {
     await settle();
 
     // Assert
-    expect(small.events.cast<RebuildEvent>().map((e) => e.label), [
-      'e2',
-      'e3',
-      'e4',
-    ]);
+    expect(small.events.cast<RebuildEvent>().map((e) => e.label), ['e2', 'e3', 'e4']);
   });
 
   test('pause drops the events, resume and clear', () async {
@@ -234,13 +226,7 @@ void main() {
       controller.query = 'TITLE';
 
       // Assert
-      expect(
-        controller.visibleEvents
-            .whereType<RebuildEvent>()
-            .map((e) => e.label)
-            .toSet(),
-        {'title'},
-      );
+      expect(controller.visibleEvents.whereType<RebuildEvent>().map((e) => e.label).toSet(), {'title'});
 
       // Act
       controller.query = 'CounterVM.increment';
@@ -261,17 +247,12 @@ void main() {
       controller.query = 'false → true';
 
       // Assert
-      expect(
-        controller.visibleEvents.cast<RebuildEvent>().map((e) => e.label),
-        ['cart'],
-      );
+      expect(controller.visibleEvents.cast<RebuildEvent>().map((e) => e.label), ['cart']);
     });
 
     test('by notifier (rebuilds joined through the stats)', () {
       // Arrange
-      final counter = controller.stats?.notifiers.firstWhere(
-        (n) => n.type == 'CounterVM',
-      );
+      final counter = controller.stats?.notifiers.firstWhere((n) => n.type == 'CounterVM');
 
       // Act
       controller.notifierFilter = counter?.id;
@@ -283,9 +264,7 @@ void main() {
       for (final e in visible) {
         expect(controller.notifierIdOf(e), counter?.id);
       }
-      expect(visible.whereType<RebuildEvent>().map((e) => e.label).toSet(), {
-        'tens',
-      });
+      expect(visible.whereType<RebuildEvent>().map((e) => e.label).toSet(), {'tens'});
     });
 
     test('by notifier: the notifierId of the event wins', () async {
@@ -303,19 +282,13 @@ void main() {
       await settle();
 
       // Assert
-      expect(
-        controller.notifierIdOf(controller.visibleEvents.first),
-        const NotifierId(42),
-      );
+      expect(controller.notifierIdOf(controller.visibleEvents.first), const NotifierId(42));
 
       // Act
       controller.notifierFilter = const NotifierId(42);
 
       // Assert
-      expect(
-        controller.visibleEvents.cast<RebuildEvent>().map((e) => e.label),
-        ['gone'],
-      );
+      expect(controller.visibleEvents.cast<RebuildEvent>().map((e) => e.label), ['gone']);
       expect(
         controller.notifierIdOf(rebuild(consumerId: 999, label: 'old')),
         isNull,
@@ -380,13 +353,7 @@ void main() {
     expect(controller.events, isEmpty);
     expect(
       service.calls,
-      containsAllInOrder([
-        'setEnabled(false)',
-        'overlay(true)',
-        'explainRebuilds(true)',
-        'reset',
-        'stats',
-      ]),
+      containsAllInOrder(['setEnabled(false)', 'overlay(true)', 'explainRebuilds(true)', 'reset', 'stats']),
     );
   });
 
@@ -439,10 +406,7 @@ void main() {
 
   test('polls the stats', () async {
     // Arrange
-    final polled = ProviderController(
-      service: service,
-      pollInterval: const Duration(milliseconds: 10),
-    );
+    final polled = ProviderController(service: service, pollInterval: const Duration(milliseconds: 10));
     addTearDown(polled.dispose);
     await settle();
     service.calls.clear();
@@ -451,10 +415,7 @@ void main() {
     await Future<void>.delayed(const Duration(milliseconds: 35));
 
     // Assert
-    expect(
-      service.calls.where((c) => c == 'stats').length,
-      greaterThanOrEqualTo(2),
-    );
+    expect(service.calls.where((c) => c == 'stats').length, greaterThanOrEqualTo(2));
 
     // Act
     polled.isAutoRefreshing = false;

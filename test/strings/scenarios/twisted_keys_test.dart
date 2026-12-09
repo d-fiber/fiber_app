@@ -73,9 +73,7 @@ void main() {
     final keys = _keysOf(csv);
 
     // Assert
-    expect(keys, [
-      for (var level = 0; level < 10; level++) 'level$level.title',
-    ]);
+    expect(keys, [for (var level = 0; level < 10; level++) 'level$level.title']);
   });
 
   test('the rows of a group spread over the file keep the file order', () {
@@ -110,10 +108,7 @@ void main() {
       StringTable parse() => StringTable.parse(csv);
 
       // Assert
-      expect(
-        parse,
-        throwsA(isRefusal<InvalidKeyName>(['Line 2', 'id', '"$dotted"'])),
-      );
+      expect(parse, throwsA(isRefusal<InvalidKeyName>(['Line 2', 'id', '"$dotted"'])));
     });
   }
 
@@ -125,18 +120,10 @@ void main() {
     StringTable parse() => StringTable.parse(csv);
 
     // Assert
-    expect(
-      parse,
-      throwsA(isRefusal<InvalidKeyName>(['Line 3', 'group', '"home.sub"'])),
-    );
+    expect(parse, throwsA(isRefusal<InvalidKeyName>(['Line 3', 'group', '"home.sub"'])));
   });
 
-  for (final spelling in [
-    'homeTitle',
-    'home-title',
-    'Home Title',
-    'HOME_TITLE',
-  ]) {
+  for (final spelling in ['homeTitle', 'home-title', 'Home Title', 'HOME_TITLE']) {
     test('"$spelling" after home_title is the same getter, refused', () {
       // Arrange
       final csv = 'group;id;en\nhome;home_title;A\nhome;$spelling;B\n';
@@ -145,17 +132,7 @@ void main() {
       StringTable parse() => StringTable.parse(csv);
 
       // Assert
-      expect(
-        parse,
-        throwsA(
-          isRefusal<DuplicateId>([
-            'Line 3',
-            '"$spelling"',
-            'S.home.homeTitle',
-            'line 2',
-          ]),
-        ),
-      );
+      expect(parse, throwsA(isRefusal<DuplicateId>(['Line 3', '"$spelling"', 'S.home.homeTitle', 'line 2'])));
     });
   }
 
@@ -167,10 +144,7 @@ void main() {
     StringTable parse() => StringTable.parse(csv);
 
     // Assert
-    expect(
-      parse,
-      throwsA(isRefusal<DuplicateId>(['Line 3', '"title"', 'line 2'])),
-    );
+    expect(parse, throwsA(isRefusal<DuplicateId>(['Line 3', '"title"', 'line 2'])));
   });
 
   test('an exact duplicate key is refused, naming both lines', () {
@@ -181,10 +155,7 @@ void main() {
     StringTable parse() => StringTable.parse(csv);
 
     // Assert
-    expect(
-      parse,
-      throwsA(isRefusal<DuplicateId>(['Line 4', 'line 2', 'S.home.title'])),
-    );
+    expect(parse, throwsA(isRefusal<DuplicateId>(['Line 4', 'line 2', 'S.home.title'])));
   });
 
   for (final name in ['👍', '!!!', '-', 'é', 'ho;me']) {
@@ -196,10 +167,7 @@ void main() {
       StringTable parse() => StringTable.parse(csv);
 
       // Assert
-      expect(
-        parse,
-        throwsA(isRefusal<StringTableException>(['Line 2', '"$name"'])),
-      );
+      expect(parse, throwsA(isRefusal<StringTableException>(['Line 2', '"$name"'])));
     });
   }
 
@@ -215,12 +183,7 @@ void main() {
       expect(
         parse,
         throwsA(
-          isRefusal<GroupTakenByS>([
-            'Line 3',
-            '"$name" would be S.$name',
-            'hide the name $name',
-            'rename the group',
-          ]),
+          isRefusal<GroupTakenByS>(['Line 3', '"$name" would be S.$name', 'hide the name $name', 'rename the group']),
         ),
       );
     });

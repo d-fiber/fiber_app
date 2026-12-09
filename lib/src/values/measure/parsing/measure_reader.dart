@@ -35,10 +35,7 @@ import 'package:meta/meta.dart';
 
 /// A function that builds a measure of [value] in [unit], such as the
 /// constructor `Length.of`.
-typedef MeasureBuilder<M, U extends NamedUnit> = M Function(
-  double value,
-  U unit,
-);
+typedef MeasureBuilder<M, U extends NamedUnit> = M Function(double value, U unit);
 
 /// Reads the measures of one quantity from texts such as `12.5 km`.
 ///
@@ -60,8 +57,7 @@ final class MeasureReader<M, U extends NamedUnit> {
 
   /// A reader of the units [units], every value of one unit enum, that
   /// builds each measure it reads with the given builder.
-  MeasureReader({required List<U> units, required this._build})
-    : _units = UnitLookup(units);
+  MeasureReader({required List<U> units, required this._build}) : _units = UnitLookup(units);
 
   /// The measure written [text].
   ///
@@ -84,6 +80,5 @@ final class MeasureReader<M, U extends NamedUnit> {
 
   /// What [text] holds: a number and one of the units, or why it holds
   /// none.
-  ParseOutcome<U> read(String text) =>
-      ParseOutcome.read(text: text, units: _units);
+  ParseOutcome<U> read(String text) => ParseOutcome.read(text: text, units: _units);
 }

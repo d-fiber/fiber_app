@@ -43,44 +43,24 @@ enum SpeedUnit implements ScaledUnit {
   meterPerSecond(
     factor: 1,
     symbol: 'm/s',
-    names: [
-      'meter per second',
-      'meters per second',
-      'metre per second',
-      'metres per second',
-    ],
+    names: ['meter per second', 'meters per second', 'metre per second', 'metres per second'],
   ),
 
   /// A kilometer per hour.
   kilometerPerHour(
     factor: 1000 / 3600,
     symbol: 'km/h',
-    names: [
-      'kph',
-      'kmh',
-      'kilometer per hour',
-      'kilometers per hour',
-      'kilometre per hour',
-      'kilometres per hour',
-    ],
+    names: ['kph', 'kmh', 'kilometer per hour', 'kilometers per hour', 'kilometre per hour', 'kilometres per hour'],
   ),
 
   /// A mile per hour.
-  milePerHour(
-    factor: 1609.344 / 3600,
-    symbol: 'mph',
-    names: ['mi/h', 'mile per hour', 'miles per hour'],
-  ),
+  milePerHour(factor: 1609.344 / 3600, symbol: 'mph', names: ['mi/h', 'mile per hour', 'miles per hour']),
 
   /// A knot, a nautical mile per hour.
   knot(factor: 1852 / 3600, symbol: 'kn', names: ['kt', 'knot', 'knots']),
 
   /// A foot per second.
-  footPerSecond(
-    factor: 0.3048,
-    symbol: 'ft/s',
-    names: ['fps', 'foot per second', 'feet per second'],
-  );
+  footPerSecond(factor: 0.3048, symbol: 'ft/s', names: ['fps', 'foot per second', 'feet per second']);
 
   @override
   final double factor;
@@ -90,9 +70,5 @@ enum SpeedUnit implements ScaledUnit {
   final List<String> names;
 
   /// A unit of [factor] meters per second, written [symbol] and read by [names].
-  const SpeedUnit({
-    required this.factor,
-    required this.symbol,
-    required this.names,
-  });
+  const SpeedUnit({required this.factor, required this.symbol, required this.names});
 }

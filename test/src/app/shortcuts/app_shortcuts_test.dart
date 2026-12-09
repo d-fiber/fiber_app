@@ -35,19 +35,10 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-const SingleActivator _scrollDownWithControl = SingleActivator(
-  LogicalKeyboardKey.arrowDown,
-  control: true,
-);
-const SingleActivator _scrollDownWithCommand = SingleActivator(
-  LogicalKeyboardKey.arrowDown,
-  meta: true,
-);
+const SingleActivator _scrollDownWithControl = SingleActivator(LogicalKeyboardKey.arrowDown, control: true);
+const SingleActivator _scrollDownWithCommand = SingleActivator(LogicalKeyboardKey.arrowDown, meta: true);
 
-List<String> _keysOf({
-  required FiberPlatform platform,
-  required Type intent,
-}) => <String>[
+List<String> _keysOf({required FiberPlatform platform, required Type intent}) => <String>[
   for (final entry in appShortcutsOf(platform: platform, isWeb: false).entries)
     if (entry.value.runtimeType == intent) _describe(entry.key),
 ];
@@ -67,55 +58,32 @@ final class _Pinned {
   final bool isWeb;
   final Map<ShortcutActivator, Intent> shortcuts;
 
-  const _Pinned({
-    required this.name,
-    required this.platform,
-    required this.isWeb,
-    required this.shortcuts,
-  });
+  const _Pinned({required this.name, required this.platform, required this.isWeb, required this.shortcuts});
 }
 
-const Map<ShortcutActivator, Intent> _pinnedAndroid =
-    <ShortcutActivator, Intent>{
-      SingleActivator(LogicalKeyboardKey.enter): ActivateIntent(),
-      SingleActivator(LogicalKeyboardKey.numpadEnter): ActivateIntent(),
-      SingleActivator(LogicalKeyboardKey.space): ActivateIntent(),
-      SingleActivator(LogicalKeyboardKey.gameButtonA): ActivateIntent(),
-      SingleActivator(LogicalKeyboardKey.select): ActivateIntent(),
-      SingleActivator(LogicalKeyboardKey.escape): DismissIntent(),
-      SingleActivator(LogicalKeyboardKey.tab): NextFocusIntent(),
-      SingleActivator(LogicalKeyboardKey.tab, shift: true):
-          PreviousFocusIntent(),
-      SingleActivator(LogicalKeyboardKey.arrowLeft): DirectionalFocusIntent(
-        TraversalDirection.left,
-      ),
-      SingleActivator(LogicalKeyboardKey.arrowRight): DirectionalFocusIntent(
-        TraversalDirection.right,
-      ),
-      SingleActivator(LogicalKeyboardKey.arrowDown): DirectionalFocusIntent(
-        TraversalDirection.down,
-      ),
-      SingleActivator(LogicalKeyboardKey.arrowUp): DirectionalFocusIntent(
-        TraversalDirection.up,
-      ),
-      SingleActivator(LogicalKeyboardKey.arrowUp, control: true): ScrollIntent(
-        direction: AxisDirection.up,
-      ),
-      SingleActivator(LogicalKeyboardKey.arrowDown, control: true):
-          ScrollIntent(direction: AxisDirection.down),
-      SingleActivator(LogicalKeyboardKey.arrowLeft, control: true):
-          ScrollIntent(direction: AxisDirection.left),
-      SingleActivator(LogicalKeyboardKey.arrowRight, control: true):
-          ScrollIntent(direction: AxisDirection.right),
-      SingleActivator(LogicalKeyboardKey.pageUp): ScrollIntent(
-        direction: AxisDirection.up,
-        type: ScrollIncrementType.page,
-      ),
-      SingleActivator(LogicalKeyboardKey.pageDown): ScrollIntent(
-        direction: AxisDirection.down,
-        type: ScrollIncrementType.page,
-      ),
-    };
+const Map<ShortcutActivator, Intent> _pinnedAndroid = <ShortcutActivator, Intent>{
+  SingleActivator(LogicalKeyboardKey.enter): ActivateIntent(),
+  SingleActivator(LogicalKeyboardKey.numpadEnter): ActivateIntent(),
+  SingleActivator(LogicalKeyboardKey.space): ActivateIntent(),
+  SingleActivator(LogicalKeyboardKey.gameButtonA): ActivateIntent(),
+  SingleActivator(LogicalKeyboardKey.select): ActivateIntent(),
+  SingleActivator(LogicalKeyboardKey.escape): DismissIntent(),
+  SingleActivator(LogicalKeyboardKey.tab): NextFocusIntent(),
+  SingleActivator(LogicalKeyboardKey.tab, shift: true): PreviousFocusIntent(),
+  SingleActivator(LogicalKeyboardKey.arrowLeft): DirectionalFocusIntent(TraversalDirection.left),
+  SingleActivator(LogicalKeyboardKey.arrowRight): DirectionalFocusIntent(TraversalDirection.right),
+  SingleActivator(LogicalKeyboardKey.arrowDown): DirectionalFocusIntent(TraversalDirection.down),
+  SingleActivator(LogicalKeyboardKey.arrowUp): DirectionalFocusIntent(TraversalDirection.up),
+  SingleActivator(LogicalKeyboardKey.arrowUp, control: true): ScrollIntent(direction: AxisDirection.up),
+  SingleActivator(LogicalKeyboardKey.arrowDown, control: true): ScrollIntent(direction: AxisDirection.down),
+  SingleActivator(LogicalKeyboardKey.arrowLeft, control: true): ScrollIntent(direction: AxisDirection.left),
+  SingleActivator(LogicalKeyboardKey.arrowRight, control: true): ScrollIntent(direction: AxisDirection.right),
+  SingleActivator(LogicalKeyboardKey.pageUp): ScrollIntent(direction: AxisDirection.up, type: ScrollIncrementType.page),
+  SingleActivator(LogicalKeyboardKey.pageDown): ScrollIntent(
+    direction: AxisDirection.down,
+    type: ScrollIncrementType.page,
+  ),
+};
 
 const Map<ShortcutActivator, Intent> _pinnedIos = <ShortcutActivator, Intent>{
   SingleActivator(LogicalKeyboardKey.enter): ActivateIntent(),
@@ -124,34 +92,15 @@ const Map<ShortcutActivator, Intent> _pinnedIos = <ShortcutActivator, Intent>{
   SingleActivator(LogicalKeyboardKey.escape): DismissIntent(),
   SingleActivator(LogicalKeyboardKey.tab): NextFocusIntent(),
   SingleActivator(LogicalKeyboardKey.tab, shift: true): PreviousFocusIntent(),
-  SingleActivator(LogicalKeyboardKey.arrowLeft): DirectionalFocusIntent(
-    TraversalDirection.left,
-  ),
-  SingleActivator(LogicalKeyboardKey.arrowRight): DirectionalFocusIntent(
-    TraversalDirection.right,
-  ),
-  SingleActivator(LogicalKeyboardKey.arrowDown): DirectionalFocusIntent(
-    TraversalDirection.down,
-  ),
-  SingleActivator(LogicalKeyboardKey.arrowUp): DirectionalFocusIntent(
-    TraversalDirection.up,
-  ),
-  SingleActivator(LogicalKeyboardKey.arrowUp, meta: true): ScrollIntent(
-    direction: AxisDirection.up,
-  ),
-  SingleActivator(LogicalKeyboardKey.arrowDown, meta: true): ScrollIntent(
-    direction: AxisDirection.down,
-  ),
-  SingleActivator(LogicalKeyboardKey.arrowLeft, meta: true): ScrollIntent(
-    direction: AxisDirection.left,
-  ),
-  SingleActivator(LogicalKeyboardKey.arrowRight, meta: true): ScrollIntent(
-    direction: AxisDirection.right,
-  ),
-  SingleActivator(LogicalKeyboardKey.pageUp): ScrollIntent(
-    direction: AxisDirection.up,
-    type: ScrollIncrementType.page,
-  ),
+  SingleActivator(LogicalKeyboardKey.arrowLeft): DirectionalFocusIntent(TraversalDirection.left),
+  SingleActivator(LogicalKeyboardKey.arrowRight): DirectionalFocusIntent(TraversalDirection.right),
+  SingleActivator(LogicalKeyboardKey.arrowDown): DirectionalFocusIntent(TraversalDirection.down),
+  SingleActivator(LogicalKeyboardKey.arrowUp): DirectionalFocusIntent(TraversalDirection.up),
+  SingleActivator(LogicalKeyboardKey.arrowUp, meta: true): ScrollIntent(direction: AxisDirection.up),
+  SingleActivator(LogicalKeyboardKey.arrowDown, meta: true): ScrollIntent(direction: AxisDirection.down),
+  SingleActivator(LogicalKeyboardKey.arrowLeft, meta: true): ScrollIntent(direction: AxisDirection.left),
+  SingleActivator(LogicalKeyboardKey.arrowRight, meta: true): ScrollIntent(direction: AxisDirection.right),
+  SingleActivator(LogicalKeyboardKey.pageUp): ScrollIntent(direction: AxisDirection.up, type: ScrollIncrementType.page),
   SingleActivator(LogicalKeyboardKey.pageDown): ScrollIntent(
     direction: AxisDirection.down,
     type: ScrollIncrementType.page,
@@ -160,18 +109,15 @@ const Map<ShortcutActivator, Intent> _pinnedIos = <ShortcutActivator, Intent>{
 
 const Map<ShortcutActivator, Intent> _pinnedMacos = <ShortcutActivator, Intent>{
   ..._pinnedIos,
-  SingleActivator(LogicalKeyboardKey.bracketLeft, meta: true):
-      NavigateBackIntent(),
+  SingleActivator(LogicalKeyboardKey.bracketLeft, meta: true): NavigateBackIntent(),
   SingleActivator(LogicalKeyboardKey.keyW, meta: true): ExitAppIntent(),
 };
 
-const Map<ShortcutActivator, Intent> _pinnedWindows =
-    <ShortcutActivator, Intent>{
-      ..._pinnedAndroid,
-      SingleActivator(LogicalKeyboardKey.arrowLeft, alt: true):
-          NavigateBackIntent(),
-      SingleActivator(LogicalKeyboardKey.keyW, control: true): ExitAppIntent(),
-    };
+const Map<ShortcutActivator, Intent> _pinnedWindows = <ShortcutActivator, Intent>{
+  ..._pinnedAndroid,
+  SingleActivator(LogicalKeyboardKey.arrowLeft, alt: true): NavigateBackIntent(),
+  SingleActivator(LogicalKeyboardKey.keyW, control: true): ExitAppIntent(),
+};
 
 const Map<ShortcutActivator, Intent> _pinnedLinux = <ShortcutActivator, Intent>{
   ..._pinnedWindows,
@@ -182,10 +128,7 @@ const Map<ShortcutActivator, Intent> _pinnedWeb = <ShortcutActivator, Intent>{
   SingleActivator(LogicalKeyboardKey.space): PrioritizedIntents(
     orderedIntents: <Intent>[
       ActivateIntent(),
-      ScrollIntent(
-        direction: AxisDirection.down,
-        type: ScrollIncrementType.page,
-      ),
+      ScrollIntent(direction: AxisDirection.down, type: ScrollIncrementType.page),
     ],
   ),
   SingleActivator(LogicalKeyboardKey.enter): ButtonActivateIntent(),
@@ -193,22 +136,11 @@ const Map<ShortcutActivator, Intent> _pinnedWeb = <ShortcutActivator, Intent>{
   SingleActivator(LogicalKeyboardKey.escape): DismissIntent(),
   SingleActivator(LogicalKeyboardKey.tab): NextFocusIntent(),
   SingleActivator(LogicalKeyboardKey.tab, shift: true): PreviousFocusIntent(),
-  SingleActivator(LogicalKeyboardKey.arrowUp): ScrollIntent(
-    direction: AxisDirection.up,
-  ),
-  SingleActivator(LogicalKeyboardKey.arrowDown): ScrollIntent(
-    direction: AxisDirection.down,
-  ),
-  SingleActivator(LogicalKeyboardKey.arrowLeft): ScrollIntent(
-    direction: AxisDirection.left,
-  ),
-  SingleActivator(LogicalKeyboardKey.arrowRight): ScrollIntent(
-    direction: AxisDirection.right,
-  ),
-  SingleActivator(LogicalKeyboardKey.pageUp): ScrollIntent(
-    direction: AxisDirection.up,
-    type: ScrollIncrementType.page,
-  ),
+  SingleActivator(LogicalKeyboardKey.arrowUp): ScrollIntent(direction: AxisDirection.up),
+  SingleActivator(LogicalKeyboardKey.arrowDown): ScrollIntent(direction: AxisDirection.down),
+  SingleActivator(LogicalKeyboardKey.arrowLeft): ScrollIntent(direction: AxisDirection.left),
+  SingleActivator(LogicalKeyboardKey.arrowRight): ScrollIntent(direction: AxisDirection.right),
+  SingleActivator(LogicalKeyboardKey.pageUp): ScrollIntent(direction: AxisDirection.up, type: ScrollIncrementType.page),
   SingleActivator(LogicalKeyboardKey.pageDown): ScrollIntent(
     direction: AxisDirection.down,
     type: ScrollIncrementType.page,
@@ -216,75 +148,21 @@ const Map<ShortcutActivator, Intent> _pinnedWeb = <ShortcutActivator, Intent>{
 };
 
 const List<_Pinned> _pinned = <_Pinned>[
-  _Pinned(
-    name: 'Android',
-    platform: FiberPlatform.android,
-    isWeb: false,
-    shortcuts: _pinnedAndroid,
-  ),
-  _Pinned(
-    name: 'iOS',
-    platform: FiberPlatform.ios,
-    isWeb: false,
-    shortcuts: _pinnedIos,
-  ),
-  _Pinned(
-    name: 'macOS',
-    platform: FiberPlatform.macos,
-    isWeb: false,
-    shortcuts: _pinnedMacos,
-  ),
-  _Pinned(
-    name: 'Windows',
-    platform: FiberPlatform.windows,
-    isWeb: false,
-    shortcuts: _pinnedWindows,
-  ),
-  _Pinned(
-    name: 'Linux',
-    platform: FiberPlatform.linux,
-    isWeb: false,
-    shortcuts: _pinnedLinux,
-  ),
-  _Pinned(
-    name: 'a browser on Android',
-    platform: FiberPlatform.android,
-    isWeb: true,
-    shortcuts: _pinnedWeb,
-  ),
-  _Pinned(
-    name: 'a browser on iOS',
-    platform: FiberPlatform.ios,
-    isWeb: true,
-    shortcuts: _pinnedWeb,
-  ),
-  _Pinned(
-    name: 'a browser on macOS',
-    platform: FiberPlatform.macos,
-    isWeb: true,
-    shortcuts: _pinnedWeb,
-  ),
-  _Pinned(
-    name: 'a browser on Windows',
-    platform: FiberPlatform.windows,
-    isWeb: true,
-    shortcuts: _pinnedWeb,
-  ),
-  _Pinned(
-    name: 'a browser on Linux',
-    platform: FiberPlatform.linux,
-    isWeb: true,
-    shortcuts: _pinnedWeb,
-  ),
+  _Pinned(name: 'Android', platform: FiberPlatform.android, isWeb: false, shortcuts: _pinnedAndroid),
+  _Pinned(name: 'iOS', platform: FiberPlatform.ios, isWeb: false, shortcuts: _pinnedIos),
+  _Pinned(name: 'macOS', platform: FiberPlatform.macos, isWeb: false, shortcuts: _pinnedMacos),
+  _Pinned(name: 'Windows', platform: FiberPlatform.windows, isWeb: false, shortcuts: _pinnedWindows),
+  _Pinned(name: 'Linux', platform: FiberPlatform.linux, isWeb: false, shortcuts: _pinnedLinux),
+  _Pinned(name: 'a browser on Android', platform: FiberPlatform.android, isWeb: true, shortcuts: _pinnedWeb),
+  _Pinned(name: 'a browser on iOS', platform: FiberPlatform.ios, isWeb: true, shortcuts: _pinnedWeb),
+  _Pinned(name: 'a browser on macOS', platform: FiberPlatform.macos, isWeb: true, shortcuts: _pinnedWeb),
+  _Pinned(name: 'a browser on Windows', platform: FiberPlatform.windows, isWeb: true, shortcuts: _pinnedWeb),
+  _Pinned(name: 'a browser on Linux', platform: FiberPlatform.linux, isWeb: true, shortcuts: _pinnedWeb),
 ];
 
 void main() {
   group('appShortcutsOf', () {
-    for (final platform in <FiberPlatform>[
-      FiberPlatform.android,
-      FiberPlatform.windows,
-      FiberPlatform.linux,
-    ]) {
+    for (final platform in <FiberPlatform>[FiberPlatform.android, FiberPlatform.windows, FiberPlatform.linux]) {
       test('scrolls with Ctrl on ${platform.name}', () {
         // Arrange
         final target = platform;
@@ -298,10 +176,7 @@ void main() {
       });
     }
 
-    for (final platform in <FiberPlatform>[
-      FiberPlatform.ios,
-      FiberPlatform.macos,
-    ]) {
+    for (final platform in <FiberPlatform>[FiberPlatform.ios, FiberPlatform.macos]) {
       test('scrolls with Command on ${platform.name}', () {
         // Arrange
         final target = platform;
@@ -317,16 +192,11 @@ void main() {
 
     test('goes back with the keys of each computer', () {
       // Arrange
-      const desktops = <FiberPlatform>[
-        FiberPlatform.macos,
-        FiberPlatform.windows,
-        FiberPlatform.linux,
-      ];
+      const desktops = <FiberPlatform>[FiberPlatform.macos, FiberPlatform.windows, FiberPlatform.linux];
 
       // Act
       final back = <FiberPlatform, List<String>>{
-        for (final platform in desktops)
-          platform: _keysOf(platform: platform, intent: NavigateBackIntent),
+        for (final platform in desktops) platform: _keysOf(platform: platform, intent: NavigateBackIntent),
       };
 
       // Assert
@@ -339,16 +209,11 @@ void main() {
 
     test('closes with the keys of each computer', () {
       // Arrange
-      const desktops = <FiberPlatform>[
-        FiberPlatform.macos,
-        FiberPlatform.windows,
-        FiberPlatform.linux,
-      ];
+      const desktops = <FiberPlatform>[FiberPlatform.macos, FiberPlatform.windows, FiberPlatform.linux];
 
       // Act
       final exit = <FiberPlatform, List<String>>{
-        for (final platform in desktops)
-          platform: _keysOf(platform: platform, intent: ExitAppIntent),
+        for (final platform in desktops) platform: _keysOf(platform: platform, intent: ExitAppIntent),
       };
 
       // Assert
@@ -359,10 +224,7 @@ void main() {
       });
     });
 
-    for (final platform in <FiberPlatform>[
-      FiberPlatform.android,
-      FiberPlatform.ios,
-    ]) {
+    for (final platform in <FiberPlatform>[FiberPlatform.android, FiberPlatform.ios]) {
       test('leaves going back and closing to ${platform.name}', () {
         // Arrange
         final target = platform;
@@ -386,14 +248,8 @@ void main() {
         final shortcuts = appShortcutsOf(platform: target, isWeb: true);
 
         // Assert
-        expect(
-          shortcuts[const SingleActivator(LogicalKeyboardKey.arrowDown)],
-          isA<ScrollIntent>(),
-        );
-        expect(
-          shortcuts[const SingleActivator(LogicalKeyboardKey.enter)],
-          isA<ButtonActivateIntent>(),
-        );
+        expect(shortcuts[const SingleActivator(LogicalKeyboardKey.arrowDown)], isA<ScrollIntent>());
+        expect(shortcuts[const SingleActivator(LogicalKeyboardKey.enter)], isA<ButtonActivateIntent>());
         expect(shortcuts.values, isNot(contains(isA<NavigateBackIntent>())));
         expect(shortcuts.values, isNot(contains(isA<ExitAppIntent>())));
       });
@@ -409,14 +265,8 @@ void main() {
         final shortcuts = appShortcutsOf(platform: target, isWeb: false);
 
         // Assert
-        expect(
-          shortcuts[const SingleActivator(LogicalKeyboardKey.tab)],
-          isA<NextFocusIntent>(),
-        );
-        expect(
-          shortcuts[const SingleActivator(LogicalKeyboardKey.escape)],
-          isA<DismissIntent>(),
-        );
+        expect(shortcuts[const SingleActivator(LogicalKeyboardKey.tab)], isA<NextFocusIntent>());
+        expect(shortcuts[const SingleActivator(LogicalKeyboardKey.escape)], isA<DismissIntent>());
       });
     }
   });
@@ -428,20 +278,11 @@ void main() {
         final expected = pinned.shortcuts;
 
         // Act
-        final shortcuts = appShortcutsOf(
-          platform: pinned.platform,
-          isWeb: pinned.isWeb,
-        );
+        final shortcuts = appShortcutsOf(platform: pinned.platform, isWeb: pinned.isWeb);
 
         // Assert
-        expect(
-          shortcuts.keys,
-          pairwiseCompare(expected.keys, identical, 'the same key as'),
-        );
-        expect(
-          shortcuts.values,
-          pairwiseCompare(expected.values, identical, 'the same intent as'),
-        );
+        expect(shortcuts.keys, pairwiseCompare(expected.keys, identical, 'the same key as'));
+        expect(shortcuts.values, pairwiseCompare(expected.values, identical, 'the same intent as'));
       });
     }
   });

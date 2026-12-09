@@ -57,12 +57,9 @@ final class RenderRecord with OverlayEvents implements DebugOverlayTarget {
   int updates = 0;
 
   /// The record number [id] of [state], whose widget is of [kind].
-  RenderRecord({
-    required this.id,
-    required State this.state,
-    required this.kind,
-  }) : widgetType = state.widget.runtimeType.toString(),
-       location = debugCreationLocation(state.widget);
+  RenderRecord({required this.id, required State this.state, required this.kind})
+    : widgetType = state.widget.runtimeType.toString(),
+      location = debugCreationLocation(state.widget);
 
   @override
   int get count => updates;

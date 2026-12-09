@@ -42,11 +42,7 @@ final class _Kind<T extends Object> {
   final T Function(Random random) generate;
   final T? Function(String? text) parse;
 
-  const _Kind({
-    required this.name,
-    required this.generate,
-    required this.parse,
-  });
+  const _Kind({required this.name, required this.generate, required this.parse});
 
   /// Whether [value] comes back as [parsed].
   bool same({required T value, required T? parsed}) => switch (value) {
@@ -89,10 +85,7 @@ String _text(Random random) {
     '🍕',
     '👩‍👩‍👧',
   ];
-  return [
-    for (var index = random.nextInt(12) + 1; index > 0; index--)
-      pool[random.nextInt(pool.length)],
-  ].join();
+  return [for (var index = random.nextInt(12) + 1; index > 0; index--) pool[random.nextInt(pool.length)]].join();
 }
 
 int _integer(Random random) => switch (random.nextInt(4)) {
@@ -112,41 +105,25 @@ double _decimal(Random random) => switch (random.nextInt(6)) {
 
 DateTime _date(Random random) {
   final seconds = random.nextInt(1 << 32) * (random.nextBool() ? 1 : -1);
-  return DateTime.fromMicrosecondsSinceEpoch(
-    seconds * 1000000 + random.nextInt(1000000),
-    isUtc: random.nextBool(),
-  );
+  return DateTime.fromMicrosecondsSinceEpoch(seconds * 1000000 + random.nextInt(1000000), isUtc: random.nextBool());
 }
 
 final List<_Kind<Object>> _kinds = [
   _Kind<String>(name: 'String', generate: _text, parse: (text) => text),
   const _Kind<int>(name: 'int', generate: _integer, parse: parseRouteInt),
-  const _Kind<double>(
-    name: 'double',
-    generate: _decimal,
-    parse: parseRouteDouble,
-  ),
+  const _Kind<double>(name: 'double', generate: _decimal, parse: parseRouteDouble),
   _Kind<num>(
     name: 'num',
-    generate: (random) =>
-        random.nextBool() ? _integer(random) : _decimal(random),
+    generate: (random) => random.nextBool() ? _integer(random) : _decimal(random),
     parse: parseRouteNum,
   ),
-  _Kind<bool>(
-    name: 'bool',
-    generate: (random) => random.nextBool(),
-    parse: parseRouteBool,
-  ),
+  _Kind<bool>(name: 'bool', generate: (random) => random.nextBool(), parse: parseRouteBool),
   _Kind<_Planet>(
     name: 'enum',
     generate: (random) => _Planet.values[random.nextInt(_Planet.values.length)],
     parse: (text) => parseRouteEnum(values: _Planet.values, text: text),
   ),
-  const _Kind<DateTime>(
-    name: 'DateTime',
-    generate: _date,
-    parse: parseRouteDateTime,
-  ),
+  const _Kind<DateTime>(name: 'DateTime', generate: _date, parse: parseRouteDateTime),
   _Kind<Duration>(
     name: 'Duration',
     generate: (random) => Duration(microseconds: _integer(random)),
@@ -182,12 +159,7 @@ void main() {
               value: value,
               parsed: kind.parse(
                 _pattern.match(
-                  Uri.parse(
-                    routeLocation(
-                      path: '/value/${routeSegment(value)}',
-                      query: const {},
-                    ),
-                  ).path,
+                  Uri.parse(routeLocation(path: '/value/${routeSegment(value)}', query: const {})).path,
                 )?['value'],
               ),
             ))
@@ -210,12 +182,7 @@ void main() {
             value: value,
             parsed: kind.parse(
               RouteState(
-                uri: Uri.parse(
-                  routeLocation(
-                    path: '/value',
-                    query: {'value': encodeRouteValue(value)},
-                  ),
-                ),
+                uri: Uri.parse(routeLocation(path: '/value', query: {'value': encodeRouteValue(value)})),
                 pathParameters: const {},
               ).query('value'),
             ),
@@ -246,10 +213,7 @@ void main() {
     final location = routeLocation(path: '/value', query: {'value': ''});
 
     // Act
-    final value = RouteState(
-      uri: Uri.parse(location),
-      pathParameters: const {},
-    ).query('value');
+    final value = RouteState(uri: Uri.parse(location), pathParameters: const {}).query('value');
 
     // Assert
     expect(value, '');

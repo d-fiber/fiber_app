@@ -36,10 +36,7 @@ final Set<String> _warnedSites = {};
 /// type [notifierType] received a `notifyListeners()` after it was
 /// disposed.
 @internal
-void debugWarnNotifyAfterDisposeOnce({
-  required Type notifierType,
-  required String site,
-}) {
+void debugWarnNotifyAfterDisposeOnce({required Type notifierType, required String site}) {
   if (!_warnedSites.add('$notifierType $site')) return;
   debugPrint(
     'provider: $notifierType.notifyListeners() was called '

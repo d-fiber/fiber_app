@@ -55,11 +55,7 @@ import 'package:meta/meta.dart';
 @immutable
 final class LocaleTag {
   /// The tag of a text that holds no language, which formats in English.
-  static final LocaleTag undetermined = LocaleTag._(
-    language: 'und',
-    script: null,
-    region: null,
-  );
+  static final LocaleTag undetermined = LocaleTag._(language: 'und', script: null, region: null);
 
   /// What follows a tag in a POSIX locale: `.UTF-8`, `@euro`.
   static final RegExp _encoding = RegExp('[.@]');
@@ -94,11 +90,8 @@ final class LocaleTag {
   /// `pt_BR`, `zh_Hant_TW`.
   final String name;
 
-  LocaleTag._({
-    required this.language,
-    required this.script,
-    required this.region,
-  }) : name = [language, ?script, ?region].join('_');
+  LocaleTag._({required this.language, required this.script, required this.region})
+    : name = [language, ?script, ?region].join('_');
 
   /// The tag [text], `und` for a text that holds no language.
   factory LocaleTag.parse(String text) {

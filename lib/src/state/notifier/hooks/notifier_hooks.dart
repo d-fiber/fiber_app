@@ -70,17 +70,10 @@ final class NotifierHooks with WidgetsBindingObserver {
   /// Calls `initState` on [notifier] if it is a [ProviderNotifier], then runs
   /// its other hooks until [detach]. Returns `null` for any other
   /// [ChangeNotifier].
-  static NotifierHooks? attach({
-    required ChangeNotifier notifier,
-    required BuildContext context,
-  }) {
+  static NotifierHooks? attach({required ChangeNotifier notifier, required BuildContext context}) {
     if (notifier is! ProviderNotifier<Object?>) return null;
     followTickerMode(notifier: notifier, context: context);
-    runNotifierHook(
-      notifier: notifier,
-      context: context,
-      hook: const InitStateHook(),
-    );
+    runNotifierHook(notifier: notifier, context: context, hook: const InitStateHook());
     final route = ModalRoute.of(context);
     final hooks = NotifierHooks._(
       context: context,
@@ -93,10 +86,7 @@ final class NotifierHooks with WidgetsBindingObserver {
       routeSubscribersOf(observer).add(hooks.topRouteChanged);
     }
     SchedulerBinding.instance
-      ..addPostFrameCallback(
-        hooks._firstFrameDone,
-        debugLabel: 'provider ready',
-      )
+      ..addPostFrameCallback(hooks._firstFrameDone, debugLabel: 'provider ready')
       ..ensureVisualUpdate();
     return hooks;
   }
@@ -125,22 +115,14 @@ final class NotifierHooks with WidgetsBindingObserver {
 
   void _firstFrameDone(Duration _) {
     if (_isActive) {
-      runNotifierHook(
-        notifier: _notifier,
-        context: _context,
-        hook: const ReadyHook(),
-      );
+      runNotifierHook(notifier: _notifier, context: _context, hook: const ReadyHook());
     }
   }
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (_isActive) {
-      runNotifierHook(
-        notifier: _notifier,
-        context: _context,
-        hook: LifeCycleHook(state),
-      );
+      runNotifierHook(notifier: _notifier, context: _context, hook: LifeCycleHook(state));
     }
   }
 
@@ -155,17 +137,9 @@ final class NotifierHooks with WidgetsBindingObserver {
     if (isVisible == _isVisible || isVisible == isHidingPass) return;
     _isVisible = isVisible;
     if (isVisible) {
-      runNotifierHook(
-        notifier: _notifier,
-        context: _context,
-        hook: const VisibleHook(),
-      );
+      runNotifierHook(notifier: _notifier, context: _context, hook: const VisibleHook());
     } else {
-      runNotifierHook(
-        notifier: _notifier,
-        context: _context,
-        hook: const HiddenHook(),
-      );
+      runNotifierHook(notifier: _notifier, context: _context, hook: const HiddenHook());
     }
   }
 }

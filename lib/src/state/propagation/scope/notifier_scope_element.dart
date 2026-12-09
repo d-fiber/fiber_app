@@ -50,8 +50,7 @@ bool get debugIsCreatingNotifier => _debugCreateDepth > 0;
 /// disposed with the element. A given value gets no hooks and is never
 /// disposed here: its owner does it.
 @internal
-final class NotifierScopeElement<P extends ChangeNotifier>
-    extends InheritedElement {
+final class NotifierScopeElement<P extends ChangeNotifier> extends InheritedElement {
   /// The notifier created by `create`, `null` before the first read or with
   /// `NotifierScope.value`.
   P? _created;
@@ -185,9 +184,7 @@ void _disposeReportingErrors(ChangeNotifier? notifier) {
         exception: error,
         stack: stack,
         library: 'provider',
-        context: ErrorDescription(
-          'while disposing ${objectRuntimeType(notifier, 'ChangeNotifier')}',
-        ),
+        context: ErrorDescription('while disposing ${objectRuntimeType(notifier, 'ChangeNotifier')}'),
       ),
     );
   }

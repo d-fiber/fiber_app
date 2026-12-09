@@ -53,10 +53,7 @@ final class ModelRandom {
   /// An int between [min] and [max], both included.
   int integer({int min = 0, int max = 100}) {
     assert(min <= max, 'integer: min ($min) > max ($max)');
-    return _log(
-      call: 'integer($min..$max)',
-      value: min + _random.nextInt(math.min(max - min + 1, 1 << 32)),
-    );
+    return _log(call: 'integer($min..$max)', value: min + _random.nextInt(math.min(max - min + 1, 1 << 32)));
   }
 
   /// An index in a list of [length] elements: `0 <= index < length`.
@@ -68,8 +65,7 @@ final class ModelRandom {
   }
 
   /// `true` with the given [probability].
-  bool boolean([double probability = 0.5]) =>
-      _log(call: 'boolean', value: _random.nextDouble() < probability);
+  bool boolean([double probability = 0.5]) => _log(call: 'boolean', value: _random.nextDouble() < probability);
 
   /// A double in `[0, 1)`.
   double real() => _log(call: 'real', value: _random.nextDouble());
@@ -84,18 +80,12 @@ final class ModelRandom {
   ///
   /// The default characters include spaces, an accent and an emoji, the
   /// inputs a text field usually gets wrong.
-  String string({
-    int minLength = 0,
-    int maxLength = 10,
-    String chars = 'abcXYZ019 -_éè😀',
-  }) {
+  String string({int minLength = 0, int maxLength = 10, String chars = 'abcXYZ019 -_éè😀'}) {
     final runes = chars.runes.toList();
     final length = minLength + _random.nextInt(maxLength - minLength + 1);
     return _log(
       call: 'string',
-      value: String.fromCharCodes([
-        for (var i = 0; i < length; i++) runes[_random.nextInt(runes.length)],
-      ]),
+      value: String.fromCharCodes([for (var i = 0; i < length; i++) runes[_random.nextInt(runes.length)]]),
     );
   }
 
@@ -104,13 +94,7 @@ final class ModelRandom {
     final range = max.inMicroseconds - min.inMicroseconds;
     return _log(
       call: 'duration',
-      value:
-          min +
-          Duration(
-            microseconds: range <= 0
-                ? 0
-                : (_random.nextDouble() * range).round(),
-          ),
+      value: min + Duration(microseconds: range <= 0 ? 0 : (_random.nextDouble() * range).round()),
     );
   }
 
@@ -126,5 +110,4 @@ String _show(Object? value) => switch (value) {
   _ => _shorten('$value'),
 };
 
-String _shorten(String text) =>
-    text.length > 40 ? '${text.substring(0, 37)}...' : text;
+String _shorten(String text) => text.length > 40 ? '${text.substring(0, 37)}...' : text;

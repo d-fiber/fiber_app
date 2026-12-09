@@ -32,20 +32,14 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-Future<BuildContext> _listIn(
-  WidgetTester tester,
-  FiberPlatform platform,
-) async {
+Future<BuildContext> _listIn(WidgetTester tester, FiberPlatform platform) async {
   await tester.pumpWidget(
     Directionality(
       textDirection: TextDirection.ltr,
       child: ScrollConfiguration(
         behavior: FiberScrollBehavior(platform),
         child: ListView(
-          children: <Widget>[
-            for (var row = 0; row < 50; row++)
-              SizedBox(height: 40, child: Text('$row')),
-          ],
+          children: <Widget>[for (var row = 0; row < 50; row++) SizedBox(height: 40, child: Text('$row'))],
         ),
       ),
     ),
@@ -60,8 +54,7 @@ void main() {
       final context = await _listIn(tester, FiberPlatform.ios);
 
       // Act
-      final physics = const FiberScrollBehavior(FiberPlatform.ios)
-          .getScrollPhysics(context);
+      final physics = const FiberScrollBehavior(FiberPlatform.ios).getScrollPhysics(context);
 
       // Assert
       expect(
@@ -74,15 +67,12 @@ void main() {
       );
     });
 
-    testWidgets('bounces with the slowdown of a trackpad on macOS', (
-      tester,
-    ) async {
+    testWidgets('bounces with the slowdown of a trackpad on macOS', (tester) async {
       // Arrange
       final context = await _listIn(tester, FiberPlatform.macos);
 
       // Act
-      final physics = const FiberScrollBehavior(FiberPlatform.macos)
-          .getScrollPhysics(context);
+      final physics = const FiberScrollBehavior(FiberPlatform.macos).getScrollPhysics(context);
 
       // Assert
       expect(
@@ -95,11 +85,7 @@ void main() {
       );
     });
 
-    for (final platform in <FiberPlatform>[
-      FiberPlatform.android,
-      FiberPlatform.windows,
-      FiberPlatform.linux,
-    ]) {
+    for (final platform in <FiberPlatform>[FiberPlatform.android, FiberPlatform.windows, FiberPlatform.linux]) {
       testWidgets('stops at the edges on ${platform.name}', (tester) async {
         // Arrange
         final context = await _listIn(tester, platform);
@@ -112,9 +98,7 @@ void main() {
       });
     }
 
-    testWidgets('stretches the content past the edges on Android', (
-      tester,
-    ) async {
+    testWidgets('stretches the content past the edges on Android', (tester) async {
       // Arrange
       const platform = FiberPlatform.android;
 
@@ -132,9 +116,7 @@ void main() {
       FiberPlatform.windows,
       FiberPlatform.linux,
     ]) {
-      testWidgets('shows no overscroll effect on ${platform.name}', (
-        tester,
-      ) async {
+      testWidgets('shows no overscroll effect on ${platform.name}', (tester) async {
         // Arrange
         final target = platform;
 
@@ -157,10 +139,7 @@ void main() {
         await _listIn(tester, target);
 
         // Assert
-        expect(
-          find.byType(RawScrollbar),
-          platform.isDesktop ? findsOneWidget : findsNothing,
-        );
+        expect(find.byType(RawScrollbar), platform.isDesktop ? findsOneWidget : findsNothing);
       });
     }
 
@@ -183,10 +162,8 @@ void main() {
       const before = FiberScrollBehavior(FiberPlatform.ios);
 
       // Act
-      final same = const FiberScrollBehavior(FiberPlatform.ios)
-          .shouldNotify(before);
-      final other = const FiberScrollBehavior(FiberPlatform.linux)
-          .shouldNotify(before);
+      final same = const FiberScrollBehavior(FiberPlatform.ios).shouldNotify(before);
+      final other = const FiberScrollBehavior(FiberPlatform.linux).shouldNotify(before);
 
       // Assert
       expect(same, isFalse);

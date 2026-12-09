@@ -41,13 +41,10 @@ import 'package:fiber_app_lints/assets.dart';
 /// runs without a `pubspec.yaml` too.
 final class UnusedAssetsCommand extends AssetsCommand {
   /// Creates the command, run by [name].
-  const UnusedAssetsCommand([
-    super.name = const CommandName('fiber_app:assets_unused'),
-  ]);
+  const UnusedAssetsCommand([super.name = const CommandName('fiber_app:assets_unused')]);
 
   @override
-  String get optionsUsage =>
-      '[--root <folder>] [--output <file.dart>] [--include-test] [--fail]';
+  String get optionsUsage => '[--root <folder>] [--output <file.dart>] [--include-test] [--fail]';
 
   @override
   CommandAccess get access => CommandAccess.readOnly;
@@ -55,10 +52,7 @@ final class UnusedAssetsCommand extends AssetsCommand {
   /// Writes the unused assets to the output of [console]. With `--fail`,
   /// finding one returns [CommandExit.unusedFound], for a CI step.
   @override
-  Future<CommandExit> perform({
-    required AssetsInput input,
-    required CommandConsole console,
-  }) async {
+  Future<CommandExit> perform({required AssetsInput input, required CommandConsole console}) async {
     final unused = await findUnusedAssets(input);
     if (unused.isEmpty) {
       console.out.writeln('Every asset is used.');
@@ -68,8 +62,6 @@ final class UnusedAssetsCommand extends AssetsCommand {
     for (final file in unused) {
       console.out.writeln('  ${file.path}');
     }
-    return input.options.failsOnUnused
-        ? CommandExit.unusedFound
-        : CommandExit.success;
+    return input.options.failsOnUnused ? CommandExit.unusedFound : CommandExit.success;
   }
 }

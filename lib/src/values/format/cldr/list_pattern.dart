@@ -62,12 +62,7 @@ final class ListPattern {
   static final RegExp _placeholder = RegExp(r'\{([01])\}');
 
   /// The four joins of a list.
-  const ListPattern({
-    required this.two,
-    required this.start,
-    required this.middle,
-    required this.end,
-  });
+  const ListPattern({required this.two, required this.start, required this.middle, required this.end});
 
   /// [parts] joined as the language joins them: an empty string for no
   /// part, the part itself for one.
@@ -77,23 +72,13 @@ final class ListPattern {
     if (parts.length == 2) {
       return _fill(pattern: two, first: parts[0], second: parts[1]);
     }
-    var result = _fill(
-      pattern: end,
-      first: parts[parts.length - 2],
-      second: parts.last,
-    );
+    var result = _fill(pattern: end, first: parts[parts.length - 2], second: parts.last);
     for (var index = parts.length - 3; index > 0; index--) {
       result = _fill(pattern: middle, first: parts[index], second: result);
     }
     return _fill(pattern: start, first: parts.first, second: result);
   }
 
-  static String _fill({
-    required String pattern,
-    required String first,
-    required String second,
-  }) => pattern.replaceAllMapped(
-    _placeholder,
-    (match) => match[1] == '0' ? first : second,
-  );
+  static String _fill({required String pattern, required String first, required String second}) =>
+      pattern.replaceAllMapped(_placeholder, (match) => match[1] == '0' ? first : second);
 }

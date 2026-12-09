@@ -55,9 +55,7 @@ enum GenAssetCsvDelimiter {
   /// The delimiter the first line of [text] uses most, out of quotes, or
   /// [comma] when it uses none.
   static GenAssetCsvDelimiter of(String text) {
-    final counts = <GenAssetCsvDelimiter, int>{
-      for (final delimiter in values) delimiter: 0,
-    };
+    final counts = <GenAssetCsvDelimiter, int>{for (final delimiter in values) delimiter: 0};
     var isQuoted = false;
     for (var index = 0; index < text.length; index++) {
       final character = text[index];

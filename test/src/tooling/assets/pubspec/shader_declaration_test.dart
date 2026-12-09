@@ -37,14 +37,10 @@ void main() {
   test('declares the shaders the pubspec misses, once', () {
     // Arrange
     final root = readAssetTree(
-      project: appWith([
-        'assets/shaders/ripple.frag',
-        'assets/shaders/blur.frag',
-      ]),
+      project: appWith(['assets/shaders/ripple.frag', 'assets/shaders/blur.frag']),
       root: 'assets',
     );
-    const yaml =
-        'name: shop\nflutter:\n  shaders:\n    - assets/shaders/blur.frag\n';
+    const yaml = 'name: shop\nflutter:\n  shaders:\n    - assets/shaders/blur.frag\n';
 
     // Act
     final once = declareShaders(
@@ -67,10 +63,7 @@ void main() {
     const yaml = 'name: shop\r\n';
 
     // Act
-    final declared = declareShaders(
-      yaml: yaml,
-      shaders: ['assets/shaders/ripple.frag'],
-    );
+    final declared = declareShaders(yaml: yaml, shaders: ['assets/shaders/ripple.frag']);
 
     // Assert
     expect(

@@ -30,10 +30,8 @@
 import 'dart:math';
 
 import 'package:fiber_app/fiber_app.dart';
-import 'package:fiber_app/src/state/select/snapshot/snapshot.dart'
-    show snapshotMatches, snapshotOf;
-import 'package:fiber_app/src/state/select/snapshot/snapshot_diff.dart'
-    show debugSnapshotDiff, debugSnapshotsEqual;
+import 'package:fiber_app/src/state/select/snapshot/snapshot.dart' show snapshotMatches, snapshotOf;
+import 'package:fiber_app/src/state/select/snapshot/snapshot_diff.dart' show debugSnapshotDiff, debugSnapshotsEqual;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -118,15 +116,9 @@ void main() {
       // Assert
       expect(snapshotMatches(snapshot: snapshot, value: feed), isFalse);
       expect(snapshotMatches(snapshot: snapshotOf(feed), value: feed), isTrue);
-      expect(
-        snapshotMatches(snapshot: snapshotOf(feed), value: Feed()),
-        isFalse,
-      );
+      expect(snapshotMatches(snapshot: snapshotOf(feed), value: Feed()), isFalse);
       expect(snapshotMatches(snapshot: snapshotOf(feed), value: null), isFalse);
-      expect(
-        snapshotMatches(snapshot: snapshotOf(feed), value: feed.items),
-        isFalse,
-      );
+      expect(snapshotMatches(snapshot: snapshotOf(feed), value: feed.items), isFalse);
     });
 
     test('a Versioned inside lists and maps is compared by version', () {
@@ -189,14 +181,9 @@ void main() {
       // Assert
       expect(debugSnapshotsEqual(a: before, b: after), isFalse);
       expect(debugSnapshotsEqual(a: before, b: snapshotOf(Feed())), isFalse);
-      expect(debugSnapshotDiff(before: before, after: after).changes, [
-        'select Feed version 0 → 1',
-      ]);
+      expect(debugSnapshotDiff(before: before, after: after).changes, ['select Feed version 0 → 1']);
       expect(
-        debugSnapshotDiff(
-          before: before,
-          after: snapshotOf(Feed()),
-        ).changes.single,
+        debugSnapshotDiff(before: before, after: snapshotOf(Feed())).changes.single,
         contains('Feed(version 0) → Feed(version 0)'),
       );
     });
@@ -228,9 +215,7 @@ void main() {
           }
 
           // Assert
-          final expected =
-              identical(current, snapshotInstance) &&
-              current.version == snapshotVersion;
+          final expected = identical(current, snapshotInstance) && current.version == snapshotVersion;
           expect(
             snapshotMatches(snapshot: snapshot, value: [current, 1]),
             expected,
@@ -242,9 +227,7 @@ void main() {
   });
 
   group('ProviderBuilder(select:) with a Versioned', () {
-    testWidgets('rebuilds exactly when the version or instance changes', (
-      tester,
-    ) async {
+    testWidgets('rebuilds exactly when the version or instance changes', (tester) async {
       // Arrange
       final vm = _FeedVM();
       addTearDown(vm.dispose);
@@ -258,10 +241,7 @@ void main() {
             select: (p) => p.state.feed,
             builder: (p) {
               builds++;
-              return Text(
-                '${p.state.feed.items.length}',
-                textDirection: TextDirection.ltr,
-              );
+              return Text('${p.state.feed.items.length}', textDirection: TextDirection.ltr);
             },
           ),
         ),

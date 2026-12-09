@@ -52,17 +52,11 @@ final class ViewReader {
 
   /// The annotation, found by name: it imports Flutter, which the builder,
   /// running outside of an app, cannot load.
-  static const TypeChecker _annotation = TypeChecker.typeNamedLiterally(
-    'NavigatorView',
-    inPackage: 'fiber_app',
-  );
+  static const TypeChecker _annotation = TypeChecker.typeNamedLiterally('NavigatorView', inPackage: 'fiber_app');
 
   /// A `part` directive, whose file may declare a view the library itself
   /// does not name.
-  static final RegExp _partDirective = RegExp(
-    r'''^\s*part\s+['"]''',
-    multiLine: true,
-  );
+  static final RegExp _partDirective = RegExp(r'''^\s*part\s+['"]''', multiLine: true);
 
   /// A reader whose routes start at [root].
   const ViewReader(this.root);
@@ -72,8 +66,7 @@ final class ViewReader {
   ///
   /// It also matches `@app.NavigatorView(` behind an import prefix, and
   /// any library with parts, as a part may declare a view.
-  static bool mayDeclareView(String source) =>
-      source.contains('NavigatorView') || _partDirective.hasMatch(source);
+  static bool mayDeclareView(String source) => source.contains('NavigatorView') || _partDirective.hasMatch(source);
 
   /// The views [library] declares, in its own file or in its parts, whose
   /// file is at [path] in the package (`lib/shop/product_view.dart`).
@@ -81,10 +74,7 @@ final class ViewReader {
   /// Throws a `ViewRefusal` or a `ParameterRefusal` that names the class
   /// when a view cannot become a route, such as an annotation on a mixin
   /// or given twice.
-  List<ViewDeclaration> viewsOf({
-    required LibraryElement library,
-    required String path,
-  }) => [
+  List<ViewDeclaration> viewsOf({required LibraryElement library, required String path}) => [
     for (final element in library.children)
       if (_annotationOf(element) case final annotation?)
         _read(view: viewClassOf(element), annotation: annotation, path: path),
@@ -96,9 +86,7 @@ final class ViewReader {
   static NavigatorViewAnnotation? _annotationOf(Element element) =>
       switch (_annotation.annotationsOf(element).toList()) {
         [] => null,
-        [final annotation] => NavigatorViewAnnotation(
-          ConstantReader(annotation),
-        ),
+        [final annotation] => NavigatorViewAnnotation(ConstantReader(annotation)),
         _ => throw RepeatedAnnotationRefusal(element),
       };
 
@@ -112,8 +100,7 @@ final class ViewReader {
     final name = annotation.name;
     checkViewName(view: view, name: name);
     final className = view.name ?? '';
-    final parameters = ParameterReader(className)
-        .readAll(publicConstructorOf(view));
+    final parameters = ParameterReader(className).readAll(publicConstructorOf(view));
     final transition = switch (annotation.transition) {
       final constant? => transitionCodeOf(constant: constant, view: view),
       null => null,

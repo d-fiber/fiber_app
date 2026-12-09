@@ -37,8 +37,7 @@ import 'package:meta/meta.dart';
 extension NumberLimitsExtension on num {
   /// Whether this number is a finite double of 2^63 or more, too large for
   /// the usual number formats.
-  bool get isBeyondInt =>
-      this is double && isFinite && abs() >= _largestIntMagnitude;
+  bool get isBeyondInt => this is double && isFinite && abs() >= _largestIntMagnitude;
 
   /// This number, or 0 when it is a negative number that [digits] decimals
   /// write as zero, so that `-0.0001` is written `0` and not `-0`.

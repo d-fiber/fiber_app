@@ -87,9 +87,7 @@ void main() {
       ProviderDebug.reset();
     });
 
-    testWidgets('a select that almost never filters gets a hint', (
-      tester,
-    ) async {
+    testWidgets('a select that almost never filters gets a hint', (tester) async {
       // Arrange
       final vm = _CartVM();
       await tester.pumpWidget(_app(vm));
@@ -104,18 +102,11 @@ void main() {
       final stats = ProviderDebug.stats;
       final cart = stats.consumers.firstWhere((c) => c.label == 'cart');
       expect(cart.selectEvaluations, 25);
-      expect(
-        cart.selectChanges,
-        25,
-        reason: 'the cart select changes at each toggle',
-      );
+      expect(cart.selectChanges, 25, reason: 'the cart select changes at each toggle');
       expect(cart.hints.single, contains('select almost never filters'));
       final title = stats.consumers.firstWhere((c) => c.label == 'title');
       expect(title.hints, isEmpty, reason: 'the title select never changes');
-      expect(
-        stats.hints.single,
-        startsWith('cart: select almost never filters'),
-      );
+      expect(stats.hints.single, startsWith('cart: select almost never filters'));
       expect(stats.report(), contains('Hints:\n  cart: select almost never'));
     });
 
@@ -134,9 +125,7 @@ void main() {
       expect(ProviderDebug.stats.hints, isEmpty);
     });
 
-    testWidgets('a select returning a new object without == gets a hint', (
-      tester,
-    ) async {
+    testWidgets('a select returning a new object without == gets a hint', (tester) async {
       // Arrange
       final vm = _CartVM();
       await tester.pumpWidget(

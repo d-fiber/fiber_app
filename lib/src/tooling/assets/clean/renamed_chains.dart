@@ -36,16 +36,10 @@ import 'package:fiber_app_lints/assets.dart';
 /// `Assets.images.logo`, as `logo.png` is now alone with its name, and
 /// removing the folder `logo/` turns `Assets.images.logoPng` into
 /// `Assets.images.logo`.
-Map<AssetChain, AssetChain> renamedChains({
-  required AssetFolder before,
-  required AssetFolder after,
-}) {
-  final chainsAfter = {
-    for (final file in after.allFiles) file.path: file.chain,
-  };
+Map<AssetChain, AssetChain> renamedChains({required AssetFolder before, required AssetFolder after}) {
+  final chainsAfter = {for (final file in after.allFiles) file.path: file.chain};
   return {
     for (final file in before.allFiles)
-      if (chainsAfter[file.path] case final chain? when chain != file.chain)
-        file.chain: chain,
+      if (chainsAfter[file.path] case final chain? when chain != file.chain) file.chain: chain,
   };
 }

@@ -46,11 +46,7 @@ void main() {
     ]);
 
     // Act
-    final deleted = deleteEmptyFolders(
-      project: app,
-      root: 'assets',
-      deletedFiles: ['assets/old/deep/icon.png'],
-    );
+    final deleted = deleteEmptyFolders(project: app, root: 'assets', deletedFiles: ['assets/old/deep/icon.png']);
 
     // Assert
     expect(deleted, ['assets/old/deep', 'assets/old']);

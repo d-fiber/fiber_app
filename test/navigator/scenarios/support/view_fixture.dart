@@ -57,16 +57,10 @@ final class BuildOutcome {
 
   /// The outcome of a build that stopped with [error], or wrote [code]
   /// whose compile errors are [compileErrors].
-  const BuildOutcome({
-    required this.views,
-    required this.error,
-    required this.code,
-    required this.compileErrors,
-  });
+  const BuildOutcome({required this.views, required this.error, required this.code, required this.compileErrors});
 
   @override
-  String toString() =>
-      'error: $error\ncompile errors: ${compileErrors.join('\n')}\n$code';
+  String toString() => 'error: $error\ncompile errors: ${compileErrors.join('\n')}\n$code';
 }
 
 /// A package `app` on disk, resolved by the analyzer with the real
@@ -80,47 +74,29 @@ final class ViewFixture {
 
   /// A new package in the temporary folder.
   static Future<ViewFixture> create() async {
-    final root = (await Directory.systemTemp.createTemp('navigator_fixture'))
-        .resolveSymbolicLinksSync();
+    final root = (await Directory.systemTemp.createTemp('navigator_fixture')).resolveSymbolicLinksSync();
     final source = File('.dart_tool/package_config.json');
     final json = jsonDecode(source.readAsStringSync()) as Map<String, Object?>;
     final packages = [
       for (final package in json['packages']! as List<Object?>)
-        _absolute(
-          package: package! as Map<String, Object?>,
-          config: source.absolute.uri,
-        ),
+        _absolute(package: package! as Map<String, Object?>, config: source.absolute.uri),
       {'name': 'app', 'rootUri': '../', 'packageUri': 'lib/'},
     ];
     File(p.join(root, '.dart_tool', 'package_config.json'))
       ..createSync(recursive: true)
-      ..writeAsStringSync(
-        jsonEncode({'configVersion': 2, 'packages': packages}),
-      );
+      ..writeAsStringSync(jsonEncode({'configVersion': 2, 'packages': packages}));
     File(p.join(root, 'pubspec.yaml')).writeAsStringSync('name: app\n');
     Directory(p.join(root, 'lib')).createSync();
-    final flutter = packages.firstWhere(
-      (package) => package['name'] == 'flutter',
-    );
-    final sdk = p.join(
-      p.fromUri(Uri.parse('${flutter['rootUri']}')),
-      '..',
-      '..',
-      'bin',
-      'cache',
-      'dart-sdk',
-    );
-    final collection = AnalysisContextCollection(
-      includedPaths: [root],
-      sdkPath: p.normalize(sdk),
-    );
+    final flutter = packages.firstWhere((package) => package['name'] == 'flutter');
+    final sdk = p.join(p.fromUri(Uri.parse('${flutter['rootUri']}')), '..', '..', 'bin', 'cache', 'dart-sdk');
+    final collection = AnalysisContextCollection(includedPaths: [root], sdkPath: p.normalize(sdk));
     return ViewFixture._(root: root, context: collection.contextFor(root));
   }
 
-  static Map<String, Object?> _absolute({
-    required Map<String, Object?> package,
-    required Uri config,
-  }) => {...package, 'rootUri': '${config.resolve('${package['rootUri']}')}'};
+  static Map<String, Object?> _absolute({required Map<String, Object?> package, required Uri config}) => {
+    ...package,
+    'rootUri': '${config.resolve('${package['rootUri']}')}',
+  };
 
   /// Deletes the package.
   void dispose() => Directory(_root).deleteSync(recursive: true);
@@ -129,11 +105,7 @@ final class ViewFixture {
   /// builder on them, with `lib/<scenario>` as its root. [usage], when
   /// given, is a library that uses the generated code, checked with it:
   /// it imports `gen/app_routes.g.dart` as `package:app/<scenario>/gen/...`.
-  Future<BuildOutcome> build({
-    required String scenario,
-    required Map<String, String> files,
-    String? usage,
-  }) async {
+  Future<BuildOutcome> build({required String scenario, required Map<String, String> files, String? usage}) async {
     final folder = 'lib/$scenario';
     final paths = <String>[];
     for (final MapEntry(:key, :value) in files.entries) {
@@ -154,12 +126,7 @@ final class ViewFixture {
         }
       }
       if (views.isEmpty) {
-        return BuildOutcome(
-          views: views,
-          error: null,
-          code: null,
-          compileErrors: const [],
-        );
+        return BuildOutcome(views: views, error: null, code: null, compileErrors: const []);
       }
       final code = writeRoutes(views);
       _write(relative: '$folder/gen/app_routes.g.dart', content: code);
@@ -171,18 +138,10 @@ final class ViewFixture {
         views: views,
         error: null,
         code: code,
-        compileErrors: [
-          ...await _errorsOf(generated),
-          if (usage != null) ...await _errorsOf(usagePath),
-        ],
+        compileErrors: [...await _errorsOf(generated), if (usage != null) ...await _errorsOf(usagePath)],
       );
     } on InvalidGenerationSourceError catch (error) {
-      return BuildOutcome(
-        views: views,
-        error: error.message,
-        code: null,
-        compileErrors: const [],
-      );
+      return BuildOutcome(views: views, error: error.message, code: null, compileErrors: const []);
     }
   }
 
@@ -200,8 +159,7 @@ final class ViewFixture {
     if (result is! ErrorsResult) return ['$path: $result'];
     return [
       for (final diagnostic in result.diagnostics)
-        if (diagnostic.severity == Severity.error)
-          '${p.basename(path)}:${diagnostic.offset}: ${diagnostic.message}',
+        if (diagnostic.severity == Severity.error) '${p.basename(path)}:${diagnostic.offset}: ${diagnostic.message}',
     ];
   }
 }
@@ -241,17 +199,11 @@ final class $className extends StatelessWidget {
   imports: imports,
 );
 
-String _lowerFirst(String text) =>
-    text.substring(0, 1).toLowerCase() +
-    text.substring(1).replaceAll('View', '');
+String _lowerFirst(String text) => text.substring(0, 1).toLowerCase() + text.substring(1).replaceAll('View', '');
 
 /// A library of scenario [scenario] that runs [body] against its generated
 /// code, with [imports] of its own.
-String usageOf({
-  required String scenario,
-  required String body,
-  List<String> imports = const [],
-}) => [
+String usageOf({required String scenario, required String body, List<String> imports = const []}) => [
   "import 'package:flutter/widgets.dart';",
   "import 'package:app/$scenario/gen/app_routes.g.dart';",
   for (final import in imports) "import '$import';",

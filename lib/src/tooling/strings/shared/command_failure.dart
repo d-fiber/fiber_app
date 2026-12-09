@@ -143,8 +143,7 @@ final class MistakeInCsvFile extends CommandFailure {
 final class MissingLibFolder extends CommandFailure {
   /// The folder the command runs from.
   final String folder;
-  static const String _advice =
-      'run the command from the root of the package that uses the strings.';
+  static const String _advice = 'run the command from the root of the package that uses the strings.';
 
   /// The failure of a command run from [folder].
   const MissingLibFolder(this.folder);

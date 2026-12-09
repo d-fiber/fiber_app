@@ -46,10 +46,7 @@ final class _Screen extends StatelessWidget {
     body: Column(
       children: [
         Text(label),
-        TextButton(
-          onPressed: () => AppRouter.of(context).pop(result),
-          child: const Text('close'),
-        ),
+        TextButton(onPressed: () => AppRouter.of(context).pop(result), child: const Text('close')),
       ],
     ),
   );
@@ -67,10 +64,7 @@ AppRouter _router() => AppRouter(
       path: '/product/:id',
       view: _Screen,
       build: (state) => switch (parseRouteInt(state.path('id'))) {
-        final id? => _Screen(
-          label: 'product $id ${state.query('tab')}',
-          result: id,
-        ),
+        final id? => _Screen(label: 'product $id ${state.query('tab')}', result: id),
         null => null,
       },
     ),
@@ -157,9 +151,7 @@ void main() {
     expect(router.canPop.value, isFalse);
   });
 
-  testWidgets('a location the platform opens is shown (deep link)', (
-    tester,
-  ) async {
+  testWidgets('a location the platform opens is shown (deep link)', (tester) async {
     // Arrange
     await _pumpApp(tester);
 
@@ -171,9 +163,7 @@ void main() {
     expect(find.text('product 9 null'), findsOneWidget);
   });
 
-  testWidgets('an unreadable path parameter shows the not found screen', (
-    tester,
-  ) async {
+  testWidgets('an unreadable path parameter shows the not found screen', (tester) async {
     // Arrange
     final router = await _pumpApp(tester);
 
@@ -197,9 +187,7 @@ void main() {
     expect(find.text('No screen at /nowhere'), findsOneWidget);
   });
 
-  testWidgets('of throws a MissingAppRouterError without a router above', (
-    tester,
-  ) async {
+  testWidgets('of throws a MissingAppRouterError without a router above', (tester) async {
     // Arrange
     late BuildContext context;
     await tester.pumpWidget(
@@ -218,15 +206,11 @@ void main() {
     expect(routerOf, throwsA(isA<MissingAppRouterError>()));
   });
 
-  testWidgets('a router is followed through its observables only', (
-    tester,
-  ) async {
+  testWidgets('a router is followed through its observables only', (tester) async {
     // Arrange
     final router = await _pumpApp(tester);
     final stacks = <int>[];
-    final subscription = router.stack.stream.listen(
-      (screens) => stacks.add(screens.length),
-    );
+    final subscription = router.stack.stream.listen((screens) => stacks.add(screens.length));
     addTearDown(subscription.cancel);
 
     // Act

@@ -55,8 +55,7 @@ final class GenAssetBinary with Parity {
   /// when not given, as a test may give its own.
   ///
   /// Throws a `FlutterError` when the bundle does not hold the file.
-  Future<Uint8List> bytes({AssetBundle? bundle}) =>
-      loadAssetBytes(path: path, bundle: bundle);
+  Future<Uint8List> bytes({AssetBundle? bundle}) => loadAssetBytes(path: path, bundle: bundle);
 
   @override
   void props(ParityProps props) => props.value('path', path);

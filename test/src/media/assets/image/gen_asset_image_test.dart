@@ -36,9 +36,7 @@ import '../../../../assets/support/fake_asset_bundle.dart';
 const GenAssetImage _logo = GenAssetImage('assets/images/logo.png');
 
 void main() {
-  testWidgets('image() builds an Image.asset with the options it is given', (
-    tester,
-  ) async {
+  testWidgets('image() builds an Image.asset with the options it is given', (tester) async {
     // Arrange
     final bundle = FakeAssetBundle({_logo.path: onePixelPng});
 
@@ -84,9 +82,7 @@ void main() {
     expect(provider, const AssetImage('assets/images/logo.png'));
   });
 
-  testWidgets('precache() loads the image into the image cache', (
-    tester,
-  ) async {
+  testWidgets('precache() loads the image into the image cache', (tester) async {
     // Arrange
     PaintingBinding.instance.imageCache.clear();
     final bundle = FakeAssetBundle({_logo.path: onePixelPng});

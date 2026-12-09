@@ -53,10 +53,7 @@ abstract final class CurrencyLocale {
   ///
   /// It is `null` for a tag that names an area, as `es-419` names Latin
   /// America, or no known language.
-  static String? regionOf({
-    required String tag,
-    required Map<String, String> likely,
-  }) {
+  static String? regionOf({required String tag, required Map<String, String> likely}) {
     final locale = LocaleTag.parse(tag);
     if (locale.hasArea) return null;
     final country = locale.country;

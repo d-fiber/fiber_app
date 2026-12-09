@@ -40,10 +40,7 @@ const String _byteOrderMark = '\uFEFF';
 /// written first.
 ///
 /// Throws a `FlutterError` when the bundle does not hold the asset.
-Future<String> loadAssetText({
-  required String path,
-  AssetBundle? bundle,
-}) async {
+Future<String> loadAssetText({required String path, AssetBundle? bundle}) async {
   final text = await (bundle ?? rootBundle).loadString(path);
   return text.startsWith(_byteOrderMark) ? text.substring(1) : text;
 }

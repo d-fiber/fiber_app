@@ -34,8 +34,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-Widget _ltr(Widget child) =>
-    Directionality(textDirection: TextDirection.ltr, child: child);
+Widget _ltr(Widget child) => Directionality(textDirection: TextDirection.ltr, child: child);
 
 final class _Visual {
   double progress = 0;
@@ -79,10 +78,7 @@ final class _BuildAndPaintProbe extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     builds[0]++;
-    return CustomPaint(
-      size: const Size(20, 20),
-      painter: _CountingPainter(paints),
-    );
+    return CustomPaint(size: const Size(20, 20), painter: _CountingPainter(paints));
   }
 }
 
@@ -132,8 +128,7 @@ final class _ValuesNotifier extends ProviderNotifier<_Values> {
 
 final _painted = <int>[];
 
-void _identicalPainterOfV(_ValuesNotifier provider, Canvas canvas, Size size) =>
-    _painted.add(provider.state.v);
+void _identicalPainterOfV(_ValuesNotifier provider, Canvas canvas, Size size) => _painted.add(provider.state.v);
 
 final class _ParentNotifyingDuringBuild extends StatefulWidget {
   final Widget Function() child;
@@ -141,12 +136,10 @@ final class _ParentNotifyingDuringBuild extends StatefulWidget {
   const _ParentNotifyingDuringBuild({super.key, required this.child});
 
   @override
-  State<_ParentNotifyingDuringBuild> createState() =>
-      _ParentNotifyingDuringBuildState();
+  State<_ParentNotifyingDuringBuild> createState() => _ParentNotifyingDuringBuildState();
 }
 
-final class _ParentNotifyingDuringBuildState
-    extends State<_ParentNotifyingDuringBuild> {
+final class _ParentNotifyingDuringBuildState extends State<_ParentNotifyingDuringBuild> {
   bool incOnBuild = false;
 
   /// The notifier, read in [didChangeDependencies] because `context.read`
@@ -175,19 +168,14 @@ void _notifyWithThrowingSelectThenNotifyWhileDirty(_ValuesNotifier n) => n
   ..setList([])
   ..setList([5, 7]);
 
-void _markDirtyThenNotify({
-  required WidgetTester tester,
-  required _ValuesNotifier n,
-}) {
+void _markDirtyThenNotify({required WidgetTester tester, required _ValuesNotifier n}) {
   tester.element(find.byType(ProviderPaint<_ValuesNotifier>)).markNeedsBuild();
   n.setList([5, 7]);
 }
 
 void main() {
   group('ProviderPaint', () {
-    testWidgets('repaints without rebuilding nor laying out again', (
-      tester,
-    ) async {
+    testWidgets('repaints without rebuilding nor laying out again', (tester) async {
       // Arrange
       final p = _ProviderVisual();
       final painted = <double>[];
@@ -199,17 +187,14 @@ void main() {
               child: ProviderPaint<_ProviderVisual>(
                 select: (p) => p.state.progress,
                 size: const Size(100, 4),
-                painter: (provider, canvas, size) =>
-                    painted.add(provider.state.progress),
+                painter: (provider, canvas, size) => painted.add(provider.state.progress),
               ),
             ),
           ),
         ),
       );
       final widget = tester.widget(find.byType(CustomPaint));
-      final render = tester.renderObject<RenderCustomPaint>(
-        find.byType(CustomPaint),
-      );
+      final render = tester.renderObject<RenderCustomPaint>(find.byType(CustomPaint));
 
       // Assert
       expect(painted, [0]);
@@ -231,16 +216,8 @@ void main() {
       p.touch();
 
       // Assert
-      expect(
-        render.debugNeedsPaint,
-        isFalse,
-        reason: 'an unselected change does not repaint',
-      );
-      expect(
-        tester.binding.hasScheduledFrame,
-        isFalse,
-        reason: 'an unselected change schedules no frame',
-      );
+      expect(render.debugNeedsPaint, isFalse, reason: 'an unselected change does not repaint');
+      expect(tester.binding.hasScheduledFrame, isFalse, reason: 'an unselected change schedules no frame');
 
       // Act
       await tester.pump();
@@ -255,22 +232,12 @@ void main() {
       await tester.pump();
 
       // Assert
-      expect(
-        painted.last,
-        1.0,
-        reason: 'a burst repaints with the latest state',
-      );
+      expect(painted.last, 1.0, reason: 'a burst repaints with the latest state');
       expect(painted.length, lessThanOrEqualTo(4));
-      expect(
-        identical(tester.widget(find.byType(CustomPaint)), widget),
-        isTrue,
-        reason: 'not rebuilt',
-      );
+      expect(identical(tester.widget(find.byType(CustomPaint)), widget), isTrue, reason: 'not rebuilt');
     });
 
-    testWidgets('without select, repaints on every evaluated notify', (
-      tester,
-    ) async {
+    testWidgets('without select, repaints on every evaluated notify', (tester) async {
       // Arrange
       final p = _ProviderVisual();
       var paints = 0;
@@ -279,10 +246,7 @@ void main() {
           Provider<_ProviderVisual>.value(
             value: p,
             builder: (context, provider, child) =>
-                ProviderPaint<_ProviderVisual>(
-                  size: const Size(10, 10),
-                  painter: (provider, canvas, size) => paints++,
-                ),
+                ProviderPaint<_ProviderVisual>(size: const Size(10, 10), painter: (provider, canvas, size) => paints++),
           ),
         ),
       );
@@ -298,9 +262,7 @@ void main() {
       expect(paints, 2);
     });
 
-    testWidgets('with a child, the child is not rebuilt nor repainted', (
-      tester,
-    ) async {
+    testWidgets('with a child, the child is not rebuilt nor repainted', (tester) async {
       // Arrange
       final p = _ProviderVisual();
       final builds = [0];
@@ -331,250 +293,152 @@ void main() {
       expect(painted, 2);
       expect(builds[0], 1);
       expect(paints[0], 1);
-      expect(
-        tester.getSize(find.byType(ProviderPaint<_ProviderVisual>)),
-        const Size(20, 20),
-      );
+      expect(tester.getSize(find.byType(ProviderPaint<_ProviderVisual>)), const Size(20, 20));
     });
 
-    testWidgets(
-      'does not paint while hidden, follows a new instance and leaves no '
-      'listener after dispose',
-      (tester) async {
-        // Arrange
-        final a = _ProviderVisual();
-        final b = _ProviderVisual()..state.progress = 0.9;
-        var enabled = true;
-        var current = a;
-        late StateSetter setOuter;
-        final painted = <double>[];
-        await tester.pumpWidget(
-          _ltr(
-            StatefulBuilder(
-              builder: (context, set) {
-                setOuter = set;
-                return Provider<_ProviderVisual>.value(
-                  value: current,
-                  builder: (context, provider, child) => TickerMode(
-                    enabled: enabled,
-                    child: ProviderPaint<_ProviderVisual>(
-                      select: (p) => p.state.progress,
-                      size: const Size(10, 10),
-                      painter: (provider, canvas, size) =>
-                          painted.add(provider.state.progress),
-                    ),
-                  ),
-                );
-              },
-            ),
-          ),
-        );
-        setOuter(() => enabled = false);
-        await tester.pump();
-        painted.clear();
-
-        // Act
-        a.setProgress(0.4);
-        await tester.pump();
-
-        // Assert
-        expect(painted, isEmpty, reason: 'hidden');
-
-        // Act
-        setOuter(() => enabled = true);
-        await tester.pump();
-
-        // Assert
-        expect(painted, [0.4]);
-
-        // Act
-        setOuter(() => current = b);
-        await tester.pump();
-
-        // Assert
-        expect(painted.last, 0.9);
-        expect(a.listeners, 0);
-        expect(b.listeners, 1);
-
-        // Act
-        painted.clear();
-        a.setProgress(0.1);
-        await tester.pump();
-
-        // Assert
-        expect(painted, isEmpty);
-
-        // Act
-        b.setProgress(0.2);
-        await tester.pump();
-
-        // Assert
-        expect(painted, [0.2]);
-
-        // Act
-        await tester.pumpWidget(const SizedBox());
-
-        // Assert
-        expect(b.listeners, 0);
-      },
-    );
-
-    testWidgets(
-      'paints the same values as a CustomPaint in a ProviderBuilder over 500 '
-      'random steps',
-      (tester) async {
-        // Arrange
-        final random = Random(7);
-        final p = _ProviderVisual();
-        double? reference;
-        double? direct;
-        await tester.pumpWidget(
-          _ltr(
-            Provider<_ProviderVisual>.value(
-              value: p,
-              builder: (context, provider, child) => Column(
-                children: [
-                  ProviderBuilder<_ProviderVisual>(
-                    select: (p) => p.state.progress,
-                    builder: (p) => CustomPaint(
-                      size: const Size(10, 10),
-                      painter: _ValuePainter(
-                        value: p.state.progress,
-                        onPaint: (v) => reference = v,
-                      ),
-                    ),
-                  ),
-                  ProviderPaint<_ProviderVisual>(
+    testWidgets('does not paint while hidden, follows a new instance and leaves no '
+        'listener after dispose', (tester) async {
+      // Arrange
+      final a = _ProviderVisual();
+      final b = _ProviderVisual()..state.progress = 0.9;
+      var enabled = true;
+      var current = a;
+      late StateSetter setOuter;
+      final painted = <double>[];
+      await tester.pumpWidget(
+        _ltr(
+          StatefulBuilder(
+            builder: (context, set) {
+              setOuter = set;
+              return Provider<_ProviderVisual>.value(
+                value: current,
+                builder: (context, provider, child) => TickerMode(
+                  enabled: enabled,
+                  child: ProviderPaint<_ProviderVisual>(
                     select: (p) => p.state.progress,
                     size: const Size(10, 10),
-                    painter: (provider, canvas, size) =>
-                        direct = provider.state.progress,
+                    painter: (provider, canvas, size) => painted.add(provider.state.progress),
                   ),
-                ],
-              ),
+                ),
+              );
+            },
+          ),
+        ),
+      );
+      setOuter(() => enabled = false);
+      await tester.pump();
+      painted.clear();
+
+      // Act
+      a.setProgress(0.4);
+      await tester.pump();
+
+      // Assert
+      expect(painted, isEmpty, reason: 'hidden');
+
+      // Act
+      setOuter(() => enabled = true);
+      await tester.pump();
+
+      // Assert
+      expect(painted, [0.4]);
+
+      // Act
+      setOuter(() => current = b);
+      await tester.pump();
+
+      // Assert
+      expect(painted.last, 0.9);
+      expect(a.listeners, 0);
+      expect(b.listeners, 1);
+
+      // Act
+      painted.clear();
+      a.setProgress(0.1);
+      await tester.pump();
+
+      // Assert
+      expect(painted, isEmpty);
+
+      // Act
+      b.setProgress(0.2);
+      await tester.pump();
+
+      // Assert
+      expect(painted, [0.2]);
+
+      // Act
+      await tester.pumpWidget(const SizedBox());
+
+      // Assert
+      expect(b.listeners, 0);
+    });
+
+    testWidgets('paints the same values as a CustomPaint in a ProviderBuilder over 500 '
+        'random steps', (tester) async {
+      // Arrange
+      final random = Random(7);
+      final p = _ProviderVisual();
+      double? reference;
+      double? direct;
+      await tester.pumpWidget(
+        _ltr(
+          Provider<_ProviderVisual>.value(
+            value: p,
+            builder: (context, provider, child) => Column(
+              children: [
+                ProviderBuilder<_ProviderVisual>(
+                  select: (p) => p.state.progress,
+                  builder: (p) => CustomPaint(
+                    size: const Size(10, 10),
+                    painter: _ValuePainter(value: p.state.progress, onPaint: (v) => reference = v),
+                  ),
+                ),
+                ProviderPaint<_ProviderVisual>(
+                  select: (p) => p.state.progress,
+                  size: const Size(10, 10),
+                  painter: (provider, canvas, size) => direct = provider.state.progress,
+                ),
+              ],
             ),
           ),
-        );
+        ),
+      );
 
-        for (var step = 0; step < 500; step++) {
-          // Act
-          for (var n = random.nextInt(4); n > 0; n--) {
-            if (random.nextBool()) {
-              p.setProgress(random.nextInt(5) / 4);
-            } else {
-              p.touch();
-            }
+      for (var step = 0; step < 500; step++) {
+        // Act
+        for (var n = random.nextInt(4); n > 0; n--) {
+          if (random.nextBool()) {
+            p.setProgress(random.nextInt(5) / 4);
+          } else {
+            p.touch();
           }
-          await tester.pump();
-
-          // Assert
-          expect(direct, reference, reason: 'step $step');
-          expect(direct, p.state.progress, reason: 'step $step');
         }
-      },
-    );
+        await tester.pump();
+
+        // Assert
+        expect(direct, reference, reason: 'step $step');
+        expect(direct, p.state.progress, reason: 'step $step');
+      }
+    });
   });
 
   group('ProviderPaint stale canvas', () {
     setUp(_painted.clear);
 
     for (final select in [true, false]) {
-      testWidgets(
-        'rebuilt by its parent in the frame of a notify during build, paints '
-        'the new value (select: $select)',
-        (tester) async {
-          // Arrange
-          final key = GlobalKey<_ParentNotifyingDuringBuildState>();
-          await tester.pumpWidget(
-            Provider(
-              create: (_) => _ValuesNotifier(),
-              builder: (context, provider, child) => Center(
-                child: _ParentNotifyingDuringBuild(
-                  key: key,
-                  child: () => ProviderPaint<_ValuesNotifier>(
-                    select: select ? (p) => p.state.v : null,
-                    size: const Size(10, 10),
-                    painter: _identicalPainterOfV,
-                  ),
-                ),
-              ),
-            ),
-          );
-
-          // Assert
-          expect(_painted.last, 0);
-
-          // Act
-          key.currentState!.rebuildAndInc();
-          await tester.pump();
-          await tester.pumpAndSettle();
-
-          // Assert
-          final n = tester
-              .element(find.byType(_ParentNotifyingDuringBuild))
-              .read<_ValuesNotifier>();
-          expect(n.state.v, 1);
-          expect(_painted.last, 1, reason: 'the canvas shows a stale value');
-        },
-      );
-
-      testWidgets(
-        'rebuilt by itself while notifies were skipped, paints the latest '
-        'value (select: $select)',
-        (tester) async {
-          // Arrange
-          final painted = <int>[];
-          final n = _ValuesNotifier();
-          await tester.pumpWidget(
-            Provider.value(
-              value: n,
-              builder: (context, provider, child) => Center(
-                child: ProviderPaint<_ValuesNotifier>(
-                  select: select ? (p) => p.state.list[1] : null,
-                  size: const Size(10, 10),
-                  painter: (provider, canvas, size) => painted.add(
-                    provider.state.list.length > 1
-                        ? provider.state.list[1]
-                        : -1,
-                  ),
-                ),
-              ),
-            ),
-          );
-
-          // Assert
-          expect(painted.last, 3);
-
-          // Act
-          if (select) {
-            _notifyWithThrowingSelectThenNotifyWhileDirty(n);
-          } else {
-            _markDirtyThenNotify(tester: tester, n: n);
-          }
-          await tester.pumpAndSettle();
-
-          // Assert
-          expect(painted.last, 7, reason: 'the canvas shows a stale value');
-        },
-      );
-    }
-
-    testWidgets(
-      'rebuilt by its parent with a notify that changes an unselected value, '
-      'does not repaint',
-      (tester) async {
+      testWidgets('rebuilt by its parent in the frame of a notify during build, paints '
+          'the new value (select: $select)', (tester) async {
         // Arrange
-        final painted = _painted;
-        final n = _ValuesNotifier();
         final key = GlobalKey<_ParentNotifyingDuringBuildState>();
         await tester.pumpWidget(
-          Provider.value(
-            value: n,
+          Provider(
+            create: (_) => _ValuesNotifier(),
             builder: (context, provider, child) => Center(
               child: _ParentNotifyingDuringBuild(
                 key: key,
                 child: () => ProviderPaint<_ValuesNotifier>(
-                  select: (p) => p.state.list,
+                  select: select ? (p) => p.state.v : null,
                   size: const Size(10, 10),
                   painter: _identicalPainterOfV,
                 ),
@@ -584,15 +448,85 @@ void main() {
         );
 
         // Assert
-        expect(painted, hasLength(1));
+        expect(_painted.last, 0);
 
         // Act
         key.currentState!.rebuildAndInc();
+        await tester.pump();
         await tester.pumpAndSettle();
 
         // Assert
-        expect(painted, hasLength(1));
-      },
-    );
+        final n = tester.element(find.byType(_ParentNotifyingDuringBuild)).read<_ValuesNotifier>();
+        expect(n.state.v, 1);
+        expect(_painted.last, 1, reason: 'the canvas shows a stale value');
+      });
+
+      testWidgets('rebuilt by itself while notifies were skipped, paints the latest '
+          'value (select: $select)', (tester) async {
+        // Arrange
+        final painted = <int>[];
+        final n = _ValuesNotifier();
+        await tester.pumpWidget(
+          Provider.value(
+            value: n,
+            builder: (context, provider, child) => Center(
+              child: ProviderPaint<_ValuesNotifier>(
+                select: select ? (p) => p.state.list[1] : null,
+                size: const Size(10, 10),
+                painter: (provider, canvas, size) =>
+                    painted.add(provider.state.list.length > 1 ? provider.state.list[1] : -1),
+              ),
+            ),
+          ),
+        );
+
+        // Assert
+        expect(painted.last, 3);
+
+        // Act
+        if (select) {
+          _notifyWithThrowingSelectThenNotifyWhileDirty(n);
+        } else {
+          _markDirtyThenNotify(tester: tester, n: n);
+        }
+        await tester.pumpAndSettle();
+
+        // Assert
+        expect(painted.last, 7, reason: 'the canvas shows a stale value');
+      });
+    }
+
+    testWidgets('rebuilt by its parent with a notify that changes an unselected value, '
+        'does not repaint', (tester) async {
+      // Arrange
+      final painted = _painted;
+      final n = _ValuesNotifier();
+      final key = GlobalKey<_ParentNotifyingDuringBuildState>();
+      await tester.pumpWidget(
+        Provider.value(
+          value: n,
+          builder: (context, provider, child) => Center(
+            child: _ParentNotifyingDuringBuild(
+              key: key,
+              child: () => ProviderPaint<_ValuesNotifier>(
+                select: (p) => p.state.list,
+                size: const Size(10, 10),
+                painter: _identicalPainterOfV,
+              ),
+            ),
+          ),
+        ),
+      );
+
+      // Assert
+      expect(painted, hasLength(1));
+
+      // Act
+      key.currentState!.rebuildAndInc();
+      await tester.pumpAndSettle();
+
+      // Assert
+      expect(painted, hasLength(1));
+    });
   });
 }

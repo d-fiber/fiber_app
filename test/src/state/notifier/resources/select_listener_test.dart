@@ -84,14 +84,8 @@ final class _CartVM extends ProviderNotifier<_CartState> {
   final _AuthVM auth;
   late final VoidCallback removeRoles;
 
-  _CartVM({required this.auth, bool fireImmediately = false})
-    : super(_CartState()) {
-    listenTo(
-      source: auth,
-      select: (a) => a.state.userId,
-      onChange: loadCart,
-      fireImmediately: fireImmediately,
-    );
+  _CartVM({required this.auth, bool fireImmediately = false}) : super(_CartState()) {
+    listenTo(source: auth, select: (a) => a.state.userId, onChange: loadCart, fireImmediately: fireImmediately);
     removeRoles = listenTo(
       source: auth,
       select: (a) => a.state.roles,
@@ -175,21 +169,18 @@ void main() {
       auth.dispose();
     });
 
-    test(
-      'fireImmediately calls onChange right away with the current value',
-      () {
-        // Arrange
-        final auth = _AuthVM()..login('u0');
+    test('fireImmediately calls onChange right away with the current value', () {
+      // Arrange
+      final auth = _AuthVM()..login('u0');
 
-        // Act
-        final cart = _CartVM(auth: auth, fireImmediately: true);
+      // Act
+      final cart = _CartVM(auth: auth, fireImmediately: true);
 
-        // Assert
-        expect(cart.state.loadedFor, ['u0']);
-        cart.dispose();
-        auth.dispose();
-      },
-    );
+      // Assert
+      expect(cart.state.loadedFor, ['u0']);
+      cart.dispose();
+      auth.dispose();
+    });
 
     test('the listener is removed on dispose (no leak), or by the returned function, which can be called twice', () {
       // Arrange
@@ -281,28 +272,21 @@ void main() {
       source.dispose();
     });
 
-    test(
-      'mutual listeners converge; re-notify during onChange is replayed',
-      () {
-        // Arrange
-        final a = _Ping();
-        final b = _Ping();
-        a.follow(other: b, limit: 5);
-        b.follow(other: a, limit: 5);
+    test('mutual listeners converge; re-notify during onChange is replayed', () {
+      // Arrange
+      final a = _Ping();
+      final b = _Ping();
+      a.follow(other: b, limit: 5);
+      b.follow(other: a, limit: 5);
 
-        // Act
-        a.set(1);
+      // Act
+      a.set(1);
 
-        // Assert
-        expect(
-          [a.state[0], b.state[0]],
-          [5, 4],
-          reason: 'a=1, b=2, a=3, b=4, a=5',
-        );
-        a.dispose();
-        b.dispose();
-      },
-    );
+      // Assert
+      expect([a.state[0], b.state[0]], [5, 4], reason: 'a=1, b=2, a=3, b=4, a=5');
+      a.dispose();
+      b.dispose();
+    });
 
     test('a cycle that never settles is stopped (assert in debug)', () {
       // Arrange
@@ -321,13 +305,7 @@ void main() {
       // Assert
       expect(
         errors.map((e) => e.exception),
-        contains(
-          isA<AssertionError>().having(
-            (e) => e.message,
-            'message',
-            contains('cycle'),
-          ),
-        ),
+        contains(isA<AssertionError>().having((e) => e.message, 'message', contains('cycle'))),
       );
       a.dispose();
       b.dispose();
@@ -349,23 +327,18 @@ void main() {
           MaterialApp(
             home: Provider(
               create: (_) => auth = _AuthVM(),
-              builder: (context, provider, child) =>
-                  ValueListenableBuilder<bool>(
-                    valueListenable: show,
-                    builder: (context, visible, _) => !visible
-                        ? const SizedBox()
-                        : Provider(
-                            create: (context) =>
-                                cart = _CartVM(auth: context.read<_AuthVM>()),
-                            builder: (context, provider, child) =>
-                                ProviderBuilder<_CartVM>(
-                                  select: (p) => p.state.loadedFor.length,
-                                  builder: (p) => Text(
-                                    'cart for ${p.state.loadedFor.lastOrNull}',
-                                  ),
-                                ),
-                          ),
-                  ),
+              builder: (context, provider, child) => ValueListenableBuilder<bool>(
+                valueListenable: show,
+                builder: (context, visible, _) => !visible
+                    ? const SizedBox()
+                    : Provider(
+                        create: (context) => cart = _CartVM(auth: context.read<_AuthVM>()),
+                        builder: (context, provider, child) => ProviderBuilder<_CartVM>(
+                          select: (p) => p.state.loadedFor.length,
+                          builder: (p) => Text('cart for ${p.state.loadedFor.lastOrNull}'),
+                        ),
+                      ),
+              ),
             ),
           ),
         );
@@ -389,11 +362,7 @@ void main() {
 
         // Assert
         expect(cart.disposed, isTrue);
-        expect(
-          auth.listeners,
-          before - 2,
-          reason: 'closing the cart screen removes its listeners from the auth',
-        );
+        expect(auth.listeners, before - 2, reason: 'closing the cart screen removes its listeners from the auth');
 
         // Act
         auth.login('u2');
@@ -401,42 +370,37 @@ void main() {
       },
     );
 
-    testWidgets(
-      'a Provider nested in a ProviderMulti2 reads its notifiers, all are disposed together',
-      (tester) async {
-        // Arrange
-        late _CartVM cart;
-        await tester.pumpWidget(
-          MaterialApp(
-            home: ProviderMulti2(
-              create1: _AuthVM.new,
-              create2: _Ping.new,
-              builder: (context, provider1, provider2) => Provider(
-                create: (context) =>
-                    cart = _CartVM(auth: context.read<_AuthVM>()),
-                builder: (context, provider, child) => ProviderBuilder<_CartVM>(
-                  builder: (p) => Text('${p.state.loadedFor}'),
-                ),
-              ),
+    testWidgets('a Provider nested in a ProviderMulti2 reads its notifiers, all are disposed together', (tester) async {
+      // Arrange
+      late _CartVM cart;
+      await tester.pumpWidget(
+        MaterialApp(
+          home: ProviderMulti2(
+            create1: _AuthVM.new,
+            create2: _Ping.new,
+            builder: (context, provider1, provider2) => Provider(
+              create: (context) => cart = _CartVM(auth: context.read<_AuthVM>()),
+              builder: (context, provider, child) =>
+                  ProviderBuilder<_CartVM>(builder: (p) => Text('${p.state.loadedFor}')),
             ),
           ),
-        );
-        final auth = cart.auth;
+        ),
+      );
+      final auth = cart.auth;
 
-        // Act
-        auth.login('u1');
-        await tester.pump();
+      // Act
+      auth.login('u1');
+      await tester.pump();
 
-        // Assert
-        expect(find.text('[u1]'), findsOneWidget);
+      // Assert
+      expect(find.text('[u1]'), findsOneWidget);
 
-        // Act
-        await tester.pumpWidget(const SizedBox());
+      // Act
+      await tester.pumpWidget(const SizedBox());
 
-        // Assert
-        expect(cart.disposed, isTrue);
-        expect(auth.disposed, isTrue);
-      },
-    );
+      // Assert
+      expect(cart.disposed, isTrue);
+      expect(auth.disposed, isTrue);
+    });
   });
 }

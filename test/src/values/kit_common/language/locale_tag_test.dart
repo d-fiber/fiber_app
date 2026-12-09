@@ -33,19 +33,10 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   test('reads every spelling a device or a settings screen uses', () {
     // Arrange
-    const spellings = [
-      'pt-BR',
-      'pt_BR',
-      'PT_br',
-      ' pt-BR ',
-      'pt_BR.UTF-8',
-      'pt-BR-u-ca-gregory',
-    ];
+    const spellings = ['pt-BR', 'pt_BR', 'PT_br', ' pt-BR ', 'pt_BR.UTF-8', 'pt-BR-u-ca-gregory'];
 
     // Act
-    final names = [
-      for (final spelling in spellings) LocaleTag.parse(spelling).name,
-    ];
+    final names = [for (final spelling in spellings) LocaleTag.parse(spelling).name];
 
     // Assert
     expect(names, everyElement('pt_BR'));

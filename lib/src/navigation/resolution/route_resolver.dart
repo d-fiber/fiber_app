@@ -48,11 +48,7 @@ final class RouteResolver {
   /// Builds the screens of the routes `matcher` finds, animated with
   /// `transition` when nothing else sets one, and shows `notFound` (or
   /// [NotFoundView]) for a location no route opens.
-  RouteResolver({
-    required this._matcher,
-    required this._transition,
-    this._notFound,
-  });
+  RouteResolver({required this._matcher, required this._transition, this._notFound});
 
   /// The screen of [uri], whose result goes to [completer]. The animation
   /// is [transition], else the one of the view, else the one of the

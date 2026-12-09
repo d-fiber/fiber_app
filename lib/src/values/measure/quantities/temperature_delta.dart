@@ -49,20 +49,15 @@ import 'package:fiber_app/src/values/measure/units/temperature_unit.dart';
 /// Temperature.celsius(21).difference(Temperature.celsius(18)); // 3 °C
 /// TemperatureDelta.celsius(10).inUnit(.fahrenheit); // 18.0
 /// ```
-final class TemperatureDelta
-    extends Quantity<TemperatureDelta, TemperatureUnit> {
+final class TemperatureDelta extends Quantity<TemperatureDelta, TemperatureUnit> {
   /// No kelvins at all.
-  static const TemperatureDelta zero = TemperatureDelta._(
-    value: 0,
-    unit: .kelvin,
-  );
+  static const TemperatureDelta zero = TemperatureDelta._(value: 0, unit: .kelvin);
 
   /// Reads a measure from a text that names one of the units.
-  static final MeasureReader<TemperatureDelta, TemperatureUnit> _reader =
-      MeasureReader(
-        units: TemperatureUnit.values,
-        build: (value, unit) => TemperatureDelta.of(value: value, unit: unit),
-      );
+  static final MeasureReader<TemperatureDelta, TemperatureUnit> _reader = MeasureReader(
+    units: TemperatureUnit.values,
+    build: (value, unit) => TemperatureDelta.of(value: value, unit: unit),
+  );
 
   /// [value] of [unit]: `TemperatureDelta.of(value: 3, unit: TemperatureUnit.celsius)`.
   ///
@@ -77,13 +72,11 @@ final class TemperatureDelta
   TemperatureDelta.celsius(num value) : this.of(value: value, unit: .celsius);
 
   /// [value] degrees Fahrenheit.
-  TemperatureDelta.fahrenheit(num value)
-    : this.of(value: value, unit: .fahrenheit);
+  TemperatureDelta.fahrenheit(num value) : this.of(value: value, unit: .fahrenheit);
 
   /// The sum of [deltas], in the unit of the first one, or [zero] when
   /// there is none.
-  factory TemperatureDelta.sum(Iterable<TemperatureDelta> deltas) =>
-      sumOf(measures: deltas, zero: zero);
+  factory TemperatureDelta.sum(Iterable<TemperatureDelta> deltas) => sumOf(measures: deltas, zero: zero);
 
   /// The measure written [text], a number followed by a unit, such as
   /// `5 °C`.
@@ -110,8 +103,6 @@ final class TemperatureDelta
   double get fahrenheit => inUnit(.fahrenheit);
 
   @override
-  TemperatureDelta create({
-    required double value,
-    required TemperatureUnit unit,
-  }) => TemperatureDelta._(value: value, unit: unit);
+  TemperatureDelta create({required double value, required TemperatureUnit unit}) =>
+      TemperatureDelta._(value: value, unit: unit);
 }

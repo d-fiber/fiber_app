@@ -80,25 +80,19 @@ const List<String> _contextualKeywords = [
 
 /// A view of the class [className], named [name], in the folders
 /// [folders] from the root of the routes.
-ViewDeclaration _declaration({
-  required String className,
-  required String name,
-  required List<String> folders,
-}) => ViewDeclaration(
-  className: className,
-  library: Uri.parse(
-    'package:app/${[...folders, '${name}_view.dart'].join('/')}',
-  ),
-  name: name,
-  isInitial: false,
-  folders: folders,
-  parameters: const [],
-);
+ViewDeclaration _declaration({required String className, required String name, required List<String> folders}) =>
+    ViewDeclaration(
+      className: className,
+      library: Uri.parse('package:app/${[...folders, '${name}_view.dart'].join('/')}'),
+      name: name,
+      isInitial: false,
+      folders: folders,
+      parameters: const [],
+    );
 
 /// The paths of the routes of [code], in the order the router tries them.
 List<String> _routeOrderOf(String code) => [
-  for (final match in RegExp(r"ViewRoute\(\s*path: '([^']*)'").allMatches(code))
-    match[1] ?? '',
+  for (final match in RegExp(r"ViewRoute\(\s*path: '([^']*)'").allMatches(code)) match[1] ?? '',
 ];
 
 void main() {
@@ -130,43 +124,34 @@ void main() {
 
       // Assert
       expect(outcome.compileErrors, isEmpty);
-      expect(
-        outcome.views.map((view) => view.path.pattern),
-        unorderedEquals(['/shop/home', '/shop/shop/home']),
-      );
+      expect(outcome.views.map((view) => view.path.pattern), unorderedEquals(['/shop/home', '/shop/shop/home']));
       expect(outcome.code, contains('final class AppNavigatorShopShop {'));
     });
 
-    test(
-      'a pair of folders repeated deeper gives a route of its own',
-      () async {
-        // Arrange
-        final files = {
-          'a/b/x_view.dart': simpleView(className: 'XView'),
-          'a/b/a/b/x_view.dart': simpleView(className: 'XView'),
-        };
+    test('a pair of folders repeated deeper gives a route of its own', () async {
+      // Arrange
+      final files = {
+        'a/b/x_view.dart': simpleView(className: 'XView'),
+        'a/b/a/b/x_view.dart': simpleView(className: 'XView'),
+      };
 
-        // Act
-        final outcome = await fixture.build(
+      // Act
+      final outcome = await fixture.build(
+        scenario: 'repeated_pair',
+        files: files,
+        usage: usageOf(
           scenario: 'repeated_pair',
-          files: files,
-          usage: usageOf(
-            scenario: 'repeated_pair',
-            body:
-                'context.navigator.a.b.x(); context.navigator.a.b.a.b.x(); '
-                'AppLocations.a.b.a.b.x();',
-          ),
-        );
+          body:
+              'context.navigator.a.b.x(); context.navigator.a.b.a.b.x(); '
+              'AppLocations.a.b.a.b.x();',
+        ),
+      );
 
-        // Assert
-        expect(outcome.compileErrors, isEmpty);
-        expect(
-          outcome.views.map((view) => view.path.pattern),
-          unorderedEquals(['/a/b/x', '/a/b/a/b/x']),
-        );
-        expect(outcome.code, contains('final class AppNavigatorABAB {'));
-      },
-    );
+      // Assert
+      expect(outcome.compileErrors, isEmpty);
+      expect(outcome.views.map((view) => view.path.pattern), unorderedEquals(['/a/b/x', '/a/b/a/b/x']));
+      expect(outcome.code, contains('final class AppNavigatorABAB {'));
+    });
 
     test('a main view inside a folder of the same name is the main view of '
         'the inner folder', () async {
@@ -190,19 +175,14 @@ void main() {
 
       // Assert
       expect(outcome.compileErrors, isEmpty);
-      expect(
-        outcome.views.map((view) => view.path.pattern),
-        unorderedEquals(['/shop', '/shop/shop']),
-      );
+      expect(outcome.views.map((view) => view.path.pattern), unorderedEquals(['/shop', '/shop/shop']));
     });
 
     test('ten levels of the same folder open through each of them', () async {
       // Arrange
       final files = {
         'a/a_view.dart': simpleView(className: 'AView'),
-        '${List.filled(10, 'a').join('/')}/a_view.dart': simpleView(
-          className: 'AView',
-        ),
+        '${List.filled(10, 'a').join('/')}/a_view.dart': simpleView(className: 'AView'),
       };
 
       // Act
@@ -220,10 +200,7 @@ void main() {
 
       // Assert
       expect(outcome.compileErrors, isEmpty);
-      expect(
-        outcome.views.map((view) => view.path.pattern),
-        unorderedEquals(['/a', '/a${'/a' * 9}']),
-      );
+      expect(outcome.views.map((view) => view.path.pattern), unorderedEquals(['/a', '/a${'/a' * 9}']));
       expect(outcome.code, contains('final class AppNavigator${'A' * 10} {'));
     });
 
@@ -255,9 +232,7 @@ void main() {
     test('a folder named like a member of the router below the root '
         'compiles', () async {
       // Arrange
-      final files = {
-        'shop/pop/item_view.dart': simpleView(className: 'ItemView'),
-      };
+      final files = {'shop/pop/item_view.dart': simpleView(className: 'ItemView')};
 
       // Act
       final outcome = await fixture.build(
@@ -283,10 +258,7 @@ void main() {
           parameters: 'required this.id',
           fields: 'final int id;',
         ),
-        'store/other_view.dart': simpleView(
-          className: 'OtherView',
-          name: 'store',
-        ),
+        'store/other_view.dart': simpleView(className: 'OtherView', name: 'store'),
       };
 
       // Act
@@ -307,10 +279,7 @@ void main() {
       };
 
       // Act
-      final outcome = await fixture.build(
-        scenario: 'same_class_path',
-        files: files,
-      );
+      final outcome = await fixture.build(scenario: 'same_class_path', files: files);
 
       // Assert
       expect(outcome.error, contains('same path (/item)'));
@@ -341,10 +310,7 @@ void main() {
       };
 
       // Act
-      final outcome = await fixture.build(
-        scenario: 'hyphen_folders',
-        files: files,
-      );
+      final outcome = await fixture.build(scenario: 'hyphen_folders', files: files);
 
       // Assert
       expect(outcome.error, contains('share the name "productView"'));
@@ -355,10 +321,7 @@ void main() {
       final files = {r'a$b/item_view.dart': simpleView(className: 'ItemView')};
 
       // Act
-      final outcome = await fixture.build(
-        scenario: 'dollar_folder',
-        files: files,
-      );
+      final outcome = await fixture.build(scenario: 'dollar_folder', files: files);
 
       // Assert
       expect(outcome.error, contains(r'The folder "a$b" cannot name a member'));
@@ -366,15 +329,10 @@ void main() {
 
     test(r'a view name with a $ is refused', () async {
       // Arrange
-      final files = {
-        'item_view.dart': simpleView(className: 'ItemView', name: r'a\$b'),
-      };
+      final files = {'item_view.dart': simpleView(className: 'ItemView', name: r'a\$b')};
 
       // Act
-      final outcome = await fixture.build(
-        scenario: 'dollar_view',
-        files: files,
-      );
+      final outcome = await fixture.build(scenario: 'dollar_view', files: files);
 
       // Assert
       expect(outcome.error, contains('lowerCamelCase'));
@@ -383,15 +341,10 @@ void main() {
     for (final name in ['routeLocation', 'routeSegment', 'encodeRouteValue']) {
       test('a view named $name is refused', () async {
         // Arrange
-        final files = {
-          'item_view.dart': simpleView(className: 'ItemView', name: name),
-        };
+        final files = {'item_view.dart': simpleView(className: 'ItemView', name: name)};
 
         // Act
-        final outcome = await fixture.build(
-          scenario: 'helper_view_$name',
-          files: files,
-        );
+        final outcome = await fixture.build(scenario: 'helper_view_$name', files: files);
 
         // Assert
         expect(outcome.error, contains('the generated code share the name'));
@@ -399,15 +352,10 @@ void main() {
 
       test('a folder named $name is refused', () async {
         // Arrange
-        final files = {
-          '$name/item_view.dart': simpleView(className: 'ItemView'),
-        };
+        final files = {'$name/item_view.dart': simpleView(className: 'ItemView')};
 
         // Act
-        final outcome = await fixture.build(
-          scenario: 'helper_folder_$name',
-          files: files,
-        );
+        final outcome = await fixture.build(scenario: 'helper_folder_$name', files: files);
 
         // Assert
         expect(outcome.error, contains('the generated code share the name'));
@@ -418,10 +366,7 @@ void main() {
       // Arrange
       final files = {
         for (final name in _contextualKeywords)
-          '${name}_view.dart': simpleView(
-            className: '${name[0].toUpperCase()}${name.substring(1)}View',
-            name: name,
-          ),
+          '${name}_view.dart': simpleView(className: '${name[0].toUpperCase()}${name.substring(1)}View', name: name),
       };
 
       // Act
@@ -430,10 +375,7 @@ void main() {
         files: files,
         usage: usageOf(
           scenario: 'keyword_views',
-          body: [
-            for (final name in _contextualKeywords)
-              'context.navigator.$name(); AppLocations.$name();',
-          ].join(' '),
+          body: [for (final name in _contextualKeywords) 'context.navigator.$name(); AppLocations.$name();'].join(' '),
         ),
       );
 
@@ -444,10 +386,7 @@ void main() {
 
     test('folders named like contextual keywords compile', () async {
       // Arrange
-      final files = {
-        for (final name in _contextualKeywords)
-          '$name/item_view.dart': simpleView(className: 'ItemView'),
-      };
+      final files = {for (final name in _contextualKeywords) '$name/item_view.dart': simpleView(className: 'ItemView')};
 
       // Act
       final outcome = await fixture.build(
@@ -455,10 +394,8 @@ void main() {
         files: files,
         usage: usageOf(
           scenario: 'keyword_folders',
-          body: [
-            for (final name in _contextualKeywords)
-              'context.navigator.$name.item(); AppLocations.$name.item();',
-          ].join(' '),
+          body: [for (final name in _contextualKeywords) 'context.navigator.$name.item(); AppLocations.$name.item();']
+              .join(' '),
         ),
       );
 
@@ -495,14 +432,8 @@ void main() {
       // Assert
       expect(outcome.compileErrors, isEmpty);
       expect(outcome.code, contains("'product': encodeRouteValue(product)"));
-      expect(
-        outcome.code,
-        contains("'productId': encodeRouteValue(productId)"),
-      );
-      expect(
-        outcome.code,
-        contains("'product_id': encodeRouteValue(product_id)"),
-      );
+      expect(outcome.code, contains("'productId': encodeRouteValue(productId)"));
+      expect(outcome.code, contains("'product_id': encodeRouteValue(product_id)"));
     });
   });
 
@@ -525,16 +456,10 @@ final class ItemView extends StatelessWidget {
       };
 
       // Act
-      final outcome = await fixture.build(
-        scenario: 'marked_twice',
-        files: files,
-      );
+      final outcome = await fixture.build(scenario: 'marked_twice', files: files);
 
       // Assert
-      expect(
-        outcome.error,
-        contains('ItemView has @NavigatorView more than once'),
-      );
+      expect(outcome.error, contains('ItemView has @NavigatorView more than once'));
     });
 
     for (final declaration in [
@@ -546,17 +471,10 @@ final class ItemView extends StatelessWidget {
     ]) {
       test('the annotation on "$declaration" is refused', () async {
         // Arrange
-        final files = {
-          'item_view.dart': viewFile(
-            body: "@NavigatorView(name: 'item')\n$declaration\n",
-          ),
-        };
+        final files = {'item_view.dart': viewFile(body: "@NavigatorView(name: 'item')\n$declaration\n")};
 
         // Act
-        final outcome = await fixture.build(
-          scenario: 'not_class_${declaration.hashCode}',
-          files: files,
-        );
+        final outcome = await fixture.build(scenario: 'not_class_${declaration.hashCode}', files: files);
 
         // Assert
         expect(outcome.error, contains('ItemView is not a class'));
@@ -585,10 +503,7 @@ final class ItemView extends StatelessWidget {
       final outcome = await fixture.build(
         scenario: 'part_elsewhere',
         files: files,
-        usage: usageOf(
-          scenario: 'part_elsewhere',
-          body: 'context.navigator.shop.cart();',
-        ),
+        usage: usageOf(scenario: 'part_elsewhere', body: 'context.navigator.shop.cart();'),
       );
 
       // Assert
@@ -613,8 +528,7 @@ final class ItemView extends StatelessWidget {
         },
       );
       final matcher = RouteMatcher([
-        for (final path in _routeOrderOf(outcome.code ?? ''))
-          ViewRoute(path: path, view: Object, build: (_) => null),
+        for (final path in _routeOrderOf(outcome.code ?? '')) ViewRoute(path: path, view: Object, build: (_) => null),
       ]);
 
       // Act
@@ -678,10 +592,7 @@ final class ItemView extends StatelessWidget {
       final outcome = await fixture.build(
         scenario: 'moved',
         files: {'fresh/item_view.dart': simpleView(className: 'ItemView')},
-        usage: usageOf(
-          scenario: 'moved',
-          body: 'context.navigator.fresh.item();',
-        ),
+        usage: usageOf(scenario: 'moved', body: 'context.navigator.fresh.item();'),
       );
 
       // Assert

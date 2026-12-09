@@ -37,11 +37,7 @@ import '../support/normalize.dart';
 UnitHelper _helper(String tag) => UnitHelper(FormatLanguage.fixed(tag));
 
 /// The long kilometer form of [category] in [tag], filled with [number].
-String _kilometers({
-  required String tag,
-  required String category,
-  required String number,
-}) {
+String _kilometers({required String tag, required String category, required String number}) {
   final forms = CldrLocaleData.of(tag).units.kilometer.long;
   final form = switch (category) {
     'zero' => forms.zero,
@@ -73,43 +69,21 @@ void main() {
 
     // Act
     final texts = [
-      for (final value in values)
-        helper.format(
-          value: value.value,
-          unit: .liter,
-          style: .long,
-          digits: value.digits,
-        ),
+      for (final value in values) helper.format(value: value.value, unit: .liter, style: .long, digits: value.digits),
     ].map(normalize);
 
     // Assert
-    expect(texts, [
-      '0,5 litre',
-      '1 litre',
-      '1,5 litre',
-      '2 litres',
-      '1,99 litre',
-    ]);
+    expect(texts, ['0,5 litre', '1 litre', '1,5 litre', '2 litres', '1,99 litre']);
   });
 
   test('English writes 1 mile but 1.0 and 1.5 miles', () {
     // Arrange
     final helper = _helper('en');
-    const values = [
-      _Written(value: 1, digits: 0),
-      _Written(value: 1, digits: 1),
-      _Written(value: 1.5, digits: 1),
-    ];
+    const values = [_Written(value: 1, digits: 0), _Written(value: 1, digits: 1), _Written(value: 1.5, digits: 1)];
 
     // Act
     final texts = [
-      for (final value in values)
-        helper.format(
-          value: value.value,
-          unit: .mile,
-          style: .long,
-          digits: value.digits,
-        ),
+      for (final value in values) helper.format(value: value.value, unit: .mile, style: .long, digits: value.digits),
     ];
 
     // Assert
@@ -121,12 +95,8 @@ void main() {
     final helper = _helper('fr');
 
     // Act
-    final rounded = normalize(
-      helper.format(value: 1.96, unit: .liter, style: .long),
-    );
-    final kept = normalize(
-      helper.format(value: 1.96, unit: .liter, style: .long, digits: 1),
-    );
+    final rounded = normalize(helper.format(value: 1.96, unit: .liter, style: .long));
+    final kept = normalize(helper.format(value: 1.96, unit: .liter, style: .long, digits: 1));
 
     // Assert
     expect(rounded, '2 litres');
@@ -149,14 +119,7 @@ void main() {
     ].map(normalize);
 
     // Assert
-    expect(texts, [
-      '1 kilometr',
-      '1,5 kilometra',
-      '5 kilometrów',
-      '1 километр',
-      '1,5 километра',
-      '5 километров',
-    ]);
+    expect(texts, ['1 kilometr', '1,5 kilometra', '5 kilometrów', '1 километр', '1,5 километра', '5 километров']);
   });
 
   test('Arabic reads the value of a decimal for zero, one and two', () {

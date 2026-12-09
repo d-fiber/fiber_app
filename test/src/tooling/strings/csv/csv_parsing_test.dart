@@ -81,10 +81,7 @@ void main() {
     List<List<String>> parse() => parseCsv(csv);
 
     // Assert
-    expect(
-      parse,
-      throwsA(isRefusal<UnclosedQuote>(['Line 2', 'never closed'])),
-    );
+    expect(parse, throwsA(isRefusal<UnclosedQuote>(['Line 2', 'never closed'])));
   });
 
   test('refuses text after the closing quote of a cell', () {
@@ -95,9 +92,6 @@ void main() {
     List<List<String>> parse() => parseCsv(csv);
 
     // Assert
-    expect(
-      parse,
-      throwsA(isRefusal<TextAfterClosingQuote>(['Line 1', 'Quote the whole'])),
-    );
+    expect(parse, throwsA(isRefusal<TextAfterClosingQuote>(['Line 1', 'Quote the whole'])));
   });
 }

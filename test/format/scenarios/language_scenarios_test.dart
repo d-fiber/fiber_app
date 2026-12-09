@@ -63,24 +63,14 @@ void main() {
 
   test('every spelling of Brazilian Portuguese formats alike', () {
     // Arrange
-    final texts = [
-      'pt-BR',
-      'PT_br',
-      ' pt-BR ',
-      'pt_BR.UTF-8',
-      'pt-BR-u-nu-latn',
-    ];
+    final texts = ['pt-BR', 'PT_br', ' pt-BR ', 'pt_BR.UTF-8', 'pt-BR-u-nu-latn'];
 
     // Act
     final days = {
       for (final text in texts)
-        RelativeTimeHelper(FormatLanguage.fixed(text))
-            .format(value: -1, unit: .day, numeric: .auto),
+        RelativeTimeHelper(FormatLanguage.fixed(text)).format(value: -1, unit: .day, numeric: .auto),
     };
-    final numbers = {
-      for (final text in texts)
-        NumberHelper(FormatLanguage.fixed(text)).decimal(value: 1234.5),
-    };
+    final numbers = {for (final text in texts) NumberHelper(FormatLanguage.fixed(text)).decimal(value: 1234.5)};
 
     // Assert
     expect(days, {'ontem'});
@@ -107,8 +97,7 @@ void main() {
     // Act
     final days = {
       for (final text in texts)
-        RelativeTimeHelper(FormatLanguage.fixed(text))
-            .format(value: -1, unit: .day, numeric: .auto),
+        RelativeTimeHelper(FormatLanguage.fixed(text)).format(value: -1, unit: .day, numeric: .auto),
     };
 
     // Assert
@@ -131,8 +120,7 @@ void main() {
     final language = FormatLanguage.fixed('fr_ZZ');
 
     // Act
-    final day = RelativeTimeHelper(language)
-        .format(value: -1, unit: .day, numeric: .auto);
+    final day = RelativeTimeHelper(language).format(value: -1, unit: .day, numeric: .auto);
 
     // Assert
     expect(day, 'hier');
@@ -158,23 +146,11 @@ void main() {
     Format.set(() => tag);
 
     // Act
-    final french = Format.relative.format(
-      value: -1,
-      unit: .day,
-      numeric: .auto,
-    );
+    final french = Format.relative.format(value: -1, unit: .day, numeric: .auto);
     tag = 'de';
-    final german = Format.relative.format(
-      value: -1,
-      unit: .day,
-      numeric: .auto,
-    );
+    final german = Format.relative.format(value: -1, unit: .day, numeric: .auto);
     Format.set(() => 'it');
-    final italian = Format.relative.format(
-      value: -1,
-      unit: .day,
-      numeric: .auto,
-    );
+    final italian = Format.relative.format(value: -1, unit: .day, numeric: .auto);
 
     // Assert
     expect(french, 'hier');
@@ -189,8 +165,7 @@ void main() {
 
     // Act
     final texts = [
-      for (var index = 0; index < 4; index++)
-        Format.relative.format(value: -1, unit: .day, numeric: .auto),
+      for (var index = 0; index < 4; index++) Format.relative.format(value: -1, unit: .day, numeric: .auto),
     ];
 
     // Assert

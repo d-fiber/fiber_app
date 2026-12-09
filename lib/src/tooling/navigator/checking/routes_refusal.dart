@@ -47,13 +47,11 @@ sealed class RoutesRefusal extends InvalidGenerationSource {
 /// Two views open the same path, whatever the names of their parameters.
 final class SharedPathRefusal extends RoutesRefusal {
   /// The refusal of [view], whose path [other] already opens.
-  SharedPathRefusal({
-    required ViewDeclaration view,
-    required ViewDeclaration other,
-  }) : super(
-         '${view.description} and ${other.description} open the same path '
-         '(${view.path}): rename one of them or move it to another folder.',
-       );
+  SharedPathRefusal({required ViewDeclaration view, required ViewDeclaration other})
+    : super(
+        '${view.description} and ${other.description} open the same path '
+        '(${view.path}): rename one of them or move it to another folder.',
+      );
 }
 
 /// The initial view has path parameters, whose values nothing gives at
@@ -81,54 +79,44 @@ final class SeveralInitialViewsRefusal extends RoutesRefusal {
 /// member.
 final class InvalidFolderNameRefusal extends RoutesRefusal {
   /// The refusal of [folder], whose member would be named with [problem].
-  InvalidFolderNameRefusal({
-    required NestedViewFolder folder,
-    required IdentifierProblem problem,
-  }) : super(
-         'The folder "${folder.name}" cannot name a member of '
-         'context.navigator: once in camelCase, "${folder.memberName}" '
-         '${problem.description}. Rename the folder.',
-       );
+  InvalidFolderNameRefusal({required NestedViewFolder folder, required IdentifierProblem problem})
+    : super(
+        'The folder "${folder.name}" cannot name a member of '
+        'context.navigator: once in camelCase, "${folder.memberName}" '
+        '${problem.description}. Rename the folder.',
+      );
 }
 
 /// A folder whose member takes a name already held in its parent.
 final class FolderNameTakenRefusal extends RoutesRefusal {
   /// The refusal of [folder], whose name [holder] already holds in
   /// [parent].
-  FolderNameTakenRefusal({
-    required NestedViewFolder folder,
-    required MemberHolder holder,
-    required ViewFolder parent,
-  }) : super(
-         'The folder "${folder.name}" and $holder share the name '
-         '"${folder.memberName}" in context.navigator${parent.navigatorPath}.',
-       );
+  FolderNameTakenRefusal({required NestedViewFolder folder, required MemberHolder holder, required ViewFolder parent})
+    : super(
+        'The folder "${folder.name}" and $holder share the name '
+        '"${folder.memberName}" in context.navigator${parent.navigatorPath}.',
+      );
 }
 
 /// A view whose method takes a name already held in its folder.
 final class ViewNameTakenRefusal extends RoutesRefusal {
   /// The refusal of [view], whose name [holder] already holds in
   /// [folder].
-  ViewNameTakenRefusal({
-    required ViewDeclaration view,
-    required MemberHolder holder,
-    required ViewFolder folder,
-  }) : super(
-         '${view.description} and $holder share the name "${view.name}" in '
-         'context.navigator${folder.navigatorPath}: rename the view.',
-       );
+  ViewNameTakenRefusal({required ViewDeclaration view, required MemberHolder holder, required ViewFolder folder})
+    : super(
+        '${view.description} and $holder share the name "${view.name}" in '
+        'context.navigator${folder.navigatorPath}: rename the view.',
+      );
 }
 
 /// Two folders whose classes would have the same name (`a/b_c` and
 /// `a_b/c` both give `AppNavigatorABC`).
 final class SharedClassNameRefusal extends RoutesRefusal {
   /// The refusal of [folder], whose classes [other] already writes.
-  SharedClassNameRefusal({
-    required NestedViewFolder folder,
-    required NestedViewFolder other,
-  }) : super(
-         'The folders ${other.displayPath} and ${folder.displayPath} would '
-         'both write the class AppNavigator${folder.classSuffix}: rename one '
-         'of them.',
-       );
+  SharedClassNameRefusal({required NestedViewFolder folder, required NestedViewFolder other})
+    : super(
+        'The folders ${other.displayPath} and ${folder.displayPath} would '
+        'both write the class AppNavigator${folder.classSuffix}: rename one '
+        'of them.',
+      );
 }

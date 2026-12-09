@@ -42,5 +42,4 @@ import 'package:fiber_app/src/tooling/strings/common/common_strings_command.dart
 /// dart run fiber_app:strings_common lib/src/common/strings/strings.csv --dry-run
 /// dart run fiber_app:strings_common lib/src/common/strings/strings.csv --yes
 /// ```
-Future<void> main(List<String> arguments) =>
-    const CommonStringsCommand().run(arguments);
+Future<void> main(List<String> arguments) => const CommonStringsCommand().run(arguments);

@@ -40,10 +40,7 @@ const String _generated = 'lib/gen/assets.g.dart';
 /// An app with `assets/images/logo.png`, used by `lib/main.dart`, and the
 /// unused `assets/images/old.png`.
 ScenarioProject _appWithOneUnused() => ScenarioProject.create()
-  ..writeAll({
-    'pubspec.yaml': 'name: shop\n',
-    'lib/main.dart': 'final logo = Assets.images.logo;\n',
-  })
+  ..writeAll({'pubspec.yaml': 'name: shop\n', 'lib/main.dart': 'final logo = Assets.images.logo;\n'})
   ..touch(['assets/images/logo.png', 'assets/images/old.png']);
 
 void main() {
@@ -95,10 +92,7 @@ void main() {
     test('nothing to clean says so and writes nothing', () async {
       // Arrange
       final app = ScenarioProject.create()
-        ..writeAll({
-          'pubspec.yaml': 'name: shop\n',
-          'lib/main.dart': 'final logo = Assets.images.logo;\n',
-        })
+        ..writeAll({'pubspec.yaml': 'name: shop\n', 'lib/main.dart': 'final logo = Assets.images.logo;\n'})
         ..touch(['assets/images/logo.png']);
 
       // Act
@@ -126,9 +120,7 @@ void main() {
       final app = _appWithOneUnused();
 
       // Act
-      final run = await app.clean(
-        arguments: ['--yes', '--output', 'lib/main.dart'],
-      );
+      final run = await app.clean(arguments: ['--yes', '--output', 'lib/main.dart']);
 
       // Assert
       expect(run.exit, CommandExit.invalidProject);
@@ -146,8 +138,7 @@ void main() {
               'name: shop\nflutter:\n  assets:\n    - assets/images/\n'
               '    # old icons\n    - assets/images/icons/ # to drop\n'
               '    - assets/data/\n',
-          'lib/main.dart':
-              "final a = [Assets.images.logo, 'assets/data/a.json'];\n",
+          'lib/main.dart': "final a = [Assets.images.logo, 'assets/data/a.json'];\n",
         })
         ..touch([
           'assets/images/logo.png',
@@ -201,10 +192,7 @@ void main() {
       await app.clean(arguments: ['--yes']);
 
       // Assert
-      expect(
-        app.read('pubspec.yaml'),
-        'name: shop\nflutter:\n  uses-material-design: true\n',
-      );
+      expect(app.read('pubspec.yaml'), 'name: shop\nflutter:\n  uses-material-design: true\n');
     });
 
     test('a folder of placeholders the deletion did not empty stays', () async {
@@ -221,21 +209,14 @@ void main() {
     test('the variants of an unused file go with it', () async {
       // Arrange
       final app = _appWithOneUnused()
-        ..touch([
-          'assets/images/2.0x/old.png',
-          'assets/images/3.0x/old.png',
-          'assets/images/2.0x/logo.png',
-        ]);
+        ..touch(['assets/images/2.0x/old.png', 'assets/images/3.0x/old.png', 'assets/images/2.0x/logo.png']);
 
       // Act
       final run = await app.clean(arguments: ['--yes']);
 
       // Assert
       expect(run.out, contains('3 files to delete'));
-      expect(app.filesUnder('assets'), [
-        'assets/images/2.0x/logo.png',
-        'assets/images/logo.png',
-      ]);
+      expect(app.filesUnder('assets'), ['assets/images/2.0x/logo.png', 'assets/images/logo.png']);
     });
   });
 
@@ -306,33 +287,23 @@ void main() {
       ]) {
         expect(app.read(file), 'final a = Assets.logo;\n', reason: file);
       }
-      for (final file in [
-        'example/lib/main.dart',
-        'build/cache.dart',
-        '.dart_tool/x.dart',
-      ]) {
+      for (final file in ['example/lib/main.dart', 'build/cache.dart', '.dart_tool/x.dart']) {
         expect(app.read(file), use, reason: file);
       }
     });
 
-    test(
-      'a folder going drops the extension of the file of its name',
-      () async {
-        // Arrange
-        final app = ScenarioProject.create()
-          ..writeAll({
-            'pubspec.yaml': 'name: shop\n',
-            'lib/main.dart': 'final a = Assets.logoPng;\n',
-          })
-          ..touch(['assets/logo.png', 'assets/logo/old.png']);
+    test('a folder going drops the extension of the file of its name', () async {
+      // Arrange
+      final app = ScenarioProject.create()
+        ..writeAll({'pubspec.yaml': 'name: shop\n', 'lib/main.dart': 'final a = Assets.logoPng;\n'})
+        ..touch(['assets/logo.png', 'assets/logo/old.png']);
 
-        // Act
-        await app.clean(arguments: ['--yes']);
+      // Act
+      await app.clean(arguments: ['--yes']);
 
-        // Assert
-        expect(app.read('lib/main.dart'), 'final a = Assets.logo;\n');
-      },
-    );
+      // Assert
+      expect(app.read('lib/main.dart'), 'final a = Assets.logo;\n');
+    });
   });
 
   group('files clean must not or cannot delete', () {
@@ -382,9 +353,7 @@ void main() {
       );
       expect(
         gettersOf(app.read(_generated)),
-        contains(
-          "GenAssetImage get x => const GenAssetImage('assets/locked/x.png');",
-        ),
+        contains("GenAssetImage get x => const GenAssetImage('assets/locked/x.png');"),
       );
     }, skip: Platform.isWindows ? 'chmod is not available' : false);
   });

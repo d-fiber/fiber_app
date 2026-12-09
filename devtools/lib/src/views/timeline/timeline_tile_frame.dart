@@ -71,15 +71,9 @@ final class TimelineTileFrame extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          SizedBox(
-            width: 96,
-            child: Text(formatTime(timestamp), style: monospace),
-          ),
+          SizedBox(width: 96, child: Text(formatTime(timestamp), style: monospace)),
           Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: children,
-            ),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: children),
           ),
         ],
       ),

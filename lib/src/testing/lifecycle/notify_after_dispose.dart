@@ -27,8 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/state/notifier/provider_notifier.dart'
-    show ProviderNotifier;
+import 'package:fiber_app/src/state/notifier/provider_notifier.dart' show ProviderNotifier;
 import 'package:flutter/foundation.dart';
 
 /// The words of the warning printed when a `ProviderNotifier` notifies after
@@ -39,9 +38,6 @@ const notifyAfterDisposeWarning = 'notifyListeners() was called after dispose';
 /// The failure line of a notify of [notifier] after its dispose, made from
 /// [site].
 @internal
-String describeNotifyAfterDispose({
-  required ProviderNotifier<Object?> notifier,
-  required String site,
-}) =>
+String describeNotifyAfterDispose({required ProviderNotifier<Object?> notifier, required String site}) =>
     '${notifier.runtimeType}.$notifyAfterDisposeWarning, from:\n'
     '    $site';

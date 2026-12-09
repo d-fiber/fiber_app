@@ -44,5 +44,4 @@ String? readProfile(String path) => throw UnsupportedError(path);
 
 /// Throws an [UnsupportedError]: there is no file to write on the web.
 @internal
-void writeProfile({required String path, required String content}) =>
-    throw UnsupportedError(path);
+void writeProfile({required String path, required String content}) => throw UnsupportedError(path);

@@ -45,16 +45,8 @@ final class UselessNotifySite {
   final List<String> stack;
 
   /// A site of [count] useless notifies.
-  const UselessNotifySite({
-    required this.origin,
-    required this.count,
-    required this.stack,
-  });
+  const UselessNotifySite({required this.origin, required this.count, required this.stack});
 
   /// This site as a JSON-compatible map, for DevTools.
-  Map<String, Object?> toJson() => {
-    'origin': origin,
-    'count': count,
-    'stack': stack,
-  };
+  Map<String, Object?> toJson() => {'origin': origin, 'count': count, 'stack': stack};
 }

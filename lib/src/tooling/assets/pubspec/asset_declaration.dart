@@ -41,48 +41,33 @@ import 'package:yaml_edit/yaml_edit.dart';
 /// (`fonts:`, `shaders:`): declaring their folder would ship a font twice,
 /// and Flutter refuses a shader in a folder of `assets:`, so the other
 /// files of such a folder are declared one by one.
-List<String> undeclaredAssetEntries({
-  required AssetFolder root,
-  required String yaml,
-}) {
+List<String> undeclaredAssetEntries({required AssetFolder root, required String yaml}) {
   final declared = {...declaredAssets(yaml), ...fontAssets(yaml)};
-  return [
-    for (final folder in root.allFolders)
-      ..._missingEntriesOf(folder: folder, declared: declared),
-  ];
+  return [for (final folder in root.allFolders) ..._missingEntriesOf(folder: folder, declared: declared)];
 }
 
 /// The entries [folder] misses, the paths of [declared] being declared.
-List<String> _missingEntriesOf({
-  required AssetFolder folder,
-  required Set<String> declared,
-}) {
+List<String> _missingEntriesOf({required AssetFolder folder, required Set<String> declared}) {
   if (declared.contains(folder.path.asFolderEntry)) return const [];
   final missing = [
     for (final file in folder.files)
       if (!file.kind.hasOwnSection && !declared.contains(file.path)) file.path,
   ];
   if (missing.isEmpty) return const [];
-  return folder.files.any((file) => file.kind.hasOwnSection)
-      ? missing
-      : [folder.path.asFolderEntry];
+  return folder.files.any((file) => file.kind.hasOwnSection) ? missing : [folder.path.asFolderEntry];
 }
 
 /// Throws a [ShaderDeclaredAsAsset] when an entry of `flutter: assets:` in
 /// the pubspec [yaml] is a shader of [root], or a folder that holds one:
 /// Flutter refuses to build the app then.
-void checkShadersOutsideAssets({
-  required AssetFolder root,
-  required String yaml,
-}) {
+void checkShadersOutsideAssets({required AssetFolder root, required String yaml}) {
   final shaders = [
     for (final file in root.allFiles)
       if (file.kind == AssetKind.shader) file.path,
   ];
   for (final entry in declaredAssets(yaml)) {
     for (final shader in shaders) {
-      if (entry == shader ||
-          (entry.endsWith('/') && shader.startsWith(entry))) {
+      if (entry == shader || (entry.endsWith('/') && shader.startsWith(entry))) {
         throw ShaderDeclaredAsAsset(entry: entry, shader: shader);
       }
     }
@@ -95,10 +80,7 @@ void checkShadersOutsideAssets({
 ///
 /// [entries] are the entries of [undeclaredAssetEntries]: entries, and
 /// files of a folder that holds fonts or shaders.
-String declareAssetEntries({
-  required String yaml,
-  required List<String> entries,
-}) {
+String declareAssetEntries({required String yaml, required List<String> entries}) {
   if (entries.isEmpty) return yaml;
   final editor = YamlEditor(yaml);
   switch (loadYaml(yaml)) {
@@ -119,10 +101,7 @@ String declareAssetEntries({
 /// [yaml], which has no `flutter:` key, with a `flutter: assets:` section
 /// listing [entries] added at its end, where pubspecs keep it, in its line
 /// endings.
-String _withFlutterSection({
-  required String yaml,
-  required List<String> entries,
-}) {
+String _withFlutterSection({required String yaml, required List<String> entries}) {
   final newline = yaml.contains('\r\n') ? '\r\n' : '\n';
   final buffer = StringBuffer(yaml);
   if (yaml.isNotEmpty && !yaml.endsWith('\n')) {

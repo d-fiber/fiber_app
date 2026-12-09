@@ -68,8 +68,7 @@ sealed class GenAssetFile<C extends GenAssetContent> with Parity {
   ///
   /// Throws a [GenAssetException] when the file does not decode, and a
   /// `FlutterError` when the bundle does not hold it.
-  Future<C> get({AssetBundle? bundle}) async =>
-      _contentOf(await loadAssetText(path: path, bundle: bundle));
+  Future<C> get({AssetBundle? bundle}) async => _contentOf(await loadAssetText(path: path, bundle: bundle));
 
   /// The content of this file, whose text is [text].
   C _contentOf(String text);
@@ -117,15 +116,8 @@ final class GenAssetCsvFile extends GenAssetFile<GenAssetCsv> {
   @override
   GenAssetCsv _contentOf(String text) {
     try {
-      final rows = csvRowsOf(
-        text: text,
-        delimiter: delimiter ?? GenAssetCsvDelimiter.of(text),
-      );
-      return GenAssetCsv(
-        path,
-        header: rows.isEmpty ? const [] : rows.first,
-        rows: rows.skip(1).toList(),
-      );
+      final rows = csvRowsOf(text: text, delimiter: delimiter ?? GenAssetCsvDelimiter.of(text));
+      return GenAssetCsv(path, header: rows.isEmpty ? const [] : rows.first, rows: rows.skip(1).toList());
     } on FormatException catch (cause) {
       throw GenAssetException.invalidCsv(path: path, cause: cause);
     }

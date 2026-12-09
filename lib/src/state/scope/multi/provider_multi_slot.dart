@@ -51,6 +51,5 @@ final class ProviderMultiSlot<P extends ChangeNotifier> {
 
   /// The scope that creates the notifier, owns it and exposes it to
   /// [child].
-  Widget wrap(Widget child) =>
-      ProviderStateNotifier<P>(create: (_) => create(), child: child);
+  Widget wrap(Widget child) => ProviderStateNotifier<P>(create: (_) => create(), child: child);
 }

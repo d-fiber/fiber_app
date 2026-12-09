@@ -44,11 +44,7 @@ final class UselessSite with Parity {
   final List<String> stack;
 
   /// The site [origin], which made [count] useless notifies.
-  const UselessSite({
-    required this.origin,
-    required this.count,
-    this.stack = const [],
-  });
+  const UselessSite({required this.origin, required this.count, this.stack = const []});
 
   /// The site described by [json].
   factory UselessSite.fromJson(Map<String, Object?> json) => UselessSite(

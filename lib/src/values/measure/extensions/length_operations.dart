@@ -46,9 +46,8 @@ extension LengthOperationsExtension on Length {
   /// second.
   ///
   /// Throws a [MeasureDivisionByZeroError] when [duration] is zero.
-  Speed per(Duration duration) => Speed.metersPerSecond(
-    baseValue / divisorSecondsOf(duration: duration, measure: '$this'),
-  );
+  Speed per(Duration duration) =>
+      Speed.metersPerSecond(baseValue / divisorSecondsOf(duration: duration, measure: '$this'));
 
   /// The area of a rectangle of this length by [other], in square meters.
   Area by(Length other) => Area.squareMeters(baseValue * other.baseValue);

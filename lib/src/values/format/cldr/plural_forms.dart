@@ -75,14 +75,7 @@ final class PluralForms {
 
   /// The forms of one phrase, [other] being required since every language
   /// has that category.
-  const PluralForms({
-    required this.other,
-    this.zero,
-    this.one,
-    this.two,
-    this.few,
-    this.many,
-  });
+  const PluralForms({required this.other, this.zero, this.one, this.two, this.few, this.many});
 
   /// The form of [category], or [other] when the phrase has none for it.
   String select(PluralCategory category) =>
@@ -104,11 +97,7 @@ final class PluralForms {
   /// `ساعة` for one hour, gives way to [other], so that a number that
   /// carries information the words do not, such as the minus sign of
   /// `-1 hour`, is never dropped.
-  String format({
-    required PluralCategory category,
-    required String number,
-    bool needsNumber = false,
-  }) {
+  String format({required PluralCategory category, required String number, bool needsNumber = false}) {
     final form = select(category);
     final kept = needsNumber && !form.contains(_placeholder) ? other : form;
     return kept.replaceAll(_placeholder, number);

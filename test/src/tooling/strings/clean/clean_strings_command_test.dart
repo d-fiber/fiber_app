@@ -45,10 +45,7 @@ const String _csv =
 void main() {
   test('with --yes removes the row and writes the getters', () async {
     // Arrange
-    final package = packageWith({
-      'assets/strings.csv': _csv,
-      'lib/main.dart': 'final label = S.common.next;\n',
-    });
+    final package = packageWith({'assets/strings.csv': _csv, 'lib/main.dart': 'final label = S.common.next;\n'});
 
     // Act
     final result = await runScript(
@@ -69,9 +66,6 @@ void main() {
       File(p.join(package, 'assets/strings.csv')).readAsStringSync(),
       'group;id;en;fr\ncommon;next;Next;Suivant\n',
     );
-    expect(
-      File(p.join(package, 'lib/gen/strings.g.dart')).readAsStringSync(),
-      isNot(contains('cancel')),
-    );
+    expect(File(p.join(package, 'lib/gen/strings.g.dart')).readAsStringSync(), isNot(contains('cancel')));
   });
 }

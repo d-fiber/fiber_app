@@ -92,16 +92,11 @@ void main() {
     const arguments = ['strings.csv', '--yes'];
 
     // Act
-    StringOptions parseForGenerate() => StringOptions.parse(
-      arguments: arguments,
-      accepted: const [StringOption.output],
-    );
+    StringOptions parseForGenerate() =>
+        StringOptions.parse(arguments: arguments, accepted: const [StringOption.output]);
 
     // Assert
-    expect(
-      parseForGenerate,
-      throwsA(isRefusal<UnknownOption>(['Unknown option: --yes.'])),
-    );
+    expect(parseForGenerate, throwsA(isRefusal<UnknownOption>(['Unknown option: --yes.'])));
   });
 
   test('refuses a command line without CSV file, or with two', () {
@@ -126,9 +121,6 @@ void main() {
     StringOptions parseWithoutValue() => parse(arguments);
 
     // Assert
-    expect(
-      parseWithoutValue,
-      throwsA(isRefusal<MissingOptionValue>(['--output needs a value.'])),
-    );
+    expect(parseWithoutValue, throwsA(isRefusal<MissingOptionValue>(['--output needs a value.'])));
   });
 }

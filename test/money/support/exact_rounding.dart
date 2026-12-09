@@ -35,20 +35,14 @@ import 'package:fiber_app/fiber_app.dart';
 /// [rounding], computed from the floor of the quotient and twice the
 /// remainder, a way independent of the one `Money` uses, so that a test
 /// can check every operation against it.
-BigInt exactRounding({
-  required BigInt numerator,
-  required BigInt denominator,
-  required RoundingMode rounding,
-}) {
+BigInt exactRounding({required BigInt numerator, required BigInt denominator, required RoundingMode rounding}) {
   var top = numerator;
   var bottom = denominator;
   if (bottom.isNegative) {
     top = -top;
     bottom = -bottom;
   }
-  final floor = top.isNegative
-      ? -((-top + bottom - BigInt.one) ~/ bottom)
-      : top ~/ bottom;
+  final floor = top.isNegative ? -((-top + bottom - BigInt.one) ~/ bottom) : top ~/ bottom;
   final remainder = top - floor * bottom;
   if (remainder == BigInt.zero) return floor;
   final ceiling = floor + BigInt.one;
@@ -85,10 +79,8 @@ final class ExactFactor {
       value = unscaled / pow(10, scale);
 
   /// A random factor from -100 to 100 with up to four decimals.
-  factory ExactFactor.random(Random random) => ExactFactor(
-    unscaled: random.nextInt(2000001) - 1000000,
-    scale: random.nextInt(5),
-  );
+  factory ExactFactor.random(Random random) =>
+      ExactFactor(unscaled: random.nextInt(2000001) - 1000000, scale: random.nextInt(5));
 }
 
 /// A random count of minor units: small, around 2^31, around 2^52, or

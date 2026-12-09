@@ -27,8 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/state/debug/provider_debug.dart'
-    show ProviderDebug;
+import 'package:fiber_app/src/state/debug/provider_debug.dart' show ProviderDebug;
 import 'package:flutter/foundation.dart';
 
 /// Turns the counting of rebuilds on for a check of the kit, and back off

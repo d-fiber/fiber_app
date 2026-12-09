@@ -39,5 +39,4 @@ import 'package:fiber_app/src/tooling/strings/clean/clean_strings_command.dart';
 /// dart run fiber_app:strings_clean lib/src/common/strings/strings.csv --dry-run
 /// dart run fiber_app:strings_clean lib/src/common/strings/strings.csv --yes
 /// ```
-Future<void> main(List<String> arguments) =>
-    const CleanStringsCommand().run(arguments);
+Future<void> main(List<String> arguments) => const CleanStringsCommand().run(arguments);

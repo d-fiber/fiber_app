@@ -65,10 +65,7 @@ void main() {
     const text = 'a;b\r\n\r\nc;d\re;f';
 
     // Act
-    final rows = csvRowsOf(
-      text: text,
-      delimiter: GenAssetCsvDelimiter.semicolon,
-    );
+    final rows = csvRowsOf(text: text, delimiter: GenAssetCsvDelimiter.semicolon);
 
     // Assert
     expect(rows, [
@@ -118,16 +115,10 @@ void main() {
     const text = 'a,b\n"open,c\n';
 
     // Act
-    List<List<String>> read() =>
-        csvRowsOf(text: text, delimiter: GenAssetCsvDelimiter.comma);
+    List<List<String>> read() => csvRowsOf(text: text, delimiter: GenAssetCsvDelimiter.comma);
 
     // Assert
-    expect(
-      read,
-      throwsA(
-        isA<FormatException>().having((error) => error.offset, 'offset', 4),
-      ),
-    );
+    expect(read, throwsA(isA<FormatException>().having((error) => error.offset, 'offset', 4)));
   });
 
   test('finds the delimiter the first line uses most, out of quotes', () {

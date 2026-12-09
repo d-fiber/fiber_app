@@ -57,15 +57,12 @@ void main() {
 
   test('a reading round trips through every scale', () {
     // Arrange
-    final readings = [
-      for (var c = -273; c <= 1000; c += 17) Temperature.celsius(c),
-    ];
+    final readings = [for (var c = -273; c <= 1000; c += 17) Temperature.celsius(c)];
 
     // Act
     final back = [
       for (final reading in readings)
-        for (final unit in TemperatureUnit.values)
-          reading.toUnit(unit).inUnit(.celsius),
+        for (final unit in TemperatureUnit.values) reading.toUnit(unit).inUnit(.celsius),
     ];
 
     // Assert
@@ -222,13 +219,7 @@ void main() {
     expect(cold.max(warm), same(warm));
     expect(Temperature.celsius(40).clamp(lower: cold, upper: warm), same(warm));
     expect(cold < warm && warm > cold && cold <= cold && cold >= cold, isTrue);
-    expect(
-      cold.isCloseTo(
-        other: Temperature.celsius(5.4),
-        tolerance: TemperatureDelta.celsius(0.5),
-      ),
-      isTrue,
-    );
+    expect(cold.isCloseTo(other: Temperature.celsius(5.4), tolerance: TemperatureDelta.celsius(0.5)), isTrue);
   });
 
   test('roundTo rounds on the scale of the step', () {
@@ -258,14 +249,7 @@ void main() {
 
   test('parse reads every symbol of a scale', () {
     // Arrange
-    const texts = [
-      '21 °C',
-      '21°C',
-      '21 ℃',
-      '21 degC',
-      '21 Celsius',
-      '294.15 K',
-    ];
+    const texts = ['21 °C', '21°C', '21 ℃', '21 degC', '21 Celsius', '294.15 K'];
 
     // Act
     final temperatures = [for (final text in texts) Temperature.parse(text)];
@@ -297,12 +281,7 @@ void main() {
     ];
 
     // Act
-    final converted = [
-      readings[0].fahrenheit,
-      readings[1].fahrenheit,
-      readings[2].celsius,
-      readings[3].celsius,
-    ];
+    final converted = [readings[0].fahrenheit, readings[1].fahrenheit, readings[2].celsius, readings[3].celsius];
 
     // Assert
     expect(converted, [69.8, 98.6, -40, 100]);

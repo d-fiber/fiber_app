@@ -58,10 +58,7 @@ import 'package:flutter/widgets.dart';
 ///   child: child,
 /// );
 /// ```
-Map<ShortcutActivator, Intent> appShortcutsOf({
-  required FiberPlatform platform,
-  required bool isWeb,
-}) {
+Map<ShortcutActivator, Intent> appShortcutsOf({required FiberPlatform platform, required bool isWeb}) {
   if (isWeb) {
     return _webShortcuts;
   }
@@ -76,99 +73,67 @@ Map<ShortcutActivator, Intent> appShortcutsOf({
 
 /// The keys of the systems that scroll with Ctrl: Android, and the base of
 /// Windows and Linux. A gamepad or a remote presses with A or Select.
-const Map<ShortcutActivator, Intent> _controlShortcuts =
-    <ShortcutActivator, Intent>{
-      ..._pressKeys,
-      SingleActivator(LogicalKeyboardKey.gameButtonA): ActivateIntent(),
-      SingleActivator(LogicalKeyboardKey.select): ActivateIntent(),
-      ..._escapeAndTabKeys,
-      ..._arrowFocusKeys,
-      SingleActivator(LogicalKeyboardKey.arrowUp, control: true): ScrollIntent(
-        direction: AxisDirection.up,
-      ),
-      SingleActivator(LogicalKeyboardKey.arrowDown, control: true):
-          ScrollIntent(direction: AxisDirection.down),
-      SingleActivator(LogicalKeyboardKey.arrowLeft, control: true):
-          ScrollIntent(direction: AxisDirection.left),
-      SingleActivator(LogicalKeyboardKey.arrowRight, control: true):
-          ScrollIntent(direction: AxisDirection.right),
-      ..._pageKeys,
-    };
+const Map<ShortcutActivator, Intent> _controlShortcuts = <ShortcutActivator, Intent>{
+  ..._pressKeys,
+  SingleActivator(LogicalKeyboardKey.gameButtonA): ActivateIntent(),
+  SingleActivator(LogicalKeyboardKey.select): ActivateIntent(),
+  ..._escapeAndTabKeys,
+  ..._arrowFocusKeys,
+  SingleActivator(LogicalKeyboardKey.arrowUp, control: true): ScrollIntent(direction: AxisDirection.up),
+  SingleActivator(LogicalKeyboardKey.arrowDown, control: true): ScrollIntent(direction: AxisDirection.down),
+  SingleActivator(LogicalKeyboardKey.arrowLeft, control: true): ScrollIntent(direction: AxisDirection.left),
+  SingleActivator(LogicalKeyboardKey.arrowRight, control: true): ScrollIntent(direction: AxisDirection.right),
+  ..._pageKeys,
+};
 
 /// The keys of the systems of Apple, which scroll with ⌘: iOS, and the base
 /// of macOS.
-const Map<ShortcutActivator, Intent> _commandShortcuts =
-    <ShortcutActivator, Intent>{
-      ..._pressKeys,
-      ..._escapeAndTabKeys,
-      ..._arrowFocusKeys,
-      SingleActivator(LogicalKeyboardKey.arrowUp, meta: true): ScrollIntent(
-        direction: AxisDirection.up,
-      ),
-      SingleActivator(LogicalKeyboardKey.arrowDown, meta: true): ScrollIntent(
-        direction: AxisDirection.down,
-      ),
-      SingleActivator(LogicalKeyboardKey.arrowLeft, meta: true): ScrollIntent(
-        direction: AxisDirection.left,
-      ),
-      SingleActivator(LogicalKeyboardKey.arrowRight, meta: true): ScrollIntent(
-        direction: AxisDirection.right,
-      ),
-      ..._pageKeys,
-    };
+const Map<ShortcutActivator, Intent> _commandShortcuts = <ShortcutActivator, Intent>{
+  ..._pressKeys,
+  ..._escapeAndTabKeys,
+  ..._arrowFocusKeys,
+  SingleActivator(LogicalKeyboardKey.arrowUp, meta: true): ScrollIntent(direction: AxisDirection.up),
+  SingleActivator(LogicalKeyboardKey.arrowDown, meta: true): ScrollIntent(direction: AxisDirection.down),
+  SingleActivator(LogicalKeyboardKey.arrowLeft, meta: true): ScrollIntent(direction: AxisDirection.left),
+  SingleActivator(LogicalKeyboardKey.arrowRight, meta: true): ScrollIntent(direction: AxisDirection.right),
+  ..._pageKeys,
+};
 
-const Map<ShortcutActivator, Intent> _macosShortcuts =
-    <ShortcutActivator, Intent>{
-      ..._commandShortcuts,
-      SingleActivator(LogicalKeyboardKey.bracketLeft, meta: true):
-          NavigateBackIntent(),
-      SingleActivator(LogicalKeyboardKey.keyW, meta: true): ExitAppIntent(),
-    };
+const Map<ShortcutActivator, Intent> _macosShortcuts = <ShortcutActivator, Intent>{
+  ..._commandShortcuts,
+  SingleActivator(LogicalKeyboardKey.bracketLeft, meta: true): NavigateBackIntent(),
+  SingleActivator(LogicalKeyboardKey.keyW, meta: true): ExitAppIntent(),
+};
 
-const Map<ShortcutActivator, Intent> _windowsShortcuts =
-    <ShortcutActivator, Intent>{
-      ..._controlShortcuts,
-      SingleActivator(LogicalKeyboardKey.arrowLeft, alt: true):
-          NavigateBackIntent(),
-      SingleActivator(LogicalKeyboardKey.keyW, control: true): ExitAppIntent(),
-    };
+const Map<ShortcutActivator, Intent> _windowsShortcuts = <ShortcutActivator, Intent>{
+  ..._controlShortcuts,
+  SingleActivator(LogicalKeyboardKey.arrowLeft, alt: true): NavigateBackIntent(),
+  SingleActivator(LogicalKeyboardKey.keyW, control: true): ExitAppIntent(),
+};
 
-const Map<ShortcutActivator, Intent> _linuxShortcuts =
-    <ShortcutActivator, Intent>{
-      ..._windowsShortcuts,
-      SingleActivator(LogicalKeyboardKey.keyQ, control: true): ExitAppIntent(),
-    };
+const Map<ShortcutActivator, Intent> _linuxShortcuts = <ShortcutActivator, Intent>{
+  ..._windowsShortcuts,
+  SingleActivator(LogicalKeyboardKey.keyQ, control: true): ExitAppIntent(),
+};
 
 /// The keys of a web page: Space presses or scrolls a page, Enter presses a
 /// button only, and the arrows scroll rather than move the focus.
-const Map<ShortcutActivator, Intent> _webShortcuts =
-    <ShortcutActivator, Intent>{
-      SingleActivator(LogicalKeyboardKey.space): PrioritizedIntents(
-        orderedIntents: <Intent>[
-          ActivateIntent(),
-          ScrollIntent(
-            direction: AxisDirection.down,
-            type: ScrollIncrementType.page,
-          ),
-        ],
-      ),
-      SingleActivator(LogicalKeyboardKey.enter): ButtonActivateIntent(),
-      SingleActivator(LogicalKeyboardKey.numpadEnter): ButtonActivateIntent(),
-      ..._escapeAndTabKeys,
-      SingleActivator(LogicalKeyboardKey.arrowUp): ScrollIntent(
-        direction: AxisDirection.up,
-      ),
-      SingleActivator(LogicalKeyboardKey.arrowDown): ScrollIntent(
-        direction: AxisDirection.down,
-      ),
-      SingleActivator(LogicalKeyboardKey.arrowLeft): ScrollIntent(
-        direction: AxisDirection.left,
-      ),
-      SingleActivator(LogicalKeyboardKey.arrowRight): ScrollIntent(
-        direction: AxisDirection.right,
-      ),
-      ..._pageKeys,
-    };
+const Map<ShortcutActivator, Intent> _webShortcuts = <ShortcutActivator, Intent>{
+  SingleActivator(LogicalKeyboardKey.space): PrioritizedIntents(
+    orderedIntents: <Intent>[
+      ActivateIntent(),
+      ScrollIntent(direction: AxisDirection.down, type: ScrollIncrementType.page),
+    ],
+  ),
+  SingleActivator(LogicalKeyboardKey.enter): ButtonActivateIntent(),
+  SingleActivator(LogicalKeyboardKey.numpadEnter): ButtonActivateIntent(),
+  ..._escapeAndTabKeys,
+  SingleActivator(LogicalKeyboardKey.arrowUp): ScrollIntent(direction: AxisDirection.up),
+  SingleActivator(LogicalKeyboardKey.arrowDown): ScrollIntent(direction: AxisDirection.down),
+  SingleActivator(LogicalKeyboardKey.arrowLeft): ScrollIntent(direction: AxisDirection.left),
+  SingleActivator(LogicalKeyboardKey.arrowRight): ScrollIntent(direction: AxisDirection.right),
+  ..._pageKeys,
+};
 
 /// Enter, the Enter of the keypad and Space press what has the focus.
 const Map<ShortcutActivator, Intent> _pressKeys = <ShortcutActivator, Intent>{
@@ -178,37 +143,23 @@ const Map<ShortcutActivator, Intent> _pressKeys = <ShortcutActivator, Intent>{
 };
 
 /// Escape closes, Tab and Shift+Tab move the focus, on every system.
-const Map<ShortcutActivator, Intent> _escapeAndTabKeys =
-    <ShortcutActivator, Intent>{
-      SingleActivator(LogicalKeyboardKey.escape): DismissIntent(),
-      SingleActivator(LogicalKeyboardKey.tab): NextFocusIntent(),
-      SingleActivator(LogicalKeyboardKey.tab, shift: true):
-          PreviousFocusIntent(),
-    };
+const Map<ShortcutActivator, Intent> _escapeAndTabKeys = <ShortcutActivator, Intent>{
+  SingleActivator(LogicalKeyboardKey.escape): DismissIntent(),
+  SingleActivator(LogicalKeyboardKey.tab): NextFocusIntent(),
+  SingleActivator(LogicalKeyboardKey.tab, shift: true): PreviousFocusIntent(),
+};
 
 /// The arrows move the focus to the next widget in their direction.
-const Map<ShortcutActivator, Intent> _arrowFocusKeys =
-    <ShortcutActivator, Intent>{
-      SingleActivator(LogicalKeyboardKey.arrowLeft): DirectionalFocusIntent(
-        TraversalDirection.left,
-      ),
-      SingleActivator(LogicalKeyboardKey.arrowRight): DirectionalFocusIntent(
-        TraversalDirection.right,
-      ),
-      SingleActivator(LogicalKeyboardKey.arrowDown): DirectionalFocusIntent(
-        TraversalDirection.down,
-      ),
-      SingleActivator(LogicalKeyboardKey.arrowUp): DirectionalFocusIntent(
-        TraversalDirection.up,
-      ),
-    };
+const Map<ShortcutActivator, Intent> _arrowFocusKeys = <ShortcutActivator, Intent>{
+  SingleActivator(LogicalKeyboardKey.arrowLeft): DirectionalFocusIntent(TraversalDirection.left),
+  SingleActivator(LogicalKeyboardKey.arrowRight): DirectionalFocusIntent(TraversalDirection.right),
+  SingleActivator(LogicalKeyboardKey.arrowDown): DirectionalFocusIntent(TraversalDirection.down),
+  SingleActivator(LogicalKeyboardKey.arrowUp): DirectionalFocusIntent(TraversalDirection.up),
+};
 
 /// Page Up and Page Down scroll a page, on every system.
 const Map<ShortcutActivator, Intent> _pageKeys = <ShortcutActivator, Intent>{
-  SingleActivator(LogicalKeyboardKey.pageUp): ScrollIntent(
-    direction: AxisDirection.up,
-    type: ScrollIncrementType.page,
-  ),
+  SingleActivator(LogicalKeyboardKey.pageUp): ScrollIntent(direction: AxisDirection.up, type: ScrollIncrementType.page),
   SingleActivator(LogicalKeyboardKey.pageDown): ScrollIntent(
     direction: AxisDirection.down,
     type: ScrollIncrementType.page,

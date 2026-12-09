@@ -44,5 +44,4 @@ const noValue = '–';
 
 /// [rate], from 0 to 1, as a rounded percentage such as `92%`, or [noValue]
 /// when [rate] is `null`.
-String formatPercent(double? rate) =>
-    rate == null ? noValue : '${(rate * 100).round()}%';
+String formatPercent(double? rate) => rate == null ? noValue : '${(rate * 100).round()}%';

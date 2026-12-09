@@ -33,11 +33,7 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   test('writes only the subtags the tag has', () {
     // Arrange
-    final tags = [
-      LanguageTag.parse('en'),
-      LanguageTag.parse('es-419'),
-      LanguageTag.parse('zh-Hant-TW'),
-    ];
+    final tags = [LanguageTag.parse('en'), LanguageTag.parse('es-419'), LanguageTag.parse('zh-Hant-TW')];
 
     // Act
     final literals = [for (final tag in tags) localeLiteral(tag)];

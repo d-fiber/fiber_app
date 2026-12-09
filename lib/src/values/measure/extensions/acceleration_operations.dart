@@ -39,6 +39,5 @@ import 'package:fiber_app/src/values/measure/time/duration_seconds.dart';
 extension AccelerationOperationsExtension on Acceleration {
   /// The speed gained at this acceleration during [duration], in meters
   /// per second.
-  Speed over(Duration duration) =>
-      Speed.metersPerSecond(baseValue * secondsOf(duration));
+  Speed over(Duration duration) => Speed.metersPerSecond(baseValue * secondsOf(duration));
 }

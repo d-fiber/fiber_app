@@ -63,10 +63,8 @@ abstract base class _Hooked extends ProviderNotifier<_CountState> {
   void initState(BuildContext context) => events.add('$name initState');
 
   @override
-  void lifeCycle({
-    required BuildContext context,
-    required AppLifecycleState lifecycle,
-  }) => events.add('$name ${lifecycle.name}');
+  void lifeCycle({required BuildContext context, required AppLifecycleState lifecycle}) =>
+      events.add('$name ${lifecycle.name}');
 }
 
 final class _H1 extends _Hooked {
@@ -81,8 +79,7 @@ final class _H3 extends _Hooked {
   _H3(List<String> events) : super(events: events, name: 'h3');
 }
 
-Widget _wrap(Widget child) =>
-    Directionality(textDirection: TextDirection.ltr, child: child);
+Widget _wrap(Widget child) => Directionality(textDirection: TextDirection.ltr, child: child);
 
 void main() {
   testWidgets('ProviderMulti3 builds once with every provider', (tester) async {
@@ -99,11 +96,7 @@ void main() {
               create2: _C2.new,
               create3: _C3.new,
               builder: (context, provider1, provider2, provider3) {
-                seen.add([
-                  provider1.runtimeType,
-                  provider2.runtimeType,
-                  provider3.runtimeType,
-                ]);
+                seen.add([provider1.runtimeType, provider2.runtimeType, provider3.runtimeType]);
                 return const SizedBox();
               },
             ),
@@ -119,45 +112,38 @@ void main() {
     ]);
   });
 
-  testWidgets(
-    'ProviderMulti3 calls initState and lifeCycle on each notifier, until unmounted',
-    (tester) async {
-      // Arrange
-      addTearDown(
-        () => tester.binding.handleAppLifecycleStateChanged(
-          AppLifecycleState.resumed,
+  testWidgets('ProviderMulti3 calls initState and lifeCycle on each notifier, until unmounted', (tester) async {
+    // Arrange
+    addTearDown(() => tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed));
+    final events = <String>[];
+    await tester.pumpWidget(
+      _wrap(
+        ProviderMulti3(
+          create1: () => _H1(events),
+          create2: () => _H2(events),
+          create3: () => _H3(events),
+          builder: (context, provider1, provider2, provider3) {
+            events.add('build');
+            return const SizedBox();
+          },
         ),
-      );
-      final events = <String>[];
-      await tester.pumpWidget(
-        _wrap(
-          ProviderMulti3(
-            create1: () => _H1(events),
-            create2: () => _H2(events),
-            create3: () => _H3(events),
-            builder: (context, provider1, provider2, provider3) {
-              events.add('build');
-              return const SizedBox();
-            },
-          ),
-        ),
-      );
+      ),
+    );
 
-      // Act
-      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
-      await tester.pumpWidget(const SizedBox());
-      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+    // Act
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    await tester.pumpWidget(const SizedBox());
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
 
-      // Assert
-      expect(events, [
-        'h1 initState',
-        'h2 initState',
-        'h3 initState',
-        'build',
-        'h1 inactive',
-        'h2 inactive',
-        'h3 inactive',
-      ]);
-    },
-  );
+    // Assert
+    expect(events, [
+      'h1 initState',
+      'h2 initState',
+      'h3 initState',
+      'build',
+      'h1 inactive',
+      'h2 inactive',
+      'h3 inactive',
+    ]);
+  });
 }

@@ -100,9 +100,7 @@ enum RoundingMode {
     final remainder = dividend.remainder(divisor);
     if (remainder == BigInt.zero) return towardZero;
     final isNegative = dividend.isNegative;
-    final awayFromZero = isNegative
-        ? towardZero - BigInt.one
-        : towardZero + BigInt.one;
+    final awayFromZero = isNegative ? towardZero - BigInt.one : towardZero + BigInt.one;
     final fromHalf = (remainder.abs() * BigInt.two).compareTo(divisor);
     return switch (this) {
       .down => towardZero,
@@ -111,10 +109,7 @@ enum RoundingMode {
       .floor => isNegative ? awayFromZero : towardZero,
       .halfUp => fromHalf >= 0 ? awayFromZero : towardZero,
       .halfDown => fromHalf > 0 ? awayFromZero : towardZero,
-      .halfEven =>
-        fromHalf > 0 || (fromHalf == 0 && towardZero.isOdd)
-            ? awayFromZero
-            : towardZero,
+      .halfEven => fromHalf > 0 || (fromHalf == 0 && towardZero.isOdd) ? awayFromZero : towardZero,
     };
   }
 }

@@ -60,12 +60,7 @@ final class LocalesFile {
   /// The file of the locales [resolutions] chose a folder for, read from
   /// [folders], [english] standing in for a missing folder, with the plural
   /// rules [plurals] compiles.
-  LocalesFile({
-    required this.resolutions,
-    required this.folders,
-    required this.english,
-    required this.plurals,
-  });
+  LocalesFile({required this.resolutions, required this.folders, required this.english, required this.plurals});
 
   /// The Dart source of the file, before `dart format`.
   String render() {
@@ -77,53 +72,28 @@ final class LocalesFile {
     return (StringBuffer()
           ..write(generatedHeader)
           ..writeln()
-          ..writeln(
-            "import 'package:fiber_app/src/values/format/cldr/by_style.dart';",
-          )
-          ..writeln(
-            "import 'package:fiber_app/src/values/format/cldr/cldr_locale_data.dart';",
-          )
-          ..writeln(
-            "import 'package:fiber_app/src/values/format/cldr/list_pattern.dart';",
-          )
-          ..writeln(
-            "import 'package:fiber_app/src/values/format/cldr/plural_category.dart';",
-          )
-          ..writeln(
-            "import 'package:fiber_app/src/values/format/cldr/plural_forms.dart';",
-          )
-          ..writeln(
-            "import 'package:fiber_app/src/values/format/cldr/plural_operands.dart';",
-          )
-          ..writeln(
-            "import 'package:fiber_app/src/values/format/cldr/relative_time_data.dart';",
-          )
-          ..writeln(
-            "import 'package:fiber_app/src/values/format/cldr/relative_unit.dart';",
-          )
-          ..writeln(
-            "import 'package:fiber_app/src/values/format/cldr/unit_data.dart';",
-          )
+          ..writeln("import 'package:fiber_app/src/values/format/cldr/by_style.dart';")
+          ..writeln("import 'package:fiber_app/src/values/format/cldr/cldr_locale_data.dart';")
+          ..writeln("import 'package:fiber_app/src/values/format/cldr/list_pattern.dart';")
+          ..writeln("import 'package:fiber_app/src/values/format/cldr/plural_category.dart';")
+          ..writeln("import 'package:fiber_app/src/values/format/cldr/plural_forms.dart';")
+          ..writeln("import 'package:fiber_app/src/values/format/cldr/plural_operands.dart';")
+          ..writeln("import 'package:fiber_app/src/values/format/cldr/relative_time_data.dart';")
+          ..writeln("import 'package:fiber_app/src/values/format/cldr/relative_unit.dart';")
+          ..writeln("import 'package:fiber_app/src/values/format/cldr/unit_data.dart';")
           ..writeln()
           ..writeln(
             '/// The CLDR data of each locale intl formats dates in, by its '
             'intl name.',
           )
-          ..write(
-            constants.render(
-              'const Map<String, CldrLocaleData> cldrLocales = {\n$entries};',
-            ),
-          )
+          ..write(constants.render('const Map<String, CldrLocaleData> cldrLocales = {\n$entries};'))
           ..writeln()
           ..write(plurals.render()))
         .toString();
   }
 
   /// The entry of the map for [resolution], without its line break.
-  String _entry({
-    required LocaleResolution resolution,
-    required LocaleDataWriter writer,
-  }) {
+  String _entry({required LocaleResolution resolution, required LocaleDataWriter writer}) {
     final folder = resolution.folder;
     final data = folder == null ? null : folders[folder];
     if (data == null) {

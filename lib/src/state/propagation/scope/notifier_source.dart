@@ -56,11 +56,8 @@ final class CreatedNotifier<P> extends NotifierSource<P> {
   const CreatedNotifier({required this.create, required this.isLazy});
 
   @override
-  DiagnosticsNode toDiagnosticsNode() => FlagProperty(
-    'create',
-    value: true,
-    ifTrue: isLazy ? 'created on first read' : 'created on first build',
-  );
+  DiagnosticsNode toDiagnosticsNode() =>
+      FlagProperty('create', value: true, ifTrue: isLazy ? 'created on first read' : 'created on first build');
 }
 
 /// An existing notifier, never disposed by the scope: its owner does it.

@@ -35,19 +35,13 @@ enum RebuildReason {
   firstBuild(description: 'first build', color: Color(0xFF9E9E9E)),
 
   /// The notifier above was replaced by another instance.
-  notifierChanged(
-    description: 'notifier instance changed',
-    color: Color(0xFFE53935),
-  ),
+  notifierChanged(description: 'notifier instance changed', color: Color(0xFFE53935)),
 
   /// The parent rebuilt it with a new `ProviderBuilder` widget.
   parentRebuilt(description: 'parent rebuilt it', color: Color(0xFF8E24AA)),
 
   /// Notified while hidden (`TickerMode` disabled), evaluated when shown.
-  shownAgain(
-    description: 'shown again after being hidden',
-    color: Color(0xFF1E88E5),
-  ),
+  shownAgain(description: 'shown again after being hidden', color: Color(0xFF1E88E5)),
 
   /// The value returned by `select` changed after a notify.
   selectChanged(description: 'select changed', color: Color(0xFF43A047)),
@@ -56,10 +50,7 @@ enum RebuildReason {
   noSelect(description: 'notified (no select)', color: Color(0xFFFB8C00)),
 
   /// Anything else: an inherited dependency changed, a hot reload...
-  other(
-    description: 'other (dependency changed, hot reload, ...)',
-    color: Color(0xFF6D4C41),
-  );
+  other(description: 'other (dependency changed, hot reload, ...)', color: Color(0xFF6D4C41));
 
   /// The reason in words, as the reports print it.
   final String description;

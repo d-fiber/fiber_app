@@ -59,10 +59,7 @@ String _flutterAbove(String folder) {
 ///
 /// [pathDependencies] gives the app more dependencies, each name with the
 /// folder of its package, such as `fiber_app` and its absolute path.
-Future<String> runFlutterApp(
-  Map<String, String> files, {
-  Map<String, String> pathDependencies = const {},
-}) async {
+Future<String> runFlutterApp(Map<String, String> files, {Map<String, String> pathDependencies = const {}}) async {
   final app = packageWith({
     'pubspec.yaml':
         'name: scenario_app\n'
@@ -78,18 +75,9 @@ Future<String> runFlutterApp(
         '    sdk: flutter\n',
     ...files,
   });
-  final pubGet = await Process.run(flutterTool, [
-    'pub',
-    'get',
-    '--offline',
-  ], workingDirectory: app);
+  final pubGet = await Process.run(flutterTool, ['pub', 'get', '--offline'], workingDirectory: app);
   expect(pubGet.exitCode, 0, reason: '${pubGet.stdout}${pubGet.stderr}');
-  final run = await Process.run(flutterTool, [
-    'test',
-    '--no-pub',
-    '--reporter',
-    'expanded',
-  ], workingDirectory: app);
+  final run = await Process.run(flutterTool, ['test', '--no-pub', '--reporter', 'expanded'], workingDirectory: app);
   final output = '${run.stdout}${run.stderr}';
   expect(run.exitCode, 0, reason: output);
   return output;
@@ -97,7 +85,5 @@ Future<String> runFlutterApp(
 
 /// The lines of a pubspec that declare [dependencies], each name with the
 /// folder of its package.
-String _pathDependencyLines(Map<String, String> dependencies) => [
-  for (final name in dependencies.keys)
-    '  $name:\n    path: ${dependencies[name]}\n',
-].join();
+String _pathDependencyLines(Map<String, String> dependencies) =>
+    [for (final name in dependencies.keys) '  $name:\n    path: ${dependencies[name]}\n'].join();

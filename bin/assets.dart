@@ -36,5 +36,4 @@ import 'package:fiber_app/src/tooling/assets/command/generate_assets_command.dar
 /// dart run fiber_app:assets
 /// dart run fiber_app:assets --root assets --output lib/gen/assets.g.dart
 /// ```
-Future<void> main(List<String> arguments) =>
-    const GenerateAssetsCommand().run(arguments);
+Future<void> main(List<String> arguments) => const GenerateAssetsCommand().run(arguments);

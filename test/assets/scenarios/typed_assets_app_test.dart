@@ -162,8 +162,7 @@ void main() {
         'assets/data/shop.json': '{"name": "Tea house"}',
         'assets/data/broken_shop.json': '{"name": 7}',
         'assets/data/broken_shops.json': '[{"name": "Tea"}, {"name": 7}]',
-        'assets/images/logo.svg':
-            '<svg xmlns="http://www.w3.org/2000/svg" width="4" height="4"/>',
+        'assets/images/logo.svg': '<svg xmlns="http://www.w3.org/2000/svg" width="4" height="4"/>',
         'assets/data/products.json': '[{"id": 1}, {"id": 2}]',
         'assets/data/prices.csv': 'name;price\ntea;"3,50"\n',
         'assets/data/codes.tsv': 'a,b\tc\n',
@@ -172,41 +171,20 @@ void main() {
         'test/assets_test.dart': _appTest,
       })
       ..writeBytes(file: 'assets/images/logo.png', bytes: onePixelPng)
-      ..writeBytes(
-        file: 'assets/fonts/Poppins-Bold.ttf',
-        bytes: fixtureBytes('fonts/Poppins-Bold.ttf'),
-      )
-      ..writeBytes(
-        file: 'assets/animations/dot.json',
-        bytes: fixtureBytes('lottie/dot.json'),
-      )
+      ..writeBytes(file: 'assets/fonts/Poppins-Bold.ttf', bytes: fixtureBytes('fonts/Poppins-Bold.ttf'))
+      ..writeBytes(file: 'assets/animations/dot.json', bytes: fixtureBytes('lottie/dot.json'))
       ..writeBytes(file: 'assets/sounds/ding.mp3', bytes: [1, 2, 3]);
-    final pubGet = await Process.run(flutterTool, [
-      'pub',
-      'get',
-      '--offline',
-    ], workingDirectory: app.path);
+    final pubGet = await Process.run(flutterTool, ['pub', 'get', '--offline'], workingDirectory: app.path);
 
     // Act
-    final generate = await Process.run(dartTool, [
-      'run',
-      'fiber_app:assets',
-    ], workingDirectory: app.path);
-    final analysis = await Process.run(flutterTool, [
-      'analyze',
-      '--no-fatal-infos',
-    ], workingDirectory: app.path);
-    final tests = await Process.run(flutterTool, [
-      'test',
-    ], workingDirectory: app.path);
+    final generate = await Process.run(dartTool, ['run', 'fiber_app:assets'], workingDirectory: app.path);
+    final analysis = await Process.run(flutterTool, ['analyze', '--no-fatal-infos'], workingDirectory: app.path);
+    final tests = await Process.run(flutterTool, ['test'], workingDirectory: app.path);
 
     // Assert
     expect(pubGet.exitCode, 0, reason: '${pubGet.stderr}');
     expect(generate.exitCode, 0, reason: '${generate.stderr}');
-    expect(
-      app.read('lib/gen/assets.g.dart'),
-      contains("import 'package:fiber_app/fiber_app.dart';"),
-    );
+    expect(app.read('lib/gen/assets.g.dart'), contains("import 'package:fiber_app/fiber_app.dart';"));
     expect(analysis.exitCode, 0, reason: '${analysis.stdout}');
     expect(tests.exitCode, 0, reason: '${tests.stdout}${tests.stderr}');
   });

@@ -86,32 +86,26 @@ void main() {
     expect(app.read('pubspec.yaml'), pubspec);
   });
 
-  test(
-    'unused after clean lists nothing, and clean again has nothing to do',
-    () async {
-      // Arrange
-      final app = _mixedApp();
-      await app.assets();
-      final first = await app.clean(arguments: ['--yes']);
+  test('unused after clean lists nothing, and clean again has nothing to do', () async {
+    // Arrange
+    final app = _mixedApp();
+    await app.assets();
+    final first = await app.clean(arguments: ['--yes']);
 
-      // Act
-      final unused = await app.unused(['--fail']);
-      final second = await app.clean(arguments: ['--yes']);
+    // Act
+    final unused = await app.unused(['--fail']);
+    final second = await app.clean(arguments: ['--yes']);
 
-      // Assert
-      expect(
-        first.out,
-        contains('Assets.images.logo.png becomes Assets.images.logo'),
-      );
-      expect(unused.exit, CommandExit.success);
-      expect(unused.out, 'Every asset is used.\n');
-      expect(second.out, 'Every asset is used: nothing to clean.\n');
-      expect(app.filesUnder('assets'), [
-        'assets/data/menu.json',
-        'assets/images/2.0x/logo.png',
-        'assets/images/icons/café.png',
-        'assets/images/logo.png',
-      ]);
-    },
-  );
+    // Assert
+    expect(first.out, contains('Assets.images.logo.png becomes Assets.images.logo'));
+    expect(unused.exit, CommandExit.success);
+    expect(unused.out, 'Every asset is used.\n');
+    expect(second.out, 'Every asset is used: nothing to clean.\n');
+    expect(app.filesUnder('assets'), [
+      'assets/data/menu.json',
+      'assets/images/2.0x/logo.png',
+      'assets/images/icons/café.png',
+      'assets/images/logo.png',
+    ]);
+  });
 }

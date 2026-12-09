@@ -37,10 +37,7 @@ enum ConnectionStatus {
 
   /// An app is connected, but its `provider` service extensions do not
   /// answer: a release build, or no `ProviderBuilder` built yet.
-  notAnswering(
-    label: 'Connected (provider not answering)',
-    color: Colors.orange,
-  ),
+  notAnswering(label: 'Connected (provider not answering)', color: Colors.orange),
 
   /// An app is connected and answers.
   connected(label: 'Connected', color: Colors.green);

@@ -49,10 +49,7 @@ final class ExplainRebuildsEvaluator {
 
   /// The value of `ProviderDebug.explainRebuilds` in the app of [service],
   /// written first when [newValue] is not `null`, or `null` on any failure.
-  Future<bool?> evaluate({
-    required VmService service,
-    required bool? newValue,
-  }) async {
+  Future<bool?> evaluate({required VmService service, required bool? newValue}) async {
     try {
       final isAlive = _isAlive ??= Disposable();
       final library = _debugLibrary ??= EvalOnDartLibrary(
@@ -63,11 +60,7 @@ final class ExplainRebuildsEvaluator {
       final expression = newValue == null
           ? 'ProviderDebug.explainRebuilds'
           : 'ProviderDebug.explainRebuilds = $newValue';
-      final result = await library.eval(
-        expression,
-        isAlive: isAlive,
-        shouldLogError: false,
-      );
+      final result = await library.eval(expression, isAlive: isAlive, shouldLogError: false);
       return switch (result?.valueAsString) {
         'true' => true,
         'false' => false,

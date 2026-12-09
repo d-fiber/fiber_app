@@ -35,8 +35,7 @@ import 'package:flutter/foundation.dart';
 /// A route with the Cupertino slide and its back swipe, unless the screen
 /// turns it off (`gesturePop: false`).
 @internal
-base class CupertinoEntryRoute extends PageRoute<Object?>
-    with EntryRoute, CupertinoRouteTransitionMixin<Object?> {
+base class CupertinoEntryRoute extends PageRoute<Object?> with EntryRoute, CupertinoRouteTransitionMixin<Object?> {
   /// The route that slides [page] in.
   CupertinoEntryRoute(EntryRoutePage page) : super(settings: page);
 

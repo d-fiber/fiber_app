@@ -46,21 +46,13 @@ enum PressureUnit implements ScaledUnit {
   pascal(factor: 1, symbol: 'Pa', names: ['pascal', 'pascals']),
 
   /// A hectopascal, 100 pascals, the unit of weather maps.
-  hectopascal(
-    factor: 100,
-    symbol: 'hPa',
-    names: ['hectopascal', 'hectopascals'],
-  ),
+  hectopascal(factor: 100, symbol: 'hPa', names: ['hectopascal', 'hectopascals']),
 
   /// A kilopascal, 1000 pascals.
   kilopascal(factor: 1000, symbol: 'kPa', names: ['kilopascal', 'kilopascals']),
 
   /// A megapascal, a million pascals.
-  megapascal(
-    factor: 1000000,
-    symbol: 'MPa',
-    names: ['megapascal', 'megapascals'],
-  ),
+  megapascal(factor: 1000000, symbol: 'MPa', names: ['megapascal', 'megapascals']),
 
   /// A millibar, 100 pascals.
   millibar(factor: 100, symbol: 'mbar', names: ['millibar', 'millibars']),
@@ -69,11 +61,7 @@ enum PressureUnit implements ScaledUnit {
   bar(factor: 100000, symbol: 'bar', names: ['bars']),
 
   /// A standard atmosphere, exactly 101325 pascals.
-  atmosphere(
-    factor: 101325,
-    symbol: 'atm',
-    names: ['atmosphere', 'atmospheres'],
-  ),
+  atmosphere(factor: 101325, symbol: 'atm', names: ['atmosphere', 'atmospheres']),
 
   /// A conventional millimeter of mercury, exactly 133.322387415 pascals.
   millimeterOfMercury(
@@ -83,11 +71,7 @@ enum PressureUnit implements ScaledUnit {
   ),
 
   /// A conventional inch of mercury, about 3386.39 pascals.
-  inchOfMercury(
-    factor: 13595.1 * 9.80665 * 0.0254,
-    symbol: 'inHg',
-    names: ['inch of mercury', 'inches of mercury'],
-  ),
+  inchOfMercury(factor: 13595.1 * 9.80665 * 0.0254, symbol: 'inHg', names: ['inch of mercury', 'inches of mercury']),
 
   /// A pound-force per square inch, about 6894.76 pascals.
   poundPerSquareInch(
@@ -104,9 +88,5 @@ enum PressureUnit implements ScaledUnit {
   final List<String> names;
 
   /// A unit of [factor] pascals, written [symbol] and read by [names].
-  const PressureUnit({
-    required this.factor,
-    required this.symbol,
-    required this.names,
-  });
+  const PressureUnit({required this.factor, required this.symbol, required this.names});
 }

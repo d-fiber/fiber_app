@@ -78,8 +78,7 @@ final class MalformedMeasureError extends MeasureError {
   MalformedMeasureError(this.text);
 
   @override
-  String get message =>
-      "'$text' is not a number followed by a unit, such as '12.5 km'.";
+  String get message => "'$text' is not a number followed by a unit, such as '12.5 km'.";
 }
 
 /// A text names a unit its quantity does not know, such as `12 parsecs`
@@ -158,8 +157,7 @@ final class BelowAbsoluteZeroError extends MeasureError {
   BelowAbsoluteZeroError(this.kelvin);
 
   @override
-  String get message =>
-      '$kelvin K is below absolute zero: a temperature is at least 0 K.';
+  String get message => '$kelvin K is below absolute zero: a temperature is at least 0 K.';
 }
 
 /// A data size has more bytes than a 64-bit integer counts, about 8

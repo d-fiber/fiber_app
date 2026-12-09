@@ -40,8 +40,7 @@ library;
 /// lenientInt(3.0); // 3
 /// lenientInt('3', fallback: 1); // 1
 /// ```
-int lenientInt({required Object? value, int fallback = 0}) =>
-    value is num ? value.toInt() : fallback;
+int lenientInt({required Object? value, int fallback = 0}) => value is num ? value.toInt() : fallback;
 
 /// The integer in [value], or `null` when it is not a number.
 int? lenientIntOrNull(Object? value) => value is num ? value.toInt() : null;
@@ -53,12 +52,10 @@ double lenientDouble(Object? value) => value is num ? value.toDouble() : 0;
 String? lenientString(Object? value) => value is String ? value : null;
 
 /// The list in [value], or an empty list when it is not a list.
-List<Object?> lenientList(Object? value) =>
-    value is List ? value.cast<Object?>() : const [];
+List<Object?> lenientList(Object? value) => value is List ? value.cast<Object?>() : const [];
 
 /// Each element of the list in [value] written as a string.
-List<String> lenientStrings(Object? value) =>
-    lenientList(value).map((element) => '$element').toList();
+List<String> lenientStrings(Object? value) => lenientList(value).map((element) => '$element').toList();
 
 /// The JSON objects of the list in [value]; elements of another type are
 /// skipped.

@@ -61,14 +61,8 @@ void main() {
   test('two paths that differ by the names of their parameters share a '
       'shape', () {
     // Arrange
-    final first = ViewPath([
-      const FixedSegment('a'),
-      ParameterSegment(_pathParameter('x')),
-    ]);
-    final second = ViewPath([
-      const FixedSegment('a'),
-      ParameterSegment(_pathParameter('y')),
-    ]);
+    final first = ViewPath([const FixedSegment('a'), ParameterSegment(_pathParameter('x'))]);
+    final second = ViewPath([const FixedSegment('a'), ParameterSegment(_pathParameter('y'))]);
 
     // Act
     final shapes = [first.shape, second.shape];

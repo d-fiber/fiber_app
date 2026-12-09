@@ -40,8 +40,7 @@ import 'package:fiber_app/src/state/debug/stats/notifier_stats.dart';
 import 'package:fiber_app/src/state/debug/stats/provider_stats.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
-export 'package:fiber_app/src/state/debug/service/debug_protocol.dart'
-    show debugProviderPostEvent;
+export 'package:fiber_app/src/state/debug/service/debug_protocol.dart' show debugProviderPostEvent;
 export 'package:fiber_app/src/state/debug/service/service_extensions.dart'
     show debugExplainRebuildsExtension, debugRebuildOverlayExtension;
 
@@ -108,8 +107,7 @@ abstract final class ProviderDebug {
   /// It takes an optional `enabled` parameter, `'true'` or `'false'`, and
   /// returns `{"enabled": bool, "tracking": bool}`. Enabling it also enables
   /// the tracking (see [enable]): without it, no notify is judged.
-  static const warnOnUselessNotifyExtension =
-      providerWarnOnUselessNotifyExtension;
+  static const warnOnUselessNotifyExtension = providerWarnOnUselessNotifyExtension;
 
   /// The event DevTools receives for each useless notify.
   static const uselessNotifyEvent = providerUselessNotifyEvent;
@@ -133,8 +131,7 @@ abstract final class ProviderDebug {
   /// `false` by default.
   static bool get warnOnUselessNotify => debugWarnOnUselessNotify;
 
-  static set warnOnUselessNotify(bool value) =>
-      debugWarnOnUselessNotify = value;
+  static set warnOnUselessNotify(bool value) => debugWarnOnUselessNotify = value;
 
   /// Whether each rebuild of a `ProviderBuilder` is explained with
   /// `debugPrint`, to answer "why did this rebuild?":
@@ -190,8 +187,7 @@ abstract final class ProviderDebug {
 
   /// Notifies when [showRebuildOverlay] changes, from DevTools for example,
   /// for a debug switch in the app.
-  static ValueListenable<bool> get showRebuildOverlayListenable =>
-      debugShowRebuildOverlay;
+  static ValueListenable<bool> get showRebuildOverlayListenable => debugShowRebuildOverlay;
 
   /// The badges of the rebuild overlay: one per mounted `ProviderBuilder`,
   /// `ProviderOpacity` and `ProviderPaint` known to the tracking, with its
@@ -228,10 +224,7 @@ abstract final class ProviderDebug {
   static void enable({bool? warnOnUselessNotify, bool? explainRebuilds}) {
     if (!kDebugMode) return;
     debugEnsureProviderServiceExtensions();
-    debugEnableTracking(
-      warnOnUselessNotify: warnOnUselessNotify,
-      explainRebuilds: explainRebuilds,
-    );
+    debugEnableTracking(warnOnUselessNotify: warnOnUselessNotify, explainRebuilds: explainRebuilds);
   }
 
   /// Stops tracking and hides the rebuild overlay.

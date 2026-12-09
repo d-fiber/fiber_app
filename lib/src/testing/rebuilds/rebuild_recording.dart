@@ -27,8 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/state/debug/explain/rebuild_explanation.dart'
-    show RebuildExplanation;
+import 'package:fiber_app/src/state/debug/explain/rebuild_explanation.dart' show RebuildExplanation;
 import 'package:fiber_app/src/testing/budget/budget_meter.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -59,10 +58,7 @@ Future<BudgetMeter> recordRebuilds({
 ///
 /// One `pump()` would miss a builder that rebuilds in the next frame.
 @internal
-Future<void> pumpUntilIdle({
-  required WidgetTester tester,
-  required int maxFrames,
-}) async {
+Future<void> pumpUntilIdle({required WidgetTester tester, required int maxFrames}) async {
   for (var i = 0; i < maxFrames; i++) {
     await tester.pump();
     if (!tester.binding.hasScheduledFrame) return;

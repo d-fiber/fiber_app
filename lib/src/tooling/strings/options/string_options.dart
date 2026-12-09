@@ -75,10 +75,7 @@ final class StringOptions {
   ///   accepted: StringOption.values,
   /// ).cleanMode; // CleanMode.confirmed
   /// ```
-  factory StringOptions.parse({
-    required List<String> arguments,
-    required List<StringOption> accepted,
-  }) {
+  factory StringOptions.parse({required List<String> arguments, required List<StringOption> accepted}) {
     String? csv;
     final flags = <StringOption>{};
     final values = <StringOption, String>{};
@@ -118,10 +115,7 @@ final class StringOptions {
   }
 
   /// The option [argument] names, when it is one of [accepted].
-  static StringOption _optionOf({
-    required String argument,
-    required List<StringOption> accepted,
-  }) {
+  static StringOption _optionOf({required String argument, required List<StringOption> accepted}) {
     for (final option in accepted) {
       if (option.flag == argument) return option;
     }

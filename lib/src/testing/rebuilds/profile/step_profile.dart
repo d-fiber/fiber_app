@@ -59,10 +59,7 @@ final class StepProfile {
   });
 
   /// The profile of the step [name] from the builds counted by [recording].
-  factory StepProfile.fromRecording({
-    required String name,
-    required BudgetMeter recording,
-  }) {
+  factory StepProfile.fromRecording({required String name, required BudgetMeter recording}) {
     return StepProfile(
       name: name,
       builders: recording.builders,
@@ -108,13 +105,10 @@ final class StepProfile {
     'step': name,
     'builders': builders,
     'builds': builds,
-    'rebuilds': {
-      for (final key in rebuilds.keys.toList()..sort()) key: rebuilds[key],
-    },
+    'rebuilds': {for (final key in rebuilds.keys.toList()..sort()) key: rebuilds[key]},
   };
 }
 
 /// [word] followed by an `s` unless [count] is 1, e.g. `builds` for 0.
 @internal
-String plural({required String word, required int count}) =>
-    count == 1 ? word : '${word}s';
+String plural({required String word, required int count}) => count == 1 ? word : '${word}s';

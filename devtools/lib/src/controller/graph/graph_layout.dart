@@ -52,11 +52,7 @@ final class GraphLayout {
   final Size size;
 
   /// A graph of [nodes] and [edges] that fits in [size].
-  const GraphLayout({
-    required this.nodes,
-    required this.edges,
-    required this.size,
-  });
+  const GraphLayout({required this.nodes, required this.edges, required this.size});
 
   /// The node whose [GraphNode.key] is [key], or `null` when there is none.
   GraphNode? node(GraphNodeKey key) {
@@ -87,8 +83,7 @@ GraphLayout computeGraphLayout({
     for (final consumer in stats.consumers)
       if (includeDisposed || consumer.isMounted) consumer,
   ];
-  final notifiers = [...stats.notifiers]
-    ..sort((a, b) => a.id.value.compareTo(b.id.value));
+  final notifiers = [...stats.notifiers]..sort((a, b) => a.id.value.compareTo(b.id.value));
   return _TwoColumnLayout(
     metrics: metrics,
     maxBuilds: consumers.fold(1, (max, c) => math.max(max, c.builds)),
@@ -110,24 +105,17 @@ final class _TwoColumnLayout {
 
   /// A layout sized by [metrics], whose edges are weighted against
   /// [maxBuilds].
-  _TwoColumnLayout({required this.metrics, required this.maxBuilds})
-    : _y = metrics.padding;
+  _TwoColumnLayout({required this.metrics, required this.maxBuilds}) : _y = metrics.padding;
 
   /// Places each of [notifiers] with its builders among [consumers], then
   /// the builders whose notifier is not in [notifiers].
-  GraphLayout place({
-    required List<NotifierInfo> notifiers,
-    required List<ConsumerInfo> consumers,
-  }) {
+  GraphLayout place({required List<NotifierInfo> notifiers, required List<ConsumerInfo> consumers}) {
     final listenersByNotifier = <NotifierId?, List<ConsumerInfo>>{};
     for (final consumer in consumers) {
       (listenersByNotifier[consumer.notifierId] ??= []).add(consumer);
     }
     for (final notifier in notifiers) {
-      _placeNotifier(
-        notifier: notifier,
-        listeners: listenersByNotifier[notifier.id] ?? const [],
-      );
+      _placeNotifier(notifier: notifier, listeners: listenersByNotifier[notifier.id] ?? const []);
     }
     final notifierIds = {for (final notifier in notifiers) notifier.id};
     for (final consumer in consumers) {
@@ -138,48 +126,29 @@ final class _TwoColumnLayout {
     return GraphLayout(
       nodes: _nodes,
       edges: _edges,
-      size: Size(
-        metrics.builderX + metrics.nodeWidth + metrics.padding,
-        _y + metrics.padding,
-      ),
+      size: Size(metrics.builderX + metrics.nodeWidth + metrics.padding, _y + metrics.padding),
     );
   }
 
   /// Places [notifier] centered on its [listeners], placed below the
   /// previous group, and links them.
-  void _placeNotifier({
-    required NotifierInfo notifier,
-    required List<ConsumerInfo> listeners,
-  }) {
+  void _placeNotifier({required NotifierInfo notifier, required List<ConsumerInfo> listeners}) {
     final GraphMetrics(:nodeHeight, :nodeWidth, :gap, :padding) = metrics;
     final top = _y;
-    final builders = [
-      for (final consumer in listeners) _placeBuilder(consumer),
-    ];
+    final builders = [for (final consumer in listeners) _placeBuilder(consumer)];
     if (builders.isEmpty) {
       _y += nodeHeight + gap;
     }
     final bottom = builders.isEmpty ? top + nodeHeight : _y - gap;
     final notifierNode = NotifierNode(
       notifier: notifier,
-      rect: Rect.fromLTWH(
-        padding,
-        (top + bottom) / 2 - nodeHeight / 2,
-        nodeWidth,
-        nodeHeight,
-      ),
+      rect: Rect.fromLTWH(padding, (top + bottom) / 2 - nodeHeight / 2, nodeWidth, nodeHeight),
     );
     _nodes
       ..add(notifierNode)
       ..addAll(builders);
     for (final builder in builders) {
-      _edges.add(
-        GraphEdge(
-          from: notifierNode,
-          to: builder,
-          weight: builder.consumer.builds / maxBuilds,
-        ),
-      );
+      _edges.add(GraphEdge(from: notifierNode, to: builder, weight: builder.consumer.builds / maxBuilds));
     }
     _y += gap;
   }
@@ -188,12 +157,7 @@ final class _TwoColumnLayout {
   BuilderNode _placeBuilder(ConsumerInfo consumer) {
     final node = BuilderNode(
       consumer: consumer,
-      rect: Rect.fromLTWH(
-        metrics.builderX,
-        _y,
-        metrics.nodeWidth,
-        metrics.nodeHeight,
-      ),
+      rect: Rect.fromLTWH(metrics.builderX, _y, metrics.nodeWidth, metrics.nodeHeight),
     );
     _y += metrics.nodeHeight + metrics.gap;
     return node;

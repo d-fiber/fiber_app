@@ -48,21 +48,11 @@ String appWith(Map<String, String> files) {
 /// Runs the script [script] of `bin/` with [arguments] in the folder [app],
 /// as `dart run fiber_app:<script>` would from that app, and waits for it
 /// to end.
-Future<ProcessResult> runBin({
-  required String script,
-  required List<String> arguments,
-  required String app,
-}) => Process.run(_dart, [
-  '--packages=${File('.dart_tool/package_config.json').absolute.path}',
-  File('bin/$script.dart').absolute.path,
-  ...arguments,
-], workingDirectory: app);
+Future<ProcessResult> runBin({required String script, required List<String> arguments, required String app}) =>
+    Process.run(_dart, [
+      '--packages=${File('.dart_tool/package_config.json').absolute.path}',
+      File('bin/$script.dart').absolute.path,
+      ...arguments,
+    ], workingDirectory: app);
 
-String get _dart => p.join(
-  Platform.environment['FLUTTER_ROOT']!,
-  'bin',
-  'cache',
-  'dart-sdk',
-  'bin',
-  'dart',
-);
+String get _dart => p.join(Platform.environment['FLUTTER_ROOT']!, 'bin', 'cache', 'dart-sdk', 'bin', 'dart');

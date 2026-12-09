@@ -46,12 +46,7 @@ final class ExampleApp extends StatelessWidget {
 
   final GenAssetCsv cities;
 
-  const ExampleApp({
-    required this.message,
-    required this.products,
-    required this.cities,
-    super.key,
-  });
+  const ExampleApp({required this.message, required this.products, required this.cities, super.key});
 
   @override
   Widget build(BuildContext context) => MaterialApp(

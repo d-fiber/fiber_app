@@ -37,9 +37,8 @@ import 'package:flutter/widgets.dart';
 @internal
 String? debugCreationLocation(Widget widget) {
   try {
-    final properties = InspectorSerializationDelegate(
-      service: WidgetInspectorService.instance,
-    ).additionalNodeProperties(widget.toDiagnosticsNode());
+    final properties = InspectorSerializationDelegate(service: WidgetInspectorService.instance)
+        .additionalNodeProperties(widget.toDiagnosticsNode());
     final location = properties['creationLocation'];
     if (location is Map) {
       final file = location['file'].toString();

@@ -51,9 +51,7 @@ List<T> _heard<T>(Observable<T> observable) {
 }
 
 /// The locations of [states], `null` for no screen.
-List<String?> _locations(List<RouteState?> states) => [
-  for (final state in states) state?.location,
-];
+List<String?> _locations(List<RouteState?> states) => [for (final state in states) state?.location];
 
 /// A router shown in an app, which the test disposes of itself.
 Future<AppRouter> _pumpOwnRouter(WidgetTester tester) async {
@@ -64,25 +62,21 @@ Future<AppRouter> _pumpOwnRouter(WidgetTester tester) async {
 
 /// Sends the platform message of a browser back or forward to [location],
 /// whose saved stack is [locations].
-Future<void> _restore({
-  required WidgetTester tester,
-  required String location,
-  required List<String> locations,
-}) => tester.binding.defaultBinaryMessenger.handlePlatformMessage(
-  SystemChannels.navigation.name,
-  SystemChannels.navigation.codec.encodeMethodCall(
-    MethodCall('pushRouteInformation', {
-      'location': location,
-      'state': {'locations': locations},
-    }),
-  ),
-  (_) {},
-);
+Future<void> _restore({required WidgetTester tester, required String location, required List<String> locations}) =>
+    tester.binding.defaultBinaryMessenger.handlePlatformMessage(
+      SystemChannels.navigation.name,
+      SystemChannels.navigation.codec.encodeMethodCall(
+        MethodCall('pushRouteInformation', {
+          'location': location,
+          'state': {'locations': locations},
+        }),
+      ),
+      (_) {},
+    );
 
 /// Lets the end of the streams reach their listeners, which happens on
 /// the real event loop rather than on the clock of the test.
-Future<void> _letStreamsEnd(WidgetTester tester) =>
-    tester.runAsync(() => Future<void>.delayed(Duration.zero));
+Future<void> _letStreamsEnd(WidgetTester tester) => tester.runAsync(() => Future<void>.delayed(Duration.zero));
 
 void main() {
   group('current', () {
@@ -149,15 +143,11 @@ void main() {
       expect(_locations(heard), ['/a']);
     });
 
-    testWidgets('hears the target of a redirect, never the location asked', (
-      tester,
-    ) async {
+    testWidgets('hears the target of a redirect, never the location asked', (tester) async {
       // Arrange
       final router = await pumpRouter(
         tester: tester,
-        router: sampleRouter(
-          redirect: (state) => state.uri.path == '/a' ? '/b' : null,
-        ),
+        router: sampleRouter(redirect: (state) => state.uri.path == '/a' ? '/b' : null),
       );
       final heard = _heard(router.current);
 
@@ -229,11 +219,7 @@ void main() {
       final heard = _heard(router.current);
 
       // Act
-      await _restore(
-        tester: tester,
-        location: '/a',
-        locations: ['/home', '/a'],
-      );
+      await _restore(tester: tester, location: '/a', locations: ['/home', '/a']);
       await tester.pumpAndSettle();
 
       // Assert
@@ -301,9 +287,7 @@ void main() {
       expect([for (final screens in heard) screens.length], [1, 2]);
     });
 
-    testWidgets('hears a reset once, without the stacks in between', (
-      tester,
-    ) async {
+    testWidgets('hears a reset once, without the stacks in between', (tester) async {
       // Arrange
       final router = await pumpRouter(tester: tester, router: sampleRouter());
       final heard = _heard(router.stack);
@@ -379,9 +363,7 @@ void main() {
       expect(router.canPop.value, isFalse);
     });
 
-    testWidgets('follow the screens opened and closed, once per change', (
-      tester,
-    ) async {
+    testWidgets('follow the screens opened and closed, once per change', (tester) async {
       // Arrange
       final router = await pumpRouter(tester: tester, router: sampleRouter());
       final depth = _heard(router.depth);
@@ -402,21 +384,14 @@ void main() {
       expect(canPop, [false, true, false]);
     });
 
-    testWidgets('canPop follows a dialog above the first screen', (
-      tester,
-    ) async {
+    testWidgets('canPop follows a dialog above the first screen', (tester) async {
       // Arrange
       final router = await pumpRouter(tester: tester, router: sampleRouter());
       final canPop = _heard(router.canPop);
       final isRoot = _heard(router.isRoot);
 
       // Act
-      unawaited(
-        showDialog<void>(
-          context: tester.element(find.text('home')),
-          builder: (_) => const Text('dialog'),
-        ),
-      );
+      unawaited(showDialog<void>(context: tester.element(find.text('home')), builder: (_) => const Text('dialog')));
       await tester.pumpAndSettle();
       router.pop();
       await tester.pumpAndSettle();
@@ -428,9 +403,7 @@ void main() {
   });
 
   group('isOn, contains and isIn', () {
-    testWidgets('give the same observable for the same type or folder', (
-      tester,
-    ) async {
+    testWidgets('give the same observable for the same type or folder', (tester) async {
       // Arrange
       final router = await pumpRouter(tester: tester, router: sampleRouter());
 
@@ -439,14 +412,8 @@ void main() {
 
       // Assert
       expect(router.isOn<HomeScreen>(), same(isOn));
-      expect(
-        router.contains<HomeScreen>(),
-        same(router.contains<HomeScreen>()),
-      );
-      expect(
-        router.isIn(const _ItemFolder()),
-        same(router.isIn(const _ItemFolder())),
-      );
+      expect(router.contains<HomeScreen>(), same(router.contains<HomeScreen>()));
+      expect(router.isIn(const _ItemFolder()), same(router.isIn(const _ItemFolder())));
       expect(router.isOn<ItemScreen>(), isNot(same(isOn)));
     });
 
@@ -570,9 +537,7 @@ void main() {
     });
   });
 
-  testWidgets('many listeners that cancel let go of the router', (
-    tester,
-  ) async {
+  testWidgets('many listeners that cancel let go of the router', (tester) async {
     // Arrange
     final router = await pumpRouter(tester: tester, router: sampleRouter());
 

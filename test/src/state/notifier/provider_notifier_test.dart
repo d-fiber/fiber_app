@@ -56,17 +56,15 @@ final class _Follower extends ProviderNotifier<_CountState> {
 
   _Follower() : super(_CountState());
 
-  VoidCallback follow({
-    required _Counter source,
-    required void Function(int value) onChange,
-  }) => listenTo<_Counter, int>(
-    source: source,
-    select: (counter) => counter.state.value,
-    onChange: (value) {
-      seen.add(value);
-      onChange(value);
-    },
-  );
+  VoidCallback follow({required _Counter source, required void Function(int value) onChange}) =>
+      listenTo<_Counter, int>(
+        source: source,
+        select: (counter) => counter.state.value,
+        onChange: (value) {
+          seen.add(value);
+          onChange(value);
+        },
+      );
 }
 
 @LogMessages(tag: 'cart')
@@ -88,14 +86,11 @@ final class _CartLogsWriter extends LogGroupWriter implements _CartLogs {
   const _CartLogsWriter() : super('cart');
 
   @override
-  void changed({required String action}) => super.writeInfo(
-    message: 'Cart $action.',
-    data: <String, Object?>{'action': action},
-  );
+  void changed({required String action}) =>
+      super.writeInfo(message: 'Cart $action.', data: <String, Object?>{'action': action});
 
   @override
-  void refused({Object? error}) =>
-      super.writeWarning(message: 'Cart refused.', error: error);
+  void refused({Object? error}) => super.writeWarning(message: 'Cart refused.', error: error);
 }
 
 final class _Cart extends ProviderNotifier<_CountState> {
@@ -142,10 +137,7 @@ void main() {
       // Arrange
       final reported = _captureReportedErrors();
       var disposals = 0;
-      final removeLifecycleListener = debugAddNotifierLifecycleListener((
-        _,
-        created,
-      ) {
+      final removeLifecycleListener = debugAddNotifierLifecycleListener((_, created) {
         if (!created) disposals++;
       });
       addTearDown(removeLifecycleListener);
@@ -168,11 +160,7 @@ void main() {
 
       // Assert
       expect(counter.disposed, isTrue);
-      expect(
-        disposals,
-        1,
-        reason: 'the leak checks see the dispose that succeeded',
-      );
+      expect(disposals, 1, reason: 'the leak checks see the dispose that succeeded');
     });
 
     test(
@@ -195,51 +183,45 @@ void main() {
           'decide.',
     );
 
-    test(
-      'a listenTo of a disposed notifier no longer receives the changes',
-      () {
-        // Arrange
-        final source = _Counter();
-        final follower = _Follower();
-        follower.follow(source: source, onChange: (_) {});
-        follower.dispose();
+    test('a listenTo of a disposed notifier no longer receives the changes', () {
+      // Arrange
+      final source = _Counter();
+      final follower = _Follower();
+      follower.follow(source: source, onChange: (_) {});
+      follower.dispose();
 
-        // Act
-        source.increment();
+      // Act
+      source.increment();
 
-        // Assert
-        expect(follower.seen, isEmpty);
-        expect(source.debugHasListeners, isFalse);
-      },
-    );
+      // Assert
+      expect(follower.seen, isEmpty);
+      expect(source.debugHasListeners, isFalse);
+    });
   });
 
   group('listenTo, twisted cases', () {
-    test(
-      'an onChange that throws is reported, the next change still arrives',
-      () {
-        // Arrange
-        final reported = _captureReportedErrors();
-        final source = _Counter();
-        final follower = _Follower();
-        follower.follow(
-          source: source,
-          onChange: (value) {
-            if (value == 1) throw StateError('first change failed');
-          },
-        );
+    test('an onChange that throws is reported, the next change still arrives', () {
+      // Arrange
+      final reported = _captureReportedErrors();
+      final source = _Counter();
+      final follower = _Follower();
+      follower.follow(
+        source: source,
+        onChange: (value) {
+          if (value == 1) throw StateError('first change failed');
+        },
+      );
 
-        // Act
-        source
-          ..increment()
-          ..increment();
+      // Act
+      source
+        ..increment()
+        ..increment();
 
-        // Assert
-        expect(reported.single.toString(), contains('first change failed'));
-        expect(follower.seen, [1, 2]);
-        follower.dispose();
-      },
-    );
+      // Assert
+      expect(reported.single.toString(), contains('first change failed'));
+      expect(follower.seen, [1, 2]);
+      follower.dispose();
+    });
 
     test('the owner disposed inside onChange receives nothing more', () {
       // Arrange
@@ -265,31 +247,28 @@ void main() {
       expect(source.debugHasListeners, isFalse);
     });
 
-    test(
-      'the listener removed inside its own onChange receives nothing more',
-      () {
-        // Arrange
-        final source = _Counter();
-        final follower = _Follower();
-        late VoidCallback remove;
-        remove = follower.follow(
-          source: source,
-          onChange: (_) {
-            remove();
-            source.increment();
-          },
-        );
+    test('the listener removed inside its own onChange receives nothing more', () {
+      // Arrange
+      final source = _Counter();
+      final follower = _Follower();
+      late VoidCallback remove;
+      remove = follower.follow(
+        source: source,
+        onChange: (_) {
+          remove();
+          source.increment();
+        },
+      );
 
-        // Act
-        source.increment();
+      // Act
+      source.increment();
 
-        // Assert
-        expect(follower.seen, [1]);
-        expect(source.debugHasListeners, isFalse);
-        expect(debugLiveSubscriptions(follower).isEmpty, isTrue);
-        follower.dispose();
-      },
-    );
+      // Assert
+      expect(follower.seen, [1]);
+      expect(source.debugHasListeners, isFalse);
+      expect(debugLiveSubscriptions(follower).isEmpty, isTrue);
+      follower.dispose();
+    });
 
     test('a thousand listenTo on one source are all removed on dispose', () {
       // Arrange

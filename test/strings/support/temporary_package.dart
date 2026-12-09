@@ -50,12 +50,9 @@ String packageWith(Map<String, String> files) {
 /// Runs the script [script] of `bin/` with [arguments] in the folder
 /// [package], as `dart run fiber_app:<script>` would, and waits for it to
 /// end.
-Future<ProcessResult> runScript({
-  required String script,
-  required List<String> arguments,
-  required String package,
-}) => Process.run(dartTool, [
-  '--packages=${File('.dart_tool/package_config.json').absolute.path}',
-  File('bin/$script.dart').absolute.path,
-  ...arguments,
-], workingDirectory: package);
+Future<ProcessResult> runScript({required String script, required List<String> arguments, required String package}) =>
+    Process.run(dartTool, [
+      '--packages=${File('.dart_tool/package_config.json').absolute.path}',
+      File('bin/$script.dart').absolute.path,
+      ...arguments,
+    ], workingDirectory: package);

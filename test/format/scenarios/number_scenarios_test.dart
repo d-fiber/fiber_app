@@ -37,18 +37,7 @@ import '../support/normalize.dart';
 
 NumberHelper _helper(String tag) => NumberHelper(FormatLanguage.fixed(tag));
 
-const List<num> _roundTrips = [
-  0,
-  1,
-  -1,
-  0.5,
-  1234.5,
-  -1234.567,
-  1234567.125,
-  0.001,
-  999999999.999,
-  123456789012,
-];
+const List<num> _roundTrips = [0, 1, -1, 0.5, 1234.5, -1234.567, 1234567.125, 0.001, 999999999.999, 123456789012];
 
 void main() {
   for (final locale in cldrLocales.keys) {
@@ -250,10 +239,7 @@ void main() {
     };
 
     // Act
-    final texts = {
-      for (final locale in expected.keys)
-        locale: normalize(_helper(locale).decimal(value: 1234567.5)),
-    };
+    final texts = {for (final locale in expected.keys) locale: normalize(_helper(locale).decimal(value: 1234567.5))};
 
     // Assert
     expect(texts, expected);
@@ -339,8 +325,7 @@ void main() {
 
       // Act
       final texts = [
-        for (final text in ['', '-', '.', '12abc', '1e5', 'NaN', '∞', '50%'])
-          helper.parse(text),
+        for (final text in ['', '-', '.', '12abc', '1e5', 'NaN', '∞', '50%']) helper.parse(text),
       ];
 
       // Assert

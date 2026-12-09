@@ -154,10 +154,7 @@ Object? snapshotOf(Object? value) {
     return IterableSnapshot(kind: listKind, elements: elements);
   }
   if (value is Iterable) {
-    return IterableSnapshot(
-      kind: iterableKindOf(value),
-      elements: [for (final element in value) snapshotOf(element)],
-    );
+    return IterableSnapshot(kind: iterableKindOf(value), elements: [for (final element in value) snapshotOf(element)]);
   }
   if (value is Map) {
     final keysAndValues = <Object?>[];
@@ -169,10 +166,7 @@ Object? snapshotOf(Object? value) {
     return MapSnapshot(keysAndValues);
   }
   if (value is MapEntry) {
-    return EntrySnapshot(
-      key: snapshotOf(value.key),
-      value: snapshotOf(value.value),
-    );
+    return EntrySnapshot(key: snapshotOf(value.key), value: snapshotOf(value.value));
   }
   if (value is Record) return changedSnapshot;
   return value;
@@ -182,30 +176,18 @@ Object? snapshotOf(Object? value) {
 bool snapshotMatches({required Object? snapshot, required Object? value}) {
   if (snapshot is! Snapshot) return sameLeaf(a: snapshot, b: value);
   return switch (snapshot) {
-    IterableSnapshot(:final kind, :final elements) => _iterableMatches(
-      kind: kind,
-      elements: elements,
-      value: value,
-    ),
-    MapSnapshot(:final keysAndValues) => _mapMatches(
-      keysAndValues: keysAndValues,
-      value: value,
-    ),
+    IterableSnapshot(:final kind, :final elements) => _iterableMatches(kind: kind, elements: elements, value: value),
+    MapSnapshot(:final keysAndValues) => _mapMatches(keysAndValues: keysAndValues, value: value),
     EntrySnapshot(:final key, value: final entryValue) =>
       value is MapEntry &&
           snapshotMatches(snapshot: key, value: value.key) &&
           snapshotMatches(snapshot: entryValue, value: value.value),
-    VersionedSnapshot(:final object, :final version) =>
-      identical(value, object) && object.version == version,
+    VersionedSnapshot(:final object, :final version) => identical(value, object) && object.version == version,
     ChangedSnapshot() => false,
   };
 }
 
-bool _iterableMatches({
-  required Type kind,
-  required List<Object?> elements,
-  required Object? value,
-}) {
+bool _iterableMatches({required Type kind, required List<Object?> elements, required Object? value}) {
   if (value is! Iterable || iterableKindOf(value) != kind) return false;
   if (value is List) {
     final length = value.length;
@@ -225,10 +207,7 @@ bool _iterableMatches({
   return i == elements.length;
 }
 
-bool _mapMatches({
-  required List<Object?> keysAndValues,
-  required Object? value,
-}) {
+bool _mapMatches({required List<Object?> keysAndValues, required Object? value}) {
   if (value is! Map || value.length * 2 != keysAndValues.length) return false;
   var i = 0;
   for (final entry in value.entries) {
@@ -246,8 +225,7 @@ bool _mapMatches({
 /// [snapshotMatches], faster for the same int, string or enum.
 @pragma('vm:prefer-inline')
 bool _same({required Object? snapshot, required Object? value}) =>
-    (identical(snapshot, value) && snapshot is! double) ||
-    snapshotMatches(snapshot: snapshot, value: value);
+    (identical(snapshot, value) && snapshot is! double) || snapshotMatches(snapshot: snapshot, value: value);
 
 /// Whether the plain value [a] of a snapshot (not a collection) renders like
 /// [b].

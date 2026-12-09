@@ -38,10 +38,7 @@ final class _ViewState {
   final String title;
   final String subtitle;
 
-  const _ViewState({
-    this.title = _initialTitle,
-    this.subtitle = _initialSubtitle,
-  });
+  const _ViewState({this.title = _initialTitle, this.subtitle = _initialSubtitle});
 }
 
 final class _ProviderMyView extends ChangeNotifier {
@@ -116,32 +113,25 @@ void main() {
     );
   }
 
-  testWidgets(
-    'the screen builder never rebuilds, the consumers without select all rebuild',
-    (tester) async {
-      // Arrange
-      await tester.pumpWidget(screen(false));
+  testWidgets('the screen builder never rebuilds, the consumers without select all rebuild', (tester) async {
+    // Arrange
+    await tester.pumpWidget(screen(false));
 
-      // Assert
-      expect(screenBuilds, 1);
-      expect(titleBuilds, 1);
-      expect(subtitleBuilds, 1);
+    // Assert
+    expect(screenBuilds, 1);
+    expect(titleBuilds, 1);
+    expect(subtitleBuilds, 1);
 
-      // Act
-      vm.setTitle('new title');
-      await tester.pump();
+    // Act
+    vm.setTitle('new title');
+    await tester.pump();
 
-      // Assert
-      expect(find.text('new title'), findsOneWidget);
-      expect(screenBuilds, 1);
-      expect(titleBuilds, 2, reason: 'without select, every consumer rebuilds');
-      expect(
-        subtitleBuilds,
-        2,
-        reason: 'without select, every consumer rebuilds',
-      );
-    },
-  );
+    // Assert
+    expect(find.text('new title'), findsOneWidget);
+    expect(screenBuilds, 1);
+    expect(titleBuilds, 2, reason: 'without select, every consumer rebuilds');
+    expect(subtitleBuilds, 2, reason: 'without select, every consumer rebuilds');
+  });
 
   testWidgets('select rebuilds only the concerned consumer', (tester) async {
     // Arrange
@@ -169,25 +159,20 @@ void main() {
     expect(subtitleBuilds, 2);
   });
 
-  testWidgets(
-    'notifyListeners without a change does not rebuild the consumers with select',
-    (tester) async {
-      // Arrange
-      await tester.pumpWidget(screen(true));
+  testWidgets('notifyListeners without a change does not rebuild the consumers with select', (tester) async {
+    // Arrange
+    await tester.pumpWidget(screen(true));
 
-      // Act
-      vm.setTitle(_initialTitle);
-      await tester.pump();
+    // Act
+    vm.setTitle(_initialTitle);
+    await tester.pump();
 
-      // Assert
-      expect(titleBuilds, 1);
-      expect(subtitleBuilds, 1);
-    },
-  );
+    // Assert
+    expect(titleBuilds, 1);
+    expect(subtitleBuilds, 1);
+  });
 
-  testWidgets('several notifications in one frame rebuild once', (
-    tester,
-  ) async {
+  testWidgets('several notifications in one frame rebuild once', (tester) async {
     // Arrange
     await tester.pumpWidget(screen(false));
 
@@ -241,65 +226,52 @@ void main() {
     expect(find.text('3'), findsOneWidget);
   });
 
-  testWidgets(
-    'a Provider from create is disposed, a Provider from value is not',
-    (tester) async {
-      // Arrange
-      await tester.pumpWidget(screen(false));
-      final created = vm;
+  testWidgets('a Provider from create is disposed, a Provider from value is not', (tester) async {
+    // Arrange
+    await tester.pumpWidget(screen(false));
+    final created = vm;
 
-      // Act
-      await tester.pumpWidget(const SizedBox());
+    // Act
+    await tester.pumpWidget(const SizedBox());
 
-      // Assert
-      expect(created.disposed, isTrue);
+    // Assert
+    expect(created.disposed, isTrue);
 
-      // Arrange
-      final external = _ProviderMyView();
-      await tester.pumpWidget(
-        Provider.value(
-          value: external,
-          builder: (context, provider, child) => const SizedBox(),
-        ),
-      );
+    // Arrange
+    final external = _ProviderMyView();
+    await tester.pumpWidget(Provider.value(value: external, builder: (context, provider, child) => const SizedBox()));
 
-      // Act
-      await tester.pumpWidget(const SizedBox());
+    // Act
+    await tester.pumpWidget(const SizedBox());
 
-      // Assert
-      expect(external.disposed, isFalse);
-      external.dispose();
-    },
-  );
+    // Assert
+    expect(external.disposed, isFalse);
+    external.dispose();
+  });
 
-  testWidgets(
-    'the builder receives the created provider, also found by context.read',
-    (tester) async {
-      // Arrange
-      _ProviderMyView? received;
-      late BuildContext screenContext;
+  testWidgets('the builder receives the created provider, also found by context.read', (tester) async {
+    // Arrange
+    _ProviderMyView? received;
+    late BuildContext screenContext;
 
-      // Act
-      await tester.pumpWidget(
-        Provider(
-          create: (_) => _ProviderMyView(),
-          builder: (context, provider, child) {
-            received = provider;
-            screenContext = context;
-            return const SizedBox();
-          },
-        ),
-      );
+    // Act
+    await tester.pumpWidget(
+      Provider(
+        create: (_) => _ProviderMyView(),
+        builder: (context, provider, child) {
+          received = provider;
+          screenContext = context;
+          return const SizedBox();
+        },
+      ),
+    );
 
-      // Assert
-      expect(received, isNotNull);
-      expect(screenContext.read<_ProviderMyView>(), same(received));
-    },
-  );
+    // Assert
+    expect(received, isNotNull);
+    expect(screenContext.read<_ProviderMyView>(), same(received));
+  });
 
-  testWidgets('with select, a useless notify does not call the builder', (
-    tester,
-  ) async {
+  testWidgets('with select, a useless notify does not call the builder', (tester) async {
     // Arrange
     await tester.pumpWidget(screen(true));
 
@@ -311,70 +283,65 @@ void main() {
     expect(titleBuilds, 1);
   });
 
-  testWidgets(
-    'with select, the builder follows a new notifier instance and leaves the old one',
-    (tester) async {
-      // Arrange
-      final first = _ProviderMyView();
-      final second = _ProviderMyView()
-        ..state = const _ViewState(title: 'second');
-      var builds = 0;
+  testWidgets('with select, the builder follows a new notifier instance and leaves the old one', (tester) async {
+    // Arrange
+    final first = _ProviderMyView();
+    final second = _ProviderMyView()..state = const _ViewState(title: 'second');
+    var builds = 0;
 
-      Widget app(_ProviderMyView value) => Directionality(
-        textDirection: TextDirection.ltr,
-        child: Provider.value(
-          value: value,
-          builder: (context, provider, child) =>
-              ProviderBuilder<_ProviderMyView>(
-                select: (p) => p.state.title,
-                builder: (p) {
-                  builds++;
-                  return Text(p.state.title);
-                },
-              ),
+    Widget app(_ProviderMyView value) => Directionality(
+      textDirection: TextDirection.ltr,
+      child: Provider.value(
+        value: value,
+        builder: (context, provider, child) => ProviderBuilder<_ProviderMyView>(
+          select: (p) => p.state.title,
+          builder: (p) {
+            builds++;
+            return Text(p.state.title);
+          },
         ),
-      );
+      ),
+    );
 
-      await tester.pumpWidget(app(first));
+    await tester.pumpWidget(app(first));
 
-      // Act
-      await tester.pumpWidget(app(second));
+    // Act
+    await tester.pumpWidget(app(second));
 
-      // Assert
-      expect(find.text('second'), findsOneWidget);
-      expect(builds, 2);
-      expect(
-        // ignore: invalid_use_of_protected_member
-        first.hasListeners,
-        isFalse,
-        reason: 'the old instance is no longer listened to',
-      );
-
-      // Act
-      first.setTitle('ignored');
-      await tester.pump();
-
-      // Assert
-      expect(builds, 2);
-
-      // Act
-      second.setTitle('updated');
-      await tester.pump();
-
-      // Assert
-      expect(find.text('updated'), findsOneWidget);
-      expect(builds, 3, reason: 'the new instance is listened to');
-
-      // Act
-      await tester.pumpWidget(const SizedBox());
-
-      // Assert
+    // Assert
+    expect(find.text('second'), findsOneWidget);
+    expect(builds, 2);
+    expect(
       // ignore: invalid_use_of_protected_member
-      expect(second.hasListeners, isFalse);
-      first.dispose();
-      second.dispose();
-    },
-  );
+      first.hasListeners,
+      isFalse,
+      reason: 'the old instance is no longer listened to',
+    );
+
+    // Act
+    first.setTitle('ignored');
+    await tester.pump();
+
+    // Assert
+    expect(builds, 2);
+
+    // Act
+    second.setTitle('updated');
+    await tester.pump();
+
+    // Assert
+    expect(find.text('updated'), findsOneWidget);
+    expect(builds, 3, reason: 'the new instance is listened to');
+
+    // Act
+    await tester.pumpWidget(const SizedBox());
+
+    // Assert
+    // ignore: invalid_use_of_protected_member
+    expect(second.hasListeners, isFalse);
+    first.dispose();
+    second.dispose();
+  });
 
   testWidgets('select can be added and removed dynamically', (tester) async {
     // Arrange
@@ -405,11 +372,7 @@ void main() {
 
     // Assert
     expect(find.text('title sub2'), findsOneWidget);
-    expect(
-      builds,
-      buildsBefore + 1,
-      reason: 'the subtitle is not selected, but select was removed',
-    );
+    expect(builds, buildsBefore + 1, reason: 'the subtitle is not selected, but select was removed');
     await tester.pumpWidget(const SizedBox());
     notifier.dispose();
   });

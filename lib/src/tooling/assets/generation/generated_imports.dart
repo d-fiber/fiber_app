@@ -45,32 +45,22 @@ final class GeneratedImports {
 
   /// The imports the files of [root] need, the typed assets coming from
   /// [runtimeImport].
-  factory GeneratedImports({
-    required AssetFolder root,
-    required String runtimeImport,
-  }) {
+  factory GeneratedImports({required AssetFolder root, required String runtimeImport}) {
     final libraries = {
       for (final file in root.allFiles)
         if (file case AssetJsonModelFile(:final model)) model.library,
     }.toList()..sort();
     return GeneratedImports._(
       runtimeImport: runtimeImport,
-      prefixes: {
-        for (var index = 0; index < libraries.length; index++)
-          libraries[index]: 'models${index + 1}',
-      },
+      prefixes: {for (var index = 0; index < libraries.length; index++) libraries[index]: 'models${index + 1}'},
     );
   }
 
-  const GeneratedImports._({
-    required this.runtimeImport,
-    required this._prefixes,
-  });
+  const GeneratedImports._({required this.runtimeImport, required this._prefixes});
 
   /// The import lines, followed by a blank line.
   String get lines {
-    final buffer = StringBuffer()
-      ..writeln('import ${dartStringLiteral(runtimeImport)};');
+    final buffer = StringBuffer()..writeln('import ${dartStringLiteral(runtimeImport)};');
     for (final MapEntry(key: library, value: prefix) in _prefixes.entries) {
       buffer.writeln('import ${dartStringLiteral(library)} as $prefix;');
     }
@@ -80,8 +70,7 @@ final class GeneratedImports {
   /// The type of the getter of [file]: `GenAssetImage`, or
   /// `GenAssetModelListFile<models1.Product>` for a list of models.
   String typeOf(AssetFile file) => switch (file) {
-    AssetJsonModelFile(:final model, :final shape) =>
-      '${_modelTypeName(shape)}<${_modelOf(model)}>',
+    AssetJsonModelFile(:final model, :final shape) => '${_modelTypeName(shape)}<${_modelOf(model)}>',
     _ => file.kind.typeName,
   };
 
@@ -92,9 +81,7 @@ final class GeneratedImports {
     AssetJsonModelFile(:final path, :final model, :final shape) =>
       '${_modelTypeName(shape)}(${dartStringLiteral(path)}, '
           'decode: ${_modelOf(model)}.fromJson)',
-    AssetFile(:final kind, :final path) => kind.valueOf(
-      dartStringLiteral(path),
-    ),
+    AssetFile(:final kind, :final path) => kind.valueOf(dartStringLiteral(path)),
   };
 
   /// The type that reads a file of [shape].
@@ -104,6 +91,5 @@ final class GeneratedImports {
   };
 
   /// The class of [model] behind the prefix of its library.
-  String _modelOf(AssetJsonModel model) =>
-      '${_prefixes[model.library]}.${model.model}';
+  String _modelOf(AssetJsonModel model) => '${_prefixes[model.library]}.${model.model}';
 }

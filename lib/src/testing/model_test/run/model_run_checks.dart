@@ -27,8 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/state/notifier/provider_notifier.dart'
-    show ProviderNotifier;
+import 'package:fiber_app/src/state/notifier/provider_notifier.dart' show ProviderNotifier;
 import 'package:fiber_app/src/testing/lifecycle/notifier_leaks.dart';
 import 'package:fiber_app/src/testing/model_test/run/model_run_failure.dart';
 import 'package:fiber_app/src/testing/model_test/run/model_settings.dart';
@@ -61,10 +60,7 @@ final class ModelRunChecks<T extends ChangeNotifier> {
   /// snapshot to compare.
   void watchUselessNotifies(T notifier) {
     if (settings.uselessNotifySnapshot case final snapshot?) {
-      _uselessNotifies = UselessNotifyWatcher(
-        notifier: notifier,
-        snapshot: snapshot,
-      );
+      _uselessNotifies = UselessNotifyWatcher(notifier: notifier, snapshot: snapshot);
     }
   }
 
@@ -75,16 +71,10 @@ final class ModelRunChecks<T extends ChangeNotifier> {
   /// after dispose, a useless notify or a broken invariant.
   Future<void> check({required T notifier, required String where}) async {
     if (settings.checkUnhandledErrors && errors.isNotEmpty) {
-      throw ModelRunFailure(
-        reason: 'unhandled error $where',
-        details: errors.join('\n'),
-      );
+      throw ModelRunFailure(reason: 'unhandled error $where', details: errors.join('\n'));
     }
     if (settings.checkNotifyAfterDispose && warnings.isNotEmpty) {
-      throw ModelRunFailure(
-        reason: 'notifyListeners() after dispose $where',
-        details: warnings.join('\n'),
-      );
+      throw ModelRunFailure(reason: 'notifyListeners() after dispose $where', details: warnings.join('\n'));
     }
     final uselessOrigins = _uselessNotifies?.origins ?? const [];
     if (uselessOrigins.isNotEmpty) {
@@ -103,16 +93,10 @@ final class ModelRunChecks<T extends ChangeNotifier> {
   /// [pendingTimers], or a leak; `null` when there is none.
   ModelRunFailure? problemAfterDispose(List<String> pendingTimers) {
     if (settings.checkNotifyAfterDispose && warnings.isNotEmpty) {
-      return ModelRunFailure(
-        reason: 'notifyListeners() after dispose',
-        details: warnings.join('\n'),
-      );
+      return ModelRunFailure(reason: 'notifyListeners() after dispose', details: warnings.join('\n'));
     }
     if (settings.checkUnhandledErrors && errors.isNotEmpty) {
-      return ModelRunFailure(
-        reason: 'unhandled error after the last step',
-        details: errors.join('\n'),
-      );
+      return ModelRunFailure(reason: 'unhandled error after the last step', details: errors.join('\n'));
     }
     if (pendingTimers.isNotEmpty) {
       return ModelRunFailure(
@@ -125,10 +109,7 @@ final class ModelRunChecks<T extends ChangeNotifier> {
     if (settings.checkLeaks) {
       final leaks = describeLeaks(notifiers: created, requireDisposed: true);
       if (leaks.isNotEmpty) {
-        return ModelRunFailure(
-          reason: 'leak after dispose (checkLeaks)',
-          details: leaks.join('\n'),
-        );
+        return ModelRunFailure(reason: 'leak after dispose (checkLeaks)', details: leaks.join('\n'));
       }
     }
     return null;
@@ -141,24 +122,15 @@ final class ModelRunChecks<T extends ChangeNotifier> {
     return ModelRunFailure(reason: reason, details: errors.join('\n'));
   }
 
-  Future<void> _checkInvariants({
-    required T notifier,
-    required String where,
-  }) async {
+  Future<void> _checkInvariants({required T notifier, required String where}) async {
     final invariants = settings.invariants;
     for (var i = 0; i < invariants.length; i++) {
       try {
         await invariants[i](notifier);
       } on TestFailure catch (failure) {
-        throw ModelRunFailure(
-          reason: 'invariant #${i + 1} failed $where',
-          details: failure.message,
-        );
+        throw ModelRunFailure(reason: 'invariant #${i + 1} failed $where', details: failure.message);
       } on Object catch (error, stack) {
-        throw ModelRunFailure(
-          reason: 'invariant #${i + 1} threw $where',
-          details: '$error\n$stack',
-        );
+        throw ModelRunFailure(reason: 'invariant #${i + 1} threw $where', details: '$error\n$stack');
       }
     }
   }

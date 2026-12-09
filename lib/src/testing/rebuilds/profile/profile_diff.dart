@@ -38,10 +38,7 @@ import 'package:flutter/foundation.dart';
 ///     row: 13 builds (was 0), e.g. notified (no select), after CartVM.toggle (cart_vm.dart:42:5)
 /// ```
 @internal
-List<String> diffProfiles({
-  required List<StepProfile> expected,
-  required List<StepProfile> actual,
-}) {
+List<String> diffProfiles({required List<StepProfile> expected, required List<StepProfile> actual}) {
   final expectedByName = {for (final step in expected) step.name: step};
   final actualNames = {for (final step in actual) step.name};
   return [
@@ -51,18 +48,12 @@ List<String> diffProfiles({
         final saved => _describeChange(saved: saved, step: step),
       },
     for (final step in expected)
-      if (!actualNames.contains(step.name))
-        '  step "${step.name}" removed (was ${step.summary})',
+      if (!actualNames.contains(step.name)) '  step "${step.name}" removed (was ${step.summary})',
   ];
 }
 
-List<String> _describeChange({
-  required StepProfile saved,
-  required StepProfile step,
-}) {
-  if (saved.builders == step.builders &&
-      saved.builds == step.builds &&
-      mapEquals(saved.rebuilds, step.rebuilds)) {
+List<String> _describeChange({required StepProfile saved, required StepProfile step}) {
+  if (saved.builders == step.builders && saved.builds == step.builds && mapEquals(saved.rebuilds, step.rebuilds)) {
     return const [];
   }
   final totals = [
@@ -72,20 +63,13 @@ List<String> _describeChange({
       '${step.builds} ${plural(word: 'build', count: step.builds)} (was ${saved.builds})',
   ];
   return [
-    if (totals.isEmpty)
-      '  ${step.name}: other builders rebuild'
-    else
-      '  ${step.name} now ${totals.join(', ')}',
+    if (totals.isEmpty) '  ${step.name}: other builders rebuild' else '  ${step.name} now ${totals.join(', ')}',
     ..._describeLabelChanges(saved: saved, step: step),
   ];
 }
 
-List<String> _describeLabelChanges({
-  required StepProfile saved,
-  required StepProfile step,
-}) {
-  final labels = {...saved.rebuilds.keys, ...step.rebuilds.keys}.toList()
-    ..sort();
+List<String> _describeLabelChanges({required StepProfile saved, required StepProfile step}) {
+  final labels = {...saved.rebuilds.keys, ...step.rebuilds.keys}.toList()..sort();
   return [
     for (final label in labels)
       if ((saved.rebuilds[label] ?? 0) != (step.rebuilds[label] ?? 0))
@@ -93,11 +77,7 @@ List<String> _describeLabelChanges({
   ];
 }
 
-String _describeLabelChange({
-  required String label,
-  required StepProfile saved,
-  required StepProfile step,
-}) {
+String _describeLabelChange({required String label, required StepProfile saved, required StepProfile step}) {
   final count = step.rebuilds[label] ?? 0;
   final example = step.examples[label];
   return '    $label: $count ${plural(word: 'build', count: count)} '

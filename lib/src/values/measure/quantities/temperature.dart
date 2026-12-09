@@ -63,17 +63,13 @@ import 'package:meta/meta.dart';
 @immutable
 final class Temperature implements Comparable<Temperature> {
   /// Absolute zero, 0 K, the lowest temperature there is.
-  static const Temperature absoluteZero = Temperature._(
-    value: 0,
-    unit: .kelvin,
-  );
+  static const Temperature absoluteZero = Temperature._(value: 0, unit: .kelvin);
 
   /// Reads a measure from a text that names one of the units.
-  static final MeasureReader<Temperature, TemperatureUnit> _reader =
-      MeasureReader(
-        units: TemperatureUnit.values,
-        build: (value, unit) => Temperature.of(value: value, unit: unit),
-      );
+  static final MeasureReader<Temperature, TemperatureUnit> _reader = MeasureReader(
+    units: TemperatureUnit.values,
+    build: (value, unit) => Temperature.of(value: value, unit: unit),
+  );
 
   /// The number of degrees of [unit], exactly as it was given or computed.
   final double value;
@@ -89,16 +85,13 @@ final class Temperature implements Comparable<Temperature> {
       Temperature._checked(value: finiteValue(value), unit: unit);
 
   /// [value] degrees Celsius.
-  factory Temperature.celsius(num value) =>
-      Temperature.of(value: value, unit: .celsius);
+  factory Temperature.celsius(num value) => Temperature.of(value: value, unit: .celsius);
 
   /// [value] degrees Fahrenheit.
-  factory Temperature.fahrenheit(num value) =>
-      Temperature.of(value: value, unit: .fahrenheit);
+  factory Temperature.fahrenheit(num value) => Temperature.of(value: value, unit: .fahrenheit);
 
   /// [value] kelvins.
-  factory Temperature.kelvin(num value) =>
-      Temperature.of(value: value, unit: .kelvin);
+  factory Temperature.kelvin(num value) => Temperature.of(value: value, unit: .kelvin);
 
   /// The temperature written [text], a number followed by a scale, such as
   /// `21.4 °C`, `70 °F`, `21 ℃` or `300 K`.
@@ -110,10 +103,7 @@ final class Temperature implements Comparable<Temperature> {
 
   /// [value] of [unit], or a [BelowAbsoluteZeroError] when it lies below
   /// absolute zero.
-  factory Temperature._checked({
-    required double value,
-    required TemperatureUnit unit,
-  }) {
+  factory Temperature._checked({required double value, required TemperatureUnit unit}) {
     final temperature = Temperature._(value: value, unit: unit);
     if (value < unit.absoluteZero) {
       throw BelowAbsoluteZeroError(temperature.kelvin);
@@ -127,9 +117,7 @@ final class Temperature implements Comparable<Temperature> {
   /// `null` when [text] holds none or one below absolute zero.
   static Temperature? tryParse(String text) => switch (_reader.read(text)) {
     ParsedMeasure(:final value, :final unit) =>
-      value < unit.absoluteZero
-          ? null
-          : Temperature._(value: value, unit: unit),
+      value < unit.absoluteZero ? null : Temperature._(value: value, unit: unit),
     ParseFailure() => null,
   };
 
@@ -147,30 +135,24 @@ final class Temperature implements Comparable<Temperature> {
   ///
   /// The scale of the temperature gives [value] back exactly, and 21 °C is
   /// 69.8 °F.
-  double inUnit(TemperatureUnit unit) => identical(unit, this.unit)
-      ? value
-      : _celsius * unit.denominator / unit.numerator + unit.freezing;
+  double inUnit(TemperatureUnit unit) =>
+      identical(unit, this.unit) ? value : _celsius * unit.denominator / unit.numerator + unit.freezing;
 
   /// The same temperature read on the scale [unit].
-  Temperature toUnit(TemperatureUnit unit) =>
-      Temperature._(value: inUnit(unit) + 0.0, unit: unit);
+  Temperature toUnit(TemperatureUnit unit) => Temperature._(value: inUnit(unit) + 0.0, unit: unit);
 
   /// This temperature raised by [delta], on the scale of this temperature.
   ///
   /// Throws a [BelowAbsoluteZeroError] when a negative [delta] takes it
   /// below absolute zero.
-  Temperature operator +(TemperatureDelta delta) => Temperature._checked(
-    value: finiteValue(value + delta.inUnit(unit)),
-    unit: unit,
-  );
+  Temperature operator +(TemperatureDelta delta) =>
+      Temperature._checked(value: finiteValue(value + delta.inUnit(unit)), unit: unit);
 
   /// This temperature lowered by [delta], on the scale of this temperature.
   ///
   /// Throws a [BelowAbsoluteZeroError] when it falls below absolute zero.
-  Temperature operator -(TemperatureDelta delta) => Temperature._checked(
-    value: finiteValue(value - delta.inUnit(unit)),
-    unit: unit,
-  );
+  Temperature operator -(TemperatureDelta delta) =>
+      Temperature._checked(value: finiteValue(value - delta.inUnit(unit)), unit: unit);
 
   /// Whether this temperature is colder than [other].
   bool operator <(Temperature other) => compareTo(other) < 0;
@@ -190,8 +172,7 @@ final class Temperature implements Comparable<Temperature> {
   /// ```dart
   /// Temperature.celsius(21).difference(Temperature.celsius(18)); // 3 °C
   /// ```
-  TemperatureDelta difference(Temperature other) =>
-      TemperatureDelta.of(value: value - other.inUnit(unit), unit: unit);
+  TemperatureDelta difference(Temperature other) => TemperatureDelta.of(value: value - other.inUnit(unit), unit: unit);
 
   /// The colder of this temperature and [other].
   Temperature min(Temperature other) => this <= other ? this : other;
@@ -202,15 +183,12 @@ final class Temperature implements Comparable<Temperature> {
   /// [lower] when this temperature is below it, [upper] when it is above
   /// it, and this temperature otherwise; [upper] wins when [lower] is above
   /// it.
-  Temperature clamp({required Temperature lower, required Temperature upper}) =>
-      max(lower).min(upper);
+  Temperature clamp({required Temperature lower, required Temperature upper}) => max(lower).min(upper);
 
   /// Whether this temperature and [other] differ by at most [tolerance],
   /// whatever their scales.
-  bool isCloseTo({
-    required Temperature other,
-    required TemperatureDelta tolerance,
-  }) => (_celsius - other._celsius).abs() <= tolerance.baseValue.abs();
+  bool isCloseTo({required Temperature other, required TemperatureDelta tolerance}) =>
+      (_celsius - other._celsius).abs() <= tolerance.baseValue.abs();
 
   /// This temperature brought to a whole number of [step]s on the scale of
   /// [step] by [rounding]: 21.4 °C to the nearest 0.5 °C is 21.5 °C, and
@@ -220,18 +198,11 @@ final class Temperature implements Comparable<Temperature> {
   /// [InvalidStepError] unless [step] is
   /// above zero, and a [BelowAbsoluteZeroError] when rounding down crosses
   /// absolute zero.
-  Temperature roundTo({
-    required TemperatureDelta step,
-    RoundingMode rounding = .halfEven,
-  }) {
+  Temperature roundTo({required TemperatureDelta step, RoundingMode rounding = .halfEven}) {
     if (!step.isPositive) {
       throw InvalidStepError('$step');
     }
-    final count = stepCount(
-      value: inUnit(step.unit),
-      step: step.value,
-      rounding: rounding,
-    );
+    final count = stepCount(value: inUnit(step.unit), step: step.value, rounding: rounding);
     return Temperature._checked(
       value: finiteValue(stepMultiple(count: count, step: step.value)),
       unit: step.unit,
@@ -249,8 +220,7 @@ final class Temperature implements Comparable<Temperature> {
   }
 
   @override
-  bool operator ==(Object other) =>
-      other is Temperature && other._celsius == _celsius;
+  bool operator ==(Object other) => other is Temperature && other._celsius == _celsius;
 
   @override
   int get hashCode => (_celsius + 0.0).hashCode;
@@ -262,7 +232,6 @@ final class Temperature implements Comparable<Temperature> {
 
   /// The temperature in degrees Celsius, what equality and ordering
   /// compare.
-  double get _celsius => identical(unit, TemperatureUnit.celsius)
-      ? value
-      : (value - unit.freezing) * unit.numerator / unit.denominator;
+  double get _celsius =>
+      identical(unit, TemperatureUnit.celsius) ? value : (value - unit.freezing) * unit.numerator / unit.denominator;
 }

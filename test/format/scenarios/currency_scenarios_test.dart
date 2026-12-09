@@ -35,8 +35,7 @@ import 'package:intl/intl.dart';
 
 import '../support/normalize.dart';
 
-CurrencyHelper _helper(String tag) =>
-    CurrencyHelper(language: FormatLanguage.fixed(tag));
+CurrencyHelper _helper(String tag) => CurrencyHelper(language: FormatLanguage.fixed(tag));
 
 const int _maxInt = 9223372036854775807;
 const int _minInt = -9223372036854775808;
@@ -78,14 +77,10 @@ void main() {
   group('shared symbols', () {
     final englishSymbols = {
       for (final currency in Currency.values)
-        currency: NumberFormat.simpleCurrency(
-          locale: 'en',
-          name: currency.code,
-        ).currencySymbol,
+        currency: NumberFormat.simpleCurrency(locale: 'en', name: currency.code).currencySymbol,
     };
     final bySymbol = <String, List<Currency>>{};
-    for (final MapEntry(key: currency, value: symbol)
-        in englishSymbols.entries) {
+    for (final MapEntry(key: currency, value: symbol) in englishSymbols.entries) {
       if (symbol != currency.code) {
         (bySymbol[symbol] ??= []).add(currency);
       }
@@ -97,18 +92,7 @@ void main() {
 
     test('the shared symbols are the ones the README lists', () {
       // Arrange
-      const listed = {
-        r'$',
-        '£',
-        '¥',
-        'kr',
-        'din',
-        'Rial',
-        'Riyal',
-        'Rs',
-        '₩',
-        'dh',
-      };
+      const listed = {r'$', '£', '¥', 'kr', 'din', 'Rial', 'Riyal', 'Rs', '₩', 'dh'};
 
       // Act
       final symbols = shared.keys.toSet();
@@ -124,14 +108,10 @@ void main() {
         final helper = _helper('fr');
 
         // Act
-        final written = {
-          for (final currency in currencies) currency: helper.symbol(currency),
-        };
+        final written = {for (final currency in currencies) currency: helper.symbol(currency)};
 
         // Assert
-        expect(written, {
-          for (final currency in currencies) currency: currency.code,
-        });
+        expect(written, {for (final currency in currencies) currency: currency.code});
       });
     }
 
@@ -216,14 +196,9 @@ void main() {
       final english = _helper('en');
 
       // Act
-      final euros = english.format(
-        money: const Money.minor(minorUnits: -1234, currency: .eur),
-      );
-      final cents = english.format(
-        money: const Money.minor(minorUnits: -5, currency: .eur),
-      );
-      final dollars = _helper('en_US')
-          .format(money: const Money.minor(minorUnits: -1234, currency: .usd));
+      final euros = english.format(money: const Money.minor(minorUnits: -1234, currency: .eur));
+      final cents = english.format(money: const Money.minor(minorUnits: -5, currency: .eur));
+      final dollars = _helper('en_US').format(money: const Money.minor(minorUnits: -1234, currency: .usd));
 
       // Assert
       expect(euros, '-€12.34');
@@ -237,10 +212,7 @@ void main() {
 
       // Act
       final zero = helper.format(money: const Money.zero(.eur));
-      final rounded = helper.format(
-        money: const Money.minor(minorUnits: -49, currency: .eur),
-        digits: 0,
-      );
+      final rounded = helper.format(money: const Money.minor(minorUnits: -49, currency: .eur), digits: 0);
 
       // Assert
       expect(normalize(zero), '0,00 €');
@@ -252,14 +224,8 @@ void main() {
       final helper = _helper('fr');
 
       // Act
-      final euros = helper.format(
-        money: const Money.minor(minorUnits: 1234, currency: .eur),
-        digits: 4,
-      );
-      final yen = helper.format(
-        money: const Money.minor(minorUnits: 1234, currency: .jpy),
-        digits: 2,
-      );
+      final euros = helper.format(money: const Money.minor(minorUnits: 1234, currency: .eur), digits: 4);
+      final yen = helper.format(money: const Money.minor(minorUnits: 1234, currency: .jpy), digits: 2);
       final past = helper.format(
         money: const Money.minor(minorUnits: _pastDoubles, currency: .eur),
         digits: 4,
@@ -276,22 +242,10 @@ void main() {
       final helper = _helper('fr');
 
       // Act
-      final down = helper.format(
-        money: const Money.minor(minorUnits: 1250, currency: .eur),
-        digits: 0,
-      );
-      final up = helper.format(
-        money: const Money.minor(minorUnits: 1350, currency: .eur),
-        digits: 0,
-      );
-      final dinar = helper.format(
-        money: const Money.minor(minorUnits: 1255, currency: .kwd),
-        digits: 2,
-      );
-      final negative = helper.format(
-        money: const Money.minor(minorUnits: -150, currency: .eur),
-        digits: 0,
-      );
+      final down = helper.format(money: const Money.minor(minorUnits: 1250, currency: .eur), digits: 0);
+      final up = helper.format(money: const Money.minor(minorUnits: 1350, currency: .eur), digits: 0);
+      final dinar = helper.format(money: const Money.minor(minorUnits: 1255, currency: .kwd), digits: 2);
+      final negative = helper.format(money: const Money.minor(minorUnits: -150, currency: .eur), digits: 0);
 
       // Assert
       expect(normalize(down), '12 €');
@@ -306,12 +260,8 @@ void main() {
       final egyptian = _helper('ar_EG');
 
       // Act
-      final rial = persian.format(
-        money: const Money.minor(minorUnits: 123456, currency: .eur),
-      );
-      final pound = egyptian.format(
-        money: const Money.minor(minorUnits: 123456, currency: .egp),
-      );
+      final rial = persian.format(money: const Money.minor(minorUnits: 123456, currency: .eur));
+      final pound = egyptian.format(money: const Money.minor(minorUnits: 123456, currency: .egp));
 
       // Assert
       expect(rial, contains('۱٬۲۳۴٫۵۶'));
@@ -323,10 +273,7 @@ void main() {
       final helper = _helper('en');
 
       // Act
-      String money() => helper.format(
-        money: const Money.minor(minorUnits: 1, currency: .eur),
-        digits: -1,
-      );
+      String money() => helper.format(money: const Money.minor(minorUnits: 1, currency: .eur), digits: -1);
       String price() => helper.price(amount: 1, digits: 16);
 
       // Assert

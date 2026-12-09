@@ -34,8 +34,7 @@ import 'package:flutter/material.dart';
 
 /// A route with the Material animation.
 @internal
-final class MaterialEntryRoute extends PageRoute<Object?>
-    with EntryRoute, MaterialRouteTransitionMixin<Object?> {
+final class MaterialEntryRoute extends PageRoute<Object?> with EntryRoute, MaterialRouteTransitionMixin<Object?> {
   /// The route that shows [page] with the Material animation.
   MaterialEntryRoute(EntryRoutePage page) : super(settings: page);
 

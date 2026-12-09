@@ -69,6 +69,5 @@ enum UnitQuantity {
   /// `null`, Liberia and Myanmar included.
   ///
   /// `UnitHelper` writes in it when a call gives no system.
-  UnitSystem systemOf(String? region) =>
-      _imperialRegions.contains(region) ? .imperial : .metric;
+  UnitSystem systemOf(String? region) => _imperialRegions.contains(region) ? .imperial : .metric;
 }

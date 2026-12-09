@@ -34,8 +34,7 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../../provider/support/state_view.dart';
 import '../../../provider/support/test_watch.dart';
 
-Widget _ltr(Widget child) =>
-    Directionality(textDirection: TextDirection.ltr, child: child);
+Widget _ltr(Widget child) => Directionality(textDirection: TextDirection.ltr, child: child);
 
 final class _Pair {
   int a = 0;
@@ -95,8 +94,7 @@ final class _Todo {
 final class _TodoState {
   final List<_Todo> todos;
 
-  _TodoState(int count)
-    : todos = [for (var i = 0; i < count; i++) _Todo(id: i, title: 't$i')];
+  _TodoState(int count) : todos = [for (var i = 0; i < count; i++) _Todo(id: i, title: 't$i')];
 }
 
 final class _ProviderTodo extends ProviderNotifier<_TodoState> {
@@ -188,97 +186,85 @@ final class _BagNotifier extends ProviderNotifier<_Bag> {
 
 void main() {
   group('ProviderBuilder.child', () {
-    testWidgets(
-      'the child, even not const, is not rebuilt when the builder rebuilds',
-      (tester) async {
-        // Arrange
-        final p = _ProviderPair();
-        final childBuilds = [0];
-        var builds = 0;
-        Widget? received;
-        await tester.pumpWidget(
-          _ltr(
-            Provider<_ProviderPair>.value(
-              value: p,
-              builder: (context, provider, child) =>
-                  ProviderBuilder<_ProviderPair>.child(
-                    select: (p) => p.state.a,
-                    child: _CountedBuilds(childBuilds),
-                    builder: (provider, child) {
-                      builds++;
-                      received = child;
-                      return Column(
-                        children: [Text('a=${provider.state.a}'), child],
-                      );
-                    },
-                  ),
+    testWidgets('the child, even not const, is not rebuilt when the builder rebuilds', (tester) async {
+      // Arrange
+      final p = _ProviderPair();
+      final childBuilds = [0];
+      var builds = 0;
+      Widget? received;
+      await tester.pumpWidget(
+        _ltr(
+          Provider<_ProviderPair>.value(
+            value: p,
+            builder: (context, provider, child) => ProviderBuilder<_ProviderPair>.child(
+              select: (p) => p.state.a,
+              child: _CountedBuilds(childBuilds),
+              builder: (provider, child) {
+                builds++;
+                received = child;
+                return Column(children: [Text('a=${provider.state.a}'), child]);
+              },
             ),
           ),
-        );
-        final first = received;
+        ),
+      );
+      final first = received;
 
-        // Assert
-        expect(builds, 1);
-        expect(childBuilds[0], 1);
+      // Assert
+      expect(builds, 1);
+      expect(childBuilds[0], 1);
 
-        for (var i = 1; i <= 5; i++) {
-          // Act
-          p.setA(i);
-          await tester.pump();
-
-          // Assert
-          expect(find.text('a=$i'), findsOneWidget);
-        }
-
-        // Assert
-        expect(builds, 6);
-        expect(childBuilds[0], 1, reason: 'child built once');
-        expect(identical(received, first), isTrue);
-
+      for (var i = 1; i <= 5; i++) {
         // Act
-        p.setB(1);
+        p.setA(i);
         await tester.pump();
 
         // Assert
-        expect(builds, 6, reason: 'b is not selected');
-      },
-    );
+        expect(find.text('a=$i'), findsOneWidget);
+      }
 
-    testWidgets(
-      'without select, the builder rebuilds on every notify and the child is kept',
-      (tester) async {
-        // Arrange
-        final p = _ProviderPair();
-        final childBuilds = [0];
-        var builds = 0;
-        await tester.pumpWidget(
-          _ltr(
-            Provider<_ProviderPair>.value(
-              value: p,
-              builder: (context, provider, child) =>
-                  ProviderBuilder<_ProviderPair>.child(
-                    child: _CountedBuilds(childBuilds),
-                    builder: (provider, child) {
-                      builds++;
-                      return Row(
-                        children: [Text('b=${provider.state.b}'), child],
-                      );
-                    },
-                  ),
+      // Assert
+      expect(builds, 6);
+      expect(childBuilds[0], 1, reason: 'child built once');
+      expect(identical(received, first), isTrue);
+
+      // Act
+      p.setB(1);
+      await tester.pump();
+
+      // Assert
+      expect(builds, 6, reason: 'b is not selected');
+    });
+
+    testWidgets('without select, the builder rebuilds on every notify and the child is kept', (tester) async {
+      // Arrange
+      final p = _ProviderPair();
+      final childBuilds = [0];
+      var builds = 0;
+      await tester.pumpWidget(
+        _ltr(
+          Provider<_ProviderPair>.value(
+            value: p,
+            builder: (context, provider, child) => ProviderBuilder<_ProviderPair>.child(
+              child: _CountedBuilds(childBuilds),
+              builder: (provider, child) {
+                builds++;
+                return Row(children: [Text('b=${provider.state.b}'), child]);
+              },
             ),
           ),
-        );
+        ),
+      );
 
-        // Act
-        p.setB(3);
-        await tester.pump();
+      // Act
+      p.setB(3);
+      await tester.pump();
 
-        // Assert
-        expect(find.text('b=3'), findsOneWidget);
-        expect(builds, 2);
-        expect(childBuilds[0], 1);
-      },
-    );
+      // Assert
+      expect(find.text('b=3'), findsOneWidget);
+      expect(builds, 2);
+      expect(childBuilds[0], 1);
+    });
 
     testWidgets('a rebuild of the parent passes the new child', (tester) async {
       // Arrange
@@ -295,8 +281,7 @@ void main() {
                 return ProviderBuilder<_ProviderPair>.child(
                   select: (p) => p.state.a,
                   child: Text(label),
-                  builder: (provider, child) =>
-                      Column(children: [Text('${provider.state.a}'), child]),
+                  builder: (provider, child) => Column(children: [Text('${provider.state.a}'), child]),
                 );
               },
             ),
@@ -336,9 +321,7 @@ void main() {
             return ListView.builder(
               itemExtent: 20,
               itemCount: p.state.todos.length,
-              findChildIndexCallback: keyed
-                  ? (key) => _indexOfMovedRow(todos: p.state.todos, key: key)
-                  : null,
+              findChildIndexCallback: keyed ? (key) => _indexOfMovedRow(todos: p.state.todos, key: key) : null,
               itemBuilder: (context, i) => ProviderBuilder<_ProviderTodo>(
                 key: keyed ? ValueKey(p.state.todos[i].id) : null,
                 select: (p) => [p.state.todos[i].title, p.state.todos[i].done],
@@ -384,9 +367,7 @@ void main() {
       expect(listBuilds, 1);
     });
 
-    testWidgets('a notify with the same title rebuilds nothing', (
-      tester,
-    ) async {
+    testWidgets('a notify with the same title rebuilds nothing', (tester) async {
       // Arrange
       const sameTitle = 't1';
       await tester.pumpWidget(app(count: 100));
@@ -401,9 +382,7 @@ void main() {
       expect(listBuilds, 1);
     });
 
-    testWidgets('a change of an off-screen row builds nothing until visible', (
-      tester,
-    ) async {
+    testWidgets('a change of an off-screen row builds nothing until visible', (tester) async {
       // Arrange
       await tester.pumpWidget(app(count: 1000));
       final before = totalRowBuilds();
@@ -433,14 +412,7 @@ void main() {
 
       // Assert
       expect(listBuilds, 2);
-      expect(tester.widgetList<Text>(find.byType(Text)).map((t) => t.data), [
-        'new',
-        't0',
-        't1',
-        't2',
-        't3',
-        't4',
-      ]);
+      expect(tester.widgetList<Text>(find.byType(Text)).map((t) => t.data), ['new', 't0', 't1', 't2', 't3', 't4']);
 
       // Act
       vm
@@ -450,17 +422,10 @@ void main() {
 
       // Assert
       expect(tester.takeException(), isNull);
-      expect(tester.widgetList<Text>(find.byType(Text)).map((t) => t.data), [
-        'new',
-        't0',
-        't1',
-        't2',
-      ]);
+      expect(tester.widgetList<Text>(find.byType(Text)).map((t) => t.data), ['new', 't0', 't1', 't2']);
     });
 
-    testWidgets('with keyed rows, the element follows its item on insert', (
-      tester,
-    ) async {
+    testWidgets('with keyed rows, the element follows its item on insert', (tester) async {
       // Arrange
       await tester.pumpWidget(app(count: 3, keyed: true));
       final elementOfT0 = tester.element(find.text('t0'));
@@ -473,23 +438,20 @@ void main() {
       expect(tester.element(find.text('t0')), same(elementOfT0));
     });
 
-    testWidgets('a list in the state changed in place is detected', (
-      tester,
-    ) async {
+    testWidgets('a list in the state changed in place is detected', (tester) async {
       // Arrange
       var builds = 0;
       await tester.pumpWidget(
         _ltr(
           Provider(
             create: (_) => vm = _ProviderTodo(2),
-            builder: (context, provider, child) =>
-                ProviderBuilder<_ProviderTodo>(
-                  select: (p) => p.state.todos.map((t) => t.title).toList(),
-                  builder: (p) {
-                    builds++;
-                    return Text(p.state.todos.map((t) => t.title).join(','));
-                  },
-                ),
+            builder: (context, provider, child) => ProviderBuilder<_ProviderTodo>(
+              select: (p) => p.state.todos.map((t) => t.title).toList(),
+              builder: (p) {
+                builds++;
+                return Text(p.state.todos.map((t) => t.title).join(','));
+              },
+            ),
           ),
         ),
       );
@@ -549,17 +511,12 @@ void main() {
       ),
     );
 
-    testWidgets('the screen is built once and only the changed part rebuilds', (
-      tester,
-    ) async {
+    testWidgets('the screen is built once and only the changed part rebuilds', (tester) async {
       // Act
       await tester.pumpWidget(view());
 
       // Assert
-      expect(
-        [screenBuilds, statusBuilds, nameBuilds, logsBuilds],
-        [1, 1, 1, 1],
-      );
+      expect([screenBuilds, statusBuilds, nameBuilds, logsBuilds], [1, 1, 1, 1]);
 
       // Act
       vm.setStatus(Status.running);
@@ -567,10 +524,7 @@ void main() {
 
       // Assert
       expect(find.text('status running'), findsOneWidget);
-      expect(
-        [screenBuilds, statusBuilds, nameBuilds, logsBuilds],
-        [1, 2, 1, 1],
-      );
+      expect([screenBuilds, statusBuilds, nameBuilds, logsBuilds], [1, 2, 1, 1]);
     });
 
     testWidgets('a list changed in place is detected', (tester) async {
@@ -594,9 +548,7 @@ void main() {
       expect(statusBuilds, 1);
     });
 
-    testWidgets('a list inside a map changed in place is detected', (
-      tester,
-    ) async {
+    testWidgets('a list inside a map changed in place is detected', (tester) async {
       // Arrange
       var builds = 0;
       await tester.pumpWidget(
@@ -625,42 +577,39 @@ void main() {
       expect(builds, 3);
     });
 
-    testWidgets(
-      'several values selected as a list rebuild only when one of them changes',
-      (tester) async {
-        // Arrange
-        var builds = 0;
-        await tester.pumpWidget(
-          _ltr(
-            stateView<_ProviderServer, _ServerState>(
-              create: () => vm = _ProviderServer(),
-              builder: (context, provider, state) => provider.watch(
-                select: (s) => [s.status, s.logs],
-                builder: (values) {
-                  builds++;
-                  return Text('$values');
-                },
-              ),
+    testWidgets('several values selected as a list rebuild only when one of them changes', (tester) async {
+      // Arrange
+      var builds = 0;
+      await tester.pumpWidget(
+        _ltr(
+          stateView<_ProviderServer, _ServerState>(
+            create: () => vm = _ProviderServer(),
+            builder: (context, provider, state) => provider.watch(
+              select: (s) => [s.status, s.logs],
+              builder: (values) {
+                builds++;
+                return Text('$values');
+              },
             ),
           ),
-        );
+        ),
+      );
 
-        // Act
-        vm.rename('other');
-        await tester.pump();
+      // Act
+      vm.rename('other');
+      await tester.pump();
 
-        // Assert
-        expect(builds, 1, reason: 'the name is not selected');
+      // Assert
+      expect(builds, 1, reason: 'the name is not selected');
 
-        // Act
-        vm.addLine('x');
-        await tester.pump();
+      // Act
+      vm.addLine('x');
+      await tester.pump();
 
-        // Assert
-        expect(find.text('[Status.idle, [x]]'), findsOneWidget);
-        expect(builds, 2);
-      },
-    );
+      // Assert
+      expect(find.text('[Status.idle, [x]]'), findsOneWidget);
+      expect(builds, 2);
+    });
 
     testWidgets('a notify without change rebuilds nothing', (tester) async {
       // Arrange
@@ -675,10 +624,7 @@ void main() {
       await tester.pump();
 
       // Assert
-      expect(
-        [screenBuilds, statusBuilds, nameBuilds, logsBuilds],
-        [1, 1, 1, 1],
-      );
+      expect([screenBuilds, statusBuilds, nameBuilds, logsBuilds], [1, 1, 1, 1]);
     });
 
     testWidgets('several notifies in one frame rebuild once', (tester) async {
@@ -699,51 +645,43 @@ void main() {
       expect([statusBuilds, logsBuilds], [2, 2]);
     });
 
-    testWidgets(
-      'a notify during build of a notifier not exposed by a Provider is '
-      'deferred to the next frame',
-      (tester) async {
-        // Arrange
-        final notifierWithoutProvider = _ProviderServer();
+    testWidgets('a notify during build of a notifier not exposed by a Provider is '
+        'deferred to the next frame', (tester) async {
+      // Arrange
+      final notifierWithoutProvider = _ProviderServer();
 
-        // Act
-        await tester.pumpWidget(
-          _ltr(
-            Column(
-              children: [
-                notifierWithoutProvider.watch(
-                  select: (s) => s.status,
-                  builder: (s) => Text('status ${s.name}'),
-                ),
-                LayoutBuilder(
-                  builder: (context, _) {
-                    if (notifierWithoutProvider.state.status == Status.idle) {
-                      notifierWithoutProvider.setStatus(Status.running);
-                    }
-                    return const SizedBox();
-                  },
-                ),
-              ],
-            ),
+      // Act
+      await tester.pumpWidget(
+        _ltr(
+          Column(
+            children: [
+              notifierWithoutProvider.watch(select: (s) => s.status, builder: (s) => Text('status ${s.name}')),
+              LayoutBuilder(
+                builder: (context, _) {
+                  if (notifierWithoutProvider.state.status == Status.idle) {
+                    notifierWithoutProvider.setStatus(Status.running);
+                  }
+                  return const SizedBox();
+                },
+              ),
+            ],
           ),
-        );
+        ),
+      );
 
-        // Assert
-        expect(tester.takeException(), isNull);
+      // Assert
+      expect(tester.takeException(), isNull);
 
-        // Act
-        await tester.pump();
+      // Act
+      await tester.pump();
 
-        // Assert
-        expect(find.text('status running'), findsOneWidget);
-        await tester.pumpWidget(const SizedBox());
-        notifierWithoutProvider.dispose();
-      },
-    );
+      // Assert
+      expect(find.text('status running'), findsOneWidget);
+      await tester.pumpWidget(const SizedBox());
+      notifierWithoutProvider.dispose();
+    });
 
-    testWidgets('a select that throws shows the error, then recovers', (
-      tester,
-    ) async {
+    testWidgets('a select that throws shows the error, then recovers', (tester) async {
       // Arrange
       final errors = <FlutterErrorDetails>[];
       final previous = FlutterError.onError;
@@ -809,31 +747,26 @@ void main() {
       expect(read, same(vm));
     });
 
-    testWidgets(
-      'unmount removes the listeners and disposes the Provider, and a later '
-      'notify is ignored instead of throwing',
-      (tester) async {
-        // Arrange
-        await tester.pumpWidget(view());
-        final created = vm;
+    testWidgets('unmount removes the listeners and disposes the Provider, and a later '
+        'notify is ignored instead of throwing', (tester) async {
+      // Arrange
+      await tester.pumpWidget(view());
+      final created = vm;
 
-        // Assert
-        expect(created.listened, isTrue);
+      // Assert
+      expect(created.listened, isTrue);
 
-        // Act
-        await tester.pumpWidget(const SizedBox());
+      // Act
+      await tester.pumpWidget(const SizedBox());
 
-        // Assert
-        expect(created.disposed, isTrue);
+      // Assert
+      expect(created.disposed, isTrue);
 
-        // Act
-        created.setStatus(Status.running);
-      },
-    );
+      // Act
+      created.setStatus(Status.running);
+    });
 
-    testWidgets('a watch removed from the tree stops listening', (
-      tester,
-    ) async {
+    testWidgets('a watch removed from the tree stops listening', (tester) async {
       // Arrange
       final notifier = _ProviderServer();
       var show = true;
@@ -843,12 +776,7 @@ void main() {
           StatefulBuilder(
             builder: (context, setState) {
               setOuter = setState;
-              return show
-                  ? notifier.watch(
-                      select: (s) => s.status,
-                      builder: (s) => Text('$s'),
-                    )
-                  : const SizedBox();
+              return show ? notifier.watch(select: (s) => s.status, builder: (s) => Text('$s')) : const SizedBox();
             },
           ),
         ),
@@ -870,8 +798,7 @@ void main() {
       // Arrange
       final first = _ProviderServer();
       final second = _ProviderServer()..state.name = 'second';
-      Widget app(_ProviderServer n) =>
-          _ltr(n.watch(select: (s) => s.name, builder: Text.new));
+      Widget app(_ProviderServer n) => _ltr(n.watch(select: (s) => s.name, builder: Text.new));
       await tester.pumpWidget(app(first));
 
       // Act
@@ -922,10 +849,7 @@ void main() {
       );
     }
 
-    Future<void> change({
-      required WidgetTester tester,
-      required void Function(_Bag) apply,
-    }) async {
+    Future<void> change({required WidgetTester tester, required void Function(_Bag) apply}) async {
       bag.change(apply);
       await tester.pump();
     }
@@ -978,9 +902,7 @@ void main() {
     });
 
     group('iteration order of sets and maps', () {
-      testWidgets('a set with the same elements in another order rebuilds', (
-        tester,
-      ) async {
+      testWidgets('a set with the same elements in another order rebuilds', (tester) async {
         // Arrange
         bag.state.set.addAll([1, 2]);
         await show(tester: tester, select: (b) => b.set);
@@ -997,18 +919,13 @@ void main() {
         expect(find.text('{2, 1}'), findsOneWidget);
       });
 
-      testWidgets('a map with the same entries in another order rebuilds', (
-        tester,
-      ) async {
+      testWidgets('a map with the same entries in another order rebuilds', (tester) async {
         // Arrange
         bag.state.map.addAll({'a': 1, 'b': 2});
         await show(tester: tester, select: (b) => b.map);
 
         // Act
-        await change(
-          tester: tester,
-          apply: (b) => b.map['a'] = b.map.remove('a')!,
-        );
+        await change(tester: tester, apply: (b) => b.map['a'] = b.map.remove('a')!);
 
         // Assert
         expect(find.text('{b: 2, a: 1}'), findsOneWidget);
@@ -1016,14 +933,9 @@ void main() {
     });
 
     group('lazy iterables and views', () {
-      testWidgets('a where() iterable rebuilds when its source changes', (
-        tester,
-      ) async {
+      testWidgets('a where() iterable rebuilds when its source changes', (tester) async {
         // Arrange
-        await show(
-          tester: tester,
-          select: (b) => b.list.where((e) => e.isEven),
-        );
+        await show(tester: tester, select: (b) => b.list.where((e) => e.isEven));
 
         // Act
         await change(tester: tester, apply: (b) => b.list.add(2));
@@ -1032,9 +944,7 @@ void main() {
         expect(find.text('(2)'), findsOneWidget);
       });
 
-      testWidgets('map.keys and map.values rebuild when the map changes', (
-        tester,
-      ) async {
+      testWidgets('map.keys and map.values rebuild when the map changes', (tester) async {
         // Arrange
         await show(tester: tester, select: (b) => [b.map.keys, b.map.values]);
 
@@ -1045,9 +955,7 @@ void main() {
         expect(find.text('[(a), (1)]'), findsOneWidget);
       });
 
-      testWidgets('map.entries is compared, not rebuilt every time', (
-        tester,
-      ) async {
+      testWidgets('map.entries is compared, not rebuilt every time', (tester) async {
         // Arrange
         bag.state.map['a'] = 1;
         await show(tester: tester, select: (b) => b.map.entries);
@@ -1067,234 +975,215 @@ void main() {
     });
 
     group('errors', () {
-      testWidgets(
-        'a select that throws, then returns the value of the last successful '
-        'build, shows that value again',
-        (tester) async {
-          // Arrange
-          final errors = <FlutterErrorDetails>[];
-          final previous = FlutterError.onError;
-          FlutterError.onError = errors.add;
-          try {
-            await show(
-              tester: tester,
-              select: (b) {
-                if (b.i == 1) {
-                  throw StateError('boom');
-                }
-                return b.i;
-              },
-            );
-
-            // Act
-            await change(tester: tester, apply: (b) => b.i = 1);
-
-            // Assert
-            expect(errors, isNotEmpty);
-            expect(find.byType(ErrorWidget), findsOneWidget);
-
-            // Act
-            await change(tester: tester, apply: (b) => b.i = 0);
-          } finally {
-            FlutterError.onError = previous;
-          }
-
-          // Assert
-          expect(find.byType(ErrorWidget), findsNothing);
-          expect(find.text('0'), findsOneWidget);
-        },
-      );
-
-      testWidgets(
-        'a new builder closure that throws, then the same value notified '
-        'again, shows the value',
-        (tester) async {
-          // Arrange
-          var fail = false;
-          final errors = <FlutterErrorDetails>[];
-          final previous = FlutterError.onError;
-          FlutterError.onError = errors.add;
-          late StateSetter setOuter;
-          try {
-            await tester.pumpWidget(
-              _ltr(
-                StatefulBuilder(
-                  builder: (context, setState) {
-                    setOuter = setState;
-                    return bag.watch(
-                      select: (b) => b.i,
-                      builder: (i) {
-                        if (fail) {
-                          throw StateError('boom');
-                        }
-                        return Text('$i');
-                      },
-                    );
-                  },
-                ),
-              ),
-            );
-
-            // Act
-            setOuter(() => fail = true);
-            await tester.pump();
-
-            // Assert
-            expect(errors, isNotEmpty);
-
-            // Act
-            fail = false;
-            await change(tester: tester, apply: (_) {});
-          } finally {
-            FlutterError.onError = previous;
-          }
-
-          // Assert
-          expect(find.text('0'), findsOneWidget);
-        },
-      );
-    });
-
-    group('notify while the tree is being built', () {
-      testWidgets(
-        'a notify from a LayoutBuilder under a Provider does not throw',
-        (tester) async {
-          // Arrange
-          late _BagNotifier created;
+      testWidgets('a select that throws, then returns the value of the last successful '
+          'build, shows that value again', (tester) async {
+        // Arrange
+        final errors = <FlutterErrorDetails>[];
+        final previous = FlutterError.onError;
+        FlutterError.onError = errors.add;
+        try {
+          await show(
+            tester: tester,
+            select: (b) {
+              if (b.i == 1) {
+                throw StateError('boom');
+              }
+              return b.i;
+            },
+          );
 
           // Act
+          await change(tester: tester, apply: (b) => b.i = 1);
+
+          // Assert
+          expect(errors, isNotEmpty);
+          expect(find.byType(ErrorWidget), findsOneWidget);
+
+          // Act
+          await change(tester: tester, apply: (b) => b.i = 0);
+        } finally {
+          FlutterError.onError = previous;
+        }
+
+        // Assert
+        expect(find.byType(ErrorWidget), findsNothing);
+        expect(find.text('0'), findsOneWidget);
+      });
+
+      testWidgets('a new builder closure that throws, then the same value notified '
+          'again, shows the value', (tester) async {
+        // Arrange
+        var fail = false;
+        final errors = <FlutterErrorDetails>[];
+        final previous = FlutterError.onError;
+        FlutterError.onError = errors.add;
+        late StateSetter setOuter;
+        try {
           await tester.pumpWidget(
             _ltr(
-              stateView<_BagNotifier, _Bag>(
-                create: () => created = _BagNotifier(),
-                builder: (context, provider, state) => Column(
-                  children: [
-                    provider.watch(
-                      select: (b) => b.i,
-                      builder: (i) => Text('watch $i'),
-                    ),
-                    LayoutBuilder(
-                      builder: (context, _) {
-                        if (provider.state.i == 0) {
-                          provider.change((b) => b.i = 1);
-                        }
-                        return const SizedBox();
-                      },
-                    ),
-                  ],
-                ),
+              StatefulBuilder(
+                builder: (context, setState) {
+                  setOuter = setState;
+                  return bag.watch(
+                    select: (b) => b.i,
+                    builder: (i) {
+                      if (fail) {
+                        throw StateError('boom');
+                      }
+                      return Text('$i');
+                    },
+                  );
+                },
               ),
             ),
           );
 
-          // Assert
-          expect(tester.takeException(), isNull);
-
           // Act
+          setOuter(() => fail = true);
           await tester.pump();
 
           // Assert
-          expect(find.text('watch 1'), findsOneWidget);
+          expect(errors, isNotEmpty);
 
           // Act
-          await tester.pumpWidget(const SizedBox());
+          fail = false;
+          await change(tester: tester, apply: (_) {});
+        } finally {
+          FlutterError.onError = previous;
+        }
 
-          // Assert
-          expect(created.disposed, isTrue);
-        },
-      );
+        // Assert
+        expect(find.text('0'), findsOneWidget);
+      });
     });
-  });
 
-  group('notify during build', () {
-    testWidgets(
-      'a builder also rebuilt by its parent builds once, with no extra frame',
-      (tester) async {
+    group('notify while the tree is being built', () {
+      testWidgets('a notify from a LayoutBuilder under a Provider does not throw', (tester) async {
         // Arrange
-        var builds = 0;
-        var notifyOnce = false;
-        final key = GlobalKey<_RebuilderState>();
+        late _BagNotifier created;
+
+        // Act
         await tester.pumpWidget(
           _ltr(
-            Provider<_ProviderPair>(
-              create: (_) => _ProviderPair(),
-              builder: (context, provider, child) => _Rebuilder(
-                key: key,
-                builder: (context) => Column(
-                  children: [
-                    Builder(
-                      builder: (context) {
-                        if (notifyOnce) {
-                          notifyOnce = false;
-                          provider.setA(1);
-                        }
-                        return const SizedBox();
-                      },
-                    ),
-                    ProviderBuilder<_ProviderPair>(
-                      select: (p) => p.state.a,
-                      builder: (p) {
-                        builds++;
-                        return Text('${p.state.a}');
-                      },
-                    ),
-                  ],
-                ),
+            stateView<_BagNotifier, _Bag>(
+              create: () => created = _BagNotifier(),
+              builder: (context, provider, state) => Column(
+                children: [
+                  provider.watch(select: (b) => b.i, builder: (i) => Text('watch $i')),
+                  LayoutBuilder(
+                    builder: (context, _) {
+                      if (provider.state.i == 0) {
+                        provider.change((b) => b.i = 1);
+                      }
+                      return const SizedBox();
+                    },
+                  ),
+                ],
               ),
             ),
           ),
         );
 
-        // Act
-        notifyOnce = true;
-        key.currentState!.rebuild();
-        await tester.pump();
-
         // Assert
-        expect(find.text('1'), findsOneWidget);
-        expect(builds, 2);
+        expect(tester.takeException(), isNull);
 
         // Act
         await tester.pump();
 
         // Assert
-        expect(builds, 2, reason: 'no second build in an extra frame');
-      },
-    );
+        expect(find.text('watch 1'), findsOneWidget);
 
-    testWidgets(
-      'a notify from the builder itself, like a normalisation done in build, '
-      'is not lost',
-      (tester) async {
-        // Arrange
-        late _ProviderPair vm;
-        await tester.pumpWidget(
-          _ltr(
-            Provider<_ProviderPair>(
-              create: (_) => vm = _ProviderPair(),
-              builder: (context, provider, child) =>
+        // Act
+        await tester.pumpWidget(const SizedBox());
+
+        // Assert
+        expect(created.disposed, isTrue);
+      });
+    });
+  });
+
+  group('notify during build', () {
+    testWidgets('a builder also rebuilt by its parent builds once, with no extra frame', (tester) async {
+      // Arrange
+      var builds = 0;
+      var notifyOnce = false;
+      final key = GlobalKey<_RebuilderState>();
+      await tester.pumpWidget(
+        _ltr(
+          Provider<_ProviderPair>(
+            create: (_) => _ProviderPair(),
+            builder: (context, provider, child) => _Rebuilder(
+              key: key,
+              builder: (context) => Column(
+                children: [
+                  Builder(
+                    builder: (context) {
+                      if (notifyOnce) {
+                        notifyOnce = false;
+                        provider.setA(1);
+                      }
+                      return const SizedBox();
+                    },
+                  ),
                   ProviderBuilder<_ProviderPair>(
                     select: (p) => p.state.a,
                     builder: (p) {
-                      final shown = p.state.a;
-                      if (shown == 1) {
-                        p.setA(2);
-                      }
-                      return Text('$shown');
+                      builds++;
+                      return Text('${p.state.a}');
                     },
                   ),
+                ],
+              ),
             ),
           ),
-        );
+        ),
+      );
 
-        // Act
-        vm.setA(1);
-        await tester.pump();
-        await tester.pump();
+      // Act
+      notifyOnce = true;
+      key.currentState!.rebuild();
+      await tester.pump();
 
-        // Assert
-        expect(find.text('2'), findsOneWidget);
-      },
-    );
+      // Assert
+      expect(find.text('1'), findsOneWidget);
+      expect(builds, 2);
+
+      // Act
+      await tester.pump();
+
+      // Assert
+      expect(builds, 2, reason: 'no second build in an extra frame');
+    });
+
+    testWidgets('a notify from the builder itself, like a normalisation done in build, '
+        'is not lost', (tester) async {
+      // Arrange
+      late _ProviderPair vm;
+      await tester.pumpWidget(
+        _ltr(
+          Provider<_ProviderPair>(
+            create: (_) => vm = _ProviderPair(),
+            builder: (context, provider, child) => ProviderBuilder<_ProviderPair>(
+              select: (p) => p.state.a,
+              builder: (p) {
+                final shown = p.state.a;
+                if (shown == 1) {
+                  p.setA(2);
+                }
+                return Text('$shown');
+              },
+            ),
+          ),
+        ),
+      );
+
+      // Act
+      vm.setA(1);
+      await tester.pump();
+      await tester.pump();
+
+      // Assert
+      expect(find.text('2'), findsOneWidget);
+    });
   });
 }

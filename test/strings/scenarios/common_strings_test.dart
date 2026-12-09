@@ -48,23 +48,13 @@ const String _csv =
 void main() {
   test('common --dry-run lists the moves and changes nothing', () async {
     // Arrange
-    final app = packageWith(<String, String>{
-      _csvPath: _csv,
-      'lib/main.dart': 'final a = S.tasks.settings;\n',
-    });
+    final app = packageWith(<String, String>{_csvPath: _csv, 'lib/main.dart': 'final a = S.tasks.settings;\n'});
 
     // Act
-    final result = await runScript(
-      script: 'strings_common',
-      arguments: <String>[_csvPath, '--dry-run'],
-      package: app,
-    );
+    final result = await runScript(script: 'strings_common', arguments: <String>[_csvPath, '--dry-run'], package: app);
 
     // Assert
-    expect(
-      result.stdout,
-      contains('S.tasks.settings, S.settings.title -> S.common.settings'),
-    );
+    expect(result.stdout, contains('S.tasks.settings, S.settings.title -> S.common.settings'));
     expect(File(p.join(app, _csvPath)).readAsStringSync(), _csv);
   });
 
@@ -72,19 +62,13 @@ void main() {
     // Arrange
     final app = packageWith(<String, String>{
       _csvPath: _csv,
-      'lib/src/features/tasks/tasks_view.dart':
-          'final a = S.tasks.settings;\nfinal b = S.tasks.remove;\n',
-      'lib/src/features/settings/settings_view.dart':
-          'final title = S.settings.title;\n',
+      'lib/src/features/tasks/tasks_view.dart': 'final a = S.tasks.settings;\nfinal b = S.tasks.remove;\n',
+      'lib/src/features/settings/settings_view.dart': 'final title = S.settings.title;\n',
       'test/settings_test.dart': 'final t = S.settings.title;\n',
     });
 
     // Act
-    final result = await runScript(
-      script: 'strings_common',
-      arguments: <String>[_csvPath, '--yes'],
-      package: app,
-    );
+    final result = await runScript(script: 'strings_common', arguments: <String>[_csvPath, '--yes'], package: app);
     String read(String path) => File(p.join(app, path)).readAsStringSync();
 
     // Assert
@@ -95,31 +79,18 @@ void main() {
       'common;settings;Settings;Réglages\n'
       'tasks;remove;Remove;Supprimer\n',
     );
-    expect(
-      read('lib/src/features/tasks/tasks_view.dart'),
-      'final a = S.common.settings;\nfinal b = S.tasks.remove;\n',
-    );
-    expect(
-      read('lib/src/features/settings/settings_view.dart'),
-      'final title = S.common.settings;\n',
-    );
+    expect(read('lib/src/features/tasks/tasks_view.dart'), 'final a = S.common.settings;\nfinal b = S.tasks.remove;\n');
+    expect(read('lib/src/features/settings/settings_view.dart'), 'final title = S.common.settings;\n');
     expect(read('test/settings_test.dart'), 'final t = S.common.settings;\n');
     expect(read('lib/gen/strings.g.dart'), contains('final class _Common {'));
   });
 
   test('a group the code reads whole keeps its strings', () async {
     // Arrange
-    final app = packageWith(<String, String>{
-      _csvPath: _csv,
-      'lib/main.dart': 'final texts = S.tasks;\n',
-    });
+    final app = packageWith(<String, String>{_csvPath: _csv, 'lib/main.dart': 'final texts = S.tasks;\n'});
 
     // Act
-    final result = await runScript(
-      script: 'strings_common',
-      arguments: <String>[_csvPath, '--yes'],
-      package: app,
-    );
+    final result = await runScript(script: 'strings_common', arguments: <String>[_csvPath, '--yes'], package: app);
 
     // Assert
     expect(result.stdout, contains('reads S.tasks whole'));

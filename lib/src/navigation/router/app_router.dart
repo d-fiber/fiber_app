@@ -99,8 +99,7 @@ final class AppRouter implements RouterConfig<RouteStack> {
   /// AppRouter.defaultObservers.add(AnalytikaNavigatorObserver.new);
   /// runApp(MaterialApp.router(routerConfig: appRouter));
   /// ```
-  static final NavigatorObserverRegistry defaultObservers =
-      NavigatorObserverRegistry();
+  static final NavigatorObserverRegistry defaultObservers = NavigatorObserverRegistry();
 
   /// The animation of the screens that set none.
   final NavigatorTransition transition;
@@ -116,17 +115,11 @@ final class AppRouter implements RouterConfig<RouteStack> {
   /// ```dart
   /// appRouter.current.stream.listen((screen) => log(screen?.location));
   /// ```
-  late final Observable<RouteState?> current = _follow<RouteState?>(
-    read: () => _stack.top?.state,
-    same: identical,
-  );
+  late final Observable<RouteState?> current = _follow<RouteState?>(read: () => _stack.top?.state, same: identical);
 
   /// The screen under the current one, `null` when there is none: where
   /// the user comes from. It changes like [current], one entry at a time.
-  late final Observable<RouteState?> previous = _follow<RouteState?>(
-    read: () => _stack.below?.state,
-    same: identical,
-  );
+  late final Observable<RouteState?> previous = _follow<RouteState?>(read: () => _stack.below?.state, same: identical);
 
   /// Every screen of the stack, the bottom one first, as a list that
   /// cannot be changed.
@@ -138,8 +131,7 @@ final class AppRouter implements RouterConfig<RouteStack> {
   /// appRouter.stack.stream.listen((screens) => print(screens.length));
   /// ```
   late final Observable<List<RouteState>> stack = _follow<List<RouteState>>(
-    read: () =>
-        List.unmodifiable([for (final entry in _stack.entries) entry.state]),
+    read: () => List.unmodifiable([for (final entry in _stack.entries) entry.state]),
     same: _sameScreens,
   );
 
@@ -147,9 +139,7 @@ final class AppRouter implements RouterConfig<RouteStack> {
   ///
   /// Unlike [current], it changes only when the URL does: a second
   /// `/item/2` pushed on the first keeps it.
-  late final Observable<Uri?> location = _follow<Uri?>(
-    read: () => _stack.top?.uri,
-  );
+  late final Observable<Uri?> location = _follow<Uri?>(read: () => _stack.top?.uri);
 
   /// Whether [pop] has something to close: a screen under the current one,
   /// or a dialog or a sheet above it.
@@ -163,18 +153,12 @@ final class AppRouter implements RouterConfig<RouteStack> {
 
   /// Whether a single screen is open, so that the back button leaves the
   /// app. A dialog shown above it does not count: see [canPop].
-  late final Observable<bool> isRoot = _follow<bool>(
-    read: () => _stack.entries.length == 1,
-  );
+  late final Observable<bool> isRoot = _follow<bool>(read: () => _stack.entries.length == 1);
 
   /// The number of screens in the stack, dialogs not counted.
-  late final Observable<int> depth = _follow<int>(
-    read: () => _stack.entries.length,
-  );
+  late final Observable<int> depth = _follow<int>(read: () => _stack.entries.length);
 
-  final StreamController<void> _changes = StreamController<void>.broadcast(
-    sync: true,
-  );
+  final StreamController<void> _changes = StreamController<void>.broadcast(sync: true);
   final Map<Type, Observable<bool>> _isOn = {};
   final Map<Type, Observable<bool>> _contains = {};
   final Map<String, Observable<bool>> _isIn = {};
@@ -207,23 +191,15 @@ final class AppRouter implements RouterConfig<RouteStack> {
   }) {
     final matcher = RouteMatcher(routes);
     _redirector = RouteRedirector(matcher: matcher, redirect: redirect);
-    final opened = WidgetsFlutterBinding.ensureInitialized()
-        .platformDispatcher
-        .defaultRouteName;
-    _provider = AppRouteInformationProvider(
-      Uri.parse(opened == '/' ? initialLocation : opened),
-    );
+    final opened = WidgetsFlutterBinding.ensureInitialized().platformDispatcher.defaultRouteName;
+    _provider = AppRouteInformationProvider(Uri.parse(opened == '/' ? initialLocation : opened));
     _delegate = AppRouterDelegate(
       scope: (navigator) => _AppRouterScope(router: this, child: navigator),
       defaults: defaultObservers,
       observers: [...observers, _RouteChangesObserver(_announceChange)],
     )..addListener(_announceChange);
     _parser = AppRouteParser(
-      resolver: RouteResolver(
-        matcher: matcher,
-        transition: transition,
-        notFound: notFound,
-      ),
+      resolver: RouteResolver(matcher: matcher, transition: transition, notFound: notFound),
       redirector: _redirector,
       current: () => _delegate.currentConfiguration,
     );
@@ -268,19 +244,12 @@ final class AppRouter implements RouterConfig<RouteStack> {
   /// ```dart
   /// final onCart = appRouter.isOn<CartView>().value;
   /// ```
-  Observable<bool> isOn<V>() => _isOn.putIfAbsent(
-    V,
-    () => _follow<bool>(read: () => _stack.top?.state.view == V),
-  );
+  Observable<bool> isOn<V>() => _isOn.putIfAbsent(V, () => _follow<bool>(read: () => _stack.top?.state.view == V));
 
   /// Whether a [V] is somewhere in the stack, one observable per [V] like
   /// [isOn].
-  Observable<bool> contains<V>() => _contains.putIfAbsent(
-    V,
-    () => _follow<bool>(
-      read: () => _stack.entries.any((entry) => entry.state.view == V),
-    ),
-  );
+  Observable<bool> contains<V>() =>
+      _contains.putIfAbsent(V, () => _follow<bool>(read: () => _stack.entries.any((entry) => entry.state.view == V)));
 
   /// Whether the screen on top is [folder] or under it, one observable per
   /// folder like [isOn]:
@@ -288,30 +257,24 @@ final class AppRouter implements RouterConfig<RouteStack> {
   /// ```dart
   /// appRouter.isIn(AppLocations.shop).stream.listen(showCartButton);
   /// ```
-  Observable<bool> isIn(RouteFolder folder) => _isIn.putIfAbsent(
-    folder.path,
-    () => _follow<bool>(read: () => _stack.top?.state.isIn(folder) ?? false),
-  );
+  Observable<bool> isIn(RouteFolder folder) =>
+      _isIn.putIfAbsent(folder.path, () => _follow<bool>(read: () => _stack.top?.state.isIn(folder) ?? false));
 
   /// Opens [location] on top of the current screen, and completes with
   /// the result it is closed with ([pop]), `null` when closed otherwise.
   /// [transition] wins over the animation of the screen.
-  Future<T?> push<T extends Object?>({
-    required String location,
-    NavigatorTransition? transition,
-  }) => _navigateAwaiting<T>(
-    location: location,
-    intent: PushIntent(base: _stack, transition: transition),
-  );
+  Future<T?> push<T extends Object?>({required String location, NavigatorTransition? transition}) =>
+      _navigateAwaiting<T>(
+        location: location,
+        intent: PushIntent(base: _stack, transition: transition),
+      );
 
   /// Opens [location] in place of the current screen, like [push].
-  Future<T?> replace<T extends Object?>({
-    required String location,
-    NavigatorTransition? transition,
-  }) => _navigateAwaiting<T>(
-    location: location,
-    intent: ReplaceIntent(base: _stack, transition: transition),
-  );
+  Future<T?> replace<T extends Object?>({required String location, NavigatorTransition? transition}) =>
+      _navigateAwaiting<T>(
+        location: location,
+        intent: ReplaceIntent(base: _stack, transition: transition),
+      );
 
   /// Opens [location] alone: every other screen is closed.
   void go({required String location, NavigatorTransition? transition}) {
@@ -339,9 +302,7 @@ final class AppRouter implements RouterConfig<RouteStack> {
   /// [V].
   void popUntil<V>() {
     _closeRoutesAboveScreens();
-    final index = _stack.entries.lastIndexWhere(
-      (entry) => entry.state.view == V,
-    );
+    final index = _stack.entries.lastIndexWhere((entry) => entry.state.view == V);
     _delegate.keep(index + 1);
   }
 
@@ -366,14 +327,8 @@ final class AppRouter implements RouterConfig<RouteStack> {
   /// An observable of what [read] gives, read again once after each burst
   /// of changes of the stack, and heard only when [same] (`==` by default)
   /// tells it changed.
-  Observable<T> _follow<T>({
-    required T Function() read,
-    ObservableEquality<T>? same,
-  }) => ComputedObservable<T>(
-    read: read,
-    changes: () => _changes.stream,
-    same: same,
-  );
+  Observable<T> _follow<T>({required T Function() read, ObservableEquality<T>? same}) =>
+      ComputedObservable<T>(read: read, changes: () => _changes.stream, same: same);
 
   /// Tells the observables that the stack, or a dialog above it, may have
   /// changed.
@@ -384,10 +339,7 @@ final class AppRouter implements RouterConfig<RouteStack> {
 
   /// Opens [location] as [intent] asks, and completes with the result of
   /// its screen.
-  Future<T?> _navigateAwaiting<T extends Object?>({
-    required String location,
-    required AwaitedIntent intent,
-  }) {
+  Future<T?> _navigateAwaiting<T extends Object?>({required String location, required AwaitedIntent intent}) {
     _checkNotDisposed();
     _provider.navigate(uri: Uri.parse(location), intent: intent);
     return intent.result<T>();
@@ -432,8 +384,7 @@ final class AppRouter implements RouterConfig<RouteStack> {
   /// changes.
   void _redirectAgain() {
     if (_isDisposed) return;
-    if (current.value case final state?
-        when _redirector.targetOf(state.uri) != null) {
+    if (current.value case final state? when _redirector.targetOf(state.uri) != null) {
       go(location: '${state.uri}');
     }
   }
@@ -448,8 +399,7 @@ final class _AppRouterScope extends InheritedWidget {
   const _AppRouterScope({required this.router, required super.child});
 
   @override
-  bool updateShouldNotify(_AppRouterScope oldWidget) =>
-      router != oldWidget.router;
+  bool updateShouldNotify(_AppRouterScope oldWidget) => router != oldWidget.router;
 }
 
 /// Tells the router about the routes that are not screens of the stack,
@@ -460,18 +410,14 @@ final class _RouteChangesObserver extends NavigatorObserver {
   _RouteChangesObserver(this._onChange);
 
   @override
-  void didPush(Route<Object?> route, Route<Object?>? previousRoute) =>
-      _onChange();
+  void didPush(Route<Object?> route, Route<Object?>? previousRoute) => _onChange();
 
   @override
-  void didPop(Route<Object?> route, Route<Object?>? previousRoute) =>
-      _onChange();
+  void didPop(Route<Object?> route, Route<Object?>? previousRoute) => _onChange();
 
   @override
-  void didRemove(Route<Object?> route, Route<Object?>? previousRoute) =>
-      _onChange();
+  void didRemove(Route<Object?> route, Route<Object?>? previousRoute) => _onChange();
 
   @override
-  void didReplace({Route<Object?>? newRoute, Route<Object?>? oldRoute}) =>
-      _onChange();
+  void didReplace({Route<Object?>? newRoute, Route<Object?>? oldRoute}) => _onChange();
 }

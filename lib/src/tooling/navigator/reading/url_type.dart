@@ -52,21 +52,14 @@ final class UrlType {
 
   /// The type [declared] of a parameter, wrapping its value in
   /// [extensionType] when it is one, whose value is of [kind].
-  const UrlType({
-    required this.declared,
-    required this.kind,
-    this.extensionType,
-  });
+  const UrlType({required this.declared, required this.kind, this.extensionType});
 
   /// The type of [parameter] of the view [view].
   ///
   /// Throws a [TypeOutsideUrlRefusal] when a URL cannot hold its value, and
   /// the refusals of [checkExtensionType] when it is an extension type the
   /// route cannot build.
-  factory UrlType.of({
-    required FormalParameterElement parameter,
-    required String view,
-  }) {
+  factory UrlType.of({required FormalParameterElement parameter, required String view}) {
     final declared = parameter.type;
     final extensionType = switch (declared) {
       InterfaceType(element: final ExtensionTypeElement element) => element,
@@ -82,17 +75,9 @@ final class UrlType {
       );
     }
     if (extensionType != null) {
-      checkExtensionType(
-        extensionType: extensionType,
-        parameter: parameter,
-        view: view,
-      );
+      checkExtensionType(extensionType: extensionType, parameter: parameter, view: view);
     }
-    return UrlType(
-      declared: declared,
-      kind: kind,
-      extensionType: extensionType,
-    );
+    return UrlType(declared: declared, kind: kind, extensionType: extensionType);
   }
 
   /// The type of the value the URL holds: the representation of
@@ -100,8 +85,7 @@ final class UrlType {
   DartType get value => extensionType?.representation.type ?? declared;
 
   /// Whether the declared type accepts `null`.
-  bool get isNullable =>
-      declared.nullabilitySuffix == NullabilitySuffix.question;
+  bool get isNullable => declared.nullabilitySuffix == NullabilitySuffix.question;
 }
 
 /// What a value of [type] holds in a URL, `null` when no URL can hold it.
@@ -112,22 +96,18 @@ UrlValueKind? _kindOf(DartType type) => switch (type) {
   _ when type.isDartCoreNum => UrlValueKind.number,
   _ when type.isDartCoreBool => UrlValueKind.boolean,
   InterfaceType(element: EnumElement()) => UrlValueKind.enumValue,
-  InterfaceType(:final element) when element.library.isDartCore =>
-    switch (element.name) {
-      'DateTime' => UrlValueKind.dateTime,
-      'Duration' => UrlValueKind.duration,
-      'Uri' => UrlValueKind.uri,
-      _ => null,
-    },
+  InterfaceType(:final element) when element.library.isDartCore => switch (element.name) {
+    'DateTime' => UrlValueKind.dateTime,
+    'Duration' => UrlValueKind.duration,
+    'Uri' => UrlValueKind.uri,
+    _ => null,
+  },
   _ => null,
 };
 
 /// [type] as the refusal of a type outside the URL names it, with the type
 /// it wraps when it is the extension type [extensionType].
-String _describe({
-  required DartType type,
-  required ExtensionTypeElement? extensionType,
-}) {
+String _describe({required DartType type, required ExtensionTypeElement? extensionType}) {
   final name = type.getDisplayString();
   return switch (extensionType) {
     final extensionType? =>

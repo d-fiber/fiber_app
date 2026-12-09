@@ -72,14 +72,7 @@ final class ProviderMulti4<
   final P4 Function() create4;
 
   /// Builds the screen once. Never rebuilt by `notifyListeners()`.
-  final Widget Function(
-    BuildContext context,
-    P1 provider1,
-    P2 provider2,
-    P3 provider3,
-    P4 provider4,
-  )
-  builder;
+  final Widget Function(BuildContext context, P1 provider1, P2 provider2, P3 provider3, P4 provider4) builder;
 
   /// The notifiers created by the `create` functions, given to [builder].
   const ProviderMulti4({

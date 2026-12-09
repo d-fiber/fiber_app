@@ -56,8 +56,7 @@ LineNumber _lineAt({required List<int> bytes, required int offset}) {
   for (var index = 0; index < offset && index < bytes.length; index++) {
     final isLineBreak =
         bytes[index] == _lineFeed ||
-        (bytes[index] == _carriageReturn &&
-            (index + 1 >= bytes.length || bytes[index + 1] != _lineFeed));
+        (bytes[index] == _carriageReturn && (index + 1 >= bytes.length || bytes[index + 1] != _lineFeed));
     if (isLineBreak) {
       line = line.next;
     }

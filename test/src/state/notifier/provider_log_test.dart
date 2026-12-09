@@ -46,48 +46,26 @@ final class _AppPackage {
   const _AppPackage({required this.root, required this.context});
 
   static Future<_AppPackage> create() async {
-    final root = (await Directory.systemTemp.createTemp('provider_log'))
-        .resolveSymbolicLinksSync();
+    final root = (await Directory.systemTemp.createTemp('provider_log')).resolveSymbolicLinksSync();
     final source = File('.dart_tool/package_config.json');
     final json = jsonDecode(source.readAsStringSync()) as Map<String, Object?>;
     final packages = <Map<String, Object?>>[
-      for (final package
-          in (json['packages']! as List<Object?>).cast<Map<String, Object?>>())
-        <String, Object?>{
-          ...package,
-          'rootUri': '${source.absolute.uri.resolve('${package['rootUri']}')}',
-        },
+      for (final package in (json['packages']! as List<Object?>).cast<Map<String, Object?>>())
+        <String, Object?>{...package, 'rootUri': '${source.absolute.uri.resolve('${package['rootUri']}')}'},
       <String, Object?>{'name': 'app', 'rootUri': '../', 'packageUri': 'lib/'},
     ];
     File(p.join(root, '.dart_tool', 'package_config.json'))
       ..createSync(recursive: true)
-      ..writeAsStringSync(
-        jsonEncode(<String, Object?>{'configVersion': 2, 'packages': packages}),
-      );
+      ..writeAsStringSync(jsonEncode(<String, Object?>{'configVersion': 2, 'packages': packages}));
     File(p.join(root, 'pubspec.yaml')).writeAsStringSync('name: app\n');
-    final flutter = packages.firstWhere(
-      (package) => package['name'] == 'flutter',
-    );
-    final sdk = p.join(
-      p.fromUri(Uri.parse('${flutter['rootUri']}')),
-      '..',
-      '..',
-      'bin',
-      'cache',
-      'dart-sdk',
-    );
-    final collection = AnalysisContextCollection(
-      includedPaths: <String>[root],
-      sdkPath: p.normalize(sdk),
-    );
+    final flutter = packages.firstWhere((package) => package['name'] == 'flutter');
+    final sdk = p.join(p.fromUri(Uri.parse('${flutter['rootUri']}')), '..', '..', 'bin', 'cache', 'dart-sdk');
+    final collection = AnalysisContextCollection(includedPaths: <String>[root], sdkPath: p.normalize(sdk));
     return _AppPackage(root: root, context: collection.contextFor(root));
   }
 
   /// The errors of `lib/<name>.dart` holding [code].
-  Future<List<String>> errorsOf({
-    required String name,
-    required String code,
-  }) async {
+  Future<List<String>> errorsOf({required String name, required String code}) async {
     final path = p.join(root, 'lib', '$name.dart');
     File(path)
       ..createSync(recursive: true)
@@ -173,15 +151,7 @@ log.trace(message: 'Cart read.');
 
     // Assert
     expect(errors, <String>[
-      for (final member in <String>[
-        'trace',
-        'debug',
-        'info',
-        'warning',
-        'error',
-        'fatal',
-        'tag',
-      ])
+      for (final member in <String>['trace', 'debug', 'info', 'warning', 'error', 'fatal', 'tag'])
         "The member '$member' isn't defined for the type 'LogGroups'.",
     ]);
   });

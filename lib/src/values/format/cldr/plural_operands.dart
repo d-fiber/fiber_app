@@ -107,10 +107,7 @@ final class PluralOperands {
   /// wrote it: its digits and its decimal separator are read, its sign,
   /// grouping separators and any other character are skipped, so that
   /// `-1 234,50` in French gives the operands of `1234.50`.
-  factory PluralOperands.written({
-    required String text,
-    required NumberSymbols symbols,
-  }) {
+  factory PluralOperands.written({required String text, required NumberSymbols symbols}) {
     final zero = symbols.ZERO_DIGIT.codeUnitAt(0);
     final separator = symbols.DECIMAL_SEP;
     final ascii = StringBuffer();

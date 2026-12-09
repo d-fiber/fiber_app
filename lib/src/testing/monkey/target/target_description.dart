@@ -130,9 +130,7 @@ String _describeType(Element element) {
     final name = widget.runtimeType.toString();
     if (debugIsWidgetLocalCreation(widget)) {
       local = name;
-    } else if (public == null &&
-        !name.startsWith('_') &&
-        !_plumbing.contains(name.split('<').first)) {
+    } else if (public == null && !name.startsWith('_') && !_plumbing.contains(name.split('<').first)) {
       public = name;
     }
   }

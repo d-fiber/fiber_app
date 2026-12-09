@@ -67,13 +67,9 @@ final class TimelineView extends StatelessWidget {
                   itemBuilder: (context, index) => switch (visible[index]) {
                     final RebuildEvent event => RebuildTile(
                       event: event,
-                      notifier: controller.stats?.notifier(
-                        controller.notifierIdOf(event),
-                      ),
+                      notifier: controller.stats?.notifier(controller.notifierIdOf(event)),
                     ),
-                    final UselessNotifyEvent event => UselessNotifyTile(
-                      event: event,
-                    ),
+                    final UselessNotifyEvent event => UselessNotifyTile(event: event),
                   },
                 ),
         ),

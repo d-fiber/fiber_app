@@ -33,8 +33,7 @@ import 'package:flutter_test/flutter_test.dart';
 import '../support/refusals.dart';
 import 'support/generated_code.dart';
 
-List<String> _textsOf(String csv) =>
-    StringTable.parse(csv).groups.single.strings.single.texts;
+List<String> _textsOf(String csv) => StringTable.parse(csv).groups.single.strings.single.texts;
 
 void main() {
   test('a header written with capitals is refused', () {
@@ -77,10 +76,7 @@ void main() {
     const csv = 'group;id;en\ncommon;a;A\r\ncommon;b;B\rcommon;c;C';
 
     // Act
-    final ids = [
-      for (final string in StringTable.parse(csv).groups.single.strings)
-        string.id,
-    ];
+    final ids = [for (final string in StringTable.parse(csv).groups.single.strings) string.id];
 
     // Assert
     expect(ids, ['a', 'b', 'c']);
@@ -171,12 +167,7 @@ void main() {
     final generated = generatedOf(csv);
 
     // Assert
-    expect(
-      generated,
-      containsCode(
-        "switch (_language ?? S.current) { Language.fr => ' ', _ => '-' }",
-      ),
-    );
+    expect(generated, containsCode("switch (_language ?? S.current) { Language.fr => ' ', _ => '-' }"));
   });
 
   test('blank cells after the last language are ignored, filled ones not', () {
@@ -204,10 +195,7 @@ void main() {
 
     // Assert
     expect(languages, ['fr', 'fr-FR']);
-    expect(
-      parseSame,
-      throwsA(isRefusal<RepeatedLanguage>(['Line 1', '"fr_FR"'])),
-    );
+    expect(parseSame, throwsA(isRefusal<RepeatedLanguage>(['Line 1', '"fr_FR"'])));
   });
 
   test('zh-Hant-TW and zh_hant_tw are the same language', () {
@@ -226,20 +214,10 @@ void main() {
     const csv = 'group;id;new;for;in;do;tag;int\ncommon;next;a;b;c;d;e;f\n';
 
     // Act
-    final names = [
-      for (final language in StringTable.parse(csv).languages)
-        language.memberName,
-    ];
+    final names = [for (final language in StringTable.parse(csv).languages) language.memberName];
 
     // Assert
-    expect(names, [
-      'languageNew',
-      'languageFor',
-      'languageIn',
-      'languageDo',
-      'languageTag',
-      'int',
-    ]);
+    expect(names, ['languageNew', 'languageFor', 'languageIn', 'languageDo', 'languageTag', 'int']);
   });
 
   test('control characters in a text are kept in its literal', () {

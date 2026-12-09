@@ -33,10 +33,7 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   test('the fallback is the first text of the row that is not empty', () {
     // Arrange
-    const string = TranslatedString(
-      id: StringId('hello'),
-      texts: ['', 'Bonjour', 'Hallo'],
-    );
+    const string = TranslatedString(id: StringId('hello'), texts: ['', 'Bonjour', 'Hallo']);
 
     // Act
     final fallback = string.fallback;

@@ -59,8 +59,7 @@ final class _ReadInInitStateState extends State<_ReadInInitState> {
   Widget build(BuildContext context) => const SizedBox();
 }
 
-Widget _wrap(Widget child) =>
-    Directionality(textDirection: TextDirection.ltr, child: child);
+Widget _wrap(Widget child) => Directionality(textDirection: TextDirection.ltr, child: child);
 
 void main() {
   testWidgets('finds the Provider above, from a callback', (tester) async {
@@ -98,8 +97,7 @@ void main() {
       _wrap(
         Provider<_Auth>(
           create: (_) => created = _Auth(),
-          builder: (context, provider, child) =>
-              _ReadInInitState((auth) => read = auth),
+          builder: (context, provider, child) => _ReadInInitState((auth) => read = auth),
         ),
       ),
     );
@@ -168,9 +166,7 @@ void main() {
     );
   });
 
-  testWidgets('asserts when called in the builder of a LayoutBuilder', (
-    tester,
-  ) async {
+  testWidgets('asserts when called in the builder of a LayoutBuilder', (tester) async {
     // Act
     await tester.pumpWidget(
       _wrap(
@@ -197,9 +193,7 @@ void main() {
     );
   });
 
-  testWidgets('throws an error naming the type and the widget when not found', (
-    tester,
-  ) async {
+  testWidgets('throws an error naming the type and the widget when not found', (tester) async {
     // Arrange
     late BuildContext context;
     await tester.pumpWidget(

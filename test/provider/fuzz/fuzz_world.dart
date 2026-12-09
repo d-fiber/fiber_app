@@ -123,9 +123,7 @@ final class Slot {
   bool get painted => hide == 0 || hide == 5;
 
   /// Tickers disabled for its watch (it then defers its updates).
-  bool hidden(World world) =>
-      !updateWhenHidden &&
-      (hide == 2 || hide == 5 || (side == 1 && !world.tickerOn));
+  bool hidden(World world) => !updateWhenHidden && (hide == 2 || hide == 5 || (side == 1 && !world.tickerOn));
 
   String describe() =>
       '${exposures[exposure]}, ${nestModes[nest]}'
@@ -262,10 +260,7 @@ final class World {
   }
 
   /// Applies [apply] to notifier [k] (if it exists) and notifies.
-  void mutateAndNotify({
-    required int k,
-    required void Function(FuzzState) apply,
-  }) {
+  void mutateAndNotify({required int k, required void Function(FuzzState) apply}) {
     final n = ns[k];
     if (n == null) return;
     apply(n.state);
@@ -280,13 +275,7 @@ final class World {
       if (n == null) continue;
       final spec = catalog[slot.watch];
       final watch = _watch(slot: slot, n: n, spec: spec);
-      final ref = Reference(
-        key: slot.rKey,
-        world: this,
-        notifier: n,
-        spec: spec,
-        name: 'r${slot.id}',
-      );
+      final ref = Reference(key: slot.rKey, world: this, notifier: n, spec: spec, name: 'r${slot.id}');
       sides[slot.side].add(_hide(mode: slot.hide, child: watch));
       sides[slot.side].add(_hide(mode: slot.hide, child: ref));
     }
@@ -306,14 +295,8 @@ final class World {
     return content;
   }
 
-  Widget _watch({
-    required Slot slot,
-    required FuzzNotifier n,
-    required WatchSpec spec,
-  }) {
-    final exposure = slot.exposure == 2 && slot.notifier != 2
-        ? 1
-        : slot.exposure;
+  Widget _watch({required Slot slot, required FuzzNotifier n, required WatchSpec spec}) {
+    final exposure = slot.exposure == 2 && slot.notifier != 2 ? 1 : slot.exposure;
     Widget inner<T extends ProviderNotifier<FuzzState>>() {
       if (!slot.cachesWatch) return _builders<T>(slot: slot, spec: spec);
       // Cleared by every SlotOp but a change of notifier (same T then).
@@ -329,31 +312,23 @@ final class World {
         );
       case 1:
         final nested = inner<FuzzNotifier>();
-        return Provider<FuzzNotifier>.value(
-          key: slot.wKey,
-          value: n,
-          builder: (context, provider, child) => nested,
-        );
+        return Provider<FuzzNotifier>.value(key: slot.wKey, value: n, builder: (context, provider, child) => nested);
       default:
         return KeyedSubtree(key: slot.wKey, child: inner<FuzzNotifier>());
     }
   }
 
   /// The watch of [slot] (new closures on every build of the slots).
-  Widget _builders<T extends ProviderNotifier<FuzzState>>({
-    required Slot slot,
-    required WatchSpec spec,
-  }) {
+  Widget _builders<T extends ProviderNotifier<FuzzState>>({required Slot slot, required WatchSpec spec}) {
     final id = slot.id;
-    final painter = slot.painters[_PainterKey(type: T, watch: slot.watch)] ??=
-        (T provider, Canvas canvas, Size size) {
-          stats.paints++;
-          try {
-            painted[id] = spec.render(spec.select(provider.state));
-          } on SelectBoom {
-            painted[id] = absent;
-          }
-        };
+    final painter = slot.painters[_PainterKey(type: T, watch: slot.watch)] ??= (T provider, Canvas canvas, Size size) {
+      stats.paints++;
+      try {
+        painted[id] = spec.render(spec.select(provider.state));
+      } on SelectBoom {
+        painted[id] = absent;
+      }
+    };
     Widget leaf() => Stack(
       children: [
         ProviderBuilder<T>(
@@ -408,8 +383,7 @@ final class World {
 /// opacities).
 double opacityFor(String text) => (text.hashCode & 0x3ff) / 0x3ff;
 
-String _pct({required int a, required int b}) =>
-    b == 0 ? '-' : '${(a / b * 100).toStringAsFixed(1)}%';
+String _pct({required int a, required int b}) => b == 0 ? '-' : '${(a / b * 100).toStringAsFixed(1)}%';
 
 Widget _hide({required int mode, required Widget child}) {
   switch (mode) {
@@ -452,8 +426,7 @@ final class _TickerToggleState extends State<TickerToggle> {
   }
 
   @override
-  Widget build(BuildContext context) =>
-      TickerMode(enabled: widget.world.tickerOn, child: widget.child);
+  Widget build(BuildContext context) => TickerMode(enabled: widget.world.tickerOn, child: widget.child);
 }
 
 /// Records the text its builder produced, i.e. what is rendered.
@@ -462,12 +435,7 @@ final class Probe extends StatefulWidget {
   final String name;
   final String text;
 
-  const Probe({
-    super.key,
-    required this.world,
-    required this.name,
-    required this.text,
-  });
+  const Probe({super.key, required this.world, required this.name, required this.text});
 
   @override
   State<Probe> createState() => _ProbeState();
@@ -477,19 +445,14 @@ final class _ProbeState extends State<Probe> {
   @override
   Widget build(BuildContext context) {
     final previous = widget.world.probes[widget.name];
-    if (previous != null &&
-        identical(previous.state, this) &&
-        previous.text == widget.text) {
+    if (previous != null && identical(previous.state, this) && previous.text == widget.text) {
       if (widget.name.startsWith('w')) {
         widget.world.stats.watchSameText++;
       } else {
         widget.world.stats.refSameText++;
       }
     }
-    widget.world.probes[widget.name] = ProbeEntry(
-      state: this,
-      text: widget.text,
-    );
+    widget.world.probes[widget.name] = ProbeEntry(state: this, text: widget.text);
     return const SizedBox();
   }
 
@@ -511,13 +474,7 @@ final class Reference extends StatefulWidget {
   final WatchSpec spec;
   final String name;
 
-  const Reference({
-    super.key,
-    required this.world,
-    required this.notifier,
-    required this.spec,
-    required this.name,
-  });
+  const Reference({super.key, required this.world, required this.notifier, required this.spec, required this.name});
 
   @override
   State<Reference> createState() => _ReferenceState();
@@ -545,8 +502,7 @@ final class _ReferenceState extends State<Reference> {
 
   void _onNotify() {
     if (!mounted || _scheduled || (context as Element).dirty) return;
-    if (SchedulerBinding.instance.schedulerPhase ==
-        SchedulerPhase.persistentCallbacks) {
+    if (SchedulerBinding.instance.schedulerPhase == SchedulerPhase.persistentCallbacks) {
       _scheduled = true;
       SchedulerBinding.instance.addPostFrameCallback((_) {
         _scheduled = false;
@@ -662,8 +618,7 @@ final class _HostState extends State<Host> {
               world.cachedSlots = null;
               return n;
             },
-            builder: (context, provider, state) =>
-                world.cachedSlots ??= world.buildSlots(),
+            builder: (context, provider, state) => world.cachedSlots ??= world.buildSlots(),
           ),
           if (!world.layoutFirst) layout,
         ],

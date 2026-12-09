@@ -54,8 +54,7 @@ final class _C3 extends _Counter {}
 
 final class _C4 extends _Counter {}
 
-Widget _wrap(Widget child) =>
-    Directionality(textDirection: TextDirection.ltr, child: child);
+Widget _wrap(Widget child) => Directionality(textDirection: TextDirection.ltr, child: child);
 
 void main() {
   testWidgets('ProviderMulti4 builds once with every provider', (tester) async {
@@ -73,14 +72,7 @@ void main() {
               create3: _C3.new,
               create4: _C4.new,
               builder: (context, provider1, provider2, provider3, provider4) {
-                seen.add(
-                  [
-                    provider1,
-                    provider2,
-                    provider3,
-                    provider4,
-                  ].map((e) => e.runtimeType).toList(),
-                );
+                seen.add([provider1, provider2, provider3, provider4].map((e) => e.runtimeType).toList());
                 return const SizedBox();
               },
             ),

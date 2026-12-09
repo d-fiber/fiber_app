@@ -60,26 +60,19 @@ final class _C5 extends _Counter {}
 
 final class _C6 extends _Counter {}
 
-Widget _wrap(Widget child) =>
-    Directionality(textDirection: TextDirection.ltr, child: child);
+Widget _wrap(Widget child) => Directionality(textDirection: TextDirection.ltr, child: child);
 
-Widget _counterView({
-  required String name,
-  required _Counter counter,
-  required List<int> builds,
-  required int i,
-}) => counter.watch(
-  select: (s) => s.value,
-  builder: (value) {
-    builds[i]++;
-    return Text('$name $value');
-  },
-);
+Widget _counterView({required String name, required _Counter counter, required List<int> builds, required int i}) =>
+    counter.watch(
+      select: (s) => s.value,
+      builder: (value) {
+        builds[i]++;
+        return Text('$name $value');
+      },
+    );
 
 void main() {
-  testWidgets('ProviderMulti6: each Provider is passed, read and disposed', (
-    tester,
-  ) async {
+  testWidgets('ProviderMulti6: each Provider is passed, read and disposed', (tester) async {
     // Arrange
     var screenBuilds = 0;
     final builds = List.filled(6, 0);
@@ -94,49 +87,24 @@ void main() {
           create4: _C4.new,
           create5: _C5.new,
           create6: _C6.new,
-          builder:
-              (
-                context,
-                provider1,
-                provider2,
-                provider3,
-                provider4,
-                provider5,
-                provider6,
-              ) {
-                screenBuilds++;
-                notifiers = [
-                  provider1,
-                  provider2,
-                  provider3,
-                  provider4,
-                  provider5,
-                  provider6,
-                ];
-                screenContext = context;
-                return Column(
-                  children: [
-                    for (var i = 0; i < 6; i++)
-                      _counterView(
-                        name: 'c${i + 1}',
-                        counter: notifiers[i],
-                        builds: builds,
-                        i: i,
-                      ),
-                  ],
-                );
-              },
+          builder: (context, provider1, provider2, provider3, provider4, provider5, provider6) {
+            screenBuilds++;
+            notifiers = [provider1, provider2, provider3, provider4, provider5, provider6];
+            screenContext = context;
+            return Column(
+              children: [
+                for (var i = 0; i < 6; i++)
+                  _counterView(name: 'c${i + 1}', counter: notifiers[i], builds: builds, i: i),
+              ],
+            );
+          },
         ),
       ),
     );
 
     // Assert
     expect(notifiers.map((p) => p.runtimeType), [_C1, _C2, _C3, _C4, _C5, _C6]);
-    expect(
-      screenContext.read<_C4>(),
-      same(notifiers[3]),
-      reason: 'the same instances are reachable lower in the tree',
-    );
+    expect(screenContext.read<_C4>(), same(notifiers[3]), reason: 'the same instances are reachable lower in the tree');
 
     // Act
     for (final i in [0, 2, 5]) {

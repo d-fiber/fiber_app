@@ -44,22 +44,13 @@ final class CounterPage extends StatelessWidget {
             select: (counter) => counter.state.name,
             builder: (counter) => Text(counter.state.name),
           ),
-          actions: [
-            IconButton(
-              tooltip: 'Refresh',
-              onPressed: provider.refresh,
-              icon: const Icon(Icons.refresh),
-            ),
-          ],
+          actions: [IconButton(tooltip: 'Refresh', onPressed: provider.refresh, icon: const Icon(Icons.refresh))],
         ),
         body: Center(
           child: ProviderBuilder<CounterViewModel>(
             debugLabel: 'count',
             select: (counter) => counter.state.count,
-            builder: (counter) => Text(
-              '${counter.state.count}',
-              style: Theme.of(context).textTheme.displayMedium,
-            ),
+            builder: (counter) => Text('${counter.state.count}', style: Theme.of(context).textTheme.displayMedium),
           ),
         ),
         floatingActionButton: FloatingActionButton(

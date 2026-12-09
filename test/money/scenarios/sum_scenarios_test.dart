@@ -61,13 +61,9 @@ void main() {
     // Arrange
     final random = Random(70);
     final amounts = [
-      for (var index = 0; index < 5000; index++)
-        Money.minor(minorUnits: randomMinorUnits(random), currency: .eur),
+      for (var index = 0; index < 5000; index++) Money.minor(minorUnits: randomMinorUnits(random), currency: .eur),
     ];
-    final expected = amounts.fold(
-      BigInt.zero,
-      (total, amount) => total + BigInt.from(amount.minorUnits),
-    );
+    final expected = amounts.fold(BigInt.zero, (total, amount) => total + BigInt.from(amount.minorUnits));
 
     // Act
     final total = Money.sum(amounts: amounts, currency: .eur);
@@ -79,18 +75,14 @@ void main() {
   test('the sum of one hundred thousand cents is exact', () {
     // Arrange
     final amounts = [
-      for (var cents = 0; cents < 100000; cents++)
-        Money.minor(minorUnits: cents, currency: Currency.eur),
+      for (var cents = 0; cents < 100000; cents++) Money.minor(minorUnits: cents, currency: Currency.eur),
     ];
 
     // Act
     final total = Money.sum(amounts: amounts, currency: .eur);
 
     // Assert
-    expect(
-      total,
-      const Money.minor(minorUnits: 4999950000, currency: Currency.eur),
-    );
+    expect(total, const Money.minor(minorUnits: 4999950000, currency: Currency.eur));
   });
 
   test('the sum checks the currency of every amount, not only the first', () {

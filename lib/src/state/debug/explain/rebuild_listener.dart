@@ -44,9 +44,7 @@ import 'package:flutter/foundation.dart';
 /// });
 /// addTearDown(remove);
 /// ```
-VoidCallback debugAddRebuildListener(
-  void Function(RebuildExplanation explanation) listener,
-) {
+VoidCallback debugAddRebuildListener(void Function(RebuildExplanation explanation) listener) {
   if (!kDebugMode) return () {};
   debugRegistry.rebuildLog.listeners.add(listener);
   return () => debugRegistry.rebuildLog.listeners.remove(listener);

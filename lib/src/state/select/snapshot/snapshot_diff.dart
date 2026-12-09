@@ -53,12 +53,7 @@ final class DebugSnapshotDiff {
   /// [snapshotOf].
   final bool record;
 
-  const DebugSnapshotDiff._({
-    required this.changes,
-    required this.total,
-    required this.sameText,
-    required this.record,
-  });
+  const DebugSnapshotDiff._({required this.changes, required this.total, required this.sameText, required this.record});
 
   /// Whether no change was found.
   bool get isEmpty => total == 0;
@@ -72,19 +67,12 @@ bool debugSnapshotsEqual({required Object? a, required Object? b}) {
   }
   return switch (a) {
     IterableSnapshot(:final kind, :final elements) =>
-      b is IterableSnapshot &&
-          b.kind == kind &&
-          _allEqual(a: elements, b: b.elements),
-    MapSnapshot(:final keysAndValues) =>
-      b is MapSnapshot && _allEqual(a: keysAndValues, b: b.keysAndValues),
+      b is IterableSnapshot && b.kind == kind && _allEqual(a: elements, b: b.elements),
+    MapSnapshot(:final keysAndValues) => b is MapSnapshot && _allEqual(a: keysAndValues, b: b.keysAndValues),
     EntrySnapshot(:final key, :final value) =>
-      b is EntrySnapshot &&
-          debugSnapshotsEqual(a: key, b: b.key) &&
-          debugSnapshotsEqual(a: value, b: b.value),
+      b is EntrySnapshot && debugSnapshotsEqual(a: key, b: b.key) && debugSnapshotsEqual(a: value, b: b.value),
     VersionedSnapshot(:final object, :final version) =>
-      b is VersionedSnapshot &&
-          identical(b.object, object) &&
-          b.version == version,
+      b is VersionedSnapshot && identical(b.object, object) && b.version == version,
     ChangedSnapshot() => false,
   };
 }
@@ -139,9 +127,7 @@ final class _Differ {
       _add('$path is a record (never equal: return a list instead)');
     } else if (a is ChangedSnapshot) {
       _add('$path (no previous value) → ${debugDescribeSnapshot(b)}');
-    } else if (a is IterableSnapshot &&
-        b is IterableSnapshot &&
-        a.kind == b.kind) {
+    } else if (a is IterableSnapshot && b is IterableSnapshot && a.kind == b.kind) {
       if (identical(a.kind, setKind)) {
         _compareUnordered(path: path, a: a.elements, b: b.elements);
       } else {
@@ -152,9 +138,7 @@ final class _Differ {
     } else if (a is EntrySnapshot && b is EntrySnapshot) {
       compare(path: '$path.key', a: a.key, b: b.key);
       compare(path: '$path.value', a: a.value, b: b.value);
-    } else if (a is VersionedSnapshot &&
-        b is VersionedSnapshot &&
-        identical(a.object, b.object)) {
+    } else if (a is VersionedSnapshot && b is VersionedSnapshot && identical(a.object, b.object)) {
       _add(
         '$path ${objectRuntimeType(b.object, 'Versioned')} '
         'version ${a.version} → ${b.version}',
@@ -171,11 +155,7 @@ final class _Differ {
     }
   }
 
-  void _compareLeaves({
-    required String path,
-    required Object? a,
-    required Object? b,
-  }) {
+  void _compareLeaves({required String path, required Object? a, required Object? b}) {
     final before = debugDescribeSnapshot(a);
     final after = debugDescribeSnapshot(b);
     if (before == after) {
@@ -186,11 +166,7 @@ final class _Differ {
     }
   }
 
-  void _compareLists({
-    required String path,
-    required List<Object?> a,
-    required List<Object?> b,
-  }) {
+  void _compareLists({required String path, required List<Object?> a, required List<Object?> b}) {
     if (a.length != b.length) {
       _add('$path.length ${a.length} → ${b.length}');
     }
@@ -206,11 +182,7 @@ final class _Differ {
     }
   }
 
-  void _compareUnordered({
-    required String path,
-    required List<Object?> a,
-    required List<Object?> b,
-  }) {
+  void _compareUnordered({required String path, required List<Object?> a, required List<Object?> b}) {
     final before = [for (final element in a) debugDescribeSnapshot(element)];
     final after = [for (final element in b) debugDescribeSnapshot(element)];
     final changesBefore = total;
@@ -236,11 +208,7 @@ final class _Differ {
     }
   }
 
-  void _compareMaps({
-    required String path,
-    required List<Object?> a,
-    required List<Object?> b,
-  }) {
+  void _compareMaps({required String path, required List<Object?> a, required List<Object?> b}) {
     final before = _byDescribedKey(a);
     final after = _byDescribedKey(b);
     final changesBefore = total;
@@ -265,7 +233,6 @@ final class _Differ {
   }
 
   static Map<String, Object?> _byDescribedKey(List<Object?> keysAndValues) => {
-    for (var i = 0; i < keysAndValues.length; i += 2)
-      debugDescribeSnapshot(keysAndValues[i]): keysAndValues[i + 1],
+    for (var i = 0; i < keysAndValues.length; i += 2) debugDescribeSnapshot(keysAndValues[i]): keysAndValues[i + 1],
   };
 }

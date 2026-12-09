@@ -69,10 +69,7 @@ void main() {
     StringTable parse() => StringTable.parse(csv);
 
     // Assert
-    expect(
-      parse,
-      throwsA(isRefusal<DuplicateId>(['already in the group "auth"'])),
-    );
+    expect(parse, throwsA(isRefusal<DuplicateId>(['already in the group "auth"'])));
   });
 
   test('turns snake_case names into camelCase members', () {

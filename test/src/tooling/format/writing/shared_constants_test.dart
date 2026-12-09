@@ -34,10 +34,7 @@ void main() {
   test('writes a value used once in place', () {
     // Arrange
     final constants = SharedConstants();
-    final forms = constants.intern(
-      kind: .pluralForms,
-      expression: "PluralForms(other: 'x')",
-    );
+    final forms = constants.intern(kind: .pluralForms, expression: "PluralForms(other: 'x')");
 
     // Act
     final code = constants.render('final a = $forms;');
@@ -50,14 +47,8 @@ void main() {
   test('declares a value used twice as one shared constant', () {
     // Arrange
     final constants = SharedConstants();
-    final first = constants.intern(
-      kind: .pluralForms,
-      expression: "PluralForms(other: 'x')",
-    );
-    final second = constants.intern(
-      kind: .pluralForms,
-      expression: "PluralForms(other: 'x')",
-    );
+    final first = constants.intern(kind: .pluralForms, expression: "PluralForms(other: 'x')");
+    final second = constants.intern(kind: .pluralForms, expression: "PluralForms(other: 'x')");
 
     // Act
     final code = constants.render('final a = [$first, $second];');

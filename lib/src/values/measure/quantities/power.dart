@@ -57,8 +57,7 @@ final class Power extends Quantity<Power, PowerUnit> {
   /// [value] of [unit]: `Power.of(value: 3, unit: PowerUnit.kilowatt)`.
   ///
   /// Throws a [NonFiniteMeasureError] when [value] is `NaN` or infinite.
-  Power.of({required num value, required PowerUnit unit})
-    : super(value: finiteValue(value), unit: unit);
+  Power.of({required num value, required PowerUnit unit}) : super(value: finiteValue(value), unit: unit);
 
   /// [value] watts.
   Power.watts(num value) : this.of(value: value, unit: .watt);
@@ -71,8 +70,7 @@ final class Power extends Quantity<Power, PowerUnit> {
 
   /// The sum of [powers], in the unit of the first one, or [zero] when there is
   /// none.
-  factory Power.sum(Iterable<Power> powers) =>
-      sumOf(measures: powers, zero: zero);
+  factory Power.sum(Iterable<Power> powers) => sumOf(measures: powers, zero: zero);
 
   /// The measure written [text], a number followed by a unit, such as
   /// `7.4 kW`.
@@ -99,6 +97,5 @@ final class Power extends Quantity<Power, PowerUnit> {
   double get horsepower => inUnit(.horsepower);
 
   @override
-  Power create({required double value, required PowerUnit unit}) =>
-      Power._(value: value, unit: unit);
+  Power create({required double value, required PowerUnit unit}) => Power._(value: value, unit: unit);
 }

@@ -40,16 +40,13 @@ final class _Journal extends NavigatorObserver {
   final List<String> events = [];
 
   @override
-  void didPush(Route<Object?> route, Route<Object?>? previousRoute) =>
-      events.add('push ${route.settings.name}');
+  void didPush(Route<Object?> route, Route<Object?>? previousRoute) => events.add('push ${route.settings.name}');
 
   @override
-  void didPop(Route<Object?> route, Route<Object?>? previousRoute) =>
-      events.add('pop ${route.settings.name}');
+  void didPop(Route<Object?> route, Route<Object?>? previousRoute) => events.add('pop ${route.settings.name}');
 
   @override
-  void didRemove(Route<Object?> route, Route<Object?>? previousRoute) =>
-      events.add('remove ${route.settings.name}');
+  void didRemove(Route<Object?> route, Route<Object?>? previousRoute) => events.add('remove ${route.settings.name}');
 }
 
 /// An observer that keeps the arguments of each route pushed.
@@ -57,8 +54,7 @@ final class _Arguments extends NavigatorObserver {
   final List<Object?> pushed = [];
 
   @override
-  void didPush(Route<Object?> route, Route<Object?>? previousRoute) =>
-      pushed.add(route.settings.arguments);
+  void didPush(Route<Object?> route, Route<Object?>? previousRoute) => pushed.add(route.settings.arguments);
 }
 
 void main() {
@@ -105,13 +101,7 @@ void main() {
     await tester.pumpAndSettle();
 
     // Assert
-    expect(journal.events, [
-      'push /home',
-      'push /a',
-      'pop /a',
-      'push /b',
-      'pop /b',
-    ]);
+    expect(journal.events, ['push /home', 'push /a', 'pop /a', 'push /b', 'pop /b']);
   });
 
   testWidgets('a router created before a factory is added gets its '
@@ -155,9 +145,7 @@ void main() {
     expect(created.single.events, ['push /home', 'push /a']);
   });
 
-  testWidgets('a navigator that rebuilds keeps one observer per factory', (
-    tester,
-  ) async {
+  testWidgets('a navigator that rebuilds keeps one observer per factory', (tester) async {
     // Arrange
     final created = <_Journal>[];
     NavigatorObserver factory() {
@@ -179,12 +167,7 @@ void main() {
 
     // Assert
     expect(created, hasLength(1));
-    expect(created.single.events, [
-      'push /home',
-      'push /a',
-      'pop /a',
-      'push /b',
-    ]);
+    expect(created.single.events, ['push /home', 'push /a', 'pop /a', 'push /b']);
   });
 
   testWidgets('a factory added while the app runs reaches the navigator at '
@@ -233,9 +216,7 @@ void main() {
     expect(created.single.navigator, isNull);
   });
 
-  testWidgets('two routers at once each watch their own navigator', (
-    tester,
-  ) async {
+  testWidgets('two routers at once each watch their own navigator', (tester) async {
     // Arrange
     final created = <_Journal>[];
     NavigatorObserver factory() {

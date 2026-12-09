@@ -45,19 +45,13 @@ enum RebuildReasonKind {
   firstBuild(description: 'first build', color: Color(0xFF9E9E9E)),
 
   /// The builder now reads another notifier instance.
-  notifierChanged(
-    description: 'notifier instance changed',
-    color: Color(0xFFE53935),
-  ),
+  notifierChanged(description: 'notifier instance changed', color: Color(0xFFE53935)),
 
   /// The parent widget rebuilt the builder.
   parentRebuilt(description: 'parent rebuilt it', color: Color(0xFF8E24AA)),
 
   /// The builder became visible again.
-  shownAgain(
-    description: 'shown again after being hidden',
-    color: Color(0xFF1E88E5),
-  ),
+  shownAgain(description: 'shown again after being hidden', color: Color(0xFF1E88E5)),
 
   /// The value returned by `select` changed after a notify.
   selectChanged(description: 'select changed', color: Color(0xFF43A047)),
@@ -66,10 +60,7 @@ enum RebuildReasonKind {
   noSelect(description: 'notified (no select)', color: Color(0xFFFB8C00)),
 
   /// Another cause: an inherited dependency, a hot reload.
-  other(
-    description: 'other (dependency changed, hot reload, ...)',
-    color: Color(0xFF6D4C41),
-  ),
+  other(description: 'other (dependency changed, hot reload, ...)', color: Color(0xFF6D4C41)),
 
   /// A reason sent by a runtime newer than this extension.
   unknown(description: 'unknown reason', color: Color(0xFF607D8B));
@@ -83,6 +74,5 @@ enum RebuildReasonKind {
   const RebuildReasonKind({required this.description, required this.color});
 
   /// The reason named [name], or [unknown] when no value has that name.
-  static RebuildReasonKind parse(String? name) =>
-      values.asNameMap()[name] ?? unknown;
+  static RebuildReasonKind parse(String? name) => values.asNameMap()[name] ?? unknown;
 }

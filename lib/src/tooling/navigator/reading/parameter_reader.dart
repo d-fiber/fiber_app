@@ -47,10 +47,7 @@ final class ParameterReader {
 
   /// The key of a widget, which the route never passes, found by name: it
   /// belongs to Flutter, which the builder cannot load.
-  static const TypeChecker _key = TypeChecker.typeNamedLiterally(
-    'Key',
-    inPackage: 'flutter',
-  );
+  static const TypeChecker _key = TypeChecker.typeNamedLiterally('Key', inPackage: 'flutter');
 
   /// A reader of the parameters of the view [view], which it names in its
   /// refusals.
@@ -76,9 +73,7 @@ final class ParameterReader {
     final urlType = UrlType.of(parameter: parameter, view: view);
     final namer = TypeNamer(parameter: parameter, view: view);
     final type = namer.nameOf(urlType.declared);
-    final valueType = urlType.extensionType == null
-        ? type
-        : namer.nameOf(urlType.value);
+    final valueType = urlType.extensionType == null ? type : namer.nameOf(urlType.value);
     final name = parameter.name ?? '';
     final representationField = urlType.extensionType?.representation.name;
     if (parameter.isRequiredNamed && !urlType.isNullable) {
@@ -108,8 +103,6 @@ final class ParameterReader {
   /// out.
   static bool _isKey(FormalParameterElement parameter) {
     final element = parameter.type.element;
-    return parameter.name == 'key' &&
-        element is InterfaceElement &&
-        _key.isAssignableFrom(element);
+    return parameter.name == 'key' && element is InterfaceElement && _key.isAssignableFrom(element);
   }
 }

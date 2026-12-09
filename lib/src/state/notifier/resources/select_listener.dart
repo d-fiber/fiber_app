@@ -58,12 +58,8 @@ final class SelectListener<S extends ChangeNotifier, V> {
   bool _notifiedAgain = false;
 
   /// A listener of [source] for [owner], not listening until [listen].
-  SelectListener({
-    required this.owner,
-    required this.source,
-    required this.select,
-    required this.onChange,
-  }) : _value = select(source) {
+  SelectListener({required this.owner, required this.source, required this.select, required this.onChange})
+    : _value = select(source) {
     _snapshot = snapshotOf(_value);
   }
 

@@ -47,11 +47,7 @@ enum AccelerationUnit implements ScaledUnit {
   ),
 
   /// The standard acceleration of gravity, exactly 9.80665 m/s².
-  standardGravity(
-    factor: 9.80665,
-    symbol: 'g',
-    names: ['g0', 'gₙ', 'standard gravity', 'standard gravities'],
-  ),
+  standardGravity(factor: 9.80665, symbol: 'g', names: ['g0', 'gₙ', 'standard gravity', 'standard gravities']),
 
   /// A foot per second squared.
   footPerSecondSquared(
@@ -68,9 +64,5 @@ enum AccelerationUnit implements ScaledUnit {
   final List<String> names;
 
   /// A unit of [factor] meters per second squared, written [symbol] and read by [names].
-  const AccelerationUnit({
-    required this.factor,
-    required this.symbol,
-    required this.names,
-  });
+  const AccelerationUnit({required this.factor, required this.symbol, required this.names});
 }

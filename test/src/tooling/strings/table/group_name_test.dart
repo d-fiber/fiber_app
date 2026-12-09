@@ -33,12 +33,7 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   test('only the names of the members of S are taken', () {
     // Arrange
-    const names = [
-      GroupName('languageOf'),
-      GroupName('current'),
-      GroupName('common'),
-      GroupName('language'),
-    ];
+    const names = [GroupName('languageOf'), GroupName('current'), GroupName('common'), GroupName('language')];
 
     // Act
     final taken = [for (final name in names) name.isTakenByS];
@@ -49,12 +44,7 @@ void main() {
 
   test('the core names the code of S reads are taken too', () {
     // Arrange
-    const names = [
-      GroupName('int'),
-      GroupName('identical'),
-      GroupName('bool'),
-      GroupName('string'),
-    ];
+    const names = [GroupName('int'), GroupName('identical'), GroupName('bool'), GroupName('string')];
 
     // Act
     final taken = [for (final name in names) name.isTakenByS];

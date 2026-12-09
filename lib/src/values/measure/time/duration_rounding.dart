@@ -45,18 +45,12 @@ extension DurationRoundingExtension on Duration {
   /// `rounding: .up`.
   ///
   /// Throws an [InvalidStepError] unless [step] is above zero.
-  Duration roundTo({
-    required Duration step,
-    RoundingMode rounding = .halfEven,
-  }) {
+  Duration roundTo({required Duration step, RoundingMode rounding = .halfEven}) {
     if (step <= Duration.zero) {
       throw InvalidStepError('$step');
     }
     final stepMicroseconds = BigInt.from(step.inMicroseconds);
-    final count = rounding.divide(
-      numerator: BigInt.from(inMicroseconds),
-      denominator: stepMicroseconds,
-    );
+    final count = rounding.divide(numerator: BigInt.from(inMicroseconds), denominator: stepMicroseconds);
     return Duration(microseconds: (count * stepMicroseconds).toInt());
   }
 
@@ -66,10 +60,7 @@ extension DurationRoundingExtension on Duration {
   /// Throws an [InvalidMeasureRatiosError] when [ratios] is empty, holds a
   /// negative ratio or adds up to zero.
   List<Duration> allocate(List<int> ratios) => [
-    for (final share in sharesOf(
-      total: BigInt.from(inMicroseconds),
-      ratios: ratios,
-    ))
+    for (final share in sharesOf(total: BigInt.from(inMicroseconds), ratios: ratios))
       Duration(microseconds: share.toInt()),
   ];
 

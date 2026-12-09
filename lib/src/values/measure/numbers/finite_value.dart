@@ -48,6 +48,4 @@ double finiteValue(num value) {
 /// [value] read as an exact decimal, so 0.1 kilogram is one tenth, or a
 /// [NonFiniteMeasureError] when it is `NaN` or infinite.
 @internal
-ExactDecimal finiteDecimal(num value) =>
-    ExactDecimal.ofNum(value) ??
-    (throw NonFiniteMeasureError(value.toDouble()));
+ExactDecimal finiteDecimal(num value) => ExactDecimal.ofNum(value) ?? (throw NonFiniteMeasureError(value.toDouble()));

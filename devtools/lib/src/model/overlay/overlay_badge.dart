@@ -81,9 +81,7 @@ final class OverlayBadge {
     count: lenientInt(value: json['count']),
     rate: lenientDouble(json['rate']),
     color: parseHexColor(lenientString(json['color'])),
-    lastReason: json['lastReason'] == null
-        ? null
-        : RebuildReasonKind.parse(lenientString(json['lastReason'])),
+    lastReason: json['lastReason'] == null ? null : RebuildReasonKind.parse(lenientString(json['lastReason'])),
     isVisible: json['rect'] is Map,
   );
 }

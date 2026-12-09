@@ -82,9 +82,7 @@ final class _UselessCount extends StatelessWidget {
   Widget build(BuildContext context) {
     return Text(
       '${notifier.uselessNotifies}',
-      style: notifier.uselessNotifies > 0
-          ? const TextStyle(color: uselessColor, fontWeight: FontWeight.bold)
-          : null,
+      style: notifier.uselessNotifies > 0 ? const TextStyle(color: uselessColor, fontWeight: FontWeight.bold) : null,
     );
   }
 }

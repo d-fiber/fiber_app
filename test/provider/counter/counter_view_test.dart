@@ -34,10 +34,7 @@ import 'package:flutter/material.dart';
 import 'counter_provider.dart';
 import 'counter_view.dart';
 
-Future<void> _tap({
-  required WidgetTester tester,
-  required IconData icon,
-}) async {
+Future<void> _tap({required WidgetTester tester, required IconData icon}) async {
   await tester.tap(find.byIcon(icon));
   await tester.pump();
 }
@@ -57,9 +54,7 @@ void main() {
     expect(find.text('1'), findsOneWidget);
   });
 
-  testWidgets('the title counts the seconds the screen is open', (
-    tester,
-  ) async {
+  testWidgets('the title counts the seconds the screen is open', (tester) async {
     // Arrange
     await tester.pumpWidget(const MaterialApp(home: CounterView()));
 
@@ -70,9 +65,7 @@ void main() {
     expect(find.text('Open for 3 s'), findsOneWidget);
   });
 
-  testWidgets('a tap on plus rebuilds the count and not the title', (
-    tester,
-  ) async {
+  testWidgets('a tap on plus rebuilds the count and not the title', (tester) async {
     // Arrange
     await tester.pumpWidget(const MaterialApp(home: CounterView()));
 
@@ -90,9 +83,7 @@ void main() {
   testWidgets('closing the screen disposes the view model', (tester) async {
     // Arrange
     await tester.pumpWidget(const MaterialApp(home: CounterView()));
-    final counter = tester
-        .element(find.byType(Scaffold))
-        .read<CounterProvider>();
+    final counter = tester.element(find.byType(Scaffold)).read<CounterProvider>();
 
     // Act
     await tester.pumpWidget(const SizedBox());
@@ -118,9 +109,7 @@ void main() {
     expect(builds['seconds'], isNull);
   });
 
-  testWidgets('a session on the counter makes no useless notify', (
-    tester,
-  ) async {
+  testWidgets('a session on the counter makes no useless notify', (tester) async {
     // Arrange
     await tester.pumpWidget(const MaterialApp(home: CounterView()));
 
@@ -140,22 +129,15 @@ void main() {
     final steps = [
       RebuildStep(
         name: 'open',
-        action: (tester) =>
-            tester.pumpWidget(const MaterialApp(home: CounterView())),
+        action: (tester) => tester.pumpWidget(const MaterialApp(home: CounterView())),
       ),
       RebuildStep(
         name: 'tap plus',
         action: (tester) => tester.tap(find.byIcon(Icons.add)),
         budget: const Budget(maxBuilds: 1, maxNotifies: 1),
       ),
-      RebuildStep(
-        name: 'wait a second',
-        action: (tester) => tester.pump(CounterProvider.tick),
-      ),
-      RebuildStep(
-        name: 'reset',
-        action: (tester) => tester.tap(find.byIcon(Icons.refresh)),
-      ),
+      RebuildStep(name: 'wait a second', action: (tester) => tester.pump(CounterProvider.tick)),
+      RebuildStep(name: 'reset', action: (tester) => tester.tap(find.byIcon(Icons.refresh))),
     ];
 
     // Act

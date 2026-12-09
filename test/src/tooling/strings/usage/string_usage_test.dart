@@ -39,10 +39,7 @@ void main() {
     final usage = StringUsage.ofChain(chain);
 
     // Assert
-    expect(
-      usage,
-      isA<WholeGroupUsage>().having((usage) => usage.group, 'group', 'common'),
-    );
+    expect(usage, isA<WholeGroupUsage>().having((usage) => usage.group, 'group', 'common'));
   });
 
   test('a longer chain uses the string of its next two parts', () {

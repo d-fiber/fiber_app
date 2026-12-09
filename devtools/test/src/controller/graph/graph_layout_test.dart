@@ -60,40 +60,17 @@ void main() {
         NotifierInfo(id: NotifierId(2), type: 'B'),
       ],
       consumers: [
-        ConsumerInfo(
-          id: ConsumerId(10),
-          label: 'a1',
-          notifierId: NotifierId(1),
-          builds: 10,
-        ),
-        ConsumerInfo(
-          id: ConsumerId(11),
-          label: 'a2',
-          notifierId: NotifierId(1),
-          builds: 5,
-        ),
-        ConsumerInfo(
-          id: ConsumerId(12),
-          label: 'b1',
-          notifierId: NotifierId(2),
-          builds: 1,
-        ),
+        ConsumerInfo(id: ConsumerId(10), label: 'a1', notifierId: NotifierId(1), builds: 10),
+        ConsumerInfo(id: ConsumerId(11), label: 'a2', notifierId: NotifierId(1), builds: 5),
+        ConsumerInfo(id: ConsumerId(12), label: 'b1', notifierId: NotifierId(2), builds: 1),
         ConsumerInfo(id: ConsumerId(13), label: 'orphan', builds: 1),
-        ConsumerInfo(
-          id: ConsumerId(14),
-          label: 'gone',
-          notifierId: NotifierId(2),
-          isMounted: false,
-        ),
+        ConsumerInfo(id: ConsumerId(14), label: 'gone', notifierId: NotifierId(2), isMounted: false),
       ],
     );
 
     // Act
     final layout = computeGraphLayout(stats: stats);
-    final withDisposed = computeGraphLayout(
-      stats: stats,
-      includeDisposed: true,
-    );
+    final withDisposed = computeGraphLayout(stats: stats, includeDisposed: true);
 
     // Assert
     expect(layout.nodes.map((n) => n.key), [
@@ -114,10 +91,7 @@ void main() {
     expect(layout.edges.first.weight, 1);
     expect(layout.edges[1].weight, 0.5);
     for (final node in layout.nodes) {
-      expect(
-        Offset.zero & layout.size,
-        predicate<Rect>((r) => r.contains(node.rect.bottomRight)),
-      );
+      expect(Offset.zero & layout.size, predicate<Rect>((r) => r.contains(node.rect.bottomRight)));
     }
     expect(withDisposed.node(builderKey(14)), isNotNull);
   });

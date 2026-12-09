@@ -97,8 +97,7 @@ final class ScenarioProject {
   }
 
   /// Creates the folder [folder], a path from the app.
-  void folder(String folder) =>
-      Directory(p.join(path, folder)).createSync(recursive: true);
+  void folder(String folder) => Directory(p.join(path, folder)).createSync(recursive: true);
 
   /// Creates the symbolic link [link] to [target], both paths from the
   /// app; [target] may lead out of it (`../shared`).
@@ -114,8 +113,7 @@ final class ScenarioProject {
   /// Whether [entry], a path from the app, exists as a file, a folder or a
   /// link.
   bool exists(String entry) =>
-      FileSystemEntity.typeSync(p.join(path, entry), followLinks: false) !=
-      FileSystemEntityType.notFound;
+      FileSystemEntity.typeSync(p.join(path, entry), followLinks: false) != FileSystemEntityType.notFound;
 
   /// The paths from the app of every file under [folder], sorted.
   List<String> filesUnder(String folder) {
@@ -123,42 +121,26 @@ final class ScenarioProject {
     if (!directory.existsSync()) return const [];
     return [
       for (final entity in directory.listSync(recursive: true))
-        if (entity is File)
-          p.posix.joinAll(p.split(p.relative(entity.path, from: path))),
+        if (entity is File) p.posix.joinAll(p.split(p.relative(entity.path, from: path))),
     ]..sort();
   }
 
   /// Runs `assets` with [arguments].
   Future<ScenarioRun> assets([List<String> arguments = const []]) => _run(
-    command: (console) => const GenerateAssetsCommand().execute(
-      arguments: arguments,
-      project: path,
-      console: console,
-    ),
+    command: (console) => const GenerateAssetsCommand().execute(arguments: arguments, project: path, console: console),
     confirms: false,
   );
 
   /// Runs `unused` with [arguments].
   Future<ScenarioRun> unused([List<String> arguments = const []]) => _run(
-    command: (console) => const UnusedAssetsCommand().execute(
-      arguments: arguments,
-      project: path,
-      console: console,
-    ),
+    command: (console) => const UnusedAssetsCommand().execute(arguments: arguments, project: path, console: console),
     confirms: false,
   );
 
   /// Runs `clean` with [arguments], answering yes to its question when
   /// [confirms].
-  Future<ScenarioRun> clean({
-    required List<String> arguments,
-    bool confirms = false,
-  }) => _run(
-    command: (console) => const CleanAssetsCommand().execute(
-      arguments: arguments,
-      project: path,
-      console: console,
-    ),
+  Future<ScenarioRun> clean({required List<String> arguments, bool confirms = false}) => _run(
+    command: (console) => const CleanAssetsCommand().execute(arguments: arguments, project: path, console: console),
     confirms: confirms,
   );
 
@@ -170,9 +152,7 @@ final class ScenarioProject {
   }) async {
     final out = StringBuffer();
     final err = StringBuffer();
-    final exit = await command(
-      CommandConsole(out: out, err: err, confirm: (_) => confirms),
-    );
+    final exit = await command(CommandConsole(out: out, err: err, confirm: (_) => confirms));
     return ScenarioRun(exit: exit, out: out.toString(), err: err.toString());
   }
 
@@ -201,14 +181,9 @@ bool get isCaseSensitive {
 /// `GenAssetImage get logo => const GenAssetImage('assets/images/logo.png');`.
 List<String> gettersOf(String generated) => [
   for (final line in unwrapped(generated).split('\n'))
-    if (line.contains(' get ') ||
-        (line.trimLeft().startsWith('static const') && !line.contains('> all')))
-      line.trim(),
+    if (line.contains(' get ') || (line.trimLeft().startsWith('static const') && !line.contains('> all'))) line.trim(),
 ];
 
 /// [generated] with each declaration the formatter wrapped after its `=>`
 /// or its `=` joined back on one line, as the tests expect it.
-String unwrapped(String generated) => generated.replaceAllMapped(
-  RegExp(r'( =>| =)\n\s+'),
-  (match) => '${match[1]} ',
-);
+String unwrapped(String generated) => generated.replaceAllMapped(RegExp(r'( =>| =)\n\s+'), (match) => '${match[1]} ');

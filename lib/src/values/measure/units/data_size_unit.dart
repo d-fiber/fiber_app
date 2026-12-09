@@ -62,25 +62,13 @@ enum DataSizeUnit implements NamedUnit {
   gigabyte(bytes: 1000000000, symbol: 'GB', names: ['gigabyte', 'gigabytes']),
 
   /// A terabyte, 10^12 bytes.
-  terabyte(
-    bytes: 1000000000000,
-    symbol: 'TB',
-    names: ['terabyte', 'terabytes'],
-  ),
+  terabyte(bytes: 1000000000000, symbol: 'TB', names: ['terabyte', 'terabytes']),
 
   /// A petabyte, 10^15 bytes.
-  petabyte(
-    bytes: 1000000000000000,
-    symbol: 'PB',
-    names: ['petabyte', 'petabytes'],
-  ),
+  petabyte(bytes: 1000000000000000, symbol: 'PB', names: ['petabyte', 'petabytes']),
 
   /// An exabyte, 10^18 bytes.
-  exabyte(
-    bytes: 1000000000000000000,
-    symbol: 'EB',
-    names: ['exabyte', 'exabytes'],
-  ),
+  exabyte(bytes: 1000000000000000000, symbol: 'EB', names: ['exabyte', 'exabytes']),
 
   /// A kibibyte, 1024 bytes, the unit Windows writes `KB`.
   kibibyte(bytes: 1024, symbol: 'KiB', names: ['kibibyte', 'kibibytes']),
@@ -92,25 +80,13 @@ enum DataSizeUnit implements NamedUnit {
   gibibyte(bytes: 1073741824, symbol: 'GiB', names: ['gibibyte', 'gibibytes']),
 
   /// A tebibyte, 2^40 bytes.
-  tebibyte(
-    bytes: 1099511627776,
-    symbol: 'TiB',
-    names: ['tebibyte', 'tebibytes'],
-  ),
+  tebibyte(bytes: 1099511627776, symbol: 'TiB', names: ['tebibyte', 'tebibytes']),
 
   /// A pebibyte, 2^50 bytes.
-  pebibyte(
-    bytes: 1125899906842624,
-    symbol: 'PiB',
-    names: ['pebibyte', 'pebibytes'],
-  ),
+  pebibyte(bytes: 1125899906842624, symbol: 'PiB', names: ['pebibyte', 'pebibytes']),
 
   /// An exbibyte, 2^60 bytes.
-  exbibyte(
-    bytes: 1152921504606846976,
-    symbol: 'EiB',
-    names: ['exbibyte', 'exbibytes'],
-  );
+  exbibyte(bytes: 1152921504606846976, symbol: 'EiB', names: ['exbibyte', 'exbibytes']);
 
   /// How many bytes one of this unit is.
   final int bytes;
@@ -120,9 +96,5 @@ enum DataSizeUnit implements NamedUnit {
   final List<String> names;
 
   /// A unit of [bytes] bytes, written [symbol] and read by [names].
-  const DataSizeUnit({
-    required this.bytes,
-    required this.symbol,
-    required this.names,
-  });
+  const DataSizeUnit({required this.bytes, required this.symbol, required this.names});
 }

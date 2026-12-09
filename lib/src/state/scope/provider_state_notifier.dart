@@ -54,30 +54,20 @@ import 'package:flutter/widgets.dart';
 /// disposed when this widget leaves the tree. With
 /// [ProviderStateNotifier.value], it is never disposed here: its owner does
 /// it.
-final class ProviderStateNotifier<P extends ChangeNotifier>
-    extends StatelessWidget {
+final class ProviderStateNotifier<P extends ChangeNotifier> extends StatelessWidget {
   final NotifierSource<P> _source;
   final TransitionBuilder? _builder;
   final Widget? _child;
 
   /// Creates the notifier with [create], once, and disposes it when this
   /// widget leaves the tree.
-  ProviderStateNotifier({
-    super.key,
-    required Create<P> create,
-    bool? lazy,
-    this._builder,
-    this._child,
-  }) : _source = CreatedNotifier<P>(create: create, isLazy: lazy ?? true);
+  ProviderStateNotifier({super.key, required Create<P> create, bool? lazy, this._builder, this._child})
+    : _source = CreatedNotifier<P>(create: create, isLazy: lazy ?? true);
 
   /// Provides an existing [value]. It is not disposed when this widget leaves
   /// the tree.
-  ProviderStateNotifier.value({
-    super.key,
-    required P value,
-    this._builder,
-    this._child,
-  }) : _source = GivenNotifier<P>(value);
+  ProviderStateNotifier.value({super.key, required P value, this._builder, this._child})
+    : _source = GivenNotifier<P>(value);
 
   @override
   Widget build(BuildContext context) {

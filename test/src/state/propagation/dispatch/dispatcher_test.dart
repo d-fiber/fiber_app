@@ -67,8 +67,7 @@ final class _Q extends ProviderNotifier<int> {
   void notify() => notifyListeners();
 }
 
-Widget _wrap(Widget child) =>
-    Directionality(textDirection: TextDirection.ltr, child: child);
+Widget _wrap(Widget child) => Directionality(textDirection: TextDirection.ltr, child: child);
 
 Widget _rowsSelectingA({
   required int count,
@@ -104,8 +103,7 @@ void main() {
       _wrap(
         Provider<_P>(
           create: (_) => vm = _P(),
-          builder: (context, provider, child) =>
-              _rowsSelectingA(count: 50, selects: selects, builds: builds),
+          builder: (context, provider, child) => _rowsSelectingA(count: 50, selects: selects, builds: builds),
         ),
       ),
     );
@@ -118,11 +116,7 @@ void main() {
 
     // Assert
     expect(tester.binding.hasScheduledFrame, isFalse);
-    expect(
-      selects,
-      everyElement(1 + 1),
-      reason: 'each select ran in the build, then once right away',
-    );
+    expect(selects, everyElement(1 + 1), reason: 'each select ran in the build, then once right away');
     expect(builds, everyElement(1));
 
     // Act
@@ -139,9 +133,7 @@ void main() {
     expect(builds, everyElement(2));
   });
 
-  testWidgets('a useless notify schedules no frame with ProviderMulti2', (
-    tester,
-  ) async {
+  testWidgets('a useless notify schedules no frame with ProviderMulti2', (tester) async {
     // Arrange
     late _P vm;
     late _Q q;
@@ -152,14 +144,8 @@ void main() {
           create2: () => q = _Q(),
           builder: (context, provider1, provider2) => Column(
             children: [
-              ProviderBuilder<_P>(
-                select: (p) => p.state.a,
-                builder: (p) => Text('a ${p.state.a}'),
-              ),
-              ProviderBuilder<_Q>(
-                select: (q) => q.state,
-                builder: (q) => Text('q ${q.state}'),
-              ),
+              ProviderBuilder<_P>(select: (p) => p.state.a, builder: (p) => Text('a ${p.state.a}')),
+              ProviderBuilder<_Q>(select: (q) => q.state, builder: (q) => Text('q ${q.state}')),
             ],
           ),
         ),
@@ -174,48 +160,45 @@ void main() {
     expect(tester.binding.hasScheduledFrame, isFalse);
   });
 
-  testWidgets(
-    'one listener per notifier, whatever the number of builders, nested builders and Provider.value',
-    (tester) async {
-      // Arrange
-      late _P vm;
-      final selects = List.filled(20, 0);
-      final builds = List.filled(20, 0);
+  testWidgets('one listener per notifier, whatever the number of builders, nested builders and Provider.value', (
+    tester,
+  ) async {
+    // Arrange
+    late _P vm;
+    final selects = List.filled(20, 0);
+    final builds = List.filled(20, 0);
 
-      // Act
-      await tester.pumpWidget(
-        _wrap(
-          Provider<_P>(
-            create: (_) => vm = _P(),
-            builder: (context, provider, child) => Column(
-              children: [
-                _rowsSelectingA(count: 20, selects: selects, builds: builds),
-                ProviderBuilder<_P>(
-                  builder: (p) => Provider<_P>.value(
-                    value: p,
-                    builder: (context, provider, child) => ProviderBuilder<_P>(
-                      select: (p) => p.state.b,
-                      builder: (p) => Text('b ${p.state.b}'),
-                    ),
-                  ),
+    // Act
+    await tester.pumpWidget(
+      _wrap(
+        Provider<_P>(
+          create: (_) => vm = _P(),
+          builder: (context, provider, child) => Column(
+            children: [
+              _rowsSelectingA(count: 20, selects: selects, builds: builds),
+              ProviderBuilder<_P>(
+                builder: (p) => Provider<_P>.value(
+                  value: p,
+                  builder: (context, provider, child) =>
+                      ProviderBuilder<_P>(select: (p) => p.state.b, builder: (p) => Text('b ${p.state.b}')),
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
-      );
+      ),
+    );
 
-      // Assert
-      expect(vm.listeners, 1);
+    // Assert
+    expect(vm.listeners, 1);
 
-      // Act
-      await tester.pumpWidget(const SizedBox());
+    // Act
+    await tester.pumpWidget(const SizedBox());
 
-      // Assert
-      expect(vm.listeners, 0);
-      expect(vm.disposed, isTrue);
-    },
-  );
+    // Assert
+    expect(vm.listeners, 0);
+    expect(vm.disposed, isTrue);
+  });
 
   testWidgets('100 notifies in a synchronous burst: each select runs at most '
       'twice, each builder builds once', (tester) async {
@@ -227,8 +210,7 @@ void main() {
       _wrap(
         Provider<_P>(
           create: (_) => vm = _P(),
-          builder: (context, provider, child) =>
-              _rowsSelectingA(count: 30, selects: selects, builds: builds),
+          builder: (context, provider, child) => _rowsSelectingA(count: 30, selects: selects, builds: builds),
         ),
       ),
     );
@@ -265,18 +247,11 @@ void main() {
     await tester.pump();
 
     // Assert
-    expect(
-      selects,
-      everyElement(1),
-      reason:
-          'a frame is already scheduled: all the notifies are evaluated once',
-    );
+    expect(selects, everyElement(1), reason: 'a frame is already scheduled: all the notifies are evaluated once');
     expect(builds, everyElement(0));
   });
 
-  testWidgets('the selects read the state after the whole burst', (
-    tester,
-  ) async {
+  testWidgets('the selects read the state after the whole burst', (tester) async {
     // Arrange
     late _P vm;
     final seen = <int>[];
@@ -319,15 +294,12 @@ void main() {
       MaterialApp(
         home: Provider<_P>(
           create: (_) => vm = _P(),
-          builder: (context, provider, child) =>
-              _rowsSelectingA(count: 10, selects: selects, builds: builds),
+          builder: (context, provider, child) => _rowsSelectingA(count: 10, selects: selects, builds: builds),
         ),
       ),
     );
     final navigator = tester.state<NavigatorState>(find.byType(Navigator));
-    navigator.push(
-      MaterialPageRoute<void>(builder: (_) => const Text('second')),
-    );
+    navigator.push(MaterialPageRoute<void>(builder: (_) => const Text('second')));
     await tester.pumpAndSettle();
     selects.fillRange(0, 10, 0);
     builds.fillRange(0, 10, 0);
@@ -348,108 +320,85 @@ void main() {
 
     // Assert
     expect(find.text('0:5'), findsOneWidget);
-    expect(
-      selects,
-      everyElement(1 + 1),
-      reason: 'evaluated once when shown, then the build',
-    );
-    expect(
-      builds,
-      everyElement(1),
-      reason: 'rebuilt once with the current value',
-    );
+    expect(selects, everyElement(1 + 1), reason: 'evaluated once when shown, then the build');
+    expect(builds, everyElement(1), reason: 'rebuilt once with the current value');
     await tester.pumpAndSettle();
   });
 
-  testWidgets(
-    'TickerMode toggled in place: the builders are deferred, then updated',
-    (tester) async {
-      // Arrange
-      late _P vm;
-      final selects = List.filled(3, 0);
-      final builds = List.filled(3, 0);
-      final eager = [0];
-      var enabled = true;
-      late StateSetter setOuter;
-      final content = _rowsSelectingA(
-        count: 3,
-        selects: selects,
-        builds: builds,
-      );
-      await tester.pumpWidget(
-        _wrap(
-          Provider<_P>(
-            create: (_) => vm = _P(),
-            builder: (context, provider, child) => Column(
-              children: [
-                StatefulBuilder(
-                  builder: (context, setState) {
-                    setOuter = setState;
-                    return TickerMode(enabled: enabled, child: content);
+  testWidgets('TickerMode toggled in place: the builders are deferred, then updated', (tester) async {
+    // Arrange
+    late _P vm;
+    final selects = List.filled(3, 0);
+    final builds = List.filled(3, 0);
+    final eager = [0];
+    var enabled = true;
+    late StateSetter setOuter;
+    final content = _rowsSelectingA(count: 3, selects: selects, builds: builds);
+    await tester.pumpWidget(
+      _wrap(
+        Provider<_P>(
+          create: (_) => vm = _P(),
+          builder: (context, provider, child) => Column(
+            children: [
+              StatefulBuilder(
+                builder: (context, setState) {
+                  setOuter = setState;
+                  return TickerMode(enabled: enabled, child: content);
+                },
+              ),
+              TickerMode(
+                enabled: false,
+                child: ProviderBuilder<_P>(
+                  updateWhenHidden: true,
+                  select: (p) => p.state.a,
+                  builder: (p) {
+                    eager[0]++;
+                    return Text('eager ${p.state.a}');
                   },
                 ),
-                TickerMode(
-                  enabled: false,
-                  child: ProviderBuilder<_P>(
-                    updateWhenHidden: true,
-                    select: (p) => p.state.a,
-                    builder: (p) {
-                      eager[0]++;
-                      return Text('eager ${p.state.a}');
-                    },
-                  ),
-                ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
-      );
-      setOuter(() => enabled = false);
-      await tester.pump();
-      selects.fillRange(0, 3, 0);
+      ),
+    );
+    setOuter(() => enabled = false);
+    await tester.pump();
+    selects.fillRange(0, 3, 0);
 
-      // Act
-      vm.setA(1);
-      await tester.pump();
-      vm.setA(2);
-      await tester.pump();
+    // Act
+    vm.setA(1);
+    await tester.pump();
+    vm.setA(2);
+    await tester.pump();
 
-      // Assert
-      expect(selects, everyElement(0));
-      expect(find.text('0:0'), findsOneWidget, reason: 'stale while hidden');
-      expect(
-        find.text('eager 2'),
-        findsOneWidget,
-        reason: 'updateWhenHidden: true updates while hidden',
-      );
-      expect(eager[0], 3);
+    // Assert
+    expect(selects, everyElement(0));
+    expect(find.text('0:0'), findsOneWidget, reason: 'stale while hidden');
+    expect(find.text('eager 2'), findsOneWidget, reason: 'updateWhenHidden: true updates while hidden');
+    expect(eager[0], 3);
 
-      // Act
-      vm.setA(0);
-      builds.fillRange(0, 3, 0);
-      setOuter(() => enabled = true);
-      await tester.pump();
+    // Act
+    vm.setA(0);
+    builds.fillRange(0, 3, 0);
+    setOuter(() => enabled = true);
+    await tester.pump();
 
-      // Assert
-      expect(selects, everyElement(1));
-      expect(
-        builds,
-        everyElement(0),
-        reason: 'same value as before hiding: shown without a rebuild',
-      );
+    // Assert
+    expect(selects, everyElement(1));
+    expect(builds, everyElement(0), reason: 'same value as before hiding: shown without a rebuild');
 
-      // Act
-      setOuter(() => enabled = false);
-      await tester.pump();
-      vm.setA(3);
-      setOuter(() => enabled = true);
-      await tester.pump();
+    // Act
+    setOuter(() => enabled = false);
+    await tester.pump();
+    vm.setA(3);
+    setOuter(() => enabled = true);
+    await tester.pump();
 
-      // Assert
-      expect(find.text('0:3'), findsOneWidget);
-      expect(builds, everyElement(1));
-    },
-  );
+    // Assert
+    expect(find.text('0:3'), findsOneWidget);
+    expect(builds, everyElement(1));
+  });
 
   testWidgets('switching from select to no select and back', (tester) async {
     // Arrange
@@ -502,9 +451,7 @@ void main() {
     expect(vm.listeners, 1);
   });
 
-  testWidgets('a nested builder not rebuilt by its parent is still updated', (
-    tester,
-  ) async {
+  testWidgets('a nested builder not rebuilt by its parent is still updated', (tester) async {
     // Arrange
     late _P vm;
     var inner = 0;
@@ -555,10 +502,6 @@ void main() {
 
     // Assert
     expect(find.text('a 2'), findsOneWidget);
-    expect(
-      [outer, inner],
-      [3, 2],
-      reason: "only the parent's value changes: the child keeps its widget",
-    );
+    expect([outer, inner], [3, 2], reason: "only the parent's value changes: the child keeps its widget");
   });
 }

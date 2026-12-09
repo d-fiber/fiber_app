@@ -47,39 +47,19 @@ enum AngleUnit implements ScaledUnit {
   radian(factor: 1, symbol: 'rad', names: ['radian', 'radians']),
 
   /// A degree, a 360th of a turn.
-  degree(
-    factor: math.pi / 180,
-    symbol: '°',
-    names: ['deg', 'degree', 'degrees'],
-  ),
+  degree(factor: math.pi / 180, symbol: '°', names: ['deg', 'degree', 'degrees']),
 
   /// A minute of arc, a 60th of a degree.
-  arcminute(
-    factor: math.pi / 10800,
-    symbol: '′',
-    names: ["'", 'arcmin', 'arcminute', 'arcminutes'],
-  ),
+  arcminute(factor: math.pi / 10800, symbol: '′', names: ["'", 'arcmin', 'arcminute', 'arcminutes']),
 
   /// A second of arc, a 60th of a minute of arc.
-  arcsecond(
-    factor: math.pi / 648000,
-    symbol: '″',
-    names: ['"', 'arcsec', 'arcsecond', 'arcseconds'],
-  ),
+  arcsecond(factor: math.pi / 648000, symbol: '″', names: ['"', 'arcsec', 'arcsecond', 'arcseconds']),
 
   /// A gradian, a 400th of a turn.
-  gradian(
-    factor: math.pi / 200,
-    symbol: 'gon',
-    names: ['grad', 'gradian', 'gradians'],
-  ),
+  gradian(factor: math.pi / 200, symbol: 'gon', names: ['grad', 'gradian', 'gradians']),
 
   /// A full turn, 360 degrees.
-  turn(
-    factor: 2 * math.pi,
-    symbol: 'tr',
-    names: ['turn', 'turns', 'rev', 'revolution', 'revolutions'],
-  );
+  turn(factor: 2 * math.pi, symbol: 'tr', names: ['turn', 'turns', 'rev', 'revolution', 'revolutions']);
 
   @override
   final double factor;
@@ -89,9 +69,5 @@ enum AngleUnit implements ScaledUnit {
   final List<String> names;
 
   /// A unit of [factor] radians, written [symbol] and read by [names].
-  const AngleUnit({
-    required this.factor,
-    required this.symbol,
-    required this.names,
-  });
+  const AngleUnit({required this.factor, required this.symbol, required this.names});
 }

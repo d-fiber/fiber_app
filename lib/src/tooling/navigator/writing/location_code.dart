@@ -33,11 +33,7 @@ import 'package:fiber_app/src/tooling/navigator/model/view_parameter.dart';
 
 /// The functions the body of a generated method calls, which a member or a
 /// parameter of the same name would hide.
-const Set<String> locationHelperNames = {
-  'routeLocation',
-  'routeSegment',
-  'encodeRouteValue',
-};
+const Set<String> locationHelperNames = {'routeLocation', 'routeSegment', 'encodeRouteValue'};
 
 /// The location of [view] for the values of its parameters, as the body of
 /// its methods writes it: each path parameter escaped as a segment, each
@@ -49,8 +45,7 @@ const Set<String> locationHelperNames = {
 String locationCode(ViewDeclaration view) {
   final path = view.path.segments.map(_segmentCode).join('/');
   final query = [
-    for (final parameter in view.queryParameters)
-      "'${parameter.name}': encodeRouteValue(${_valueCode(parameter)})",
+    for (final parameter in view.queryParameters) "'${parameter.name}': encodeRouteValue(${_valueCode(parameter)})",
   ];
   return "routeLocation(path: '/$path', "
       'query: ${query.isEmpty ? 'const {}' : '{${query.join(', ')}}'})';
@@ -60,8 +55,7 @@ String locationCode(ViewDeclaration view) {
 /// escaped value of its parameter otherwise.
 String _segmentCode(PathSegment segment) => switch (segment) {
   FixedSegment(:final text) => text,
-  ParameterSegment(:final parameter) =>
-    '\${routeSegment(${_valueCode(parameter)})}',
+  ParameterSegment(:final parameter) => '\${routeSegment(${_valueCode(parameter)})}',
 };
 
 /// The value of [parameter] the URL holds: the parameter itself, or its

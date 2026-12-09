@@ -52,6 +52,5 @@ enum OverlayBadgeKind {
   ///
   /// A missing name means [builder], the only kind older runtimes sent; a
   /// name no value has gives [unknown].
-  static OverlayBadgeKind parse(String? name) =>
-      name == null ? builder : values.asNameMap()[name] ?? unknown;
+  static OverlayBadgeKind parse(String? name) => name == null ? builder : values.asNameMap()[name] ?? unknown;
 }

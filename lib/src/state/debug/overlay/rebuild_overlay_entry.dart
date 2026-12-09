@@ -122,18 +122,12 @@ final class RebuildOverlayEntry {
     'lastReason': lastReason?.name,
     'lastRebuild': lastRebuild?.toJson(),
     'rect': switch (rect) {
-      final r? => {
-        'left': r.left,
-        'top': r.top,
-        'width': r.width,
-        'height': r.height,
-      },
+      final r? => {'left': r.left, 'top': r.top, 'width': r.width, 'height': r.height},
       null => null,
     },
   };
 
-  static String _hex(Color color) =>
-      '#${color.toARGB32().toRadixString(16).padLeft(8, '0')}';
+  static String _hex(Color color) => '#${color.toARGB32().toRadixString(16).padLeft(8, '0')}';
 
   @override
   String toString() => describe();

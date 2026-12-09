@@ -79,14 +79,8 @@ sealed class ProviderEvent with Parity {
     if (data == null) return null;
     final postedAt = timestamp ?? DateTime.now();
     return switch (ProviderEventKind.parse(kind)) {
-      ProviderEventKind.rebuild => RebuildEvent.fromJson(
-        json: data,
-        timestamp: postedAt,
-      ),
-      ProviderEventKind.uselessNotify => UselessNotifyEvent.fromJson(
-        json: data,
-        timestamp: postedAt,
-      ),
+      ProviderEventKind.rebuild => RebuildEvent.fromJson(json: data, timestamp: postedAt),
+      ProviderEventKind.uselessNotify => UselessNotifyEvent.fromJson(json: data, timestamp: postedAt),
       null => null,
     };
   }
@@ -160,30 +154,20 @@ final class RebuildEvent extends ProviderEvent {
   ///
   /// The exact build time wins when the app sends it, and the current time
   /// stands in when neither is known.
-  factory RebuildEvent.fromJson({
-    required Map<String, Object?> json,
-    DateTime? timestamp,
-  }) {
+  factory RebuildEvent.fromJson({required Map<String, Object?> json, DateTime? timestamp}) {
     final reasonName = lenientString(json['reason']);
     final changes = lenientStrings(json['changes']);
     final buildMicros = lenientIntOrNull(json['timestamp']);
     return RebuildEvent(
-      timestamp: buildMicros == null
-          ? timestamp ?? DateTime.now()
-          : DateTime.fromMicrosecondsSinceEpoch(buildMicros),
-      timeSource: buildMicros == null
-          ? RebuildTimeSource.vmEvent
-          : RebuildTimeSource.build,
+      timestamp: buildMicros == null ? timestamp ?? DateTime.now() : DateTime.fromMicrosecondsSinceEpoch(buildMicros),
+      timeSource: buildMicros == null ? RebuildTimeSource.vmEvent : RebuildTimeSource.build,
       notifierId: NotifierId.parse(json['notifierId']),
       consumerId: ConsumerId(lenientInt(value: json['consumerId'])),
       label: lenientString(json['label']) ?? '?',
       reason: RebuildReasonKind.parse(reasonName),
       reasonName: reasonName == null ? null : RebuildReasonName(reasonName),
       changes: changes,
-      totalChanges: lenientInt(
-        value: json['totalChanges'],
-        fallback: changes.length,
-      ),
+      totalChanges: lenientInt(value: json['totalChanges'], fallback: changes.length),
       origin: lenientString(json['origin']),
       notifies: lenientInt(value: json['notifies']),
       detail: lenientString(json['detail']),
@@ -197,21 +181,13 @@ final class RebuildEvent extends ProviderEvent {
   /// ```dart
   /// RebuildEvent.fromJson({'reason': 'teleported'}).reasonLabel; // 'teleported'
   /// ```
-  String get reasonLabel => reason == RebuildReasonKind.unknown
-      ? (reasonName?.value ?? reason.name)
-      : reason.name;
+  String get reasonLabel => reason == RebuildReasonKind.unknown ? (reasonName?.value ?? reason.name) : reason.name;
 
   /// How many changes [changes] leaves out, 0 or more.
-  int get hiddenChanges =>
-      totalChanges > changes.length ? totalChanges - changes.length : 0;
+  int get hiddenChanges => totalChanges > changes.length ? totalChanges - changes.length : 0;
 
   @override
-  List<String> get searchableTexts => [
-    label,
-    message,
-    origin ?? '',
-    reason.name,
-  ];
+  List<String> get searchableTexts => [label, message, origin ?? '', reason.name];
 
   @override
   bool get isFirstBuild => reason == RebuildReasonKind.firstBuild;
@@ -263,10 +239,7 @@ final class UselessNotifyEvent extends ProviderEvent {
   }) : super(timestamp);
 
   /// The useless notify described by [json], dated [timestamp] or now.
-  factory UselessNotifyEvent.fromJson({
-    required Map<String, Object?> json,
-    DateTime? timestamp,
-  }) {
+  factory UselessNotifyEvent.fromJson({required Map<String, Object?> json, DateTime? timestamp}) {
     return UselessNotifyEvent(
       timestamp: timestamp ?? DateTime.now(),
       notifierId: NotifierId(lenientInt(value: json['notifierId'])),

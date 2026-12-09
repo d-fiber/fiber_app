@@ -134,10 +134,7 @@ abstract class ProviderNotifier<T> with ChangeNotifier {
   void notifyListeners() {
     if (_disposed) {
       assert(() {
-        debugReportNotifyAfterDispose(
-          notifier: this,
-          stackTrace: StackTrace.current,
-        );
+        debugReportNotifyAfterDispose(notifier: this, stackTrace: StackTrace.current);
         return true;
       }());
       return;
@@ -185,10 +182,7 @@ abstract class ProviderNotifier<T> with ChangeNotifier {
   /// a notifier given with `.value`. An exception is reported with
   /// [FlutterError.reportError]. Does nothing by default.
   @protected
-  void lifeCycle({
-    required BuildContext context,
-    required AppLifecycleState lifecycle,
-  }) {}
+  void lifeCycle({required BuildContext context, required AppLifecycleState lifecycle}) {}
 
   /// Reacts once, when the screen is first drawn.
   ///
@@ -273,12 +267,7 @@ abstract class ProviderNotifier<T> with ChangeNotifier {
     bool fireImmediately = false,
   }) {
     if (_disposed) return _doNothing;
-    final listener = SelectListener<S, V>(
-      owner: this,
-      source: source,
-      select: select,
-      onChange: onChange,
-    );
+    final listener = SelectListener<S, V>(owner: this, source: source, select: select, onChange: onChange);
     _resources.listeners.add(listener);
     listener.listen();
     if (fireImmediately) {
@@ -310,20 +299,15 @@ abstract class ProviderNotifier<T> with ChangeNotifier {
 
 /// The listeners added by `debugAddNotifierLifecycleListener`.
 @internal
-final List<void Function(ProviderNotifier<Object?> notifier, bool created)>
-debugNotifierLifecycleListeners = [];
+final List<void Function(ProviderNotifier<Object?> notifier, bool created)> debugNotifierLifecycleListeners = [];
 
 /// The listeners added by `debugAddNotifyAfterDisposeListener`.
 @internal
-final List<void Function(ProviderNotifier<Object?> notifier, String site)>
-debugNotifyAfterDisposeListeners = [];
+final List<void Function(ProviderNotifier<Object?> notifier, String site)> debugNotifyAfterDisposeListeners = [];
 
 /// Tells the lifecycle listeners that [notifier] was created or disposed.
 @internal
-void debugReportNotifierLifecycle({
-  required ProviderNotifier<Object?> notifier,
-  required bool created,
-}) {
+void debugReportNotifierLifecycle({required ProviderNotifier<Object?> notifier, required bool created}) {
   for (final listener in List.of(debugNotifierLifecycleListeners)) {
     listener(notifier, created);
   }
@@ -332,10 +316,7 @@ void debugReportNotifierLifecycle({
 /// Tells the listeners, and warns once per calling line, that [notifier]
 /// received a `notifyListeners()` after it was disposed.
 @internal
-void debugReportNotifyAfterDispose({
-  required ProviderNotifier<Object?> notifier,
-  required StackTrace stackTrace,
-}) {
+void debugReportNotifyAfterDispose({required ProviderNotifier<Object?> notifier, required StackTrace stackTrace}) {
   final isWarning = ProviderNotifier.debugWarnNotifyAfterDispose;
   if (!isWarning && debugNotifyAfterDisposeListeners.isEmpty) return;
   final site = debugNotifyCallSite(stackTrace);
@@ -343,17 +324,13 @@ void debugReportNotifyAfterDispose({
     listener(notifier, site);
   }
   if (isWarning) {
-    debugWarnNotifyAfterDisposeOnce(
-      notifierType: notifier.runtimeType,
-      site: site,
-    );
+    debugWarnNotifyAfterDisposeOnce(notifierType: notifier.runtimeType, site: site);
   }
 }
 
 /// What [notifier] registered and releases on dispose.
 @internal
-NotifierResources notifierResourcesOf(ProviderNotifier<Object?> notifier) =>
-    notifier._resources;
+NotifierResources notifierResourcesOf(ProviderNotifier<Object?> notifier) => notifier._resources;
 
 /// Calls [hook] on [notifier], reporting what it throws instead of letting
 /// it break the build or the other notifiers.
@@ -382,9 +359,7 @@ void runNotifierHook({
         exception: error,
         stack: stack,
         library: 'provider',
-        context: ErrorDescription(
-          'while calling ${hook.describe()} of ${notifier.runtimeType}',
-        ),
+        context: ErrorDescription('while calling ${hook.describe()} of ${notifier.runtimeType}'),
       ),
     );
   }

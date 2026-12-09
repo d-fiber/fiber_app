@@ -39,8 +39,7 @@ final class _Sub extends _Base {}
 
 final class _Other extends ChangeNotifier {}
 
-Widget _wrap(Widget child) =>
-    Directionality(textDirection: TextDirection.ltr, child: child);
+Widget _wrap(Widget child) => Directionality(textDirection: TextDirection.ltr, child: child);
 
 /// The message of what [read] throws (a FlutterError is expected).
 String _errorOf(void Function() read) {
@@ -55,9 +54,7 @@ String _errorOf(void Function() read) {
 void main() {
   testWidgets('a ProviderBuilder names the type and itself', (tester) async {
     // Act
-    await tester.pumpWidget(
-      _wrap(ProviderBuilder<_Other>(builder: (_) => const SizedBox())),
-    );
+    await tester.pumpWidget(_wrap(ProviderBuilder<_Other>(builder: (_) => const SizedBox())));
 
     // Assert
     expect(
@@ -83,56 +80,44 @@ void main() {
       _wrap(
         Provider<_Other>(
           create: (_) => _Other(),
-          builder: (context, provider, child) =>
-              ProviderBuilder(builder: (_) => const SizedBox()),
+          builder: (context, provider, child) => ProviderBuilder(builder: (_) => const SizedBox()),
         ),
       ),
     );
 
     // Assert
+    expect(tester.takeException().toString(), contains('The type argument is ChangeNotifier: it is missing'));
+  });
+
+  testWidgets('the context of the widget creating the Provider is named as the cause', (tester) async {
+    // Arrange
+    late BuildContext outer;
+    await tester.pumpWidget(
+      _wrap(
+        Builder(
+          builder: (context) {
+            outer = context;
+            return Provider<_Other>(create: (_) => _Other(), builder: (context, provider, child) => const SizedBox());
+          },
+        ),
+      ),
+    );
+
+    // Act
+    final message = _errorOf(() => outer.read<_Other>());
+
+    // Assert
     expect(
-      tester.takeException().toString(),
-      contains('The type argument is ChangeNotifier: it is missing'),
+      message,
+      allOf(
+        contains('No Provider<_Other> found above this Builder widget.'),
+        contains('A Provider<_Other> is below this context'),
+        contains('Use the context given to the builder of the Provider'),
+      ),
     );
   });
 
-  testWidgets(
-    'the context of the widget creating the Provider is named as the cause',
-    (tester) async {
-      // Arrange
-      late BuildContext outer;
-      await tester.pumpWidget(
-        _wrap(
-          Builder(
-            builder: (context) {
-              outer = context;
-              return Provider<_Other>(
-                create: (_) => _Other(),
-                builder: (context, provider, child) => const SizedBox(),
-              );
-            },
-          ),
-        ),
-      );
-
-      // Act
-      final message = _errorOf(() => outer.read<_Other>());
-
-      // Assert
-      expect(
-        message,
-        allOf(
-          contains('No Provider<_Other> found above this Builder widget.'),
-          contains('A Provider<_Other> is below this context'),
-          contains('Use the context given to the builder of the Provider'),
-        ),
-      );
-    },
-  );
-
-  testWidgets('a Provider in another route is named as the cause', (
-    tester,
-  ) async {
+  testWidgets('a Provider in another route is named as the cause', (tester) async {
     // Arrange
     late BuildContext screen;
     BuildContext? pushed;
@@ -175,9 +160,7 @@ void main() {
     );
   });
 
-  testWidgets('a Provider of a subtype above is named as the cause', (
-    tester,
-  ) async {
+  testWidgets('a Provider of a subtype above is named as the cause', (tester) async {
     // Arrange
     late BuildContext below;
     await tester.pumpWidget(
@@ -207,9 +190,7 @@ void main() {
     );
   });
 
-  testWidgets('a Provider declared with a supertype is named as the cause', (
-    tester,
-  ) async {
+  testWidgets('a Provider declared with a supertype is named as the cause', (tester) async {
     // Arrange
     late BuildContext below;
     await tester.pumpWidget(
@@ -239,39 +220,25 @@ void main() {
     );
   });
 
-  testWidgets('a ProviderOpacity without its Provider names itself', (
-    tester,
-  ) async {
+  testWidgets('a ProviderOpacity without its Provider names itself', (tester) async {
     // Act
-    await tester.pumpWidget(
-      _wrap(
-        ProviderOpacity<_Other>(opacity: (_) => 1, child: const SizedBox()),
-      ),
-    );
+    await tester.pumpWidget(_wrap(ProviderOpacity<_Other>(opacity: (_) => 1, child: const SizedBox())));
 
     // Assert
     expect(
       tester.takeException().toString(),
-      contains(
-        'No Provider<_Other> found above this ProviderOpacity<_Other> widget.',
-      ),
+      contains('No Provider<_Other> found above this ProviderOpacity<_Other> widget.'),
     );
   });
 
-  testWidgets('a ProviderPaint without its Provider names itself', (
-    tester,
-  ) async {
+  testWidgets('a ProviderPaint without its Provider names itself', (tester) async {
     // Act
-    await tester.pumpWidget(
-      _wrap(ProviderPaint<_Other>(painter: (provider, canvas, size) {})),
-    );
+    await tester.pumpWidget(_wrap(ProviderPaint<_Other>(painter: (provider, canvas, size) {})));
 
     // Assert
     expect(
       tester.takeException().toString(),
-      contains(
-        'No Provider<_Other> found above this ProviderPaint<_Other> widget.',
-      ),
+      contains('No Provider<_Other> found above this ProviderPaint<_Other> widget.'),
     );
   });
 }

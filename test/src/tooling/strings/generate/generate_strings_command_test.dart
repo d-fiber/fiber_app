@@ -48,11 +48,7 @@ void main() {
     final package = packageWith({'assets/strings.csv': _csv});
 
     // Act
-    final result = await runScript(
-      script: 'strings',
-      arguments: ['assets/strings.csv'],
-      package: package,
-    );
+    final result = await runScript(script: 'strings', arguments: ['assets/strings.csv'], package: package);
 
     // Assert
     expect(result.exitCode, 0);
@@ -63,10 +59,7 @@ void main() {
         'lib/gen/strings.g.dart',
       ),
     );
-    expect(
-      File(p.join(package, 'lib/gen/strings.g.dart')).existsSync(),
-      isTrue,
-    );
+    expect(File(p.join(package, 'lib/gen/strings.g.dart')).existsSync(), isTrue);
   });
 
   test('without a CSV file prints why and its usage line', () async {
@@ -74,11 +67,7 @@ void main() {
     final package = packageWith({});
 
     // Act
-    final result = await runScript(
-      script: 'strings',
-      arguments: [],
-      package: package,
-    );
+    final result = await runScript(script: 'strings', arguments: [], package: package);
 
     // Assert
     expect(result.exitCode, 64);
@@ -111,50 +100,33 @@ void main() {
     final package = packageWith({});
 
     // Act
-    final result = await runScript(
-      script: 'strings',
-      arguments: ['missing.csv'],
-      package: package,
-    );
+    final result = await runScript(script: 'strings', arguments: ['missing.csv'], package: package);
 
     // Assert
     expect(result.exitCode, 66);
     expect(result.stderr, startsWith('Cannot read missing.csv: '));
   });
 
-  test(
-    'implements TaggedLanguage when the package depends on fiber_app',
-    () async {
-      // Arrange
-      final package = packageWith({
-        'pubspec.yaml':
-            'name: shop\n'
-            'dependencies:\n'
-            '  fiber_app:\n'
-            '    path: ../fiber_app\n',
-        'assets/strings.csv': _csv,
-      });
+  test('implements TaggedLanguage when the package depends on fiber_app', () async {
+    // Arrange
+    final package = packageWith({
+      'pubspec.yaml':
+          'name: shop\n'
+          'dependencies:\n'
+          '  fiber_app:\n'
+          '    path: ../fiber_app\n',
+      'assets/strings.csv': _csv,
+    });
 
-      // Act
-      final result = await runScript(
-        script: 'strings',
-        arguments: ['assets/strings.csv'],
-        package: package,
-      );
+    // Act
+    final result = await runScript(script: 'strings', arguments: ['assets/strings.csv'], package: package);
 
-      // Assert
-      final code = File(p.join(package, 'lib/gen/strings.g.dart'))
-          .readAsStringSync();
-      expect(result.exitCode, 0, reason: '${result.stderr}');
-      expect(
-        code,
-        contains(
-          "import 'package:fiber_app/fiber_app.dart' show Currency, Format, TaggedLanguage;",
-        ),
-      );
-      expect(code, contains('enum Language implements TaggedLanguage {'));
-    },
-  );
+    // Assert
+    final code = File(p.join(package, 'lib/gen/strings.g.dart')).readAsStringSync();
+    expect(result.exitCode, 0, reason: '${result.stderr}');
+    expect(code, contains("import 'package:fiber_app/fiber_app.dart' show Currency, Format, TaggedLanguage;"));
+    expect(code, contains('enum Language implements TaggedLanguage {'));
+  });
 
   test('implements nothing when the package sees no format', () async {
     // Arrange
@@ -170,15 +142,10 @@ void main() {
     });
 
     // Act
-    final result = await runScript(
-      script: 'strings',
-      arguments: ['assets/strings.csv'],
-      package: package,
-    );
+    final result = await runScript(script: 'strings', arguments: ['assets/strings.csv'], package: package);
 
     // Assert
-    final code = File(p.join(package, 'lib/gen/strings.g.dart'))
-        .readAsStringSync();
+    final code = File(p.join(package, 'lib/gen/strings.g.dart')).readAsStringSync();
     expect(result.exitCode, 0, reason: '${result.stderr}');
     expect(code, contains('enum Language {'));
     expect(code, isNot(contains('TaggedLanguage')));
@@ -194,23 +161,13 @@ void main() {
     // Act
     final result = await runScript(
       script: 'strings',
-      arguments: [
-        'assets/strings.csv',
-        '--output',
-        'lib/src/deep/strings.g.dart',
-      ],
+      arguments: ['assets/strings.csv', '--output', 'lib/src/deep/strings.g.dart'],
       package: package,
     );
 
     // Assert
-    final code = File(p.join(package, 'lib/src/deep/strings.g.dart'))
-        .readAsStringSync();
+    final code = File(p.join(package, 'lib/src/deep/strings.g.dart')).readAsStringSync();
     expect(result.exitCode, 0, reason: '${result.stderr}');
-    expect(
-      code,
-      contains(
-        "import 'package:fiber_app/fiber_app.dart' show Currency, Format, TaggedLanguage;",
-      ),
-    );
+    expect(code, contains("import 'package:fiber_app/fiber_app.dart' show Currency, Format, TaggedLanguage;"));
   });
 }

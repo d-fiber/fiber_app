@@ -101,8 +101,7 @@ final class FuzzNotifier extends ProviderNotifier<FuzzState> {
   /// Called right before each effective notify (not after dispose).
   void Function(FuzzNotifier notifier)? onNotify;
 
-  FuzzNotifier({required this.tag, required Stream<BusEvent> bus})
-    : super(FuzzState()) {
+  FuzzNotifier({required this.tag, required Stream<BusEvent> bus}) : super(FuzzState()) {
     bus
         .listen((event) {
           if (event.target != tag) return;
@@ -150,16 +149,7 @@ final class BusEvent {
 }
 
 const _strings = ['', 'a', 'b', 'ab', 'é'];
-const _doubles = [
-  0.0,
-  -0.0,
-  1.0,
-  1.5,
-  double.nan,
-  double.infinity,
-  -1.0,
-  1e-300,
-];
+const _doubles = [0.0, -0.0, 1.0, 1.5, double.nan, double.infinity, -1.0, 1e-300];
 const List<num> _nums = [0, 1, 1.0, 2, 2.0, -0.0, 0.0];
 final _dts = [
   DateTime.utc(2020),
@@ -204,12 +194,7 @@ const mutationKinds = 52;
 
 /// Applies the mutation [kind] with the random parameters [a] and [b].
 /// Mutations that do not apply (empty collection, ...) do nothing.
-void mutate({
-  required FuzzState st,
-  required int kind,
-  required int a,
-  required int b,
-}) {
+void mutate({required FuzzState st, required int kind, required int a, required int b}) {
   switch (kind) {
     case 0:
       st.i = a % 4;
@@ -323,10 +308,7 @@ void mutate({
         }
       }
     case 33:
-      st.deep2
-          .putIfAbsent('a${a % 2}', () => {})
-          .putIfAbsent('b${b % 2}', () => {})
-          .add(a % 4);
+      st.deep2.putIfAbsent('a${a % 2}', () => {}).putIfAbsent('b${b % 2}', () => {}).add(a % 4);
     case 34:
       final m = st.deep2['a${a % 2}'];
       if (m != null && m.isNotEmpty) {
@@ -444,8 +426,7 @@ void mutate({
   }
 }
 
-String describeMutation({required int kind, required int a, required int b}) =>
-    'm$kind($a,$b)';
+String describeMutation({required int kind, required int a, required int b}) => 'm$kind($a,$b)';
 
 /// A watch whose select covers everything its builder reads.
 final class WatchSpec {
@@ -456,12 +437,7 @@ final class WatchSpec {
   final Object? Function(FuzzState s) select;
   final String Function(Object? v) render;
 
-  const WatchSpec({
-    required this.name,
-    required this.kinds,
-    required this.select,
-    this.render = _toText,
-  });
+  const WatchSpec({required this.name, required this.kinds, required this.select, this.render = _toText});
 }
 
 String _toText(Object? v) => '$v';
@@ -475,22 +451,14 @@ final List<WatchSpec> catalog = [
   WatchSpec(name: 'n', kinds: const [5], select: (s) => s.n),
   WatchSpec(name: 'e', kinds: const [6], select: (s) => s.e),
   WatchSpec(name: 'dt', kinds: const [7], select: (s) => s.dt),
-  WatchSpec(
-    name: 'list',
-    kinds: const [8, 9, 10, 11, 12, 13, 14, 15],
-    select: (s) => s.list,
-  ),
+  WatchSpec(name: 'list', kinds: const [8, 9, 10, 11, 12, 13, 14, 15], select: (s) => s.list),
   WatchSpec(name: 'lol', kinds: const [16, 17, 18, 19], select: (s) => s.lol),
   WatchSpec(name: 'set', kinds: const [20, 21, 22, 23], select: (s) => s.set),
   WatchSpec(name: 'map', kinds: const [24, 25, 26, 27], select: (s) => s.map),
   WatchSpec(name: 'mapl', kinds: const [28, 29, 30], select: (s) => s.mapl),
   WatchSpec(name: 'deep', kinds: const [31, 32], select: (s) => s.deep),
   WatchSpec(name: 'deep2', kinds: const [33, 34], select: (s) => s.deep2),
-  WatchSpec(
-    name: 'userFields',
-    kinds: const [35, 36, 37],
-    select: (s) => [s.user.name, s.user.age, s.user.tags],
-  ),
+  WatchSpec(name: 'userFields', kinds: const [35, 36, 37], select: (s) => [s.user.name, s.user.age, s.user.tags]),
   WatchSpec(
     name: 'usersFields',
     kinds: const [38, 39, 40, 41, 42],
@@ -498,31 +466,15 @@ final List<WatchSpec> catalog = [
       for (final u in s.users) [u.name, u.age, u.tags],
     ],
   ),
-  WatchSpec(
-    name: 'usersLength',
-    kinds: const [38, 39],
-    select: (s) => s.users.length,
-  ),
+  WatchSpec(name: 'usersLength', kinds: const [38, 39], select: (s) => s.users.length),
   WatchSpec(
     name: 'lazyWhere',
     kinds: const [8, 9, 10, 11, 12, 13, 14, 15],
     select: (s) => s.list.where((e) => e.isEven),
   ),
-  WatchSpec(
-    name: 'mapKeys',
-    kinds: const [24, 25, 26, 27],
-    select: (s) => s.map.keys,
-  ),
-  WatchSpec(
-    name: 'mapValues',
-    kinds: const [24, 25, 26, 27],
-    select: (s) => s.map.values,
-  ),
-  WatchSpec(
-    name: 'mapEntries',
-    kinds: const [24, 25, 26, 27],
-    select: (s) => s.map.entries,
-  ),
+  WatchSpec(name: 'mapKeys', kinds: const [24, 25, 26, 27], select: (s) => s.map.keys),
+  WatchSpec(name: 'mapValues', kinds: const [24, 25, 26, 27], select: (s) => s.map.values),
+  WatchSpec(name: 'mapEntries', kinds: const [24, 25, 26, 27], select: (s) => s.map.entries),
   WatchSpec(name: 'lkmap', kinds: const [43, 44, 45], select: (s) => s.lkmap),
   WatchSpec(name: 'mixed', kinds: const [46, 47], select: (s) => s.mixed),
   WatchSpec(
@@ -535,58 +487,26 @@ final List<WatchSpec> catalog = [
       return [s.i, s.s];
     },
   ),
-  WatchSpec(
-    name: 'multi',
-    kinds: const [1, 2, 4, 6, 7],
-    select: (s) => [s.e, s.b, s.dt, s.ni, s.d],
-  ),
+  WatchSpec(name: 'multi', kinds: const [1, 2, 4, 6, 7], select: (s) => [s.e, s.b, s.dt, s.ni, s.d]),
   WatchSpec(
     name: 'firstOrNull',
     kinds: const [8, 9, 10, 11, 12, 13, 14, 15],
     select: (s) => s.list.isEmpty ? null : s.list.first,
   ),
-  WatchSpec(
-    name: 'mapNames',
-    kinds: const [38, 39, 40, 41, 42],
-    select: (s) => s.users.map((u) => u.name),
-  ),
+  WatchSpec(name: 'mapNames', kinds: const [38, 39, 40, 41, 42], select: (s) => s.users.map((u) => u.name)),
   WatchSpec(
     name: 'listLength',
     kinds: const [8, 9, 10, 11, 12, 13, 14, 15],
     select: (s) => s.list.length,
     render: (v) => 'len $v',
   ),
-  WatchSpec(
-    name: 'userTagsField',
-    kinds: const [37],
-    select: (s) => s.user.tags,
-  ),
-  WatchSpec(
-    name: 'listOfPrimitives',
-    kinds: const [0, 3, 6],
-    select: (s) => [s.e, s.i, s.s],
-  ),
-  WatchSpec(
-    name: 'intAndList',
-    kinds: const [0, 8, 9, 10, 11, 12, 13, 14, 15],
-    select: (s) => [s.i, s.list],
-  ),
-  WatchSpec(
-    name: 'mapLengthAndKeys',
-    kinds: const [28, 29, 30],
-    select: (s) => [s.mapl.length, s.mapl.keys],
-  ),
-  WatchSpec(
-    name: 'lkmapKeys',
-    kinds: const [43, 44, 45],
-    select: (s) => s.lkmap.keys.toList(),
-  ),
+  WatchSpec(name: 'userTagsField', kinds: const [37], select: (s) => s.user.tags),
+  WatchSpec(name: 'listOfPrimitives', kinds: const [0, 3, 6], select: (s) => [s.e, s.i, s.s]),
+  WatchSpec(name: 'intAndList', kinds: const [0, 8, 9, 10, 11, 12, 13, 14, 15], select: (s) => [s.i, s.list]),
+  WatchSpec(name: 'mapLengthAndKeys', kinds: const [28, 29, 30], select: (s) => [s.mapl.length, s.mapl.keys]),
+  WatchSpec(name: 'lkmapKeys', kinds: const [43, 44, 45], select: (s) => s.lkmap.keys.toList()),
   WatchSpec(name: 'versioned', kinds: const [50, 51], select: (s) => s.vbox),
-  WatchSpec(
-    name: 'versionedInList',
-    kinds: const [0, 50, 51],
-    select: (s) => [s.i, s.vbox],
-  ),
+  WatchSpec(name: 'versionedInList', kinds: const [0, 50, 51], select: (s) => [s.i, s.vbox]),
 ];
 
 /// A random generator that gives the same values for the same seed, so a

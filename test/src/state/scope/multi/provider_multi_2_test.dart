@@ -52,75 +52,57 @@ final class _C1 extends _Counter {}
 
 final class _C2 extends _Counter {}
 
-Widget _wrap(Widget child) =>
-    Directionality(textDirection: TextDirection.ltr, child: child);
+Widget _wrap(Widget child) => Directionality(textDirection: TextDirection.ltr, child: child);
 
-Widget _counterView({
-  required String name,
-  required _Counter counter,
-  required List<int> builds,
-  required int i,
-}) => counter.watch(
-  select: (s) => s.value,
-  builder: (value) {
-    builds[i]++;
-    return Text('$name $value');
-  },
-);
+Widget _counterView({required String name, required _Counter counter, required List<int> builds, required int i}) =>
+    counter.watch(
+      select: (s) => s.value,
+      builder: (value) {
+        builds[i]++;
+        return Text('$name $value');
+      },
+    );
 
 void main() {
-  testWidgets(
-    'ProviderMulti2 infers the types from create1 and create2 and builds its builder once',
-    (tester) async {
-      // Arrange
-      var screenBuilds = 0;
-      late _C1 first;
-      late _C2 second;
-      final builds = [0, 0];
-      await tester.pumpWidget(
-        _wrap(
-          ProviderMulti2(
-            create1: _C1.new,
-            create2: _C2.new,
-            builder: (context, provider1, provider2) {
-              screenBuilds++;
-              first = provider1;
-              second = provider2;
-              return Column(
-                children: [
-                  _counterView(
-                    name: 'a',
-                    counter: provider1,
-                    builds: builds,
-                    i: 0,
-                  ),
-                  _counterView(
-                    name: 'b',
-                    counter: provider2,
-                    builds: builds,
-                    i: 1,
-                  ),
-                ],
-              );
-            },
-          ),
+  testWidgets('ProviderMulti2 infers the types from create1 and create2 and builds its builder once', (tester) async {
+    // Arrange
+    var screenBuilds = 0;
+    late _C1 first;
+    late _C2 second;
+    final builds = [0, 0];
+    await tester.pumpWidget(
+      _wrap(
+        ProviderMulti2(
+          create1: _C1.new,
+          create2: _C2.new,
+          builder: (context, provider1, provider2) {
+            screenBuilds++;
+            first = provider1;
+            second = provider2;
+            return Column(
+              children: [
+                _counterView(name: 'a', counter: provider1, builds: builds, i: 0),
+                _counterView(name: 'b', counter: provider2, builds: builds, i: 1),
+              ],
+            );
+          },
         ),
-      );
+      ),
+    );
 
-      // Assert
-      expect(first, isA<_C1>());
-      expect(second, isA<_C2>());
+    // Assert
+    expect(first, isA<_C1>());
+    expect(second, isA<_C2>());
 
-      // Act
-      second.increment();
-      await tester.pump();
+    // Act
+    second.increment();
+    await tester.pump();
 
-      // Assert
-      expect(find.text('b 1'), findsOneWidget);
-      expect(screenBuilds, 1);
-      expect(builds, [1, 2]);
-    },
-  );
+    // Assert
+    expect(find.text('b 1'), findsOneWidget);
+    expect(screenBuilds, 1);
+    expect(builds, [1, 2]);
+  });
 
   testWidgets('two notifiers of the same type are rejected', (tester) async {
     // Act
@@ -137,11 +119,7 @@ void main() {
     // Assert
     expect(
       tester.takeException(),
-      isA<AssertionError>().having(
-        (e) => e.message,
-        'message',
-        contains('each Provider must have its own type'),
-      ),
+      isA<AssertionError>().having((e) => e.message, 'message', contains('each Provider must have its own type')),
     );
   });
 }

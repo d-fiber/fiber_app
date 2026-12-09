@@ -46,27 +46,17 @@ import 'package:fiber_app_lints/assets.dart';
 ///   runtimeImport: 'package:fiber_app/fiber_app.dart',
 /// );
 /// ```
-String assetsSourceOf({
-  required AssetFolder root,
-  required String runtimeImport,
-}) {
+String assetsSourceOf({required AssetFolder root, required String runtimeImport}) {
   final buffer = StringBuffer();
-  for (final generatedClass in _classesOf(
-    root: root,
-    runtimeImport: runtimeImport,
-  )) {
+  for (final generatedClass in _classesOf(root: root, runtimeImport: runtimeImport)) {
     generatedClass.writeTo(buffer);
   }
-  return DartFormatter(languageVersion: DartFormatter.latestLanguageVersion)
-      .format(buffer.toString());
+  return DartFormatter(languageVersion: DartFormatter.latestLanguageVersion, pageWidth: 120).format(buffer.toString());
 }
 
 /// The classes of the file for [root], whose typed assets come from
 /// [runtimeImport], in their order in the file.
-Iterable<GeneratedClass> _classesOf({
-  required AssetFolder root,
-  required String runtimeImport,
-}) sync* {
+Iterable<GeneratedClass> _classesOf({required AssetFolder root, required String runtimeImport}) sync* {
   final imports = GeneratedImports(root: root, runtimeImport: runtimeImport);
   yield AssetsClass(root: root, imports: imports);
   for (final group in root.groups) {

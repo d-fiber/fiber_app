@@ -151,9 +151,7 @@ final class ConsumerStats {
 
   String? get _filterHint {
     final evaluations = selectEvaluations;
-    if (!hasSelect ||
-        evaluations < minEvaluationsForHint ||
-        selectChanges <= evaluations * inefficientSelectRatio) {
+    if (!hasSelect || evaluations < minEvaluationsForHint || selectChanges <= evaluations * inefficientSelectRatio) {
       return null;
     }
     return 'select almost never filters: it changed on $selectChanges of '
@@ -172,9 +170,7 @@ final class ConsumerStats {
     'mounted': mounted,
     'builds': builds,
     'skippedNotifies': skippedNotifies,
-    'rebuildReasons': {
-      for (final entry in rebuildReasons.entries) entry.key.name: entry.value,
-    },
+    'rebuildReasons': {for (final entry in rebuildReasons.entries) entry.key.name: entry.value},
     'lastRebuild': lastRebuild?.toJson(),
     'selectEvaluations': selectEvaluations,
     'selectChanges': selectChanges,

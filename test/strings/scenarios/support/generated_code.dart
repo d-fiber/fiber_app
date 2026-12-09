@@ -31,17 +31,13 @@ import 'package:fiber_app_lints/strings.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// The generated file of [csv], as `strings` writes it.
-String generatedOf(String csv) =>
-    writeStrings(table: StringTable.parse(csv), csvPath: 'assets/strings.csv');
+String generatedOf(String csv) => writeStrings(table: StringTable.parse(csv), csvPath: 'assets/strings.csv');
 
 /// [code] without white space nor trailing commas, to compare generated
 /// code whatever the formatter did with its lines.
-String compactCode(String code) =>
-    code.replaceAll(RegExp(r'\s+'), '').replaceAll(RegExp(r',(?=[)\]}])'), '');
+String compactCode(String code) => code.replaceAll(RegExp(r'\s+'), '').replaceAll(RegExp(r',(?=[)\]}])'), '');
 
 /// A matcher of generated code that contains [code], compared with
 /// [compactCode].
-Matcher containsCode(String code) => predicate<String>(
-  (generated) => compactCode(generated).contains(compactCode(code)),
-  'contains the code $code',
-);
+Matcher containsCode(String code) =>
+    predicate<String>((generated) => compactCode(generated).contains(compactCode(code)), 'contains the code $code');

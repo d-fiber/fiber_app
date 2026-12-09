@@ -62,12 +62,7 @@ final class RouteState {
   final RoutePattern? pattern;
 
   /// The state of [uri], whose path gave [pathParameters], showing [view].
-  const RouteState({
-    required this.uri,
-    required this.pathParameters,
-    this.view,
-    this.pattern,
-  });
+  const RouteState({required this.uri, required this.pathParameters, this.view, this.pattern});
 
   /// The location as text: `/store/42?tab=2`.
   String get location => '$uri';
@@ -118,10 +113,7 @@ final class RouteState {
     final key = equals < 0 ? pair : pair.substring(0, equals);
     final value = equals < 0 ? '' : pair.substring(equals + 1);
     try {
-      return MapEntry(
-        Uri.decodeQueryComponent(key),
-        Uri.decodeQueryComponent(value),
-      );
+      return MapEntry(Uri.decodeQueryComponent(key), Uri.decodeQueryComponent(value));
     } on FormatException {
       return null;
     }
@@ -132,8 +124,7 @@ final class RouteState {
 
   /// Whether this location is [folder] or under it:
   /// `state.isIn(AppLocations.auth)` for every screen of `lib/auth/`.
-  bool isIn(RouteFolder folder) =>
-      uri.path == folder.path || uri.path.startsWith('${folder.path}/');
+  bool isIn(RouteFolder folder) => uri.path == folder.path || uri.path.startsWith('${folder.path}/');
 
   @override
   String toString() => 'RouteState($uri${view == null ? '' : ', $view'})';

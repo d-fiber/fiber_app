@@ -65,28 +65,18 @@ final class TimelineFilter {
   ///
   /// [resolver] finds the notifier of each event for the notifier filter and
   /// the search.
-  List<ProviderEvent> apply({
-    required Iterable<ProviderEvent> events,
-    required EventNotifierResolver resolver,
-  }) {
+  List<ProviderEvent> apply({required Iterable<ProviderEvent> events, required EventNotifierResolver resolver}) {
     final normalizedQuery = query.trim().toLowerCase();
     return List.unmodifiable([
       for (final event in events)
         if (_isVisible(event: event, resolver: resolver) &&
-            _matchesQuery(
-              event: event,
-              normalizedQuery: normalizedQuery,
-              resolver: resolver,
-            ))
+            _matchesQuery(event: event, normalizedQuery: normalizedQuery, resolver: resolver))
           event,
     ]);
   }
 
   /// Whether [event] passes the kind, first build and notifier filters.
-  bool _isVisible({
-    required ProviderEvent event,
-    required EventNotifierResolver resolver,
-  }) {
+  bool _isVisible({required ProviderEvent event, required EventNotifierResolver resolver}) {
     if (!kind.shows(event)) return false;
     if (!showsFirstBuilds && event.isFirstBuild) return false;
     return notifierId == null || resolver.notifierIdOf(event) == notifierId;
@@ -106,8 +96,6 @@ final class TimelineFilter {
 
   /// The [ProviderEvent.searchableTexts] of [event], lowercased and joined by a
   /// character no query contains, so that a match never spans two texts.
-  String _searchTextOf(ProviderEvent event) => _searchTexts[event] ??= event
-      .searchableTexts
-      .join('\u0000')
-      .toLowerCase();
+  String _searchTextOf(ProviderEvent event) =>
+      _searchTexts[event] ??= event.searchableTexts.join('\u0000').toLowerCase();
 }

@@ -38,10 +38,7 @@ import 'package:path/path.dart' as p;
 ///
 /// A file already gone is skipped; a file that cannot be deleted does not
 /// stop the others.
-List<WriteFailure> deleteFiles({
-  required String project,
-  required List<String> files,
-}) {
+List<WriteFailure> deleteFiles({required String project, required List<String> files}) {
   final failures = <WriteFailure>[];
   for (final path in files) {
     final file = File(p.join(project, path));
@@ -50,12 +47,7 @@ List<WriteFailure> deleteFiles({
         file.deleteSync();
       }
     } on FileSystemException catch (error) {
-      failures.add(
-        WriteFailure(
-          path: path,
-          reason: error.osError?.message ?? error.message,
-        ),
-      );
+      failures.add(WriteFailure(path: path, reason: error.osError?.message ?? error.message));
     }
   }
   return failures;

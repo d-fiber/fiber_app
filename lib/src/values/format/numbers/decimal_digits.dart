@@ -49,6 +49,5 @@ int tenToThe(int digits) => _powersOfTen[digits];
 
 /// Ten to the power of each count of decimals a number may show, built once.
 final List<int> _powersOfTen = [
-  for (var digits = 0; digits <= InvalidDigitsError.maxDigits; digits++)
-    math.pow(10, digits).toInt(),
+  for (var digits = 0; digits <= InvalidDigitsError.maxDigits; digits++) math.pow(10, digits).toInt(),
 ];

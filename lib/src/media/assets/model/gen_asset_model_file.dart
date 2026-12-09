@@ -83,10 +83,7 @@ final class GenAssetModelFile<M> with Parity {
     try {
       return _decode(json);
     } on Exception catch (cause, stackTrace) {
-      Error.throwWithStackTrace(
-        GenAssetException.jsonModelMismatch(path: path, cause: cause),
-        stackTrace,
-      );
+      Error.throwWithStackTrace(GenAssetException.jsonModelMismatch(path: path, cause: cause), stackTrace);
     }
   }
 
@@ -130,8 +127,7 @@ final class GenAssetModelListFile<M> with Parity {
       ),
     ).list;
     return List.unmodifiable([
-      for (var index = 0; index < items.length; index++)
-        _itemAt(index: index, json: items[index]),
+      for (var index = 0; index < items.length; index++) _itemAt(index: index, json: items[index]),
     ]);
   }
 
@@ -141,11 +137,7 @@ final class GenAssetModelListFile<M> with Parity {
       return _decode(json);
     } on Exception catch (cause, stackTrace) {
       Error.throwWithStackTrace(
-        GenAssetException.jsonModelMismatch(
-          path: path,
-          cause: cause,
-          index: index,
-        ),
+        GenAssetException.jsonModelMismatch(path: path, cause: cause, index: index),
         stackTrace,
       );
     }

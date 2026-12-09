@@ -49,8 +49,7 @@ const String _csv =
 final StringTable _table = StringTable.parse(_csv);
 
 List<String> _unusedIn(String source) => [
-  for (final key in (StringUsages()..addSource(source)).unusedIn(_table))
-    '$key',
+  for (final key in (StringUsages()..addSource(source)).unusedIn(_table)) '$key',
 ];
 
 void main() {
@@ -86,12 +85,7 @@ void main() {
     final unused = _unusedIn(source);
 
     // Assert
-    expect(unused, [
-      'common.cancel',
-      'auth.signIn',
-      'auth.signUp',
-      'profile.edit',
-    ]);
+    expect(unused, ['common.cancel', 'auth.signIn', 'auth.signUp', 'profile.edit']);
   });
 
   test('a string read through an import prefix is used', () {
@@ -108,28 +102,19 @@ void main() {
     expect(unused, ['common.cancel', 'profile.edit']);
   });
 
-  test(
-    'a string named only in comments, doc references and texts is unused',
-    () {
-      // Arrange
-      const source =
-          '// S.common.next\n'
-          '/// Shows [S.common.cancel].\n'
-          "final a = 'S.profile.edit';\n";
+  test('a string named only in comments, doc references and texts is unused', () {
+    // Arrange
+    const source =
+        '// S.common.next\n'
+        '/// Shows [S.common.cancel].\n'
+        "final a = 'S.profile.edit';\n";
 
-      // Act
-      final unused = _unusedIn(source);
+    // Act
+    final unused = _unusedIn(source);
 
-      // Assert
-      expect(unused, [
-        'common.next',
-        'common.cancel',
-        'auth.signIn',
-        'auth.signUp',
-        'profile.edit',
-      ]);
-    },
-  );
+    // Assert
+    expect(unused, ['common.next', 'common.cancel', 'auth.signIn', 'auth.signUp', 'profile.edit']);
+  });
 
   test('a string used in the tests only counts with --include-test', () async {
     // Arrange
@@ -140,11 +125,7 @@ void main() {
     });
 
     // Act
-    final without = await runScript(
-      script: 'strings_unused',
-      arguments: ['assets/strings.csv'],
-      package: app,
-    );
+    final without = await runScript(script: 'strings_unused', arguments: ['assets/strings.csv'], package: app);
     final withTests = await runScript(
       script: 'strings_unused',
       arguments: ['assets/strings.csv', '--include-test'],
@@ -177,10 +158,7 @@ void main() {
 
   test('clean --dry-run lists the rows and changes nothing', () async {
     // Arrange
-    final app = packageWith({
-      'assets/strings.csv': _csv,
-      'lib/main.dart': 'final a = S.common.next;\n',
-    });
+    final app = packageWith({'assets/strings.csv': _csv, 'lib/main.dart': 'final a = S.common.next;\n'});
 
     // Act
     final result = await runScript(
@@ -197,17 +175,10 @@ void main() {
 
   test('clean without a terminal nor --yes removes nothing', () async {
     // Arrange
-    final app = packageWith({
-      'assets/strings.csv': _csv,
-      'lib/main.dart': 'final a = S.common.next;\n',
-    });
+    final app = packageWith({'assets/strings.csv': _csv, 'lib/main.dart': 'final a = S.common.next;\n'});
 
     // Act
-    final result = await runScript(
-      script: 'strings_clean',
-      arguments: ['assets/strings.csv'],
-      package: app,
-    );
+    final result = await runScript(script: 'strings_clean', arguments: ['assets/strings.csv'], package: app);
 
     // Assert
     expect(result.stdout, contains('Nothing removed.'));
@@ -225,28 +196,12 @@ void main() {
     final generated = File(p.join(app, 'lib/gen/strings.g.dart'));
 
     // Act
-    final clean = await runScript(
-      script: 'strings_clean',
-      arguments: ['assets/strings.csv', '--yes'],
-      package: app,
-    );
+    final clean = await runScript(script: 'strings_clean', arguments: ['assets/strings.csv', '--yes'], package: app);
     final cleaned = csv.readAsStringSync();
     final firstOutput = generated.readAsStringSync();
-    final again = await runScript(
-      script: 'strings_clean',
-      arguments: ['assets/strings.csv', '--yes'],
-      package: app,
-    );
-    final unused = await runScript(
-      script: 'strings_unused',
-      arguments: ['assets/strings.csv'],
-      package: app,
-    );
-    await runScript(
-      script: 'strings',
-      arguments: ['assets/strings.csv'],
-      package: app,
-    );
+    final again = await runScript(script: 'strings_clean', arguments: ['assets/strings.csv', '--yes'], package: app);
+    final unused = await runScript(script: 'strings_unused', arguments: ['assets/strings.csv'], package: app);
+    await runScript(script: 'strings', arguments: ['assets/strings.csv'], package: app);
 
     // Assert
     expect(clean.stdout, contains('Removed 2 rows'));
@@ -268,11 +223,7 @@ void main() {
     final app = packageWith({'strings.csv': _csv});
 
     // Act
-    final result = await runScript(
-      script: 'strings_clean',
-      arguments: ['strings.csv', '--yes'],
-      package: app,
-    );
+    final result = await runScript(script: 'strings_clean', arguments: ['strings.csv', '--yes'], package: app);
 
     // Assert
     expect(result.exitCode, 66);
@@ -282,17 +233,10 @@ void main() {
 
   test('unused on a CSV file with a mistake exits with a data error', () async {
     // Arrange
-    final app = packageWith({
-      'strings.csv': 'group;id;en\ncommon;next;A\ncommon;next;B\n',
-      'lib/main.dart': '',
-    });
+    final app = packageWith({'strings.csv': 'group;id;en\ncommon;next;A\ncommon;next;B\n', 'lib/main.dart': ''});
 
     // Act
-    final result = await runScript(
-      script: 'strings_unused',
-      arguments: ['strings.csv'],
-      package: app,
-    );
+    final result = await runScript(script: 'strings_unused', arguments: ['strings.csv'], package: app);
 
     // Assert
     expect(result.exitCode, 65);
@@ -306,17 +250,9 @@ void main() {
     final generated = File(p.join(app, 'lib/gen/strings.g.dart'));
 
     // Act
-    await runScript(
-      script: 'strings',
-      arguments: ['assets/strings.csv'],
-      package: app,
-    );
+    await runScript(script: 'strings', arguments: ['assets/strings.csv'], package: app);
     final first = generated.readAsStringSync();
-    await runScript(
-      script: 'strings',
-      arguments: ['assets/strings.csv'],
-      package: app,
-    );
+    await runScript(script: 'strings', arguments: ['assets/strings.csv'], package: app);
 
     // Assert
     expect(generated.readAsStringSync(), first);

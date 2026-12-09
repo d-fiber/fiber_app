@@ -41,18 +41,10 @@ void main() {
     ];
 
     // Act
-    final rounded = [
-      for (final duration in durations)
-        duration.roundTo(step: const Duration(minutes: 5)),
-    ];
+    final rounded = [for (final duration in durations) duration.roundTo(step: const Duration(minutes: 5))];
 
     // Assert
-    expect(rounded, const [
-      Duration(minutes: 20),
-      Duration(minutes: 20),
-      Duration(minutes: 25),
-      Duration(minutes: 30),
-    ]);
+    expect(rounded, const [Duration(minutes: 20), Duration(minutes: 20), Duration(minutes: 25), Duration(minutes: 30)]);
   });
 
   test('roundTo bills by the started quarter of an hour', () {
@@ -60,10 +52,7 @@ void main() {
     const worked = Duration(minutes: 61);
 
     // Act
-    final billed = worked.roundTo(
-      step: const Duration(minutes: 15),
-      rounding: .up,
-    );
+    final billed = worked.roundTo(step: const Duration(minutes: 15), rounding: .up);
 
     // Assert
     expect(billed, const Duration(minutes: 75));
@@ -74,14 +63,8 @@ void main() {
     const duration = Duration(minutes: -7, seconds: -30);
 
     // Act
-    final halfUp = duration.roundTo(
-      step: const Duration(minutes: 5),
-      rounding: .halfUp,
-    );
-    final ceiling = duration.roundTo(
-      step: const Duration(minutes: 5),
-      rounding: .ceiling,
-    );
+    final halfUp = duration.roundTo(step: const Duration(minutes: 5), rounding: .halfUp);
+    final ceiling = duration.roundTo(step: const Duration(minutes: 5), rounding: .ceiling);
 
     // Assert
     expect(halfUp, const Duration(minutes: -10));
@@ -125,10 +108,7 @@ void main() {
 
     // Assert
     expect(shares, const [Duration(hours: 6), Duration(hours: 2)]);
-    expect(
-      () => shift.allocate([0]),
-      throwsA(isA<InvalidMeasureRatiosError>()),
-    );
+    expect(() => shift.allocate([0]), throwsA(isA<InvalidMeasureRatiosError>()));
     expect(() => shift.split(0), throwsA(isA<InvalidMeasurePartsError>()));
   });
 }

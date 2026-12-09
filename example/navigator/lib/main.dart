@@ -49,6 +49,5 @@ final class _ExampleAppState extends State<ExampleApp> {
   }
 
   @override
-  Widget build(BuildContext context) =>
-      MaterialApp.router(title: 'navigator', routerConfig: _router);
+  Widget build(BuildContext context) => MaterialApp.router(title: 'navigator', routerConfig: _router);
 }

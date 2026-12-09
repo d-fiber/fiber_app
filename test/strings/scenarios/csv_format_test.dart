@@ -40,8 +40,7 @@ const String _plain =
 
 List<List<String>> _rowsOf(StringTable table) => [
   for (final group in table.groups)
-    for (final string in group.strings)
-      [group.name, string.id, ...string.texts],
+    for (final string in group.strings) [group.name, string.id, ...string.texts],
 ];
 
 void main() {
@@ -272,10 +271,7 @@ void main() {
     StringTable parse() => StringTable.parse(csv);
 
     // Assert
-    expect(
-      parse,
-      throwsA(isRefusal<TextAfterClosingQuote>(['Line 2', 'quote'])),
-    );
+    expect(parse, throwsA(isRefusal<TextAfterClosingQuote>(['Line 2', 'quote'])));
   });
 
   test('spaces around the group and the id are trimmed, texts are kept', () {

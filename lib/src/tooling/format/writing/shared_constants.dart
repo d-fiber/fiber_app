@@ -77,9 +77,7 @@ final class SharedConstants {
     final buffer = StringBuffer(resolve(code))..writeln();
     for (final MapEntry(key: id, value: name) in names.entries) {
       final value = _values[id];
-      buffer.writeln(
-        'const ${value.kind.type} $name = ${resolve(value.expression)};',
-      );
+      buffer.writeln('const ${value.kind.type} $name = ${resolve(value.expression)};');
     }
     _sharedCount = names.length;
     return buffer.toString();

@@ -46,14 +46,10 @@ final class OverlayStatus {
   /// skipped.
   factory OverlayStatus.fromJson(Map<String, Object?> json) => OverlayStatus(
     isShown: json['enabled'] == true,
-    entries: [
-      for (final entry in lenientObjects(json['entries']))
-        OverlayBadge.fromJson(entry),
-    ],
+    entries: [for (final entry in lenientObjects(json['entries'])) OverlayBadge.fromJson(entry)],
   );
 
   /// This overlay shown on the device when [isShown], hidden otherwise,
   /// with the same badges.
-  OverlayStatus withShown(bool isShown) =>
-      OverlayStatus(isShown: isShown, entries: entries);
+  OverlayStatus withShown(bool isShown) => OverlayStatus(isShown: isShown, entries: entries);
 }

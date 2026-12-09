@@ -108,11 +108,7 @@ Future<MonkeyReport> monkeyTest({
       checkLeaks: checkLeaks,
     ),
   );
-  final failure = await monkey.run(
-    widget: widget,
-    steps: steps,
-    unmountAtEnd: unmountAtEnd,
-  );
+  final failure = await monkey.run(widget: widget, steps: steps, unmountAtEnd: unmountAtEnd);
   if (failure != null) {
     fail(failure);
   }

@@ -46,11 +46,7 @@ void main() {
     test('no select', () {
       // Arrange
       const quiet = ConsumerInfo(id: ConsumerId(1), label: 'a');
-      const hot = ConsumerInfo(
-        id: ConsumerId(1),
-        label: 'a',
-        rebuildReasons: {RebuildReasonName('noSelect'): 12},
-      );
+      const hot = ConsumerInfo(id: ConsumerId(1), label: 'a', rebuildReasons: {RebuildReasonName('noSelect'): 12});
 
       // Assert
       expect(quiet.efficacy, Efficacy.noSelect);
@@ -59,15 +55,14 @@ void main() {
 
     test('select filter rate', () {
       // Arrange
-      ConsumerInfo withSelect({required int skipped, required int changes}) =>
-          ConsumerInfo(
-            id: const ConsumerId(1),
-            label: 'a',
-            hasSelect: true,
-            skippedNotifies: skipped,
-            selectChanges: changes,
-            selectEvaluations: skipped + changes,
-          );
+      ConsumerInfo withSelect({required int skipped, required int changes}) => ConsumerInfo(
+        id: const ConsumerId(1),
+        label: 'a',
+        hasSelect: true,
+        skippedNotifies: skipped,
+        selectChanges: changes,
+        selectEvaluations: skipped + changes,
+      );
 
       // Assert
       expect(withSelect(skipped: 1, changes: 1).efficacy, Efficacy.unknown);

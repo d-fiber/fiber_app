@@ -45,26 +45,19 @@ const _maxDepth = 2;
 ///
 /// It shows at most 5 elements per collection, 3 levels of nesting, and 60
 /// characters.
-String debugDescribeSnapshot(Object? snapshot) =>
-    _describe(snapshot: snapshot, depth: 0);
+String debugDescribeSnapshot(Object? snapshot) => _describe(snapshot: snapshot, depth: 0);
 
 String _describe({required Object? snapshot, required int depth}) {
   final text = switch (snapshot) {
     IterableSnapshot(:final kind, :final elements) => _describeIterable(
       kind: kind,
-      inner: depth > _maxDepth
-          ? '...'
-          : _describeElements(elements: elements, depth: depth),
+      inner: depth > _maxDepth ? '...' : _describeElements(elements: elements, depth: depth),
     ),
-    MapSnapshot(:final keysAndValues) => _describeMap(
-      keysAndValues: keysAndValues,
-      depth: depth,
-    ),
+    MapSnapshot(:final keysAndValues) => _describeMap(keysAndValues: keysAndValues, depth: depth),
     EntrySnapshot(:final key, :final value) =>
       'MapEntry(${_describe(snapshot: key, depth: depth + 1)}: '
           '${_describe(snapshot: value, depth: depth + 1)})',
-    VersionedSnapshot(:final object, :final version) =>
-      '${objectRuntimeType(object, 'Versioned')}(version $version)',
+    VersionedSnapshot(:final object, :final version) => '${objectRuntimeType(object, 'Versioned')}(version $version)',
     ChangedSnapshot() => '<record>',
     String() => "'$snapshot'",
     _ => _describePlain(snapshot),
@@ -81,44 +74,25 @@ String _describeIterable({required Type kind, required String inner}) {
   return '($inner)';
 }
 
-String _describeElements({
-  required List<Object?> elements,
-  required int depth,
-}) {
-  final shown = [
-    for (final element in elements.take(_maxElements))
-      _describe(snapshot: element, depth: depth + 1),
-  ];
+String _describeElements({required List<Object?> elements, required int depth}) {
+  final shown = [for (final element in elements.take(_maxElements)) _describe(snapshot: element, depth: depth + 1)];
   if (elements.length > _maxElements) {
     shown.add('... ${elements.length - _maxElements} more');
   }
   return shown.join(', ');
 }
 
-String _describeMap({
-  required List<Object?> keysAndValues,
-  required int depth,
-}) {
+String _describeMap({required List<Object?> keysAndValues, required int depth}) {
   if (depth > _maxDepth) return '{...}';
   final pairs = [
     for (var i = 0; i < keysAndValues.length; i += 2)
-      _describePair(
-        key: keysAndValues[i],
-        value: keysAndValues[i + 1],
-        depth: depth + 1,
-      ),
+      _describePair(key: keysAndValues[i], value: keysAndValues[i + 1], depth: depth + 1),
   ];
-  final more = pairs.length > _maxElements
-      ? ', ... ${pairs.length - _maxElements} more'
-      : '';
+  final more = pairs.length > _maxElements ? ', ... ${pairs.length - _maxElements} more' : '';
   return '{${pairs.take(_maxElements).join(', ')}$more}';
 }
 
-String _describePair({
-  required Object? key,
-  required Object? value,
-  required int depth,
-}) =>
+String _describePair({required Object? key, required Object? value, required int depth}) =>
     '${_describe(snapshot: key, depth: depth)}: ${_describe(snapshot: value, depth: depth)}';
 
 String _describePlain(Object? value) {

@@ -53,21 +53,14 @@ final class PackageCode {
     if (!Directory(_libFolder).existsSync()) {
       throw MissingLibFolder(Directory.current.path);
     }
-    return PackageCode._(
-      folders: [_libFolder, if (options.includeTests) _testFolder],
-      generatedFile: options.output,
-    );
+    return PackageCode._(folders: [_libFolder, if (options.includeTests) _testFolder], generatedFile: options.output);
   }
 
   /// The keys of the strings of [table] this code never reaches, in the
   /// order of the table.
   Future<List<StringKey>> unusedStringsOf(StringTable table) async {
     final usages = StringUsages();
-    await usages.addFolders(
-      project: '.',
-      folders: _folders,
-      generated: _generatedFile,
-    );
+    await usages.addFolders(project: '.', folders: _folders, generated: _generatedFile);
     return usages.unusedIn(table);
   }
 }

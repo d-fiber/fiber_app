@@ -77,45 +77,30 @@ final class DataSize implements Comparable<DataSize> {
   ///
   /// Throws a [NonFiniteMeasureError] when [value] is `NaN` or infinite and
   /// a [DataSizeOverflowError] when the bytes do not fit in an `int`.
-  factory DataSize.of({
-    required num value,
-    required DataSizeUnit unit,
-    RoundingMode rounding = .halfEven,
-  }) {
+  factory DataSize.of({required num value, required DataSizeUnit unit, RoundingMode rounding = .halfEven}) {
     final factor = BigInt.from(unit.bytes);
     if (value is int) return DataSize._ofBig(BigInt.from(value) * factor);
     final decimal = finiteDecimal(value);
-    return DataSize._ofBig(
-      rounding.divide(
-        numerator: decimal.unscaled * factor,
-        denominator: decimal.denominator,
-      ),
-    );
+    return DataSize._ofBig(rounding.divide(numerator: decimal.unscaled * factor, denominator: decimal.denominator));
   }
 
   /// [value] kilobytes of 1000 bytes.
-  factory DataSize.kilobytes(num value) =>
-      DataSize.of(value: value, unit: .kilobyte);
+  factory DataSize.kilobytes(num value) => DataSize.of(value: value, unit: .kilobyte);
 
   /// [value] megabytes of a million bytes.
-  factory DataSize.megabytes(num value) =>
-      DataSize.of(value: value, unit: .megabyte);
+  factory DataSize.megabytes(num value) => DataSize.of(value: value, unit: .megabyte);
 
   /// [value] gigabytes of a billion bytes.
-  factory DataSize.gigabytes(num value) =>
-      DataSize.of(value: value, unit: .gigabyte);
+  factory DataSize.gigabytes(num value) => DataSize.of(value: value, unit: .gigabyte);
 
   /// [value] kibibytes of 1024 bytes.
-  factory DataSize.kibibytes(num value) =>
-      DataSize.of(value: value, unit: .kibibyte);
+  factory DataSize.kibibytes(num value) => DataSize.of(value: value, unit: .kibibyte);
 
   /// [value] mebibytes of 2^20 bytes.
-  factory DataSize.mebibytes(num value) =>
-      DataSize.of(value: value, unit: .mebibyte);
+  factory DataSize.mebibytes(num value) => DataSize.of(value: value, unit: .mebibyte);
 
   /// [value] gibibytes of 2^30 bytes.
-  factory DataSize.gibibytes(num value) =>
-      DataSize.of(value: value, unit: .gibibyte);
+  factory DataSize.gibibytes(num value) => DataSize.of(value: value, unit: .gibibyte);
 
   /// The sum of [sizes], zero when there is none.
   ///
@@ -159,10 +144,7 @@ final class DataSize implements Comparable<DataSize> {
   /// The size written [text], as [DataSize.parse] reads it, or `null` when
   /// [text] holds none or one too large for an `int`.
   static DataSize? tryParse(String text) => switch (_reader.read(text)) {
-    ParsedMeasure(:final value, :final unit) => _tryOf(
-      value: value,
-      unit: unit,
-    ),
+    ParsedMeasure(:final value, :final unit) => _tryOf(value: value, unit: unit),
     ParseFailure() => null,
   };
 
@@ -231,12 +213,7 @@ final class DataSize implements Comparable<DataSize> {
   /// [DataSizeOverflowError] when the product does not fit in an `int`.
   DataSize multiply({required num factor, RoundingMode rounding = .halfEven}) {
     final decimal = finiteDecimal(factor);
-    return DataSize._ofBig(
-      rounding.divide(
-        numerator: _big * decimal.unscaled,
-        denominator: decimal.denominator,
-      ),
-    );
+    return DataSize._ofBig(rounding.divide(numerator: _big * decimal.unscaled, denominator: decimal.denominator));
   }
 
   /// This size divided by [divisor], computed exactly and brought to a whole
@@ -249,12 +226,7 @@ final class DataSize implements Comparable<DataSize> {
     if (decimal.isZero) {
       throw MeasureDivisionByZeroError('$this');
     }
-    return DataSize._ofBig(
-      rounding.divide(
-        numerator: _big * decimal.denominator,
-        denominator: decimal.unscaled,
-      ),
-    );
+    return DataSize._ofBig(rounding.divide(numerator: _big * decimal.denominator, denominator: decimal.unscaled));
   }
 
   /// How many times [other] fits in this size:
@@ -279,8 +251,7 @@ final class DataSize implements Comparable<DataSize> {
 
   /// [lower] when this size is below it, [upper] when it is above it, and
   /// this size otherwise; [upper] wins when [lower] is above it.
-  DataSize clamp({required DataSize lower, required DataSize upper}) =>
-      max(lower).min(upper);
+  DataSize clamp({required DataSize lower, required DataSize upper}) => max(lower).min(upper);
 
   /// This size brought to a whole number of [step]s by [rounding], such as
   /// a size billed by the started block of 4 KiB with `rounding: .up`.
@@ -290,16 +261,11 @@ final class DataSize implements Comparable<DataSize> {
   /// ```dart
   /// DataSize.bytes(5000).roundTo(step: DataSize.kibibytes(4), rounding: .up); // 8192 B
   /// ```
-  DataSize roundTo({
-    required DataSize step,
-    RoundingMode rounding = .halfEven,
-  }) {
+  DataSize roundTo({required DataSize step, RoundingMode rounding = .halfEven}) {
     if (!step.isPositive) {
       throw InvalidStepError('$step');
     }
-    return DataSize._ofBig(
-      rounding.divide(numerator: _big, denominator: step._big) * step._big,
-    );
+    return DataSize._ofBig(rounding.divide(numerator: _big, denominator: step._big) * step._big);
   }
 
   /// This size shared in proportion to [ratios] in whole bytes, which add
@@ -308,8 +274,7 @@ final class DataSize implements Comparable<DataSize> {
   /// Throws an [InvalidMeasureRatiosError] when [ratios] is empty, holds a
   /// negative ratio or adds up to zero.
   List<DataSize> allocate(List<int> ratios) => [
-    for (final share in sharesOf(total: _big, ratios: ratios))
-      DataSize.bytes(share.toInt()),
+    for (final share in sharesOf(total: _big, ratios: ratios)) DataSize.bytes(share.toInt()),
   ];
 
   /// This size shared in [parts] equal shares of whole bytes, the first
@@ -336,8 +301,7 @@ final class DataSize implements Comparable<DataSize> {
   String toString() => '$bytes B';
 
   /// Whether [bytes] lies within [_exactLimit] of zero.
-  static bool _isExact(int bytes) =>
-      bytes >= -_exactLimit && bytes <= _exactLimit;
+  static bool _isExact(int bytes) => bytes >= -_exactLimit && bytes <= _exactLimit;
 
   /// The bytes, for the computations that may leave the range of an `int`.
   BigInt get _big => BigInt.from(bytes);

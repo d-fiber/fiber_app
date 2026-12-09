@@ -68,12 +68,8 @@ final class NotifierAction<T> {
 
   /// An action named [name] running [run], chosen only when [when] returns
   /// `true`, [weight] times more often than an action of weight 1.
-  const NotifierAction({
-    required this.name,
-    required this.run,
-    this.when,
-    this.weight = 1,
-  }) : assert(weight > 0, 'weight must be positive');
+  const NotifierAction({required this.name, required this.run, this.when, this.weight = 1})
+    : assert(weight > 0, 'weight must be positive');
 
   @override
   String toString() => 'NotifierAction($name)';

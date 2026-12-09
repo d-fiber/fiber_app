@@ -54,24 +54,16 @@ void main() {
 
   final calls = <String, void Function(int index)>{
     'date.short': (index) => Format.date.short(moment),
-    'date.format': (index) => Format.date.format(
-      moment: moment,
-      date: .yearAbbrMonthDay,
-      time: .hourMinute,
-    ),
+    'date.format': (index) => Format.date.format(moment: moment, date: .yearAbbrMonthDay, time: .hourMinute),
     'relative.from': (index) => Format.relative.from(time: moment, now: now),
-    'relative.format': (index) =>
-        Format.relative.format(value: -index % 50, unit: .day),
+    'relative.format': (index) => Format.relative.format(value: -index % 50, unit: .day),
     'number.decimal': (index) => Format.number.decimal(value: index * 1.5),
     'number.parse': (index) => Format.number.parse('1 234,5'),
     'currency.price': (index) => Format.currency.price(amount: index * 0.5),
     'currency.format': (index) => Format.currency.format(money: money),
-    'duration.long': (index) =>
-        Format.duration.long(duration: Duration(seconds: index)),
-    'unit.fileSize': (index) =>
-        Format.unit.fileSize(size: DataSize.bytes(index * 1000)),
-    'unit.distance': (index) =>
-        Format.unit.distance(length: Length.meters(index), system: .metric),
+    'duration.long': (index) => Format.duration.long(duration: Duration(seconds: index)),
+    'unit.fileSize': (index) => Format.unit.fileSize(size: DataSize.bytes(index * 1000)),
+    'unit.distance': (index) => Format.unit.distance(length: Length.meters(index), system: .metric),
   };
 
   for (final MapEntry(key: name, value: call) in calls.entries) {

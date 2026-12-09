@@ -53,12 +53,8 @@ const _filesDeclaringNotifierDebugHooks = [
 
 const _linesBeforeTheCallThatMayHoldTheGuard = 2;
 
-Set<String?> _matchedNames({
-  required RegExp pattern,
-  required List<String> paths,
-}) => {
-  for (final path in paths)
-    ...pattern.allMatches(File(path).readAsStringSync()).map((m) => m[1]),
+Set<String?> _matchedNames({required RegExp pattern, required List<String> paths}) => {
+  for (final path in paths) ...pattern.allMatches(File(path).readAsStringSync()).map((m) => m[1]),
 };
 
 void main() {
@@ -71,10 +67,7 @@ void main() {
       r'\s*if \(!kDebugMode',
       multiLine: true,
     );
-    final declaration = RegExp(
-      r'^(?:void|VoidCallback) (debug\w+)\(',
-      multiLine: true,
-    );
+    final declaration = RegExp(r'^(?:void|VoidCallback) (debug\w+)\(', multiLine: true);
 
     // Assert
     for (final path in _filesCallingDebugHooks) {
@@ -83,42 +76,22 @@ void main() {
         if (!hook.hasMatch(lines[i]) || lines[i].trimLeft().startsWith('//')) {
           continue;
         }
-        final first = i < _linesBeforeTheCallThatMayHoldTheGuard
-            ? 0
-            : i - _linesBeforeTheCallThatMayHoldTheGuard;
+        final first = i < _linesBeforeTheCallThatMayHoldTheGuard ? 0 : i - _linesBeforeTheCallThatMayHoldTheGuard;
         final context = lines.sublist(first, i + 1).join('\n');
-        expect(
-          context,
-          contains('kDebugMode'),
-          reason: '$path:${i + 1} calls a debug hook without kDebugMode',
-        );
+        expect(context, contains('kDebugMode'), reason: '$path:${i + 1} calls a debug hook without kDebugMode');
       }
     }
-    final guarded = _matchedNames(
-      pattern: entry,
-      paths: _filesDeclaringDebugHooks,
-    );
-    final all = _matchedNames(
-      pattern: declaration,
-      paths: _filesDeclaringDebugHooks,
-    );
-    expect(
-      guarded,
-      all,
-      reason: 'every public debug hook bails out outside debug mode',
-    );
+    final guarded = _matchedNames(pattern: entry, paths: _filesDeclaringDebugHooks);
+    final all = _matchedNames(pattern: declaration, paths: _filesDeclaringDebugHooks);
+    expect(guarded, all, reason: 'every public debug hook bails out outside debug mode');
     expect(all, contains('debugProviderRenderUpdate'));
   });
 
   test('the rebuild overlay is debug only', () {
     // Act
-    final overlay = File(
-      'lib/src/state/debug/overlay/provider_debug_overlay.dart',
-    ).readAsStringSync();
-    final host = File('lib/src/state/debug/overlay/overlay_host.dart')
-        .readAsStringSync();
-    final debug = File('lib/src/state/debug/provider_debug.dart')
-        .readAsStringSync();
+    final overlay = File('lib/src/state/debug/overlay/provider_debug_overlay.dart').readAsStringSync();
+    final host = File('lib/src/state/debug/overlay/overlay_host.dart').readAsStringSync();
+    final debug = File('lib/src/state/debug/provider_debug.dart').readAsStringSync();
 
     // Assert
     expect(
@@ -153,8 +126,7 @@ void main() {
 
   test('the debug hooks of ProviderNotifier bail out in release', () {
     // Arrange
-    final notifier = File('lib/src/state/notifier/provider_notifier.dart')
-        .readAsStringSync();
+    final notifier = File('lib/src/state/notifier/provider_notifier.dart').readAsStringSync();
 
     // Act
     final all = _matchedNames(
@@ -185,10 +157,7 @@ void main() {
       notifier,
       contains(
         '      assert(() {\n'
-        '        debugReportNotifyAfterDispose(\n'
-        '          notifier: this,\n'
-        '          stackTrace: StackTrace.current,\n'
-        '        );',
+        '        debugReportNotifyAfterDispose(notifier: this, stackTrace: StackTrace.current);',
       ),
       reason: 'the hooks called by ProviderNotifier itself are inside asserts',
     );

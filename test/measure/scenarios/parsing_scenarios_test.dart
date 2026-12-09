@@ -106,12 +106,7 @@ void main() {
       Length parse() => Length.parse(input);
 
       // Assert
-      expect(
-        parse,
-        throwsA(
-          isA<MalformedMeasureError>().having((e) => e.text, 'text', text),
-        ),
-      );
+      expect(parse, throwsA(isA<MalformedMeasureError>().having((e) => e.text, 'text', text)));
       expect(Length.tryParse(input), isNull);
     });
   }
@@ -127,9 +122,7 @@ void main() {
     expect(
       parse,
       throwsA(
-        isA<UnknownUnitError>()
-            .having((e) => e.text, 'text', text)
-            .having((e) => e.unitText, 'unitText', 'parsecs'),
+        isA<UnknownUnitError>().having((e) => e.text, 'text', text).having((e) => e.unitText, 'unitText', 'parsecs'),
       ),
     );
     expect(Length.tryParse(text), isNull);
@@ -179,16 +172,9 @@ void main() {
     final energies = [for (final text in texts.sublist(3)) Energy.parse(text)];
 
     // Assert
-    expect(pressures.map((p) => p.unit), [
-      PressureUnit.megapascal,
-      PressureUnit.millibar,
-    ]);
+    expect(pressures.map((p) => p.unit), [PressureUnit.megapascal, PressureUnit.millibar]);
     expect(Pressure.parse(texts[2]).unit, PressureUnit.millibar);
-    expect(energies.map((e) => e.unit), [
-      EnergyUnit.kilocalorie,
-      EnergyUnit.kilocalorie,
-      EnergyUnit.calorie,
-    ]);
+    expect(energies.map((e) => e.unit), [EnergyUnit.kilocalorie, EnergyUnit.kilocalorie, EnergyUnit.calorie]);
   });
 
   test('each quantity parses its own units', () {

@@ -20,14 +20,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
     relative: RelativeTimeData(
       second: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'oor {0} sekondes',
-            one: 'oor {0} sekonde',
-          ),
-          past: PluralForms(
-            other: '{0} sekondes gelede',
-            one: '{0} sekonde gelede',
-          ),
+          future: PluralForms(other: 'oor {0} sekondes', one: 'oor {0} sekonde'),
+          past: PluralForms(other: '{0} sekondes gelede', one: '{0} sekonde gelede'),
           current: 'nou',
         ),
         short: RelativeUnit(
@@ -39,10 +33,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       minute: ByStyle(
         long: RelativeUnit(
           future: PluralForms(other: 'oor {0} minute', one: 'oor {0} minuut'),
-          past: PluralForms(
-            other: '{0} minute gelede',
-            one: '{0} minuut gelede',
-          ),
+          past: PluralForms(other: '{0} minute gelede', one: '{0} minuut gelede'),
           current: 'hierdie minuut',
         ),
         short: RelativeUnit(
@@ -93,10 +84,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       month: ByStyle(
         long: RelativeUnit(
           future: PluralForms(other: 'oor {0} maande', one: 'oor {0} maand'),
-          past: PluralForms(
-            other: '{0} maande gelede',
-            one: '{0} maand gelede',
-          ),
+          past: PluralForms(other: '{0} maande gelede', one: '{0} maand gelede'),
           previous: 'verlede maand',
           current: 'vandeesmaand',
           next: 'volgende maand',
@@ -111,14 +99,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       quarter: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'oor {0} kwartale',
-            one: 'oor {0} kwartaal',
-          ),
-          past: PluralForms(
-            other: '{0} kwartale gelede',
-            one: '{0} kwartaal gelede',
-          ),
+          future: PluralForms(other: 'oor {0} kwartale', one: 'oor {0} kwartaal'),
+          past: PluralForms(other: '{0} kwartale gelede', one: '{0} kwartaal gelede'),
           previous: 'verlede kwartaal',
           current: 'hierdie kwartaal',
           next: 'volgende kwartaal',
@@ -230,10 +212,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
         short: _f27,
       ),
       fahrenheit: ByStyle(
-        long: PluralForms(
-          other: '{0} grade Fahrenheit',
-          one: '{0} graad Fahrenheit',
-        ),
+        long: PluralForms(other: '{0} grade Fahrenheit', one: '{0} graad Fahrenheit'),
         short: _f28,
         narrow: _f29,
       ),
@@ -257,10 +236,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
         narrow: PluralForms(other: '{0}gell.'),
       ),
       fluidOunceImperial: ByStyle(
-        long: PluralForms(
-          other: '{0} Br. vloeistofonse',
-          one: '{0} Br. vloeistofons',
-        ),
+        long: PluralForms(other: '{0} Br. vloeistofonse', one: '{0} Br. vloeistofons'),
         short: PluralForms(other: '{0} Br. vl. oz.'),
       ),
       gallonImperial: ByStyle(
@@ -511,12 +487,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
     ),
     unitLists: ByStyle(
-      long: ListPattern(
-        two: '{0} እና {1}',
-        start: '{0}፣ {1}',
-        middle: '{0}፣ {1}',
-        end: '{0} እና {1}',
-      ),
+      long: ListPattern(two: '{0} እና {1}', start: '{0}፣ {1}', middle: '{0}፣ {1}', end: '{0} እና {1}'),
     ),
     pluralRule: _plural1,
   ),
@@ -594,20 +565,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
         ),
       ),
       month: ByStyle(
-        long: RelativeUnit(
-          future: _f53,
-          past: _f54,
-          previous: 'যোৱা মাহ',
-          current: 'এই মাহ',
-          next: 'অহা মাহ',
-        ),
-        narrow: RelativeUnit(
-          future: _f53,
-          past: _f54,
-          previous: 'যোৱা মা.',
-          current: 'এই মা.',
-          next: 'অহা মাহ',
-        ),
+        long: RelativeUnit(future: _f53, past: _f54, previous: 'যোৱা মাহ', current: 'এই মাহ', next: 'অহা মাহ'),
+        narrow: RelativeUnit(future: _f53, past: _f54, previous: 'যোৱা মা.', current: 'এই মা.', next: 'অহা মাহ'),
       ),
       quarter: ByStyle(
         long: RelativeUnit(
@@ -988,16 +947,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
     relative: RelativeTimeData(
       second: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'праз {0} секунды',
-            one: 'праз {0} секунду',
-            many: 'праз {0} секунд',
-          ),
-          past: PluralForms(
-            other: '{0} секунды таму',
-            one: '{0} секунду таму',
-            many: '{0} секунд таму',
-          ),
+          future: PluralForms(other: 'праз {0} секунды', one: 'праз {0} секунду', many: 'праз {0} секунд'),
+          past: PluralForms(other: '{0} секунды таму', one: '{0} секунду таму', many: '{0} секунд таму'),
           current: 'цяпер',
         ),
         short: RelativeUnit(
@@ -1008,16 +959,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       minute: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'праз {0} хвіліны',
-            one: 'праз {0} хвіліну',
-            many: 'праз {0} хвілін',
-          ),
-          past: PluralForms(
-            other: '{0} хвіліны таму',
-            one: '{0} хвіліну таму',
-            many: '{0} хвілін таму',
-          ),
+          future: PluralForms(other: 'праз {0} хвіліны', one: 'праз {0} хвіліну', many: 'праз {0} хвілін'),
+          past: PluralForms(other: '{0} хвіліны таму', one: '{0} хвіліну таму', many: '{0} хвілін таму'),
           current: 'у гэту хвіліну',
         ),
         short: RelativeUnit(
@@ -1028,16 +971,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       hour: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'праз {0} гадзіны',
-            one: 'праз {0} гадзіну',
-            many: 'праз {0} гадзін',
-          ),
-          past: PluralForms(
-            other: '{0} гадзіны таму',
-            one: '{0} гадзіну таму',
-            many: '{0} гадзін таму',
-          ),
+          future: PluralForms(other: 'праз {0} гадзіны', one: 'праз {0} гадзіну', many: 'праз {0} гадзін'),
+          past: PluralForms(other: '{0} гадзіны таму', one: '{0} гадзіну таму', many: '{0} гадзін таму'),
           current: 'у гэту гадзіну',
         ),
         short: RelativeUnit(
@@ -1048,18 +983,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       day: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'праз {0} дня',
-            one: 'праз {0} дзень',
-            few: 'праз {0} дні',
-            many: 'праз {0} дзён',
-          ),
-          past: PluralForms(
-            other: '{0} дня таму',
-            one: '{0} дзень таму',
-            few: '{0} дні таму',
-            many: '{0} дзён таму',
-          ),
+          future: PluralForms(other: 'праз {0} дня', one: 'праз {0} дзень', few: 'праз {0} дні', many: 'праз {0} дзён'),
+          past: PluralForms(other: '{0} дня таму', one: '{0} дзень таму', few: '{0} дні таму', many: '{0} дзён таму'),
           beforePrevious: 'пазаўчора',
           previous: 'учора',
           current: 'сёння',
@@ -1153,12 +1078,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
             few: 'праз {0} гады',
             many: 'праз {0} гадоў',
           ),
-          past: PluralForms(
-            other: '{0} года таму',
-            one: '{0} год таму',
-            few: '{0} гады таму',
-            many: '{0} гадоў таму',
-          ),
+          past: PluralForms(other: '{0} года таму', one: '{0} год таму', few: '{0} гады таму', many: '{0} гадоў таму'),
           previous: 'летась',
           current: 'сёлета',
           next: 'у наступным годзе',
@@ -1175,19 +1095,11 @@ const Map<String, CldrLocaleData> cldrLocales = {
     units: UnitData(
       second: _s24,
       minute: ByStyle(
-        long: PluralForms(
-          other: '{0} хвіліны',
-          one: '{0} хвіліна',
-          many: '{0} хвілін',
-        ),
+        long: PluralForms(other: '{0} хвіліны', one: '{0} хвіліна', many: '{0} хвілін'),
         short: _f94,
       ),
       hour: ByStyle(
-        long: PluralForms(
-          other: '{0} гадзіны',
-          one: '{0} гадзіна',
-          many: '{0} гадзін',
-        ),
+        long: PluralForms(other: '{0} гадзіны', one: '{0} гадзіна', many: '{0} гадзін'),
         short: PluralForms(other: '{0} гадз'),
       ),
       day: ByStyle(
@@ -1195,147 +1107,69 @@ const Map<String, CldrLocaleData> cldrLocales = {
         short: PluralForms(other: '{0} сут'),
       ),
       week: ByStyle(
-        long: PluralForms(
-          other: '{0} тыдня',
-          one: '{0} тыдзень',
-          few: '{0} тыдні',
-          many: '{0} тыдняў',
-        ),
+        long: PluralForms(other: '{0} тыдня', one: '{0} тыдзень', few: '{0} тыдні', many: '{0} тыдняў'),
         short: PluralForms(other: '{0} тыдз'),
       ),
       month: ByStyle(
-        long: PluralForms(
-          other: '{0} месяца',
-          one: '{0} месяц',
-          many: '{0} месяцаў',
-        ),
+        long: PluralForms(other: '{0} месяца', one: '{0} месяц', many: '{0} месяцаў'),
         short: _f95,
       ),
       year: ByStyle(
-        long: PluralForms(
-          other: '{0} года',
-          one: '{0} год',
-          few: '{0} гады',
-          many: '{0} гадоў',
-        ),
+        long: PluralForms(other: '{0} года', one: '{0} год', few: '{0} гады', many: '{0} гадоў'),
         short: _f96,
       ),
       byte: ByStyle(
-        long: PluralForms(
-          other: '{0} байта',
-          one: '{0} байт',
-          few: '{0} байты',
-          many: '{0} байт',
-        ),
+        long: PluralForms(other: '{0} байта', one: '{0} байт', few: '{0} байты', many: '{0} байт'),
       ),
       kilobyte: ByStyle(
-        long: PluralForms(
-          other: '{0} кілабайта',
-          one: '{0} кілабайт',
-          few: '{0} кілабайты',
-          many: '{0} кілабайт',
-        ),
+        long: PluralForms(other: '{0} кілабайта', one: '{0} кілабайт', few: '{0} кілабайты', many: '{0} кілабайт'),
         short: PluralForms(other: '{0} КБ'),
       ),
       megabyte: ByStyle(
-        long: PluralForms(
-          other: '{0} мегабайта',
-          one: '{0} мегабайт',
-          few: '{0} мегабайты',
-          many: '{0} мегабайт',
-        ),
+        long: PluralForms(other: '{0} мегабайта', one: '{0} мегабайт', few: '{0} мегабайты', many: '{0} мегабайт'),
         short: _f97,
       ),
       gigabyte: ByStyle(
-        long: PluralForms(
-          other: '{0} гігабайта',
-          one: '{0} гігабайт',
-          few: '{0} гігабайты',
-          many: '{0} гігабайт',
-        ),
+        long: PluralForms(other: '{0} гігабайта', one: '{0} гігабайт', few: '{0} гігабайты', many: '{0} гігабайт'),
         short: _f98,
       ),
       terabyte: ByStyle(
-        long: PluralForms(
-          other: '{0} тэрабайта',
-          one: '{0} тэрабайт',
-          few: '{0} тэрабайты',
-          many: '{0} тэрабайт',
-        ),
+        long: PluralForms(other: '{0} тэрабайта', one: '{0} тэрабайт', few: '{0} тэрабайты', many: '{0} тэрабайт'),
         short: _f99,
       ),
       petabyte: ByStyle(
-        long: PluralForms(
-          other: '{0} петабайта',
-          one: '{0} петабайт',
-          few: '{0} петабайты',
-          many: '{0} петабайт',
-        ),
+        long: PluralForms(other: '{0} петабайта', one: '{0} петабайт', few: '{0} петабайты', many: '{0} петабайт'),
         short: _f100,
       ),
       meter: ByStyle(
-        long: PluralForms(
-          other: '{0} метра',
-          one: '{0} метр',
-          few: '{0} метры',
-          many: '{0} метраў',
-        ),
+        long: PluralForms(other: '{0} метра', one: '{0} метр', few: '{0} метры', many: '{0} метраў'),
         short: _f101,
       ),
       kilometer: ByStyle(
-        long: PluralForms(
-          other: '{0} кіламетра',
-          one: '{0} кіламетр',
-          few: '{0} кіламетры',
-          many: '{0} кіламетраў',
-        ),
+        long: PluralForms(other: '{0} кіламетра', one: '{0} кіламетр', few: '{0} кіламетры', many: '{0} кіламетраў'),
         short: _f102,
       ),
       foot: ByStyle(
-        long: PluralForms(
-          other: '{0} фута',
-          one: '{0} фут',
-          few: '{0} футы',
-          many: '{0} футаў',
-        ),
+        long: PluralForms(other: '{0} фута', one: '{0} фут', few: '{0} футы', many: '{0} футаў'),
         short: _f103,
       ),
       mile: ByStyle(
         long: PluralForms(other: '{0} мілі', one: '{0} міля', many: '{0} міль'),
       ),
       gram: ByStyle(
-        long: PluralForms(
-          other: '{0} грама',
-          one: '{0} грам',
-          few: '{0} грамы',
-          many: '{0} грамаў',
-        ),
+        long: PluralForms(other: '{0} грама', one: '{0} грам', few: '{0} грамы', many: '{0} грамаў'),
         short: _f104,
       ),
       kilogram: ByStyle(
-        long: PluralForms(
-          other: '{0} кілаграма',
-          one: '{0} кілаграм',
-          few: '{0} кілаграмы',
-          many: '{0} кілаграмаў',
-        ),
+        long: PluralForms(other: '{0} кілаграма', one: '{0} кілаграм', few: '{0} кілаграмы', many: '{0} кілаграмаў'),
         short: _f105,
       ),
       ounce: ByStyle(
-        long: PluralForms(
-          other: '{0} унцыі',
-          one: '{0} унцыя',
-          many: '{0} унцый',
-        ),
+        long: PluralForms(other: '{0} унцыі', one: '{0} унцыя', many: '{0} унцый'),
         short: _f106,
       ),
       pound: ByStyle(
-        long: PluralForms(
-          other: '{0} фунта',
-          one: '{0} фунт',
-          few: '{0} фунты',
-          many: '{0} фунтаў',
-        ),
+        long: PluralForms(other: '{0} фунта', one: '{0} фунт', few: '{0} фунты', many: '{0} фунтаў'),
       ),
       celsius: ByStyle(
         long: PluralForms(
@@ -1365,33 +1199,15 @@ const Map<String, CldrLocaleData> cldrLocales = {
         short: PluralForms(other: '{0} км/гадз'),
       ),
       milePerHour: ByStyle(
-        long: PluralForms(
-          other: '{0} мілі за гадзіну',
-          one: '{0} міля за гадзіну',
-          many: '{0} міль за гадзіну',
-        ),
-        short: PluralForms(
-          other: '{0} мілі/гадз',
-          one: '{0} міля/гадз',
-          many: '{0} міль/гадз',
-        ),
+        long: PluralForms(other: '{0} мілі за гадзіну', one: '{0} міля за гадзіну', many: '{0} міль за гадзіну'),
+        short: PluralForms(other: '{0} мілі/гадз', one: '{0} міля/гадз', many: '{0} міль/гадз'),
       ),
       milliliter: ByStyle(
-        long: PluralForms(
-          other: '{0} мілілітра',
-          one: '{0} мілілітр',
-          few: '{0} мілілітры',
-          many: '{0} мілілітраў',
-        ),
+        long: PluralForms(other: '{0} мілілітра', one: '{0} мілілітр', few: '{0} мілілітры', many: '{0} мілілітраў'),
         short: _f107,
       ),
       liter: ByStyle(
-        long: PluralForms(
-          other: '{0} літра',
-          one: '{0} літр',
-          few: '{0} літры',
-          many: '{0} літраў',
-        ),
+        long: PluralForms(other: '{0} літра', one: '{0} літр', few: '{0} літры', many: '{0} літраў'),
         short: _f108,
       ),
       cubicMeter: ByStyle(
@@ -1413,12 +1229,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
         short: PluralForms(other: '{0} вадк. унц.'),
       ),
       gallon: ByStyle(
-        long: PluralForms(
-          other: '{0} галона',
-          one: '{0} галон',
-          few: '{0} галоны',
-          many: '{0} галонаў',
-        ),
+        long: PluralForms(other: '{0} галона', one: '{0} галон', few: '{0} галоны', many: '{0} галонаў'),
         short: _f110,
       ),
       fluidOunceImperial: ByStyle(
@@ -1448,12 +1259,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
         short: _f111,
       ),
       hectare: ByStyle(
-        long: PluralForms(
-          other: '{0} гектара',
-          one: '{0} гектар',
-          few: '{0} гектары',
-          many: '{0} гектараў',
-        ),
+        long: PluralForms(other: '{0} гектара', one: '{0} гектар', few: '{0} гектары', many: '{0} гектараў'),
         short: _f112,
       ),
       squareKilometer: ByStyle(
@@ -1472,20 +1278,10 @@ const Map<String, CldrLocaleData> cldrLocales = {
           few: '{0} квадратныя футы',
           many: '{0} квадратных футаў',
         ),
-        short: PluralForms(
-          other: '{0} кв. фута',
-          one: '{0} кв. фут',
-          few: '{0} кв. футы',
-          many: '{0} кв. футаў',
-        ),
+        short: PluralForms(other: '{0} кв. фута', one: '{0} кв. фут', few: '{0} кв. футы', many: '{0} кв. футаў'),
       ),
       acre: ByStyle(
-        long: PluralForms(
-          other: '{0} акра',
-          one: '{0} акр',
-          few: '{0} акры',
-          many: '{0} акраў',
-        ),
+        long: PluralForms(other: '{0} акра', one: '{0} акр', few: '{0} акры', many: '{0} акраў'),
       ),
       squareMile: ByStyle(
         long: PluralForms(
@@ -1494,11 +1290,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
           few: '{0} квадратныя мілі',
           many: '{0} квадратных міль',
         ),
-        short: PluralForms(
-          other: '{0} кв. мілі',
-          one: '{0} кв. міля',
-          many: '{0} кв. міль',
-        ),
+        short: PluralForms(other: '{0} кв. мілі', one: '{0} кв. міля', many: '{0} кв. міль'),
       ),
     ),
     unitLists: _s25,
@@ -1511,14 +1303,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
     relative: RelativeTimeData(
       second: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'след {0} секунди',
-            one: 'след {0} секунда',
-          ),
-          past: PluralForms(
-            other: 'преди {0} секунди',
-            one: 'преди {0} секунда',
-          ),
+          future: PluralForms(other: 'след {0} секунди', one: 'след {0} секунда'),
+          past: PluralForms(other: 'преди {0} секунди', one: 'преди {0} секунда'),
           current: 'сега',
         ),
         short: RelativeUnit(
@@ -1588,14 +1374,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       week: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'след {0} седмици',
-            one: 'след {0} седмица',
-          ),
-          past: PluralForms(
-            other: 'преди {0} седмици',
-            one: 'преди {0} седмица',
-          ),
+          future: PluralForms(other: 'след {0} седмици', one: 'след {0} седмица'),
+          past: PluralForms(other: 'преди {0} седмици', one: 'преди {0} седмица'),
           previous: 'предходната седмица',
           current: 'тази седмица',
           next: 'следващата седмица',
@@ -1640,14 +1420,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       quarter: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'след {0} тримесечия',
-            one: 'след {0} тримесечие',
-          ),
-          past: PluralForms(
-            other: 'преди {0} тримесечия',
-            one: 'преди {0} тримесечие',
-          ),
+          future: PluralForms(other: 'след {0} тримесечия', one: 'след {0} тримесечие'),
+          past: PluralForms(other: 'преди {0} тримесечия', one: 'преди {0} тримесечие'),
           previous: 'предходно тримесечие',
           current: 'това тримесечие',
           next: 'следващо тримесечие',
@@ -1759,24 +1533,15 @@ const Map<String, CldrLocaleData> cldrLocales = {
         short: _f77,
       ),
       celsius: ByStyle(
-        long: PluralForms(
-          other: '{0} градуса Целзий',
-          one: '{0} градус Целзий',
-        ),
+        long: PluralForms(other: '{0} градуса Целзий', one: '{0} градус Целзий'),
         short: _f78,
       ),
       fahrenheit: ByStyle(
-        long: PluralForms(
-          other: '{0} градуса по Фаренхайт',
-          one: '{0} градус по Фаренхайт',
-        ),
+        long: PluralForms(other: '{0} градуса по Фаренхайт', one: '{0} градус по Фаренхайт'),
         short: _f79,
       ),
       kilometerPerHour: ByStyle(
-        long: PluralForms(
-          other: '{0} километра в час',
-          one: '{0} километър в час',
-        ),
+        long: PluralForms(other: '{0} километра в час', one: '{0} километър в час'),
         short: _f31,
       ),
       milePerHour: ByStyle(
@@ -1793,10 +1558,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
         short: _f36,
       ),
       cubicMeter: ByStyle(
-        long: PluralForms(
-          other: '{0} кубически метра',
-          one: '{0} кубически метър',
-        ),
+        long: PluralForms(other: '{0} кубически метра', one: '{0} кубически метър'),
         short: _f37,
       ),
       fluidOunce: ByStyle(
@@ -1805,61 +1567,38 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       gallon: ByStyle(long: _f125, short: _f126),
       fluidOunceImperial: ByStyle(
-        long: PluralForms(
-          other: '{0} имперски течни унции',
-          one: '{0} имперска течна унция',
-        ),
+        long: PluralForms(other: '{0} имперски течни унции', one: '{0} имперска течна унция'),
         short: _f47,
       ),
       gallonImperial: ByStyle(
-        long: PluralForms(
-          other: '{0} имперски галона',
-          one: '{0} имперски галон',
-        ),
+        long: PluralForms(other: '{0} имперски галона', one: '{0} имперски галон'),
         short: _f127,
       ),
       squareMeter: ByStyle(
-        long: PluralForms(
-          other: '{0} квадратни метра',
-          one: '{0} квадратен метър',
-        ),
+        long: PluralForms(other: '{0} квадратни метра', one: '{0} квадратен метър'),
         short: _f38,
       ),
       hectare: _s29,
       squareKilometer: ByStyle(
-        long: PluralForms(
-          other: '{0} квадратни километра',
-          one: '{0} квадратен километър',
-        ),
+        long: PluralForms(other: '{0} квадратни километра', one: '{0} квадратен километър'),
         short: _f40,
       ),
       squareFoot: ByStyle(
-        long: PluralForms(
-          other: '{0} квадратни фута',
-          one: '{0} квадратен фут',
-        ),
+        long: PluralForms(other: '{0} квадратни фута', one: '{0} квадратен фут'),
         short: _f89,
       ),
       acre: ByStyle(
         long: PluralForms(other: '{0} акра', one: '{0} акър'),
       ),
       squareMile: ByStyle(
-        long: PluralForms(
-          other: '{0} квадратни мили',
-          one: '{0} квадратна миля',
-        ),
+        long: PluralForms(other: '{0} квадратни мили', one: '{0} квадратна миля'),
         short: _f128,
         narrow: PluralForms(other: '{0} кв. мили', one: '{0} кв. миля'),
       ),
     ),
     unitLists: ByStyle(
       long: _l2,
-      short: ListPattern(
-        two: '{0} и {1}',
-        start: '{0}, {1}',
-        middle: '{0}, {1}',
-        end: '{0}, {1}',
-      ),
+      short: ListPattern(two: '{0} и {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0}, {1}'),
     ),
     pluralRule: _plural0,
   ),
@@ -1872,13 +1611,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       minute: _s31,
       hour: _s32,
       day: ByStyle(
-        long: RelativeUnit(
-          future: _f135,
-          past: _f136,
-          previous: 'kunu',
-          current: 'bi',
-          next: 'sini',
-        ),
+        long: RelativeUnit(future: _f135, past: _f136, previous: 'kunu', current: 'bi', next: 'sini'),
       ),
       week: _s33,
       month: _s34,
@@ -2088,10 +1821,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
     relative: RelativeTimeData(
       second: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'a-benn {0} eilenn',
-            many: 'a-benn {0} a eilennoù',
-          ),
+          future: PluralForms(other: 'a-benn {0} eilenn', many: 'a-benn {0} a eilennoù'),
           past: PluralForms(other: '{0} eilenn zo'),
           current: 'bremañ',
         ),
@@ -2104,16 +1834,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       minute: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'a-benn {0} munut',
-            two: 'a-benn {0} vunut',
-            many: 'a-benn {0} a vunutoù',
-          ),
-          past: PluralForms(
-            other: '{0} munut zo',
-            two: '{0} vunut zo',
-            many: '{0} a vunutoù zo',
-          ),
+          future: PluralForms(other: 'a-benn {0} munut', two: 'a-benn {0} vunut', many: 'a-benn {0} a vunutoù'),
+          past: PluralForms(other: '{0} munut zo', two: '{0} vunut zo', many: '{0} a vunutoù zo'),
           current: 'ar munut-mañ',
         ),
         short: RelativeUnit(
@@ -2121,18 +1843,11 @@ const Map<String, CldrLocaleData> cldrLocales = {
           past: PluralForms(other: '{0} min zo'),
           current: 'ar munut-mañ',
         ),
-        narrow: RelativeUnit(
-          future: _f131,
-          past: _f132,
-          current: 'ar munut-mañ',
-        ),
+        narrow: RelativeUnit(future: _f131, past: _f132, current: 'ar munut-mañ'),
       ),
       hour: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'a-benn {0} eur',
-            many: 'a-benn {0} a eurioù',
-          ),
+          future: PluralForms(other: 'a-benn {0} eur', many: 'a-benn {0} a eurioù'),
           past: PluralForms(other: '{0} eur zo', many: '{0} a eurioù zo'),
           current: 'dʼan eur-mañ',
         ),
@@ -2141,24 +1856,12 @@ const Map<String, CldrLocaleData> cldrLocales = {
           past: PluralForms(other: '{0} e zo'),
           current: 'dʼan eur-mañ',
         ),
-        narrow: RelativeUnit(
-          future: _f133,
-          past: _f134,
-          current: 'dʼan eur-mañ',
-        ),
+        narrow: RelativeUnit(future: _f133, past: _f134, current: 'dʼan eur-mañ'),
       ),
       day: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'a-benn {0} deiz',
-            two: 'a-benn {0} zeiz',
-            many: 'a-benn {0} a zeizioù',
-          ),
-          past: PluralForms(
-            other: '{0} deiz zo',
-            two: '{0} zeiz zo',
-            many: '{0} a zeizioù zo',
-          ),
+          future: PluralForms(other: 'a-benn {0} deiz', two: 'a-benn {0} zeiz', many: 'a-benn {0} a zeizioù'),
+          past: PluralForms(other: '{0} deiz zo', two: '{0} zeiz zo', many: '{0} a zeizioù zo'),
           beforePrevious: 'dercʼhent-decʼh',
           previous: 'decʼh',
           current: 'hiziv',
@@ -2183,10 +1886,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       week: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'a-benn {0} sizhun',
-            many: 'a-benn {0} a sizhunioù',
-          ),
+          future: PluralForms(other: 'a-benn {0} sizhun', many: 'a-benn {0} a sizhunioù'),
           past: PluralForms(other: '{0} sizhun zo', many: '{0} a sizhunioù zo'),
           previous: 'ar sizhun diaraok',
           current: 'ar sizhun-mañ',
@@ -2202,16 +1902,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       month: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'a-benn {0} miz',
-            two: 'a-benn {0} viz',
-            many: 'a-benn {0} a vizioù',
-          ),
-          past: PluralForms(
-            other: '{0} miz zo',
-            two: '{0} viz zo',
-            many: '{0} a vizioù zo',
-          ),
+          future: PluralForms(other: 'a-benn {0} miz', two: 'a-benn {0} viz', many: 'a-benn {0} a vizioù'),
+          past: PluralForms(other: '{0} miz zo', two: '{0} viz zo', many: '{0} a vizioù zo'),
           previous: 'ar miz diaraok',
           current: 'ar miz-mañ',
           next: 'ar miz a zeu',
@@ -2265,12 +1957,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
             few: 'a-benn {0} bloaz',
             many: 'a-benn {0} a vloazioù',
           ),
-          past: PluralForms(
-            other: '{0} vloaz zo',
-            one: '{0} bloaz zo',
-            few: '{0} bloaz zo',
-            many: '{0} a vloazioù zo',
-          ),
+          past: PluralForms(other: '{0} vloaz zo', one: '{0} bloaz zo', few: '{0} bloaz zo', many: '{0} a vloazioù zo'),
           previous: 'warlene',
           current: 'hevlene',
           next: 'ar bloaz a zeu',
@@ -2298,11 +1985,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
         narrow: _f158,
       ),
       minute: ByStyle(
-        long: PluralForms(
-          other: '{0} munut',
-          two: '{0} vunut',
-          many: '{0} a vunutoù',
-        ),
+        long: PluralForms(other: '{0} munut', two: '{0} vunut', many: '{0} a vunutoù'),
         short: _f142,
         narrow: _f159,
       ),
@@ -2312,11 +1995,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
         narrow: _f160,
       ),
       day: ByStyle(
-        long: PluralForms(
-          other: '{0} deiz',
-          two: '{0} zeiz',
-          many: '{0} a zeizioù',
-        ),
+        long: PluralForms(other: '{0} deiz', two: '{0} zeiz', many: '{0} a zeizioù'),
         short: _f144,
         narrow: _f161,
       ),
@@ -2326,34 +2005,19 @@ const Map<String, CldrLocaleData> cldrLocales = {
         narrow: PluralForms(other: '{0}sizh.'),
       ),
       month: ByStyle(
-        long: PluralForms(
-          other: '{0} miz',
-          two: '{0} viz',
-          many: '{0} a vizioù',
-        ),
+        long: PluralForms(other: '{0} miz', two: '{0} viz', many: '{0} a vizioù'),
         short: _f162,
         narrow: _f163,
       ),
       year: ByStyle(
-        long: PluralForms(
-          other: '{0} vloaz',
-          one: '{0} bloaz',
-          few: '{0} bloaz',
-          many: '{0} a vloazioù',
-        ),
+        long: PluralForms(other: '{0} vloaz', one: '{0} bloaz', few: '{0} bloaz', many: '{0} a vloazioù'),
         short: PluralForms(other: '{0} bl.'),
         narrow: PluralForms(other: '{0}b'),
       ),
       byte: ByStyle(
         long: PluralForms(other: '{0} okted', many: '{0} a oktedoù'),
         short: PluralForms(other: '{0} o'),
-        narrow: PluralForms(
-          other: '{0} o',
-          one: '{0}o',
-          two: '{0}o',
-          few: '{0}o',
-          many: '{0}o',
-        ),
+        narrow: PluralForms(other: '{0} o', one: '{0}o', two: '{0}o', few: '{0}o', many: '{0}o'),
       ),
       kilobyte: ByStyle(
         long: PluralForms(
@@ -2367,20 +2031,12 @@ const Map<String, CldrLocaleData> cldrLocales = {
         narrow: _f164,
       ),
       megabyte: ByStyle(
-        long: PluralForms(
-          other: '{0} megaokted',
-          two: '{0} vegaokted',
-          many: '{0} a vegaoktedoù',
-        ),
+        long: PluralForms(other: '{0} megaokted', two: '{0} vegaokted', many: '{0} a vegaoktedoù'),
         short: PluralForms(other: '{0} Mo'),
         narrow: _f165,
       ),
       gigabyte: ByStyle(
-        long: PluralForms(
-          other: '{0} gigaokted',
-          two: '{0} c\'higaokted',
-          many: '{0} a c\'higaoktedoù',
-        ),
+        long: PluralForms(other: '{0} gigaokted', two: '{0} c\'higaokted', many: '{0} a c\'higaoktedoù'),
         short: PluralForms(other: '{0} Go'),
         narrow: _f166,
       ),
@@ -2405,11 +2061,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
         narrow: _f168,
       ),
       meter: ByStyle(
-        long: PluralForms(
-          other: '{0} metr',
-          two: '{0} vetr',
-          many: '{0} a vetroù',
-        ),
+        long: PluralForms(other: '{0} metr', two: '{0} vetr', many: '{0} a vetroù'),
         short: _f18,
         narrow: _f163,
       ),
@@ -2425,30 +2077,17 @@ const Map<String, CldrLocaleData> cldrLocales = {
         narrow: _f169,
       ),
       foot: ByStyle(
-        long: PluralForms(
-          other: '{0} troatad',
-          two: '{0} droatad',
-          few: '{0} zroatad',
-          many: '{0} a droatadoù',
-        ),
+        long: PluralForms(other: '{0} troatad', two: '{0} droatad', few: '{0} zroatad', many: '{0} a droatadoù'),
         short: _f72,
         narrow: _f170,
       ),
       mile: ByStyle(
-        long: PluralForms(
-          other: '{0} miltir',
-          two: '{0} viltir',
-          many: '{0} a viltirioù',
-        ),
+        long: PluralForms(other: '{0} miltir', two: '{0} viltir', many: '{0} a viltirioù'),
         short: _f122,
         narrow: _f171,
       ),
       gram: ByStyle(
-        long: PluralForms(
-          other: '{0} gramm',
-          two: '{0} c\'hramm',
-          many: '{0} a c\'hrammoù',
-        ),
+        long: PluralForms(other: '{0} gramm', two: '{0} c\'hramm', many: '{0} a c\'hrammoù'),
         short: _f23,
         narrow: _f172,
       ),
@@ -2474,11 +2113,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
         narrow: _f175,
       ),
       celsius: ByStyle(
-        long: PluralForms(
-          other: '{0} derez Celsius',
-          two: '{0} zerez Celsius',
-          many: '{0} a zerezioù Celsius',
-        ),
+        long: PluralForms(other: '{0} derez Celsius', two: '{0} zerez Celsius', many: '{0} a zerezioù Celsius'),
         short: _f78,
       ),
       fahrenheit: ByStyle(
@@ -2501,20 +2136,12 @@ const Map<String, CldrLocaleData> cldrLocales = {
         narrow: _f176,
       ),
       milePerHour: ByStyle(
-        long: PluralForms(
-          other: '{0} miltir dre eur',
-          two: '{0} viltir dre eur',
-          many: '{0} a viltirioù dre eur',
-        ),
+        long: PluralForms(other: '{0} miltir dre eur', two: '{0} viltir dre eur', many: '{0} a viltirioù dre eur'),
         short: _f148,
         narrow: _f177,
       ),
       milliliter: ByStyle(
-        long: PluralForms(
-          other: '{0} mililitr',
-          two: '{0} vililitr',
-          many: '{0} a vililitroù',
-        ),
+        long: PluralForms(other: '{0} mililitr', two: '{0} vililitr', many: '{0} a vililitroù'),
         short: _f34,
         narrow: _f178,
       ),
@@ -2524,11 +2151,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
         narrow: _f179,
       ),
       cubicMeter: ByStyle(
-        long: PluralForms(
-          other: '{0} metr diñs',
-          two: '{0} vetr diñs',
-          many: '{0} a vetroù diñs',
-        ),
+        long: PluralForms(other: '{0} metr diñs', two: '{0} vetr diñs', many: '{0} a vetroù diñs'),
         short: _f37,
         narrow: _f180,
       ),
@@ -2538,19 +2161,12 @@ const Map<String, CldrLocaleData> cldrLocales = {
         narrow: _f181,
       ),
       gallon: ByStyle(
-        long: PluralForms(
-          other: '{0} gallon',
-          two: '{0} c\'hallon',
-          many: '{0} a c\'hallonoù',
-        ),
+        long: PluralForms(other: '{0} gallon', two: '{0} c\'hallon', many: '{0} a c\'hallonoù'),
         short: _f154,
         narrow: _f182,
       ),
       fluidOunceImperial: ByStyle(
-        long: PluralForms(
-          other: '{0} oñs liñvel impalaerel',
-          many: '{0} a oñsoù liñvel impalaerel',
-        ),
+        long: PluralForms(other: '{0} oñs liñvel impalaerel', many: '{0} a oñsoù liñvel impalaerel'),
         short: _f183,
         narrow: _f84,
       ),
@@ -2564,11 +2180,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
         narrow: _f155,
       ),
       squareMeter: ByStyle(
-        long: PluralForms(
-          other: '{0} metr karrez',
-          two: '{0} vetr karrez',
-          many: '{0} a vetroù garrez',
-        ),
+        long: PluralForms(other: '{0} metr karrez', two: '{0} vetr karrez', many: '{0} a vetroù garrez'),
         short: _f38,
         narrow: _f185,
       ),
@@ -2604,11 +2216,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
         narrow: _f43,
       ),
       squareMile: ByStyle(
-        long: PluralForms(
-          other: '{0} miltir karrez',
-          two: '{0} viltir karrez',
-          many: '{0} a viltirioù karrez',
-        ),
+        long: PluralForms(other: '{0} miltir karrez', two: '{0} viltir karrez', many: '{0} a viltirioù karrez'),
         short: _f128,
         narrow: _f189,
       ),
@@ -2634,16 +2242,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
       day: ByStyle(long: _r3),
       week: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'za {0} sedmica',
-            one: 'za {0} sedmicu',
-            few: 'za {0} sedmice',
-          ),
-          past: PluralForms(
-            other: 'prije {0} sedmica',
-            one: 'prije {0} sedmicu',
-            few: 'prije {0} sedmice',
-          ),
+          future: PluralForms(other: 'za {0} sedmica', one: 'za {0} sedmicu', few: 'za {0} sedmice'),
+          past: PluralForms(other: 'prije {0} sedmica', one: 'prije {0} sedmicu', few: 'prije {0} sedmice'),
           previous: 'prošle sedmice',
           current: 'ove sedmice',
           next: 'sljedeće sedmice',
@@ -2731,11 +2331,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       liter: ByStyle(long: _f218, short: _f36, narrow: _f179),
       cubicMeter: _s93,
       fluidOunce: ByStyle(
-        long: PluralForms(
-          other: '{0} tečnih unci',
-          one: '{0} tečna unca',
-          few: '{0} tečne unce',
-        ),
+        long: PluralForms(other: '{0} tečnih unci', one: '{0} tečna unca', few: '{0} tečne unce'),
         short: _f46,
       ),
       gallon: _s94,
@@ -2761,10 +2357,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
     relative: RelativeTimeData(
       second: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'd’aquí a {0} segons',
-            one: 'd’aquí a {0} segon',
-          ),
+          future: PluralForms(other: 'd’aquí a {0} segons', one: 'd’aquí a {0} segon'),
           past: PluralForms(other: 'fa {0} segons', one: 'fa {0} segon'),
           current: 'ara',
         ),
@@ -2776,10 +2369,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       minute: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'd’aquí a {0} minuts',
-            one: 'd’aquí a {0} minut',
-          ),
+          future: PluralForms(other: 'd’aquí a {0} minuts', one: 'd’aquí a {0} minut'),
           past: PluralForms(other: 'fa {0} minuts', one: 'fa {0} minut'),
           current: 'aquest minut',
         ),
@@ -2791,10 +2381,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       hour: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'd’aquí a {0} hores',
-            one: 'd’aquí a {0} hora',
-          ),
+          future: PluralForms(other: 'd’aquí a {0} hores', one: 'd’aquí a {0} hora'),
           past: PluralForms(other: 'fa {0} hores', one: 'fa {0} hora'),
           current: 'aquesta hora',
         ),
@@ -2811,10 +2398,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       day: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'd’aquí a {0} dies',
-            one: 'd’aquí a {0} dia',
-          ),
+          future: PluralForms(other: 'd’aquí a {0} dies', one: 'd’aquí a {0} dia'),
           past: PluralForms(other: 'fa {0} dies', one: 'fa {0} dia'),
           beforePrevious: 'abans-d’ahir',
           previous: 'ahir',
@@ -2825,10 +2409,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       week: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'd’aquí a {0} setmanes',
-            one: 'd’aquí a {0} setmana',
-          ),
+          future: PluralForms(other: 'd’aquí a {0} setmanes', one: 'd’aquí a {0} setmana'),
           past: PluralForms(other: 'fa {0} setmanes', one: 'fa {0} setmana'),
           previous: 'la setmana passada',
           current: 'aquesta setmana',
@@ -2844,10 +2425,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       month: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'd’aquí a {0} mesos',
-            one: 'd’aquí a {0} mes',
-          ),
+          future: PluralForms(other: 'd’aquí a {0} mesos', one: 'd’aquí a {0} mes'),
           past: PluralForms(other: 'fa {0} mesos', one: 'fa {0} mes'),
           previous: 'el mes passat',
           current: 'aquest mes',
@@ -2856,14 +2434,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       quarter: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'd’aquí a {0} trimestres',
-            one: 'd’aquí a {0} trimestre',
-          ),
-          past: PluralForms(
-            other: 'fa {0} trimestres',
-            one: 'fa {0} trimestre',
-          ),
+          future: PluralForms(other: 'd’aquí a {0} trimestres', one: 'd’aquí a {0} trimestre'),
+          past: PluralForms(other: 'fa {0} trimestres', one: 'fa {0} trimestre'),
           previous: 'el trimestre passat',
           current: 'aquest trimestre',
           next: 'el trimestre que ve',
@@ -2885,10 +2457,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       year: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'd’aquí a {0} anys',
-            one: 'd’aquí a {0} any',
-          ),
+          future: PluralForms(other: 'd’aquí a {0} anys', one: 'd’aquí a {0} any'),
           past: PluralForms(other: 'fa {0} anys', one: 'fa {0} any'),
           previous: 'l’any passat',
           current: 'enguany',
@@ -2960,17 +2529,11 @@ const Map<String, CldrLocaleData> cldrLocales = {
       celsius: _s107,
       fahrenheit: ByStyle(long: _f234, short: _f28, narrow: _f79),
       kilometerPerHour: ByStyle(
-        long: PluralForms(
-          other: '{0} quilòmetres per hora',
-          one: '{0} quilòmetre per hora',
-        ),
+        long: PluralForms(other: '{0} quilòmetres per hora', one: '{0} quilòmetre per hora'),
         short: _f31,
       ),
       milePerHour: ByStyle(
-        long: PluralForms(
-          other: '{0} milles per hora',
-          one: '{0} milla per hora',
-        ),
+        long: PluralForms(other: '{0} milles per hora', one: '{0} milla per hora'),
         short: _f148,
       ),
       milliliter: ByStyle(
@@ -2991,24 +2554,15 @@ const Map<String, CldrLocaleData> cldrLocales = {
         short: _f154,
       ),
       fluidOunceImperial: ByStyle(
-        long: PluralForms(
-          other: '{0} unces líquides imperials',
-          one: '{0} unça líquida imperial',
-        ),
+        long: PluralForms(other: '{0} unces líquides imperials', one: '{0} unça líquida imperial'),
         short: _f183,
       ),
       gallonImperial: ByStyle(
-        long: PluralForms(
-          other: '{0} galons imperials',
-          one: '{0} galó imperial',
-        ),
+        long: PluralForms(other: '{0} galons imperials', one: '{0} galó imperial'),
         short: _f184,
       ),
       squareMeter: ByStyle(
-        long: PluralForms(
-          other: '{0} metres quadrats',
-          one: '{0} metre quadrat',
-        ),
+        long: PluralForms(other: '{0} metres quadrats', one: '{0} metre quadrat'),
         short: _f38,
       ),
       hectare: ByStyle(
@@ -3016,10 +2570,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
         short: _f39,
       ),
       squareKilometer: ByStyle(
-        long: PluralForms(
-          other: '{0} quilòmetres quadrats',
-          one: '{0} quilòmetre quadrat',
-        ),
+        long: PluralForms(other: '{0} quilòmetres quadrats', one: '{0} quilòmetre quadrat'),
         short: _f40,
       ),
       squareFoot: ByStyle(
@@ -3028,10 +2579,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       acre: ByStyle(long: _f236, short: _f149),
       squareMile: ByStyle(
-        long: PluralForms(
-          other: '{0} milles quadrades',
-          one: '{0} milla quadrada',
-        ),
+        long: PluralForms(other: '{0} milles quadrades', one: '{0} milla quadrada'),
         short: _f128,
       ),
     ),
@@ -3181,14 +2729,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       year: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'ᎾᎿ {0} ᎢᏧᏕᏘᏴᏌᏗᏒᎢ',
-            one: 'ᎾᎿ {0} ᎤᏕᏘᏴᏌᏗᏒᎢ',
-          ),
-          past: PluralForms(
-            other: '{0} ᎢᏧᏕᏘᏴᏌᏗᏒᎢ ᏥᎨᏒ',
-            one: '{0} ᎤᏕᏘᏴᏌᏗᏒᎢ ᏥᎨᏒ',
-          ),
+          future: PluralForms(other: 'ᎾᎿ {0} ᎢᏧᏕᏘᏴᏌᏗᏒᎢ', one: 'ᎾᎿ {0} ᎤᏕᏘᏴᏌᏗᏒᎢ'),
+          past: PluralForms(other: '{0} ᎢᏧᏕᏘᏴᏌᏗᏒᎢ ᏥᎨᏒ', one: '{0} ᎤᏕᏘᏴᏌᏗᏒᎢ ᏥᎨᏒ'),
           previous: 'ᏥᎨᏒ ᎤᏕᏘᏴᏌᏗᏒᎢ',
           current: 'ᎯᎠ ᎤᏕᏘᏴᏌᏗᏒᎢ',
           next: 'ᏴᎢ ᎤᏕᏘᏴᏌᏗᏒᎢ',
@@ -3296,10 +2838,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
         narrow: _f172,
       ),
       kilogram: ByStyle(
-        long: PluralForms(
-          other: '{0} ᎠᎦᏴᎵ ᎤᏍᏗ ᏂᏚᏓᎨᏒ',
-          one: '{0} ᎠᎦᏴᎵ ᎤᏍᏗ ᎤᏓᎨᏒ',
-        ),
+        long: PluralForms(other: '{0} ᎠᎦᏴᎵ ᎤᏍᏗ ᏂᏚᏓᎨᏒ', one: '{0} ᎠᎦᏴᎵ ᎤᏍᏗ ᎤᏓᎨᏒ'),
         short: _f25,
         narrow: _f173,
       ),
@@ -3314,41 +2853,26 @@ const Map<String, CldrLocaleData> cldrLocales = {
         narrow: _f240,
       ),
       celsius: ByStyle(
-        long: PluralForms(
-          other: '{0} ᎢᎦᎢ ᎢᏗᎦᏘ ᎠᏤ ᎠᏟᎶᏍᏙᏗ',
-          one: '{0} ᎢᎦᎢ ᎢᎦ ᎠᏤ ᎠᏟᎶᏍᏙᏗ',
-        ),
+        long: PluralForms(other: '{0} ᎢᎦᎢ ᎢᏗᎦᏘ ᎠᏤ ᎠᏟᎶᏍᏙᏗ', one: '{0} ᎢᎦᎢ ᎢᎦ ᎠᏤ ᎠᏟᎶᏍᏙᏗ'),
         short: _f78,
       ),
       fahrenheit: ByStyle(
-        long: PluralForms(
-          other: '{0} ᎢᎦᎢ ᎢᏗᎦᏘ ᏅᎦᏃᏋ ᎠᎴ ᏅᏴᏢ ᎠᏟᎶᏍᏙᏗ',
-          one: 'ᎢᎦᎢ ᎢᎦ ᏅᎦᏃᏋ ᎠᎴ ᏅᏴᏢ ᎠᏟᎶᏍᏙᏗ',
-        ),
+        long: PluralForms(other: '{0} ᎢᎦᎢ ᎢᏗᎦᏘ ᏅᎦᏃᏋ ᎠᎴ ᏅᏴᏢ ᎠᏟᎶᏍᏙᏗ', one: 'ᎢᎦᎢ ᎢᎦ ᏅᎦᏃᏋ ᎠᎴ ᏅᏴᏢ ᎠᏟᎶᏍᏙᏗ'),
         short: _f79,
         narrow: _f29,
       ),
       kilometerPerHour: ByStyle(
-        long: PluralForms(
-          other: '{0} ᎠᎦᏴᎵ ᏗᏟᎶᏍᏗ ᏑᏟᎶᏓ ᎢᏳᏓᎵ',
-          one: '{0} ᎠᎦᏴᎵ ᎠᏟᎶᏍᏗ ᏑᏟᎶᏓ ᎢᏳᏓᎵ',
-        ),
+        long: PluralForms(other: '{0} ᎠᎦᏴᎵ ᏗᏟᎶᏍᏗ ᏑᏟᎶᏓ ᎢᏳᏓᎵ', one: '{0} ᎠᎦᏴᎵ ᎠᏟᎶᏍᏗ ᏑᏟᎶᏓ ᎢᏳᏓᎵ'),
         short: _f31,
         narrow: _f176,
       ),
       milePerHour: ByStyle(
-        long: PluralForms(
-          other: '{0} ᎢᏧᏟᎶᏓ ᏑᏟᎶᏛ ᎢᏳᏓᎵ',
-          one: '{0} ᏑᏟᎶᏓ ᏑᏟᎶᏛ ᎢᏳᏓᎵ',
-        ),
+        long: PluralForms(other: '{0} ᎢᏧᏟᎶᏓ ᏑᏟᎶᏛ ᎢᏳᏓᎵ', one: '{0} ᏑᏟᎶᏓ ᏑᏟᎶᏛ ᎢᏳᏓᎵ'),
         short: _f123,
         narrow: _f32,
       ),
       milliliter: ByStyle(
-        long: PluralForms(
-          other: '{0} ᏌᏉ ᎢᏯᎦᎨᎵᏁᎢ ᏗᎵᏔᎵ',
-          one: '{0} ᏌᏉ ᎢᏯᎦᎨᎵᏁᎢ ᎵᏔᎢ',
-        ),
+        long: PluralForms(other: '{0} ᏌᏉ ᎢᏯᎦᎨᎵᏁᎢ ᏗᎵᏔᎵ', one: '{0} ᏌᏉ ᎢᏯᎦᎨᎵᏁᎢ ᎵᏔᎢ'),
         short: _f82,
         narrow: _f241,
       ),
@@ -3373,23 +2897,14 @@ const Map<String, CldrLocaleData> cldrLocales = {
         narrow: _f182,
       ),
       fluidOunceImperial: ByStyle(
-        long: PluralForms(
-          other: '{0} Imp. ᎤᏓᏁᎯ ᎢᏯᎣᏂᏏ',
-          one: '{0} Imp. ᎤᏓᏁᎯ ᎣᏂᏏ',
-        ),
+        long: PluralForms(other: '{0} Imp. ᎤᏓᏁᎯ ᎢᏯᎣᏂᏏ', one: '{0} Imp. ᎤᏓᏁᎯ ᎣᏂᏏ'),
         short: PluralForms(other: '{0} Imp. ᎤᏓᏁᎯ ᎣᏂᏏ'),
         narrow: _f84,
       ),
       gallonImperial: ByStyle(
-        long: PluralForms(
-          other: '{0} ᏂᎬᎾᏛᎢ ᎤᏓᏤᎵᎦᏯ ᎢᏧᎵᎶᏓ',
-          one: '{0} ᏂᎬᎾᏛᎢ ᎤᏓᏤᎵᎦᏯ ᎢᏳᎵᎶᏓ',
-        ),
+        long: PluralForms(other: '{0} ᏂᎬᎾᏛᎢ ᎤᏓᏤᎵᎦᏯ ᎢᏧᎵᎶᏓ', one: '{0} ᏂᎬᎾᏛᎢ ᎤᏓᏤᎵᎦᏯ ᎢᏳᎵᎶᏓ'),
         short: PluralForms(other: '{0} ᏂᎬᎾᏛᎢ ᎤᏓᏤᎵᎦᏯ ᎢᏧᎵᎶᏓ'),
-        narrow: PluralForms(
-          other: '{0}ᏂᎬᎾᏛᎢ ᎤᏓᏤᎵᎦᏯ ᎢᏧᎵᎶᏓ',
-          one: '{0} ᏂᎬᎾᏛᎢ ᎤᏓᏤᎵᎦᏯ-ᎢᏧᎵᎶᏓ',
-        ),
+        narrow: PluralForms(other: '{0}ᏂᎬᎾᏛᎢ ᎤᏓᏤᎵᎦᏯ ᎢᏧᎵᎶᏓ', one: '{0} ᏂᎬᎾᏛᎢ ᎤᏓᏤᎵᎦᏯ-ᎢᏧᎵᎶᏓ'),
       ),
       squareMeter: ByStyle(
         long: PluralForms(other: '{0} ᏅᎩ ᏧᏅᏏᏱ ᏗᏟᎶᏍᏗ', one: '{0} ᏅᎩ ᏧᏅᏏᏱ ᎠᏟᎶᏍᏗ'),
@@ -3402,10 +2917,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
         narrow: _f186,
       ),
       squareKilometer: ByStyle(
-        long: PluralForms(
-          other: '{0} ᏅᎩ ᏧᏅᏏᏱ ᎠᎦᏴᎵ ᏗᏟᎶᏍᏗ',
-          one: '{0} ᏅᎩ ᏧᏅᏏᏱ ᎠᎦᏴᎵ ᎠᏟᎶᏍᏗ',
-        ),
+        long: PluralForms(other: '{0} ᏅᎩ ᏧᏅᏏᏱ ᎠᎦᏴᎵ ᏗᏟᎶᏍᏗ', one: '{0} ᏅᎩ ᏧᏅᏏᏱ ᎠᎦᏴᎵ ᎠᏟᎶᏍᏗ'),
         short: _f40,
         narrow: _f187,
       ),
@@ -3441,11 +2953,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
             few: 'za {0} sekundy',
             many: 'za {0} sekundy',
           ),
-          past: PluralForms(
-            other: 'před {0} sekundami',
-            one: 'před {0} sekundou',
-            many: 'před {0} sekundy',
-          ),
+          past: PluralForms(other: 'před {0} sekundami', one: 'před {0} sekundou', many: 'před {0} sekundy'),
           current: 'nyní',
         ),
         short: RelativeUnit(
@@ -3456,17 +2964,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       minute: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'za {0} minut',
-            one: 'za {0} minutu',
-            few: 'za {0} minuty',
-            many: 'za {0} minuty',
-          ),
-          past: PluralForms(
-            other: 'před {0} minutami',
-            one: 'před {0} minutou',
-            many: 'před {0} minuty',
-          ),
+          future: PluralForms(other: 'za {0} minut', one: 'za {0} minutu', few: 'za {0} minuty', many: 'za {0} minuty'),
+          past: PluralForms(other: 'před {0} minutami', one: 'před {0} minutou', many: 'před {0} minuty'),
           current: 'tuto minutu',
         ),
         short: RelativeUnit(
@@ -3477,17 +2976,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       hour: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'za {0} hodin',
-            one: 'za {0} hodinu',
-            few: 'za {0} hodiny',
-            many: 'za {0} hodiny',
-          ),
-          past: PluralForms(
-            other: 'před {0} hodinami',
-            one: 'před {0} hodinou',
-            many: 'před {0} hodiny',
-          ),
+          future: PluralForms(other: 'za {0} hodin', one: 'za {0} hodinu', few: 'za {0} hodiny', many: 'za {0} hodiny'),
+          past: PluralForms(other: 'před {0} hodinami', one: 'před {0} hodinou', many: 'před {0} hodiny'),
           current: 'tuto hodinu',
         ),
         short: RelativeUnit(
@@ -3498,17 +2988,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       day: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'za {0} dní',
-            one: 'za {0} den',
-            few: 'za {0} dny',
-            many: 'za {0} dne',
-          ),
-          past: PluralForms(
-            other: 'před {0} dny',
-            one: 'před {0} dnem',
-            many: 'před {0} dne',
-          ),
+          future: PluralForms(other: 'za {0} dní', one: 'za {0} den', few: 'za {0} dny', many: 'za {0} dne'),
+          past: PluralForms(other: 'před {0} dny', one: 'před {0} dnem', many: 'před {0} dne'),
           beforePrevious: 'předevčírem',
           previous: 'včera',
           current: 'dnes',
@@ -3518,17 +2999,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       week: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'za {0} týdnů',
-            one: 'za {0} týden',
-            few: 'za {0} týdny',
-            many: 'za {0} týdne',
-          ),
-          past: PluralForms(
-            other: 'před {0} týdny',
-            one: 'před {0} týdnem',
-            many: 'před {0} týdne',
-          ),
+          future: PluralForms(other: 'za {0} týdnů', one: 'za {0} týden', few: 'za {0} týdny', many: 'za {0} týdne'),
+          past: PluralForms(other: 'před {0} týdny', one: 'před {0} týdnem', many: 'před {0} týdne'),
           previous: 'minulý týden',
           current: 'tento týden',
           next: 'příští týden',
@@ -3543,17 +3015,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       month: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'za {0} měsíců',
-            one: 'za {0} měsíc',
-            few: 'za {0} měsíce',
-            many: 'za {0} měsíce',
-          ),
-          past: PluralForms(
-            other: 'před {0} měsíci',
-            one: 'před {0} měsícem',
-            many: 'před {0} měsíce',
-          ),
+          future: PluralForms(other: 'za {0} měsíců', one: 'za {0} měsíc', few: 'za {0} měsíce', many: 'za {0} měsíce'),
+          past: PluralForms(other: 'před {0} měsíci', one: 'před {0} měsícem', many: 'před {0} měsíce'),
           previous: 'minulý měsíc',
           current: 'tento měsíc',
           next: 'příští měsíc',
@@ -3569,11 +3032,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       quarter: ByStyle(
         long: RelativeUnit(
           future: PluralForms(other: 'za {0} čtvrtletí'),
-          past: PluralForms(
-            other: 'před {0} čtvrtletími',
-            one: 'před {0} čtvrtletím',
-            many: 'před {0} čtvrtletí',
-          ),
+          past: PluralForms(other: 'před {0} čtvrtletími', one: 'před {0} čtvrtletím', many: 'před {0} čtvrtletí'),
           previous: 'minulé čtvrtletí',
           current: 'toto čtvrtletí',
           next: 'příští čtvrtletí',
@@ -3588,34 +3047,15 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       year: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'za {0} let',
-            one: 'za {0} rok',
-            few: 'za {0} roky',
-            many: 'za {0} roku',
-          ),
-          past: PluralForms(
-            other: 'před {0} lety',
-            one: 'před {0} rokem',
-            many: 'před {0} roku',
-          ),
+          future: PluralForms(other: 'za {0} let', one: 'za {0} rok', few: 'za {0} roky', many: 'za {0} roku'),
+          past: PluralForms(other: 'před {0} lety', one: 'před {0} rokem', many: 'před {0} roku'),
           previous: 'minulý rok',
           current: 'tento rok',
           next: 'příští rok',
         ),
         short: RelativeUnit(
-          future: PluralForms(
-            other: 'za {0} l.',
-            one: 'za {0} r.',
-            few: 'za {0} r.',
-            many: 'za {0} r.',
-          ),
-          past: PluralForms(
-            other: 'před {0} l.',
-            one: 'před {0} r.',
-            few: 'před {0} r.',
-            many: 'před {0} r.',
-          ),
+          future: PluralForms(other: 'za {0} l.', one: 'za {0} r.', few: 'za {0} r.', many: 'za {0} r.'),
+          past: PluralForms(other: 'před {0} l.', one: 'před {0} r.', few: 'před {0} r.', many: 'před {0} r.'),
           previous: 'minulý rok',
           current: 'tento rok',
           next: 'příští rok',
@@ -3624,201 +3064,91 @@ const Map<String, CldrLocaleData> cldrLocales = {
     ),
     units: UnitData(
       second: ByStyle(
-        long: PluralForms(
-          other: '{0} sekund',
-          one: '{0} sekunda',
-          few: '{0} sekundy',
-          many: '{0} sekundy',
-        ),
+        long: PluralForms(other: '{0} sekund', one: '{0} sekunda', few: '{0} sekundy', many: '{0} sekundy'),
         short: _f141,
       ),
       minute: ByStyle(
-        long: PluralForms(
-          other: '{0} minut',
-          one: '{0} minuta',
-          few: '{0} minuty',
-          many: '{0} minuty',
-        ),
+        long: PluralForms(other: '{0} minut', one: '{0} minuta', few: '{0} minuty', many: '{0} minuty'),
         short: _f142,
         narrow: _f18,
       ),
       hour: ByStyle(
-        long: PluralForms(
-          other: '{0} hodin',
-          one: '{0} hodina',
-          few: '{0} hodiny',
-          many: '{0} hodiny',
-        ),
+        long: PluralForms(other: '{0} hodin', one: '{0} hodina', few: '{0} hodiny', many: '{0} hodiny'),
         short: _f143,
       ),
       day: ByStyle(
-        long: PluralForms(
-          other: '{0} dnů',
-          one: '{0} den',
-          few: '{0} dny',
-          many: '{0} dne',
-        ),
+        long: PluralForms(other: '{0} dnů', one: '{0} den', few: '{0} dny', many: '{0} dne'),
         narrow: _f3,
       ),
       week: ByStyle(
-        long: PluralForms(
-          other: '{0} týdnů',
-          one: '{0} týden',
-          few: '{0} týdny',
-          many: '{0} týdne',
-        ),
+        long: PluralForms(other: '{0} týdnů', one: '{0} týden', few: '{0} týdny', many: '{0} týdne'),
         short: PluralForms(other: '{0} týd.'),
         narrow: _f247,
       ),
       month: ByStyle(
-        long: PluralForms(
-          other: '{0} měsíců',
-          one: '{0} měsíc',
-          few: '{0} měsíce',
-          many: '{0} měsíce',
-        ),
+        long: PluralForms(other: '{0} měsíců', one: '{0} měsíc', few: '{0} měsíce', many: '{0} měsíce'),
         short: PluralForms(other: '{0} měs.'),
         narrow: _f162,
       ),
       year: ByStyle(
-        long: PluralForms(
-          other: '{0} let',
-          one: '{0} rok',
-          few: '{0} roky',
-          many: '{0} roku',
-        ),
-        narrow: PluralForms(
-          other: '{0} l.',
-          one: '{0} r.',
-          few: '{0} r.',
-          many: '{0} r.',
-        ),
+        long: PluralForms(other: '{0} let', one: '{0} rok', few: '{0} roky', many: '{0} roku'),
+        narrow: PluralForms(other: '{0} l.', one: '{0} r.', few: '{0} r.', many: '{0} r.'),
       ),
       byte: ByStyle(
-        long: PluralForms(
-          other: '{0} bajtů',
-          one: '{0} bajt',
-          few: '{0} bajty',
-          many: '{0} bajtu',
-        ),
+        long: PluralForms(other: '{0} bajtů', one: '{0} bajt', few: '{0} bajty', many: '{0} bajtu'),
         short: _f6,
       ),
       kilobyte: ByStyle(
-        long: PluralForms(
-          other: '{0} kilobajtů',
-          one: '{0} kilobajt',
-          few: '{0} kilobajty',
-          many: '{0} kilobajtu',
-        ),
+        long: PluralForms(other: '{0} kilobajtů', one: '{0} kilobajt', few: '{0} kilobajty', many: '{0} kilobajtu'),
         short: _f7,
       ),
       megabyte: ByStyle(
-        long: PluralForms(
-          other: '{0} megabajtů',
-          one: '{0} megabajt',
-          few: '{0} megabajty',
-          many: '{0} megabajtu',
-        ),
+        long: PluralForms(other: '{0} megabajtů', one: '{0} megabajt', few: '{0} megabajty', many: '{0} megabajtu'),
         short: _f9,
       ),
       gigabyte: ByStyle(
-        long: PluralForms(
-          other: '{0} gigabajtů',
-          one: '{0} gigabajt',
-          few: '{0} gigabajty',
-          many: '{0} gigabajtu',
-        ),
+        long: PluralForms(other: '{0} gigabajtů', one: '{0} gigabajt', few: '{0} gigabajty', many: '{0} gigabajtu'),
         short: _f11,
       ),
       terabyte: ByStyle(
-        long: PluralForms(
-          other: '{0} terabajtů',
-          one: '{0} terabajt',
-          few: '{0} terabajty',
-          many: '{0} terabajtu',
-        ),
+        long: PluralForms(other: '{0} terabajtů', one: '{0} terabajt', few: '{0} terabajty', many: '{0} terabajtu'),
         short: _f13,
       ),
       petabyte: ByStyle(
-        long: PluralForms(
-          other: '{0} petabajtů',
-          one: '{0} petabajt',
-          few: '{0} petabajty',
-          many: '{0} petabajtu',
-        ),
+        long: PluralForms(other: '{0} petabajtů', one: '{0} petabajt', few: '{0} petabajty', many: '{0} petabajtu'),
         short: _f15,
       ),
       meter: ByStyle(
-        long: PluralForms(
-          other: '{0} metrů',
-          one: '{0} metr',
-          few: '{0} metry',
-          many: '{0} metru',
-        ),
+        long: PluralForms(other: '{0} metrů', one: '{0} metr', few: '{0} metry', many: '{0} metru'),
         short: _f18,
       ),
       kilometer: ByStyle(
-        long: PluralForms(
-          other: '{0} kilometrů',
-          one: '{0} kilometr',
-          few: '{0} kilometry',
-          many: '{0} kilometru',
-        ),
+        long: PluralForms(other: '{0} kilometrů', one: '{0} kilometr', few: '{0} kilometry', many: '{0} kilometru'),
         short: _f20,
       ),
       foot: ByStyle(
-        long: PluralForms(
-          other: '{0} stop',
-          one: '{0} stopa',
-          few: '{0} stopy',
-          many: '{0} stopy',
-        ),
+        long: PluralForms(other: '{0} stop', one: '{0} stopa', few: '{0} stopy', many: '{0} stopy'),
         short: _f72,
         narrow: _f170,
       ),
       mile: ByStyle(
-        long: PluralForms(
-          other: '{0} mil',
-          one: '{0} míle',
-          few: '{0} míle',
-          many: '{0} míle',
-        ),
+        long: PluralForms(other: '{0} mil', one: '{0} míle', few: '{0} míle', many: '{0} míle'),
         short: _f122,
       ),
       gram: ByStyle(
-        long: PluralForms(
-          other: '{0} gramů',
-          one: '{0} gram',
-          few: '{0} gramy',
-          many: '{0} gramu',
-        ),
+        long: PluralForms(other: '{0} gramů', one: '{0} gram', few: '{0} gramy', many: '{0} gramu'),
         short: _f23,
       ),
       kilogram: ByStyle(
-        long: PluralForms(
-          other: '{0} kilogramů',
-          one: '{0} kilogram',
-          few: '{0} kilogramy',
-          many: '{0} kilogramu',
-        ),
+        long: PluralForms(other: '{0} kilogramů', one: '{0} kilogram', few: '{0} kilogramy', many: '{0} kilogramu'),
         short: _f25,
       ),
       ounce: ByStyle(
-        long: PluralForms(
-          other: '{0} uncí',
-          one: '{0} unce',
-          few: '{0} unce',
-          many: '{0} unce',
-        ),
+        long: PluralForms(other: '{0} uncí', one: '{0} unce', few: '{0} unce', many: '{0} unce'),
         short: _f75,
       ),
       pound: ByStyle(
-        long: PluralForms(
-          other: '{0} liber',
-          one: '{0} libra',
-          few: '{0} libry',
-          many: '{0} libry',
-        ),
+        long: PluralForms(other: '{0} liber', one: '{0} libra', few: '{0} libry', many: '{0} libry'),
         short: _f77,
       ),
       celsius: ByStyle(
@@ -3858,21 +3188,11 @@ const Map<String, CldrLocaleData> cldrLocales = {
         short: _f148,
       ),
       milliliter: ByStyle(
-        long: PluralForms(
-          other: '{0} mililitrů',
-          one: '{0} mililitr',
-          few: '{0} mililitry',
-          many: '{0} mililitru',
-        ),
+        long: PluralForms(other: '{0} mililitrů', one: '{0} mililitr', few: '{0} mililitry', many: '{0} mililitru'),
         short: _f34,
       ),
       liter: ByStyle(
-        long: PluralForms(
-          other: '{0} litrů',
-          one: '{0} litr',
-          few: '{0} litry',
-          many: '{0} litru',
-        ),
+        long: PluralForms(other: '{0} litrů', one: '{0} litr', few: '{0} litry', many: '{0} litru'),
         short: _f36,
       ),
       cubicMeter: ByStyle(
@@ -3885,21 +3205,11 @@ const Map<String, CldrLocaleData> cldrLocales = {
         short: _f37,
       ),
       fluidOunce: ByStyle(
-        long: PluralForms(
-          other: '{0} dutých uncí',
-          one: '{0} dutá unce',
-          few: '{0} duté unce',
-          many: '{0} duté unce',
-        ),
+        long: PluralForms(other: '{0} dutých uncí', one: '{0} dutá unce', few: '{0} duté unce', many: '{0} duté unce'),
         short: _f46,
       ),
       gallon: ByStyle(
-        long: PluralForms(
-          other: '{0} galonů',
-          one: '{0} galon',
-          few: '{0} galony',
-          many: '{0} galonu',
-        ),
+        long: PluralForms(other: '{0} galonů', one: '{0} galon', few: '{0} galony', many: '{0} galonu'),
         short: _f154,
       ),
       fluidOunceImperial: ByStyle(
@@ -3932,12 +3242,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
         short: _f38,
       ),
       hectare: ByStyle(
-        long: PluralForms(
-          other: '{0} hektarů',
-          one: '{0} hektar',
-          few: '{0} hektary',
-          many: '{0} hektaru',
-        ),
+        long: PluralForms(other: '{0} hektarů', one: '{0} hektar', few: '{0} hektary', many: '{0} hektaru'),
         short: _f39,
       ),
       squareKilometer: ByStyle(
@@ -3959,12 +3264,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
         short: _f89,
       ),
       acre: ByStyle(
-        long: PluralForms(
-          other: '{0} akrů',
-          one: '{0} akr',
-          few: '{0} akry',
-          many: '{0} akru',
-        ),
+        long: PluralForms(other: '{0} akrů', one: '{0} akr', few: '{0} akry', many: '{0} akru'),
         short: _f149,
       ),
       squareMile: ByStyle(
@@ -3978,18 +3278,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
     ),
     unitLists: ByStyle(
-      long: ListPattern(
-        two: '{0} a\u{A0}{1}',
-        start: '{0}, {1}',
-        middle: '{0}, {1}',
-        end: '{0} a\u{A0}{1}',
-      ),
-      short: ListPattern(
-        two: '{0}, {1}',
-        start: '{0}, {1}',
-        middle: '{0}, {1}',
-        end: '{0} a\u{A0}{1}',
-      ),
+      long: ListPattern(two: '{0} a\u{A0}{1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0} a\u{A0}{1}'),
+      short: ListPattern(two: '{0}, {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0} a\u{A0}{1}'),
       narrow: _l1,
     ),
     pluralRule: _plural8,
@@ -4050,11 +3340,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
             few: 'ymhen {0} munud',
             many: 'ymhen {0} munud',
           ),
-          past: PluralForms(
-            other: '{0} mun. yn ôl',
-            zero: '{0} munud yn ôl',
-            many: '{0} munud yn ôl',
-          ),
+          past: PluralForms(other: '{0} mun. yn ôl', zero: '{0} munud yn ôl', many: '{0} munud yn ôl'),
           current: 'y funud hon',
         ),
       ),
@@ -4073,11 +3359,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       day: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'ymhen {0} diwrnod',
-            one: 'ymhen diwrnod',
-            two: 'ymhen deuddydd',
-          ),
+          future: PluralForms(other: 'ymhen {0} diwrnod', one: 'ymhen diwrnod', two: 'ymhen deuddydd'),
           past: _f252,
           beforePrevious: 'echdoe',
           previous: 'ddoe',
@@ -4097,11 +3379,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       week: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'ymhen {0} wythnos',
-            one: 'ymhen wythnos',
-            two: 'ymhen pythefnos',
-          ),
+          future: PluralForms(other: 'ymhen {0} wythnos', one: 'ymhen wythnos', two: 'ymhen pythefnos'),
           past: PluralForms(other: '{0} wythnos yn ôl'),
           previous: 'wythnos ddiwethaf',
           current: 'yr wythnos hon',
@@ -4216,11 +3494,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
             few: 'ymhen {0} blynedd',
             many: 'ymhen {0} blynedd',
           ),
-          past: PluralForms(
-            other: '{0} o flynyddoedd yn ôl',
-            one: '{0} bl. yn ôl',
-            two: '{0} flynedd yn ôl',
-          ),
+          past: PluralForms(other: '{0} o flynyddoedd yn ôl', one: '{0} bl. yn ôl', two: '{0} flynedd yn ôl'),
           previous: 'llynedd',
           current: 'eleni',
           next: 'blwyddyn nesaf',
@@ -4258,13 +3532,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       week: ByStyle(
         long: PluralForms(other: '{0} wythnos'),
         short: PluralForms(other: '{0} ws'),
-        narrow: PluralForms(
-          other: '{0}w',
-          zero: '{0} ws',
-          two: '{0} ws',
-          few: '{0} ws',
-          many: '{0} ws',
-        ),
+        narrow: PluralForms(other: '{0}w', zero: '{0} ws', two: '{0} ws', few: '{0} ws', many: '{0} ws'),
       ),
       month: ByStyle(
         long: PluralForms(other: '{0} mis', two: '{0} fis'),
@@ -4283,140 +3551,58 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       byte: ByStyle(
         long: PluralForms(other: '{0} beit', two: '{0} feit'),
-        narrow: PluralForms(
-          other: '{0}B',
-          zero: '{0} beit',
-          two: '{0} feit',
-          few: '{0} beit',
-          many: '{0} beit',
-        ),
+        narrow: PluralForms(other: '{0}B', zero: '{0} beit', two: '{0} feit', few: '{0} beit', many: '{0} beit'),
       ),
       kilobyte: ByStyle(
-        long: PluralForms(
-          other: '{0} cilobeit',
-          zero: '{0} kB',
-          two: '{0} kB',
-          few: '{0} kB',
-          many: '{0} kB',
-        ),
+        long: PluralForms(other: '{0} cilobeit', zero: '{0} kB', two: '{0} kB', few: '{0} kB', many: '{0} kB'),
         short: _f7,
-        narrow: PluralForms(
-          other: '{0}kB',
-          zero: '{0} kB',
-          two: '{0} kB',
-          few: '{0} kB',
-          many: '{0} kB',
-        ),
+        narrow: PluralForms(other: '{0}kB', zero: '{0} kB', two: '{0} kB', few: '{0} kB', many: '{0} kB'),
       ),
       megabyte: ByStyle(
-        long: PluralForms(
-          other: '{0} megabeit',
-          zero: '{0} MB',
-          two: '{0} MB',
-          few: '{0} MB',
-          many: '{0} MB',
-        ),
+        long: PluralForms(other: '{0} megabeit', zero: '{0} MB', two: '{0} MB', few: '{0} MB', many: '{0} MB'),
         short: _f9,
-        narrow: PluralForms(
-          other: '{0}MB',
-          zero: '{0} MB',
-          two: '{0} MB',
-          few: '{0} MB',
-          many: '{0} MB',
-        ),
+        narrow: PluralForms(other: '{0}MB', zero: '{0} MB', two: '{0} MB', few: '{0} MB', many: '{0} MB'),
       ),
       gigabyte: ByStyle(
-        long: PluralForms(
-          other: '{0} gigabeit',
-          zero: '{0} GB',
-          two: '{0} GB',
-          few: '{0} GB',
-          many: '{0} GB',
-        ),
+        long: PluralForms(other: '{0} gigabeit', zero: '{0} GB', two: '{0} GB', few: '{0} GB', many: '{0} GB'),
         short: _f11,
         narrow: _f12,
       ),
       terabyte: ByStyle(
-        long: PluralForms(
-          other: '{0} terabeit',
-          zero: '{0} TB',
-          two: '{0} TB',
-          few: '{0} TB',
-          many: '{0} TB',
-        ),
+        long: PluralForms(other: '{0} terabeit', zero: '{0} TB', two: '{0} TB', few: '{0} TB', many: '{0} TB'),
         short: _f13,
         narrow: _f14,
       ),
       petabyte: ByStyle(
-        long: PluralForms(
-          other: '{0} petabyte',
-          zero: '{0} PB',
-          two: '{0} PB',
-          few: '{0} PB',
-          many: '{0} PB',
-        ),
+        long: PluralForms(other: '{0} petabyte', zero: '{0} PB', two: '{0} PB', few: '{0} PB', many: '{0} PB'),
         short: _f15,
       ),
       meter: ByStyle(
-        long: PluralForms(
-          other: '{0} metr',
-          zero: '{0} m',
-          two: '{0} m',
-          few: '{0} m',
-          many: '{0} m',
-        ),
+        long: PluralForms(other: '{0} metr', zero: '{0} m', two: '{0} m', few: '{0} m', many: '{0} m'),
         short: _f18,
         narrow: _f163,
       ),
       kilometer: ByStyle(
-        long: PluralForms(
-          other: '{0} cilometr',
-          zero: '{0} km',
-          two: '{0} km',
-          few: '{0} km',
-          many: '{0} km',
-        ),
+        long: PluralForms(other: '{0} cilometr', zero: '{0} km', two: '{0} km', few: '{0} km', many: '{0} km'),
         short: _f20,
         narrow: _f169,
       ),
       foot: ByStyle(
-        long: PluralForms(
-          other: '{0} troedfedd',
-          one: '{0} droedfedd',
-          two: '{0} droedfedd',
-          many: '{0} throedfedd',
-        ),
+        long: PluralForms(other: '{0} troedfedd', one: '{0} droedfedd', two: '{0} droedfedd', many: '{0} throedfedd'),
         short: _f170,
       ),
       mile: ByStyle(
-        long: PluralForms(
-          other: '{0} milltir',
-          zero: '{0} mi',
-          one: '{0} filltir',
-          two: '{0} filltir',
-        ),
+        long: PluralForms(other: '{0} milltir', zero: '{0} mi', one: '{0} filltir', two: '{0} filltir'),
         short: _f122,
         narrow: _f171,
       ),
       gram: ByStyle(
-        long: PluralForms(
-          other: '{0} gram',
-          zero: '{0} g',
-          two: '{0} g',
-          few: '{0} g',
-          many: '{0} g',
-        ),
+        long: PluralForms(other: '{0} gram', zero: '{0} g', two: '{0} g', few: '{0} g', many: '{0} g'),
         short: _f23,
         narrow: _f172,
       ),
       kilogram: ByStyle(
-        long: PluralForms(
-          other: '{0} cilogram',
-          zero: '{0} kg',
-          two: '{0} kg',
-          few: '{0} kg',
-          many: '{0} kg',
-        ),
+        long: PluralForms(other: '{0} cilogram', zero: '{0} kg', two: '{0} kg', few: '{0} kg', many: '{0} kg'),
         short: _f25,
         narrow: PluralForms(
           other: '{0}kg',
@@ -4432,18 +3618,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
         narrow: PluralForms(other: '{0}owns'),
       ),
       pound: ByStyle(
-        long: PluralForms(
-          other: '{0} pwys',
-          two: '{0} bwys',
-          few: '{0} phwys',
-          many: '{0} phwys',
-        ),
-        narrow: PluralForms(
-          other: '{0}pwys',
-          two: '{0}bwys',
-          few: '{0}phwys',
-          many: '{0}phwys',
-        ),
+        long: PluralForms(other: '{0} pwys', two: '{0} bwys', few: '{0} phwys', many: '{0} phwys'),
+        narrow: PluralForms(other: '{0}pwys', two: '{0}bwys', few: '{0}phwys', many: '{0}phwys'),
       ),
       celsius: ByStyle(
         long: PluralForms(
@@ -4478,22 +3654,12 @@ const Map<String, CldrLocaleData> cldrLocales = {
         narrow: _f176,
       ),
       milePerHour: ByStyle(
-        long: PluralForms(
-          other: '{0} milltir yr awr',
-          one: '{0} filltir yr awr',
-          two: '{0} filltir yr awr',
-        ),
+        long: PluralForms(other: '{0} milltir yr awr', one: '{0} filltir yr awr', two: '{0} filltir yr awr'),
         short: PluralForms(other: '{0} m.y.a.'),
         narrow: PluralForms(other: '{0}m.y.a.'),
       ),
       milliliter: ByStyle(
-        long: PluralForms(
-          other: '{0} mililitr',
-          zero: '{0} mL',
-          two: '{0} mL',
-          few: '{0} mL',
-          many: '{0} mL',
-        ),
+        long: PluralForms(other: '{0} mililitr', zero: '{0} mL', two: '{0} mL', few: '{0} mL', many: '{0} mL'),
         short: _f82,
         narrow: _f241,
       ),
@@ -4502,13 +3668,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
         short: _f242,
       ),
       cubicMeter: ByStyle(
-        long: PluralForms(
-          other: '{0} metr ciwbig',
-          zero: '{0} m³',
-          two: '{0} m³',
-          few: '{0} m³',
-          many: '{0} m³',
-        ),
+        long: PluralForms(other: '{0} metr ciwbig', zero: '{0} m³', two: '{0} m³', few: '{0} m³', many: '{0} m³'),
         short: _f37,
         narrow: _f180,
       ),
@@ -4550,24 +3710,12 @@ const Map<String, CldrLocaleData> cldrLocales = {
         ),
       ),
       squareMeter: ByStyle(
-        long: PluralForms(
-          other: '{0} metr sgwâr',
-          zero: '{0} m²',
-          two: '{0} m²',
-          few: '{0} m²',
-          many: '{0} m²',
-        ),
+        long: PluralForms(other: '{0} metr sgwâr', zero: '{0} m²', two: '{0} m²', few: '{0} m²', many: '{0} m²'),
         short: _f38,
         narrow: _f185,
       ),
       hectare: ByStyle(
-        long: PluralForms(
-          other: '{0} hectar',
-          zero: '{0} ha',
-          two: '{0} ha',
-          few: '{0} ha',
-          many: '{0} ha',
-        ),
+        long: PluralForms(other: '{0} hectar', zero: '{0} ha', two: '{0} ha', few: '{0} ha', many: '{0} ha'),
         short: _f39,
         narrow: _f186,
       ),
@@ -4598,11 +3746,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
         narrow: PluralForms(other: '{0}erw'),
       ),
       squareMile: ByStyle(
-        long: PluralForms(
-          other: '{0} milltir sgwâr',
-          one: '{0} filltir sgwâr',
-          two: '{0} filltir sgwâr',
-        ),
+        long: PluralForms(other: '{0} milltir sgwâr', one: '{0} filltir sgwâr', two: '{0} filltir sgwâr'),
         short: _f128,
         narrow: _f189,
       ),
@@ -4626,10 +3770,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       minute: ByStyle(
         long: RelativeUnit(
           future: PluralForms(other: 'om {0} minutter', one: 'om {0} minut'),
-          past: PluralForms(
-            other: 'for {0} minutter siden',
-            one: 'for {0} minut siden',
-          ),
+          past: PluralForms(other: 'for {0} minutter siden', one: 'for {0} minut siden'),
           current: 'dette minut',
         ),
         short: RelativeUnit(
@@ -4649,10 +3790,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       day: ByStyle(
         long: RelativeUnit(
           future: _f261,
-          past: PluralForms(
-            other: 'for {0} dage siden',
-            one: 'for {0} dag siden',
-          ),
+          past: PluralForms(other: 'for {0} dage siden', one: 'for {0} dag siden'),
           beforePrevious: 'i forgårs',
           previous: 'i går',
           current: 'i dag',
@@ -4672,10 +3810,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       week: ByStyle(
         long: RelativeUnit(
           future: _f262,
-          past: PluralForms(
-            other: 'for {0} uger siden',
-            one: 'for {0} uge siden',
-          ),
+          past: PluralForms(other: 'for {0} uger siden', one: 'for {0} uge siden'),
           previous: 'sidste uge',
           current: 'denne uge',
           next: 'næste uge',
@@ -4721,13 +3856,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
         ),
       ),
       year: ByStyle(
-        long: RelativeUnit(
-          future: _f267,
-          past: _f268,
-          previous: 'sidste år',
-          current: 'i år',
-          next: 'næste år',
-        ),
+        long: RelativeUnit(future: _f267, past: _f268, previous: 'sidste år', current: 'i år', next: 'næste år'),
         short: RelativeUnit(
           future: _f267,
           past: PluralForms(other: '{0} år siden'),
@@ -4781,29 +3910,20 @@ const Map<String, CldrLocaleData> cldrLocales = {
         narrow: _f280,
       ),
       milePerHour: ByStyle(
-        long: PluralForms(
-          other: '{0} engelske mil i timen',
-          one: '{0} engelsk mil i timen',
-        ),
+        long: PluralForms(other: '{0} engelske mil i timen', one: '{0} engelsk mil i timen'),
         short: _f123,
       ),
       milliliter: _s2,
       liter: _s3,
       cubicMeter: _s110,
       fluidOunce: ByStyle(
-        long: PluralForms(
-          other: '{0} engelske fluid ounces',
-          one: '{0} engelsk fluid ounce',
-        ),
+        long: PluralForms(other: '{0} engelske fluid ounces', one: '{0} engelsk fluid ounce'),
         short: _f46,
       ),
       gallon: ByStyle(long: _f281, short: _f154),
       fluidOunceImperial: _s111,
       gallonImperial: ByStyle(
-        long: PluralForms(
-          other: '{0} engelske gallons',
-          one: '{0} engelsk gallon',
-        ),
+        long: PluralForms(other: '{0} engelske gallons', one: '{0} engelsk gallon'),
         short: PluralForms(other: '{0} eng. gal'),
       ),
       squareMeter: _s112,
@@ -4815,10 +3935,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       acre: _s115,
       squareMile: ByStyle(
-        long: PluralForms(
-          other: '{0} kvadrat-engelske mil',
-          one: '{0} kvadrat-engelsk mil',
-        ),
+        long: PluralForms(other: '{0} kvadrat-engelske mil', one: '{0} kvadrat-engelsk mil'),
         short: _f128,
       ),
     ),
@@ -4904,14 +4021,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
     relative: RelativeTimeData(
       second: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'σε {0} δευτερόλεπτα',
-            one: 'σε {0} δευτερόλεπτο',
-          ),
-          past: PluralForms(
-            other: 'πριν από {0} δευτερόλεπτα',
-            one: 'πριν από {0} δευτερόλεπτο',
-          ),
+          future: PluralForms(other: 'σε {0} δευτερόλεπτα', one: 'σε {0} δευτερόλεπτο'),
+          past: PluralForms(other: 'πριν από {0} δευτερόλεπτα', one: 'πριν από {0} δευτερόλεπτο'),
           current: 'τώρα',
         ),
         short: RelativeUnit(
@@ -4928,10 +4039,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       minute: ByStyle(
         long: RelativeUnit(
           future: PluralForms(other: 'σε {0} λεπτά', one: 'σε {0} λεπτό'),
-          past: PluralForms(
-            other: 'πριν από {0} λεπτά',
-            one: 'πριν από {0} λεπτό',
-          ),
+          past: PluralForms(other: 'πριν από {0} λεπτά', one: 'πριν από {0} λεπτό'),
           current: 'τρέχον λεπτό',
         ),
         short: RelativeUnit(
@@ -4948,10 +4056,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       hour: ByStyle(
         long: RelativeUnit(
           future: PluralForms(other: 'σε {0} ώρες', one: 'σε {0} ώρα'),
-          past: PluralForms(
-            other: 'πριν από {0} ώρες',
-            one: 'πριν από {0} ώρα',
-          ),
+          past: PluralForms(other: 'πριν από {0} ώρες', one: 'πριν από {0} ώρα'),
           current: 'τρέχουσα ώρα',
         ),
         short: RelativeUnit(
@@ -4968,10 +4073,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       day: ByStyle(
         long: RelativeUnit(
           future: PluralForms(other: 'σε {0} ημέρες', one: 'σε {0} ημέρα'),
-          past: PluralForms(
-            other: 'πριν από {0} ημέρες',
-            one: 'πριν από {0} ημέρα',
-          ),
+          past: PluralForms(other: 'πριν από {0} ημέρες', one: 'πριν από {0} ημέρα'),
           beforePrevious: 'προχθές',
           previous: 'χθες',
           current: 'σήμερα',
@@ -4999,14 +4101,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       week: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'σε {0} εβδομάδες',
-            one: 'σε {0} εβδομάδα',
-          ),
-          past: PluralForms(
-            other: 'πριν από {0} εβδομάδες',
-            one: 'πριν από {0} εβδομάδα',
-          ),
+          future: PluralForms(other: 'σε {0} εβδομάδες', one: 'σε {0} εβδομάδα'),
+          past: PluralForms(other: 'πριν από {0} εβδομάδες', one: 'πριν από {0} εβδομάδα'),
           previous: 'προηγούμενη εβδομάδα',
           current: 'τρέχουσα εβδομάδα',
           next: 'επόμενη εβδομάδα',
@@ -5052,10 +4148,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       quarter: ByStyle(
         long: RelativeUnit(
           future: PluralForms(other: 'σε {0} τρίμηνα', one: 'σε {0} τρίμηνο'),
-          past: PluralForms(
-            other: 'πριν από {0} τρίμηνα',
-            one: 'πριν από {0} τρίμηνο',
-          ),
+          past: PluralForms(other: 'πριν από {0} τρίμηνα', one: 'πριν από {0} τρίμηνο'),
           previous: 'προηγούμενο τρίμηνο',
           current: 'τρέχον τρίμηνο',
           next: 'επόμενο τρίμηνο',
@@ -5078,10 +4171,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       year: ByStyle(
         long: RelativeUnit(
           future: _f290,
-          past: PluralForms(
-            other: 'πριν από {0} έτη',
-            one: 'πριν από {0} έτος',
-          ),
+          past: PluralForms(other: 'πριν από {0} έτη', one: 'πριν από {0} έτος'),
           previous: 'πέρσι',
           current: 'φέτος',
           next: 'επόμενο έτος',
@@ -5172,24 +4262,15 @@ const Map<String, CldrLocaleData> cldrLocales = {
         short: PluralForms(other: '{0} λβ'),
       ),
       celsius: ByStyle(
-        long: PluralForms(
-          other: '{0} βαθμοί Κελσίου',
-          one: '{0} βαθμός Κελσίου',
-        ),
+        long: PluralForms(other: '{0} βαθμοί Κελσίου', one: '{0} βαθμός Κελσίου'),
         short: _f78,
       ),
       fahrenheit: ByStyle(
-        long: PluralForms(
-          other: '{0} βαθμοί Φαρενάιτ',
-          one: '{0} βαθμός Φαρενάιτ',
-        ),
+        long: PluralForms(other: '{0} βαθμοί Φαρενάιτ', one: '{0} βαθμός Φαρενάιτ'),
         short: _f79,
       ),
       kilometerPerHour: ByStyle(
-        long: PluralForms(
-          other: '{0} χιλιόμετρα ανά ώρα',
-          one: '{0} χιλιόμετρο ανά ώρα',
-        ),
+        long: PluralForms(other: '{0} χιλιόμετρα ανά ώρα', one: '{0} χιλιόμετρο ανά ώρα'),
         short: PluralForms(other: '{0} χλμ./ώρα'),
         narrow: PluralForms(other: '{0} χλμ/ώ.'),
       ),
@@ -5220,30 +4301,15 @@ const Map<String, CldrLocaleData> cldrLocales = {
         short: PluralForms(other: '{0} γαλ.'),
       ),
       fluidOunceImperial: ByStyle(
-        long: PluralForms(
-          other: '{0} αγγλοσαξονικές ουγγιές όγκου',
-          one: '{0} αγγλοσαξονική ουγγιά όγκου',
-        ),
-        short: PluralForms(
-          other: '{0} αγγλ. ουγγιές όγκου',
-          one: '{0} αγγλ. ουγγιά όγκου',
-        ),
+        long: PluralForms(other: '{0} αγγλοσαξονικές ουγγιές όγκου', one: '{0} αγγλοσαξονική ουγγιά όγκου'),
+        short: PluralForms(other: '{0} αγγλ. ουγγιές όγκου', one: '{0} αγγλ. ουγγιά όγκου'),
       ),
       gallonImperial: ByStyle(
-        long: PluralForms(
-          other: '{0} αγγλοσαξονικά γαλόνια',
-          one: '{0} αγγλοσαξονικό γαλόνι',
-        ),
-        short: PluralForms(
-          other: '{0} αγγλοσαξ. γαλόνια',
-          one: '{0} αγγλοσαξ. γαλόνι',
-        ),
+        long: PluralForms(other: '{0} αγγλοσαξονικά γαλόνια', one: '{0} αγγλοσαξονικό γαλόνι'),
+        short: PluralForms(other: '{0} αγγλοσαξ. γαλόνια', one: '{0} αγγλοσαξ. γαλόνι'),
       ),
       squareMeter: ByStyle(
-        long: PluralForms(
-          other: '{0} τετραγωνικά μέτρα',
-          one: '{0} τετραγωνικό μέτρο',
-        ),
+        long: PluralForms(other: '{0} τετραγωνικά μέτρα', one: '{0} τετραγωνικό μέτρο'),
         short: PluralForms(other: '{0} τ.μ.'),
       ),
       hectare: ByStyle(
@@ -5252,26 +4318,17 @@ const Map<String, CldrLocaleData> cldrLocales = {
         narrow: _f39,
       ),
       squareKilometer: ByStyle(
-        long: PluralForms(
-          other: '{0} τετραγωνικά χιλιόμετρα',
-          one: '{0} τετραγωνικό χιλιόμετρο',
-        ),
+        long: PluralForms(other: '{0} τετραγωνικά χιλιόμετρα', one: '{0} τετραγωνικό χιλιόμετρο'),
         short: PluralForms(other: '{0} τ.χλμ.'),
         narrow: _f40,
       ),
       squareFoot: ByStyle(
-        long: PluralForms(
-          other: '{0} τετραγωνικά πόδια',
-          one: '{0} τετραγωνικό πόδι',
-        ),
+        long: PluralForms(other: '{0} τετραγωνικά πόδια', one: '{0} τετραγωνικό πόδι'),
         short: PluralForms(other: '{0} τ.πδ'),
       ),
       acre: ByStyle(long: PluralForms(other: '{0} ακρ')),
       squareMile: ByStyle(
-        long: PluralForms(
-          other: '{0} τετραγωνικά μίλια',
-          one: '{0} τετραγωνικό μίλι',
-        ),
+        long: PluralForms(other: '{0} τετραγωνικά μίλια', one: '{0} τετραγωνικό μίλι'),
         short: PluralForms(other: '{0} τ.μίλια', one: '{0} τ.μίλι'),
       ),
     ),
@@ -5538,20 +4595,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       quarter: ByStyle(
         long: _r13,
-        short: RelativeUnit(
-          future: _f310,
-          past: _f311,
-          previous: 'last qtr',
-          current: 'this qtr',
-          next: 'next qtr',
-        ),
-        narrow: RelativeUnit(
-          future: _f317,
-          past: _f318,
-          previous: 'last qtr',
-          current: 'this qtr',
-          next: 'next qtr',
-        ),
+        short: RelativeUnit(future: _f310, past: _f311, previous: 'last qtr', current: 'this qtr', next: 'next qtr'),
+        narrow: RelativeUnit(future: _f317, past: _f318, previous: 'last qtr', current: 'this qtr', next: 'next qtr'),
       ),
       year: _s208,
     ),
@@ -5732,10 +4777,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       quarter: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'dentro de {0} trimetres',
-            one: 'en {0} trimestre',
-          ),
+          future: PluralForms(other: 'dentro de {0} trimetres', one: 'en {0} trimestre'),
           past: _f336,
           previous: 'el trimestre pasado',
           current: 'este trimestre',
@@ -5903,10 +4945,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       fluidOunce: _s249,
       gallon: _s237,
       fluidOunceImperial: ByStyle(
-        long: PluralForms(
-          other: '{0} onzas fluidas imperiales',
-          one: 'onza fluida imperial',
-        ),
+        long: PluralForms(other: '{0} onzas fluidas imperiales', one: 'onza fluida imperial'),
         short: _f183,
         narrow: _f367,
       ),
@@ -5995,20 +5034,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
           current: 'käesolev nädal',
           next: 'järgmine nädal',
         ),
-        short: RelativeUnit(
-          future: _f376,
-          past: _f377,
-          previous: 'eelm. näd',
-          current: 'see näd',
-          next: 'järgm. näd',
-        ),
-        narrow: RelativeUnit(
-          future: _f376,
-          past: _f377,
-          previous: 'eelm. n',
-          current: 'see n',
-          next: 'järgm. n',
-        ),
+        short: RelativeUnit(future: _f376, past: _f377, previous: 'eelm. näd', current: 'see näd', next: 'järgm. näd'),
+        narrow: RelativeUnit(future: _f376, past: _f377, previous: 'eelm. n', current: 'see n', next: 'järgm. n'),
       ),
       month: ByStyle(
         long: RelativeUnit(
@@ -6018,13 +5045,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
           current: 'käesolev kuu',
           next: 'järgmine kuu',
         ),
-        short: RelativeUnit(
-          future: _f378,
-          past: _f379,
-          previous: 'eelm. kuu',
-          current: 'see kuu',
-          next: 'järgm. kuu',
-        ),
+        short: RelativeUnit(future: _f378, past: _f379, previous: 'eelm. kuu', current: 'see kuu', next: 'järgm. kuu'),
         narrow: RelativeUnit(
           future: PluralForms(other: '{0} k pärast'),
           past: PluralForms(other: '{0} k eest'),
@@ -6064,13 +5085,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
           current: 'käesolev a',
           next: 'järgmine a',
         ),
-        narrow: RelativeUnit(
-          future: _f380,
-          past: _f381,
-          previous: 'eelm. a',
-          current: 'see a',
-          next: 'järgm. a',
-        ),
+        narrow: RelativeUnit(future: _f380, past: _f381, previous: 'eelm. a', current: 'see a', next: 'järgm. a'),
       ),
     ),
     units: UnitData(
@@ -6162,24 +5177,15 @@ const Map<String, CldrLocaleData> cldrLocales = {
         short: _f77,
       ),
       celsius: ByStyle(
-        long: PluralForms(
-          other: '{0} Celsiuse kraadi',
-          one: '{0} Celsiuse kraad',
-        ),
+        long: PluralForms(other: '{0} Celsiuse kraadi', one: '{0} Celsiuse kraad'),
         short: _f27,
       ),
       fahrenheit: ByStyle(
-        long: PluralForms(
-          other: '{0} Fahrenheiti kraadi',
-          one: '{0} Fahrenheiti kraad',
-        ),
+        long: PluralForms(other: '{0} Fahrenheiti kraadi', one: '{0} Fahrenheiti kraad'),
         short: _f28,
       ),
       kilometerPerHour: ByStyle(
-        long: PluralForms(
-          other: '{0} kilomeetrit tunnis',
-          one: '{0} kilomeeter tunnis',
-        ),
+        long: PluralForms(other: '{0} kilomeetrit tunnis', one: '{0} kilomeeter tunnis'),
         short: _f31,
       ),
       milePerHour: ByStyle(
@@ -6212,10 +5218,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
         narrow: _f248,
       ),
       gallonImperial: ByStyle(
-        long: PluralForms(
-          other: '{0} inglise gallonit',
-          one: '{0} inglise gallon',
-        ),
+        long: PluralForms(other: '{0} inglise gallonit', one: '{0} inglise gallon'),
         short: _f48,
         narrow: PluralForms(other: '{0} gal Im'),
       ),
@@ -6228,10 +5231,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
         short: _f39,
       ),
       squareKilometer: ByStyle(
-        long: PluralForms(
-          other: '{0} ruutkilomeetrit',
-          one: '{0} ruutkilomeeter',
-        ),
+        long: PluralForms(other: '{0} ruutkilomeetrit', one: '{0} ruutkilomeeter'),
         short: _f40,
       ),
       squareFoot: ByStyle(
@@ -6322,13 +5322,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
         ),
       ),
       year: ByStyle(
-        long: RelativeUnit(
-          future: _f387,
-          past: _f388,
-          previous: 'iaz',
-          current: 'aurten',
-          next: 'hurrengo urtean',
-        ),
+        long: RelativeUnit(future: _f387, past: _f388, previous: 'iaz', current: 'aurten', next: 'hurrengo urtean'),
         short: RelativeUnit(
           future: _f387,
           past: _f388,
@@ -6464,12 +5458,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
     ),
     unitLists: ByStyle(
-      long: ListPattern(
-        two: '{0} eta {1}',
-        start: '{0}, {1}',
-        middle: '{0}, {1}',
-        end: '{0} eta {1}',
-      ),
+      long: ListPattern(two: '{0} eta {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0} eta {1}'),
     ),
     pluralRule: _plural0,
   ),
@@ -6694,12 +5683,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
     ),
     unitLists: ByStyle(
-      long: ListPattern(
-        two: '{0} و {1}',
-        start: '{0}،\u{200F} {1}',
-        middle: '{0}،\u{200F} {1}',
-        end: '{0}، و {1}',
-      ),
+      long: ListPattern(two: '{0} و {1}', start: '{0}،\u{200F} {1}', middle: '{0}،\u{200F} {1}', end: '{0}، و {1}'),
       short: ListPattern(
         two: '{0}،\u{200F} {1}',
         start: '{0}،\u{200F} {1}',
@@ -6718,10 +5702,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       second: ByStyle(
         long: RelativeUnit(
           future: PluralForms(other: '{0} sekunnin päästä'),
-          past: PluralForms(
-            other: '{0} sekuntia sitten',
-            one: '{0} sekunti sitten',
-          ),
+          past: PluralForms(other: '{0} sekuntia sitten', one: '{0} sekunti sitten'),
           current: 'nyt',
         ),
         short: RelativeUnit(
@@ -6733,10 +5714,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       minute: ByStyle(
         long: RelativeUnit(
           future: PluralForms(other: '{0} minuutin päästä'),
-          past: PluralForms(
-            other: '{0} minuuttia sitten',
-            one: '{0} minuutti sitten',
-          ),
+          past: PluralForms(other: '{0} minuuttia sitten', one: '{0} minuutti sitten'),
           current: 'tämän minuutin aikana',
         ),
         short: RelativeUnit(
@@ -6748,10 +5726,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       hour: ByStyle(
         long: RelativeUnit(
           future: PluralForms(other: '{0} tunnin päästä'),
-          past: PluralForms(
-            other: '{0} tuntia sitten',
-            one: '{0} tunti sitten',
-          ),
+          past: PluralForms(other: '{0} tuntia sitten', one: '{0} tunti sitten'),
           current: 'tämän tunnin aikana',
         ),
         short: RelativeUnit(
@@ -6763,10 +5738,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       day: ByStyle(
         long: RelativeUnit(
           future: PluralForms(other: '{0} päivän päästä'),
-          past: PluralForms(
-            other: '{0} päivää sitten',
-            one: '{0} päivä sitten',
-          ),
+          past: PluralForms(other: '{0} päivää sitten', one: '{0} päivä sitten'),
           beforePrevious: 'toissa päivänä',
           previous: 'eilen',
           current: 'tänään',
@@ -6786,10 +5758,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       week: ByStyle(
         long: RelativeUnit(
           future: PluralForms(other: '{0} viikon päästä'),
-          past: PluralForms(
-            other: '{0} viikkoa sitten',
-            one: '{0} viikko sitten',
-          ),
+          past: PluralForms(other: '{0} viikkoa sitten', one: '{0} viikko sitten'),
           previous: 'viime viikolla',
           current: 'tällä viikolla',
           next: 'ensi viikolla',
@@ -6805,10 +5774,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       month: ByStyle(
         long: RelativeUnit(
           future: PluralForms(other: '{0} kuukauden päästä'),
-          past: PluralForms(
-            other: '{0} kuukautta sitten',
-            one: '{0} kuukausi sitten',
-          ),
+          past: PluralForms(other: '{0} kuukautta sitten', one: '{0} kuukausi sitten'),
           previous: 'viime kuussa',
           current: 'tässä kuussa',
           next: 'ensi kuussa',
@@ -6824,20 +5790,14 @@ const Map<String, CldrLocaleData> cldrLocales = {
       quarter: ByStyle(
         long: RelativeUnit(
           future: PluralForms(other: '{0} neljännesvuoden päästä'),
-          past: PluralForms(
-            other: '{0} neljännesvuotta sitten',
-            one: '{0} neljännesvuosi sitten',
-          ),
+          past: PluralForms(other: '{0} neljännesvuotta sitten', one: '{0} neljännesvuosi sitten'),
           previous: 'viime neljännesvuonna',
           current: 'tänä neljännesvuonna',
           next: 'ensi neljännesvuonna',
         ),
         short: RelativeUnit(
           future: PluralForms(other: '{0} neljänneksen päästä'),
-          past: PluralForms(
-            other: '{0} neljännestä sitten',
-            one: '{0} neljännes sitten',
-          ),
+          past: PluralForms(other: '{0} neljännestä sitten', one: '{0} neljännes sitten'),
           previous: 'viime neljänneksenä',
           current: 'tänä neljänneksenä',
           next: 'ensi neljänneksenä',
@@ -6853,10 +5813,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       year: ByStyle(
         long: RelativeUnit(
           future: PluralForms(other: '{0} vuoden päästä'),
-          past: PluralForms(
-            other: '{0} vuotta sitten',
-            one: '{0} vuosi sitten',
-          ),
+          past: PluralForms(other: '{0} vuotta sitten', one: '{0} vuosi sitten'),
           previous: 'viime vuonna',
           current: 'tänä vuonna',
           next: 'ensi vuonna',
@@ -6982,26 +5939,17 @@ const Map<String, CldrLocaleData> cldrLocales = {
         narrow: _f29,
       ),
       fahrenheit: ByStyle(
-        long: PluralForms(
-          other: '{0} fahrenheitastetta',
-          one: '{0} fahrenheitaste',
-        ),
+        long: PluralForms(other: '{0} fahrenheitastetta', one: '{0} fahrenheitaste'),
         short: _f28,
         narrow: _f79,
       ),
       kilometerPerHour: ByStyle(
-        long: PluralForms(
-          other: '{0} kilometriä tunnissa',
-          one: '{0} kilometri tunnissa',
-        ),
+        long: PluralForms(other: '{0} kilometriä tunnissa', one: '{0} kilometri tunnissa'),
         short: _f31,
         narrow: _f176,
       ),
       milePerHour: ByStyle(
-        long: PluralForms(
-          other: '{0} mailia tunnissa',
-          one: '{0} maili tunnissa',
-        ),
+        long: PluralForms(other: '{0} mailia tunnissa', one: '{0} maili tunnissa'),
         short: _f148,
         narrow: _f177,
       ),
@@ -7031,10 +5979,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
         narrow: PluralForms(other: '{0}am.gal'),
       ),
       fluidOunceImperial: ByStyle(
-        long: PluralForms(
-          other: '{0} br. nesteunssia',
-          one: '{0} br. nesteunssi',
-        ),
+        long: PluralForms(other: '{0} br. nesteunssia', one: '{0} br. nesteunssi'),
         short: PluralForms(other: '{0} fl oz br.'),
         narrow: PluralForms(other: '{0}fl oz br.'),
       ),
@@ -7054,10 +5999,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
         narrow: _f186,
       ),
       squareKilometer: ByStyle(
-        long: PluralForms(
-          other: '{0} neliökilometriä',
-          one: '{0} neliökilometri',
-        ),
+        long: PluralForms(other: '{0} neliökilometriä', one: '{0} neliökilometri'),
         short: _f40,
         narrow: _f187,
       ),
@@ -7078,12 +6020,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
     ),
     unitLists: ByStyle(
-      long: ListPattern(
-        two: '{0} ja {1}',
-        start: '{0}, {1}',
-        middle: '{0}, {1}',
-        end: '{0} ja {1}',
-      ),
+      long: ListPattern(two: '{0} ja {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0} ja {1}'),
       short: _l0,
       narrow: _l1,
     ),
@@ -7252,25 +6189,16 @@ const Map<String, CldrLocaleData> cldrLocales = {
       celsius: ByStyle(long: _f431, short: _f443, narrow: _f78),
       fahrenheit: ByStyle(long: _f432, short: _f444, narrow: _f79),
       kilometerPerHour: ByStyle(
-        long: PluralForms(
-          other: '{0} kilomètres par heure',
-          one: '{0} kilomètre par heure',
-        ),
+        long: PluralForms(other: '{0} kilomètres par heure', one: '{0} kilomètre par heure'),
         short: PluralForms(other: '{0}\u{A0}km/h'),
         narrow: _f176,
       ),
       milePerHour: ByStyle(
-        long: PluralForms(
-          other: '{0} milles à l’heure',
-          one: '{0} mille à l’heure',
-        ),
+        long: PluralForms(other: '{0} milles à l’heure', one: '{0} mille à l’heure'),
         short: _f148,
       ),
       milliliter: ByStyle(
-        long: PluralForms(
-          other: '{0}\u{A0}millilitres',
-          one: '{0}\u{A0}millilitre',
-        ),
+        long: PluralForms(other: '{0}\u{A0}millilitres', one: '{0}\u{A0}millilitre'),
         short: _f283,
         narrow: _f178,
       ),
@@ -7285,10 +6213,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
         narrow: _f180,
       ),
       fluidOunce: ByStyle(
-        long: PluralForms(
-          other: '{0}\u{A0}onces liquides',
-          one: '{0}\u{A0}once liquide',
-        ),
+        long: PluralForms(other: '{0}\u{A0}onces liquides', one: '{0}\u{A0}once liquide'),
         short: PluralForms(other: '{0}\u{A0}oz liq.'),
         narrow: PluralForms(other: '{0}oz liq.'),
       ),
@@ -7357,27 +6282,15 @@ const Map<String, CldrLocaleData> cldrLocales = {
     relative: RelativeTimeData(
       second: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'ca di {0} seconts',
-            one: 'ca di {0} secont',
-          ),
-          past: PluralForms(
-            other: '{0} seconts indaûr',
-            one: '{0} secont indaûr',
-          ),
+          future: PluralForms(other: 'ca di {0} seconts', one: 'ca di {0} secont'),
+          past: PluralForms(other: '{0} seconts indaûr', one: '{0} secont indaûr'),
           current: 'now',
         ),
       ),
       minute: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'ca di {0} minûts',
-            one: 'ca di {0} minût',
-          ),
-          past: PluralForms(
-            other: '{0} minûts indaûr',
-            one: '{0} minût indaûr',
-          ),
+          future: PluralForms(other: 'ca di {0} minûts', one: 'ca di {0} minût'),
+          past: PluralForms(other: '{0} minûts indaûr', one: '{0} minût indaûr'),
           current: 'this minute',
         ),
       ),
@@ -7390,14 +6303,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       day: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'ca di {0} zornadis',
-            one: 'ca di {0} zornade',
-          ),
-          past: PluralForms(
-            other: '{0} zornadis indaûr',
-            one: '{0} zornade indaûr',
-          ),
+          future: PluralForms(other: 'ca di {0} zornadis', one: 'ca di {0} zornade'),
+          past: PluralForms(other: '{0} zornadis indaûr', one: '{0} zornade indaûr'),
           beforePrevious: 'îr l’altri',
           previous: 'îr',
           current: 'vuê',
@@ -7407,14 +6314,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       week: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'ca di {0} setemanis',
-            one: 'ca di {0} setemane',
-          ),
-          past: PluralForms(
-            other: '{0} setemanis indaûr',
-            one: '{0} setemane indaûr',
-          ),
+          future: PluralForms(other: 'ca di {0} setemanis', one: 'ca di {0} setemane'),
+          past: PluralForms(other: '{0} setemanis indaûr', one: '{0} setemane indaûr'),
           previous: 'last week',
           current: 'this week',
           next: 'next week',
@@ -7516,24 +6417,12 @@ const Map<String, CldrLocaleData> cldrLocales = {
             two: 'i gceann {0} shoicind',
             few: 'i gceann {0} shoicind',
           ),
-          past: PluralForms(
-            other: '{0} soicind ó shin',
-            two: '{0} shoicind ó shin',
-            few: '{0} shoicind ó shin',
-          ),
+          past: PluralForms(other: '{0} soicind ó shin', two: '{0} shoicind ó shin', few: '{0} shoicind ó shin'),
           current: 'anois',
         ),
         short: RelativeUnit(
-          future: PluralForms(
-            other: 'i gceann {0} soic.',
-            two: 'i gceann {0} shoic.',
-            few: 'i gceann {0} shoic.',
-          ),
-          past: PluralForms(
-            other: '{0} soic. ó shin',
-            two: '{0} shoic. ó shin',
-            few: '{0} shoic. ó shin',
-          ),
+          future: PluralForms(other: 'i gceann {0} soic.', two: 'i gceann {0} shoic.', few: 'i gceann {0} shoic.'),
+          past: PluralForms(other: '{0} soic. ó shin', two: '{0} shoic. ó shin', few: '{0} shoic. ó shin'),
           current: 'anois',
         ),
         narrow: RelativeUnit(future: _f129, past: _f130, current: 'anois'),
@@ -7557,27 +6446,13 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       hour: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'i gceann {0} uair an chloig',
-            many: 'i gceann {0} n-uair an chloig',
-          ),
-          past: PluralForms(
-            other: '{0} uair an chloig ó shin',
-            many: '{0} n-uair an chloig ó shin',
-          ),
+          future: PluralForms(other: 'i gceann {0} uair an chloig', many: 'i gceann {0} n-uair an chloig'),
+          past: PluralForms(other: '{0} uair an chloig ó shin', many: '{0} n-uair an chloig ó shin'),
           current: 'an uair seo',
         ),
         short: RelativeUnit(
-          future: PluralForms(
-            other: 'i gceann {0} uair',
-            few: 'i gceann {0} huaire',
-            many: 'i gceann {0} n-uaire',
-          ),
-          past: PluralForms(
-            other: '{0} uair ó shin',
-            few: '{0} huaire ó shin',
-            many: '{0} n-uaire ó shin',
-          ),
+          future: PluralForms(other: 'i gceann {0} uair', few: 'i gceann {0} huaire', many: 'i gceann {0} n-uaire'),
+          past: PluralForms(other: '{0} uair ó shin', few: '{0} huaire ó shin', many: '{0} n-uaire ó shin'),
           current: 'an uair seo',
         ),
         narrow: RelativeUnit(
@@ -7626,31 +6501,15 @@ const Map<String, CldrLocaleData> cldrLocales = {
           next: 'an tseachtain seo chugainn',
         ),
         short: RelativeUnit(
-          future: PluralForms(
-            other: 'i gceann {0} scht.',
-            two: 'i gceann {0} shcht.',
-            few: 'i gceann {0} shcht.',
-          ),
-          past: PluralForms(
-            other: '{0} scht. ó shin',
-            two: '{0} shcht. ó shin',
-            few: '{0} shcht. ó shin',
-          ),
+          future: PluralForms(other: 'i gceann {0} scht.', two: 'i gceann {0} shcht.', few: 'i gceann {0} shcht.'),
+          past: PluralForms(other: '{0} scht. ó shin', two: '{0} shcht. ó shin', few: '{0} shcht. ó shin'),
           previous: 'an tscht. seo caite',
           current: 'an tscht. seo',
           next: 'an tscht. seo chugainn',
         ),
         narrow: RelativeUnit(
-          future: PluralForms(
-            other: '+{0} scht.',
-            two: 'i gceann {0} shcht.',
-            few: 'i gceann {0} shcht.',
-          ),
-          past: PluralForms(
-            other: '-{0} scht.',
-            two: '{0} shcht. ó shin',
-            few: '{0} shcht. ó shin',
-          ),
+          future: PluralForms(other: '+{0} scht.', two: 'i gceann {0} shcht.', few: 'i gceann {0} shcht.'),
+          past: PluralForms(other: '-{0} scht.', two: '{0} shcht. ó shin', few: '{0} shcht. ó shin'),
           previous: 'an tscht. seo caite',
           current: 'an tscht. seo',
           next: 'an tscht. seo chugainn',
@@ -7682,18 +6541,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
           next: 'an mhí seo chugainn',
         ),
         narrow: RelativeUnit(
-          future: PluralForms(
-            other: '+{0} mí',
-            one: '+{0} mhí',
-            two: '+{0} mhí',
-            few: '+{0} mhí',
-          ),
-          past: PluralForms(
-            other: '-{0} mí',
-            one: '-{0} mhí',
-            two: '-{0} mhí',
-            few: '-{0} mhí',
-          ),
+          future: PluralForms(other: '+{0} mí', one: '+{0} mhí', two: '+{0} mhí', few: '+{0} mhí'),
+          past: PluralForms(other: '-{0} mí', one: '-{0} mhí', two: '-{0} mhí', few: '-{0} mhí'),
           previous: 'an mhí seo caite',
           current: 'an mhí seo',
           next: 'an mhí seo chugainn',
@@ -7736,11 +6585,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
           next: 'an bhliain seo chugainn',
         ),
         short: RelativeUnit(
-          future: PluralForms(
-            other: 'i gceann {0} bl.',
-            two: 'i gceann {0} bhl.',
-            many: 'i gceann {0} mbl.',
-          ),
+          future: PluralForms(other: 'i gceann {0} bl.', two: 'i gceann {0} bhl.', many: 'i gceann {0} mbl.'),
           past: PluralForms(
             other: '{0} bl. ó shin',
             one: '{0} bhl. ó shin',
@@ -7752,18 +6597,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
           next: 'an bhl. seo chugainn',
         ),
         narrow: RelativeUnit(
-          future: PluralForms(
-            other: '+{0} bl.',
-            one: '+{0} bhl.',
-            two: '+{0} bhl.',
-            many: '+{0} mbl.',
-          ),
-          past: PluralForms(
-            other: '-{0} bl.',
-            one: '-{0} bhl.',
-            two: '-{0} bhl.',
-            many: '-{0} mbl.',
-          ),
+          future: PluralForms(other: '+{0} bl.', one: '+{0} bhl.', two: '+{0} bhl.', many: '+{0} mbl.'),
+          past: PluralForms(other: '-{0} bl.', one: '-{0} bhl.', two: '-{0} bhl.', many: '-{0} mbl.'),
           previous: 'anuraidh',
           current: 'i mbl.',
           next: 'an bhl. seo chugainn',
@@ -7772,11 +6607,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
     ),
     units: UnitData(
       second: ByStyle(
-        long: PluralForms(
-          other: '{0} soic',
-          two: '{0} shoic',
-          few: '{0} shoic',
-        ),
+        long: PluralForms(other: '{0} soic', two: '{0} shoic', few: '{0} shoic'),
         short: PluralForms(other: '{0} soic'),
       ),
       minute: ByStyle(
@@ -7787,34 +6618,12 @@ const Map<String, CldrLocaleData> cldrLocales = {
       day: ByStyle(long: PluralForms(other: '{0} lá')),
       week: ByStyle(long: PluralForms(other: '{0} scht')),
       month: ByStyle(
-        long: PluralForms(
-          other: '{0} mí',
-          one: '{0} mhí',
-          two: '{0} mhí',
-          few: '{0} mhí',
-        ),
-        short: PluralForms(
-          other: '{0} m',
-          one: '{0} mí',
-          two: '{0} mí',
-          few: '{0} mí',
-          many: '{0} mí',
-        ),
-        narrow: PluralForms(
-          other: '{0} m',
-          one: '{0}m',
-          two: '{0}m',
-          few: '{0}m',
-          many: '{0}m',
-        ),
+        long: PluralForms(other: '{0} mí', one: '{0} mhí', two: '{0} mhí', few: '{0} mhí'),
+        short: PluralForms(other: '{0} m', one: '{0} mí', two: '{0} mí', few: '{0} mí', many: '{0} mí'),
+        narrow: PluralForms(other: '{0} m', one: '{0}m', two: '{0}m', few: '{0}m', many: '{0}m'),
       ),
       year: ByStyle(
-        long: PluralForms(
-          other: '{0} bl',
-          one: '{0} bhliain',
-          two: '{0} bhl',
-          many: '{0} mbl',
-        ),
+        long: PluralForms(other: '{0} bl', one: '{0} bhliain', two: '{0} bhl', many: '{0} mbl'),
         short: _f255,
       ),
       byte: ByStyle(
@@ -7870,22 +6679,11 @@ const Map<String, CldrLocaleData> cldrLocales = {
         narrow: _f14,
       ),
       petabyte: ByStyle(
-        long: PluralForms(
-          other: '{0} petabytes',
-          one: '{0} peitibheart',
-          two: '{0} PB',
-          few: '{0} PB',
-          many: '{0} PB',
-        ),
+        long: PluralForms(other: '{0} petabytes', one: '{0} peitibheart', two: '{0} PB', few: '{0} PB', many: '{0} PB'),
         short: _f15,
       ),
       meter: ByStyle(
-        long: PluralForms(
-          other: '{0} méadar',
-          one: '{0} mhéadar',
-          two: '{0} mhéadar',
-          few: '{0} mhéadar',
-        ),
+        long: PluralForms(other: '{0} méadar', one: '{0} mhéadar', two: '{0} mhéadar', few: '{0} mhéadar'),
         short: _f18,
         narrow: _f163,
       ),
@@ -7901,34 +6699,16 @@ const Map<String, CldrLocaleData> cldrLocales = {
         narrow: _f169,
       ),
       foot: ByStyle(
-        long: PluralForms(
-          other: '{0} tr.',
-          one: '{0} troigh',
-          two: '{0} thr.',
-          few: '{0} thr.',
-          many: '{0} dtr.',
-        ),
+        long: PluralForms(other: '{0} tr.', one: '{0} troigh', two: '{0} thr.', few: '{0} thr.', many: '{0} dtr.'),
         short: PluralForms(other: '{0} tr.'),
       ),
       mile: ByStyle(
         long: _f446,
-        short: PluralForms(
-          other: '{0} mi',
-          one: '{0} mhíle',
-          two: '{0} mhíle',
-          few: '{0} mhíle',
-          many: '{0} míle',
-        ),
+        short: PluralForms(other: '{0} mi', one: '{0} mhíle', two: '{0} mhíle', few: '{0} mhíle', many: '{0} míle'),
         narrow: _f446,
       ),
       gram: ByStyle(
-        long: PluralForms(
-          other: '{0} gram',
-          one: '{0} ghram',
-          two: '{0} ghram',
-          few: '{0} ghram',
-          many: '{0} ngram',
-        ),
+        long: PluralForms(other: '{0} gram', one: '{0} ghram', two: '{0} ghram', few: '{0} ghram', many: '{0} ngram'),
         short: _f23,
         narrow: _f172,
       ),
@@ -7947,13 +6727,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
         long: PluralForms(other: '{0} unsa', many: '{0} n-unsa'),
       ),
       pound: ByStyle(
-        long: PluralForms(
-          other: '{0} punt',
-          one: '{0} phunt',
-          two: '{0} phunt',
-          few: '{0} phunt',
-          many: '{0} bpunt',
-        ),
+        long: PluralForms(other: '{0} punt', one: '{0} phunt', two: '{0} phunt', few: '{0} phunt', many: '{0} bpunt'),
       ),
       celsius: ByStyle(
         long: PluralForms(
@@ -8020,13 +6794,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
           few: '{0} ghalún',
           many: '{0} ngalún',
         ),
-        short: PluralForms(
-          other: '{0} gal.',
-          one: '{0} ghal.',
-          two: '{0} ghal.',
-          few: '{0} ghal.',
-          many: '{0} ngal.',
-        ),
+        short: PluralForms(other: '{0} gal.', one: '{0} ghal.', two: '{0} ghal.', few: '{0} ghal.', many: '{0} ngal.'),
       ),
       fluidOunceImperial: ByStyle(
         long: PluralForms(
@@ -8104,21 +6872,11 @@ const Map<String, CldrLocaleData> cldrLocales = {
           few: '{0} mhíle chearnacha',
           many: '{0} míle chearnacha',
         ),
-        short: PluralForms(
-          other: '{0} míle²',
-          one: '{0} mhíle²',
-          two: '{0} mhíle²',
-          few: '{0} mhíle²',
-        ),
+        short: PluralForms(other: '{0} míle²', one: '{0} mhíle²', two: '{0} mhíle²', few: '{0} mhíle²'),
       ),
     ),
     unitLists: ByStyle(
-      long: ListPattern(
-        two: '{0} agus {1}',
-        start: '{0}, {1}',
-        middle: '{0}, {1}',
-        end: '{0} agus {1}',
-      ),
+      long: ListPattern(two: '{0} agus {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0} agus {1}'),
       short: _l0,
       narrow: _l1,
     ),
@@ -8217,14 +6975,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       quarter: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'en {0} trimestres',
-            one: 'en {0} trimestre',
-          ),
-          past: PluralForms(
-            other: 'hai {0} trimestres',
-            one: 'hai {0} trimestre',
-          ),
+          future: PluralForms(other: 'en {0} trimestres', one: 'en {0} trimestre'),
+          past: PluralForms(other: 'hai {0} trimestres', one: 'hai {0} trimestre'),
           previous: 'o trimestre pasado',
           current: 'este trimestre',
           next: 'o próximo trimestre',
@@ -8290,10 +7042,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
         short: _f27,
       ),
       fahrenheit: ByStyle(
-        long: PluralForms(
-          other: '{0} graos Fahrenheit',
-          one: '{0} grao Fahrenheit',
-        ),
+        long: PluralForms(other: '{0} graos Fahrenheit', one: '{0} grao Fahrenheit'),
         short: _f28,
         narrow: _f79,
       ),
@@ -8304,39 +7053,24 @@ const Map<String, CldrLocaleData> cldrLocales = {
       cubicMeter: _s270,
       fluidOunce: ByStyle(long: _f366, short: _f46),
       gallon: ByStyle(
-        long: PluralForms(
-          other: '{0} galóns estadounidenses',
-          one: '{0} galón estadounidense',
-        ),
+        long: PluralForms(other: '{0} galóns estadounidenses', one: '{0} galón estadounidense'),
         short: PluralForms(other: '{0} gal EUA'),
       ),
       fluidOunceImperial: ByStyle(
-        long: PluralForms(
-          other: '{0} onzas líquidas imperiais',
-          one: '{0} onza líquida imperial',
-        ),
+        long: PluralForms(other: '{0} onzas líquidas imperiais', one: '{0} onza líquida imperial'),
         short: _f183,
       ),
       gallonImperial: ByStyle(
-        long: PluralForms(
-          other: '{0} galóns imperiais',
-          one: '{0} galón imperial',
-        ),
+        long: PluralForms(other: '{0} galóns imperiais', one: '{0} galón imperial'),
         short: _f184,
       ),
       squareMeter: ByStyle(
-        long: PluralForms(
-          other: '{0} metros cadrados',
-          one: '{0} metro cadrado',
-        ),
+        long: PluralForms(other: '{0} metros cadrados', one: '{0} metro cadrado'),
         short: _f38,
       ),
       hectare: ByStyle(long: _f368, short: _f39),
       squareKilometer: ByStyle(
-        long: PluralForms(
-          other: '{0} quilómetros cadrados',
-          one: '{0} quilómetro cadrado',
-        ),
+        long: PluralForms(other: '{0} quilómetros cadrados', one: '{0} quilómetro cadrado'),
         short: _f40,
       ),
       squareFoot: ByStyle(
@@ -8345,10 +7079,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       acre: _s271,
       squareMile: ByStyle(
-        long: PluralForms(
-          other: '{0} millas cadradas',
-          one: '{0} milla cadrada',
-        ),
+        long: PluralForms(other: '{0} millas cadradas', one: '{0} milla cadrada'),
         short: _f128,
       ),
     ),
@@ -8441,12 +7172,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       squareMile: _s72,
     ),
     unitLists: ByStyle(
-      long: ListPattern(
-        two: '{0} und {1}',
-        start: '{0}, {1}',
-        middle: '{0}, {1}',
-        end: '{0} und {1}',
-      ),
+      long: ListPattern(two: '{0} und {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0} und {1}'),
     ),
     pluralRule: _plural0,
   ),
@@ -8657,12 +7383,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       squareMile: ByStyle(long: PluralForms(other: '{0} ચોરસ માઇલ')),
     ),
     unitLists: ByStyle(
-      long: ListPattern(
-        two: '{0} અને {1}',
-        start: '{0}, {1}',
-        middle: '{0}, {1}',
-        end: '{0}, {1}',
-      ),
+      long: ListPattern(two: '{0} અને {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0}, {1}'),
       short: _l0,
     ),
     pluralRule: _plural1,
@@ -8676,13 +7397,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       minute: _s31,
       hour: _s32,
       day: ByStyle(
-        long: RelativeUnit(
-          future: _f135,
-          past: _f136,
-          previous: 'yesterday',
-          current: 'today',
-          next: 'tomorrow',
-        ),
+        long: RelativeUnit(future: _f135, past: _f136, previous: 'yesterday', current: 'today', next: 'tomorrow'),
       ),
       week: _s33,
       month: _s34,
@@ -8851,10 +7566,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
         ),
         short: RelativeUnit(
           future: _f459,
-          past: PluralForms(
-            other: '{0} तिमाहियों पहले',
-            one: '{0} तिमाही पहले',
-          ),
+          past: PluralForms(other: '{0} तिमाहियों पहले', one: '{0} तिमाही पहले'),
           previous: 'अंतिम तिमाही',
           current: 'इस तिमाही',
           next: 'अगली तिमाही',
@@ -8868,20 +7580,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
         ),
       ),
       year: ByStyle(
-        long: RelativeUnit(
-          future: _f460,
-          past: _f461,
-          previous: 'पिछला वर्ष',
-          current: 'इस वर्ष',
-          next: 'अगला वर्ष',
-        ),
-        narrow: RelativeUnit(
-          future: _f460,
-          past: _f461,
-          previous: 'पिछले साल',
-          current: 'इस साल',
-          next: 'अगले साल',
-        ),
+        long: RelativeUnit(future: _f460, past: _f461, previous: 'पिछला वर्ष', current: 'इस वर्ष', next: 'अगला वर्ष'),
+        narrow: RelativeUnit(future: _f460, past: _f461, previous: 'पिछले साल', current: 'इस साल', next: 'अगले साल'),
       ),
     ),
     units: UnitData(
@@ -9034,19 +7734,9 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
     ),
     unitLists: ByStyle(
-      long: ListPattern(
-        two: '{0} और {1}',
-        start: '{0}, {1}',
-        middle: '{0}, {1}',
-        end: '{0} और {1}',
-      ),
+      long: ListPattern(two: '{0} और {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0} और {1}'),
       short: _l0,
-      narrow: ListPattern(
-        two: '{0} {1}',
-        start: '{0}, {1}',
-        middle: '{0}, {1}',
-        end: '{0} {1}',
-      ),
+      narrow: ListPattern(two: '{0} {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0} {1}'),
     ),
     pluralRule: _plural1,
   ),
@@ -9086,16 +7776,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       week: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'za {0} tjedana',
-            one: 'za {0} tjedan',
-            few: 'za {0} tjedna',
-          ),
-          past: PluralForms(
-            other: 'prije {0} tjedana',
-            one: 'prije {0} tjedan',
-            few: 'prije {0} tjedna',
-          ),
+          future: PluralForms(other: 'za {0} tjedana', one: 'za {0} tjedan', few: 'za {0} tjedna'),
+          past: PluralForms(other: 'prije {0} tjedana', one: 'prije {0} tjedan', few: 'prije {0} tjedna'),
           previous: 'prošli tjedan',
           current: 'ovaj tjedan',
           next: 'sljedeći tjedan',
@@ -9112,10 +7794,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       quarter: ByStyle(
         long: RelativeUnit(
           future: _f196,
-          past: PluralForms(
-            other: 'prije {0} kvartala',
-            one: 'prije {0} kvartal',
-          ),
+          past: PluralForms(other: 'prije {0} kvartala', one: 'prije {0} kvartal'),
           previous: 'prošli kvartal',
           current: 'ovaj kvartal',
           next: 'sljedeći kvartal',
@@ -9137,13 +7816,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
           current: 'ove god.',
           next: 'sljedeće god.',
         ),
-        narrow: RelativeUnit(
-          future: _f201,
-          past: _f202,
-          previous: 'prošle g.',
-          current: 'ove g.',
-          next: 'sljedeće g.',
-        ),
+        narrow: RelativeUnit(future: _f201, past: _f202, previous: 'prošle g.', current: 'ove g.', next: 'sljedeće g.'),
       ),
     ),
     units: UnitData(
@@ -9152,11 +7825,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       hour: _s75,
       day: _s76,
       week: ByStyle(
-        long: PluralForms(
-          other: '{0} tjedana',
-          one: '{0} tjedan',
-          few: '{0} tjedna',
-        ),
+        long: PluralForms(other: '{0} tjedana', one: '{0} tjedan', few: '{0} tjedna'),
         short: PluralForms(other: '{0} tj.'),
       ),
       month: _s77,
@@ -9176,11 +7845,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ounce: _s89,
       pound: _s272,
       celsius: ByStyle(
-        long: PluralForms(
-          other: '{0} Celzijevih stupnjeva',
-          one: '{0} Celzijev stupanj',
-          few: '{0} Celzijeva stupnja',
-        ),
+        long: PluralForms(other: '{0} Celzijevih stupnjeva', one: '{0} Celzijev stupanj', few: '{0} Celzijeva stupnja'),
         short: _f27,
       ),
       fahrenheit: ByStyle(
@@ -9195,20 +7860,12 @@ const Map<String, CldrLocaleData> cldrLocales = {
       milePerHour: _s91,
       milliliter: _s92,
       liter: ByStyle(
-        long: PluralForms(
-          other: '{0} litara',
-          one: '{0} litra',
-          few: '{0} litre',
-        ),
+        long: PluralForms(other: '{0} litara', one: '{0} litra', few: '{0} litre'),
         short: _f36,
       ),
       cubicMeter: _s93,
       fluidOunce: ByStyle(
-        long: PluralForms(
-          other: '{0} tekućih unci',
-          one: '{0} tekuća unca',
-          few: '{0} tekuće unce',
-        ),
+        long: PluralForms(other: '{0} tekućih unci', one: '{0} tekuća unca', few: '{0} tekuće unce'),
         short: _f46,
       ),
       gallon: _s94,
@@ -9224,11 +7881,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       squareMeter: _s95,
       hectare: ByStyle(
-        long: PluralForms(
-          other: '{0} hektara',
-          one: '{0} hektar',
-          few: '{0} hektra',
-        ),
+        long: PluralForms(other: '{0} hektara', one: '{0} hektar', few: '{0} hektra'),
         short: _f39,
       ),
       squareKilometer: _s97,
@@ -9499,12 +8152,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
     ),
     unitLists: ByStyle(
-      long: ListPattern(
-        two: '{0} és {1}',
-        start: '{0}, {1}',
-        middle: '{0}, {1}',
-        end: '{0} és {1}',
-      ),
+      long: ListPattern(two: '{0} és {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0} és {1}'),
     ),
     pluralRule: _plural0,
   ),
@@ -9815,18 +8463,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
     ),
     unitLists: ByStyle(
-      long: ListPattern(
-        two: '{0} և {1}',
-        start: '{0}, {1}',
-        middle: '{0}, {1}',
-        end: '{0} և {1}',
-      ),
-      short: ListPattern(
-        two: '{0} և {1}',
-        start: '{0} {1}',
-        middle: '{0} {1}',
-        end: '{0} և {1}',
-      ),
+      long: ListPattern(two: '{0} և {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0} և {1}'),
+      short: ListPattern(two: '{0} և {1}', start: '{0} {1}', middle: '{0} {1}', end: '{0} և {1}'),
       narrow: _l1,
     ),
     pluralRule: _plural17,
@@ -9856,14 +8494,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
     relative: RelativeTimeData(
       second: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'eftir {0} sekúndur',
-            one: 'eftir {0} sekúndu',
-          ),
-          past: PluralForms(
-            other: 'fyrir {0} sekúndum',
-            one: 'fyrir {0} sekúndu',
-          ),
+          future: PluralForms(other: 'eftir {0} sekúndur', one: 'eftir {0} sekúndu'),
+          past: PluralForms(other: 'fyrir {0} sekúndum', one: 'fyrir {0} sekúndu'),
           current: 'núna',
         ),
         short: RelativeUnit(
@@ -9879,14 +8511,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       minute: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'eftir {0} mínútur',
-            one: 'eftir {0} mínútu',
-          ),
-          past: PluralForms(
-            other: 'fyrir {0} mínútum',
-            one: 'fyrir {0} mínútu',
-          ),
+          future: PluralForms(other: 'eftir {0} mínútur', one: 'eftir {0} mínútu'),
+          past: PluralForms(other: 'fyrir {0} mínútum', one: 'fyrir {0} mínútu'),
           current: 'á þessari mínútu',
         ),
         short: RelativeUnit(
@@ -9902,14 +8528,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       hour: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'eftir {0} klukkustundir',
-            one: 'eftir {0} klukkustund',
-          ),
-          past: PluralForms(
-            other: 'fyrir {0} klukkustundum',
-            one: 'fyrir {0} klukkustund',
-          ),
+          future: PluralForms(other: 'eftir {0} klukkustundir', one: 'eftir {0} klukkustund'),
+          past: PluralForms(other: 'fyrir {0} klukkustundum', one: 'fyrir {0} klukkustund'),
           current: 'þessa stundina',
         ),
         short: RelativeUnit(
@@ -9945,14 +8565,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       month: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'eftir {0} mánuði',
-            one: 'eftir {0} mánuð',
-          ),
-          past: PluralForms(
-            other: 'fyrir {0} mánuðum',
-            one: 'fyrir {0} mánuði',
-          ),
+          future: PluralForms(other: 'eftir {0} mánuði', one: 'eftir {0} mánuð'),
+          past: PluralForms(other: 'fyrir {0} mánuðum', one: 'fyrir {0} mánuði'),
           previous: 'í síðasta mánuði',
           current: 'í þessum mánuði',
           next: 'í næsta mánuði',
@@ -9967,14 +8581,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       quarter: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'eftir {0} ársfjórðunga',
-            one: 'eftir {0} ársfjórðung',
-          ),
-          past: PluralForms(
-            other: 'fyrir {0} ársfjórðungum',
-            one: 'fyrir {0} ársfjórðungi',
-          ),
+          future: PluralForms(other: 'eftir {0} ársfjórðunga', one: 'eftir {0} ársfjórðung'),
+          past: PluralForms(other: 'fyrir {0} ársfjórðungum', one: 'fyrir {0} ársfjórðungi'),
           previous: 'síðasti ársfjórðungur',
           current: 'þessi ársfjórðungur',
           next: 'næsti ársfjórðungur',
@@ -10077,31 +8685,19 @@ const Map<String, CldrLocaleData> cldrLocales = {
         narrow: PluralForms(other: '{0} p.'),
       ),
       celsius: ByStyle(
-        long: PluralForms(
-          other: '{0} gráður á Celsíus',
-          one: '{0} gráða á Celsíus',
-        ),
+        long: PluralForms(other: '{0} gráður á Celsíus', one: '{0} gráða á Celsíus'),
         short: _f78,
       ),
       fahrenheit: ByStyle(
-        long: PluralForms(
-          other: '{0} gráður á Fahrenheit',
-          one: '{0} gráða á Fahrenheit',
-        ),
+        long: PluralForms(other: '{0} gráður á Fahrenheit', one: '{0} gráða á Fahrenheit'),
         short: _f79,
       ),
       kilometerPerHour: ByStyle(
-        long: PluralForms(
-          other: '{0} kílómetrar á klukkustund',
-          one: '{0} kílómetri á klukkustund',
-        ),
+        long: PluralForms(other: '{0} kílómetrar á klukkustund', one: '{0} kílómetri á klukkustund'),
         short: PluralForms(other: '{0} km/klst.'),
       ),
       milePerHour: ByStyle(
-        long: PluralForms(
-          other: '{0} mílur á klukkustund',
-          one: '{0} míla á klukkustund',
-        ),
+        long: PluralForms(other: '{0} mílur á klukkustund', one: '{0} míla á klukkustund'),
         short: PluralForms(other: '{0} mílur/klst.', one: '{0} míla/klst.'),
         narrow: PluralForms(other: '{0} míl./klst.', one: '{0} míla/klst.'),
       ),
@@ -10123,10 +8719,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       gallon: _s275,
       fluidOunceImperial: ByStyle(
-        long: PluralForms(
-          other: '{0} breskar vökvaúnsur',
-          one: '{0} bresk vökvaúnsa',
-        ),
+        long: PluralForms(other: '{0} breskar vökvaúnsur', one: '{0} bresk vökvaúnsa'),
         short: PluralForms(other: '{0} breskar fl oz', one: '{0} bresk fl oz'),
       ),
       gallonImperial: ByStyle(
@@ -10160,12 +8753,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
     ),
     unitLists: ByStyle(
       long: _l4,
-      narrow: ListPattern(
-        two: '{0} og {1}',
-        start: '{0} {1}',
-        middle: '{0} {1}',
-        end: '{0} og {1}',
-      ),
+      narrow: ListPattern(two: '{0} og {1}', start: '{0} {1}', middle: '{0} {1}', end: '{0} og {1}'),
     ),
     pluralRule: _plural18,
   ),
@@ -10294,20 +8882,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
         ),
       ),
       year: ByStyle(
-        long: RelativeUnit(
-          future: _f523,
-          past: _f524,
-          previous: '昨年',
-          current: '今年',
-          next: '来年',
-        ),
-        narrow: RelativeUnit(
-          future: _f525,
-          past: _f526,
-          previous: '昨年',
-          current: '今年',
-          next: '来年',
-        ),
+        long: RelativeUnit(future: _f523, past: _f524, previous: '昨年', current: '今年', next: '来年'),
+        narrow: RelativeUnit(future: _f525, past: _f526, previous: '昨年', current: '今年', next: '来年'),
       ),
     ),
     units: UnitData(
@@ -11120,9 +9696,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
         short: _f79,
       ),
       kilometerPerHour: ByStyle(
-        long: PluralForms(
-          other: '{0} គីឡូម៉ែត្រ\u{200B}ក្នុង\u{200B}មួយ\u{200B}ម៉ោង',
-        ),
+        long: PluralForms(other: '{0} គីឡូម៉ែត្រ\u{200B}ក្នុង\u{200B}មួយ\u{200B}ម៉ោង'),
         short: _f319,
       ),
       milePerHour: ByStyle(
@@ -11193,24 +9767,15 @@ const Map<String, CldrLocaleData> cldrLocales = {
     relative: RelativeTimeData(
       second: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: '{0} ಸೆಕೆಂಡ್\u{200C}ಗಳಲ್ಲಿ',
-            one: '{0} ಸೆಕೆಂಡ್\u{200C}ನಲ್ಲಿ',
-          ),
-          past: PluralForms(
-            other: '{0} ಸೆಕೆಂಡುಗಳ ಹಿಂದೆ',
-            one: '{0} ಸೆಕೆಂಡ್ ಹಿಂದೆ',
-          ),
+          future: PluralForms(other: '{0} ಸೆಕೆಂಡ್\u{200C}ಗಳಲ್ಲಿ', one: '{0} ಸೆಕೆಂಡ್\u{200C}ನಲ್ಲಿ'),
+          past: PluralForms(other: '{0} ಸೆಕೆಂಡುಗಳ ಹಿಂದೆ', one: '{0} ಸೆಕೆಂಡ್ ಹಿಂದೆ'),
           current: 'ಈಗ',
         ),
       ),
       minute: ByStyle(
         long: RelativeUnit(
           future: PluralForms(other: '{0} ನಿಮಿಷಗಳಲ್ಲಿ', one: '{0} ನಿಮಿಷದಲ್ಲಿ'),
-          past: PluralForms(
-            other: '{0} ನಿಮಿಷಗಳ ಹಿಂದೆ',
-            one: '{0} ನಿಮಿಷದ ಹಿಂದೆ',
-          ),
+          past: PluralForms(other: '{0} ನಿಮಿಷಗಳ ಹಿಂದೆ', one: '{0} ನಿಮಿಷದ ಹಿಂದೆ'),
           current: 'ಈ ನಿಮಿಷ',
         ),
       ),
@@ -11245,10 +9810,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
         long: _r27,
         short: RelativeUnit(
           future: _f561,
-          past: PluralForms(
-            other: '{0} ತಿಂಗಳುಗಳ ಹಿಂದೆ',
-            one: '{0} ತಿಂಗಳು ಹಿಂದೆ',
-          ),
+          past: PluralForms(other: '{0} ತಿಂಗಳುಗಳ ಹಿಂದೆ', one: '{0} ತಿಂಗಳು ಹಿಂದೆ'),
           previous: 'ಕಳೆದ ತಿಂಗಳು',
           current: 'ಈ ತಿಂಗಳು',
           next: 'ಮುಂದಿನ ತಿಂಗಳು',
@@ -11257,23 +9819,14 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       quarter: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: '{0} ತ್ರೈಮಾಸಿಕಗಳಲ್ಲಿ',
-            one: '{0} ತ್ರೈಮಾಸಿಕದಲ್ಲಿ',
-          ),
-          past: PluralForms(
-            other: '{0} ತ್ರೈಮಾಸಿಕಗಳ ಹಿಂದೆ',
-            one: '{0} ತ್ರೈಮಾಸಿಕದ ಹಿಂದೆ',
-          ),
+          future: PluralForms(other: '{0} ತ್ರೈಮಾಸಿಕಗಳಲ್ಲಿ', one: '{0} ತ್ರೈಮಾಸಿಕದಲ್ಲಿ'),
+          past: PluralForms(other: '{0} ತ್ರೈಮಾಸಿಕಗಳ ಹಿಂದೆ', one: '{0} ತ್ರೈಮಾಸಿಕದ ಹಿಂದೆ'),
           previous: 'ಹಿಂದಿನ ತ್ರೈಮಾಸಿಕ',
           current: 'ಈ ತ್ರೈಮಾಸಿಕ',
           next: 'ಮುಂದಿನ ತ್ರೈಮಾಸಿಕ',
         ),
         short: RelativeUnit(
-          future: PluralForms(
-            other: '{0} ತ್ರೈಮಾಸಿಕಗಳಲ್ಲಿ',
-            one: '{0} ತ್ರೈ.ಮಾ.ದಲ್ಲಿ',
-          ),
+          future: PluralForms(other: '{0} ತ್ರೈಮಾಸಿಕಗಳಲ್ಲಿ', one: '{0} ತ್ರೈ.ಮಾ.ದಲ್ಲಿ'),
           past: _f562,
           previous: 'ಕಳೆದ ತ್ರೈಮಾಸಿಕ',
           current: 'ಈ ತ್ರೈಮಾಸಿಕ',
@@ -11288,20 +9841,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
         ),
       ),
       year: ByStyle(
-        long: RelativeUnit(
-          future: _f563,
-          past: _f564,
-          previous: 'ಹಿಂದಿನ ವರ್ಷ',
-          current: 'ಈ ವರ್ಷ',
-          next: 'ಮುಂದಿನ ವರ್ಷ',
-        ),
-        short: RelativeUnit(
-          future: _f563,
-          past: _f564,
-          previous: 'ಕಳೆದ ವರ್ಷ',
-          current: 'ಈ ವರ್ಷ',
-          next: 'ಮುಂದಿನ ವರ್ಷ',
-        ),
+        long: RelativeUnit(future: _f563, past: _f564, previous: 'ಹಿಂದಿನ ವರ್ಷ', current: 'ಈ ವರ್ಷ', next: 'ಮುಂದಿನ ವರ್ಷ'),
+        short: RelativeUnit(future: _f563, past: _f564, previous: 'ಕಳೆದ ವರ್ಷ', current: 'ಈ ವರ್ಷ', next: 'ಮುಂದಿನ ವರ್ಷ'),
       ),
     ),
     units: UnitData(
@@ -11338,50 +9879,32 @@ const Map<String, CldrLocaleData> cldrLocales = {
         narrow: PluralForms(other: '{0}ವ'),
       ),
       byte: ByStyle(
-        long: PluralForms(
-          other: '{0} ಬೈಟ್\u{200C}ಗಳು',
-          one: '{0} ಬೈಟ್\u{200C}',
-        ),
+        long: PluralForms(other: '{0} ಬೈಟ್\u{200C}ಗಳು', one: '{0} ಬೈಟ್\u{200C}'),
         short: PluralForms(other: '{0} ಬೈ.', one: '{0} ಬೈಟ್'),
         narrow: PluralForms(other: '{0} ಬೈ.', one: '{0}ಬೈ'),
       ),
       kilobyte: ByStyle(
-        long: PluralForms(
-          other: '{0} ಕಿಲೋಬೈಟ್\u{200C}ಗಳು',
-          one: '{0} ಕಿಲೋಬೈಟ್\u{200C}',
-        ),
+        long: PluralForms(other: '{0} ಕಿಲೋಬೈಟ್\u{200C}ಗಳು', one: '{0} ಕಿಲೋಬೈಟ್\u{200C}'),
         short: PluralForms(other: '{0} ಕಿ.ಬೈ.'),
         narrow: PluralForms(other: '{0}ಕಿ.ಬೈ.'),
       ),
       megabyte: ByStyle(
-        long: PluralForms(
-          other: '{0} ಮೆಗಾಬೈಟ್\u{200C}ಗಳು',
-          one: '{0} ಮೆಗಾಬೈಟ್\u{200C}',
-        ),
+        long: PluralForms(other: '{0} ಮೆಗಾಬೈಟ್\u{200C}ಗಳು', one: '{0} ಮೆಗಾಬೈಟ್\u{200C}'),
         short: PluralForms(other: '{0} ಮೆ.ಬೈ.'),
         narrow: PluralForms(other: '{0}ಮೆ.ಬೈ.'),
       ),
       gigabyte: ByStyle(
-        long: PluralForms(
-          other: '{0} ಗಿಗಾಬೈಟ್\u{200C}ಗಳು',
-          one: '{0} ಗಿಗಾಬೈಟ್\u{200C}',
-        ),
+        long: PluralForms(other: '{0} ಗಿಗಾಬೈಟ್\u{200C}ಗಳು', one: '{0} ಗಿಗಾಬೈಟ್\u{200C}'),
         short: PluralForms(other: '{0} ಗಿ.ಬೈ.'),
         narrow: PluralForms(other: '{0}ಗಿ.ಬೈ.'),
       ),
       terabyte: ByStyle(
-        long: PluralForms(
-          other: '{0} ಟೆರಾಬೈಟ್\u{200C}ಗಳು',
-          one: '{0} ಟೆರಾಬೈಟ್\u{200C}',
-        ),
+        long: PluralForms(other: '{0} ಟೆರಾಬೈಟ್\u{200C}ಗಳು', one: '{0} ಟೆರಾಬೈಟ್\u{200C}'),
         short: PluralForms(other: '{0} ಟೆ.ಬೈ.'),
         narrow: PluralForms(other: '{0}ಟೆ.ಬೈ.'),
       ),
       petabyte: ByStyle(
-        long: PluralForms(
-          other: '{0} ಪೆಟಾಬೈಟ್\u{200C}ಗಳು',
-          one: '{0} ಪೆಟಾಬೈಟ್\u{200C}',
-        ),
+        long: PluralForms(other: '{0} ಪೆಟಾಬೈಟ್\u{200C}ಗಳು', one: '{0} ಪೆಟಾಬೈಟ್\u{200C}'),
         short: PluralForms(other: '{0} ಪೆಬೈ'),
         narrow: PluralForms(other: '{0}ಪೆಬೈ'),
       ),
@@ -11391,10 +9914,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
         narrow: PluralForms(other: '{0}ಮೀ'),
       ),
       kilometer: ByStyle(
-        long: PluralForms(
-          other: '{0} ಕಿಲೋಮೀಟರ್\u{200C}ಗಳು',
-          one: '{0} ಕಿಲೋಮೀಟರ್',
-        ),
+        long: PluralForms(other: '{0} ಕಿಲೋಮೀಟರ್\u{200C}ಗಳು', one: '{0} ಕಿಲೋಮೀಟರ್'),
         short: PluralForms(other: '{0} ಕಿಮೀ'),
         narrow: PluralForms(other: '{0}ಕಿಮೀ'),
       ),
@@ -11437,25 +9957,16 @@ const Map<String, CldrLocaleData> cldrLocales = {
         short: PluralForms(other: '{0}°ಫ್ಯಾ'),
       ),
       kilometerPerHour: ByStyle(
-        long: PluralForms(
-          other: '{0} ಕಿಲೋಮೀಟರ್\u{200C}ಗಳು ಪ್ರತಿ ಗಂಟೆಗೆ',
-          one: '{0} ಕಿಲೋಮೀಟರ್ ಪ್ರತಿ ಗಂಟೆಗೆ',
-        ),
+        long: PluralForms(other: '{0} ಕಿಲೋಮೀಟರ್\u{200C}ಗಳು ಪ್ರತಿ ಗಂಟೆಗೆ', one: '{0} ಕಿಲೋಮೀಟರ್ ಪ್ರತಿ ಗಂಟೆಗೆ'),
         short: PluralForms(other: '{0} ಕಿ.ಮೀ./ಗಂ'),
       ),
       milePerHour: ByStyle(
-        long: PluralForms(
-          other: '{0} ಗಂಟೆಗೆ ಮೈಲುಗಳು',
-          one: '{0} ಮೈಲು ಪ್ರತಿ ಗಂಟೆಗೆ',
-        ),
+        long: PluralForms(other: '{0} ಗಂಟೆಗೆ ಮೈಲುಗಳು', one: '{0} ಮೈಲು ಪ್ರತಿ ಗಂಟೆಗೆ'),
         short: PluralForms(other: '{0} ಮೈ/ಗಂ'),
         narrow: PluralForms(other: '{0}ಮೈ/ಗಂ'),
       ),
       milliliter: ByStyle(
-        long: PluralForms(
-          other: '{0} ಮಿಲಿಲೀಟರ್\u{200C}ಗಳು',
-          one: '{0} ಮಿಲಿಲೀಟರ್',
-        ),
+        long: PluralForms(other: '{0} ಮಿಲಿಲೀಟರ್\u{200C}ಗಳು', one: '{0} ಮಿಲಿಲೀಟರ್'),
         short: PluralForms(other: '{0} ಮಿ.ಲೀ'),
         narrow: PluralForms(other: '{0}ಮಿ.ಲೀ'),
       ),
@@ -11470,18 +9981,12 @@ const Map<String, CldrLocaleData> cldrLocales = {
         narrow: PluralForms(other: '{0}ಮೀ³'),
       ),
       fluidOunce: ByStyle(
-        long: PluralForms(
-          other: '{0} ಫ್ಲೂಯ್ಡ್ ಔನ್ಸ್\u{200C}ಗಳು',
-          one: '{0} ಫ್ಲೂಯ್ಡ್ ಔನ್ಸ್',
-        ),
+        long: PluralForms(other: '{0} ಫ್ಲೂಯ್ಡ್ ಔನ್ಸ್\u{200C}ಗಳು', one: '{0} ಫ್ಲೂಯ್ಡ್ ಔನ್ಸ್'),
         short: PluralForms(other: '{0} ಫ್ಲೂ.ಔ'),
         narrow: PluralForms(other: '{0}ಫ್ಲೂ.ಔ'),
       ),
       gallon: ByStyle(
-        long: PluralForms(
-          other: '{0} ಗ್ಯಾಲನ್\u{200C}ಗಳು',
-          one: '{0} ಗ್ಯಾಲನ್\u{200C}',
-        ),
+        long: PluralForms(other: '{0} ಗ್ಯಾಲನ್\u{200C}ಗಳು', one: '{0} ಗ್ಯಾಲನ್\u{200C}'),
         short: PluralForms(other: '{0} ಗ್ಯಾ'),
       ),
       fluidOunceImperial: ByStyle(
@@ -11498,10 +10003,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
         narrow: _f395,
       ),
       squareMeter: ByStyle(
-        long: PluralForms(
-          other: '{0} ಚದರ ಮೀಟರ್\u{200C}ಗಳು',
-          one: '{0} ಚದರ ಮೀಟರ್',
-        ),
+        long: PluralForms(other: '{0} ಚದರ ಮೀಟರ್\u{200C}ಗಳು', one: '{0} ಚದರ ಮೀಟರ್'),
         short: PluralForms(other: '{0} ಮೀ²'),
       ),
       hectare: ByStyle(
@@ -11509,10 +10011,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
         short: PluralForms(other: '{0} ಹೆ.'),
       ),
       squareKilometer: ByStyle(
-        long: PluralForms(
-          other: '{0} ಚದರ ಕಿಲೋಮೀಟರ್\u{200C}ಗಳು',
-          one: '{0} ಚದರ ಕಿಲೋಮೀಟರ್',
-        ),
+        long: PluralForms(other: '{0} ಚದರ ಕಿಲೋಮೀಟರ್\u{200C}ಗಳು', one: '{0} ಚದರ ಕಿಲೋಮೀಟರ್'),
         short: PluralForms(other: '{0} ಕಿಮೀ²'),
         narrow: PluralForms(other: '{0} ಚ.ಕಿಮೀ.'),
       ),
@@ -11970,10 +10469,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       gallon: _s313,
       fluidOunceImperial: ByStyle(
-        long: PluralForms(
-          other: '{0} имп. суюктук унциясы',
-          one: '{0} Имп. суюктук унциялары',
-        ),
+        long: PluralForms(other: '{0} имп. суюктук унциясы', one: '{0} Имп. суюктук унциялары'),
         short: _f47,
         narrow: _f84,
       ),
@@ -12014,13 +10510,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       minute: _s31,
       hour: _s32,
       day: ByStyle(
-        long: RelativeUnit(
-          future: _f135,
-          past: _f136,
-          previous: 'Lóbi elékí',
-          current: 'Lɛlɔ́',
-          next: 'Lóbi ekoyâ',
-        ),
+        long: RelativeUnit(future: _f135, past: _f136, previous: 'Lóbi elékí', current: 'Lɛlɔ́', next: 'Lóbi ekoyâ'),
       ),
       week: _s33,
       month: _s34,
@@ -12290,11 +10780,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
     relative: RelativeTimeData(
       second: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'po {0} sekundžių',
-            one: 'po {0} sekundės',
-            many: 'po {0} sekundės',
-          ),
+          future: PluralForms(other: 'po {0} sekundžių', one: 'po {0} sekundės', many: 'po {0} sekundės'),
           past: PluralForms(
             other: 'prieš {0} sekundžių',
             one: 'prieš {0} sekundę',
@@ -12316,11 +10802,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       minute: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'po {0} minučių',
-            one: 'po {0} minutės',
-            many: 'po {0} minutės',
-          ),
+          future: PluralForms(other: 'po {0} minučių', one: 'po {0} minutės', many: 'po {0} minutės'),
           past: PluralForms(
             other: 'prieš {0} minučių',
             one: 'prieš {0} minutę',
@@ -12337,11 +10819,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       hour: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'po {0} valandų',
-            one: 'po {0} valandos',
-            many: 'po {0} valandos',
-          ),
+          future: PluralForms(other: 'po {0} valandų', one: 'po {0} valandos', many: 'po {0} valandos'),
           past: PluralForms(
             other: 'prieš {0} valandų',
             one: 'prieš {0} valandą',
@@ -12358,11 +10836,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       day: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'po {0} dienų',
-            one: 'po {0} dienos',
-            many: 'po {0} dienos',
-          ),
+          future: PluralForms(other: 'po {0} dienų', one: 'po {0} dienos', many: 'po {0} dienos'),
           past: PluralForms(
             other: 'prieš {0} dienų',
             one: 'prieš {0} dieną',
@@ -12387,11 +10861,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       week: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'po {0} savaičių',
-            one: 'po {0} savaitės',
-            many: 'po {0} savaitės',
-          ),
+          future: PluralForms(other: 'po {0} savaičių', one: 'po {0} savaitės', many: 'po {0} savaitės'),
           past: PluralForms(
             other: 'prieš {0} savaičių',
             one: 'prieš {0} savaitę',
@@ -12412,11 +10882,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       month: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'po {0} mėnesių',
-            one: 'po {0} mėnesio',
-            many: 'po {0} mėnesio',
-          ),
+          future: PluralForms(other: 'po {0} mėnesių', one: 'po {0} mėnesio', many: 'po {0} mėnesio'),
           past: PluralForms(
             other: 'prieš {0} mėnesių',
             one: 'prieš {0} mėnesį',
@@ -12437,11 +10903,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       quarter: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'po {0} ketvirčių',
-            one: 'po {0} ketvirčio',
-            many: 'po {0} ketvirčio',
-          ),
+          future: PluralForms(other: 'po {0} ketvirčių', one: 'po {0} ketvirčio', many: 'po {0} ketvirčio'),
           past: PluralForms(
             other: 'prieš {0} ketvirčių',
             one: 'prieš {0} ketvirtį',
@@ -12463,11 +10925,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       year: ByStyle(
         long: RelativeUnit(
           future: PluralForms(other: 'po {0} metų'),
-          past: PluralForms(
-            other: 'prieš {0} metų',
-            one: 'prieš {0} metus',
-            few: 'prieš {0} metus',
-          ),
+          past: PluralForms(other: 'prieš {0} metų', one: 'prieš {0} metus', few: 'prieš {0} metus'),
           previous: 'praėjusiais metais',
           current: 'šiais metais',
           next: 'kitais metais',
@@ -12483,193 +10941,89 @@ const Map<String, CldrLocaleData> cldrLocales = {
     ),
     units: UnitData(
       second: ByStyle(
-        long: PluralForms(
-          other: '{0} sekundžių',
-          one: '{0} sekundė',
-          few: '{0} sekundės',
-          many: '{0} sekundės',
-        ),
+        long: PluralForms(other: '{0} sekundžių', one: '{0} sekundė', few: '{0} sekundės', many: '{0} sekundės'),
         short: _f204,
         narrow: _f141,
       ),
       minute: ByStyle(
-        long: PluralForms(
-          other: '{0} minučių',
-          one: '{0} minutė',
-          few: '{0} minutės',
-          many: '{0} minutės',
-        ),
+        long: PluralForms(other: '{0} minučių', one: '{0} minutė', few: '{0} minutės', many: '{0} minutės'),
         short: _f0,
       ),
       hour: ByStyle(
-        long: PluralForms(
-          other: '{0} valandų',
-          one: '{0} valanda',
-          few: '{0} valandos',
-          many: '{0} valandos',
-        ),
+        long: PluralForms(other: '{0} valandų', one: '{0} valanda', few: '{0} valandos', many: '{0} valandos'),
         short: PluralForms(other: '{0} val.'),
         narrow: _f143,
       ),
       day: ByStyle(
-        long: PluralForms(
-          other: '{0} dienų',
-          one: '{0} diena',
-          few: '{0} dienos',
-          many: '{0} dienos',
-        ),
+        long: PluralForms(other: '{0} dienų', one: '{0} diena', few: '{0} dienos', many: '{0} dienos'),
         short: _f3,
       ),
       week: ByStyle(
-        long: PluralForms(
-          other: '{0} savaičių',
-          one: '{0} savaitė',
-          few: '{0} savaitės',
-          many: '{0} savaitės',
-        ),
+        long: PluralForms(other: '{0} savaičių', one: '{0} savaitė', few: '{0} savaitės', many: '{0} savaitės'),
         short: PluralForms(other: '{0} sav.'),
       ),
       month: ByStyle(
-        long: PluralForms(
-          other: '{0} mėnesių',
-          one: '{0} mėnuo',
-          few: '{0} mėnesiai',
-          many: '{0} mėnesio',
-        ),
+        long: PluralForms(other: '{0} mėnesių', one: '{0} mėnuo', few: '{0} mėnesiai', many: '{0} mėnesio'),
         short: PluralForms(other: '{0} mėn.'),
       ),
       year: ByStyle(
-        long: PluralForms(
-          other: '{0} metų',
-          one: '{0} metai',
-          few: '{0} metai',
-        ),
+        long: PluralForms(other: '{0} metų', one: '{0} metai', few: '{0} metai'),
         short: _f162,
       ),
       byte: ByStyle(
-        long: PluralForms(
-          other: '{0} baitų',
-          one: '{0} baitas',
-          few: '{0} baitai',
-          many: '{0} baito',
-        ),
+        long: PluralForms(other: '{0} baitų', one: '{0} baitas', few: '{0} baitai', many: '{0} baito'),
         short: _f6,
       ),
       kilobyte: ByStyle(
-        long: PluralForms(
-          other: '{0} kilobaitų',
-          one: '{0} kilobaitas',
-          few: '{0} kilobaitai',
-          many: '{0} kilobaito',
-        ),
+        long: PluralForms(other: '{0} kilobaitų', one: '{0} kilobaitas', few: '{0} kilobaitai', many: '{0} kilobaito'),
         short: _f7,
       ),
       megabyte: ByStyle(
-        long: PluralForms(
-          other: '{0} megabaitų',
-          one: '{0} megabaitas',
-          few: '{0} megabaitai',
-          many: '{0} megabaito',
-        ),
+        long: PluralForms(other: '{0} megabaitų', one: '{0} megabaitas', few: '{0} megabaitai', many: '{0} megabaito'),
         short: _f9,
       ),
       gigabyte: ByStyle(
-        long: PluralForms(
-          other: '{0} gigabaitų',
-          one: '{0} gigabaitas',
-          few: '{0} gigabaitai',
-          many: '{0} gigabaito',
-        ),
+        long: PluralForms(other: '{0} gigabaitų', one: '{0} gigabaitas', few: '{0} gigabaitai', many: '{0} gigabaito'),
         short: _f11,
       ),
       terabyte: ByStyle(
-        long: PluralForms(
-          other: '{0} terabaitų',
-          one: '{0} terabaitas',
-          few: '{0} terabaitai',
-          many: '{0} terabaito',
-        ),
+        long: PluralForms(other: '{0} terabaitų', one: '{0} terabaitas', few: '{0} terabaitai', many: '{0} terabaito'),
         short: _f13,
       ),
       petabyte: ByStyle(
-        long: PluralForms(
-          other: '{0} pentabaitų',
-          one: '{0} pentabaitas',
-          few: '{0} PB',
-          many: '{0} PB',
-        ),
+        long: PluralForms(other: '{0} pentabaitų', one: '{0} pentabaitas', few: '{0} PB', many: '{0} PB'),
         short: _f15,
       ),
       meter: ByStyle(
-        long: PluralForms(
-          other: '{0} metrų',
-          one: '{0} metras',
-          few: '{0} metrai',
-          many: '{0} metro',
-        ),
+        long: PluralForms(other: '{0} metrų', one: '{0} metras', few: '{0} metrai', many: '{0} metro'),
         short: _f18,
       ),
       kilometer: ByStyle(
-        long: PluralForms(
-          other: '{0} kilometrų',
-          one: '{0} kilometras',
-          few: '{0} kilometrai',
-          many: '{0} kilometro',
-        ),
+        long: PluralForms(other: '{0} kilometrų', one: '{0} kilometras', few: '{0} kilometrai', many: '{0} kilometro'),
         short: _f20,
       ),
       foot: ByStyle(
-        long: PluralForms(
-          other: '{0} pėdų',
-          one: '{0} pėda',
-          few: '{0} pėdos',
-          many: '{0} pėdos',
-        ),
+        long: PluralForms(other: '{0} pėdų', one: '{0} pėda', few: '{0} pėdos', many: '{0} pėdos'),
         short: _f72,
       ),
       mile: ByStyle(
-        long: PluralForms(
-          other: '{0} mylių',
-          one: '{0} mylia',
-          few: '{0} mylios',
-          many: '{0} mylios',
-        ),
+        long: PluralForms(other: '{0} mylių', one: '{0} mylia', few: '{0} mylios', many: '{0} mylios'),
         short: _f122,
       ),
       gram: ByStyle(
-        long: PluralForms(
-          other: '{0} gramų',
-          one: '{0} gramas',
-          few: '{0} gramai',
-          many: '{0} gramo',
-        ),
+        long: PluralForms(other: '{0} gramų', one: '{0} gramas', few: '{0} gramai', many: '{0} gramo'),
         short: _f23,
       ),
       kilogram: ByStyle(
-        long: PluralForms(
-          other: '{0} kilogramų',
-          one: '{0} kilogramas',
-          few: '{0} kilogramai',
-          many: '{0} kilogramo',
-        ),
+        long: PluralForms(other: '{0} kilogramų', one: '{0} kilogramas', few: '{0} kilogramai', many: '{0} kilogramo'),
         short: _f25,
       ),
       ounce: ByStyle(
-        long: PluralForms(
-          other: '{0} uncijų',
-          one: '{0} uncija',
-          few: '{0} uncijos',
-          many: '{0} uncijos',
-        ),
+        long: PluralForms(other: '{0} uncijų', one: '{0} uncija', few: '{0} uncijos', many: '{0} uncijos'),
         short: _f75,
       ),
       pound: ByStyle(
-        long: PluralForms(
-          other: '{0} svarų',
-          one: '{0} svaras',
-          few: '{0} svarai',
-          many: '{0} svaro',
-        ),
+        long: PluralForms(other: '{0} svarų', one: '{0} svaras', few: '{0} svarai', many: '{0} svaro'),
         short: _f77,
       ),
       celsius: ByStyle(
@@ -12711,21 +11065,11 @@ const Map<String, CldrLocaleData> cldrLocales = {
         short: _f148,
       ),
       milliliter: ByStyle(
-        long: PluralForms(
-          other: '{0} mililitrų',
-          one: '{0} mililitras',
-          few: '{0} mililitrai',
-          many: '{0} mililitro',
-        ),
+        long: PluralForms(other: '{0} mililitrų', one: '{0} mililitras', few: '{0} mililitrai', many: '{0} mililitro'),
         short: _f34,
       ),
       liter: ByStyle(
-        long: PluralForms(
-          other: '{0} litrų',
-          one: '{0} litras',
-          few: '{0} litrai',
-          many: '{0} litro',
-        ),
+        long: PluralForms(other: '{0} litrų', one: '{0} litras', few: '{0} litrai', many: '{0} litro'),
         short: _f36,
       ),
       cubicMeter: ByStyle(
@@ -12748,12 +11092,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
         narrow: _f46,
       ),
       gallon: ByStyle(
-        long: PluralForms(
-          other: '{0} galonų',
-          one: '{0} galonas',
-          few: '{0} galonai',
-          many: '{0} galono',
-        ),
+        long: PluralForms(other: '{0} galonų', one: '{0} galonas', few: '{0} galonai', many: '{0} galono'),
         short: _f154,
       ),
       fluidOunceImperial: ByStyle(
@@ -12790,12 +11129,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
         narrow: _f38,
       ),
       hectare: ByStyle(
-        long: PluralForms(
-          other: '{0} hektarų',
-          one: '{0} hektaras',
-          few: '{0} hektarai',
-          many: '{0} hektaro',
-        ),
+        long: PluralForms(other: '{0} hektarų', one: '{0} hektaras', few: '{0} hektarai', many: '{0} hektaro'),
         short: _f39,
       ),
       squareKilometer: ByStyle(
@@ -12815,21 +11149,11 @@ const Map<String, CldrLocaleData> cldrLocales = {
           few: '{0} kvadratinės pėdos',
           many: '{0} kvadratinės pėdos',
         ),
-        short: PluralForms(
-          other: '{0} kv. pėdų',
-          one: '{0} kv. pėda',
-          few: '{0} kv. pėdos',
-          many: '{0} kv. pėdos',
-        ),
+        short: PluralForms(other: '{0} kv. pėdų', one: '{0} kv. pėda', few: '{0} kv. pėdos', many: '{0} kv. pėdos'),
         narrow: _f89,
       ),
       acre: ByStyle(
-        long: PluralForms(
-          other: '{0} akrų',
-          one: '{0} akras',
-          few: '{0} akrai',
-          many: '{0} akro',
-        ),
+        long: PluralForms(other: '{0} akrų', one: '{0} akras', few: '{0} akrai', many: '{0} akro'),
         short: PluralForms(other: '{0} akr.'),
         narrow: _f91,
       ),
@@ -12845,12 +11169,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
     ),
     unitLists: ByStyle(
-      long: ListPattern(
-        two: '{0} ir {1}',
-        start: '{0} {1}',
-        middle: '{0} {1}',
-        end: '{0} ir {1}',
-      ),
+      long: ListPattern(two: '{0} ir {1}', start: '{0} {1}', middle: '{0} {1}', end: '{0} ir {1}'),
       short: _l1,
     ),
     pluralRule: _plural20,
@@ -12862,14 +11181,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
     relative: RelativeTimeData(
       second: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'pēc {0} sekundēm',
-            one: 'pēc {0} sekundes',
-          ),
-          past: PluralForms(
-            other: 'pirms {0} sekundēm',
-            one: 'pirms {0} sekundes',
-          ),
+          future: PluralForms(other: 'pēc {0} sekundēm', one: 'pēc {0} sekundes'),
+          past: PluralForms(other: 'pirms {0} sekundēm', one: 'pirms {0} sekundes'),
           current: 'tagad',
         ),
         short: RelativeUnit(
@@ -12886,10 +11199,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       minute: ByStyle(
         long: RelativeUnit(
           future: PluralForms(other: 'pēc {0} minūtēm', one: 'pēc {0} minūtes'),
-          past: PluralForms(
-            other: 'pirms {0} minūtēm',
-            one: 'pirms {0} minūtes',
-          ),
+          past: PluralForms(other: 'pirms {0} minūtēm', one: 'pirms {0} minūtes'),
           current: 'šajā minūtē',
         ),
         short: RelativeUnit(
@@ -12906,10 +11216,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       hour: ByStyle(
         long: RelativeUnit(
           future: PluralForms(other: 'pēc {0} stundām', one: 'pēc {0} stundas'),
-          past: PluralForms(
-            other: 'pirms {0} stundām',
-            one: 'pirms {0} stundas',
-          ),
+          past: PluralForms(other: 'pirms {0} stundām', one: 'pirms {0} stundas'),
           current: 'šajā stundā',
         ),
         short: RelativeUnit(
@@ -12946,10 +11253,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       week: ByStyle(
         long: RelativeUnit(
           future: PluralForms(other: 'pēc {0} nedēļām', one: 'pēc {0} nedēļas'),
-          past: PluralForms(
-            other: 'pirms {0} nedēļām',
-            one: 'pirms {0} nedēļas',
-          ),
+          past: PluralForms(other: 'pirms {0} nedēļām', one: 'pirms {0} nedēļas'),
           previous: 'pagājušajā nedēļā',
           current: 'šajā nedēļā',
           next: 'nākamajā nedēļā',
@@ -12965,10 +11269,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       month: ByStyle(
         long: RelativeUnit(
           future: PluralForms(other: 'pēc {0} mēnešiem', one: 'pēc {0} mēneša'),
-          past: PluralForms(
-            other: 'pirms {0} mēnešiem',
-            one: 'pirms {0} mēneša',
-          ),
+          past: PluralForms(other: 'pirms {0} mēnešiem', one: 'pirms {0} mēneša'),
           previous: 'pagājušajā mēnesī',
           current: 'šajā mēnesī',
           next: 'nākamajā mēnesī',
@@ -12983,14 +11284,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       quarter: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'pēc {0}\u{A0}ceturkšņiem',
-            one: 'pēc {0}\u{A0}ceturkšņa',
-          ),
-          past: PluralForms(
-            other: 'pirms {0}\u{A0}ceturkšņiem',
-            one: 'pirms {0}\u{A0}ceturkšņa',
-          ),
+          future: PluralForms(other: 'pēc {0}\u{A0}ceturkšņiem', one: 'pēc {0}\u{A0}ceturkšņa'),
+          past: PluralForms(other: 'pirms {0}\u{A0}ceturkšņiem', one: 'pirms {0}\u{A0}ceturkšņa'),
           previous: 'pēdējais ceturksnis',
           current: 'šis ceturksnis',
           next: 'nākamais ceturksnis',
@@ -13022,54 +11317,30 @@ const Map<String, CldrLocaleData> cldrLocales = {
     ),
     units: UnitData(
       second: ByStyle(
-        long: PluralForms(
-          other: '{0} sekundes',
-          zero: '{0} sekunžu',
-          one: '{0} sekunde',
-        ),
+        long: PluralForms(other: '{0} sekundes', zero: '{0} sekunžu', one: '{0} sekunde'),
         short: _f204,
         narrow: _f141,
       ),
       minute: ByStyle(
-        long: PluralForms(
-          other: '{0} minūtes',
-          zero: '{0} minūšu',
-          one: '{0} minūte',
-        ),
+        long: PluralForms(other: '{0} minūtes', zero: '{0} minūšu', one: '{0} minūte'),
         short: _f142,
       ),
       hour: ByStyle(
-        long: PluralForms(
-          other: '{0} stundas',
-          zero: '{0} stundu',
-          one: '{0} stunda',
-        ),
+        long: PluralForms(other: '{0} stundas', zero: '{0} stundu', one: '{0} stunda'),
         short: PluralForms(other: '{0} st.'),
         narrow: _f143,
       ),
       day: ByStyle(
-        long: PluralForms(
-          other: '{0} dienas',
-          zero: '{0} dienu',
-          one: '{0} diena',
-        ),
+        long: PluralForms(other: '{0} dienas', zero: '{0} dienu', one: '{0} diena'),
         short: _f3,
       ),
       week: ByStyle(
-        long: PluralForms(
-          other: '{0} nedēļas',
-          zero: '{0} nedēļu',
-          one: '{0} nedēļa',
-        ),
+        long: PluralForms(other: '{0} nedēļas', zero: '{0} nedēļu', one: '{0} nedēļa'),
         short: _f574,
         narrow: PluralForms(other: '{0} n.'),
       ),
       month: ByStyle(
-        long: PluralForms(
-          other: '{0} mēneši',
-          zero: '{0} mēnešu',
-          one: '{0} mēnesis',
-        ),
+        long: PluralForms(other: '{0} mēneši', zero: '{0} mēnešu', one: '{0} mēnesis'),
         short: PluralForms(other: '{0} mēn.'),
         narrow: _f162,
       ),
@@ -13078,19 +11349,11 @@ const Map<String, CldrLocaleData> cldrLocales = {
         short: _f480,
       ),
       byte: ByStyle(
-        long: PluralForms(
-          other: '{0} baiti',
-          zero: '{0} baitu',
-          one: '{0} baits',
-        ),
+        long: PluralForms(other: '{0} baiti', zero: '{0} baitu', one: '{0} baits'),
         short: _f6,
       ),
       kilobyte: ByStyle(
-        long: PluralForms(
-          other: '{0} kilobaiti',
-          zero: '{0} kilobaitu',
-          one: '{0} kilobaits',
-        ),
+        long: PluralForms(other: '{0} kilobaiti', zero: '{0} kilobaitu', one: '{0} kilobaits'),
         short: _f7,
       ),
       megabyte: ByStyle(
@@ -13098,174 +11361,90 @@ const Map<String, CldrLocaleData> cldrLocales = {
         short: _f9,
       ),
       gigabyte: ByStyle(
-        long: PluralForms(
-          other: '{0} gigabaiti',
-          zero: '{0} gigabaitu',
-          one: '{0} gigabaits',
-        ),
+        long: PluralForms(other: '{0} gigabaiti', zero: '{0} gigabaitu', one: '{0} gigabaits'),
         short: _f11,
       ),
       terabyte: ByStyle(
-        long: PluralForms(
-          other: '{0} terabaiti',
-          zero: '{0} terabaitu',
-          one: '{0} terabaits',
-        ),
+        long: PluralForms(other: '{0} terabaiti', zero: '{0} terabaitu', one: '{0} terabaits'),
         short: _f13,
       ),
       petabyte: ByStyle(
-        long: PluralForms(
-          other: '{0} petabaiti',
-          zero: '{0} petabaitu',
-          one: '{0} petabaits',
-        ),
+        long: PluralForms(other: '{0} petabaiti', zero: '{0} petabaitu', one: '{0} petabaits'),
         short: _f15,
       ),
       meter: ByStyle(
-        long: PluralForms(
-          other: '{0} metri',
-          zero: '{0} metru',
-          one: '{0} metrs',
-        ),
+        long: PluralForms(other: '{0} metri', zero: '{0} metru', one: '{0} metrs'),
         short: _f18,
       ),
       kilometer: ByStyle(
-        long: PluralForms(
-          other: '{0} kilometri',
-          zero: '{0} kilometru',
-          one: '{0} kilometrs',
-        ),
+        long: PluralForms(other: '{0} kilometri', zero: '{0} kilometru', one: '{0} kilometrs'),
         short: _f20,
       ),
       foot: ByStyle(
-        long: PluralForms(
-          other: '{0} pēdas',
-          zero: '{0} pēdu',
-          one: '{0} pēda',
-        ),
+        long: PluralForms(other: '{0} pēdas', zero: '{0} pēdu', one: '{0} pēda'),
         short: _f72,
         narrow: _f355,
       ),
       mile: ByStyle(
-        long: PluralForms(
-          other: '{0} jūdzes',
-          zero: '{0} jūdžu',
-          one: '{0} jūdze',
-        ),
+        long: PluralForms(other: '{0} jūdzes', zero: '{0} jūdžu', one: '{0} jūdze'),
         short: PluralForms(other: '{0} jūdzes', one: '{0} jūdze'),
         narrow: _f171,
       ),
       gram: ByStyle(
-        long: PluralForms(
-          other: '{0} grami',
-          zero: '{0} gramu',
-          one: '{0} grams',
-        ),
+        long: PluralForms(other: '{0} grami', zero: '{0} gramu', one: '{0} grams'),
         short: _f23,
       ),
       kilogram: ByStyle(
-        long: PluralForms(
-          other: '{0} kilogrami',
-          zero: '{0} kilogramu',
-          one: '{0} kilograms',
-        ),
+        long: PluralForms(other: '{0} kilogrami', zero: '{0} kilogramu', one: '{0} kilograms'),
         short: _f25,
       ),
       ounce: ByStyle(
-        long: PluralForms(
-          other: '{0} unces',
-          zero: '{0} unču',
-          one: '{0} unce',
-        ),
-        short: PluralForms(
-          other: '{0} unces',
-          zero: '{0}\u{A0}unču',
-          one: '{0} unce',
-        ),
+        long: PluralForms(other: '{0} unces', zero: '{0} unču', one: '{0} unce'),
+        short: PluralForms(other: '{0} unces', zero: '{0}\u{A0}unču', one: '{0} unce'),
         narrow: _f174,
       ),
       pound: ByStyle(
-        long: PluralForms(
-          other: '{0} mārciņas',
-          zero: '{0} mārciņu',
-          one: '{0} mārciņa',
-        ),
+        long: PluralForms(other: '{0} mārciņas', zero: '{0} mārciņu', one: '{0} mārciņa'),
         short: _f77,
         narrow: _f175,
       ),
       celsius: ByStyle(
-        long: PluralForms(
-          other: '{0} Celsija grādi',
-          zero: '{0} Celsija grādu',
-          one: '{0} Celsija grāds',
-        ),
+        long: PluralForms(other: '{0} Celsija grādi', zero: '{0} Celsija grādu', one: '{0} Celsija grāds'),
         short: _f27,
       ),
       fahrenheit: ByStyle(
-        long: PluralForms(
-          other: '{0} Fārenheita grādi',
-          zero: '{0} Fārenheita grādu',
-          one: '{0} Fārenheita grāds',
-        ),
+        long: PluralForms(other: '{0} Fārenheita grādi', zero: '{0} Fārenheita grādu', one: '{0} Fārenheita grāds'),
         short: _f28,
         narrow: _f79,
       ),
       kilometerPerHour: ByStyle(
-        long: PluralForms(
-          other: '{0} kilometri stundā',
-          zero: '{0} kilometru stundā',
-          one: '{0} kilometrs stundā',
-        ),
+        long: PluralForms(other: '{0} kilometri stundā', zero: '{0} kilometru stundā', one: '{0} kilometrs stundā'),
         short: PluralForms(other: '{0} km/st.'),
         narrow: _f31,
       ),
       milePerHour: ByStyle(
-        long: PluralForms(
-          other: '{0} jūdzes stundā',
-          zero: '{0} jūdžu stundā',
-          one: '{0} jūdze stundā',
-        ),
+        long: PluralForms(other: '{0} jūdzes stundā', zero: '{0} jūdžu stundā', one: '{0} jūdze stundā'),
         short: _f148,
         narrow: _f177,
       ),
       milliliter: ByStyle(
-        long: PluralForms(
-          other: '{0} mililitri',
-          zero: '{0} mililitru',
-          one: '{0} mililitrs',
-        ),
+        long: PluralForms(other: '{0} mililitri', zero: '{0} mililitru', one: '{0} mililitrs'),
         short: _f34,
       ),
       liter: ByStyle(
-        long: PluralForms(
-          other: '{0} litri',
-          zero: '{0} litru',
-          one: '{0} litrs',
-        ),
+        long: PluralForms(other: '{0} litri', zero: '{0} litru', one: '{0} litrs'),
         short: _f36,
       ),
       cubicMeter: ByStyle(
-        long: PluralForms(
-          other: '{0} kubikmetri',
-          zero: '{0} kubikmetru',
-          one: '{0} kubikmetrs',
-        ),
+        long: PluralForms(other: '{0} kubikmetri', zero: '{0} kubikmetru', one: '{0} kubikmetrs'),
         short: _f37,
       ),
       fluidOunce: ByStyle(
-        long: PluralForms(
-          other: '{0} šķidruma unces',
-          zero: '{0} šķidruma unču',
-          one: '{0} šķidruma unce',
-        ),
+        long: PluralForms(other: '{0} šķidruma unces', zero: '{0} šķidruma unču', one: '{0} šķidruma unce'),
         short: _f46,
       ),
       gallon: ByStyle(
-        long: PluralForms(
-          other: '{0} galoni',
-          zero: '{0} galonu',
-          one: '{0} galons',
-        ),
+        long: PluralForms(other: '{0} galoni', zero: '{0} galonu', one: '{0} galons'),
         short: _f154,
       ),
       fluidOunceImperial: ByStyle(
@@ -13281,45 +11460,25 @@ const Map<String, CldrLocaleData> cldrLocales = {
         ),
       ),
       gallonImperial: ByStyle(
-        long: PluralForms(
-          other: '{0} britu galoni',
-          zero: '{0} britu galonu',
-          one: '{0} britu galons',
-        ),
+        long: PluralForms(other: '{0} britu galoni', zero: '{0} britu galonu', one: '{0} britu galons'),
       ),
       squareMeter: ByStyle(
-        long: PluralForms(
-          other: '{0} kvadrātmetri',
-          zero: '{0} kvadrātmetru',
-          one: '{0} kvadrātmetrs',
-        ),
+        long: PluralForms(other: '{0} kvadrātmetri', zero: '{0} kvadrātmetru', one: '{0} kvadrātmetrs'),
         short: _f38,
         narrow: _f185,
       ),
       hectare: ByStyle(
-        long: PluralForms(
-          other: '{0} hektāri',
-          zero: '{0} hektāru',
-          one: '{0} hektārs',
-        ),
+        long: PluralForms(other: '{0} hektāri', zero: '{0} hektāru', one: '{0} hektārs'),
         short: _f39,
         narrow: _f186,
       ),
       squareKilometer: ByStyle(
-        long: PluralForms(
-          other: '{0} kvadrātkilometri',
-          zero: '{0} kvadrātkilometru',
-          one: '{0} kvadrātkilometrs',
-        ),
+        long: PluralForms(other: '{0} kvadrātkilometri', zero: '{0} kvadrātkilometru', one: '{0} kvadrātkilometrs'),
         short: _f40,
         narrow: _f187,
       ),
       squareFoot: ByStyle(
-        long: PluralForms(
-          other: '{0} kvadrātpēdas',
-          zero: '{0} kvadrātpēdu',
-          one: '{0} kvadrātpēda',
-        ),
+        long: PluralForms(other: '{0} kvadrātpēdas', zero: '{0} kvadrātpēdu', one: '{0} kvadrātpēda'),
         short: _f89,
         narrow: _f188,
       ),
@@ -13329,22 +11488,13 @@ const Map<String, CldrLocaleData> cldrLocales = {
         narrow: _f43,
       ),
       squareMile: ByStyle(
-        long: PluralForms(
-          other: '{0} kvadrātjūdzes',
-          zero: '{0} kvadrātjūdžu',
-          one: '{0} kvadrātjūdze',
-        ),
+        long: PluralForms(other: '{0} kvadrātjūdzes', zero: '{0} kvadrātjūdžu', one: '{0} kvadrātjūdze'),
         short: _f128,
         narrow: _f189,
       ),
     ),
     unitLists: ByStyle(
-      long: ListPattern(
-        two: '{0} un {1}',
-        start: '{0}, {1}',
-        middle: '{0}, {1}',
-        end: '{0} un {1}',
-      ),
+      long: ListPattern(two: '{0} un {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0} un {1}'),
       narrow: _l1,
     ),
     pluralRule: _plural21,
@@ -13358,13 +11508,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       minute: _s31,
       hour: _s32,
       day: ByStyle(
-        long: RelativeUnit(
-          future: _f135,
-          past: _f136,
-          previous: 'Omaly',
-          current: 'Anio',
-          next: 'Rahampitso',
-        ),
+        long: RelativeUnit(future: _f135, past: _f136, previous: 'Omaly', current: 'Anio', next: 'Rahampitso'),
       ),
       week: _s33,
       month: _s34,
@@ -13442,14 +11586,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       quarter: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'за {0} тримесечја',
-            one: 'за {0} тримесечје',
-          ),
-          past: PluralForms(
-            other: 'пред {0} тримесечја',
-            one: 'пред {0} тримесечје',
-          ),
+          future: PluralForms(other: 'за {0} тримесечја', one: 'за {0} тримесечје'),
+          past: PluralForms(other: 'пред {0} тримесечја', one: 'пред {0} тримесечје'),
           previous: 'последното тримесечје',
           current: 'ова тримесечје',
           next: 'следното тримесечје',
@@ -13563,24 +11701,15 @@ const Map<String, CldrLocaleData> cldrLocales = {
         short: _f77,
       ),
       celsius: ByStyle(
-        long: PluralForms(
-          other: '{0} целзиусови степени',
-          one: '{0} целзиусов степен',
-        ),
+        long: PluralForms(other: '{0} целзиусови степени', one: '{0} целзиусов степен'),
         short: _f27,
       ),
       fahrenheit: ByStyle(
-        long: PluralForms(
-          other: '{0} фаренхајтови степени',
-          one: '{0} фаренхајтов степен',
-        ),
+        long: PluralForms(other: '{0} фаренхајтови степени', one: '{0} фаренхајтов степен'),
         short: _f28,
       ),
       kilometerPerHour: ByStyle(
-        long: PluralForms(
-          other: '{0} километри на час',
-          one: '{0} километар на час',
-        ),
+        long: PluralForms(other: '{0} километри на час', one: '{0} километар на час'),
         short: _f31,
       ),
       milePerHour: ByStyle(
@@ -13608,10 +11737,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
         short: _f154,
       ),
       fluidOunceImperial: ByStyle(
-        long: PluralForms(
-          other: '{0} имп. течни унци',
-          one: '{0} имп. течна унца',
-        ),
+        long: PluralForms(other: '{0} имп. течни унци', one: '{0} имп. течна унца'),
         short: _f47,
         narrow: _f248,
       ),
@@ -13621,10 +11747,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
         narrow: _f249,
       ),
       squareMeter: ByStyle(
-        long: PluralForms(
-          other: '{0} квадратни метри',
-          one: '{0} квадратен метар',
-        ),
+        long: PluralForms(other: '{0} квадратни метри', one: '{0} квадратен метар'),
         short: _f38,
       ),
       hectare: ByStyle(
@@ -13632,17 +11755,11 @@ const Map<String, CldrLocaleData> cldrLocales = {
         short: _f39,
       ),
       squareKilometer: ByStyle(
-        long: PluralForms(
-          other: '{0} квадратни километри',
-          one: '{0} квадратен километар',
-        ),
+        long: PluralForms(other: '{0} квадратни километри', one: '{0} квадратен километар'),
         short: _f40,
       ),
       squareFoot: ByStyle(
-        long: PluralForms(
-          other: '{0} квадратни стапки',
-          one: '{0} квадратна стапка',
-        ),
+        long: PluralForms(other: '{0} квадратни стапки', one: '{0} квадратна стапка'),
         short: _f244,
         narrow: _f89,
       ),
@@ -13651,10 +11768,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
         short: _f149,
       ),
       squareMile: ByStyle(
-        long: PluralForms(
-          other: '{0} квадратни милји',
-          one: '{0} квадратна милја',
-        ),
+        long: PluralForms(other: '{0} квадратни милји', one: '{0} квадратна милја'),
         short: _f309,
         narrow: _f128,
       ),
@@ -13911,12 +12025,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
     ),
     unitLists: ByStyle(
       long: _l0,
-      narrow: ListPattern(
-        two: '{0}, {1}',
-        start: '{0} {1}',
-        middle: '{0} {1}',
-        end: '{0} {1}',
-      ),
+      narrow: ListPattern(two: '{0}, {1}', start: '{0} {1}', middle: '{0} {1}', end: '{0} {1}'),
     ),
     pluralRule: _plural0,
   ),
@@ -14114,14 +12223,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
     relative: RelativeTimeData(
       second: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: '{0} सेकंदांमध्ये',
-            one: '{0} सेकंदामध्ये',
-          ),
-          past: PluralForms(
-            other: '{0} सेकंदांपूर्वी',
-            one: '{0} सेकंदापूर्वी',
-          ),
+          future: PluralForms(other: '{0} सेकंदांमध्ये', one: '{0} सेकंदामध्ये'),
+          past: PluralForms(other: '{0} सेकंदांपूर्वी', one: '{0} सेकंदापूर्वी'),
           current: 'आत्ता',
         ),
         short: RelativeUnit(
@@ -14130,24 +12233,15 @@ const Map<String, CldrLocaleData> cldrLocales = {
           current: 'आत्ता',
         ),
         narrow: RelativeUnit(
-          future: PluralForms(
-            other: 'येत्या {0} से. मध्ये',
-            one: '{0} से. मध्ये',
-          ),
+          future: PluralForms(other: 'येत्या {0} से. मध्ये', one: '{0} से. मध्ये'),
           past: _f584,
           current: 'आत्ता',
         ),
       ),
       minute: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: '{0} मिनिटांमध्ये',
-            one: '{0} मिनिटामध्ये',
-          ),
-          past: PluralForms(
-            other: '{0} मिनिटांपूर्वी',
-            one: '{0} मिनिटापूर्वी',
-          ),
+          future: PluralForms(other: '{0} मिनिटांमध्ये', one: '{0} मिनिटामध्ये'),
+          past: PluralForms(other: '{0} मिनिटांपूर्वी', one: '{0} मिनिटापूर्वी'),
           current: 'या मिनिटात',
         ),
         short: RelativeUnit(
@@ -14163,30 +12257,21 @@ const Map<String, CldrLocaleData> cldrLocales = {
           current: 'तासात',
         ),
         narrow: RelativeUnit(
-          future: PluralForms(
-            other: 'येत्या {0} तासांमध्ये',
-            one: 'येत्या {0} तासामध्ये',
-          ),
+          future: PluralForms(other: 'येत्या {0} तासांमध्ये', one: 'येत्या {0} तासामध्ये'),
           past: _f585,
           current: 'तासात',
         ),
       ),
       day: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'येत्या {0} दिवसांमध्ये',
-            one: 'येत्या {0} दिवसामध्ये',
-          ),
+          future: PluralForms(other: 'येत्या {0} दिवसांमध्ये', one: 'येत्या {0} दिवसामध्ये'),
           past: _f586,
           previous: 'काल',
           current: 'आज',
           next: 'उद्या',
         ),
         short: RelativeUnit(
-          future: PluralForms(
-            other: 'येत्या {0} दिवसांमध्ये',
-            one: '{0} दिवसामध्ये',
-          ),
+          future: PluralForms(other: 'येत्या {0} दिवसांमध्ये', one: '{0} दिवसामध्ये'),
           past: _f586,
           previous: 'काल',
           current: 'आज',
@@ -14202,20 +12287,14 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       week: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: '{0} आठवड्यांमध्ये',
-            one: '{0} आठवड्यामध्ये',
-          ),
+          future: PluralForms(other: '{0} आठवड्यांमध्ये', one: '{0} आठवड्यामध्ये'),
           past: _f587,
           previous: 'मागील आठवडा',
           current: 'हा आठवडा',
           next: 'पुढील आठवडा',
         ),
         short: RelativeUnit(
-          future: PluralForms(
-            other: 'येत्या {0} आठवड्यांमध्ये',
-            one: 'येत्या {0} आठवड्यामध्ये',
-          ),
+          future: PluralForms(other: 'येत्या {0} आठवड्यांमध्ये', one: 'येत्या {0} आठवड्यामध्ये'),
           past: _f587,
           previous: 'मागील आठवडा',
           current: 'हा आठवडा',
@@ -14224,10 +12303,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       month: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'येत्या {0} महिन्यांमध्ये',
-            one: 'येत्या {0} महिन्यामध्ये',
-          ),
+          future: PluralForms(other: 'येत्या {0} महिन्यांमध्ये', one: 'येत्या {0} महिन्यामध्ये'),
           past: _f588,
           previous: 'मागील महिना',
           current: 'हा महिना',
@@ -14241,10 +12317,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
           next: 'पुढील महिना',
         ),
         narrow: RelativeUnit(
-          future: PluralForms(
-            other: '{0} महिन्यांमध्ये',
-            one: '{0} महिन्यामध्ये',
-          ),
+          future: PluralForms(other: '{0} महिन्यांमध्ये', one: '{0} महिन्यामध्ये'),
           past: _f588,
           previous: 'मागील महिना',
           current: 'हा महिना',
@@ -14254,10 +12327,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       quarter: ByStyle(
         long: _r28,
         short: RelativeUnit(
-          future: PluralForms(
-            other: 'येत्या {0} तिमाहींमध्ये',
-            one: 'येत्या {0} तिमाहीमध्ये',
-          ),
+          future: PluralForms(other: 'येत्या {0} तिमाहींमध्ये', one: 'येत्या {0} तिमाहीमध्ये'),
           past: _f589,
           previous: 'मागील तिमाही',
           current: 'ही तिमाही',
@@ -14520,20 +12590,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
           current: 'bulan ini',
           next: 'bulan depan',
         ),
-        short: RelativeUnit(
-          future: _f501,
-          past: _f502,
-          previous: 'bln lalu',
-          current: 'bln ini',
-          next: 'bln depan',
-        ),
-        narrow: RelativeUnit(
-          future: _f501,
-          past: _f599,
-          previous: 'bln lalu',
-          current: 'bln ini',
-          next: 'bln depan',
-        ),
+        short: RelativeUnit(future: _f501, past: _f502, previous: 'bln lalu', current: 'bln ini', next: 'bln depan'),
+        narrow: RelativeUnit(future: _f501, past: _f599, previous: 'bln lalu', current: 'bln ini', next: 'bln depan'),
       ),
       quarter: ByStyle(
         long: RelativeUnit(
@@ -14674,12 +12732,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
     ),
     unitLists: ByStyle(
       long: _l0,
-      short: ListPattern(
-        two: '{0} dan {1}',
-        start: '{0}, {1}',
-        middle: '{0}, {1}',
-        end: '{0} dan {1}',
-      ),
+      short: ListPattern(two: '{0} dan {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0} dan {1}'),
       narrow: _l1,
     ),
     pluralRule: _plural4,
@@ -14708,16 +12761,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
           current: 'issa',
         ),
         short: RelativeUnit(
-          future: PluralForms(
-            other: 'sa {0} sek. oħra',
-            one: 'sa sek. oħra',
-            many: 'sa {0}-il sek. oħra',
-          ),
-          past: PluralForms(
-            other: '{0} sek. ilu',
-            one: 'sek. ilu',
-            many: '{0}-il sek. ilu',
-          ),
+          future: PluralForms(other: 'sa {0} sek. oħra', one: 'sa sek. oħra', many: 'sa {0}-il sek. oħra'),
+          past: PluralForms(other: '{0} sek. ilu', one: 'sek. ilu', many: '{0}-il sek. ilu'),
           current: 'issa',
         ),
       ),
@@ -14740,20 +12785,12 @@ const Map<String, CldrLocaleData> cldrLocales = {
           current: 'din il-minuta',
         ),
         short: RelativeUnit(
-          future: PluralForms(
-            other: 'sa {0} min. oħra',
-            one: 'sa min. oħra',
-            many: 'sa {0}-il min. oħra',
-          ),
+          future: PluralForms(other: 'sa {0} min. oħra', one: 'sa min. oħra', many: 'sa {0}-il min. oħra'),
           past: _f602,
           current: 'din il-minuta',
         ),
         narrow: RelativeUnit(
-          future: PluralForms(
-            other: 'sa {0} min. oħra',
-            one: 'sa min. oħra',
-            many: 'sa {0}-il min',
-          ),
+          future: PluralForms(other: 'sa {0} min. oħra', one: 'sa min. oħra', many: 'sa {0}-il min'),
           past: _f602,
           current: 'din il-minuta',
         ),
@@ -14841,12 +12878,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
         ),
         short: RelativeUnit(
           future: _f605,
-          past: PluralForms(
-            other: '{0} xahar ilu',
-            two: 'xahrejn ilu',
-            few: '{0} xhur ilu',
-            many: '{0}-il xahar ilu',
-          ),
+          past: PluralForms(other: '{0} xahar ilu', two: 'xahrejn ilu', few: '{0} xhur ilu', many: '{0}-il xahar ilu'),
           previous: 'ix-xahar li għadda',
           current: 'dan ix-xahar',
           next: 'ix-xahar id-dieħel',
@@ -14934,12 +12966,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       byte: _s44,
       kilobyte: _s45,
       megabyte: ByStyle(
-        long: PluralForms(
-          other: '{0} megabyte',
-          two: '{0} megabytes',
-          few: '{0} megabytes',
-          many: '{0}-il megabyte',
-        ),
+        long: PluralForms(other: '{0} megabyte', two: '{0} megabytes', few: '{0} megabytes', many: '{0}-il megabyte'),
         short: _f9,
       ),
       gigabyte: _s47,
@@ -14972,12 +12999,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       squareMile: _s72,
     ),
     unitLists: ByStyle(
-      long: ListPattern(
-        two: '{0} u {1}',
-        start: '{0}, {1}',
-        middle: '{0}, {1}',
-        end: '{0}, u {1}',
-      ),
+      long: ListPattern(two: '{0} u {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0}, u {1}'),
       narrow: _l0,
     ),
     pluralRule: _plural23,
@@ -15202,12 +13224,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
     ),
     unitLists: ByStyle(
-      long: ListPattern(
-        two: '{0}၊ {1}',
-        start: '{0}၊ {1}',
-        middle: '{0}၊ {1}',
-        end: '{0}၊ {1}',
-      ),
+      long: ListPattern(two: '{0}၊ {1}', start: '{0}၊ {1}', middle: '{0}၊ {1}', end: '{0}၊ {1}'),
     ),
     pluralRule: _plural4,
   ),
@@ -15267,20 +13284,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
         ),
       ),
       month: ByStyle(
-        long: RelativeUnit(
-          future: _f616,
-          past: _f617,
-          previous: 'गत महिना',
-          current: 'यो महिना',
-          next: 'अर्को महिना',
-        ),
-        short: RelativeUnit(
-          future: _f616,
-          past: _f617,
-          previous: 'गत महिना',
-          current: 'यो महिना',
-          next: 'आगामी महिना',
-        ),
+        long: RelativeUnit(future: _f616, past: _f617, previous: 'गत महिना', current: 'यो महिना', next: 'अर्को महिना'),
+        short: RelativeUnit(future: _f616, past: _f617, previous: 'गत महिना', current: 'यो महिना', next: 'आगामी महिना'),
       ),
       quarter: ByStyle(
         long: RelativeUnit(
@@ -15387,10 +13392,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
         narrow: _f31,
       ),
       milePerHour: ByStyle(
-        long: PluralForms(
-          other: '{0} माइल प्रति घण्टा',
-          one: 'माइल प्रति घण्टा',
-        ),
+        long: PluralForms(other: '{0} माइल प्रति घण्टा', one: 'माइल प्रति घण्टा'),
         short: _f123,
       ),
       milliliter: ByStyle(
@@ -15450,14 +13452,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
     relative: RelativeTimeData(
       second: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'over {0} seconden',
-            one: 'over {0} seconde',
-          ),
-          past: PluralForms(
-            other: '{0} seconden geleden',
-            one: '{0} seconde geleden',
-          ),
+          future: PluralForms(other: 'over {0} seconden', one: 'over {0} seconde'),
+          past: PluralForms(other: '{0} seconden geleden', one: '{0} seconde geleden'),
           current: 'nu',
         ),
         short: RelativeUnit(
@@ -15473,14 +13469,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       minute: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'over {0} minuten',
-            one: 'over {0} minuut',
-          ),
-          past: PluralForms(
-            other: '{0} minuten geleden',
-            one: '{0} minuut geleden',
-          ),
+          future: PluralForms(other: 'over {0} minuten', one: 'over {0} minuut'),
+          past: PluralForms(other: '{0} minuten geleden', one: '{0} minuut geleden'),
           current: 'binnen een minuut',
         ),
         short: RelativeUnit(
@@ -15519,10 +13509,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       week: ByStyle(
         long: RelativeUnit(
           future: PluralForms(other: 'over {0} weken', one: 'over {0} week'),
-          past: PluralForms(
-            other: '{0} weken geleden',
-            one: '{0} week geleden',
-          ),
+          past: PluralForms(other: '{0} weken geleden', one: '{0} week geleden'),
           previous: 'vorige week',
           current: 'deze week',
           next: 'volgende week',
@@ -15531,10 +13518,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       month: ByStyle(
         long: RelativeUnit(
           future: PluralForms(other: 'over {0} maanden', one: 'over {0} maand'),
-          past: PluralForms(
-            other: '{0} maanden geleden',
-            one: '{0} maand geleden',
-          ),
+          past: PluralForms(other: '{0} maanden geleden', one: '{0} maand geleden'),
           previous: 'vorige maand',
           current: 'deze maand',
           next: 'volgende maand',
@@ -15542,14 +13526,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       quarter: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'over {0} kwartalen',
-            one: 'over {0} kwartaal',
-          ),
-          past: PluralForms(
-            other: '{0} kwartalen geleden',
-            one: '{0} kwartaal geleden',
-          ),
+          future: PluralForms(other: 'over {0} kwartalen', one: 'over {0} kwartaal'),
+          past: PluralForms(other: '{0} kwartalen geleden', one: '{0} kwartaal geleden'),
           previous: 'vorig kwartaal',
           current: 'dit kwartaal',
           next: 'volgend kwartaal',
@@ -15627,18 +13605,12 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ounce: _s280,
       pound: ByStyle(long: _f508, short: _f77),
       celsius: ByStyle(
-        long: PluralForms(
-          other: '{0} graden Celsius',
-          one: '{0} graad Celsius',
-        ),
+        long: PluralForms(other: '{0} graden Celsius', one: '{0} graad Celsius'),
         short: _f78,
         narrow: _f29,
       ),
       fahrenheit: ByStyle(
-        long: PluralForms(
-          other: '{0} graden Fahrenheit',
-          one: '{0} graad Fahrenheit',
-        ),
+        long: PluralForms(other: '{0} graden Fahrenheit', one: '{0} graad Fahrenheit'),
         short: _f79,
       ),
       kilometerPerHour: ByStyle(long: _f30, short: _f447),
@@ -15667,12 +13639,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
     ),
     unitLists: ByStyle(
-      long: ListPattern(
-        two: '{0} en {1}',
-        start: '{0}, {1}',
-        middle: '{0}, {1}',
-        end: '{0} en {1}',
-      ),
+      long: ListPattern(two: '{0} en {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0} en {1}'),
       short: _l0,
     ),
     pluralRule: _plural11,
@@ -16227,16 +14194,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
     relative: RelativeTimeData(
       second: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'za {0} sekundy',
-            one: 'za {0} sekundę',
-            many: 'za {0} sekund',
-          ),
-          past: PluralForms(
-            other: '{0} sekundy temu',
-            one: '{0} sekundę temu',
-            many: '{0} sekund temu',
-          ),
+          future: PluralForms(other: 'za {0} sekundy', one: 'za {0} sekundę', many: 'za {0} sekund'),
+          past: PluralForms(other: '{0} sekundy temu', one: '{0} sekundę temu', many: '{0} sekund temu'),
           current: 'teraz',
         ),
         short: RelativeUnit(
@@ -16252,16 +14211,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       minute: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'za {0} minuty',
-            one: 'za {0} minutę',
-            many: 'za {0} minut',
-          ),
-          past: PluralForms(
-            other: '{0} minuty temu',
-            one: '{0} minutę temu',
-            many: '{0} minut temu',
-          ),
+          future: PluralForms(other: 'za {0} minuty', one: 'za {0} minutę', many: 'za {0} minut'),
+          past: PluralForms(other: '{0} minuty temu', one: '{0} minutę temu', many: '{0} minut temu'),
           current: 'ta minuta',
         ),
         short: RelativeUnit(
@@ -16272,16 +14223,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       hour: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'za {0} godziny',
-            one: 'za {0} godzinę',
-            many: 'za {0} godzin',
-          ),
-          past: PluralForms(
-            other: '{0} godziny temu',
-            one: '{0} godzinę temu',
-            many: '{0} godzin temu',
-          ),
+          future: PluralForms(other: 'za {0} godziny', one: 'za {0} godzinę', many: 'za {0} godzin'),
+          past: PluralForms(other: '{0} godziny temu', one: '{0} godzinę temu', many: '{0} godzin temu'),
           current: 'ta godzina',
         ),
         short: RelativeUnit(
@@ -16395,18 +14338,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       year: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'za {0} roku',
-            one: 'za {0} rok',
-            few: 'za {0} lata',
-            many: 'za {0} lat',
-          ),
-          past: PluralForms(
-            other: '{0} roku temu',
-            one: '{0} rok temu',
-            few: '{0} lata temu',
-            many: '{0} lat temu',
-          ),
+          future: PluralForms(other: 'za {0} roku', one: 'za {0} rok', few: 'za {0} lata', many: 'za {0} lat'),
+          past: PluralForms(other: '{0} roku temu', one: '{0} rok temu', few: '{0} lata temu', many: '{0} lat temu'),
           previous: 'w zeszłym roku',
           current: 'w tym roku',
           next: 'w przyszłym roku',
@@ -16415,195 +14348,90 @@ const Map<String, CldrLocaleData> cldrLocales = {
     ),
     units: UnitData(
       second: ByStyle(
-        long: PluralForms(
-          other: '{0} sekundy',
-          one: '{0} sekunda',
-          many: '{0} sekund',
-        ),
+        long: PluralForms(other: '{0} sekundy', one: '{0} sekunda', many: '{0} sekund'),
         short: _f204,
         narrow: _f141,
       ),
       minute: ByStyle(
-        long: PluralForms(
-          other: '{0} minuty',
-          one: '{0} minuta',
-          many: '{0} minut',
-        ),
+        long: PluralForms(other: '{0} minuty', one: '{0} minuta', many: '{0} minut'),
         short: _f142,
       ),
       hour: ByStyle(
-        long: PluralForms(
-          other: '{0} godziny',
-          one: '{0} godzina',
-          many: '{0} godzin',
-        ),
+        long: PluralForms(other: '{0} godziny', one: '{0} godzina', many: '{0} godzin'),
         short: PluralForms(other: '{0} godz.'),
         narrow: _f143,
       ),
       day: ByStyle(
-        long: PluralForms(
-          other: '{0} dnia',
-          one: '{0} dzień',
-          few: '{0} dni',
-          many: '{0} dni',
-        ),
+        long: PluralForms(other: '{0} dnia', one: '{0} dzień', few: '{0} dni', many: '{0} dni'),
         narrow: _f3,
       ),
       week: ByStyle(
-        long: PluralForms(
-          other: '{0} tygodnia',
-          one: '{0} tydzień',
-          few: '{0} tygodnie',
-          many: '{0} tygodni',
-        ),
+        long: PluralForms(other: '{0} tygodnia', one: '{0} tydzień', few: '{0} tygodnie', many: '{0} tygodni'),
         short: PluralForms(other: '{0} tyg.', one: '{0} tydz.'),
         narrow: _f247,
       ),
       month: ByStyle(
-        long: PluralForms(
-          other: '{0} miesiąca',
-          one: '{0} miesiąc',
-          few: '{0} miesiące',
-          many: '{0} miesięcy',
-        ),
+        long: PluralForms(other: '{0} miesiąca', one: '{0} miesiąc', few: '{0} miesiące', many: '{0} miesięcy'),
         short: PluralForms(other: '{0} mies.'),
-        narrow: PluralForms(
-          other: '{0} m-ca',
-          one: '{0} m-c',
-          few: '{0} m-ce',
-          many: '{0} m-cy',
-        ),
+        narrow: PluralForms(other: '{0} m-ca', one: '{0} m-c', few: '{0} m-ce', many: '{0} m-cy'),
       ),
       year: ByStyle(
-        long: PluralForms(
-          other: '{0} roku',
-          one: '{0} rok',
-          few: '{0} lata',
-          many: '{0} lat',
-        ),
+        long: PluralForms(other: '{0} roku', one: '{0} rok', few: '{0} lata', many: '{0} lat'),
         narrow: PluralForms(other: '{0} r.', few: '{0} l.', many: '{0} l.'),
       ),
       byte: ByStyle(
-        long: PluralForms(
-          other: '{0} bajta',
-          one: '{0} bajt',
-          few: '{0} bajty',
-          many: '{0} bajtów',
-        ),
+        long: PluralForms(other: '{0} bajta', one: '{0} bajt', few: '{0} bajty', many: '{0} bajtów'),
         short: _f6,
       ),
       kilobyte: ByStyle(
-        long: PluralForms(
-          other: '{0} kilobajta',
-          one: '{0} kilobajt',
-          few: '{0} kilobajty',
-          many: '{0} kilobajtów',
-        ),
+        long: PluralForms(other: '{0} kilobajta', one: '{0} kilobajt', few: '{0} kilobajty', many: '{0} kilobajtów'),
         short: _f7,
       ),
       megabyte: ByStyle(
-        long: PluralForms(
-          other: '{0} megabajta',
-          one: '{0} megabajt',
-          few: '{0} megabajty',
-          many: '{0} megabajtów',
-        ),
+        long: PluralForms(other: '{0} megabajta', one: '{0} megabajt', few: '{0} megabajty', many: '{0} megabajtów'),
         short: _f9,
       ),
       gigabyte: ByStyle(
-        long: PluralForms(
-          other: '{0} gigabajta',
-          one: '{0} gigabajt',
-          few: '{0} gigabajty',
-          many: '{0} gigabajtów',
-        ),
+        long: PluralForms(other: '{0} gigabajta', one: '{0} gigabajt', few: '{0} gigabajty', many: '{0} gigabajtów'),
         short: _f11,
       ),
       terabyte: ByStyle(
-        long: PluralForms(
-          other: '{0} terabajta',
-          one: '{0} terabajt',
-          few: '{0} terabajty',
-          many: '{0} terabajtów',
-        ),
+        long: PluralForms(other: '{0} terabajta', one: '{0} terabajt', few: '{0} terabajty', many: '{0} terabajtów'),
         short: _f13,
       ),
       petabyte: ByStyle(
-        long: PluralForms(
-          other: '{0} petabajta',
-          one: '{0} petabajt',
-          few: '{0} petabajty',
-          many: '{0} petabajtów',
-        ),
+        long: PluralForms(other: '{0} petabajta', one: '{0} petabajt', few: '{0} petabajty', many: '{0} petabajtów'),
         short: _f15,
       ),
       meter: ByStyle(
-        long: PluralForms(
-          other: '{0} metra',
-          one: '{0} metr',
-          few: '{0} metry',
-          many: '{0} metrów',
-        ),
+        long: PluralForms(other: '{0} metra', one: '{0} metr', few: '{0} metry', many: '{0} metrów'),
         short: _f18,
       ),
       kilometer: ByStyle(
-        long: PluralForms(
-          other: '{0} kilometra',
-          one: '{0} kilometr',
-          few: '{0} kilometry',
-          many: '{0} kilometrów',
-        ),
+        long: PluralForms(other: '{0} kilometra', one: '{0} kilometr', few: '{0} kilometry', many: '{0} kilometrów'),
         short: _f20,
       ),
       foot: ByStyle(
-        long: PluralForms(
-          other: '{0} stopy',
-          one: '{0} stopa',
-          many: '{0} stóp',
-        ),
+        long: PluralForms(other: '{0} stopy', one: '{0} stopa', many: '{0} stóp'),
         short: _f72,
       ),
       mile: ByStyle(
-        long: PluralForms(
-          other: '{0} mili',
-          one: '{0} mila',
-          few: '{0} mile',
-          many: '{0} mil',
-        ),
+        long: PluralForms(other: '{0} mili', one: '{0} mila', few: '{0} mile', many: '{0} mil'),
       ),
       gram: ByStyle(
-        long: PluralForms(
-          other: '{0} grama',
-          one: '{0} gram',
-          few: '{0} gramy',
-          many: '{0} gramów',
-        ),
+        long: PluralForms(other: '{0} grama', one: '{0} gram', few: '{0} gramy', many: '{0} gramów'),
         short: _f23,
       ),
       kilogram: ByStyle(
-        long: PluralForms(
-          other: '{0} kilograma',
-          one: '{0} kilogram',
-          few: '{0} kilogramy',
-          many: '{0} kilogramów',
-        ),
+        long: PluralForms(other: '{0} kilograma', one: '{0} kilogram', few: '{0} kilogramy', many: '{0} kilogramów'),
         short: _f25,
       ),
       ounce: ByStyle(
-        long: PluralForms(
-          other: '{0} uncji',
-          one: '{0} uncja',
-          few: '{0} uncje',
-        ),
+        long: PluralForms(other: '{0} uncji', one: '{0} uncja', few: '{0} uncje'),
         short: _f75,
       ),
       pound: ByStyle(
-        long: PluralForms(
-          other: '{0} funta',
-          one: '{0} funt',
-          few: '{0} funty',
-          many: '{0} funtów',
-        ),
+        long: PluralForms(other: '{0} funta', one: '{0} funt', few: '{0} funty', many: '{0} funtów'),
       ),
       celsius: ByStyle(
         long: PluralForms(
@@ -16632,12 +14460,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
           many: '{0} kilometrów na godzinę',
         ),
         short: PluralForms(other: '{0} km/godz.'),
-        narrow: PluralForms(
-          other: '{0}km/h',
-          one: '{0} km/h',
-          few: '{0} km/h',
-          many: '{0} km/h',
-        ),
+        narrow: PluralForms(other: '{0}km/h', one: '{0} km/h', few: '{0} km/h', many: '{0} km/h'),
       ),
       milePerHour: ByStyle(
         long: PluralForms(
@@ -16646,30 +14469,15 @@ const Map<String, CldrLocaleData> cldrLocales = {
           few: '{0} mile na godzinę',
           many: '{0} mil na godzinę',
         ),
-        short: PluralForms(
-          other: '{0} mili/h',
-          one: '{0} mila/h',
-          few: '{0} mile/h',
-          many: '{0} mil/h',
-        ),
+        short: PluralForms(other: '{0} mili/h', one: '{0} mila/h', few: '{0} mile/h', many: '{0} mil/h'),
         narrow: _f123,
       ),
       milliliter: ByStyle(
-        long: PluralForms(
-          other: '{0} mililitra',
-          one: '{0} mililitr',
-          few: '{0} mililitry',
-          many: '{0} mililitrów',
-        ),
+        long: PluralForms(other: '{0} mililitra', one: '{0} mililitr', few: '{0} mililitry', many: '{0} mililitrów'),
         short: _f34,
       ),
       liter: ByStyle(
-        long: PluralForms(
-          other: '{0} litra',
-          one: '{0} litr',
-          few: '{0} litry',
-          many: '{0} litrów',
-        ),
+        long: PluralForms(other: '{0} litra', one: '{0} litr', few: '{0} litry', many: '{0} litrów'),
         short: _f36,
       ),
       cubicMeter: ByStyle(
@@ -16727,12 +14535,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
         short: _f38,
       ),
       hectare: ByStyle(
-        long: PluralForms(
-          other: '{0} hektara',
-          one: '{0} hektar',
-          few: '{0} hektary',
-          many: '{0} hektarów',
-        ),
+        long: PluralForms(other: '{0} hektara', one: '{0} hektar', few: '{0} hektary', many: '{0} hektarów'),
         short: _f39,
       ),
       squareKilometer: ByStyle(
@@ -16751,20 +14554,11 @@ const Map<String, CldrLocaleData> cldrLocales = {
           few: '{0} stopy kwadratowe',
           many: '{0} stóp kwadratowych',
         ),
-        short: PluralForms(
-          other: '{0} stopy kw.',
-          one: '{0} stopa kw.',
-          many: '{0} stóp kw.',
-        ),
+        short: PluralForms(other: '{0} stopy kw.', one: '{0} stopa kw.', many: '{0} stóp kw.'),
         narrow: _f89,
       ),
       acre: ByStyle(
-        long: PluralForms(
-          other: '{0} akra',
-          one: '{0} akr',
-          few: '{0} akry',
-          many: '{0} akrów',
-        ),
+        long: PluralForms(other: '{0} akra', one: '{0} akr', few: '{0} akry', many: '{0} akrów'),
       ),
       squareMile: ByStyle(
         long: PluralForms(
@@ -16773,12 +14567,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
           few: '{0} mile kwadratowe',
           many: '{0} mil kwadratowych',
         ),
-        short: PluralForms(
-          other: '{0} mili kw.',
-          one: '{0} mila kw.',
-          few: '{0} mile kw.',
-          many: '{0} mil kw.',
-        ),
+        short: PluralForms(other: '{0} mili kw.', one: '{0} mila kw.', few: '{0} mile kw.', many: '{0} mil kw.'),
         narrow: _f128,
       ),
     ),
@@ -16853,10 +14642,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       month: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'په {0} مياشتو کې',
-            one: 'په {0} مياشت کې',
-          ),
+          future: PluralForms(other: 'په {0} مياشتو کې', one: 'په {0} مياشت کې'),
           past: PluralForms(other: '{0} مياشتې مخکې', one: '{0} مياشت مخکې'),
           previous: 'تېره مياشت',
           current: 'دا مياشت',
@@ -16873,27 +14659,9 @@ const Map<String, CldrLocaleData> cldrLocales = {
         ),
       ),
       year: ByStyle(
-        long: RelativeUnit(
-          future: _f632,
-          past: _f633,
-          previous: 'پروسږکال',
-          current: 'سږکال',
-          next: 'راتلونکی کال',
-        ),
-        short: RelativeUnit(
-          future: _f632,
-          past: _f633,
-          previous: 'تېر کال',
-          current: 'سږ کال',
-          next: 'روتلونکی کال',
-        ),
-        narrow: RelativeUnit(
-          future: _f632,
-          past: _f633,
-          previous: 'تير کال',
-          current: 'سږ کال',
-          next: 'راتلونکی کال',
-        ),
+        long: RelativeUnit(future: _f632, past: _f633, previous: 'پروسږکال', current: 'سږکال', next: 'راتلونکی کال'),
+        short: RelativeUnit(future: _f632, past: _f633, previous: 'تېر کال', current: 'سږ کال', next: 'روتلونکی کال'),
+        narrow: RelativeUnit(future: _f632, past: _f633, previous: 'تير کال', current: 'سږ کال', next: 'راتلونکی کال'),
       ),
     ),
     units: UnitData(
@@ -17033,10 +14801,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
         short: _f39,
       ),
       squareKilometer: ByStyle(
-        long: PluralForms(
-          other: '{0} مربع کيلو متره',
-          one: '{0} مربع کيلو متر',
-        ),
+        long: PluralForms(other: '{0} مربع کيلو متره', one: '{0} مربع کيلو متر'),
         short: _f40,
       ),
       squareFoot: ByStyle(
@@ -17053,18 +14818,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
     ),
     unitLists: ByStyle(
-      long: ListPattern(
-        two: '{0} او {1}',
-        start: '{0}, {1}',
-        middle: '{0}, {1}',
-        end: '{0}, {1}',
-      ),
-      short: ListPattern(
-        two: '{0} و {1}',
-        start: '{0}, {1}',
-        middle: '{0}, {1}',
-        end: '{0}, {1}',
-      ),
+      long: ListPattern(two: '{0} او {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0}, {1}'),
+      short: ListPattern(two: '{0} و {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0}, {1}'),
       narrow: _l1,
     ),
     pluralRule: _plural0,
@@ -17108,11 +14863,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
           past: PluralForms(other: 'há {0} min'),
           current: 'este minuto',
         ),
-        narrow: RelativeUnit(
-          future: _f131,
-          past: _f132,
-          current: 'este minuto',
-        ),
+        narrow: RelativeUnit(future: _f131, past: _f132, current: 'este minuto'),
       ),
       hour: ByStyle(
         long: RelativeUnit(future: _f325, past: _f636, current: 'esta hora'),
@@ -17121,10 +14872,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       day: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'dentro de {0} dias',
-            one: 'dentro de {0} dia',
-          ),
+          future: PluralForms(other: 'dentro de {0} dias', one: 'dentro de {0} dia'),
           past: _f638,
           beforePrevious: 'anteontem',
           previous: 'ontem',
@@ -17167,10 +14915,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       month: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'dentro de {0} meses',
-            one: 'dentro de {0} mês',
-          ),
+          future: PluralForms(other: 'dentro de {0} meses', one: 'dentro de {0} mês'),
           past: _f641,
           previous: 'mês passado',
           current: 'este mês',
@@ -17209,10 +14954,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       year: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'dentro de {0} anos',
-            one: 'dentro de {0} ano',
-          ),
+          future: PluralForms(other: 'dentro de {0} anos', one: 'dentro de {0} ano'),
           past: _f644,
           previous: 'ano passado',
           current: 'este ano',
@@ -17260,19 +15002,13 @@ const Map<String, CldrLocaleData> cldrLocales = {
       gallon: _s333,
       fluidOunceImperial: ByStyle(
         long: _f649,
-        short: PluralForms(
-          other: '{0} onças fluidas imp.',
-          one: '{0} onça fluida imp.',
-        ),
+        short: PluralForms(other: '{0} onças fluidas imp.', one: '{0} onça fluida imp.'),
       ),
       gallonImperial: ByStyle(long: _f650, short: _f184),
       squareMeter: _s334,
       hectare: _s335,
       squareKilometer: ByStyle(
-        long: PluralForms(
-          other: '{0} quilómetros quadrados',
-          one: '{0} quilómetro quadrado',
-        ),
+        long: PluralForms(other: '{0} quilómetros quadrados', one: '{0} quilómetro quadrado'),
         short: _f40,
       ),
       squareFoot: _s336,
@@ -17289,16 +15025,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
     relative: RelativeTimeData(
       second: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'peste {0} de secunde',
-            one: 'peste {0} secundă',
-            few: 'peste {0} secunde',
-          ),
-          past: PluralForms(
-            other: 'acum {0} de secunde',
-            one: 'acum {0} secundă',
-            few: 'acum {0} secunde',
-          ),
+          future: PluralForms(other: 'peste {0} de secunde', one: 'peste {0} secundă', few: 'peste {0} secunde'),
+          past: PluralForms(other: 'acum {0} de secunde', one: 'acum {0} secundă', few: 'acum {0} secunde'),
           current: 'acum',
         ),
         short: RelativeUnit(
@@ -17310,16 +15038,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       minute: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'peste {0} de minute',
-            one: 'peste {0} minut',
-            few: 'peste {0} minute',
-          ),
-          past: PluralForms(
-            other: 'acum {0} de minute',
-            one: 'acum {0} minut',
-            few: 'acum {0} minute',
-          ),
+          future: PluralForms(other: 'peste {0} de minute', one: 'peste {0} minut', few: 'peste {0} minute'),
+          past: PluralForms(other: 'acum {0} de minute', one: 'acum {0} minut', few: 'acum {0} minute'),
           current: 'minutul acesta',
         ),
         short: RelativeUnit(
@@ -17327,24 +15047,12 @@ const Map<String, CldrLocaleData> cldrLocales = {
           past: PluralForms(other: 'acum {0} min.'),
           current: 'minutul acesta',
         ),
-        narrow: RelativeUnit(
-          future: _f137,
-          past: _f138,
-          current: 'minutul acesta',
-        ),
+        narrow: RelativeUnit(future: _f137, past: _f138, current: 'minutul acesta'),
       ),
       hour: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'peste {0} de ore',
-            one: 'peste {0} oră',
-            few: 'peste {0} ore',
-          ),
-          past: PluralForms(
-            other: 'acum {0} de ore',
-            one: 'acum {0} oră',
-            few: 'acum {0} ore',
-          ),
+          future: PluralForms(other: 'peste {0} de ore', one: 'peste {0} oră', few: 'peste {0} ore'),
+          past: PluralForms(other: 'acum {0} de ore', one: 'acum {0} oră', few: 'acum {0} ore'),
           current: 'ora aceasta',
         ),
         short: RelativeUnit(
@@ -17352,24 +15060,12 @@ const Map<String, CldrLocaleData> cldrLocales = {
           past: PluralForms(other: 'acum {0} h'),
           current: 'ora aceasta',
         ),
-        narrow: RelativeUnit(
-          future: _f133,
-          past: _f134,
-          current: 'ora aceasta',
-        ),
+        narrow: RelativeUnit(future: _f133, past: _f134, current: 'ora aceasta'),
       ),
       day: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'peste {0} de zile',
-            one: 'peste {0} zi',
-            few: 'peste {0} zile',
-          ),
-          past: PluralForms(
-            other: 'acum {0} de zile',
-            one: 'acum {0} zi',
-            few: 'acum {0} zile',
-          ),
+          future: PluralForms(other: 'peste {0} de zile', one: 'peste {0} zi', few: 'peste {0} zile'),
+          past: PluralForms(other: 'acum {0} de zile', one: 'acum {0} zi', few: 'acum {0} zile'),
           beforePrevious: 'alaltăieri',
           previous: 'ieri',
           current: 'azi',
@@ -17388,16 +15084,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       week: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'peste {0} de săptămâni',
-            one: 'peste {0} săptămână',
-            few: 'peste {0} săptămâni',
-          ),
-          past: PluralForms(
-            other: 'acum {0} de săptămâni',
-            one: 'acum {0} săptămână',
-            few: 'acum {0} săptămâni',
-          ),
+          future: PluralForms(other: 'peste {0} de săptămâni', one: 'peste {0} săptămână', few: 'peste {0} săptămâni'),
+          past: PluralForms(other: 'acum {0} de săptămâni', one: 'acum {0} săptămână', few: 'acum {0} săptămâni'),
           previous: 'săptămâna trecută',
           current: 'săptămâna aceasta',
           next: 'săptămâna viitoare',
@@ -17419,16 +15107,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       month: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'peste {0} de luni',
-            one: 'peste {0} lună',
-            few: 'peste {0} luni',
-          ),
-          past: PluralForms(
-            other: 'acum {0} de luni',
-            one: 'acum {0} lună',
-            few: 'acum {0} luni',
-          ),
+          future: PluralForms(other: 'peste {0} de luni', one: 'peste {0} lună', few: 'peste {0} luni'),
+          past: PluralForms(other: 'acum {0} de luni', one: 'acum {0} lună', few: 'acum {0} luni'),
           previous: 'luna trecută',
           current: 'luna aceasta',
           next: 'luna viitoare',
@@ -17443,16 +15123,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       quarter: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'peste {0} de trimestre',
-            one: 'peste {0} trimestru',
-            few: 'peste {0} trimestre',
-          ),
-          past: PluralForms(
-            other: 'acum {0} de trimestre',
-            one: 'acum {0} trimestru',
-            few: 'acum {0} trimestre',
-          ),
+          future: PluralForms(other: 'peste {0} de trimestre', one: 'peste {0} trimestru', few: 'peste {0} trimestre'),
+          past: PluralForms(other: 'acum {0} de trimestre', one: 'acum {0} trimestru', few: 'acum {0} trimestre'),
           previous: 'trimestrul trecut',
           current: 'trimestrul acesta',
           next: 'trimestrul viitor',
@@ -17474,16 +15146,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       year: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'peste {0} de ani',
-            one: 'peste {0} an',
-            few: 'peste {0} ani',
-          ),
-          past: PluralForms(
-            other: 'acum {0} de ani',
-            one: 'acum {0} an',
-            few: 'acum {0} ani',
-          ),
+          future: PluralForms(other: 'peste {0} de ani', one: 'peste {0} an', few: 'peste {0} ani'),
+          past: PluralForms(other: 'acum {0} de ani', one: 'acum {0} an', few: 'acum {0} ani'),
           previous: 'anul trecut',
           current: 'anul acesta',
           next: 'anul viitor',
@@ -17499,19 +15163,11 @@ const Map<String, CldrLocaleData> cldrLocales = {
     ),
     units: UnitData(
       second: ByStyle(
-        long: PluralForms(
-          other: '{0} de secunde',
-          one: '{0} secundă',
-          few: '{0} secunde',
-        ),
+        long: PluralForms(other: '{0} de secunde', one: '{0} secundă', few: '{0} secunde'),
         short: _f141,
       ),
       minute: ByStyle(
-        long: PluralForms(
-          other: '{0} de minute',
-          one: '{0} minut',
-          few: '{0} minute',
-        ),
+        long: PluralForms(other: '{0} de minute', one: '{0} minut', few: '{0} minute'),
         short: _f0,
         narrow: _f18,
       ),
@@ -17526,19 +15182,11 @@ const Map<String, CldrLocaleData> cldrLocales = {
         narrow: PluralForms(other: '{0} z'),
       ),
       week: ByStyle(
-        long: PluralForms(
-          other: '{0} de săptămâni',
-          one: '{0} săptămână',
-          few: '{0} săptămâni',
-        ),
+        long: PluralForms(other: '{0} de săptămâni', one: '{0} săptămână', few: '{0} săptămâni'),
         short: PluralForms(other: '{0} săpt.'),
       ),
       month: ByStyle(
-        long: PluralForms(
-          other: '{0} de luni',
-          one: '{0} lună',
-          few: '{0} luni',
-        ),
+        long: PluralForms(other: '{0} de luni', one: '{0} lună', few: '{0} luni'),
         short: PluralForms(other: '{0} luni', one: '{0} lună'),
         narrow: _f36,
       ),
@@ -17548,187 +15196,95 @@ const Map<String, CldrLocaleData> cldrLocales = {
         narrow: _f351,
       ),
       byte: ByStyle(
-        long: PluralForms(
-          other: '{0} de byți',
-          one: '{0} byte',
-          few: '{0} byți',
-        ),
+        long: PluralForms(other: '{0} de byți', one: '{0} byte', few: '{0} byți'),
         short: _f6,
       ),
       kilobyte: ByStyle(
-        long: PluralForms(
-          other: '{0} de kilobyți',
-          one: '{0} kilobyte',
-          few: '{0} kilobyți',
-        ),
+        long: PluralForms(other: '{0} de kilobyți', one: '{0} kilobyte', few: '{0} kilobyți'),
         short: _f7,
       ),
       megabyte: ByStyle(
-        long: PluralForms(
-          other: '{0} de megabyți',
-          one: '{0} megabyte',
-          few: '{0} megabyți',
-        ),
+        long: PluralForms(other: '{0} de megabyți', one: '{0} megabyte', few: '{0} megabyți'),
         short: _f9,
       ),
       gigabyte: ByStyle(
-        long: PluralForms(
-          other: '{0} de gigabyți',
-          one: '{0} gigabyte',
-          few: '{0} gigabyți',
-        ),
+        long: PluralForms(other: '{0} de gigabyți', one: '{0} gigabyte', few: '{0} gigabyți'),
         short: _f11,
       ),
       terabyte: ByStyle(
-        long: PluralForms(
-          other: '{0} de terabyți',
-          one: '{0} terabyte',
-          few: '{0} terabyți',
-        ),
+        long: PluralForms(other: '{0} de terabyți', one: '{0} terabyte', few: '{0} terabyți'),
         short: _f13,
       ),
       petabyte: ByStyle(
-        long: PluralForms(
-          other: '{0} de petabyți',
-          one: '{0} petabyte',
-          few: '{0} petabyți',
-        ),
+        long: PluralForms(other: '{0} de petabyți', one: '{0} petabyte', few: '{0} petabyți'),
         short: _f15,
       ),
       meter: ByStyle(
-        long: PluralForms(
-          other: '{0} de metri',
-          one: '{0} metru',
-          few: '{0} metri',
-        ),
+        long: PluralForms(other: '{0} de metri', one: '{0} metru', few: '{0} metri'),
         short: _f18,
       ),
       kilometer: ByStyle(
-        long: PluralForms(
-          other: '{0} de kilometri',
-          one: '{0} kilometru',
-          few: '{0} kilometri',
-        ),
+        long: PluralForms(other: '{0} de kilometri', one: '{0} kilometru', few: '{0} kilometri'),
         short: _f20,
       ),
       foot: ByStyle(
-        long: PluralForms(
-          other: '{0} de picioare',
-          one: '{0} picior',
-          few: '{0} picioare',
-        ),
+        long: PluralForms(other: '{0} de picioare', one: '{0} picior', few: '{0} picioare'),
         short: _f72,
       ),
       mile: ByStyle(
-        long: PluralForms(
-          other: '{0} de mile',
-          one: '{0} milă',
-          few: '{0} mile',
-        ),
+        long: PluralForms(other: '{0} de mile', one: '{0} milă', few: '{0} mile'),
         short: _f122,
       ),
       gram: ByStyle(
-        long: PluralForms(
-          other: '{0} de grame',
-          one: '{0} gram',
-          few: '{0} grame',
-        ),
+        long: PluralForms(other: '{0} de grame', one: '{0} gram', few: '{0} grame'),
         short: _f23,
       ),
       kilogram: ByStyle(
-        long: PluralForms(
-          other: '{0} de kilograme',
-          one: '{0} kilogram',
-          few: '{0} kilograme',
-        ),
+        long: PluralForms(other: '{0} de kilograme', one: '{0} kilogram', few: '{0} kilograme'),
         short: _f25,
       ),
       ounce: ByStyle(
-        long: PluralForms(
-          other: '{0} de uncii',
-          one: '{0} uncie',
-          few: '{0} uncii',
-        ),
+        long: PluralForms(other: '{0} de uncii', one: '{0} uncie', few: '{0} uncii'),
         short: _f75,
       ),
       pound: ByStyle(
-        long: PluralForms(
-          other: '{0} de livre',
-          one: '{0} livră',
-          few: '{0} livre',
-        ),
+        long: PluralForms(other: '{0} de livre', one: '{0} livră', few: '{0} livre'),
         short: _f77,
       ),
       celsius: ByStyle(
-        long: PluralForms(
-          other: '{0} de grade Celsius',
-          one: '{0} grad Celsius',
-          few: '{0} grade Celsius',
-        ),
+        long: PluralForms(other: '{0} de grade Celsius', one: '{0} grad Celsius', few: '{0} grade Celsius'),
         short: _f27,
       ),
       fahrenheit: ByStyle(
-        long: PluralForms(
-          other: '{0} de grade Fahrenheit',
-          one: '{0} grad Fahrenheit',
-          few: '{0} grade Fahrenheit',
-        ),
+        long: PluralForms(other: '{0} de grade Fahrenheit', one: '{0} grad Fahrenheit', few: '{0} grade Fahrenheit'),
         short: _f28,
       ),
       kilometerPerHour: ByStyle(
-        long: PluralForms(
-          other: '{0} de kilometri pe oră',
-          one: '{0} kilometru pe oră',
-          few: '{0} kilometri pe oră',
-        ),
+        long: PluralForms(other: '{0} de kilometri pe oră', one: '{0} kilometru pe oră', few: '{0} kilometri pe oră'),
         short: _f31,
       ),
       milePerHour: ByStyle(
-        long: PluralForms(
-          other: '{0} de mile pe oră',
-          one: '{0} milă pe oră',
-          few: '{0} mile pe oră',
-        ),
+        long: PluralForms(other: '{0} de mile pe oră', one: '{0} milă pe oră', few: '{0} mile pe oră'),
         short: _f148,
       ),
       milliliter: ByStyle(
-        long: PluralForms(
-          other: '{0} de mililitri',
-          one: '{0} mililitru',
-          few: '{0} mililitri',
-        ),
+        long: PluralForms(other: '{0} de mililitri', one: '{0} mililitru', few: '{0} mililitri'),
         short: _f34,
       ),
       liter: ByStyle(
-        long: PluralForms(
-          other: '{0} de litri',
-          one: '{0} litru',
-          few: '{0} litri',
-        ),
+        long: PluralForms(other: '{0} de litri', one: '{0} litru', few: '{0} litri'),
         short: _f36,
       ),
       cubicMeter: ByStyle(
-        long: PluralForms(
-          other: '{0} de metri cubi',
-          one: '{0} metru cub',
-          few: '{0} metri cubi',
-        ),
+        long: PluralForms(other: '{0} de metri cubi', one: '{0} metru cub', few: '{0} metri cubi'),
         short: _f37,
       ),
       fluidOunce: ByStyle(
-        long: PluralForms(
-          other: '{0} de uncii lichide',
-          one: '{0} uncie lichidă',
-          few: '{0} uncii lichide',
-        ),
+        long: PluralForms(other: '{0} de uncii lichide', one: '{0} uncie lichidă', few: '{0} uncii lichide'),
         short: _f46,
       ),
       gallon: ByStyle(
-        long: PluralForms(
-          other: '{0} de galoane',
-          one: '{0} galon',
-          few: '{0} galoane',
-        ),
+        long: PluralForms(other: '{0} de galoane', one: '{0} galon', few: '{0} galoane'),
         short: _f154,
       ),
       fluidOunceImperial: ByStyle(
@@ -17741,70 +15297,37 @@ const Map<String, CldrLocaleData> cldrLocales = {
         narrow: PluralForms(other: '{0} fl oz im'),
       ),
       gallonImperial: ByStyle(
-        long: PluralForms(
-          other: '{0} de galoane imperiale',
-          one: '{0} galon imperial',
-          few: '{0} galoane imperiale',
-        ),
+        long: PluralForms(other: '{0} de galoane imperiale', one: '{0} galon imperial', few: '{0} galoane imperiale'),
         short: _f184,
         narrow: PluralForms(other: '{0} gal im'),
       ),
       squareMeter: ByStyle(
-        long: PluralForms(
-          other: '{0} de metri pătrați',
-          one: '{0} metru pătrat',
-          few: '{0} metri pătrați',
-        ),
+        long: PluralForms(other: '{0} de metri pătrați', one: '{0} metru pătrat', few: '{0} metri pătrați'),
         short: _f38,
       ),
       hectare: ByStyle(
-        long: PluralForms(
-          other: '{0} de hectare',
-          one: '{0} hectar',
-          few: '{0} hectare',
-        ),
+        long: PluralForms(other: '{0} de hectare', one: '{0} hectar', few: '{0} hectare'),
         short: _f39,
       ),
       squareKilometer: ByStyle(
-        long: PluralForms(
-          other: '{0} de kilometri pătrați',
-          one: '{0} kilometru pătrat',
-          few: '{0} kilometri pătrați',
-        ),
+        long: PluralForms(other: '{0} de kilometri pătrați', one: '{0} kilometru pătrat', few: '{0} kilometri pătrați'),
         short: _f40,
       ),
       squareFoot: ByStyle(
-        long: PluralForms(
-          other: '{0} de picioare pătrate',
-          one: '{0} picior pătrat',
-          few: '{0} picioare pătrate',
-        ),
+        long: PluralForms(other: '{0} de picioare pătrate', one: '{0} picior pătrat', few: '{0} picioare pătrate'),
         short: _f89,
       ),
       acre: ByStyle(
-        long: PluralForms(
-          other: '{0} de acri',
-          one: '{0} acru',
-          few: '{0} acri',
-        ),
+        long: PluralForms(other: '{0} de acri', one: '{0} acru', few: '{0} acri'),
         short: PluralForms(other: '{0} ac.'),
       ),
       squareMile: ByStyle(
-        long: PluralForms(
-          other: '{0} de mile pătrate',
-          one: '{0} milă pătrată',
-          few: '{0} mile pătrate',
-        ),
+        long: PluralForms(other: '{0} de mile pătrate', one: '{0} milă pătrată', few: '{0} mile pătrate'),
         short: _f128,
       ),
     ),
     unitLists: ByStyle(
-      long: ListPattern(
-        two: '{0} și {1}',
-        start: '{0}, {1}',
-        middle: '{0}, {1}',
-        end: '{0}, {1}',
-      ),
+      long: ListPattern(two: '{0} și {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0}, {1}'),
       short: _l0,
     ),
     pluralRule: _plural25,
@@ -17816,16 +15339,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
     relative: RelativeTimeData(
       second: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'через {0} секунды',
-            one: 'через {0} секунду',
-            many: 'через {0} секунд',
-          ),
-          past: PluralForms(
-            other: '{0} секунды назад',
-            one: '{0} секунду назад',
-            many: '{0} секунд назад',
-          ),
+          future: PluralForms(other: 'через {0} секунды', one: 'через {0} секунду', many: 'через {0} секунд'),
+          past: PluralForms(other: '{0} секунды назад', one: '{0} секунду назад', many: '{0} секунд назад'),
           current: 'сейчас',
         ),
         short: RelativeUnit(
@@ -17841,16 +15356,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       minute: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'через {0} минуты',
-            one: 'через {0} минуту',
-            many: 'через {0} минут',
-          ),
-          past: PluralForms(
-            other: '{0} минуты назад',
-            one: '{0} минуту назад',
-            many: '{0} минут назад',
-          ),
+          future: PluralForms(other: 'через {0} минуты', one: 'через {0} минуту', many: 'через {0} минут'),
+          past: PluralForms(other: '{0} минуты назад', one: '{0} минуту назад', many: '{0} минут назад'),
           current: 'в эту минуту',
         ),
         short: RelativeUnit(
@@ -17866,16 +15373,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       hour: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'через {0} часа',
-            one: 'через {0} час',
-            many: 'через {0} часов',
-          ),
-          past: PluralForms(
-            other: '{0} часа назад',
-            one: '{0} час назад',
-            many: '{0} часов назад',
-          ),
+          future: PluralForms(other: 'через {0} часа', one: 'через {0} час', many: 'через {0} часов'),
+          past: PluralForms(other: '{0} часа назад', one: '{0} час назад', many: '{0} часов назад'),
           current: 'в этот час',
         ),
         short: RelativeUnit(
@@ -17891,16 +15390,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       day: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'через {0} дня',
-            one: 'через {0} день',
-            many: 'через {0} дней',
-          ),
-          past: PluralForms(
-            other: '{0} дня назад',
-            one: '{0} день назад',
-            many: '{0} дней назад',
-          ),
+          future: PluralForms(other: 'через {0} дня', one: 'через {0} день', many: 'через {0} дней'),
+          past: PluralForms(other: '{0} дня назад', one: '{0} день назад', many: '{0} дней назад'),
           beforePrevious: 'позавчера',
           previous: 'вчера',
           current: 'сегодня',
@@ -17928,16 +15419,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       week: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'через {0} недели',
-            one: 'через {0} неделю',
-            many: 'через {0} недель',
-          ),
-          past: PluralForms(
-            other: '{0} недели назад',
-            one: '{0} неделю назад',
-            many: '{0} недель назад',
-          ),
+          future: PluralForms(other: 'через {0} недели', one: 'через {0} неделю', many: 'через {0} недель'),
+          past: PluralForms(other: '{0} недели назад', one: '{0} неделю назад', many: '{0} недель назад'),
           previous: 'на прошлой неделе',
           current: 'на этой неделе',
           next: 'на следующей неделе',
@@ -17959,16 +15442,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       month: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'через {0} месяца',
-            one: 'через {0} месяц',
-            many: 'через {0} месяцев',
-          ),
-          past: PluralForms(
-            other: '{0} месяца назад',
-            one: '{0} месяц назад',
-            many: '{0} месяцев назад',
-          ),
+          future: PluralForms(other: 'через {0} месяца', one: 'через {0} месяц', many: 'через {0} месяцев'),
+          past: PluralForms(other: '{0} месяца назад', one: '{0} месяц назад', many: '{0} месяцев назад'),
           previous: 'в прошлом месяце',
           current: 'в этом месяце',
           next: 'в следующем месяце',
@@ -17990,16 +15465,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       quarter: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'через {0} квартала',
-            one: 'через {0} квартал',
-            many: 'через {0} кварталов',
-          ),
-          past: PluralForms(
-            other: '{0} квартала назад',
-            one: '{0} квартал назад',
-            many: '{0} кварталов назад',
-          ),
+          future: PluralForms(other: 'через {0} квартала', one: 'через {0} квартал', many: 'через {0} кварталов'),
+          past: PluralForms(other: '{0} квартала назад', one: '{0} квартал назад', many: '{0} кварталов назад'),
           previous: 'в прошлом квартале',
           current: 'в текущем квартале',
           next: 'в следующем квартале',
@@ -18021,16 +15488,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       year: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'через {0} года',
-            one: 'через {0} год',
-            many: 'через {0} лет',
-          ),
-          past: PluralForms(
-            other: '{0} года назад',
-            one: '{0} год назад',
-            many: '{0} лет назад',
-          ),
+          future: PluralForms(other: 'через {0} года', one: 'через {0} год', many: 'через {0} лет'),
+          past: PluralForms(other: '{0} года назад', one: '{0} год назад', many: '{0} лет назад'),
           previous: 'в прошлом году',
           current: 'в этом году',
           next: 'в следующем году',
@@ -18054,11 +15513,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
     units: UnitData(
       second: _s24,
       minute: ByStyle(
-        long: PluralForms(
-          other: '{0} минуты',
-          one: '{0} минута',
-          many: '{0} минут',
-        ),
+        long: PluralForms(other: '{0} минуты', one: '{0} минута', many: '{0} минут'),
         short: _f117,
       ),
       hour: ByStyle(
@@ -18071,20 +15526,12 @@ const Map<String, CldrLocaleData> cldrLocales = {
         narrow: _f580,
       ),
       week: ByStyle(
-        long: PluralForms(
-          other: '{0} недели',
-          one: '{0} неделя',
-          many: '{0} недель',
-        ),
+        long: PluralForms(other: '{0} недели', one: '{0} неделя', many: '{0} недель'),
         short: _f654,
         narrow: PluralForms(other: '{0} н.'),
       ),
       month: ByStyle(
-        long: PluralForms(
-          other: '{0} месяца',
-          one: '{0} месяц',
-          many: '{0} месяцев',
-        ),
+        long: PluralForms(other: '{0} месяца', one: '{0} месяц', many: '{0} месяцев'),
         short: _f95,
         narrow: _f579,
       ),
@@ -18093,67 +15540,35 @@ const Map<String, CldrLocaleData> cldrLocales = {
         short: PluralForms(other: '{0} г.', many: '{0} л.'),
       ),
       byte: ByStyle(
-        long: PluralForms(
-          other: '{0} байта',
-          one: '{0} байт',
-          many: '{0} байт',
-        ),
+        long: PluralForms(other: '{0} байта', one: '{0} байт', many: '{0} байт'),
         short: _f655,
       ),
       kilobyte: ByStyle(
-        long: PluralForms(
-          other: '{0} килобайта',
-          one: '{0} килобайт',
-          many: '{0} килобайт',
-        ),
+        long: PluralForms(other: '{0} килобайта', one: '{0} килобайт', many: '{0} килобайт'),
         short: _f544,
       ),
       megabyte: ByStyle(
-        long: PluralForms(
-          other: '{0} мегабайта',
-          one: '{0} мегабайт',
-          many: '{0} мегабайт',
-        ),
+        long: PluralForms(other: '{0} мегабайта', one: '{0} мегабайт', many: '{0} мегабайт'),
         short: _f97,
       ),
       gigabyte: ByStyle(
-        long: PluralForms(
-          other: '{0} гигабайта',
-          one: '{0} гигабайт',
-          many: '{0} гигабайт',
-        ),
+        long: PluralForms(other: '{0} гигабайта', one: '{0} гигабайт', many: '{0} гигабайт'),
         short: _f98,
       ),
       terabyte: ByStyle(
-        long: PluralForms(
-          other: '{0} терабайта',
-          one: '{0} терабайт',
-          many: '{0} терабайт',
-        ),
+        long: PluralForms(other: '{0} терабайта', one: '{0} терабайт', many: '{0} терабайт'),
         short: _f99,
       ),
       petabyte: ByStyle(
-        long: PluralForms(
-          other: '{0} петабайта',
-          one: '{0} петабайт',
-          many: '{0} петабайт',
-        ),
+        long: PluralForms(other: '{0} петабайта', one: '{0} петабайт', many: '{0} петабайт'),
         short: _f100,
       ),
       meter: ByStyle(
-        long: PluralForms(
-          other: '{0} метра',
-          one: '{0} метр',
-          many: '{0} метров',
-        ),
+        long: PluralForms(other: '{0} метра', one: '{0} метр', many: '{0} метров'),
         short: _f101,
       ),
       kilometer: ByStyle(
-        long: PluralForms(
-          other: '{0} километра',
-          one: '{0} километр',
-          many: '{0} километров',
-        ),
+        long: PluralForms(other: '{0} километра', one: '{0} километр', many: '{0} километров'),
         short: _f102,
       ),
       foot: ByStyle(
@@ -18165,43 +15580,23 @@ const Map<String, CldrLocaleData> cldrLocales = {
         short: _f582,
       ),
       gram: ByStyle(
-        long: PluralForms(
-          other: '{0} грамма',
-          one: '{0} грамм',
-          many: '{0} грамм',
-        ),
+        long: PluralForms(other: '{0} грамма', one: '{0} грамм', many: '{0} грамм'),
         short: _f104,
       ),
       kilogram: ByStyle(
-        long: PluralForms(
-          other: '{0} килограмма',
-          one: '{0} килограмм',
-          many: '{0} килограмм',
-        ),
+        long: PluralForms(other: '{0} килограмма', one: '{0} килограмм', many: '{0} килограмм'),
         short: _f105,
       ),
       ounce: ByStyle(
-        long: PluralForms(
-          other: '{0} унции',
-          one: '{0} унция',
-          many: '{0} унций',
-        ),
+        long: PluralForms(other: '{0} унции', one: '{0} унция', many: '{0} унций'),
         short: _f106,
       ),
       pound: ByStyle(
-        long: PluralForms(
-          other: '{0} фунта',
-          one: '{0} фунт',
-          many: '{0} фунтов',
-        ),
+        long: PluralForms(other: '{0} фунта', one: '{0} фунт', many: '{0} фунтов'),
         short: _f656,
       ),
       celsius: ByStyle(
-        long: PluralForms(
-          other: '{0} градуса Цельсия',
-          one: '{0} градус Цельсия',
-          many: '{0} градусов Цельсия',
-        ),
+        long: PluralForms(other: '{0} градуса Цельсия', one: '{0} градус Цельсия', many: '{0} градусов Цельсия'),
         short: _f27,
       ),
       fahrenheit: ByStyle(
@@ -18214,35 +15609,19 @@ const Map<String, CldrLocaleData> cldrLocales = {
         narrow: PluralForms(other: '{0}°F', few: '{0} °F'),
       ),
       kilometerPerHour: ByStyle(
-        long: PluralForms(
-          other: '{0} километра в час',
-          one: '{0} километр в час',
-          many: '{0} километров в час',
-        ),
+        long: PluralForms(other: '{0} километра в час', one: '{0} километр в час', many: '{0} километров в час'),
         short: PluralForms(other: '{0} км/ч'),
       ),
       milePerHour: ByStyle(
-        long: PluralForms(
-          other: '{0} мили в час',
-          one: '{0} миля в час',
-          many: '{0} миль в час',
-        ),
+        long: PluralForms(other: '{0} мили в час', one: '{0} миля в час', many: '{0} миль в час'),
         short: PluralForms(other: '{0} ми/ч'),
       ),
       milliliter: ByStyle(
-        long: PluralForms(
-          other: '{0} миллилитра',
-          one: '{0} миллилитр',
-          many: '{0} миллилитров',
-        ),
+        long: PluralForms(other: '{0} миллилитра', one: '{0} миллилитр', many: '{0} миллилитров'),
         short: _f107,
       ),
       liter: ByStyle(
-        long: PluralForms(
-          other: '{0} литра',
-          one: '{0} литр',
-          many: '{0} литров',
-        ),
+        long: PluralForms(other: '{0} литра', one: '{0} литр', many: '{0} литров'),
         short: _f108,
       ),
       cubicMeter: ByStyle(
@@ -18264,11 +15643,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
         short: PluralForms(other: '{0} ам. жидк. унц.'),
       ),
       gallon: ByStyle(
-        long: PluralForms(
-          other: '{0} амер. галлона',
-          one: '{0} амер. галлон',
-          many: '{0} амер. галлонов',
-        ),
+        long: PluralForms(other: '{0} амер. галлона', one: '{0} амер. галлон', many: '{0} амер. галлонов'),
         short: PluralForms(other: '{0} ам. гал.'),
       ),
       fluidOunceImperial: ByStyle(
@@ -18281,11 +15656,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
         short: PluralForms(other: '{0} имп. жидк. унц.'),
       ),
       gallonImperial: ByStyle(
-        long: PluralForms(
-          other: '{0} имп. галлона',
-          one: '{0} имп. галлон',
-          many: '{0} имп. галлонов',
-        ),
+        long: PluralForms(other: '{0} имп. галлона', one: '{0} имп. галлон', many: '{0} имп. галлонов'),
         short: PluralForms(other: '{0} имп. гал.'),
       ),
       squareMeter: ByStyle(
@@ -18298,11 +15669,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
         short: _f111,
       ),
       hectare: ByStyle(
-        long: PluralForms(
-          other: '{0} гектара',
-          one: '{0} гектар',
-          many: '{0} гектаров',
-        ),
+        long: PluralForms(other: '{0} гектара', one: '{0} гектар', many: '{0} гектаров'),
         short: _f112,
       ),
       squareKilometer: ByStyle(
@@ -18378,36 +15745,12 @@ const Map<String, CldrLocaleData> cldrLocales = {
         ),
       ),
       week: ByStyle(
-        long: RelativeUnit(
-          future: _f657,
-          past: _f658,
-          previous: 'පසුගිය සතිය',
-          current: 'මෙම සතිය',
-          next: 'ඊළඟ සතිය',
-        ),
-        short: RelativeUnit(
-          future: _f657,
-          past: _f658,
-          previous: 'පසුගිය සති.',
-          current: 'මෙම සති.',
-          next: 'ඊළඟ සති.',
-        ),
+        long: RelativeUnit(future: _f657, past: _f658, previous: 'පසුගිය සතිය', current: 'මෙම සතිය', next: 'ඊළඟ සතිය'),
+        short: RelativeUnit(future: _f657, past: _f658, previous: 'පසුගිය සති.', current: 'මෙම සති.', next: 'ඊළඟ සති.'),
       ),
       month: ByStyle(
-        long: RelativeUnit(
-          future: _f659,
-          past: _f660,
-          previous: 'පසුගිය මාසය',
-          current: 'මෙම මාසය',
-          next: 'ඊළඟ මාසය',
-        ),
-        short: RelativeUnit(
-          future: _f659,
-          past: _f660,
-          previous: 'පසුගිය මාස.',
-          current: 'මෙම මාස.',
-          next: 'ඊළඟ මාස.',
-        ),
+        long: RelativeUnit(future: _f659, past: _f660, previous: 'පසුගිය මාසය', current: 'මෙම මාසය', next: 'ඊළඟ මාසය'),
+        short: RelativeUnit(future: _f659, past: _f660, previous: 'පසුගිය මාස.', current: 'මෙම මාස.', next: 'ඊළඟ මාස.'),
       ),
       quarter: ByStyle(
         long: RelativeUnit(
@@ -18591,12 +15934,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
     ),
     unitLists: ByStyle(
-      long: ListPattern(
-        two: '{0} සහ {1}',
-        start: '{0}, {1}',
-        middle: '{0}, {1}',
-        end: '{0}, සහ {1}',
-      ),
+      long: ListPattern(two: '{0} සහ {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0}, සහ {1}'),
     ),
     pluralRule: _plural27,
   ),
@@ -18607,17 +15945,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
     relative: RelativeTimeData(
       second: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'o {0} sekúnd',
-            one: 'o {0} sekundu',
-            few: 'o {0} sekundy',
-            many: 'o {0} sekundy',
-          ),
-          past: PluralForms(
-            other: 'pred {0} sekundami',
-            one: 'pred {0} sekundou',
-            many: 'pred {0} sekundy',
-          ),
+          future: PluralForms(other: 'o {0} sekúnd', one: 'o {0} sekundu', few: 'o {0} sekundy', many: 'o {0} sekundy'),
+          past: PluralForms(other: 'pred {0} sekundami', one: 'pred {0} sekundou', many: 'pred {0} sekundy'),
           current: 'teraz',
         ),
         short: RelativeUnit(
@@ -18628,17 +15957,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       minute: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'o {0} minút',
-            one: 'o {0} minútu',
-            few: 'o {0} minúty',
-            many: 'o {0} minúty',
-          ),
-          past: PluralForms(
-            other: 'pred {0} minútami',
-            one: 'pred {0} minútou',
-            many: 'pred {0} minúty',
-          ),
+          future: PluralForms(other: 'o {0} minút', one: 'o {0} minútu', few: 'o {0} minúty', many: 'o {0} minúty'),
+          past: PluralForms(other: 'pred {0} minútami', one: 'pred {0} minútou', many: 'pred {0} minúty'),
           current: 'v tejto minúte',
         ),
         short: RelativeUnit(
@@ -18649,17 +15969,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       hour: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'o {0} hodín',
-            one: 'o {0} hodinu',
-            few: 'o {0} hodiny',
-            many: 'o {0} hodiny',
-          ),
-          past: PluralForms(
-            other: 'pred {0} hodinami',
-            one: 'pred {0} hodinou',
-            many: 'pred {0} hodinou',
-          ),
+          future: PluralForms(other: 'o {0} hodín', one: 'o {0} hodinu', few: 'o {0} hodiny', many: 'o {0} hodiny'),
+          past: PluralForms(other: 'pred {0} hodinami', one: 'pred {0} hodinou', many: 'pred {0} hodinou'),
           current: 'v tejto hodine',
         ),
         short: RelativeUnit(
@@ -18670,17 +15981,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       day: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'o {0} dní',
-            one: 'o {0} deň',
-            few: 'o {0} dni',
-            many: 'o {0} dňa',
-          ),
-          past: PluralForms(
-            other: 'pred {0} dňami',
-            one: 'pred {0} dňom',
-            many: 'pred {0} dňa',
-          ),
+          future: PluralForms(other: 'o {0} dní', one: 'o {0} deň', few: 'o {0} dni', many: 'o {0} dňa'),
+          past: PluralForms(other: 'pred {0} dňami', one: 'pred {0} dňom', many: 'pred {0} dňa'),
           beforePrevious: 'predvčerom',
           previous: 'včera',
           current: 'dnes',
@@ -18699,17 +16001,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       week: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'o {0} týždňov',
-            one: 'o {0} týždeň',
-            few: 'o {0} týždne',
-            many: 'o {0} týždňa',
-          ),
-          past: PluralForms(
-            other: 'pred {0} týždňami',
-            one: 'pred {0} týždňom',
-            many: 'pred {0} týždňa',
-          ),
+          future: PluralForms(other: 'o {0} týždňov', one: 'o {0} týždeň', few: 'o {0} týždne', many: 'o {0} týždňa'),
+          past: PluralForms(other: 'pred {0} týždňami', one: 'pred {0} týždňom', many: 'pred {0} týždňa'),
           previous: 'minulý týždeň',
           current: 'tento týždeň',
           next: 'budúci týždeň',
@@ -18730,11 +16023,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
             few: 'o {0} mesiace',
             many: 'o {0} mesiaca',
           ),
-          past: PluralForms(
-            other: 'pred {0} mesiacmi',
-            one: 'pred {0} mesiacom',
-            many: 'pred {0} mesiaca',
-          ),
+          past: PluralForms(other: 'pred {0} mesiacmi', one: 'pred {0} mesiacom', many: 'pred {0} mesiaca'),
           previous: 'minulý mesiac',
           current: 'tento mesiac',
           next: 'budúci mesiac',
@@ -18755,11 +16044,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
             few: 'o {0} štvrťroky',
             many: 'o {0} štvrťroka',
           ),
-          past: PluralForms(
-            other: 'pred {0} štvrťrokmi',
-            one: 'pred {0} štvrťrokom',
-            many: 'pred {0} štvrťroka',
-          ),
+          past: PluralForms(other: 'pred {0} štvrťrokmi', one: 'pred {0} štvrťrokom', many: 'pred {0} štvrťroka'),
           previous: 'minulý štvrťrok',
           current: 'tento štvrťrok',
           next: 'budúci štvrťrok',
@@ -18774,17 +16059,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       year: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'o {0} rokov',
-            one: 'o {0} rok',
-            few: 'o {0} roky',
-            many: 'o {0} roka',
-          ),
-          past: PluralForms(
-            other: 'pred {0} rokmi',
-            one: 'pred {0} rokom',
-            many: 'pred {0} roka',
-          ),
+          future: PluralForms(other: 'o {0} rokov', one: 'o {0} rok', few: 'o {0} roky', many: 'o {0} roka'),
+          past: PluralForms(other: 'pred {0} rokmi', one: 'pred {0} rokom', many: 'pred {0} roka'),
           previous: 'minulý rok',
           current: 'tento rok',
           next: 'budúci rok',
@@ -18800,195 +16076,90 @@ const Map<String, CldrLocaleData> cldrLocales = {
     ),
     units: UnitData(
       second: ByStyle(
-        long: PluralForms(
-          other: '{0} sekúnd',
-          one: '{0} sekunda',
-          few: '{0} sekundy',
-          many: '{0} sekundy',
-        ),
+        long: PluralForms(other: '{0} sekúnd', one: '{0} sekunda', few: '{0} sekundy', many: '{0} sekundy'),
         short: _f141,
       ),
       minute: ByStyle(
-        long: PluralForms(
-          other: '{0} minút',
-          one: '{0} minúta',
-          few: '{0} minúty',
-          many: '{0} minúty',
-        ),
+        long: PluralForms(other: '{0} minút', one: '{0} minúta', few: '{0} minúty', many: '{0} minúty'),
         short: _f142,
       ),
       hour: ByStyle(
-        long: PluralForms(
-          other: '{0} hodín',
-          one: '{0} hodina',
-          few: '{0} hodiny',
-          many: '{0} hodiny',
-        ),
+        long: PluralForms(other: '{0} hodín', one: '{0} hodina', few: '{0} hodiny', many: '{0} hodiny'),
         short: _f143,
       ),
       day: ByStyle(
-        long: PluralForms(
-          other: '{0} dní',
-          one: '{0} deň',
-          few: '{0} dni',
-          many: '{0} dňa',
-        ),
+        long: PluralForms(other: '{0} dní', one: '{0} deň', few: '{0} dni', many: '{0} dňa'),
         narrow: _f3,
       ),
       week: ByStyle(
-        long: PluralForms(
-          other: '{0} týždňov',
-          one: '{0} týždeň',
-          few: '{0} týždne',
-          many: '{0} týždňa',
-        ),
+        long: PluralForms(other: '{0} týždňov', one: '{0} týždeň', few: '{0} týždne', many: '{0} týždňa'),
         short: PluralForms(other: '{0} týž.'),
         narrow: _f247,
       ),
       month: ByStyle(
-        long: PluralForms(
-          other: '{0} mesiacov',
-          one: '{0} mesiac',
-          few: '{0} mesiace',
-          many: '{0} mesiaca',
-        ),
+        long: PluralForms(other: '{0} mesiacov', one: '{0} mesiac', few: '{0} mesiace', many: '{0} mesiaca'),
         short: _f665,
         narrow: _f162,
       ),
       year: ByStyle(
-        long: PluralForms(
-          other: '{0} rokov',
-          one: '{0} rok',
-          few: '{0} roky',
-          many: '{0} roka',
-        ),
+        long: PluralForms(other: '{0} rokov', one: '{0} rok', few: '{0} roky', many: '{0} roka'),
         short: PluralForms(other: '{0} r.'),
       ),
       byte: ByStyle(
-        long: PluralForms(
-          other: '{0} bajtov',
-          one: '{0} bajt',
-          few: '{0} bajty',
-          many: '{0} bajtu',
-        ),
+        long: PluralForms(other: '{0} bajtov', one: '{0} bajt', few: '{0} bajty', many: '{0} bajtu'),
         short: _f6,
       ),
       kilobyte: ByStyle(
-        long: PluralForms(
-          other: '{0} kilobajtov',
-          one: '{0} kilobajt',
-          few: '{0} kilobajty',
-          many: '{0} kilobajtu',
-        ),
+        long: PluralForms(other: '{0} kilobajtov', one: '{0} kilobajt', few: '{0} kilobajty', many: '{0} kilobajtu'),
         short: _f7,
       ),
       megabyte: ByStyle(
-        long: PluralForms(
-          other: '{0} megabajtov',
-          one: '{0} megabajt',
-          few: '{0} megabajty',
-          many: '{0} megabajtu',
-        ),
+        long: PluralForms(other: '{0} megabajtov', one: '{0} megabajt', few: '{0} megabajty', many: '{0} megabajtu'),
         short: _f9,
       ),
       gigabyte: ByStyle(
-        long: PluralForms(
-          other: '{0} gigabajtov',
-          one: '{0} gigabajt',
-          few: '{0} gigabajty',
-          many: '{0} gigabajtu',
-        ),
+        long: PluralForms(other: '{0} gigabajtov', one: '{0} gigabajt', few: '{0} gigabajty', many: '{0} gigabajtu'),
         short: _f11,
       ),
       terabyte: ByStyle(
-        long: PluralForms(
-          other: '{0} terabajtov',
-          one: '{0} terabajt',
-          few: '{0} terabajty',
-          many: '{0} terabajtu',
-        ),
+        long: PluralForms(other: '{0} terabajtov', one: '{0} terabajt', few: '{0} terabajty', many: '{0} terabajtu'),
         short: _f13,
       ),
       petabyte: ByStyle(
-        long: PluralForms(
-          other: '{0} petabajtov',
-          one: '{0} petabajt',
-          few: '{0} petabajty',
-          many: '{0} petabajtu',
-        ),
+        long: PluralForms(other: '{0} petabajtov', one: '{0} petabajt', few: '{0} petabajty', many: '{0} petabajtu'),
         short: _f15,
       ),
       meter: ByStyle(
-        long: PluralForms(
-          other: '{0} metrov',
-          one: '{0} meter',
-          few: '{0} metre',
-          many: '{0} metra',
-        ),
+        long: PluralForms(other: '{0} metrov', one: '{0} meter', few: '{0} metre', many: '{0} metra'),
         short: _f18,
       ),
       kilometer: ByStyle(
-        long: PluralForms(
-          other: '{0} kilometrov',
-          one: '{0} kilometer',
-          few: '{0} kilometre',
-          many: '{0} kilometra',
-        ),
+        long: PluralForms(other: '{0} kilometrov', one: '{0} kilometer', few: '{0} kilometre', many: '{0} kilometra'),
         short: _f20,
       ),
       foot: ByStyle(
-        long: PluralForms(
-          other: '{0} stôp',
-          one: '{0} stopa',
-          few: '{0} stopy',
-          many: '{0} stopy',
-        ),
+        long: PluralForms(other: '{0} stôp', one: '{0} stopa', few: '{0} stopy', many: '{0} stopy'),
         short: _f72,
         narrow: _f170,
       ),
       mile: ByStyle(
-        long: PluralForms(
-          other: '{0} míľ',
-          one: '{0} míľa',
-          few: '{0} míle',
-          many: '{0} míle',
-        ),
+        long: PluralForms(other: '{0} míľ', one: '{0} míľa', few: '{0} míle', many: '{0} míle'),
         short: _f122,
       ),
       gram: ByStyle(
-        long: PluralForms(
-          other: '{0} gramov',
-          one: '{0} gram',
-          few: '{0} gramy',
-          many: '{0} gramu',
-        ),
+        long: PluralForms(other: '{0} gramov', one: '{0} gram', few: '{0} gramy', many: '{0} gramu'),
         short: _f23,
       ),
       kilogram: ByStyle(
-        long: PluralForms(
-          other: '{0} kilogramov',
-          one: '{0} kilogram',
-          few: '{0} kilogramy',
-          many: '{0} kilogramu',
-        ),
+        long: PluralForms(other: '{0} kilogramov', one: '{0} kilogram', few: '{0} kilogramy', many: '{0} kilogramu'),
         short: _f25,
       ),
       ounce: ByStyle(
-        long: PluralForms(
-          other: '{0} uncí',
-          one: '{0} unca',
-          few: '{0} unce',
-          many: '{0} unce',
-        ),
+        long: PluralForms(other: '{0} uncí', one: '{0} unca', few: '{0} unce', many: '{0} unce'),
         short: _f75,
       ),
       pound: ByStyle(
-        long: PluralForms(
-          other: '{0} libier',
-          one: '{0} libra',
-          few: '{0} libry',
-          many: '{0} libry',
-        ),
+        long: PluralForms(other: '{0} libier', one: '{0} libra', few: '{0} libry', many: '{0} libry'),
         short: _f77,
       ),
       celsius: ByStyle(
@@ -19028,21 +16199,11 @@ const Map<String, CldrLocaleData> cldrLocales = {
         short: _f148,
       ),
       milliliter: ByStyle(
-        long: PluralForms(
-          other: '{0} mililitrov',
-          one: '{0} mililiter',
-          few: '{0} mililitre',
-          many: '{0} mililitra',
-        ),
+        long: PluralForms(other: '{0} mililitrov', one: '{0} mililiter', few: '{0} mililitre', many: '{0} mililitra'),
         short: _f34,
       ),
       liter: ByStyle(
-        long: PluralForms(
-          other: '{0} litrov',
-          one: '{0} liter',
-          few: '{0} litre',
-          many: '{0} litra',
-        ),
+        long: PluralForms(other: '{0} litrov', one: '{0} liter', few: '{0} litre', many: '{0} litra'),
         short: _f36,
       ),
       cubicMeter: ByStyle(
@@ -19064,12 +16225,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
         short: _f46,
       ),
       gallon: ByStyle(
-        long: PluralForms(
-          other: '{0} galónov',
-          one: '{0} galón',
-          few: '{0} galóny',
-          many: '{0} galónu',
-        ),
+        long: PluralForms(other: '{0} galónov', one: '{0} galón', few: '{0} galóny', many: '{0} galónu'),
         short: _f154,
       ),
       fluidOunceImperial: ByStyle(
@@ -19100,12 +16256,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
         short: _f38,
       ),
       hectare: ByStyle(
-        long: PluralForms(
-          other: '{0} hektárov',
-          one: '{0} hektár',
-          few: '{0} hektáre',
-          many: '{0} hektára',
-        ),
+        long: PluralForms(other: '{0} hektárov', one: '{0} hektár', few: '{0} hektáre', many: '{0} hektára'),
         short: _f39,
       ),
       squareKilometer: ByStyle(
@@ -19127,12 +16278,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
         short: _f89,
       ),
       acre: ByStyle(
-        long: PluralForms(
-          other: '{0} akrov',
-          one: '{0} aker',
-          few: '{0} akre',
-          many: '{0} akra',
-        ),
+        long: PluralForms(other: '{0} akrov', one: '{0} aker', few: '{0} akre', many: '{0} akra'),
         short: _f149,
       ),
       squareMile: ByStyle(
@@ -19161,11 +16307,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
             two: 'čez {0} sekundi',
             few: 'čez {0} sekunde',
           ),
-          past: PluralForms(
-            other: 'pred {0} sekundami',
-            one: 'pred {0} sekundo',
-            two: 'pred {0} sekundama',
-          ),
+          past: PluralForms(other: 'pred {0} sekundami', one: 'pred {0} sekundo', two: 'pred {0} sekundama'),
           current: 'zdaj',
         ),
         short: RelativeUnit(
@@ -19182,11 +16324,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
             two: 'čez {0} minuti',
             few: 'čez {0} minute',
           ),
-          past: PluralForms(
-            other: 'pred {0} minutami',
-            one: 'pred {0} minuto',
-            two: 'pred {0} minutama',
-          ),
+          past: PluralForms(other: 'pred {0} minutami', one: 'pred {0} minuto', two: 'pred {0} minutama'),
           current: 'to minuto',
         ),
         short: RelativeUnit(
@@ -19202,17 +16340,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       hour: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'čez {0} ur',
-            one: 'čez {0} uro',
-            two: 'čez {0} uri',
-            few: 'čez {0} ure',
-          ),
-          past: PluralForms(
-            other: 'pred {0} urami',
-            one: 'pred {0} uro',
-            two: 'pred {0} urama',
-          ),
+          future: PluralForms(other: 'čez {0} ur', one: 'čez {0} uro', two: 'čez {0} uri', few: 'čez {0} ure'),
+          past: PluralForms(other: 'pred {0} urami', one: 'pred {0} uro', two: 'pred {0} urama'),
           current: 'v tej uri',
         ),
         narrow: RelativeUnit(
@@ -19223,16 +16352,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       day: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'čez {0} dni',
-            one: 'čez {0} dan',
-            two: 'čez {0} dneva',
-          ),
-          past: PluralForms(
-            other: 'pred {0} dnevi',
-            one: 'pred {0} dnevom',
-            two: 'pred {0} dnevoma',
-          ),
+          future: PluralForms(other: 'čez {0} dni', one: 'čez {0} dan', two: 'čez {0} dneva'),
+          past: PluralForms(other: 'pred {0} dnevi', one: 'pred {0} dnevom', two: 'pred {0} dnevoma'),
           beforePrevious: 'predvčerajšnjim',
           previous: 'včeraj',
           current: 'danes',
@@ -19248,11 +16369,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
             two: 'čez {0} tedna',
             few: 'čez {0} tedne',
           ),
-          past: PluralForms(
-            other: 'pred {0} tedni',
-            one: 'pred {0} tednom',
-            two: 'pred {0} tednoma',
-          ),
+          past: PluralForms(other: 'pred {0} tedni', one: 'pred {0} tednom', two: 'pred {0} tednoma'),
           previous: 'prejšnji teden',
           current: 'ta teden',
           next: 'naslednji teden',
@@ -19280,11 +16397,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
             two: 'čez {0} meseca',
             few: 'čez {0} mesece',
           ),
-          past: PluralForms(
-            other: 'pred {0} meseci',
-            one: 'pred {0} mesecem',
-            two: 'pred {0} mesecema',
-          ),
+          past: PluralForms(other: 'pred {0} meseci', one: 'pred {0} mesecem', two: 'pred {0} mesecema'),
           previous: 'prejšnji mesec',
           current: 'ta mesec',
           next: 'naslednji mesec',
@@ -19312,11 +16425,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
             two: 'čez {0} četrtletji',
             few: 'čez {0} četrtletja',
           ),
-          past: PluralForms(
-            other: 'pred {0} četrtletji',
-            one: 'pred {0} četrtletjem',
-            two: 'pred {0} četrtletjema',
-          ),
+          past: PluralForms(other: 'pred {0} četrtletji', one: 'pred {0} četrtletjem', two: 'pred {0} četrtletjema'),
           previous: 'zadnje četrtletje',
           current: 'to četrtletje',
           next: 'naslednje četrtletje',
@@ -19339,22 +16448,14 @@ const Map<String, CldrLocaleData> cldrLocales = {
       year: ByStyle(
         long: RelativeUnit(
           future: _f669,
-          past: PluralForms(
-            other: 'pred {0} leti',
-            one: 'pred {0} letom',
-            two: 'pred {0} letoma',
-          ),
+          past: PluralForms(other: 'pred {0} leti', one: 'pred {0} letom', two: 'pred {0} letoma'),
           previous: 'lani',
           current: 'letos',
           next: 'naslednje leto',
         ),
         short: RelativeUnit(
           future: _f669,
-          past: PluralForms(
-            other: 'pred {0} leti',
-            one: 'pred {0} l.',
-            two: 'pred {0} l.',
-          ),
+          past: PluralForms(other: 'pred {0} leti', one: 'pred {0} l.', two: 'pred {0} l.'),
           previous: 'lani',
           current: 'letos',
           next: 'nasl. leto',
@@ -19370,31 +16471,16 @@ const Map<String, CldrLocaleData> cldrLocales = {
     ),
     units: UnitData(
       second: ByStyle(
-        long: PluralForms(
-          other: '{0} sekund',
-          one: '{0} sekunda',
-          two: '{0} sekundi',
-          few: '{0} sekunde',
-        ),
+        long: PluralForms(other: '{0} sekund', one: '{0} sekunda', two: '{0} sekundi', few: '{0} sekunde'),
         short: _f204,
         narrow: _f141,
       ),
       minute: ByStyle(
-        long: PluralForms(
-          other: '{0} minut',
-          one: '{0} minuta',
-          two: '{0} minuti',
-          few: '{0} minute',
-        ),
+        long: PluralForms(other: '{0} minut', one: '{0} minuta', two: '{0} minuti', few: '{0} minute'),
         short: _f142,
       ),
       hour: ByStyle(
-        long: PluralForms(
-          other: '{0} ur',
-          one: '{0} ura',
-          two: '{0} uri',
-          few: '{0} ure',
-        ),
+        long: PluralForms(other: '{0} ur', one: '{0} ura', two: '{0} uri', few: '{0} ure'),
         short: _f143,
       ),
       day: ByStyle(
@@ -19402,21 +16488,11 @@ const Map<String, CldrLocaleData> cldrLocales = {
         short: _f144,
       ),
       week: ByStyle(
-        long: PluralForms(
-          other: '{0} tednov',
-          one: '{0} teden',
-          two: '{0} tedna',
-          few: '{0} tedni',
-        ),
+        long: PluralForms(other: '{0} tednov', one: '{0} teden', two: '{0} tedna', few: '{0} tedni'),
         short: _f271,
       ),
       month: ByStyle(
-        long: PluralForms(
-          other: '{0} mesecev',
-          one: '{0} mesec',
-          two: '{0} meseca',
-          few: '{0} meseci',
-        ),
+        long: PluralForms(other: '{0} mesecev', one: '{0} mesec', two: '{0} meseca', few: '{0} meseci'),
         short: _f18,
       ),
       year: ByStyle(
@@ -19424,134 +16500,59 @@ const Map<String, CldrLocaleData> cldrLocales = {
         short: _f36,
       ),
       byte: ByStyle(
-        long: PluralForms(
-          other: '{0} bajtov',
-          one: '{0} bajt',
-          two: '{0} bajta',
-          few: '{0} bajti',
-        ),
-        narrow: PluralForms(
-          other: '{0} B',
-          one: '{0} bajt',
-          two: '{0} bajta',
-          few: '{0} bajti',
-        ),
+        long: PluralForms(other: '{0} bajtov', one: '{0} bajt', two: '{0} bajta', few: '{0} bajti'),
+        narrow: PluralForms(other: '{0} B', one: '{0} bajt', two: '{0} bajta', few: '{0} bajti'),
       ),
       kilobyte: ByStyle(
-        long: PluralForms(
-          other: '{0} kilobajtov',
-          one: '{0} kilobajt',
-          two: '{0} kilobajta',
-          few: '{0} kilobajti',
-        ),
+        long: PluralForms(other: '{0} kilobajtov', one: '{0} kilobajt', two: '{0} kilobajta', few: '{0} kilobajti'),
         short: _f7,
       ),
       megabyte: ByStyle(
-        long: PluralForms(
-          other: '{0} megabajtov',
-          one: '{0} megabajt',
-          two: '{0} megabajta',
-          few: '{0} megabajti',
-        ),
+        long: PluralForms(other: '{0} megabajtov', one: '{0} megabajt', two: '{0} megabajta', few: '{0} megabajti'),
         short: _f9,
       ),
       gigabyte: ByStyle(
-        long: PluralForms(
-          other: '{0} gigabajtov',
-          one: '{0} gigabajt',
-          two: '{0} gigabajta',
-          few: '{0} gigabajti',
-        ),
+        long: PluralForms(other: '{0} gigabajtov', one: '{0} gigabajt', two: '{0} gigabajta', few: '{0} gigabajti'),
         short: _f11,
       ),
       terabyte: ByStyle(
-        long: PluralForms(
-          other: '{0} terabajtov',
-          one: '{0} terabajt',
-          two: '{0} terabajta',
-          few: '{0} terabajti',
-        ),
+        long: PluralForms(other: '{0} terabajtov', one: '{0} terabajt', two: '{0} terabajta', few: '{0} terabajti'),
         short: _f13,
       ),
       petabyte: ByStyle(
-        long: PluralForms(
-          other: '{0} petabajtov',
-          one: '{0} petabajt',
-          two: '{0} petabajta',
-          few: '{0} petabajti',
-        ),
+        long: PluralForms(other: '{0} petabajtov', one: '{0} petabajt', two: '{0} petabajta', few: '{0} petabajti'),
         short: _f15,
       ),
       meter: ByStyle(
-        long: PluralForms(
-          other: '{0} metrov',
-          one: '{0} meter',
-          two: '{0} metra',
-          few: '{0} metri',
-        ),
+        long: PluralForms(other: '{0} metrov', one: '{0} meter', two: '{0} metra', few: '{0} metri'),
         short: _f18,
       ),
       kilometer: ByStyle(
-        long: PluralForms(
-          other: '{0} kilometrov',
-          one: '{0} kilometer',
-          two: '{0} kilometra',
-          few: '{0} kilometri',
-        ),
+        long: PluralForms(other: '{0} kilometrov', one: '{0} kilometer', two: '{0} kilometra', few: '{0} kilometri'),
         short: _f20,
       ),
       foot: ByStyle(
-        long: PluralForms(
-          other: '{0} čevljev',
-          one: '{0} čevelj',
-          two: '{0} čevlja',
-          few: '{0} čevlji',
-        ),
+        long: PluralForms(other: '{0} čevljev', one: '{0} čevelj', two: '{0} čevlja', few: '{0} čevlji'),
         short: _f72,
       ),
       mile: ByStyle(
-        long: PluralForms(
-          other: '{0} milj',
-          one: '{0} milja',
-          two: '{0} milji',
-          few: '{0} milje',
-        ),
+        long: PluralForms(other: '{0} milj', one: '{0} milja', two: '{0} milji', few: '{0} milje'),
         short: _f122,
       ),
       gram: ByStyle(
-        long: PluralForms(
-          other: '{0} gramov',
-          one: '{0} gram',
-          two: '{0} grama',
-          few: '{0} grami',
-        ),
+        long: PluralForms(other: '{0} gramov', one: '{0} gram', two: '{0} grama', few: '{0} grami'),
         short: _f23,
       ),
       kilogram: ByStyle(
-        long: PluralForms(
-          other: '{0} kilogramov',
-          one: '{0} kilogram',
-          two: '{0} kilograma',
-          few: '{0} kilogrami',
-        ),
+        long: PluralForms(other: '{0} kilogramov', one: '{0} kilogram', two: '{0} kilograma', few: '{0} kilogrami'),
         short: _f25,
       ),
       ounce: ByStyle(
-        long: PluralForms(
-          other: '{0} unč',
-          one: '{0} unča',
-          two: '{0} unči',
-          few: '{0} unče',
-        ),
+        long: PluralForms(other: '{0} unč', one: '{0} unča', two: '{0} unči', few: '{0} unče'),
         short: _f75,
       ),
       pound: ByStyle(
-        long: PluralForms(
-          other: '{0} funtov',
-          one: '{0} funt',
-          two: '{0} funta',
-          few: '{0} funti',
-        ),
+        long: PluralForms(other: '{0} funtov', one: '{0} funt', two: '{0} funta', few: '{0} funti'),
         short: _f77,
       ),
       celsius: ByStyle(
@@ -19592,21 +16593,11 @@ const Map<String, CldrLocaleData> cldrLocales = {
         short: _f148,
       ),
       milliliter: ByStyle(
-        long: PluralForms(
-          other: '{0} militrov',
-          one: '{0} mililiter',
-          two: '{0} mililitra',
-          few: '{0} mililitri',
-        ),
+        long: PluralForms(other: '{0} militrov', one: '{0} mililiter', two: '{0} mililitra', few: '{0} mililitri'),
         short: _f34,
       ),
       liter: ByStyle(
-        long: PluralForms(
-          other: '{0} litrov',
-          one: '{0} liter',
-          two: '{0} litra',
-          few: '{0} litri',
-        ),
+        long: PluralForms(other: '{0} litrov', one: '{0} liter', two: '{0} litra', few: '{0} litri'),
         short: _f36,
       ),
       cubicMeter: ByStyle(
@@ -19628,12 +16619,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
         short: _f46,
       ),
       gallon: ByStyle(
-        long: PluralForms(
-          other: '{0} galon',
-          one: '{0} galona',
-          two: '{0} galoni',
-          few: '{0} galone',
-        ),
+        long: PluralForms(other: '{0} galon', one: '{0} galona', two: '{0} galoni', few: '{0} galone'),
         short: _f154,
       ),
       fluidOunceImperial: ByStyle(
@@ -19664,12 +16650,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
         short: _f38,
       ),
       hectare: ByStyle(
-        long: PluralForms(
-          other: '{0} hektarov',
-          one: '{0} hektar',
-          two: '{0} hektara',
-          few: '{0} hektari',
-        ),
+        long: PluralForms(other: '{0} hektarov', one: '{0} hektar', two: '{0} hektara', few: '{0} hektari'),
         short: _f39,
       ),
       squareKilometer: ByStyle(
@@ -19691,12 +16672,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
         short: _f89,
       ),
       acre: ByStyle(
-        long: PluralForms(
-          other: '{0} akrov',
-          one: '{0} aker',
-          two: '{0} akra',
-          few: '{0} akri',
-        ),
+        long: PluralForms(other: '{0} akrov', one: '{0} aker', two: '{0} akra', few: '{0} akri'),
         short: _f149,
       ),
       squareMile: ByStyle(
@@ -19710,12 +16686,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
     ),
     unitLists: ByStyle(
-      long: ListPattern(
-        two: '{0} in {1}',
-        start: '{0}, {1}',
-        middle: '{0}, {1}',
-        end: '{0} in {1}',
-      ),
+      long: ListPattern(two: '{0} in {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0} in {1}'),
     ),
     pluralRule: _plural28,
   ),
@@ -19726,14 +16697,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
     relative: RelativeTimeData(
       second: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'pas {0} sekondash',
-            one: 'pas {0} sekonde',
-          ),
-          past: PluralForms(
-            other: '{0} sekonda më parë',
-            one: '{0} sekondë më parë',
-          ),
+          future: PluralForms(other: 'pas {0} sekondash', one: 'pas {0} sekonde'),
+          past: PluralForms(other: '{0} sekonda më parë', one: '{0} sekondë më parë'),
           current: 'tani',
         ),
         short: RelativeUnit(
@@ -19745,10 +16710,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       minute: ByStyle(
         long: RelativeUnit(
           future: PluralForms(other: 'pas {0} minutash', one: 'pas {0} minute'),
-          past: PluralForms(
-            other: '{0} minuta më parë',
-            one: '{0} minutë më parë',
-          ),
+          past: PluralForms(other: '{0} minuta më parë', one: '{0} minutë më parë'),
           current: 'këtë minutë',
         ),
         short: RelativeUnit(
@@ -19793,27 +16755,15 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       quarter: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'pas {0} tremujorësh',
-            one: 'pas {0} tremujori',
-          ),
-          past: PluralForms(
-            other: '{0} tremujorë më parë',
-            one: '{0} tremujor më parë',
-          ),
+          future: PluralForms(other: 'pas {0} tremujorësh', one: 'pas {0} tremujori'),
+          past: PluralForms(other: '{0} tremujorë më parë', one: '{0} tremujor më parë'),
           previous: 'tremujorin e kaluar',
           current: 'këtë tremujor',
           next: 'tremujorin e ardhshëm',
         ),
       ),
       year: ByStyle(
-        long: RelativeUnit(
-          future: _f670,
-          past: _f671,
-          previous: 'vjet',
-          current: 'sivjet',
-          next: 'mot',
-        ),
+        long: RelativeUnit(future: _f670, past: _f671, previous: 'vjet', current: 'sivjet', next: 'mot'),
         short: RelativeUnit(
           future: _f670,
           past: _f671,
@@ -19902,10 +16852,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
         short: _f79,
       ),
       kilometerPerHour: ByStyle(
-        long: PluralForms(
-          other: '{0} kilometra në orë',
-          one: '{0} kilomentër në orë',
-        ),
+        long: PluralForms(other: '{0} kilometra në orë', one: '{0} kilomentër në orë'),
         short: PluralForms(other: '{0} km/orë'),
       ),
       milePerHour: ByStyle(
@@ -19925,10 +16872,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
         short: _f37,
       ),
       fluidOunce: ByStyle(
-        long: PluralForms(
-          other: '{0} onsë të lëngshëm',
-          one: '{0} ons i lëngshëm',
-        ),
+        long: PluralForms(other: '{0} onsë të lëngshëm', one: '{0} ons i lëngshëm'),
         short: _f46,
       ),
       gallon: ByStyle(
@@ -19936,17 +16880,11 @@ const Map<String, CldrLocaleData> cldrLocales = {
         short: _f154,
       ),
       fluidOunceImperial: ByStyle(
-        long: PluralForms(
-          other: '{0} onsë të lëngshëm imperial',
-          one: '{0} ons i lëngshëm imperial',
-        ),
+        long: PluralForms(other: '{0} onsë të lëngshëm imperial', one: '{0} ons i lëngshëm imperial'),
         short: _f47,
       ),
       gallonImperial: ByStyle(
-        long: PluralForms(
-          other: '{0} gallonë imperial',
-          one: '{0} gallon imperial',
-        ),
+        long: PluralForms(other: '{0} gallonë imperial', one: '{0} gallon imperial'),
         short: _f48,
       ),
       squareMeter: ByStyle(
@@ -19958,10 +16896,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
         short: _f39,
       ),
       squareKilometer: ByStyle(
-        long: PluralForms(
-          other: '{0} kilometra katrore',
-          one: '{0} kilometër katror',
-        ),
+        long: PluralForms(other: '{0} kilometra katrore', one: '{0} kilometër katror'),
         short: _f40,
       ),
       squareFoot: ByStyle(
@@ -19987,16 +16922,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
     relative: RelativeTimeData(
       second: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'за {0} секунди',
-            one: 'за {0} секунду',
-            few: 'за {0} секунде',
-          ),
-          past: PluralForms(
-            other: 'пре {0} секунди',
-            one: 'пре {0} секунде',
-            few: 'пре {0} секунде',
-          ),
+          future: PluralForms(other: 'за {0} секунди', one: 'за {0} секунду', few: 'за {0} секунде'),
+          past: PluralForms(other: 'пре {0} секунди', one: 'пре {0} секунде', few: 'пре {0} секунде'),
           current: 'сада',
         ),
         short: RelativeUnit(
@@ -20024,16 +16951,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       hour: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'за {0} сати',
-            one: 'за {0} сат',
-            few: 'за {0} сата',
-          ),
-          past: PluralForms(
-            other: 'пре {0} сати',
-            one: 'пре {0} сата',
-            few: 'пре {0} сата',
-          ),
+          future: PluralForms(other: 'за {0} сати', one: 'за {0} сат', few: 'за {0} сата'),
+          past: PluralForms(other: 'пре {0} сати', one: 'пре {0} сата', few: 'пре {0} сата'),
           current: 'овог сата',
         ),
         short: RelativeUnit(
@@ -20064,16 +16983,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       week: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'за {0} недеља',
-            one: 'за {0} недељу',
-            few: 'за {0} недеље',
-          ),
-          past: PluralForms(
-            other: 'пре {0} недеља',
-            one: 'пре {0} недеље',
-            few: 'пре {0} недеље',
-          ),
+          future: PluralForms(other: 'за {0} недеља', one: 'за {0} недељу', few: 'за {0} недеље'),
+          past: PluralForms(other: 'пре {0} недеља', one: 'пре {0} недеље', few: 'пре {0} недеље'),
           previous: 'прошле недеље',
           current: 'ове недеље',
           next: 'следеће недеље',
@@ -20095,16 +17006,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       month: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'за {0} месеци',
-            one: 'за {0} месец',
-            few: 'за {0} месеца',
-          ),
-          past: PluralForms(
-            other: 'пре {0} месеци',
-            one: 'пре {0} месеца',
-            few: 'пре {0} месеца',
-          ),
+          future: PluralForms(other: 'за {0} месеци', one: 'за {0} месец', few: 'за {0} месеца'),
+          past: PluralForms(other: 'пре {0} месеци', one: 'пре {0} месеца', few: 'пре {0} месеца'),
           previous: 'прошлог месеца',
           current: 'овог месеца',
           next: 'следећег месеца',
@@ -20142,16 +17045,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       year: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'за {0} година',
-            one: 'за {0} годину',
-            few: 'за {0} године',
-          ),
-          past: PluralForms(
-            other: 'пре {0} година',
-            one: 'пре {0} године',
-            few: 'пре {0} године',
-          ),
+          future: PluralForms(other: 'за {0} година', one: 'за {0} годину', few: 'за {0} године'),
+          past: PluralForms(other: 'пре {0} година', one: 'пре {0} године', few: 'пре {0} године'),
           previous: 'прошле године',
           current: 'ове године',
           next: 'следеће године',
@@ -20174,11 +17069,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
     ),
     units: UnitData(
       second: ByStyle(
-        long: PluralForms(
-          other: '{0} секунди',
-          one: '{0} секунда',
-          few: '{0} секунде',
-        ),
+        long: PluralForms(other: '{0} секунди', one: '{0} секунда', few: '{0} секунде'),
         short: _f115,
         narrow: _f93,
       ),
@@ -20201,11 +17092,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
         narrow: PluralForms(other: '{0} н'),
       ),
       month: ByStyle(
-        long: PluralForms(
-          other: '{0} месеци',
-          one: '{0} месец',
-          few: '{0} месеца',
-        ),
+        long: PluralForms(other: '{0} месеци', one: '{0} месец', few: '{0} месеца'),
         short: _f95,
         narrow: _f101,
       ),
@@ -20215,35 +17102,19 @@ const Map<String, CldrLocaleData> cldrLocales = {
         narrow: _f104,
       ),
       byte: ByStyle(
-        long: PluralForms(
-          other: '{0} бајтова',
-          one: '{0} бајт',
-          few: '{0} бајта',
-        ),
+        long: PluralForms(other: '{0} бајтова', one: '{0} бајт', few: '{0} бајта'),
         short: _f6,
       ),
       kilobyte: ByStyle(
-        long: PluralForms(
-          other: '{0} килобајтова',
-          one: '{0} килобајт',
-          few: '{0} килобајта',
-        ),
+        long: PluralForms(other: '{0} килобајтова', one: '{0} килобајт', few: '{0} килобајта'),
         short: _f7,
       ),
       megabyte: ByStyle(
-        long: PluralForms(
-          other: '{0} мегабајтова',
-          one: '{0} мегабајт',
-          few: '{0} мегабајта',
-        ),
+        long: PluralForms(other: '{0} мегабајтова', one: '{0} мегабајт', few: '{0} мегабајта'),
         short: _f9,
       ),
       gigabyte: ByStyle(
-        long: PluralForms(
-          other: '{0} гигабајтова',
-          one: '{0} гигабајт',
-          few: '{0} гигабајта',
-        ),
+        long: PluralForms(other: '{0} гигабајтова', one: '{0} гигабајт', few: '{0} гигабајта'),
         short: _f11,
       ),
       terabyte: ByStyle(
@@ -20251,27 +17122,15 @@ const Map<String, CldrLocaleData> cldrLocales = {
         short: _f13,
       ),
       petabyte: ByStyle(
-        long: PluralForms(
-          other: '{0} петабајтова',
-          one: '{0} петабајт',
-          few: '{0} петабајта',
-        ),
+        long: PluralForms(other: '{0} петабајтова', one: '{0} петабајт', few: '{0} петабајта'),
         short: _f15,
       ),
       meter: ByStyle(
-        long: PluralForms(
-          other: '{0} метара',
-          one: '{0} метар',
-          few: '{0} метра',
-        ),
+        long: PluralForms(other: '{0} метара', one: '{0} метар', few: '{0} метра'),
         short: _f18,
       ),
       kilometer: ByStyle(
-        long: PluralForms(
-          other: '{0} километара',
-          one: '{0} километар',
-          few: '{0} километра',
-        ),
+        long: PluralForms(other: '{0} километара', one: '{0} километар', few: '{0} километра'),
         short: _f20,
       ),
       foot: ByStyle(
@@ -20283,35 +17142,19 @@ const Map<String, CldrLocaleData> cldrLocales = {
       kilogram: _s28,
       ounce: ByStyle(long: _f674, short: _f75, narrow: _f674),
       pound: ByStyle(
-        long: PluralForms(
-          other: '{0} фунти',
-          one: '{0} фунта',
-          few: '{0} фунте',
-        ),
+        long: PluralForms(other: '{0} фунти', one: '{0} фунта', few: '{0} фунте'),
         short: _f77,
       ),
       celsius: ByStyle(
-        long: PluralForms(
-          other: '{0} степени Целзијуса',
-          one: '{0} степен Целзијуса',
-          few: '{0} степена Целзијуса',
-        ),
+        long: PluralForms(other: '{0} степени Целзијуса', one: '{0} степен Целзијуса', few: '{0} степена Целзијуса'),
         short: _f78,
       ),
       fahrenheit: ByStyle(
-        long: PluralForms(
-          other: '{0} степени Фаренхајта',
-          one: '{0} степен Фаренхајта',
-          few: '{0} степена Фаренхајта',
-        ),
+        long: PluralForms(other: '{0} степени Фаренхајта', one: '{0} степен Фаренхајта', few: '{0} степена Фаренхајта'),
         short: _f79,
       ),
       kilometerPerHour: ByStyle(
-        long: PluralForms(
-          other: '{0} километара на сат',
-          one: '{0} километар на сат',
-          few: '{0} километра на сат',
-        ),
+        long: PluralForms(other: '{0} километара на сат', one: '{0} километар на сат', few: '{0} километра на сат'),
         short: _f31,
       ),
       milePerHour: ByStyle(
@@ -20319,35 +17162,19 @@ const Map<String, CldrLocaleData> cldrLocales = {
         short: _f148,
       ),
       milliliter: ByStyle(
-        long: PluralForms(
-          other: '{0} милилитара',
-          one: '{0} милилитар',
-          few: '{0} милилитра',
-        ),
+        long: PluralForms(other: '{0} милилитара', one: '{0} милилитар', few: '{0} милилитра'),
         short: _f82,
       ),
       liter: ByStyle(
-        long: PluralForms(
-          other: '{0} литара',
-          one: '{0} литар',
-          few: '{0} литра',
-        ),
+        long: PluralForms(other: '{0} литара', one: '{0} литар', few: '{0} литра'),
         short: _f36,
       ),
       cubicMeter: ByStyle(
-        long: PluralForms(
-          other: '{0} кубних метара',
-          one: '{0} кубни метар',
-          few: '{0} кубна метра',
-        ),
+        long: PluralForms(other: '{0} кубних метара', one: '{0} кубни метар', few: '{0} кубна метра'),
         short: _f37,
       ),
       fluidOunce: ByStyle(
-        long: PluralForms(
-          other: '{0} унци течности',
-          one: '{0} унца течности',
-          few: '{0} унце течности',
-        ),
+        long: PluralForms(other: '{0} унци течности', one: '{0} унца течности', few: '{0} унце течности'),
         short: _f46,
       ),
       gallon: ByStyle(long: _f125, short: _f154),
@@ -20362,11 +17189,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       gallonImperial: ByStyle(long: _f127, short: _f48, narrow: _f675),
       squareMeter: ByStyle(
-        long: PluralForms(
-          other: '{0} квадратних метара',
-          one: '{0} квадратни метар',
-          few: '{0} квадратна метра',
-        ),
+        long: PluralForms(other: '{0} квадратних метара', one: '{0} квадратни метар', few: '{0} квадратна метра'),
         short: _f38,
       ),
       hectare: _s29,
@@ -20379,11 +17202,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
         short: _f40,
       ),
       squareFoot: ByStyle(
-        long: PluralForms(
-          other: '{0} квадратних стопа',
-          one: '{0} квадратна стопа',
-          few: '{0} квадратне стопе',
-        ),
+        long: PluralForms(other: '{0} квадратних стопа', one: '{0} квадратна стопа', few: '{0} квадратне стопе'),
         short: _f89,
       ),
       acre: ByStyle(
@@ -20391,11 +17210,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
         short: _f149,
       ),
       squareMile: ByStyle(
-        long: PluralForms(
-          other: '{0} квадратних миља',
-          one: '{0} квадратна миља',
-          few: '{0} квадратне миље',
-        ),
+        long: PluralForms(other: '{0} квадратних миља', one: '{0} квадратна миља', few: '{0} квадратне миље'),
         short: _f128,
       ),
     ),
@@ -20410,11 +17225,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       second: ByStyle(
         long: RelativeUnit(
           future: _f190,
-          past: PluralForms(
-            other: 'pre {0} sekundi',
-            one: 'pre {0} sekunde',
-            few: 'pre {0} sekunde',
-          ),
+          past: PluralForms(other: 'pre {0} sekundi', one: 'pre {0} sekunde', few: 'pre {0} sekunde'),
           current: 'sada',
         ),
         short: RelativeUnit(
@@ -20443,11 +17254,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       hour: ByStyle(
         long: RelativeUnit(
           future: _f194,
-          past: PluralForms(
-            other: 'pre {0} sati',
-            one: 'pre {0} sata',
-            few: 'pre {0} sata',
-          ),
+          past: PluralForms(other: 'pre {0} sati', one: 'pre {0} sata', few: 'pre {0} sata'),
           current: 'ovog sata',
         ),
         short: RelativeUnit(
@@ -20478,16 +17285,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       week: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'za {0} nedelja',
-            one: 'za {0} nedelju',
-            few: 'za {0} nedelje',
-          ),
-          past: PluralForms(
-            other: 'pre {0} nedelja',
-            one: 'pre {0} nedelje',
-            few: 'pre {0} nedelje',
-          ),
+          future: PluralForms(other: 'za {0} nedelja', one: 'za {0} nedelju', few: 'za {0} nedelje'),
+          past: PluralForms(other: 'pre {0} nedelja', one: 'pre {0} nedelje', few: 'pre {0} nedelje'),
           previous: 'prošle nedelje',
           current: 'ove nedelje',
           next: 'sledeće nedelje',
@@ -20509,16 +17308,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       month: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'za {0} meseci',
-            one: 'za {0} mesec',
-            few: 'za {0} meseca',
-          ),
-          past: PluralForms(
-            other: 'pre {0} meseci',
-            one: 'pre {0} meseca',
-            few: 'pre {0} meseca',
-          ),
+          future: PluralForms(other: 'za {0} meseci', one: 'za {0} mesec', few: 'za {0} meseca'),
+          past: PluralForms(other: 'pre {0} meseci', one: 'pre {0} meseca', few: 'pre {0} meseca'),
           previous: 'prošlog meseca',
           current: 'ovog meseca',
           next: 'sledećeg meseca',
@@ -20557,11 +17348,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       year: ByStyle(
         long: RelativeUnit(
           future: _f199,
-          past: PluralForms(
-            other: 'pre {0} godina',
-            one: 'pre {0} godine',
-            few: 'pre {0} godine',
-          ),
+          past: PluralForms(other: 'pre {0} godina', one: 'pre {0} godine', few: 'pre {0} godine'),
           previous: 'prošle godine',
           current: 'ove godine',
           next: 'sledeće godine',
@@ -20600,11 +17387,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
         narrow: _f384,
       ),
       month: ByStyle(
-        long: PluralForms(
-          other: '{0} meseci',
-          one: '{0} mesec',
-          few: '{0} meseca',
-        ),
+        long: PluralForms(other: '{0} meseci', one: '{0} mesec', few: '{0} meseca'),
         short: _f665,
         narrow: _f18,
       ),
@@ -20615,36 +17398,20 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       byte: ByStyle(long: _f209, short: _f6),
       kilobyte: ByStyle(
-        long: PluralForms(
-          other: '{0} kilobajtova',
-          one: '{0} kilobajt',
-          few: '{0} kilobajta',
-        ),
+        long: PluralForms(other: '{0} kilobajtova', one: '{0} kilobajt', few: '{0} kilobajta'),
         short: _f7,
       ),
       megabyte: ByStyle(
-        long: PluralForms(
-          other: '{0} megabajtova',
-          one: '{0} megabajt',
-          few: '{0} megabajta',
-        ),
+        long: PluralForms(other: '{0} megabajtova', one: '{0} megabajt', few: '{0} megabajta'),
         short: _f9,
       ),
       gigabyte: ByStyle(
-        long: PluralForms(
-          other: '{0} gigabajtova',
-          one: '{0} gigabajt',
-          few: '{0} gigabajta',
-        ),
+        long: PluralForms(other: '{0} gigabajtova', one: '{0} gigabajt', few: '{0} gigabajta'),
         short: _f11,
       ),
       terabyte: _s81,
       petabyte: ByStyle(
-        long: PluralForms(
-          other: '{0} petabajtova',
-          one: '{0} petabajt',
-          few: '{0} petabajta',
-        ),
+        long: PluralForms(other: '{0} petabajtova', one: '{0} petabajt', few: '{0} petabajta'),
         short: _f15,
       ),
       meter: _s83,
@@ -20663,11 +17430,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       liter: ByStyle(long: _f218, short: _f36),
       cubicMeter: _s93,
       fluidOunce: ByStyle(
-        long: PluralForms(
-          other: '{0} unci tečnosti',
-          one: '{0} unca tečnosti',
-          few: '{0} unce tečnosti',
-        ),
+        long: PluralForms(other: '{0} unci tečnosti', one: '{0} unca tečnosti', few: '{0} unce tečnosti'),
         short: _f46,
       ),
       gallon: _s94,
@@ -20702,10 +17465,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       second: ByStyle(
         long: RelativeUnit(
           future: _f257,
-          past: PluralForms(
-            other: 'för {0} sekunder sedan',
-            one: 'för {0} sekund sedan',
-          ),
+          past: PluralForms(other: 'för {0} sekunder sedan', one: 'för {0} sekund sedan'),
           current: 'nu',
         ),
         short: RelativeUnit(
@@ -20722,10 +17482,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       minute: ByStyle(
         long: RelativeUnit(
           future: PluralForms(other: 'om {0} minuter', one: 'om {0} minut'),
-          past: PluralForms(
-            other: 'för {0} minuter sedan',
-            one: 'för {0} minut sedan',
-          ),
+          past: PluralForms(other: 'för {0} minuter sedan', one: 'för {0} minut sedan'),
           current: 'denna minut',
         ),
         short: RelativeUnit(
@@ -20742,10 +17499,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       hour: ByStyle(
         long: RelativeUnit(
           future: PluralForms(other: 'om {0} timmar', one: 'om {0} timme'),
-          past: PluralForms(
-            other: 'för {0} timmar sedan',
-            one: 'för {0} timme sedan',
-          ),
+          past: PluralForms(other: 'för {0} timmar sedan', one: 'för {0} timme sedan'),
           current: 'denna timme',
         ),
         short: RelativeUnit(
@@ -20762,10 +17516,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       day: ByStyle(
         long: RelativeUnit(
           future: PluralForms(other: 'om {0} dagar', one: 'om {0} dag'),
-          past: PluralForms(
-            other: 'för {0} dagar sedan',
-            one: 'för {0} dag sedan',
-          ),
+          past: PluralForms(other: 'för {0} dagar sedan', one: 'för {0} dag sedan'),
           beforePrevious: 'i förrgår',
           previous: 'i går',
           current: 'i dag',
@@ -20774,10 +17525,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
         ),
         short: RelativeUnit(
           future: PluralForms(other: 'om {0} d'),
-          past: PluralForms(
-            other: 'för\u{A0}{0}\u{A0}d sedan',
-            one: 'för {0} d sedan',
-          ),
+          past: PluralForms(other: 'för\u{A0}{0}\u{A0}d sedan', one: 'för {0} d sedan'),
           beforePrevious: 'i förrgår',
           previous: 'i går',
           current: 'i dag',
@@ -20797,10 +17545,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       week: ByStyle(
         long: RelativeUnit(
           future: PluralForms(other: 'om {0} veckor', one: 'om {0} vecka'),
-          past: PluralForms(
-            other: 'för {0} veckor sedan',
-            one: 'för {0} vecka sedan',
-          ),
+          past: PluralForms(other: 'för {0} veckor sedan', one: 'för {0} vecka sedan'),
           previous: 'förra veckan',
           current: 'denna vecka',
           next: 'nästa vecka',
@@ -20823,10 +17568,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       month: ByStyle(
         long: RelativeUnit(
           future: PluralForms(other: 'om {0} månader', one: 'om {0} månad'),
-          past: PluralForms(
-            other: 'för {0} månader sedan',
-            one: 'för {0} månad sedan',
-          ),
+          past: PluralForms(other: 'för {0} månader sedan', one: 'för {0} månad sedan'),
           previous: 'förra månaden',
           current: 'den här månaden',
           next: 'nästa månad',
@@ -20951,10 +17693,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
         narrow: _f78,
       ),
       fahrenheit: ByStyle(
-        long: PluralForms(
-          other: '{0} grader Fahrenheit',
-          one: '{0} grad Fahrenheit',
-        ),
+        long: PluralForms(other: '{0} grader Fahrenheit', one: '{0} grad Fahrenheit'),
         short: _f28,
         narrow: _f79,
       ),
@@ -20988,10 +17727,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
         narrow: _f614,
       ),
       acre: ByStyle(
-        long: PluralForms(
-          other: '{0} engelska tunnland',
-          one: '{0} engelskt tunnland',
-        ),
+        long: PluralForms(other: '{0} engelska tunnland', one: '{0} engelskt tunnland'),
         short: _f149,
         narrow: _f43,
       ),
@@ -21012,48 +17748,33 @@ const Map<String, CldrLocaleData> cldrLocales = {
       second: ByStyle(
         long: RelativeUnit(
           future: PluralForms(other: 'baada ya sekunde {0}'),
-          past: PluralForms(
-            other: 'Sekunde {0} zilizopita',
-            one: 'Sekunde {0} iliyopita',
-          ),
+          past: PluralForms(other: 'Sekunde {0} zilizopita', one: 'Sekunde {0} iliyopita'),
           current: 'sasa hivi',
         ),
       ),
       minute: ByStyle(
         long: RelativeUnit(
           future: PluralForms(other: 'baada ya dakika {0}'),
-          past: PluralForms(
-            other: 'dakika {0} zilizopita',
-            one: 'dakika {0} iliyopita',
-          ),
+          past: PluralForms(other: 'dakika {0} zilizopita', one: 'dakika {0} iliyopita'),
           current: 'dakika hii',
         ),
       ),
       hour: ByStyle(
         long: RelativeUnit(
           future: _f676,
-          past: PluralForms(
-            other: 'saa {0} zilizopita',
-            one: 'saa {0} iliyopita',
-          ),
+          past: PluralForms(other: 'saa {0} zilizopita', one: 'saa {0} iliyopita'),
           current: 'saa hii',
         ),
         narrow: RelativeUnit(
           future: _f676,
-          past: PluralForms(
-            other: 'Saa {0} zilizopita',
-            one: 'Saa {0} iliyopita',
-          ),
+          past: PluralForms(other: 'Saa {0} zilizopita', one: 'Saa {0} iliyopita'),
           current: 'saa hii',
         ),
       ),
       day: ByStyle(
         long: RelativeUnit(
           future: PluralForms(other: 'baada ya siku {0}'),
-          past: PluralForms(
-            other: 'siku {0} zilizopita',
-            one: 'siku {0} iliyopita',
-          ),
+          past: PluralForms(other: 'siku {0} zilizopita', one: 'siku {0} iliyopita'),
           beforePrevious: 'juzi',
           previous: 'jana',
           current: 'leo',
@@ -21064,10 +17785,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       week: ByStyle(
         long: RelativeUnit(
           future: PluralForms(other: 'baada ya wiki {0}'),
-          past: PluralForms(
-            other: 'wiki {0} zilizopita',
-            one: 'wiki {0} iliyopita',
-          ),
+          past: PluralForms(other: 'wiki {0} zilizopita', one: 'wiki {0} iliyopita'),
           previous: 'wiki iliyopita',
           current: 'wiki hii',
           next: 'wiki ijayo',
@@ -21075,14 +17793,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       month: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'baada ya miezi {0}',
-            one: 'baada ya mwezi {0}',
-          ),
-          past: PluralForms(
-            other: 'miezi {0} iliyopita',
-            one: 'mwezi {0} uliopita',
-          ),
+          future: PluralForms(other: 'baada ya miezi {0}', one: 'baada ya mwezi {0}'),
+          past: PluralForms(other: 'miezi {0} iliyopita', one: 'mwezi {0} uliopita'),
           previous: 'mwezi uliopita',
           current: 'mwezi huu',
           next: 'mwezi ujao',
@@ -21091,10 +17803,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       quarter: ByStyle(
         long: RelativeUnit(
           future: PluralForms(other: 'baada ya robo {0}'),
-          past: PluralForms(
-            other: 'robo {0} zilizopita',
-            one: 'robo {0} iliyopita',
-          ),
+          past: PluralForms(other: 'robo {0} zilizopita', one: 'robo {0} iliyopita'),
           previous: 'robo ya mwaka iliyopita',
           current: 'robo hii ya mwaka',
           next: 'robo ya mwaka inayofuata',
@@ -21102,14 +17811,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       year: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'baada ya miaka {0}',
-            one: 'baada ya mwaka {0}',
-          ),
-          past: PluralForms(
-            other: 'miaka {0} iliyopita',
-            one: 'mwaka {0} uliopita',
-          ),
+          future: PluralForms(other: 'baada ya miaka {0}', one: 'baada ya mwaka {0}'),
+          past: PluralForms(other: 'miaka {0} iliyopita', one: 'mwaka {0} uliopita'),
           previous: 'mwaka uliopita',
           current: 'mwaka huu',
           next: 'mwaka ujao',
@@ -21193,18 +17896,12 @@ const Map<String, CldrLocaleData> cldrLocales = {
         short: PluralForms(other: 'mita {0} za ujazo', one: 'm³ {0}'),
       ),
       fluidOunce: ByStyle(
-        long: PluralForms(
-          other: 'aunsi {0} za ujazo',
-          one: 'aunsi {0} ya ujazo',
-        ),
+        long: PluralForms(other: 'aunsi {0} za ujazo', one: 'aunsi {0} ya ujazo'),
         short: PluralForms(other: 'fl oz {0}'),
       ),
       gallon: ByStyle(long: PluralForms(other: 'galoni {0}')),
       fluidOunceImperial: ByStyle(
-        long: PluralForms(
-          other: 'aunsi {0} za ujazo za Uingereza',
-          one: 'aunsi {0} ya ujazo ya Uingereza',
-        ),
+        long: PluralForms(other: 'aunsi {0} za ujazo za Uingereza', one: 'aunsi {0} ya ujazo ya Uingereza'),
         short: PluralForms(other: 'fl oz Imp. {0}'),
       ),
       gallonImperial: ByStyle(long: PluralForms(other: 'gal Imp. {0}')),
@@ -21217,10 +17914,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
         narrow: PluralForms(other: 'ha {0}'),
       ),
       squareKilometer: ByStyle(
-        long: PluralForms(
-          other: 'kilomita {0} za mraba',
-          one: 'kilomita {0} ya mraba',
-        ),
+        long: PluralForms(other: 'kilomita {0} za mraba', one: 'kilomita {0} ya mraba'),
         short: PluralForms(other: 'km² {0}'),
       ),
       squareFoot: ByStyle(
@@ -21232,21 +17926,13 @@ const Map<String, CldrLocaleData> cldrLocales = {
         narrow: PluralForms(other: 'Ekari {0}'),
       ),
       squareMile: ByStyle(
-        long: PluralForms(
-          other: 'maili {0} za mraba',
-          one: 'maili {0} ya mraba',
-        ),
+        long: PluralForms(other: 'maili {0} za mraba', one: 'maili {0} ya mraba'),
         short: PluralForms(other: 'sq mi {0}'),
         narrow: PluralForms(other: 'mi² {0}'),
       ),
     ),
     unitLists: ByStyle(
-      long: ListPattern(
-        two: '{0} na {1}',
-        start: '{0}, {1}',
-        middle: '{0}, {1}',
-        end: '{0} na {1}',
-      ),
+      long: ListPattern(two: '{0} na {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0} na {1}'),
     ),
     pluralRule: _plural11,
   ),
@@ -21258,10 +17944,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       second: ByStyle(
         long: RelativeUnit(
           future: _f677,
-          past: PluralForms(
-            other: '{0} விநாடிகளுக்கு முன்',
-            one: '{0} விநாடிக்கு முன்',
-          ),
+          past: PluralForms(other: '{0} விநாடிகளுக்கு முன்', one: '{0} விநாடிக்கு முன்'),
           current: 'இப்போது',
         ),
         short: RelativeUnit(future: _f677, past: _f678, current: 'இப்போது'),
@@ -21269,14 +17952,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       minute: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: '{0} நிமிடங்களில்',
-            one: '{0} நிமிடத்தில்',
-          ),
-          past: PluralForms(
-            other: '{0} நிமிடங்களுக்கு முன்',
-            one: '{0} நிமிடத்திற்கு முன்',
-          ),
+          future: PluralForms(other: '{0} நிமிடங்களில்', one: '{0} நிமிடத்தில்'),
+          past: PluralForms(other: '{0} நிமிடங்களுக்கு முன்', one: '{0} நிமிடத்திற்கு முன்'),
           current: 'இந்த ஒரு நிமிடத்தில்',
         ),
         short: RelativeUnit(
@@ -21296,24 +17973,13 @@ const Map<String, CldrLocaleData> cldrLocales = {
           past: PluralForms(other: '{0} மணிநேரம் முன்'),
           current: 'இந்த ஒரு மணிநேரத்தில்',
         ),
-        short: RelativeUnit(
-          future: _f681,
-          past: _f682,
-          current: 'இந்த ஒரு மணிநேரத்தில்',
-        ),
-        narrow: RelativeUnit(
-          future: _f683,
-          past: _f682,
-          current: 'இந்த ஒரு மணிநேரத்தில்',
-        ),
+        short: RelativeUnit(future: _f681, past: _f682, current: 'இந்த ஒரு மணிநேரத்தில்'),
+        narrow: RelativeUnit(future: _f683, past: _f682, current: 'இந்த ஒரு மணிநேரத்தில்'),
       ),
       day: ByStyle(
         long: RelativeUnit(
           future: PluralForms(other: '{0} நாட்களில்', one: '{0} நாளில்'),
-          past: PluralForms(
-            other: '{0} நாட்களுக்கு முன்',
-            one: '{0} நாளுக்கு முன்',
-          ),
+          past: PluralForms(other: '{0} நாட்களுக்கு முன்', one: '{0} நாளுக்கு முன்'),
           beforePrevious: 'நேற்று முன்தினம்',
           previous: 'நேற்று',
           current: 'இன்று',
@@ -21333,10 +17999,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       week: ByStyle(
         long: RelativeUnit(
           future: PluralForms(other: '{0} வாரங்களில்', one: '{0} வாரத்தில்'),
-          past: PluralForms(
-            other: '{0} வாரங்களுக்கு முன்',
-            one: '{0} வாரத்திற்கு முன்',
-          ),
+          past: PluralForms(other: '{0} வாரங்களுக்கு முன்', one: '{0} வாரத்திற்கு முன்'),
           previous: 'கடந்த வாரம்',
           current: 'இந்த வாரம்',
           next: 'அடுத்த வாரம்',
@@ -21359,10 +18022,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       month: ByStyle(
         long: RelativeUnit(
           future: PluralForms(other: '{0} மாதங்களில்', one: '{0} மாதத்தில்'),
-          past: PluralForms(
-            other: '{0} மாதங்களுக்கு முன்',
-            one: '{0} மாதத்துக்கு முன்',
-          ),
+          past: PluralForms(other: '{0} மாதங்களுக்கு முன்', one: '{0} மாதத்துக்கு முன்'),
           previous: 'கடந்த மாதம்',
           current: 'இந்த மாதம்',
           next: 'அடுத்த மாதம்',
@@ -21385,10 +18045,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       quarter: ByStyle(
         long: RelativeUnit(
           future: _f684,
-          past: PluralForms(
-            other: '{0} காலாண்டுகளுக்கு முன்',
-            one: '{0} காலாண்டுக்கு முன்',
-          ),
+          past: PluralForms(other: '{0} காலாண்டுகளுக்கு முன்', one: '{0} காலாண்டுக்கு முன்'),
           previous: 'கடந்த காலாண்டு',
           current: 'இந்த காலாண்டு',
           next: 'அடுத்த காலாண்டு',
@@ -21411,10 +18068,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       year: ByStyle(
         long: RelativeUnit(
           future: PluralForms(other: '{0} ஆண்டுகளில்', one: '{0} ஆண்டில்'),
-          past: PluralForms(
-            other: '{0} ஆண்டுகளுக்கு முன்',
-            one: '{0} ஆண்டிற்கு முன்',
-          ),
+          past: PluralForms(other: '{0} ஆண்டுகளுக்கு முன்', one: '{0} ஆண்டிற்கு முன்'),
           previous: 'கடந்த ஆண்டு',
           current: 'இந்த ஆண்டு',
           next: 'அடுத்த ஆண்டு',
@@ -21539,26 +18193,17 @@ const Map<String, CldrLocaleData> cldrLocales = {
         narrow: _f29,
       ),
       kilometerPerHour: ByStyle(
-        long: PluralForms(
-          other: '{0} கிலோமீட்டர்கள்/மணிநேரம்',
-          one: '{0} கிலோமீட்டர்/மணிநேரம்',
-        ),
+        long: PluralForms(other: '{0} கிலோமீட்டர்கள்/மணிநேரம்', one: '{0} கிலோமீட்டர்/மணிநேரம்'),
         short: _f31,
         narrow: _f176,
       ),
       milePerHour: ByStyle(
-        long: PluralForms(
-          other: '{0} மைல்கள்/மணிநேரம்',
-          one: '{0} மைல்/மணிநேரம்',
-        ),
+        long: PluralForms(other: '{0} மைல்கள்/மணிநேரம்', one: '{0} மைல்/மணிநேரம்'),
         short: _f123,
         narrow: _f32,
       ),
       milliliter: ByStyle(
-        long: PluralForms(
-          other: '{0} மில்லிலிட்டர்கள்',
-          one: '{0} மில்லிலிட்டர்',
-        ),
+        long: PluralForms(other: '{0} மில்லிலிட்டர்கள்', one: '{0} மில்லிலிட்டர்'),
         short: _f82,
         narrow: _f241,
       ),
@@ -21573,10 +18218,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
         narrow: _f180,
       ),
       fluidOunce: ByStyle(
-        long: PluralForms(
-          other: '{0} திரவ அவுன்ஸ்கள்',
-          one: '{0} திரவ அவுன்ஸ்',
-        ),
+        long: PluralForms(other: '{0} திரவ அவுன்ஸ்கள்', one: '{0} திரவ அவுன்ஸ்'),
         short: PluralForms(other: '{0} தி. அவு.'),
         narrow: PluralForms(other: '{0}தி.அவு.'),
       ),
@@ -21586,26 +18228,17 @@ const Map<String, CldrLocaleData> cldrLocales = {
         narrow: PluralForms(other: '{0}கேல.'),
       ),
       fluidOunceImperial: ByStyle(
-        long: PluralForms(
-          other: '{0} இம்பீரியல் திரவ அவுன்ஸ்கள்',
-          one: '{0} இம்பீரியல் திரவ அவுன்ஸ்',
-        ),
+        long: PluralForms(other: '{0} இம்பீரியல் திரவ அவுன்ஸ்கள்', one: '{0} இம்பீரியல் திரவ அவுன்ஸ்'),
         short: PluralForms(other: '{0} தி. அவு. இம்பீ.'),
         narrow: PluralForms(other: '{0}தி. அ. இ.'),
       ),
       gallonImperial: ByStyle(
-        long: PluralForms(
-          other: '{0} இம்பீ. கேலன்கள்',
-          one: '{0} இம்பீ. கேலன்',
-        ),
+        long: PluralForms(other: '{0} இம்பீ. கேலன்கள்', one: '{0} இம்பீ. கேலன்'),
         short: PluralForms(other: '{0} கேல. இம்.'),
         narrow: PluralForms(other: '{0}கே.இம்.'),
       ),
       squareMeter: ByStyle(
-        long: PluralForms(
-          other: '{0} சதுர மீட்டர்கள்',
-          one: '{0} சதுர மீட்டர்',
-        ),
+        long: PluralForms(other: '{0} சதுர மீட்டர்கள்', one: '{0} சதுர மீட்டர்'),
         short: _f38,
       ),
       hectare: ByStyle(
@@ -21613,10 +18246,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
         short: _f39,
       ),
       squareKilometer: ByStyle(
-        long: PluralForms(
-          other: '{0} சதுர கிலோமீட்டர்கள்',
-          one: '{0} சதுர கிலோமீட்டர்',
-        ),
+        long: PluralForms(other: '{0} சதுர கிலோமீட்டர்கள்', one: '{0} சதுர கிலோமீட்டர்'),
         short: _f40,
       ),
       squareFoot: ByStyle(
@@ -21645,10 +18275,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       second: ByStyle(
         long: RelativeUnit(
           future: _f686,
-          past: PluralForms(
-            other: '{0} సెకన్ల క్రితం',
-            one: '{0} సెకను క్రితం',
-          ),
+          past: PluralForms(other: '{0} సెకన్ల క్రితం', one: '{0} సెకను క్రితం'),
           current: 'ప్రస్తుతం',
         ),
         short: RelativeUnit(future: _f686, past: _f687, current: 'ప్రస్తుతం'),
@@ -21661,10 +18288,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       minute: ByStyle(
         long: RelativeUnit(
           future: PluralForms(other: '{0} నిమిషాల్లో', one: '{0} నిమిషంలో'),
-          past: PluralForms(
-            other: '{0} నిమిషాల క్రితం',
-            one: '{0} నిమిషం క్రితం',
-          ),
+          past: PluralForms(other: '{0} నిమిషాల క్రితం', one: '{0} నిమిషం క్రితం'),
           current: 'ఈ నిమిషం',
         ),
         short: RelativeUnit(
@@ -21717,10 +18341,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       quarter: ByStyle(
         long: RelativeUnit(
           future: _f688,
-          past: PluralForms(
-            other: '{0} త్రైమాసికాల క్రితం',
-            one: '{0} త్రైమాసికం క్రితం',
-          ),
+          past: PluralForms(other: '{0} త్రైమాసికాల క్రితం', one: '{0} త్రైమాసికం క్రితం'),
           previous: 'గత త్రైమాసికం',
           current: 'ఈ త్రైమాసికం',
           next: 'తదుపరి త్రైమాసికం',
@@ -21743,28 +18364,13 @@ const Map<String, CldrLocaleData> cldrLocales = {
       year: ByStyle(
         long: RelativeUnit(
           future: PluralForms(other: '{0} సంవత్సరాల్లో', one: '{0} సంవత్సరంలో'),
-          past: PluralForms(
-            other: '{0} సంవత్సరాల క్రితం',
-            one: '{0} సంవత్సరం క్రితం',
-          ),
+          past: PluralForms(other: '{0} సంవత్సరాల క్రితం', one: '{0} సంవత్సరం క్రితం'),
           previous: 'గత సంవత్సరం',
           current: 'ఈ సంవత్సరం',
           next: 'తదుపరి సంవత్సరం',
         ),
-        short: RelativeUnit(
-          future: _f690,
-          past: _f691,
-          previous: 'గత సంవ.',
-          current: 'ఈ సంవ.',
-          next: 'తదుపరి సంవ.',
-        ),
-        narrow: RelativeUnit(
-          future: _f690,
-          past: _f691,
-          previous: 'గత సం.',
-          current: 'ఈ సం.',
-          next: 'తదుపరి సం.',
-        ),
+        short: RelativeUnit(future: _f690, past: _f691, previous: 'గత సంవ.', current: 'ఈ సంవ.', next: 'తదుపరి సంవ.'),
+        narrow: RelativeUnit(future: _f690, past: _f691, previous: 'గత సం.', current: 'ఈ సం.', next: 'తదుపరి సం.'),
       ),
     ),
     units: UnitData(
@@ -21865,10 +18471,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
         short: PluralForms(other: '{0} పౌ.'),
       ),
       celsius: ByStyle(
-        long: PluralForms(
-          other: '{0} డిగ్రీల సెల్సియస్',
-          one: '{0} డిగ్రీ సెల్సియస్',
-        ),
+        long: PluralForms(other: '{0} డిగ్రీల సెల్సియస్', one: '{0} డిగ్రీ సెల్సియస్'),
         short: PluralForms(other: '{0}°సెల్సి'),
       ),
       fahrenheit: ByStyle(
@@ -21876,10 +18479,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
         short: PluralForms(other: '{0}°ఫా'),
       ),
       kilometerPerHour: ByStyle(
-        long: PluralForms(
-          other: 'గంటకు {0} కిలోమీటర్లు',
-          one: 'గంటకు {0} కిలోమీటరు',
-        ),
+        long: PluralForms(other: 'గంటకు {0} కిలోమీటర్లు', one: 'గంటకు {0} కిలోమీటరు'),
         short: PluralForms(other: '{0} కి.మీ/గం'),
         narrow: PluralForms(other: '{0}కి.మీ/గం'),
       ),
@@ -21898,17 +18498,11 @@ const Map<String, CldrLocaleData> cldrLocales = {
         narrow: PluralForms(other: '{0}లీ'),
       ),
       cubicMeter: ByStyle(
-        long: PluralForms(
-          other: '{0} క్యూబిక్ మీటర్లు',
-          one: '{0} క్యూబిక్ మీటరు',
-        ),
+        long: PluralForms(other: '{0} క్యూబిక్ మీటర్లు', one: '{0} క్యూబిక్ మీటరు'),
         short: PluralForms(other: '{0} మీ³'),
       ),
       fluidOunce: ByStyle(
-        long: PluralForms(
-          other: '{0} ద్రవరూప ఔన్సులు',
-          one: '{0} ద్రవరూప ఔన్సు',
-        ),
+        long: PluralForms(other: '{0} ద్రవరూప ఔన్సులు', one: '{0} ద్రవరూప ఔన్సు'),
         short: PluralForms(other: '{0} ద్ర.ఔ.'),
       ),
       gallon: ByStyle(
@@ -21916,18 +18510,12 @@ const Map<String, CldrLocaleData> cldrLocales = {
         short: PluralForms(other: '{0} గ్యా.'),
       ),
       fluidOunceImperial: ByStyle(
-        long: PluralForms(
-          other: '{0} ఇంపీ. ద్రవ ఔన్సులు',
-          one: '{0} ఇంపీ. ద్రవ ఔన్సు',
-        ),
+        long: PluralForms(other: '{0} ఇంపీ. ద్రవ ఔన్సులు', one: '{0} ఇంపీ. ద్రవ ఔన్సు'),
         short: _f47,
         narrow: PluralForms(other: '{0}ద.ఔ.ఇం.'),
       ),
       gallonImperial: ByStyle(
-        long: PluralForms(
-          other: '{0} ఇంపీరియల్ గ్యాలన్లు',
-          one: '{0} ఇంపీరియల్ గ్యాలన్',
-        ),
+        long: PluralForms(other: '{0} ఇంపీరియల్ గ్యాలన్లు', one: '{0} ఇంపీరియల్ గ్యాలన్'),
         short: PluralForms(other: '{0} గ్యా. ఇంపీరియల్'),
         narrow: _f155,
       ),
@@ -21940,10 +18528,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
         short: PluralForms(other: '{0} హె.'),
       ),
       squareKilometer: ByStyle(
-        long: PluralForms(
-          other: '{0} చదరపు కిలోమీటర్లు',
-          one: '{0} చదరపు కిలోమీటరు',
-        ),
+        long: PluralForms(other: '{0} చదరపు కిలోమీటర్లు', one: '{0} చదరపు కిలోమీటరు'),
         short: PluralForms(other: '{0} కి.మీ²'),
       ),
       squareFoot: ByStyle(
@@ -22266,18 +18851,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
     ),
     unitLists: ByStyle(
-      long: ListPattern(
-        two: '{0} และ {1}',
-        start: '{0} {1}',
-        middle: '{0} {1}',
-        end: '{0} และ {1}',
-      ),
-      short: ListPattern(
-        two: '{0} {1}',
-        start: '{0} {1}',
-        middle: '{0} {1}',
-        end: '{0} และ {1}',
-      ),
+      long: ListPattern(two: '{0} และ {1}', start: '{0} {1}', middle: '{0} {1}', end: '{0} และ {1}'),
+      short: ListPattern(two: '{0} {1}', start: '{0} {1}', middle: '{0} {1}', end: '{0} และ {1}'),
       narrow: _l1,
     ),
     pluralRule: _plural4,
@@ -22482,9 +19057,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       fluidOunce: ByStyle(long: PluralForms(other: '{0} sıvı ons')),
       gallon: ByStyle(long: _f509, short: _f154, narrow: _f509),
-      fluidOunceImperial: ByStyle(
-        long: PluralForms(other: '{0} İng. sıvı ons'),
-      ),
+      fluidOunceImperial: ByStyle(long: PluralForms(other: '{0} İng. sıvı ons')),
       gallonImperial: ByStyle(
         long: PluralForms(other: '{0} İng. galonu'),
         short: PluralForms(other: '{0} İng. gal'),
@@ -22518,16 +19091,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
     relative: RelativeTimeData(
       second: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'через {0} секунди',
-            one: 'через {0} секунду',
-            many: 'через {0} секунд',
-          ),
-          past: PluralForms(
-            other: '{0} секунди тому',
-            one: '{0} секунду тому',
-            many: '{0} секунд тому',
-          ),
+          future: PluralForms(other: 'через {0} секунди', one: 'через {0} секунду', many: 'через {0} секунд'),
+          past: PluralForms(other: '{0} секунди тому', one: '{0} секунду тому', many: '{0} секунд тому'),
           current: 'зараз',
         ),
         short: RelativeUnit(
@@ -22543,16 +19108,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       minute: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'через {0} хвилини',
-            one: 'через {0} хвилину',
-            many: 'через {0} хвилин',
-          ),
-          past: PluralForms(
-            other: '{0} хвилини тому',
-            one: '{0} хвилину тому',
-            many: '{0} хвилин тому',
-          ),
+          future: PluralForms(other: 'через {0} хвилини', one: 'через {0} хвилину', many: 'через {0} хвилин'),
+          past: PluralForms(other: '{0} хвилини тому', one: '{0} хвилину тому', many: '{0} хвилин тому'),
           current: 'цієї хвилини',
         ),
         short: RelativeUnit(
@@ -22568,16 +19125,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       hour: ByStyle(
         long: RelativeUnit(
-          future: PluralForms(
-            other: 'через {0} години',
-            one: 'через {0} годину',
-            many: 'через {0} годин',
-          ),
-          past: PluralForms(
-            other: '{0} години тому',
-            one: '{0} годину тому',
-            many: '{0} годин тому',
-          ),
+          future: PluralForms(other: 'через {0} години', one: 'через {0} годину', many: 'через {0} годин'),
+          past: PluralForms(other: '{0} години тому', one: '{0} годину тому', many: '{0} годин тому'),
           current: 'цієї години',
         ),
         short: RelativeUnit(
@@ -22599,12 +19148,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
             few: 'через {0} дні',
             many: 'через {0} днів',
           ),
-          past: PluralForms(
-            other: '{0} дня тому',
-            one: '{0} день тому',
-            few: '{0} дні тому',
-            many: '{0} днів тому',
-          ),
+          past: PluralForms(other: '{0} дня тому', one: '{0} день тому', few: '{0} дні тому', many: '{0} днів тому'),
           beforePrevious: 'позавчора',
           previous: 'учора',
           current: 'сьогодні',
@@ -22737,12 +19281,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
             few: 'через {0} роки',
             many: 'через {0} років',
           ),
-          past: PluralForms(
-            other: '{0} року тому',
-            one: '{0} рік тому',
-            few: '{0} роки тому',
-            many: '{0} років тому',
-          ),
+          past: PluralForms(other: '{0} року тому', one: '{0} рік тому', few: '{0} роки тому', many: '{0} років тому'),
           previous: 'минулого року',
           current: 'цього року',
           next: 'наступного року',
@@ -22765,159 +19304,82 @@ const Map<String, CldrLocaleData> cldrLocales = {
     ),
     units: UnitData(
       second: ByStyle(
-        long: PluralForms(
-          other: '{0} секунди',
-          one: '{0} секунда',
-          many: '{0} секунд',
-        ),
+        long: PluralForms(other: '{0} секунди', one: '{0} секунда', many: '{0} секунд'),
         short: _f93,
         narrow: _f581,
       ),
       minute: ByStyle(
-        long: PluralForms(
-          other: '{0} хвилини',
-          one: '{0} хвилина',
-          many: '{0} хвилин',
-        ),
+        long: PluralForms(other: '{0} хвилини', one: '{0} хвилина', many: '{0} хвилин'),
         short: _f94,
         narrow: PluralForms(other: '{0}х'),
       ),
       hour: ByStyle(
-        long: PluralForms(
-          other: '{0} години',
-          one: '{0} година',
-          many: '{0} годин',
-        ),
+        long: PluralForms(other: '{0} години', one: '{0} година', many: '{0} годин'),
         short: PluralForms(other: '{0} год'),
         narrow: _f703,
       ),
       day: ByStyle(
-        long: PluralForms(
-          other: '{0} дня',
-          one: '{0} день',
-          few: '{0} дні',
-          many: '{0} днів',
-        ),
+        long: PluralForms(other: '{0} дня', one: '{0} день', few: '{0} дні', many: '{0} днів'),
         short: _f653,
         narrow: PluralForms(other: '{0}д'),
       ),
       week: ByStyle(
-        long: PluralForms(
-          other: '{0} тижня',
-          one: '{0} тиждень',
-          few: '{0} тижні',
-          many: '{0} тижнів',
-        ),
+        long: PluralForms(other: '{0} тижня', one: '{0} тиждень', few: '{0} тижні', many: '{0} тижнів'),
         short: PluralForms(other: '{0} тиж.'),
         narrow: PluralForms(other: '{0}т'),
       ),
       month: ByStyle(
-        long: PluralForms(
-          other: '{0} місяця',
-          one: '{0} місяць',
-          few: '{0} місяці',
-          many: '{0} місяців',
-        ),
+        long: PluralForms(other: '{0} місяця', one: '{0} місяць', few: '{0} місяці', many: '{0} місяців'),
         short: PluralForms(other: '{0} міс.'),
         narrow: _f571,
       ),
       year: ByStyle(
-        long: PluralForms(
-          other: '{0} року',
-          one: '{0} рік',
-          few: '{0} роки',
-          many: '{0} років',
-        ),
+        long: PluralForms(other: '{0} року', one: '{0} рік', few: '{0} роки', many: '{0} років'),
         short: PluralForms(other: '{0} р.'),
         narrow: PluralForms(other: '{0}р'),
       ),
       byte: ByStyle(
-        long: PluralForms(
-          other: '{0} байта',
-          one: '{0} байт',
-          few: '{0} байти',
-          many: '{0} байтів',
-        ),
+        long: PluralForms(other: '{0} байта', one: '{0} байт', few: '{0} байти', many: '{0} байтів'),
         short: _f655,
         narrow: PluralForms(other: '{0}Б'),
       ),
       kilobyte: ByStyle(
-        long: PluralForms(
-          other: '{0} кілобайта',
-          one: '{0} кілобайт',
-          few: '{0} кілобайти',
-          many: '{0} кілобайтів',
-        ),
+        long: PluralForms(other: '{0} кілобайта', one: '{0} кілобайт', few: '{0} кілобайти', many: '{0} кілобайтів'),
         short: _f544,
         narrow: PluralForms(other: '{0}кБ'),
       ),
       megabyte: ByStyle(
-        long: PluralForms(
-          other: '{0} мегабайта',
-          one: '{0} мегабайт',
-          few: '{0} мегабайти',
-          many: '{0} мегабайтів',
-        ),
+        long: PluralForms(other: '{0} мегабайта', one: '{0} мегабайт', few: '{0} мегабайти', many: '{0} мегабайтів'),
         short: _f97,
         narrow: PluralForms(other: '{0}МБ'),
       ),
       gigabyte: ByStyle(
-        long: PluralForms(
-          other: '{0} гігабайта',
-          one: '{0} гігабайт',
-          few: '{0} гігабайти',
-          many: '{0} гігабайтів',
-        ),
+        long: PluralForms(other: '{0} гігабайта', one: '{0} гігабайт', few: '{0} гігабайти', many: '{0} гігабайтів'),
         short: _f98,
         narrow: PluralForms(other: '{0}ГБ'),
       ),
       terabyte: ByStyle(
-        long: PluralForms(
-          other: '{0} терабайта',
-          one: '{0} терабайт',
-          few: '{0} терабайти',
-          many: '{0} терабайтів',
-        ),
+        long: PluralForms(other: '{0} терабайта', one: '{0} терабайт', few: '{0} терабайти', many: '{0} терабайтів'),
         short: _f99,
         narrow: PluralForms(other: '{0}ТБ'),
       ),
       petabyte: ByStyle(
-        long: PluralForms(
-          other: '{0} петабайта',
-          one: '{0} петабайт',
-          few: '{0} петабайти',
-          many: '{0} петабайтів',
-        ),
+        long: PluralForms(other: '{0} петабайта', one: '{0} петабайт', few: '{0} петабайти', many: '{0} петабайтів'),
         short: _f100,
         narrow: PluralForms(other: '{0}ПБ'),
       ),
       meter: ByStyle(
-        long: PluralForms(
-          other: '{0} метра',
-          one: '{0} метр',
-          few: '{0} метри',
-          many: '{0} метрів',
-        ),
+        long: PluralForms(other: '{0} метра', one: '{0} метр', few: '{0} метри', many: '{0} метрів'),
         short: _f101,
         narrow: _f571,
       ),
       kilometer: ByStyle(
-        long: PluralForms(
-          other: '{0} кілометра',
-          one: '{0} кілометр',
-          few: '{0} кілометри',
-          many: '{0} кілометрів',
-        ),
+        long: PluralForms(other: '{0} кілометра', one: '{0} кілометр', few: '{0} кілометри', many: '{0} кілометрів'),
         short: _f102,
         narrow: PluralForms(other: '{0}км'),
       ),
       foot: ByStyle(
-        long: PluralForms(
-          other: '{0} фута',
-          one: '{0} фут',
-          few: '{0} фути',
-          many: '{0} футів',
-        ),
+        long: PluralForms(other: '{0} фута', one: '{0} фут', few: '{0} фути', many: '{0} футів'),
         short: _f103,
         narrow: PluralForms(other: '{0}фт'),
       ),
@@ -22926,41 +19388,22 @@ const Map<String, CldrLocaleData> cldrLocales = {
         narrow: _f704,
       ),
       gram: ByStyle(
-        long: PluralForms(
-          other: '{0} грама',
-          one: '{0} грам',
-          few: '{0} грами',
-          many: '{0} грамів',
-        ),
+        long: PluralForms(other: '{0} грама', one: '{0} грам', few: '{0} грами', many: '{0} грамів'),
         short: _f104,
         narrow: _f703,
       ),
       kilogram: ByStyle(
-        long: PluralForms(
-          other: '{0} кілограма',
-          one: '{0} кілограм',
-          few: '{0} кілограми',
-          many: '{0} кілограмів',
-        ),
+        long: PluralForms(other: '{0} кілограма', one: '{0} кілограм', few: '{0} кілограми', many: '{0} кілограмів'),
         short: _f105,
         narrow: PluralForms(other: '{0}кг'),
       ),
       ounce: ByStyle(
-        long: PluralForms(
-          other: '{0} унції',
-          one: '{0} унція',
-          many: '{0} унцій',
-        ),
+        long: PluralForms(other: '{0} унції', one: '{0} унція', many: '{0} унцій'),
         short: _f106,
         narrow: PluralForms(other: '{0}ун.'),
       ),
       pound: ByStyle(
-        long: PluralForms(
-          other: '{0} фунта',
-          one: '{0} фунт',
-          few: '{0} фунти',
-          many: '{0} фунтів',
-        ),
+        long: PluralForms(other: '{0} фунта', one: '{0} фунт', few: '{0} фунти', many: '{0} фунтів'),
         short: _f656,
         narrow: PluralForms(other: '{0}фнт'),
       ),
@@ -22995,35 +19438,17 @@ const Map<String, CldrLocaleData> cldrLocales = {
         narrow: PluralForms(other: '{0}км/год'),
       ),
       milePerHour: ByStyle(
-        long: PluralForms(
-          other: '{0} милі за годину',
-          one: '{0} миля за годину',
-          many: '{0} миль за годину',
-        ),
-        short: PluralForms(
-          other: '{0} милі/год',
-          one: '{0} миля/год',
-          many: '{0} миль/год',
-        ),
+        long: PluralForms(other: '{0} милі за годину', one: '{0} миля за годину', many: '{0} миль за годину'),
+        short: PluralForms(other: '{0} милі/год', one: '{0} миля/год', many: '{0} миль/год'),
         narrow: PluralForms(other: '{0}мл/год'),
       ),
       milliliter: ByStyle(
-        long: PluralForms(
-          other: '{0} мілілітра',
-          one: '{0} мілілітр',
-          few: '{0} мілілітри',
-          many: '{0} мілілітрів',
-        ),
+        long: PluralForms(other: '{0} мілілітра', one: '{0} мілілітр', few: '{0} мілілітри', many: '{0} мілілітрів'),
         short: _f107,
         narrow: _f704,
       ),
       liter: ByStyle(
-        long: PluralForms(
-          other: '{0} літра',
-          one: '{0} літр',
-          few: '{0} літри',
-          many: '{0} літрів',
-        ),
+        long: PluralForms(other: '{0} літра', one: '{0} літр', few: '{0} літри', many: '{0} літрів'),
         short: _f108,
         narrow: PluralForms(other: '{0}л'),
       ),
@@ -23044,20 +19469,11 @@ const Map<String, CldrLocaleData> cldrLocales = {
           few: '{0} рідинні унції',
           many: '{0} рідинних унцій',
         ),
-        short: PluralForms(
-          other: '{0} рід. унції',
-          one: '{0} рід. унція',
-          many: '{0} рід. унцій',
-        ),
+        short: PluralForms(other: '{0} рід. унції', one: '{0} рід. унція', many: '{0} рід. унцій'),
         narrow: PluralForms(other: '{0}рід.ун.'),
       ),
       gallon: ByStyle(
-        long: PluralForms(
-          other: '{0} галона',
-          one: '{0} галон',
-          few: '{0} галони',
-          many: '{0} галонів',
-        ),
+        long: PluralForms(other: '{0} галона', one: '{0} галон', few: '{0} галони', many: '{0} галонів'),
         short: _f554,
         narrow: PluralForms(other: '{0}гал.'),
       ),
@@ -23068,11 +19484,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
           few: '{0} англійські рідинні унції',
           many: '{0} англійських рідинних унцій',
         ),
-        short: PluralForms(
-          other: '{0} англ. рід. унції',
-          one: '{0} англ. рід. унція',
-          many: '{0} англ. рід. унцій',
-        ),
+        short: PluralForms(other: '{0} англ. рід. унції', one: '{0} англ. рід. унція', many: '{0} англ. рід. унцій'),
         narrow: PluralForms(other: '{0}англ.рід.ун.'),
       ),
       gallonImperial: ByStyle(
@@ -23101,12 +19513,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
         narrow: PluralForms(other: '{0}м²'),
       ),
       hectare: ByStyle(
-        long: PluralForms(
-          other: '{0} гектара',
-          one: '{0} гектар',
-          few: '{0} гектари',
-          many: '{0} гектарів',
-        ),
+        long: PluralForms(other: '{0} гектара', one: '{0} гектар', few: '{0} гектари', many: '{0} гектарів'),
         short: _f112,
         narrow: PluralForms(other: '{0}га'),
       ),
@@ -23127,21 +19534,11 @@ const Map<String, CldrLocaleData> cldrLocales = {
           few: '{0} квадратні фути',
           many: '{0} квадратних футів',
         ),
-        short: PluralForms(
-          other: '{0} фута²',
-          one: '{0} фут²',
-          few: '{0} фути²',
-          many: '{0} футів²',
-        ),
+        short: PluralForms(other: '{0} фута²', one: '{0} фут²', few: '{0} фути²', many: '{0} футів²'),
         narrow: PluralForms(other: '{0}фт²'),
       ),
       acre: ByStyle(
-        long: PluralForms(
-          other: '{0} акра',
-          one: '{0} акр',
-          few: '{0} акри',
-          many: '{0} акрів',
-        ),
+        long: PluralForms(other: '{0} акра', one: '{0} акр', few: '{0} акри', many: '{0} акрів'),
         narrow: PluralForms(other: '{0}акр'),
       ),
       squareMile: ByStyle(
@@ -23151,21 +19548,12 @@ const Map<String, CldrLocaleData> cldrLocales = {
           few: '{0} квадратні милі',
           many: '{0} квадратних миль',
         ),
-        short: PluralForms(
-          other: '{0} милі²',
-          one: '{0} миля²',
-          many: '{0} миль²',
-        ),
+        short: PluralForms(other: '{0} милі²', one: '{0} миля²', many: '{0} миль²'),
         narrow: PluralForms(other: '{0}мл²'),
       ),
     ),
     unitLists: ByStyle(
-      long: ListPattern(
-        two: '{0} і {1}',
-        start: '{0}, {1}',
-        middle: '{0}, {1}',
-        end: '{0} і {1}',
-      ),
+      long: ListPattern(two: '{0} і {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0} і {1}'),
     ),
     pluralRule: _plural26,
   ),
@@ -23222,13 +19610,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
         ),
       ),
       week: ByStyle(
-        long: RelativeUnit(
-          future: _f708,
-          past: _f709,
-          previous: 'گزشتہ ہفتے',
-          current: 'اس ہفتہ',
-          next: 'اگلے ہفتے',
-        ),
+        long: RelativeUnit(future: _f708, past: _f709, previous: 'گزشتہ ہفتے', current: 'اس ہفتہ', next: 'اگلے ہفتے'),
         short: RelativeUnit(
           future: PluralForms(other: '{0} ہفتے میں'),
           past: PluralForms(other: '{0} ہفتے پہلے'),
@@ -23236,13 +19618,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
           current: 'اس ہفتہ',
           next: 'اگلے ہفتہ',
         ),
-        narrow: RelativeUnit(
-          future: _f708,
-          past: _f709,
-          previous: 'پچھلے ہفتہ',
-          current: 'اس ہفتہ',
-          next: 'اگلے ہفتہ',
-        ),
+        narrow: RelativeUnit(future: _f708, past: _f709, previous: 'پچھلے ہفتہ', current: 'اس ہفتہ', next: 'اگلے ہفتہ'),
       ),
       month: ByStyle(
         long: RelativeUnit(
@@ -23414,18 +19790,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
     ),
     unitLists: ByStyle(
-      long: ListPattern(
-        two: '{0}، {1}',
-        start: '{0}, {1}',
-        middle: '{0}, {1}',
-        end: '{0}، اور {1}',
-      ),
-      short: ListPattern(
-        two: '{0} اور {1}',
-        start: '{0}، {1}',
-        middle: '{0}، {1}',
-        end: '{0}، اور {1}',
-      ),
+      long: ListPattern(two: '{0}، {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0}، اور {1}'),
+      short: ListPattern(two: '{0} اور {1}', start: '{0}، {1}', middle: '{0}، {1}', end: '{0}، اور {1}'),
     ),
     pluralRule: _plural11,
   ),
@@ -23481,20 +19847,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
         ),
       ),
       month: ByStyle(
-        long: RelativeUnit(
-          future: _f716,
-          past: _f717,
-          previous: 'o‘tgan oy',
-          current: 'shu oy',
-          next: 'keyingi oy',
-        ),
-        short: RelativeUnit(
-          future: _f716,
-          past: _f717,
-          previous: 'o‘tgan oy',
-          current: 'bu oy',
-          next: 'keyingi oy',
-        ),
+        long: RelativeUnit(future: _f716, past: _f717, previous: 'o‘tgan oy', current: 'shu oy', next: 'keyingi oy'),
+        short: RelativeUnit(future: _f716, past: _f717, previous: 'o‘tgan oy', current: 'bu oy', next: 'keyingi oy'),
       ),
       quarter: ByStyle(
         long: RelativeUnit(
@@ -23506,13 +19860,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
         ),
       ),
       year: ByStyle(
-        long: RelativeUnit(
-          future: _f718,
-          past: _f719,
-          previous: 'o‘tgan yil',
-          current: 'shu yil',
-          next: 'keyingi yil',
-        ),
+        long: RelativeUnit(future: _f718, past: _f719, previous: 'o‘tgan yil', current: 'shu yil', next: 'keyingi yil'),
         short: RelativeUnit(
           future: _f718,
           past: _f719,
@@ -23879,20 +20227,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
         ),
       ),
       quarter: ByStyle(
-        long: RelativeUnit(
-          future: _f738,
-          past: _f739,
-          previous: '上一季',
-          current: '今季',
-          next: '下一季',
-        ),
-        short: RelativeUnit(
-          future: _f738,
-          past: _f739,
-          previous: '上季',
-          current: '今季',
-          next: '下季',
-        ),
+        long: RelativeUnit(future: _f738, past: _f739, previous: '上一季', current: '今季', next: '下一季'),
+        short: RelativeUnit(future: _f738, past: _f739, previous: '上季', current: '今季', next: '下季'),
         narrow: RelativeUnit(
           future: PluralForms(other: '+{0}Q'),
           past: PluralForms(other: '-{0}Q'),
@@ -23902,20 +20238,8 @@ const Map<String, CldrLocaleData> cldrLocales = {
         ),
       ),
       year: ByStyle(
-        long: RelativeUnit(
-          future: _f523,
-          past: _f524,
-          previous: '上年',
-          current: '今年',
-          next: '下年',
-        ),
-        narrow: RelativeUnit(
-          future: _f525,
-          past: _f526,
-          previous: '上年',
-          current: '今年',
-          next: '下年',
-        ),
+        long: RelativeUnit(future: _f523, past: _f524, previous: '上年', current: '今年', next: '下年'),
+        narrow: RelativeUnit(future: _f525, past: _f526, previous: '上年', current: '今年', next: '下年'),
       ),
     ),
     units: UnitData(
@@ -24046,22 +20370,10 @@ const Map<String, CldrLocaleData> cldrLocales = {
       ),
       month: ByStyle(long: _r33),
       quarter: ByStyle(
-        long: RelativeUnit(
-          future: _f738,
-          past: _f739,
-          previous: '上一季',
-          current: '這一季',
-          next: '下一季',
-        ),
+        long: RelativeUnit(future: _f738, past: _f739, previous: '上一季', current: '這一季', next: '下一季'),
       ),
       year: ByStyle(
-        long: RelativeUnit(
-          future: _f523,
-          past: _f524,
-          previous: '去年',
-          current: '今年',
-          next: '明年',
-        ),
+        long: RelativeUnit(future: _f523, past: _f524, previous: '去年', current: '今年', next: '明年'),
       ),
     ),
     units: UnitData(
@@ -24174,10 +20486,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
         ),
         narrow: RelativeUnit(
           future: _f748,
-          past: PluralForms(
-            other: '{0} amahora edlule',
-            one: '{0} amphora edlule',
-          ),
+          past: PluralForms(other: '{0} amahora edlule', one: '{0} amphora edlule'),
           current: 'leli hora',
         ),
       ),
@@ -24220,10 +20529,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
       month: ByStyle(
         long: RelativeUnit(
           future: _f751,
-          past: PluralForms(
-            other: '{0} izinyanga ezedlule',
-            one: '{0} inyanga edlule',
-          ),
+          past: PluralForms(other: '{0} izinyanga ezedlule', one: '{0} inyanga edlule'),
           previous: 'inyanga edlule',
           current: 'le nyanga',
           next: 'inyanga ezayo',
@@ -24276,10 +20582,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
         ),
         short: RelativeUnit(
           future: _f755,
-          past: PluralForms(
-            other: '{0} unyaka odlule',
-            one: '{0} iminyaka edlule',
-          ),
+          past: PluralForms(other: '{0} unyaka odlule', one: '{0} iminyaka edlule'),
           previous: 'onyakeni odlule',
           current: 'kulo nyaka',
           next: 'unyaka ozayo',
@@ -24373,12 +20676,7 @@ const Map<String, CldrLocaleData> cldrLocales = {
     ),
     unitLists: ByStyle(
       long: _l0,
-      narrow: ListPattern(
-        two: '{0}, {1}',
-        start: '{0}, {1}',
-        middle: '{0}, {1}',
-        end: '{0} {1}',
-      ),
+      narrow: ListPattern(two: '{0}, {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0} {1}'),
     ),
     pluralRule: _plural1,
   ),
@@ -24443,18 +20741,8 @@ const ByStyle<PluralForms> _s6 = ByStyle(
 const PluralForms _f41 = PluralForms(other: '{0} vierkante voet');
 const PluralForms _f42 = PluralForms(other: '{0} acre');
 const PluralForms _f43 = PluralForms(other: '{0}ac');
-const ListPattern _l0 = ListPattern(
-  two: '{0}, {1}',
-  start: '{0}, {1}',
-  middle: '{0}, {1}',
-  end: '{0}, {1}',
-);
-const ListPattern _l1 = ListPattern(
-  two: '{0} {1}',
-  start: '{0} {1}',
-  middle: '{0} {1}',
-  end: '{0} {1}',
-);
+const ListPattern _l0 = ListPattern(two: '{0}, {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0}, {1}');
+const ListPattern _l1 = ListPattern(two: '{0} {1}', start: '{0} {1}', middle: '{0} {1}', end: '{0} {1}');
 const ByStyle<ListPattern> _s7 = ByStyle(long: _l0, narrow: _l1);
 const PluralForms _f44 = PluralForms(other: 'በ{0} ዓመታት ውስጥ');
 const PluralForms _f45 = PluralForms(other: '{0} ሰ');
@@ -24513,56 +20801,26 @@ const RelativeTimeData _t0 = RelativeTimeData(
   second: ByStyle(
     long: RelativeUnit(
       future: _f49,
-      past: PluralForms(
-        other: 'قبل {0} ثانية',
-        one: 'قبل ثانية واحدة',
-        two: 'قبل ثانيتين',
-        few: 'قبل {0} ثوانِ',
-      ),
+      past: PluralForms(other: 'قبل {0} ثانية', one: 'قبل ثانية واحدة', two: 'قبل ثانيتين', few: 'قبل {0} ثوانِ'),
       current: 'الآن',
     ),
     short: RelativeUnit(
       future: _f49,
-      past: PluralForms(
-        other: 'قبل {0} ثانية',
-        one: 'قبل ثانية واحدة',
-        two: 'قبل ثانيتين',
-        few: 'قبل {0} ثوانٍ',
-      ),
+      past: PluralForms(other: 'قبل {0} ثانية', one: 'قبل ثانية واحدة', two: 'قبل ثانيتين', few: 'قبل {0} ثوانٍ'),
       current: 'الآن',
     ),
   ),
   minute: ByStyle(
     long: RelativeUnit(
-      future: PluralForms(
-        other: 'خلال {0} دقيقة',
-        one: 'خلال دقيقة واحدة',
-        two: 'خلال دقيقتين',
-        few: 'خلال {0} دقائق',
-      ),
-      past: PluralForms(
-        other: 'قبل {0} دقيقة',
-        one: 'قبل دقيقة واحدة',
-        two: 'قبل دقيقتين',
-        few: 'قبل {0} دقائق',
-      ),
+      future: PluralForms(other: 'خلال {0} دقيقة', one: 'خلال دقيقة واحدة', two: 'خلال دقيقتين', few: 'خلال {0} دقائق'),
+      past: PluralForms(other: 'قبل {0} دقيقة', one: 'قبل دقيقة واحدة', two: 'قبل دقيقتين', few: 'قبل {0} دقائق'),
       current: 'هذه الدقيقة',
     ),
   ),
   hour: ByStyle(
     long: RelativeUnit(
-      future: PluralForms(
-        other: 'خلال {0} ساعة',
-        one: 'خلال ساعة واحدة',
-        two: 'خلال ساعتين',
-        few: 'خلال {0} ساعات',
-      ),
-      past: PluralForms(
-        other: 'قبل {0} ساعة',
-        one: 'قبل ساعة واحدة',
-        two: 'قبل ساعتين',
-        few: 'قبل {0} ساعات',
-      ),
+      future: PluralForms(other: 'خلال {0} ساعة', one: 'خلال ساعة واحدة', two: 'خلال ساعتين', few: 'خلال {0} ساعات'),
+      past: PluralForms(other: 'قبل {0} ساعة', one: 'قبل ساعة واحدة', two: 'قبل ساعتين', few: 'قبل {0} ساعات'),
       current: 'الساعة الحالية',
     ),
   ),
@@ -24644,18 +20902,8 @@ const RelativeTimeData _t0 = RelativeTimeData(
   ),
   year: ByStyle(
     long: RelativeUnit(
-      future: PluralForms(
-        other: 'خلال {0} سنة',
-        one: 'خلال سنة واحدة',
-        two: 'خلال سنتين',
-        few: 'خلال {0} سنوات',
-      ),
-      past: PluralForms(
-        other: 'قبل {0} سنة',
-        one: 'قبل سنة واحدة',
-        two: 'قبل سنتين',
-        few: 'قبل {0} سنوات',
-      ),
+      future: PluralForms(other: 'خلال {0} سنة', one: 'خلال سنة واحدة', two: 'خلال سنتين', few: 'خلال {0} سنوات'),
+      past: PluralForms(other: 'قبل {0} سنة', one: 'قبل سنة واحدة', two: 'قبل سنتين', few: 'قبل {0} سنوات'),
       previous: 'السنة الماضية',
       current: 'السنة الحالية',
       next: 'السنة القادمة',
@@ -24665,74 +20913,31 @@ const RelativeTimeData _t0 = RelativeTimeData(
 const PluralForms _f52 = PluralForms(other: '{0} متر مربع');
 const UnitData _d0 = UnitData(
   second: ByStyle(
-    long: PluralForms(
-      other: '{0} ثانية',
-      one: 'ثانية',
-      two: 'ثانيتان',
-      few: '{0} ثوان',
-    ),
+    long: PluralForms(other: '{0} ثانية', one: 'ثانية', two: 'ثانيتان', few: '{0} ثوان'),
     short: PluralForms(other: '{0} ث'),
   ),
   minute: ByStyle(
-    long: PluralForms(
-      other: '{0} دقيقة',
-      one: 'دقيقة',
-      two: 'دقيقتان',
-      few: '{0} دقائق',
-    ),
+    long: PluralForms(other: '{0} دقيقة', one: 'دقيقة', two: 'دقيقتان', few: '{0} دقائق'),
     short: PluralForms(other: '{0} د'),
   ),
   hour: ByStyle(
-    long: PluralForms(
-      other: '{0} ساعة',
-      one: 'ساعة',
-      two: 'ساعتان',
-      few: '{0} ساعات',
-    ),
+    long: PluralForms(other: '{0} ساعة', one: 'ساعة', two: 'ساعتان', few: '{0} ساعات'),
     short: PluralForms(other: '{0} س'),
   ),
   day: ByStyle(
-    long: PluralForms(
-      other: '{0} يوم',
-      one: 'يوم',
-      two: 'يومان',
-      few: '{0} أيام',
-      many: '{0} يومًا',
-    ),
+    long: PluralForms(other: '{0} يوم', one: 'يوم', two: 'يومان', few: '{0} أيام', many: '{0} يومًا'),
     narrow: PluralForms(other: '{0} ي'),
   ),
   week: ByStyle(
-    long: PluralForms(
-      other: '{0} أسبوع',
-      one: 'أسبوع',
-      two: 'أسبوعان',
-      few: '{0} أسابيع',
-      many: '{0} أسبوعًا',
-    ),
+    long: PluralForms(other: '{0} أسبوع', one: 'أسبوع', two: 'أسبوعان', few: '{0} أسابيع', many: '{0} أسبوعًا'),
     narrow: PluralForms(other: '{0} أ'),
   ),
   month: ByStyle(
-    long: PluralForms(
-      other: '{0} شهر',
-      one: 'شهر',
-      two: 'شهران',
-      few: '{0} أشهر',
-      many: '{0} شهرًا',
-    ),
+    long: PluralForms(other: '{0} شهر', one: 'شهر', two: 'شهران', few: '{0} أشهر', many: '{0} شهرًا'),
   ),
   year: ByStyle(
-    long: PluralForms(
-      other: '{0} سنة',
-      one: 'سنة',
-      two: 'سنتان',
-      few: '{0} سنوات',
-    ),
-    short: PluralForms(
-      other: '{0} سنة',
-      one: 'سنة واحدة',
-      two: 'سنتان',
-      few: '{0} سنوات',
-    ),
+    long: PluralForms(other: '{0} سنة', one: 'سنة', two: 'سنتان', few: '{0} سنوات'),
+    short: PluralForms(other: '{0} سنة', one: 'سنة واحدة', two: 'سنتان', few: '{0} سنوات'),
     narrow: PluralForms(other: '{0} سنة'),
   ),
   byte: ByStyle(
@@ -24757,27 +20962,12 @@ const UnitData _d0 = UnitData(
   ),
   petabyte: ByStyle(long: PluralForms(other: '{0} بيتابايت')),
   meter: ByStyle(
-    long: PluralForms(
-      other: '{0} متر',
-      one: 'متر',
-      few: '{0} أمتار',
-      many: '{0} مترًا',
-    ),
-    short: PluralForms(
-      other: '{0} متر',
-      one: 'متر',
-      two: 'متران',
-      few: '{0} أمتار',
-      many: '{0} مترًا',
-    ),
+    long: PluralForms(other: '{0} متر', one: 'متر', few: '{0} أمتار', many: '{0} مترًا'),
+    short: PluralForms(other: '{0} متر', one: 'متر', two: 'متران', few: '{0} أمتار', many: '{0} مترًا'),
     narrow: PluralForms(other: '{0} م'),
   ),
   kilometer: ByStyle(
-    long: PluralForms(
-      other: '{0} كيلومتر',
-      few: '{0} كيلومترات',
-      many: '{0} كيلومترًا',
-    ),
+    long: PluralForms(other: '{0} كيلومتر', few: '{0} كيلومترات', many: '{0} كيلومترًا'),
     short: PluralForms(other: '{0} كم'),
   ),
   foot: ByStyle(
@@ -24785,24 +20975,12 @@ const UnitData _d0 = UnitData(
     narrow: PluralForms(other: '{0} قدم', one: 'قدم', many: '{0} قدمًا'),
   ),
   mile: ByStyle(
-    long: PluralForms(
-      other: '{0} ميل',
-      one: 'ميل',
-      two: 'ميلان',
-      few: '{0} أميال',
-      many: '{0} ميلاً',
-    ),
+    long: PluralForms(other: '{0} ميل', one: 'ميل', two: 'ميلان', few: '{0} أميال', many: '{0} ميلاً'),
     short: PluralForms(other: '{0} ميل', one: 'ميل'),
     narrow: PluralForms(other: '{0} ميل', few: '{0} أميال', many: '{0} ميلاً'),
   ),
   gram: ByStyle(
-    long: PluralForms(
-      other: '{0} غرام',
-      one: 'غرام',
-      two: 'غرامان',
-      few: '{0} غرامات',
-      many: '{0} غرامًا',
-    ),
+    long: PluralForms(other: '{0} غرام', one: 'غرام', two: 'غرامان', few: '{0} غرامات', many: '{0} غرامًا'),
     short: PluralForms(other: '{0} غرام', one: 'غرام'),
     narrow: PluralForms(other: '{0} غ'),
   ),
@@ -24848,11 +21026,7 @@ const UnitData _d0 = UnitData(
     short: PluralForms(other: '{0} م³'),
   ),
   fluidOunce: ByStyle(
-    long: PluralForms(
-      other: '{0} أونصة سائلة',
-      one: 'أونصة سائلة',
-      two: 'أونصتان سائلتان',
-    ),
+    long: PluralForms(other: '{0} أونصة سائلة', one: 'أونصة سائلة', two: 'أونصتان سائلتان'),
     short: PluralForms(
       other: '{0} أونصة سائلة',
       one: 'أونصة س',
@@ -24871,14 +21045,8 @@ const UnitData _d0 = UnitData(
       two: 'أونصتان سائلتان إمبراطوريتان',
       few: '{0} أونصات سائلة إمبراطورية',
     ),
-    short: PluralForms(
-      other: '{0} أونصة سائلة إمبراطورية',
-      one: 'أونصة سائلة إمبراطورية',
-    ),
-    narrow: PluralForms(
-      other: '{0} أونصة س إمبراطورية',
-      one: 'أونصة س إمبراطورية',
-    ),
+    short: PluralForms(other: '{0} أونصة سائلة إمبراطورية', one: 'أونصة سائلة إمبراطورية'),
+    narrow: PluralForms(other: '{0} أونصة س إمبراطورية', one: 'أونصة س إمبراطورية'),
   ),
   gallonImperial: ByStyle(
     long: PluralForms(other: '{0} غالون إمبراطوري', one: 'غالون إمبراطوري'),
@@ -24906,27 +21074,15 @@ const UnitData _d0 = UnitData(
   ),
 );
 const ByStyle<ListPattern> _s10 = ByStyle(
-  long: ListPattern(
-    two: '{0} و{1}',
-    start: '{0}، و{1}',
-    middle: '{0}، و{1}',
-    end: '{0}، و{1}',
-  ),
-  narrow: ListPattern(
-    two: '{0} و{1}',
-    start: '{0} و{1}',
-    middle: '{0} و{1}',
-    end: '{0} و{1}',
-  ),
+  long: ListPattern(two: '{0} و{1}', start: '{0}، و{1}', middle: '{0}، و{1}', end: '{0}، و{1}'),
+  narrow: ListPattern(two: '{0} و{1}', start: '{0} و{1}', middle: '{0} و{1}', end: '{0} و{1}'),
 );
 const PluralForms _f53 = PluralForms(other: '{0} মাহত');
 const PluralForms _f54 = PluralForms(other: '{0} মাহ পূৰ্বে');
 const PluralForms _f55 = PluralForms(other: '{0} মিনিট');
 const PluralForms _f56 = PluralForms(other: '{0} ঘণ্টা');
 const ByStyle<PluralForms> _s11 = ByStyle(long: PluralForms(other: '{0} দিন'));
-const ByStyle<PluralForms> _s12 = ByStyle(
-  long: PluralForms(other: '{0} সপ্তাহ'),
-);
+const ByStyle<PluralForms> _s12 = ByStyle(long: PluralForms(other: '{0} সপ্তাহ'));
 const PluralForms _f57 = PluralForms(other: '{0} বাইট');
 const PluralForms _f58 = PluralForms(other: '{0} কিলোবাইট');
 const PluralForms _f59 = PluralForms(other: '{0} মেগাবাইট');
@@ -24934,9 +21090,7 @@ const PluralForms _f60 = PluralForms(other: '{0} গিগাবাইট');
 const PluralForms _f61 = PluralForms(other: '{0} মিঃ');
 const PluralForms _f62 = PluralForms(other: '{0} ফুট');
 const PluralForms _f63 = PluralForms(other: '{0} মাইল');
-const ByStyle<PluralForms> _s13 = ByStyle(
-  long: PluralForms(other: '{0} আউন্স'),
-);
+const ByStyle<PluralForms> _s13 = ByStyle(long: PluralForms(other: '{0} আউন্স'));
 const PluralForms _f64 = PluralForms(other: '{0} ফ্লুইড আউন্স');
 const PluralForms _f65 = PluralForms(other: '{0} saat sonra');
 const PluralForms _f66 = PluralForms(other: '{0} gün sonra');
@@ -24996,11 +21150,7 @@ const PluralForms _f92 = PluralForms(other: '{0} kvadrat mil');
 const ByStyle<ListPattern> _s23 = ByStyle(long: _l0);
 const PluralForms _f93 = PluralForms(other: '{0} с');
 const ByStyle<PluralForms> _s24 = ByStyle(
-  long: PluralForms(
-    other: '{0} секунды',
-    one: '{0} секунда',
-    many: '{0} секунд',
-  ),
+  long: PluralForms(other: '{0} секунды', one: '{0} секунда', many: '{0} секунд'),
   short: _f93,
 );
 const PluralForms _f94 = PluralForms(other: '{0} хв');
@@ -25050,21 +21200,13 @@ const PluralForms _f123 = PluralForms(other: '{0} mph');
 const PluralForms _f124 = PluralForms(other: '{0} fl oz US');
 const PluralForms _f125 = PluralForms(other: '{0} галона', one: '{0} галон');
 const PluralForms _f126 = PluralForms(other: '{0} gal US');
-const PluralForms _f127 = PluralForms(
-  other: '{0} имп. галона',
-  one: '{0} имп. галон',
-);
+const PluralForms _f127 = PluralForms(other: '{0} имп. галона', one: '{0} имп. галон');
 const ByStyle<PluralForms> _s29 = ByStyle(
   long: PluralForms(other: '{0} хектара', one: '{0} хектар'),
   short: _f39,
 );
 const PluralForms _f128 = PluralForms(other: '{0} mi²');
-const ListPattern _l2 = ListPattern(
-  two: '{0} и {1}',
-  start: '{0}, {1}',
-  middle: '{0}, {1}',
-  end: '{0} и {1}',
-);
+const ListPattern _l2 = ListPattern(two: '{0} и {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0} и {1}');
 const PluralForms _f129 = PluralForms(other: '+{0} s');
 const PluralForms _f130 = PluralForms(other: '-{0} s');
 const ByStyle<RelativeUnit> _s30 = ByStyle(
@@ -25094,13 +21236,7 @@ const ByStyle<RelativeUnit> _s33 = ByStyle(
 const PluralForms _f137 = PluralForms(other: '+{0} m');
 const PluralForms _f138 = PluralForms(other: '-{0} m');
 const ByStyle<RelativeUnit> _s34 = ByStyle(
-  long: RelativeUnit(
-    future: _f137,
-    past: _f138,
-    previous: 'last month',
-    current: 'this month',
-    next: 'next month',
-  ),
+  long: RelativeUnit(future: _f137, past: _f138, previous: 'last month', current: 'this month', next: 'next month'),
 );
 const PluralForms _f139 = PluralForms(other: '+{0} Q');
 const PluralForms _f140 = PluralForms(other: '-{0} Q');
@@ -25247,30 +21383,14 @@ const PluralForms _f186 = PluralForms(other: '{0}ha');
 const PluralForms _f187 = PluralForms(other: '{0}km²');
 const PluralForms _f188 = PluralForms(other: '{0}ft²');
 const PluralForms _f189 = PluralForms(other: '{0}mi²');
-const PluralForms _f190 = PluralForms(
-  other: 'za {0} sekundi',
-  one: 'za {0} sekundu',
-  few: 'za {0} sekunde',
-);
-const PluralForms _f191 = PluralForms(
-  other: 'prije {0} sekundi',
-  one: 'prije {0} sekundu',
-  few: 'prije {0} sekunde',
-);
+const PluralForms _f190 = PluralForms(other: 'za {0} sekundi', one: 'za {0} sekundu', few: 'za {0} sekunde');
+const PluralForms _f191 = PluralForms(other: 'prije {0} sekundi', one: 'prije {0} sekundu', few: 'prije {0} sekunde');
 const PluralForms _f192 = PluralForms(other: 'za {0} sek.');
 const PluralForms _f193 = PluralForms(other: 'za {0} min');
 const ByStyle<RelativeUnit> _s73 = ByStyle(
   long: RelativeUnit(
-    future: PluralForms(
-      other: 'za {0} minuta',
-      one: 'za {0} minutu',
-      few: 'za {0} minute',
-    ),
-    past: PluralForms(
-      other: 'prije {0} minuta',
-      one: 'prije {0} minutu',
-      few: 'prije {0} minute',
-    ),
+    future: PluralForms(other: 'za {0} minuta', one: 'za {0} minutu', few: 'za {0} minute'),
+    past: PluralForms(other: 'prije {0} minuta', one: 'prije {0} minutu', few: 'prije {0} minute'),
     current: 'ova minuta',
   ),
   short: RelativeUnit(
@@ -25279,18 +21399,10 @@ const ByStyle<RelativeUnit> _s73 = ByStyle(
     current: 'ova minuta',
   ),
 );
-const PluralForms _f194 = PluralForms(
-  other: 'za {0} sati',
-  one: 'za {0} sat',
-  few: 'za {0} sata',
-);
+const PluralForms _f194 = PluralForms(other: 'za {0} sati', one: 'za {0} sat', few: 'za {0} sata');
 const RelativeUnit _r2 = RelativeUnit(
   future: _f194,
-  past: PluralForms(
-    other: 'prije {0} sati',
-    one: 'prije {0} sat',
-    few: 'prije {0} sata',
-  ),
+  past: PluralForms(other: 'prije {0} sati', one: 'prije {0} sat', few: 'prije {0} sata'),
   current: 'ovaj sat',
 );
 const PluralForms _f195 = PluralForms(other: 'za {0} dana', one: 'za {0} dan');
@@ -25305,16 +21417,8 @@ const RelativeUnit _r3 = RelativeUnit(
 );
 const ByStyle<RelativeUnit> _s74 = ByStyle(
   long: RelativeUnit(
-    future: PluralForms(
-      other: 'za {0} mjeseci',
-      one: 'za {0} mjesec',
-      few: 'za {0} mjeseca',
-    ),
-    past: PluralForms(
-      other: 'prije {0} mjeseci',
-      one: 'prije {0} mjesec',
-      few: 'prije {0} mjeseca',
-    ),
+    future: PluralForms(other: 'za {0} mjeseci', one: 'za {0} mjesec', few: 'za {0} mjeseca'),
+    past: PluralForms(other: 'prije {0} mjeseci', one: 'prije {0} mjesec', few: 'prije {0} mjeseca'),
     previous: 'prošli mjesec',
     current: 'ovaj mjesec',
     next: 'sljedeći mjesec',
@@ -25327,24 +21431,13 @@ const ByStyle<RelativeUnit> _s74 = ByStyle(
     next: 'sljedeći mj.',
   ),
 );
-const PluralForms _f196 = PluralForms(
-  other: 'za {0} kvartala',
-  one: 'za {0} kvartal',
-);
+const PluralForms _f196 = PluralForms(other: 'za {0} kvartala', one: 'za {0} kvartal');
 const PluralForms _f197 = PluralForms(other: 'za {0} kv.');
 const PluralForms _f198 = PluralForms(other: 'prije {0} kv.');
-const PluralForms _f199 = PluralForms(
-  other: 'za {0} godina',
-  one: 'za {0} godinu',
-  few: 'za {0} godine',
-);
+const PluralForms _f199 = PluralForms(other: 'za {0} godina', one: 'za {0} godinu', few: 'za {0} godine');
 const RelativeUnit _r4 = RelativeUnit(
   future: _f199,
-  past: PluralForms(
-    other: 'prije {0} godina',
-    one: 'prije {0} godinu',
-    few: 'prije {0} godine',
-  ),
+  past: PluralForms(other: 'prije {0} godina', one: 'prije {0} godinu', few: 'prije {0} godine'),
   previous: 'prošle godine',
   current: 'ove godine',
   next: 'sljedeće godine',
@@ -25352,35 +21445,19 @@ const RelativeUnit _r4 = RelativeUnit(
 const PluralForms _f200 = PluralForms(other: 'za {0} god.');
 const PluralForms _f201 = PluralForms(other: 'za {0} g.');
 const PluralForms _f202 = PluralForms(other: 'prije {0} g.');
-const PluralForms _f203 = PluralForms(
-  other: '{0} sekundi',
-  one: '{0} sekunda',
-  few: '{0} sekunde',
-);
+const PluralForms _f203 = PluralForms(other: '{0} sekundi', one: '{0} sekunda', few: '{0} sekunde');
 const PluralForms _f204 = PluralForms(other: '{0} sek.');
 const PluralForms _f205 = PluralForms(other: '{0} minuta', few: '{0} minute');
-const PluralForms _f206 = PluralForms(
-  other: '{0} sati',
-  one: '{0} sat',
-  few: '{0} sata',
-);
+const PluralForms _f206 = PluralForms(other: '{0} sati', one: '{0} sat', few: '{0} sata');
 const ByStyle<PluralForms> _s75 = ByStyle(long: _f206, short: _f143);
 const PluralForms _f207 = PluralForms(other: '{0} dana', one: '{0} dan');
 const ByStyle<PluralForms> _s76 = ByStyle(long: _f207, narrow: _f3);
 const ByStyle<PluralForms> _s77 = ByStyle(
-  long: PluralForms(
-    other: '{0} mjeseci',
-    one: '{0} mjesec',
-    few: '{0} mjeseca',
-  ),
+  long: PluralForms(other: '{0} mjeseci', one: '{0} mjesec', few: '{0} mjeseca'),
   short: PluralForms(other: '{0} mj.'),
 );
 const PluralForms _f208 = PluralForms(other: '{0} godina', few: '{0} godine');
-const PluralForms _f209 = PluralForms(
-  other: '{0} bajtova',
-  one: '{0} bajt',
-  few: '{0} bajta',
-);
+const PluralForms _f209 = PluralForms(other: '{0} bajtova', one: '{0} bajt', few: '{0} bajta');
 const PluralForms _f210 = PluralForms(other: '{0} bajt');
 const ByStyle<PluralForms> _s78 = ByStyle(
   long: PluralForms(other: '{0} kilobajta', one: '{0} kilobajt'),
@@ -25407,11 +21484,7 @@ const ByStyle<PluralForms> _s83 = ByStyle(
   short: _f18,
 );
 const ByStyle<PluralForms> _s84 = ByStyle(
-  long: PluralForms(
-    other: '{0} kilometara',
-    one: '{0} kilometar',
-    few: '{0} kilometra',
-  ),
+  long: PluralForms(other: '{0} kilometara', one: '{0} kilometar', few: '{0} kilometra'),
   short: _f20,
 );
 const PluralForms _f211 = PluralForms(other: '{0} stopa', few: '{0} stope');
@@ -25426,17 +21499,9 @@ const ByStyle<PluralForms> _s88 = ByStyle(
   long: PluralForms(other: '{0} kilograma', one: '{0} kilogram'),
   short: _f25,
 );
-const PluralForms _f213 = PluralForms(
-  other: '{0} unci',
-  one: '{0} unca',
-  few: '{0} unce',
-);
+const PluralForms _f213 = PluralForms(other: '{0} unci', one: '{0} unca', few: '{0} unce');
 const ByStyle<PluralForms> _s89 = ByStyle(long: _f213, short: _f75);
-const PluralForms _f214 = PluralForms(
-  other: '{0} funti',
-  one: '{0} funta',
-  few: '{0} funte',
-);
+const PluralForms _f214 = PluralForms(other: '{0} funti', one: '{0} funta', few: '{0} funte');
 const PluralForms _f215 = PluralForms(
   other: '{0} stepeni Celzijusa',
   one: '{0} stepen Celzijusa',
@@ -25448,34 +21513,18 @@ const PluralForms _f216 = PluralForms(
   few: '{0} stepena Farenhajta',
 );
 const ByStyle<PluralForms> _s90 = ByStyle(
-  long: PluralForms(
-    other: '{0} kilometara na sat',
-    one: '{0} kilometar na sat',
-    few: '{0} kilometra na sat',
-  ),
+  long: PluralForms(other: '{0} kilometara na sat', one: '{0} kilometar na sat', few: '{0} kilometra na sat'),
   short: _f31,
 );
 const ByStyle<PluralForms> _s91 = ByStyle(
   long: PluralForms(other: '{0} milja na sat', few: '{0} milje na sat'),
   short: _f148,
 );
-const PluralForms _f217 = PluralForms(
-  other: '{0} mililitara',
-  one: '{0} mililitar',
-  few: '{0} mililitra',
-);
+const PluralForms _f217 = PluralForms(other: '{0} mililitara', one: '{0} mililitar', few: '{0} mililitra');
 const ByStyle<PluralForms> _s92 = ByStyle(long: _f217, short: _f34);
-const PluralForms _f218 = PluralForms(
-  other: '{0} litara',
-  one: '{0} litar',
-  few: '{0} litra',
-);
+const PluralForms _f218 = PluralForms(other: '{0} litara', one: '{0} litar', few: '{0} litra');
 const ByStyle<PluralForms> _s93 = ByStyle(
-  long: PluralForms(
-    other: '{0} kubnih metara',
-    one: '{0} kubni metar',
-    few: '{0} kubna metra',
-  ),
+  long: PluralForms(other: '{0} kubnih metara', one: '{0} kubni metar', few: '{0} kubna metra'),
   short: _f37,
 );
 const ByStyle<PluralForms> _s94 = ByStyle(
@@ -25489,11 +21538,7 @@ const PluralForms _f219 = PluralForms(
 );
 const PluralForms _f220 = PluralForms(other: '{0} imp. fl oz');
 const ByStyle<PluralForms> _s95 = ByStyle(
-  long: PluralForms(
-    other: '{0} kvadratnih metara',
-    one: '{0} kvadratni metar',
-    few: '{0} kvadratna metra',
-  ),
+  long: PluralForms(other: '{0} kvadratnih metara', one: '{0} kvadratni metar', few: '{0} kvadratna metra'),
   short: _f38,
 );
 const ByStyle<PluralForms> _s96 = ByStyle(
@@ -25501,19 +21546,11 @@ const ByStyle<PluralForms> _s96 = ByStyle(
   short: _f39,
 );
 const ByStyle<PluralForms> _s97 = ByStyle(
-  long: PluralForms(
-    other: '{0} kvadratnih kilometara',
-    one: '{0} kvadratni kilometar',
-    few: '{0} kvadratna kilometra',
-  ),
+  long: PluralForms(other: '{0} kvadratnih kilometara', one: '{0} kvadratni kilometar', few: '{0} kvadratna kilometra'),
   short: _f40,
 );
 const ByStyle<PluralForms> _s98 = ByStyle(
-  long: PluralForms(
-    other: '{0} kvadratnih stopa',
-    one: '{0} kvadratna stopa',
-    few: '{0} kvadratne stope',
-  ),
+  long: PluralForms(other: '{0} kvadratnih stopa', one: '{0} kvadratna stopa', few: '{0} kvadratne stope'),
   short: _f89,
 );
 const PluralForms _f221 = PluralForms(
@@ -25522,61 +21559,31 @@ const PluralForms _f221 = PluralForms(
   few: '{0} katastarska jutra',
 );
 const ByStyle<PluralForms> _s99 = ByStyle(
-  long: PluralForms(
-    other: '{0} kvadratnih milja',
-    one: '{0} kvadratna milja',
-    few: '{0} kvadratne milje',
-  ),
+  long: PluralForms(other: '{0} kvadratnih milja', one: '{0} kvadratna milja', few: '{0} kvadratne milje'),
   short: _f128,
 );
-const ListPattern _l3 = ListPattern(
-  two: '{0} i {1}',
-  start: '{0}, {1}',
-  middle: '{0}, {1}',
-  end: '{0} i {1}',
-);
+const ListPattern _l3 = ListPattern(two: '{0} i {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0} i {1}');
 const ByStyle<ListPattern> _s100 = ByStyle(long: _l3);
 const PluralForms _f222 = PluralForms(other: 'fa {0} h');
 const PluralForms _f223 = PluralForms(other: 'd’aquí a {0} trim.');
 const PluralForms _f224 = PluralForms(other: 'fa {0} trim.');
 const PluralForms _f225 = PluralForms(other: '{0} bytes', one: '{0} byte');
 const ByStyle<PluralForms> _s101 = ByStyle(long: _f225, short: _f6);
-const PluralForms _f226 = PluralForms(
-  other: '{0} kilobytes',
-  one: '{0} kilobyte',
-);
+const PluralForms _f226 = PluralForms(other: '{0} kilobytes', one: '{0} kilobyte');
 const ByStyle<PluralForms> _s102 = ByStyle(long: _f226, short: _f7);
-const PluralForms _f227 = PluralForms(
-  other: '{0} megabytes',
-  one: '{0} megabyte',
-);
+const PluralForms _f227 = PluralForms(other: '{0} megabytes', one: '{0} megabyte');
 const ByStyle<PluralForms> _s103 = ByStyle(long: _f227, short: _f9);
-const PluralForms _f228 = PluralForms(
-  other: '{0} gigabytes',
-  one: '{0} gigabyte',
-);
+const PluralForms _f228 = PluralForms(other: '{0} gigabytes', one: '{0} gigabyte');
 const ByStyle<PluralForms> _s104 = ByStyle(long: _f228, short: _f11);
-const PluralForms _f229 = PluralForms(
-  other: '{0} terabytes',
-  one: '{0} terabyte',
-);
+const PluralForms _f229 = PluralForms(other: '{0} terabytes', one: '{0} terabyte');
 const ByStyle<PluralForms> _s105 = ByStyle(long: _f229, short: _f13);
-const PluralForms _f230 = PluralForms(
-  other: '{0} petabytes',
-  one: '{0} petabyte',
-);
+const PluralForms _f230 = PluralForms(other: '{0} petabytes', one: '{0} petabyte');
 const ByStyle<PluralForms> _s106 = ByStyle(long: _f230, short: _f15);
 const PluralForms _f231 = PluralForms(other: '{0} metres', one: '{0} metre');
 const PluralForms _f232 = PluralForms(other: '{0} grams', one: '{0} gram');
-const PluralForms _f233 = PluralForms(
-  other: '{0} graus Celsius',
-  one: '{0} grau Celsius',
-);
+const PluralForms _f233 = PluralForms(other: '{0} graus Celsius', one: '{0} grau Celsius');
 const ByStyle<PluralForms> _s107 = ByStyle(long: _f233, short: _f27);
-const PluralForms _f234 = PluralForms(
-  other: '{0} graus Fahrenheit',
-  one: '{0} grau Fahrenheit',
-);
+const PluralForms _f234 = PluralForms(other: '{0} graus Fahrenheit', one: '{0} grau Fahrenheit');
 const PluralForms _f235 = PluralForms(other: '{0} litres', one: '{0} litre');
 const PluralForms _f236 = PluralForms(other: '{0} acres', one: '{0} acre');
 const PluralForms _f237 = PluralForms(other: '{0}Ꭲ');
@@ -25599,15 +21606,8 @@ const RelativeUnit _r5 = RelativeUnit(
 );
 const PluralForms _f250 = PluralForms(other: 'ymhen {0} awr', one: 'ymhen awr');
 const PluralForms _f251 = PluralForms(other: '{0} awr yn ôl');
-const PluralForms _f252 = PluralForms(
-  other: '{0} diwrnod yn ôl',
-  two: '{0} ddiwrnod yn ôl',
-);
-const PluralForms _f253 = PluralForms(
-  other: 'ymhen {0} mis',
-  one: 'ymhen mis',
-  two: 'ymhen deufis',
-);
+const PluralForms _f252 = PluralForms(other: '{0} diwrnod yn ôl', two: '{0} ddiwrnod yn ôl');
+const PluralForms _f253 = PluralForms(other: 'ymhen {0} mis', one: 'ymhen mis', two: 'ymhen deufis');
 const RelativeUnit _r6 = RelativeUnit(
   future: _f253,
   past: PluralForms(other: '{0} mis yn ôl', two: '{0} fis yn ôl'),
@@ -25622,40 +21622,16 @@ const PluralForms _f254 = PluralForms(
 );
 const PluralForms _f255 = PluralForms(other: '{0} bl');
 const PluralForms _f256 = PluralForms(other: '{0} tr²');
-const PluralForms _f257 = PluralForms(
-  other: 'om {0} sekunder',
-  one: 'om {0} sekund',
-);
-const PluralForms _f258 = PluralForms(
-  other: 'for {0} sekunder siden',
-  one: 'for {0} sekund siden',
-);
-const PluralForms _f259 = PluralForms(
-  other: 'om {0} timer',
-  one: 'om {0} time',
-);
-const PluralForms _f260 = PluralForms(
-  other: 'for {0} timer siden',
-  one: 'for {0} time siden',
-);
+const PluralForms _f257 = PluralForms(other: 'om {0} sekunder', one: 'om {0} sekund');
+const PluralForms _f258 = PluralForms(other: 'for {0} sekunder siden', one: 'for {0} sekund siden');
+const PluralForms _f259 = PluralForms(other: 'om {0} timer', one: 'om {0} time');
+const PluralForms _f260 = PluralForms(other: 'for {0} timer siden', one: 'for {0} time siden');
 const PluralForms _f261 = PluralForms(other: 'om {0} dage', one: 'om {0} dag');
 const PluralForms _f262 = PluralForms(other: 'om {0} uger', one: 'om {0} uge');
-const PluralForms _f263 = PluralForms(
-  other: 'om {0} måneder',
-  one: 'om {0} måned',
-);
-const PluralForms _f264 = PluralForms(
-  other: 'for {0} måneder siden',
-  one: 'for {0} måned siden',
-);
-const PluralForms _f265 = PluralForms(
-  other: 'om {0} kvartaler',
-  one: 'om {0} kvartal',
-);
-const PluralForms _f266 = PluralForms(
-  other: 'for {0} kvartaler siden',
-  one: 'for {0} kvartal siden',
-);
+const PluralForms _f263 = PluralForms(other: 'om {0} måneder', one: 'om {0} måned');
+const PluralForms _f264 = PluralForms(other: 'for {0} måneder siden', one: 'for {0} måned siden');
+const PluralForms _f265 = PluralForms(other: 'om {0} kvartaler', one: 'om {0} kvartal');
+const PluralForms _f266 = PluralForms(other: 'for {0} kvartaler siden', one: 'for {0} kvartal siden');
 const PluralForms _f267 = PluralForms(other: 'om {0} år');
 const PluralForms _f268 = PluralForms(other: 'for {0} år siden');
 const PluralForms _f269 = PluralForms(other: '{0} sekunder', one: '{0} sekund');
@@ -25669,14 +21645,8 @@ const ByStyle<PluralForms> _s108 = ByStyle(long: _f22, short: _f23);
 const ByStyle<PluralForms> _s109 = ByStyle(long: _f24, short: _f25);
 const PluralForms _f276 = PluralForms(other: '{0} ounces', one: '{0} ounce');
 const PluralForms _f277 = PluralForms(other: '{0} pund');
-const PluralForms _f278 = PluralForms(
-  other: '{0} grader celsius',
-  one: '{0} grad celsius',
-);
-const PluralForms _f279 = PluralForms(
-  other: '{0} grader fahrenheit',
-  one: '{0} grad fahrenheit',
-);
+const PluralForms _f278 = PluralForms(other: '{0} grader celsius', one: '{0} grad celsius');
+const PluralForms _f279 = PluralForms(other: '{0} grader fahrenheit', one: '{0} grad fahrenheit');
 const PluralForms _f280 = PluralForms(other: '{0} km/t');
 const ByStyle<PluralForms> _s110 = ByStyle(
   long: PluralForms(other: '{0} kubikmeter'),
@@ -25685,10 +21655,7 @@ const ByStyle<PluralForms> _s110 = ByStyle(
 );
 const PluralForms _f281 = PluralForms(other: '{0} gallons', one: '{0} gallon');
 const ByStyle<PluralForms> _s111 = ByStyle(
-  long: PluralForms(
-    other: '{0} Imp. fluid ounces',
-    one: '{0} Imp. fluid ounce',
-  ),
+  long: PluralForms(other: '{0} Imp. fluid ounces', one: '{0} Imp. fluid ounce'),
   short: _f47,
   narrow: _f84,
 );
@@ -25697,31 +21664,15 @@ const ByStyle<PluralForms> _s112 = ByStyle(
   short: _f38,
   narrow: _f185,
 );
-const ByStyle<PluralForms> _s113 = ByStyle(
-  long: _f86,
-  short: _f39,
-  narrow: _f186,
-);
+const ByStyle<PluralForms> _s113 = ByStyle(long: _f86, short: _f39, narrow: _f186);
 const ByStyle<PluralForms> _s114 = ByStyle(
   long: PluralForms(other: '{0} kvadratkilometer'),
   short: _f40,
   narrow: _f187,
 );
-const ByStyle<PluralForms> _s115 = ByStyle(
-  long: _f236,
-  short: _f149,
-  narrow: _f43,
-);
-const ListPattern _l4 = ListPattern(
-  two: '{0} og {1}',
-  start: '{0}, {1}',
-  middle: '{0}, {1}',
-  end: '{0} og {1}',
-);
-const PluralForms _f282 = PluralForms(
-  other: 'in {0} Monaten',
-  one: 'in {0} Monat',
-);
+const ByStyle<PluralForms> _s115 = ByStyle(long: _f236, short: _f149, narrow: _f43);
+const ListPattern _l4 = ListPattern(two: '{0} og {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0} og {1}');
+const PluralForms _f282 = PluralForms(other: 'in {0} Monaten', one: 'in {0} Monat');
 const RelativeTimeData _t1 = RelativeTimeData(
   second: ByStyle(
     long: RelativeUnit(
@@ -25950,10 +21901,7 @@ const ByStyle<PluralForms> _s138 = ByStyle(
   short: _f31,
 );
 const ByStyle<PluralForms> _s139 = ByStyle(
-  long: PluralForms(
-    other: '{0} Meilen pro Stunde',
-    one: '{0} Meile pro Stunde',
-  ),
+  long: PluralForms(other: '{0} Meilen pro Stunde', one: '{0} Meile pro Stunde'),
   short: _f148,
 );
 const PluralForms _f283 = PluralForms(other: '{0}\u{A0}ml');
@@ -25970,10 +21918,7 @@ const ByStyle<PluralForms> _s142 = ByStyle(
   short: _f37,
 );
 const ByStyle<PluralForms> _s143 = ByStyle(
-  long: PluralForms(
-    other: '{0}\u{A0}Flüssigunzen',
-    one: '{0}\u{A0}Flüssigunze',
-  ),
+  long: PluralForms(other: '{0}\u{A0}Flüssigunzen', one: '{0}\u{A0}Flüssigunze'),
   short: PluralForms(other: '{0} fl oz', one: '{0} fl.oz.'),
 );
 const ByStyle<PluralForms> _s144 = ByStyle(
@@ -25981,18 +21926,12 @@ const ByStyle<PluralForms> _s144 = ByStyle(
   short: _f154,
 );
 const ByStyle<PluralForms> _s145 = ByStyle(
-  long: PluralForms(
-    other: '{0}\u{A0}Imp. Flüssigunzen',
-    one: '{0}\u{A0}Imp. Flüssigunze',
-  ),
+  long: PluralForms(other: '{0}\u{A0}Imp. Flüssigunzen', one: '{0}\u{A0}Imp. Flüssigunze'),
   short: PluralForms(other: '{0} Imp.fl.oz.'),
   narrow: PluralForms(other: '{0} Im.fl.oz'),
 );
 const ByStyle<PluralForms> _s146 = ByStyle(
-  long: PluralForms(
-    other: '{0}\u{A0}Imp. Gallonen',
-    one: '{0}\u{A0}Imp. Gallone',
-  ),
+  long: PluralForms(other: '{0}\u{A0}Imp. Gallonen', one: '{0}\u{A0}Imp. Gallone'),
   short: PluralForms(other: '{0} Imp. gal'),
   narrow: PluralForms(other: '{0} Imp.gal'),
 );
@@ -26063,24 +22002,13 @@ const UnitData _d2 = UnitData(
   squareMile: _s151,
 );
 const ByStyle<ListPattern> _s152 = ByStyle(
-  long: ListPattern(
-    two: '{0}, {1}',
-    start: '{0}, {1}',
-    middle: '{0}, {1}',
-    end: '{0} und {1}',
-  ),
+  long: ListPattern(two: '{0}, {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0} und {1}'),
 );
 const PluralForms _f284 = PluralForms(other: 'σε {0} ώ.');
 const PluralForms _f285 = PluralForms(other: 'σε {0} ημ.');
 const PluralForms _f286 = PluralForms(other: 'σε {0} εβδ.');
-const PluralForms _f287 = PluralForms(
-  other: 'σε {0} μήνες',
-  one: 'σε {0} μήνα',
-);
-const PluralForms _f288 = PluralForms(
-  other: 'πριν από {0} μήνες',
-  one: 'πριν από {0} μήνα',
-);
+const PluralForms _f287 = PluralForms(other: 'σε {0} μήνες', one: 'σε {0} μήνα');
+const PluralForms _f288 = PluralForms(other: 'πριν από {0} μήνες', one: 'πριν από {0} μήνα');
 const PluralForms _f289 = PluralForms(other: 'σε {0} τρίμ.');
 const PluralForms _f290 = PluralForms(other: 'σε {0} έτη', one: 'σε {0} έτος');
 const PluralForms _f291 = PluralForms(other: '{0} λ.');
@@ -26291,71 +22219,29 @@ const ByStyle<PluralForms> _s162 = ByStyle(
   short: PluralForms(other: '{0} yrs', one: '{0} yr'),
   narrow: _f304,
 );
-const ByStyle<PluralForms> _s163 = ByStyle(
-  long: _f225,
-  short: _f147,
-  narrow: _f239,
-);
-const ByStyle<PluralForms> _s164 = ByStyle(
-  long: _f226,
-  short: _f7,
-  narrow: _f8,
-);
-const ByStyle<PluralForms> _s165 = ByStyle(
-  long: _f227,
-  short: _f9,
-  narrow: _f10,
-);
-const ByStyle<PluralForms> _s166 = ByStyle(
-  long: _f228,
-  short: _f11,
-  narrow: _f12,
-);
-const ByStyle<PluralForms> _s167 = ByStyle(
-  long: _f229,
-  short: _f13,
-  narrow: _f14,
-);
-const ByStyle<PluralForms> _s168 = ByStyle(
-  long: _f230,
-  short: _f15,
-  narrow: _f16,
-);
+const ByStyle<PluralForms> _s163 = ByStyle(long: _f225, short: _f147, narrow: _f239);
+const ByStyle<PluralForms> _s164 = ByStyle(long: _f226, short: _f7, narrow: _f8);
+const ByStyle<PluralForms> _s165 = ByStyle(long: _f227, short: _f9, narrow: _f10);
+const ByStyle<PluralForms> _s166 = ByStyle(long: _f228, short: _f11, narrow: _f12);
+const ByStyle<PluralForms> _s167 = ByStyle(long: _f229, short: _f13, narrow: _f14);
+const ByStyle<PluralForms> _s168 = ByStyle(long: _f230, short: _f15, narrow: _f16);
 const ByStyle<PluralForms> _s169 = ByStyle(
   long: PluralForms(other: '{0} feet', one: '{0} foot'),
   short: _f72,
   narrow: _f170,
 );
-const ByStyle<PluralForms> _s170 = ByStyle(
-  long: _f275,
-  short: _f122,
-  narrow: _f171,
-);
-const ByStyle<PluralForms> _s171 = ByStyle(
-  long: _f232,
-  short: _f23,
-  narrow: _f172,
-);
+const ByStyle<PluralForms> _s170 = ByStyle(long: _f275, short: _f122, narrow: _f171);
+const ByStyle<PluralForms> _s171 = ByStyle(long: _f232, short: _f23, narrow: _f172);
 const ByStyle<PluralForms> _s172 = ByStyle(
   long: PluralForms(other: '{0} kilograms', one: '{0} kilogram'),
   short: _f25,
   narrow: _f173,
 );
-const ByStyle<PluralForms> _s173 = ByStyle(
-  long: _f276,
-  short: _f75,
-  narrow: _f174,
-);
+const ByStyle<PluralForms> _s173 = ByStyle(long: _f276, short: _f75, narrow: _f174);
 const PluralForms _f305 = PluralForms(other: '{0} pounds', one: '{0} pound');
-const PluralForms _f306 = PluralForms(
-  other: '{0} degrees Celsius',
-  one: '{0} degree Celsius',
-);
+const PluralForms _f306 = PluralForms(other: '{0} degrees Celsius', one: '{0} degree Celsius');
 const ByStyle<PluralForms> _s174 = ByStyle(long: _f306, short: _f78);
-const PluralForms _f307 = PluralForms(
-  other: '{0} degrees Fahrenheit',
-  one: '{0} degree Fahrenheit',
-);
+const PluralForms _f307 = PluralForms(other: '{0} degrees Fahrenheit', one: '{0} degree Fahrenheit');
 const ByStyle<PluralForms> _s175 = ByStyle(
   long: PluralForms(other: '{0} miles per hour', one: '{0} mile per hour'),
   short: _f123,
@@ -26366,20 +22252,9 @@ const ByStyle<PluralForms> _s176 = ByStyle(
   short: _f46,
   narrow: _f181,
 );
-const ByStyle<PluralForms> _s177 = ByStyle(
-  long: _f281,
-  short: _f154,
-  narrow: _f182,
-);
-const PluralForms _f308 = PluralForms(
-  other: '{0} hectares',
-  one: '{0} hectare',
-);
-const ByStyle<PluralForms> _s178 = ByStyle(
-  long: _f308,
-  short: _f39,
-  narrow: _f186,
-);
+const ByStyle<PluralForms> _s177 = ByStyle(long: _f281, short: _f154, narrow: _f182);
+const PluralForms _f308 = PluralForms(other: '{0} hectares', one: '{0} hectare');
+const ByStyle<PluralForms> _s178 = ByStyle(long: _f308, short: _f39, narrow: _f186);
 const ByStyle<PluralForms> _s179 = ByStyle(
   long: PluralForms(other: '{0} square feet', one: '{0} square foot'),
   short: _f244,
@@ -26424,10 +22299,7 @@ const UnitData _d3 = UnitData(
   celsius: _s174,
   fahrenheit: ByStyle(long: _f307, short: _f79, narrow: _f29),
   kilometerPerHour: ByStyle(
-    long: PluralForms(
-      other: '{0} kilometers per hour',
-      one: '{0} kilometer per hour',
-    ),
+    long: PluralForms(other: '{0} kilometers per hour', one: '{0} kilometer per hour'),
     short: _f31,
     narrow: _f176,
   ),
@@ -26462,10 +22334,7 @@ const UnitData _d3 = UnitData(
   ),
   hectare: _s178,
   squareKilometer: ByStyle(
-    long: PluralForms(
-      other: '{0} square kilometers',
-      one: '{0} square kilometer',
-    ),
+    long: PluralForms(other: '{0} square kilometers', one: '{0} square kilometer'),
     short: _f40,
     narrow: _f187,
   ),
@@ -26517,19 +22386,10 @@ const RelativeUnit _r15 = RelativeUnit(
 );
 const ByStyle<RelativeUnit> _s186 = ByStyle(long: _r12, short: _r15);
 const PluralForms _f310 = PluralForms(other: 'in {0} qtrs', one: 'in {0} qtr');
-const PluralForms _f311 = PluralForms(
-  other: '{0} qtrs ago',
-  one: '{0} qtr ago',
-);
+const PluralForms _f311 = PluralForms(other: '{0} qtrs ago', one: '{0} qtr ago');
 const ByStyle<RelativeUnit> _s187 = ByStyle(
   long: _r13,
-  short: RelativeUnit(
-    future: _f310,
-    past: _f311,
-    previous: 'last qtr.',
-    current: 'this qtr.',
-    next: 'next qtr.',
-  ),
+  short: RelativeUnit(future: _f310, past: _f311, previous: 'last qtr.', current: 'this qtr.', next: 'next qtr.'),
 );
 const ByStyle<RelativeUnit> _s188 = ByStyle(
   long: _r14,
@@ -26547,86 +22407,43 @@ const ByStyle<PluralForms> _s189 = ByStyle(
   narrow: _f158,
 );
 const PluralForms _f312 = PluralForms(other: '{0} mins', one: '{0} min');
-const ByStyle<PluralForms> _s190 = ByStyle(
-  long: _f299,
-  short: _f312,
-  narrow: _f163,
-);
+const ByStyle<PluralForms> _s190 = ByStyle(long: _f299, short: _f312, narrow: _f163);
 const ByStyle<PluralForms> _s191 = ByStyle(
   long: _f300,
   short: PluralForms(other: '{0} hrs', one: '{0} hr'),
   narrow: _f160,
 );
-const ByStyle<PluralForms> _s192 = ByStyle(
-  long: _f231,
-  short: _f18,
-  narrow: _f163,
-);
+const ByStyle<PluralForms> _s192 = ByStyle(long: _f231, short: _f18, narrow: _f163);
 const ByStyle<PluralForms> _s193 = ByStyle(
   long: PluralForms(other: '{0} kilometres', one: '{0} kilometre'),
   short: _f20,
   narrow: _f169,
 );
-const ByStyle<PluralForms> _s194 = ByStyle(
-  long: _f305,
-  short: _f77,
-  narrow: _f175,
-);
+const ByStyle<PluralForms> _s194 = ByStyle(long: _f305, short: _f77, narrow: _f175);
 const ByStyle<PluralForms> _s195 = ByStyle(long: _f307, short: _f79);
-const PluralForms _f313 = PluralForms(
-  other: '{0} kilometres per hour',
-  one: '{0} kilometre per hour',
-);
-const PluralForms _f314 = PluralForms(
-  other: '{0} millilitres',
-  one: '{0} millilitre',
-);
-const ByStyle<PluralForms> _s196 = ByStyle(
-  long: _f314,
-  short: _f82,
-  narrow: _f241,
-);
-const ByStyle<PluralForms> _s197 = ByStyle(
-  long: _f235,
-  short: _f242,
-  narrow: _f243,
-);
-const PluralForms _f315 = PluralForms(
-  other: '{0} cubic metres',
-  one: '{0} cubic metre',
-);
-const ByStyle<PluralForms> _s198 = ByStyle(
-  long: _f315,
-  short: _f37,
-  narrow: _f180,
-);
+const PluralForms _f313 = PluralForms(other: '{0} kilometres per hour', one: '{0} kilometre per hour');
+const PluralForms _f314 = PluralForms(other: '{0} millilitres', one: '{0} millilitre');
+const ByStyle<PluralForms> _s196 = ByStyle(long: _f314, short: _f82, narrow: _f241);
+const ByStyle<PluralForms> _s197 = ByStyle(long: _f235, short: _f242, narrow: _f243);
+const PluralForms _f315 = PluralForms(other: '{0} cubic metres', one: '{0} cubic metre');
+const ByStyle<PluralForms> _s198 = ByStyle(long: _f315, short: _f37, narrow: _f180);
 const ByStyle<PluralForms> _s199 = ByStyle(
   long: PluralForms(other: '{0} US fluid ounces', one: '{0} US fluid ounce'),
   short: PluralForms(other: '{0} US fl oz'),
   narrow: PluralForms(other: '{0}US fl oz'),
 );
-const PluralForms _f316 = PluralForms(
-  other: '{0} US gallons',
-  one: '{0} US gallon',
-);
+const PluralForms _f316 = PluralForms(other: '{0} US gallons', one: '{0} US gallon');
 const ByStyle<PluralForms> _s200 = ByStyle(
   long: PluralForms(other: '{0} square metres', one: '{0} square metre'),
   short: _f38,
   narrow: _f185,
 );
 const ByStyle<PluralForms> _s201 = ByStyle(
-  long: PluralForms(
-    other: '{0} square kilometres',
-    one: '{0} square kilometre',
-  ),
+  long: PluralForms(other: '{0} square kilometres', one: '{0} square kilometre'),
   short: _f40,
   narrow: _f187,
 );
-const ByStyle<PluralForms> _s202 = ByStyle(
-  long: _f313,
-  short: _f31,
-  narrow: _f176,
-);
+const ByStyle<PluralForms> _s202 = ByStyle(long: _f313, short: _f31, narrow: _f176);
 const ByStyle<PluralForms> _s203 = ByStyle(
   long: _f316,
   short: PluralForms(other: '{0} US gal'),
@@ -26687,26 +22504,12 @@ const RelativeTimeData _t3 = RelativeTimeData(
   month: _s186,
   quarter: ByStyle(
     long: _r13,
-    short: RelativeUnit(
-      future: _f317,
-      past: _f318,
-      previous: 'last qtr.',
-      current: 'this qtr.',
-      next: 'next qtr.',
-    ),
+    short: RelativeUnit(future: _f317, past: _f318, previous: 'last qtr.', current: 'this qtr.', next: 'next qtr.'),
   ),
   year: _s208,
 );
-const ByStyle<PluralForms> _s209 = ByStyle(
-  long: _f314,
-  short: _f34,
-  narrow: _f178,
-);
-const ByStyle<PluralForms> _s210 = ByStyle(
-  long: _f235,
-  short: _f36,
-  narrow: _f179,
-);
+const ByStyle<PluralForms> _s209 = ByStyle(long: _f314, short: _f34, narrow: _f178);
+const ByStyle<PluralForms> _s210 = ByStyle(long: _f235, short: _f36, narrow: _f179);
 const UnitData _d4 = UnitData(
   second: _s189,
   minute: _s190,
@@ -26748,10 +22551,7 @@ const UnitData _d4 = UnitData(
   squareMile: _s180,
 );
 const PluralForms _f319 = PluralForms(other: '{0} kph');
-const PluralForms _f320 = PluralForms(
-  other: 'dentro de {0} segundos',
-  one: 'dentro de {0} segundo',
-);
+const PluralForms _f320 = PluralForms(other: 'dentro de {0} segundos', one: 'dentro de {0} segundo');
 const RelativeUnit _r16 = RelativeUnit(
   future: _f320,
   past: PluralForms(other: 'hace {0} segundos', one: 'hace {0} segundo'),
@@ -26763,10 +22563,7 @@ const ByStyle<RelativeUnit> _s211 = ByStyle(
   long: _r16,
   short: RelativeUnit(future: _f321, past: _f322, current: 'ahora'),
 );
-const PluralForms _f323 = PluralForms(
-  other: 'dentro de {0} minutos',
-  one: 'dentro de {0} minuto',
-);
+const PluralForms _f323 = PluralForms(other: 'dentro de {0} minutos', one: 'dentro de {0} minuto');
 const PluralForms _f324 = PluralForms(other: 'dentro de {0} min');
 const ByStyle<RelativeUnit> _s212 = ByStyle(
   long: RelativeUnit(
@@ -26780,10 +22577,7 @@ const ByStyle<RelativeUnit> _s212 = ByStyle(
     current: 'este minuto',
   ),
 );
-const PluralForms _f325 = PluralForms(
-  other: 'dentro de {0} horas',
-  one: 'dentro de {0} hora',
-);
+const PluralForms _f325 = PluralForms(other: 'dentro de {0} horas', one: 'dentro de {0} hora');
 const RelativeUnit _r17 = RelativeUnit(
   future: _f325,
   past: PluralForms(other: 'hace {0} horas', one: 'hace {0} hora'),
@@ -26795,10 +22589,7 @@ const ByStyle<RelativeUnit> _s213 = ByStyle(
   long: _r17,
   short: RelativeUnit(future: _f326, past: _f327, current: 'esta hora'),
 );
-const PluralForms _f328 = PluralForms(
-  other: 'hace {0} días',
-  one: 'hace {0} día',
-);
+const PluralForms _f328 = PluralForms(other: 'hace {0} días', one: 'hace {0} día');
 const RelativeUnit _r18 = RelativeUnit(
   future: PluralForms(other: 'dentro de {0} días', one: 'dentro de {0} día'),
   past: _f328,
@@ -26808,14 +22599,8 @@ const RelativeUnit _r18 = RelativeUnit(
   next: 'mañana',
   afterNext: 'pasado mañana',
 );
-const PluralForms _f329 = PluralForms(
-  other: 'dentro de {0} semanas',
-  one: 'dentro de {0} semana',
-);
-const PluralForms _f330 = PluralForms(
-  other: 'hace {0} semanas',
-  one: 'hace {0} semana',
-);
+const PluralForms _f329 = PluralForms(other: 'dentro de {0} semanas', one: 'dentro de {0} semana');
+const PluralForms _f330 = PluralForms(other: 'hace {0} semanas', one: 'hace {0} semana');
 const RelativeUnit _r19 = RelativeUnit(
   future: _f329,
   past: _f330,
@@ -26825,10 +22610,7 @@ const RelativeUnit _r19 = RelativeUnit(
 );
 const PluralForms _f331 = PluralForms(other: 'dentro de {0} sem.');
 const PluralForms _f332 = PluralForms(other: 'hace {0} sem.');
-const PluralForms _f333 = PluralForms(
-  other: 'hace {0} meses',
-  one: 'hace {0} mes',
-);
+const PluralForms _f333 = PluralForms(other: 'hace {0} meses', one: 'hace {0} mes');
 const PluralForms _f334 = PluralForms(other: 'hace {0} m');
 const ByStyle<RelativeUnit> _s214 = ByStyle(
   long: RelativeUnit(
@@ -26846,14 +22628,8 @@ const ByStyle<RelativeUnit> _s214 = ByStyle(
     next: 'el próximo mes',
   ),
 );
-const PluralForms _f335 = PluralForms(
-  other: 'dentro de {0} trimestres',
-  one: 'dentro de {0} trimestre',
-);
-const PluralForms _f336 = PluralForms(
-  other: 'hace {0} trimestres',
-  one: 'hace {0} trimestre',
-);
+const PluralForms _f335 = PluralForms(other: 'dentro de {0} trimestres', one: 'dentro de {0} trimestre');
+const PluralForms _f336 = PluralForms(other: 'hace {0} trimestres', one: 'hace {0} trimestre');
 const PluralForms _f337 = PluralForms(other: 'dentro de {0} trim.');
 const PluralForms _f338 = PluralForms(other: 'hace {0} trim.');
 const ByStyle<RelativeUnit> _s215 = ByStyle(
@@ -26872,14 +22648,8 @@ const ByStyle<RelativeUnit> _s215 = ByStyle(
     next: 'el próximo trimestre',
   ),
 );
-const PluralForms _f339 = PluralForms(
-  other: 'dentro de {0} años',
-  one: 'dentro de {0} año',
-);
-const PluralForms _f340 = PluralForms(
-  other: 'hace {0} años',
-  one: 'hace {0} año',
-);
+const PluralForms _f339 = PluralForms(other: 'dentro de {0} años', one: 'dentro de {0} año');
+const PluralForms _f340 = PluralForms(other: 'hace {0} años', one: 'hace {0} año');
 const PluralForms _f341 = PluralForms(other: 'hace {0} a');
 const ByStyle<RelativeUnit> _s216 = ByStyle(
   long: RelativeUnit(
@@ -26915,39 +22685,18 @@ const RelativeTimeData _t4 = RelativeTimeData(
   ),
   week: ByStyle(
     long: _r19,
-    short: RelativeUnit(
-      future: _f331,
-      past: _f332,
-      previous: 'sem. ant.',
-      current: 'esta sem.',
-      next: 'próx. sem.',
-    ),
+    short: RelativeUnit(future: _f331, past: _f332, previous: 'sem. ant.', current: 'esta sem.', next: 'próx. sem.'),
   ),
   month: _s214,
   quarter: _s215,
   year: _s216,
 );
-const PluralForms _f342 = PluralForms(
-  other: '{0} segundos',
-  one: '{0} segundo',
-);
-const ByStyle<PluralForms> _s217 = ByStyle(
-  long: _f342,
-  short: _f141,
-  narrow: _f158,
-);
+const PluralForms _f342 = PluralForms(other: '{0} segundos', one: '{0} segundo');
+const ByStyle<PluralForms> _s217 = ByStyle(long: _f342, short: _f141, narrow: _f158);
 const PluralForms _f343 = PluralForms(other: '{0} minutos', one: '{0} minuto');
-const ByStyle<PluralForms> _s218 = ByStyle(
-  long: _f343,
-  short: _f142,
-  narrow: _f159,
-);
+const ByStyle<PluralForms> _s218 = ByStyle(long: _f343, short: _f142, narrow: _f159);
 const PluralForms _f344 = PluralForms(other: '{0} horas', one: '{0} hora');
-const ByStyle<PluralForms> _s219 = ByStyle(
-  long: _f344,
-  short: _f143,
-  narrow: _f160,
-);
+const ByStyle<PluralForms> _s219 = ByStyle(long: _f344, short: _f143, narrow: _f160);
 const PluralForms _f345 = PluralForms(other: '{0} días', one: '{0} día');
 const PluralForms _f346 = PluralForms(other: '{0} semanas', one: '{0} semana');
 const PluralForms _f347 = PluralForms(other: '{0} sem.');
@@ -26956,26 +22705,11 @@ const PluralForms _f349 = PluralForms(other: '{0} meses', one: '{0} mes');
 const PluralForms _f350 = PluralForms(other: '{0} años', one: '{0} año');
 const PluralForms _f351 = PluralForms(other: '{0} a');
 const PluralForms _f352 = PluralForms(other: '{0}a');
-const ByStyle<PluralForms> _s220 = ByStyle(
-  long: _f350,
-  short: _f351,
-  narrow: _f352,
-);
+const ByStyle<PluralForms> _s220 = ByStyle(long: _f350, short: _f351, narrow: _f352);
 const PluralForms _f353 = PluralForms(other: '{0} metros', one: '{0} metro');
-const ByStyle<PluralForms> _s221 = ByStyle(
-  long: _f353,
-  short: _f18,
-  narrow: _f163,
-);
-const PluralForms _f354 = PluralForms(
-  other: '{0} kilómetros',
-  one: '{0} kilómetro',
-);
-const ByStyle<PluralForms> _s222 = ByStyle(
-  long: _f354,
-  short: _f20,
-  narrow: _f169,
-);
+const ByStyle<PluralForms> _s221 = ByStyle(long: _f353, short: _f18, narrow: _f163);
+const PluralForms _f354 = PluralForms(other: '{0} kilómetros', one: '{0} kilómetro');
+const ByStyle<PluralForms> _s222 = ByStyle(long: _f354, short: _f20, narrow: _f169);
 const PluralForms _f355 = PluralForms(other: '{0}ft');
 const ByStyle<PluralForms> _s223 = ByStyle(
   long: PluralForms(other: '{0} pies', one: '{0} pie'),
@@ -26983,98 +22717,37 @@ const ByStyle<PluralForms> _s223 = ByStyle(
   narrow: _f355,
 );
 const PluralForms _f356 = PluralForms(other: '{0} millas', one: '{0} milla');
-const ByStyle<PluralForms> _s224 = ByStyle(
-  long: _f356,
-  short: _f122,
-  narrow: _f171,
-);
+const ByStyle<PluralForms> _s224 = ByStyle(long: _f356, short: _f122, narrow: _f171);
 const PluralForms _f357 = PluralForms(other: '{0} gramos', one: '{0} gramo');
-const ByStyle<PluralForms> _s225 = ByStyle(
-  long: _f357,
-  short: _f23,
-  narrow: _f172,
-);
-const PluralForms _f358 = PluralForms(
-  other: '{0} kilogramos',
-  one: '{0} kilogramo',
-);
-const ByStyle<PluralForms> _s226 = ByStyle(
-  long: _f358,
-  short: _f25,
-  narrow: _f173,
-);
+const ByStyle<PluralForms> _s225 = ByStyle(long: _f357, short: _f23, narrow: _f172);
+const PluralForms _f358 = PluralForms(other: '{0} kilogramos', one: '{0} kilogramo');
+const ByStyle<PluralForms> _s226 = ByStyle(long: _f358, short: _f25, narrow: _f173);
 const PluralForms _f359 = PluralForms(other: '{0} onzas', one: '{0} onza');
-const ByStyle<PluralForms> _s227 = ByStyle(
-  long: _f359,
-  short: _f75,
-  narrow: _f174,
-);
+const ByStyle<PluralForms> _s227 = ByStyle(long: _f359, short: _f75, narrow: _f174);
 const PluralForms _f360 = PluralForms(other: '{0} libras', one: '{0} libra');
-const ByStyle<PluralForms> _s228 = ByStyle(
-  long: _f360,
-  short: _f77,
-  narrow: _f175,
-);
+const ByStyle<PluralForms> _s228 = ByStyle(long: _f360, short: _f77, narrow: _f175);
 const ByStyle<PluralForms> _s229 = ByStyle(
   long: PluralForms(other: '{0} grados Celsius', one: '{0} grado Celsius'),
   short: _f27,
   narrow: _f78,
 );
-const PluralForms _f361 = PluralForms(
-  other: '{0} grados Fahrenheit',
-  one: '{0} grado Fahrenheit',
-);
-const ByStyle<PluralForms> _s230 = ByStyle(
-  long: _f361,
-  short: _f28,
-  narrow: _f79,
-);
+const PluralForms _f361 = PluralForms(other: '{0} grados Fahrenheit', one: '{0} grado Fahrenheit');
+const ByStyle<PluralForms> _s230 = ByStyle(long: _f361, short: _f28, narrow: _f79);
 const ByStyle<PluralForms> _s231 = ByStyle(
-  long: PluralForms(
-    other: '{0} kilómetros por hora',
-    one: '{0} kilómetro por hora',
-  ),
+  long: PluralForms(other: '{0} kilómetros por hora', one: '{0} kilómetro por hora'),
   short: _f31,
   narrow: _f176,
 );
-const PluralForms _f362 = PluralForms(
-  other: '{0} millas por hora',
-  one: '{0} milla por hora',
-);
-const ByStyle<PluralForms> _s232 = ByStyle(
-  long: _f362,
-  short: _f148,
-  narrow: _f177,
-);
-const PluralForms _f363 = PluralForms(
-  other: '{0} mililitros',
-  one: '{0} mililitro',
-);
+const PluralForms _f362 = PluralForms(other: '{0} millas por hora', one: '{0} milla por hora');
+const ByStyle<PluralForms> _s232 = ByStyle(long: _f362, short: _f148, narrow: _f177);
+const PluralForms _f363 = PluralForms(other: '{0} mililitros', one: '{0} mililitro');
 const ByStyle<PluralForms> _s233 = ByStyle(long: _f363, short: _f34);
 const PluralForms _f364 = PluralForms(other: '{0} litros', one: '{0} litro');
-const ByStyle<PluralForms> _s234 = ByStyle(
-  long: _f364,
-  short: _f36,
-  narrow: _f179,
-);
-const PluralForms _f365 = PluralForms(
-  other: '{0} metros cúbicos',
-  one: '{0} metro cúbico',
-);
-const ByStyle<PluralForms> _s235 = ByStyle(
-  long: _f365,
-  short: _f37,
-  narrow: _f180,
-);
-const PluralForms _f366 = PluralForms(
-  other: '{0} onzas líquidas',
-  one: '{0} onza líquida',
-);
-const ByStyle<PluralForms> _s236 = ByStyle(
-  long: _f366,
-  short: _f46,
-  narrow: _f181,
-);
+const ByStyle<PluralForms> _s234 = ByStyle(long: _f364, short: _f36, narrow: _f179);
+const PluralForms _f365 = PluralForms(other: '{0} metros cúbicos', one: '{0} metro cúbico');
+const ByStyle<PluralForms> _s235 = ByStyle(long: _f365, short: _f37, narrow: _f180);
+const PluralForms _f366 = PluralForms(other: '{0} onzas líquidas', one: '{0} onza líquida');
+const ByStyle<PluralForms> _s236 = ByStyle(long: _f366, short: _f46, narrow: _f181);
 const ByStyle<PluralForms> _s237 = ByStyle(
   long: PluralForms(other: '{0} galones', one: '{0} galón'),
   short: _f154,
@@ -27082,10 +22755,7 @@ const ByStyle<PluralForms> _s237 = ByStyle(
 );
 const PluralForms _f367 = PluralForms(other: '{0}fl oz im');
 const ByStyle<PluralForms> _s238 = ByStyle(
-  long: PluralForms(
-    other: '{0} onzas líquidas imperiales',
-    one: '{0} onza líquida imperial',
-  ),
+  long: PluralForms(other: '{0} onzas líquidas imperiales', one: '{0} onza líquida imperial'),
   short: _f183,
   narrow: _f367,
 );
@@ -27099,20 +22769,10 @@ const ByStyle<PluralForms> _s240 = ByStyle(
   short: _f38,
   narrow: _f185,
 );
-const PluralForms _f368 = PluralForms(
-  other: '{0} hectáreas',
-  one: '{0} hectárea',
-);
-const ByStyle<PluralForms> _s241 = ByStyle(
-  long: _f368,
-  short: _f39,
-  narrow: _f186,
-);
+const PluralForms _f368 = PluralForms(other: '{0} hectáreas', one: '{0} hectárea');
+const ByStyle<PluralForms> _s241 = ByStyle(long: _f368, short: _f39, narrow: _f186);
 const ByStyle<PluralForms> _s242 = ByStyle(
-  long: PluralForms(
-    other: '{0} kilómetros cuadrados',
-    one: '{0} kilómetro cuadrado',
-  ),
+  long: PluralForms(other: '{0} kilómetros cuadrados', one: '{0} kilómetro cuadrado'),
   short: _f40,
   narrow: _f187,
 );
@@ -27166,20 +22826,10 @@ const UnitData _d5 = UnitData(
   acre: _s115,
   squareMile: _s244,
 );
-const ListPattern _l5 = ListPattern(
-  two: '{0} y {1}',
-  start: '{0}, {1}',
-  middle: '{0}, {1}',
-  end: '{0} y {1}',
-);
+const ListPattern _l5 = ListPattern(two: '{0} y {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0} y {1}');
 const ByStyle<ListPattern> _s245 = ByStyle(
   long: _l5,
-  short: ListPattern(
-    two: '{0} y {1}',
-    start: '{0}, {1}',
-    middle: '{0}, {1}',
-    end: '{0}, {1}',
-  ),
+  short: ListPattern(two: '{0} y {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0}, {1}'),
   narrow: _l1,
 );
 const ByStyle<RelativeUnit> _s246 = ByStyle(long: _r18);
@@ -27188,11 +22838,7 @@ const ByStyle<PluralForms> _s247 = ByStyle(
   short: PluralForms(other: '{0} sems.', one: '{0} sem.'),
   narrow: PluralForms(other: '{0}sems.', one: '{0}sem.'),
 );
-const ByStyle<PluralForms> _s248 = ByStyle(
-  long: _f363,
-  short: _f34,
-  narrow: _f178,
-);
+const ByStyle<PluralForms> _s248 = ByStyle(long: _f363, short: _f34, narrow: _f178);
 const ByStyle<PluralForms> _s249 = ByStyle(
   long: PluralForms(other: '{0} onzas fluidas', one: '{0} onza fluida'),
   short: _f46,
@@ -27206,11 +22852,7 @@ const PluralForms _f373 = PluralForms(other: 'en {0} meses', one: 'en {0} mes');
 const PluralForms _f374 = PluralForms(other: 'en {0} trim.');
 const ByStyle<PluralForms> _s250 = ByStyle(long: _f345, narrow: _f161);
 const PluralForms _f375 = PluralForms(other: '{0}km', one: '{0} km');
-const ByStyle<PluralForms> _s251 = ByStyle(
-  long: _f354,
-  short: _f20,
-  narrow: _f375,
-);
+const ByStyle<PluralForms> _s251 = ByStyle(long: _f354, short: _f20, narrow: _f375);
 const PluralForms _f376 = PluralForms(other: '{0} näd pärast');
 const PluralForms _f377 = PluralForms(other: '{0} näd eest');
 const PluralForms _f378 = PluralForms(other: '{0} kuu pärast');
@@ -27292,10 +22934,7 @@ const RelativeTimeData _t5 = RelativeTimeData(
     long: _r21,
     short: RelativeUnit(
       future: PluralForms(other: 'sa {0} araw', one: 'sa {0} (na) araw'),
-      past: PluralForms(
-        other: '{0} (na) araw ang nakalipas',
-        one: '{0} araw ang nakalipas',
-      ),
+      past: PluralForms(other: '{0} (na) araw ang nakalipas', one: '{0} araw ang nakalipas'),
       beforePrevious: 'Araw bago ang kahapon',
       previous: 'kahapon',
       current: 'ngayong araw',
@@ -27314,10 +22953,7 @@ const RelativeTimeData _t5 = RelativeTimeData(
     ),
     short: RelativeUnit(
       future: _f402,
-      past: PluralForms(
-        other: '{0} (na) linggo ang nakalipas',
-        one: '{0} linggo ang nakalipas',
-      ),
+      past: PluralForms(other: '{0} (na) linggo ang nakalipas', one: '{0} linggo ang nakalipas'),
       previous: 'nakaraang linggo',
       current: 'ngayong linggo',
       next: 'susunod na linggo',
@@ -27459,10 +23095,7 @@ const UnitData _d6 = UnitData(
   celsius: _s174,
   fahrenheit: _s195,
   kilometerPerHour: ByStyle(
-    long: PluralForms(
-      other: '{0} na kilometro kada oras',
-      one: '{0} kilometro kada oras',
-    ),
+    long: PluralForms(other: '{0} na kilometro kada oras', one: '{0} kilometro kada oras'),
     short: _f319,
     narrow: _f153,
   ),
@@ -27492,10 +23125,7 @@ const UnitData _d6 = UnitData(
   fluidOunceImperial: ByStyle(long: _f406, short: _f47, narrow: _f84),
   gallonImperial: _s9,
   squareMeter: ByStyle(
-    long: PluralForms(
-      other: '{0} na metro kwadrado',
-      one: '{0} metro kwadrado',
-    ),
+    long: PluralForms(other: '{0} na metro kwadrado', one: '{0} metro kwadrado'),
     short: _f38,
   ),
   hectare: ByStyle(
@@ -27504,27 +23134,18 @@ const UnitData _d6 = UnitData(
     narrow: _f186,
   ),
   squareKilometer: ByStyle(
-    long: PluralForms(
-      other: '{0} na kilometro kwadrado',
-      one: '{0} kilometro kwadrado',
-    ),
+    long: PluralForms(other: '{0} na kilometro kwadrado', one: '{0} kilometro kwadrado'),
     short: _f40,
     narrow: _f187,
   ),
   squareFoot: ByStyle(
-    long: PluralForms(
-      other: '{0} na talampakan parisukat',
-      one: '{0} talampakan parisukat',
-    ),
+    long: PluralForms(other: '{0} na talampakan parisukat', one: '{0} talampakan parisukat'),
     short: _f244,
     narrow: _f188,
   ),
   acre: _s115,
   squareMile: ByStyle(
-    long: PluralForms(
-      other: '{0} na milya kwadrado',
-      one: '{0} milya kwadrado',
-    ),
+    long: PluralForms(other: '{0} na milya kwadrado', one: '{0} milya kwadrado'),
     short: _f309,
     narrow: _f189,
   ),
@@ -27642,14 +23263,8 @@ const ByStyle<RelativeUnit> _s257 = ByStyle(
     next: 'le mois prochain',
   ),
 );
-const PluralForms _f409 = PluralForms(
-  other: 'dans {0} trimestres',
-  one: 'dans {0} trimestre',
-);
-const PluralForms _f410 = PluralForms(
-  other: 'il y a {0} trimestres',
-  one: 'il y a {0} trimestre',
-);
+const PluralForms _f409 = PluralForms(other: 'dans {0} trimestres', one: 'dans {0} trimestre');
+const PluralForms _f410 = PluralForms(other: 'il y a {0} trimestres', one: 'il y a {0} trimestre');
 const PluralForms _f411 = PluralForms(other: 'dans {0} trim.');
 const PluralForms _f412 = PluralForms(other: 'il y a {0} trim.');
 const ByStyle<RelativeUnit> _s258 = ByStyle(
@@ -27712,110 +23327,38 @@ const RelativeTimeData _t6 = RelativeTimeData(
   year: _s258,
 );
 const PluralForms _f413 = PluralForms(other: '{0}\u{A0}min');
-const PluralForms _f414 = PluralForms(
-  other: '{0}\u{A0}heures',
-  one: '{0}\u{A0}heure',
-);
-const PluralForms _f415 = PluralForms(
-  other: '{0}\u{A0}jours',
-  one: '{0}\u{A0}jour',
-);
+const PluralForms _f414 = PluralForms(other: '{0}\u{A0}heures', one: '{0}\u{A0}heure');
+const PluralForms _f415 = PluralForms(other: '{0}\u{A0}jours', one: '{0}\u{A0}jour');
 const PluralForms _f416 = PluralForms(other: '{0}j');
-const PluralForms _f417 = PluralForms(
-  other: '{0}\u{A0}semaines',
-  one: '{0}\u{A0}semaine',
-);
+const PluralForms _f417 = PluralForms(other: '{0}\u{A0}semaines', one: '{0}\u{A0}semaine');
 const PluralForms _f418 = PluralForms(other: '{0}\u{A0}mois');
-const PluralForms _f419 = PluralForms(
-  other: '{0}\u{A0}ans',
-  one: '{0}\u{A0}an',
-);
-const PluralForms _f420 = PluralForms(
-  other: '{0}\u{A0}octets',
-  one: '{0}\u{A0}octet',
-);
+const PluralForms _f419 = PluralForms(other: '{0}\u{A0}ans', one: '{0}\u{A0}an');
+const PluralForms _f420 = PluralForms(other: '{0}\u{A0}octets', one: '{0}\u{A0}octet');
 const PluralForms _f421 = PluralForms(other: '{0}o');
-const PluralForms _f422 = PluralForms(
-  other: '{0}\u{A0}kilooctets',
-  one: '{0}\u{A0}kilooctet',
-);
-const PluralForms _f423 = PluralForms(
-  other: '{0}\u{A0}mégaoctets',
-  one: '{0}\u{A0}mégaoctet',
-);
-const PluralForms _f424 = PluralForms(
-  other: '{0}\u{A0}gigaoctets',
-  one: '{0}\u{A0}gigaoctet',
-);
-const PluralForms _f425 = PluralForms(
-  other: '{0}\u{A0}téraoctets',
-  one: '{0}\u{A0}téraoctet',
-);
-const PluralForms _f426 = PluralForms(
-  other: '{0}\u{A0}pétaoctets',
-  one: '{0}\u{A0}pétaoctet',
-);
-const PluralForms _f427 = PluralForms(
-  other: '{0}\u{A0}mètres',
-  one: '{0}\u{A0}mètre',
-);
-const PluralForms _f428 = PluralForms(
-  other: '{0}\u{A0}kilomètres',
-  one: '{0}\u{A0}kilomètre',
-);
-const PluralForms _f429 = PluralForms(
-  other: '{0}\u{A0}kilogrammes',
-  one: '{0}\u{A0}kilogramme',
-);
-const PluralForms _f430 = PluralForms(
-  other: '{0}\u{A0}livres',
-  one: '{0}\u{A0}livre',
-);
-const PluralForms _f431 = PluralForms(
-  other: '{0}\u{A0}degrés Celsius',
-  one: '{0}\u{A0}degré Celsius',
-);
-const PluralForms _f432 = PluralForms(
-  other: '{0}\u{A0}degrés Fahrenheit',
-  one: '{0}\u{A0}degré Fahrenheit',
-);
-const PluralForms _f433 = PluralForms(
-  other: '{0}\u{A0}litres',
-  one: '{0}\u{A0}litre',
-);
-const PluralForms _f434 = PluralForms(
-  other: '{0}\u{A0}mètres cubes',
-  one: '{0}\u{A0}mètre cube',
-);
+const PluralForms _f422 = PluralForms(other: '{0}\u{A0}kilooctets', one: '{0}\u{A0}kilooctet');
+const PluralForms _f423 = PluralForms(other: '{0}\u{A0}mégaoctets', one: '{0}\u{A0}mégaoctet');
+const PluralForms _f424 = PluralForms(other: '{0}\u{A0}gigaoctets', one: '{0}\u{A0}gigaoctet');
+const PluralForms _f425 = PluralForms(other: '{0}\u{A0}téraoctets', one: '{0}\u{A0}téraoctet');
+const PluralForms _f426 = PluralForms(other: '{0}\u{A0}pétaoctets', one: '{0}\u{A0}pétaoctet');
+const PluralForms _f427 = PluralForms(other: '{0}\u{A0}mètres', one: '{0}\u{A0}mètre');
+const PluralForms _f428 = PluralForms(other: '{0}\u{A0}kilomètres', one: '{0}\u{A0}kilomètre');
+const PluralForms _f429 = PluralForms(other: '{0}\u{A0}kilogrammes', one: '{0}\u{A0}kilogramme');
+const PluralForms _f430 = PluralForms(other: '{0}\u{A0}livres', one: '{0}\u{A0}livre');
+const PluralForms _f431 = PluralForms(other: '{0}\u{A0}degrés Celsius', one: '{0}\u{A0}degré Celsius');
+const PluralForms _f432 = PluralForms(other: '{0}\u{A0}degrés Fahrenheit', one: '{0}\u{A0}degré Fahrenheit');
+const PluralForms _f433 = PluralForms(other: '{0}\u{A0}litres', one: '{0}\u{A0}litre');
+const PluralForms _f434 = PluralForms(other: '{0}\u{A0}mètres cubes', one: '{0}\u{A0}mètre cube');
 const PluralForms _f435 = PluralForms(
   other: '{0}\u{A0}onces liquides impériales',
   one: '{0}\u{A0}once liquide impériale',
 );
-const PluralForms _f436 = PluralForms(
-  other: '{0} gallons impériaux',
-  one: '{0} gallon impérial',
-);
-const PluralForms _f437 = PluralForms(
-  other: '{0}\u{A0}mètres carrés',
-  one: '{0}\u{A0}mètre carré',
-);
-const PluralForms _f438 = PluralForms(
-  other: '{0}\u{A0}hectares',
-  one: '{0}\u{A0}hectare',
-);
-const PluralForms _f439 = PluralForms(
-  other: '{0}\u{A0}kilomètres carrés',
-  one: '{0}\u{A0}kilomètre carré',
-);
-const PluralForms _f440 = PluralForms(
-  other: '{0}\u{A0}pieds carrés',
-  one: '{0}\u{A0}pied carré',
-);
+const PluralForms _f436 = PluralForms(other: '{0} gallons impériaux', one: '{0} gallon impérial');
+const PluralForms _f437 = PluralForms(other: '{0}\u{A0}mètres carrés', one: '{0}\u{A0}mètre carré');
+const PluralForms _f438 = PluralForms(other: '{0}\u{A0}hectares', one: '{0}\u{A0}hectare');
+const PluralForms _f439 = PluralForms(other: '{0}\u{A0}kilomètres carrés', one: '{0}\u{A0}kilomètre carré');
+const PluralForms _f440 = PluralForms(other: '{0}\u{A0}pieds carrés', one: '{0}\u{A0}pied carré');
 const PluralForms _f441 = PluralForms(other: '{0}pi²');
-const PluralForms _f442 = PluralForms(
-  other: '{0}\u{A0}milles carrés',
-  one: '{0}\u{A0}mille carré',
-);
+const PluralForms _f442 = PluralForms(other: '{0}\u{A0}milles carrés', one: '{0}\u{A0}mille carré');
 const UnitData _d7 = UnitData(
   second: ByStyle(
     long: PluralForms(other: '{0}\u{A0}secondes', one: '{0}\u{A0}seconde'),
@@ -27929,18 +23472,12 @@ const UnitData _d7 = UnitData(
     narrow: _f79,
   ),
   kilometerPerHour: ByStyle(
-    long: PluralForms(
-      other: '{0}\u{A0}kilomètres par heure',
-      one: '{0}\u{A0}kilomètre par heure',
-    ),
+    long: PluralForms(other: '{0}\u{A0}kilomètres par heure', one: '{0}\u{A0}kilomètre par heure'),
     short: PluralForms(other: '{0}\u{202F}km/h'),
     narrow: _f176,
   ),
   milePerHour: ByStyle(
-    long: PluralForms(
-      other: '{0}\u{A0}miles par heure',
-      one: '{0}\u{A0}mile par heure',
-    ),
+    long: PluralForms(other: '{0}\u{A0}miles par heure', one: '{0}\u{A0}mile par heure'),
     short: PluralForms(other: '{0}\u{202F}mi/h'),
   ),
   milliliter: _s209,
@@ -27991,10 +23528,7 @@ const UnitData _d7 = UnitData(
     narrow: _f441,
   ),
   acre: ByStyle(
-    long: PluralForms(
-      other: '{0}\u{A0}acres anglo-saxonnes',
-      one: '{0}\u{A0}acre anglo-saxonne',
-    ),
+    long: PluralForms(other: '{0}\u{A0}acres anglo-saxonnes', one: '{0}\u{A0}acre anglo-saxonne'),
     short: PluralForms(other: '{0}\u{202F}ac'),
     narrow: _f43,
   ),
@@ -28005,22 +23539,12 @@ const UnitData _d7 = UnitData(
   ),
 );
 const ByStyle<ListPattern> _s259 = ByStyle(
-  long: ListPattern(
-    two: '{0} et {1}',
-    start: '{0}, {1}',
-    middle: '{0}, {1}',
-    end: '{0} et {1}',
-  ),
+  long: ListPattern(two: '{0} et {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0} et {1}'),
   narrow: _l1,
 );
 const PluralForms _f443 = PluralForms(other: '{0}\u{A0}°C');
 const PluralForms _f444 = PluralForms(other: '{0}\u{A0}°F');
-const ListPattern _l6 = ListPattern(
-  two: '{0} e {1}',
-  start: '{0}, {1}',
-  middle: '{0}, {1}',
-  end: '{0} e {1}',
-);
+const ListPattern _l6 = ListPattern(two: '{0} e {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0} e {1}');
 const ByStyle<ListPattern> _s260 = ByStyle(long: _l6);
 const PluralForms _f445 = PluralForms(
   other: '{0} mí ó shin',
@@ -28028,23 +23552,12 @@ const PluralForms _f445 = PluralForms(
   two: '{0} mhí ó shin',
   few: '{0} mhí ó shin',
 );
-const PluralForms _f446 = PluralForms(
-  other: '{0} míle',
-  one: '{0} mhíle',
-  two: '{0} mhíle',
-  few: '{0} mhíle',
-);
+const PluralForms _f446 = PluralForms(other: '{0} míle', one: '{0} mhíle', two: '{0} mhíle', few: '{0} mhíle');
 const PluralForms _f447 = PluralForms(other: '{0} km/u');
 const PluralForms _f448 = PluralForms(other: 'hai {0} sem.');
-const PluralForms _f449 = PluralForms(
-  other: 'hai {0} meses',
-  one: 'hai {0} mes',
-);
+const PluralForms _f449 = PluralForms(other: 'hai {0} meses', one: 'hai {0} mes');
 const PluralForms _f450 = PluralForms(other: 'en {0} anos', one: 'en {0} ano');
-const PluralForms _f451 = PluralForms(
-  other: 'hai {0} anos',
-  one: 'hai {0} ano',
-);
+const PluralForms _f451 = PluralForms(other: 'hai {0} anos', one: 'hai {0} ano');
 const ByStyle<PluralForms> _s261 = ByStyle(long: _f342, short: _f141);
 const ByStyle<PluralForms> _s262 = ByStyle(long: _f343, short: _f142);
 const ByStyle<PluralForms> _s263 = ByStyle(long: _f344, short: _f143);
@@ -28058,47 +23571,24 @@ const ByStyle<PluralForms> _s266 = ByStyle(
 const PluralForms _f453 = PluralForms(other: '{0} pés', one: '{0} pé');
 const ByStyle<PluralForms> _s267 = ByStyle(long: _f360, short: _f77);
 const ByStyle<PluralForms> _s268 = ByStyle(
-  long: PluralForms(
-    other: '{0} quilómetros por hora',
-    one: '{0} quilómetro por hora',
-  ),
+  long: PluralForms(other: '{0} quilómetros por hora', one: '{0} quilómetro por hora'),
   short: _f31,
 );
 const ByStyle<PluralForms> _s269 = ByStyle(long: _f364, short: _f36);
 const ByStyle<PluralForms> _s270 = ByStyle(long: _f365, short: _f37);
 const ByStyle<PluralForms> _s271 = ByStyle(long: _f236);
-const PluralForms _f454 = PluralForms(
-  other: 'לפני {0} ימים',
-  one: 'לפני יום אחד ({0})',
-  two: 'לפני יומיים ({0})',
-);
-const PluralForms _f455 = PluralForms(
-  other: 'לפני {0} שנים',
-  one: 'לפני שנה ({0})',
-  two: 'לפני שנתיים ({0})',
-);
+const PluralForms _f454 = PluralForms(other: 'לפני {0} ימים', one: 'לפני יום אחד ({0})', two: 'לפני יומיים ({0})');
+const PluralForms _f455 = PluralForms(other: 'לפני {0} שנים', one: 'לפני שנה ({0})', two: 'לפני שנתיים ({0})');
 const RelativeTimeData _t7 = RelativeTimeData(
   second: ByStyle(
     long: RelativeUnit(
-      future: PluralForms(
-        other: 'בעוד {0} שניות',
-        one: 'בעוד שנייה ({0})',
-        two: 'בעוד שתי שניות',
-      ),
-      past: PluralForms(
-        other: 'לפני {0} שניות',
-        one: 'לפני שנייה',
-        two: 'לפני שתי שניות',
-      ),
+      future: PluralForms(other: 'בעוד {0} שניות', one: 'בעוד שנייה ({0})', two: 'בעוד שתי שניות'),
+      past: PluralForms(other: 'לפני {0} שניות', one: 'לפני שנייה', two: 'לפני שתי שניות'),
       current: 'עכשיו',
     ),
     short: RelativeUnit(
       future: PluralForms(other: 'בעוד {0} שני׳', one: 'בעוד שני׳ ({0})'),
-      past: PluralForms(
-        other: 'לפני {0} שני׳',
-        one: 'לפני שני׳ ({0})',
-        two: 'לפני שתי שני׳',
-      ),
+      past: PluralForms(other: 'לפני {0} שני׳', one: 'לפני שני׳ ({0})', two: 'לפני שתי שני׳'),
       current: 'עכשיו',
     ),
   ),
@@ -28116,39 +23606,19 @@ const RelativeTimeData _t7 = RelativeTimeData(
   ),
   hour: ByStyle(
     long: RelativeUnit(
-      future: PluralForms(
-        other: 'בעוד {0} שעות',
-        one: 'בעוד שעה ({0})',
-        two: 'בעוד שעתיים ({0})',
-      ),
-      past: PluralForms(
-        other: 'לפני {0} שעות',
-        one: 'לפני שעה ({0})',
-        two: 'לפני שעתיים ({0})',
-      ),
+      future: PluralForms(other: 'בעוד {0} שעות', one: 'בעוד שעה ({0})', two: 'בעוד שעתיים ({0})'),
+      past: PluralForms(other: 'לפני {0} שעות', one: 'לפני שעה ({0})', two: 'לפני שעתיים ({0})'),
       current: 'בשעה זו',
     ),
     short: RelativeUnit(
-      future: PluralForms(
-        other: 'בעוד {0} שע׳',
-        one: 'בעוד שעה ({0})',
-        two: 'בעוד שעתיים ({0})',
-      ),
-      past: PluralForms(
-        other: 'לפני {0} שע׳',
-        one: 'לפני שע׳ ({0})',
-        two: 'לפני שעתיים ({0})',
-      ),
+      future: PluralForms(other: 'בעוד {0} שע׳', one: 'בעוד שעה ({0})', two: 'בעוד שעתיים ({0})'),
+      past: PluralForms(other: 'לפני {0} שע׳', one: 'לפני שע׳ ({0})', two: 'לפני שעתיים ({0})'),
       current: 'בשעה זו',
     ),
   ),
   day: ByStyle(
     long: RelativeUnit(
-      future: PluralForms(
-        other: 'בעוד {0} ימים',
-        one: 'בעוד יום ({0})',
-        two: 'בעוד יומיים ({0})',
-      ),
+      future: PluralForms(other: 'בעוד {0} ימים', one: 'בעוד יום ({0})', two: 'בעוד יומיים ({0})'),
       past: _f454,
       beforePrevious: 'שלשום',
       previous: 'אתמול',
@@ -28157,11 +23627,7 @@ const RelativeTimeData _t7 = RelativeTimeData(
       afterNext: 'מחרתיים',
     ),
     short: RelativeUnit(
-      future: PluralForms(
-        other: 'בעוד {0} ימים',
-        one: 'בעוד יום אחד ({0})',
-        two: 'בעוד יומיים ({0})',
-      ),
+      future: PluralForms(other: 'בעוד {0} ימים', one: 'בעוד יום אחד ({0})', two: 'בעוד יומיים ({0})'),
       past: _f454,
       beforePrevious: 'שלשום',
       previous: 'אתמול',
@@ -28172,31 +23638,15 @@ const RelativeTimeData _t7 = RelativeTimeData(
   ),
   week: ByStyle(
     long: RelativeUnit(
-      future: PluralForms(
-        other: 'בעוד {0} שבועות',
-        one: 'בעוד שבוע ({0})',
-        two: 'בעוד שבועיים ({0})',
-      ),
-      past: PluralForms(
-        other: 'לפני {0} שבועות',
-        one: 'לפני שבוע ({0})',
-        two: 'לפני שבועיים ({0})',
-      ),
+      future: PluralForms(other: 'בעוד {0} שבועות', one: 'בעוד שבוע ({0})', two: 'בעוד שבועיים ({0})'),
+      past: PluralForms(other: 'לפני {0} שבועות', one: 'לפני שבוע ({0})', two: 'לפני שבועיים ({0})'),
       previous: 'בשבוע שעבר',
       current: 'השבוע',
       next: 'בשבוע הבא',
     ),
     short: RelativeUnit(
-      future: PluralForms(
-        other: 'בעוד {0} שב׳',
-        one: 'בעוד שב׳ ({0})',
-        two: 'בעוד שבועיים ({0})',
-      ),
-      past: PluralForms(
-        other: 'לפני {0} שב׳',
-        one: 'לפני שב׳ ({0})',
-        two: 'לפני שבועיים ({0})',
-      ),
+      future: PluralForms(other: 'בעוד {0} שב׳', one: 'בעוד שב׳ ({0})', two: 'בעוד שבועיים ({0})'),
+      past: PluralForms(other: 'לפני {0} שב׳', one: 'לפני שב׳ ({0})', two: 'לפני שבועיים ({0})'),
       previous: 'בשבוע שעבר',
       current: 'השבוע',
       next: 'בשבוע הבא',
@@ -28204,31 +23654,15 @@ const RelativeTimeData _t7 = RelativeTimeData(
   ),
   month: ByStyle(
     long: RelativeUnit(
-      future: PluralForms(
-        other: 'בעוד {0} חודשים',
-        one: 'בעוד חודש ({0})',
-        two: 'בעוד חודשיים ({0})',
-      ),
-      past: PluralForms(
-        other: 'לפני {0} חודשים',
-        one: 'לפני חודש ({0})',
-        two: 'לפני חודשיים ({0})',
-      ),
+      future: PluralForms(other: 'בעוד {0} חודשים', one: 'בעוד חודש ({0})', two: 'בעוד חודשיים ({0})'),
+      past: PluralForms(other: 'לפני {0} חודשים', one: 'לפני חודש ({0})', two: 'לפני חודשיים ({0})'),
       previous: 'בחודש שעבר',
       current: 'החודש',
       next: 'בחודש הבא',
     ),
     narrow: RelativeUnit(
-      future: PluralForms(
-        other: 'בעוד {0} חו׳',
-        one: 'בעוד חו׳',
-        two: 'בעוד חודשיים ({0})',
-      ),
-      past: PluralForms(
-        other: 'לפני {0} חו׳',
-        one: 'לפני חו׳ ({0})',
-        two: 'לפני חודשיים ({0})',
-      ),
+      future: PluralForms(other: 'בעוד {0} חו׳', one: 'בעוד חו׳', two: 'בעוד חודשיים ({0})'),
+      past: PluralForms(other: 'לפני {0} חו׳', one: 'לפני חו׳ ({0})', two: 'לפני חודשיים ({0})'),
       previous: 'בחודש שעבר',
       current: 'החודש',
       next: 'בחודש הבא',
@@ -28236,11 +23670,7 @@ const RelativeTimeData _t7 = RelativeTimeData(
   ),
   quarter: ByStyle(
     long: RelativeUnit(
-      future: PluralForms(
-        other: 'בעוד {0} רבעונים',
-        one: 'בעוד רבעון אחד ({0})',
-        two: 'בעוד שני רבעונים',
-      ),
+      future: PluralForms(other: 'בעוד {0} רבעונים', one: 'בעוד רבעון אחד ({0})', two: 'בעוד שני רבעונים'),
       past: PluralForms(other: 'לפני {0} רבעונים', one: 'לפני רבעון אחד ({0})'),
       previous: 'הרבעון הקודם',
       current: 'הרבעון הזה',
@@ -28256,37 +23686,21 @@ const RelativeTimeData _t7 = RelativeTimeData(
   ),
   year: ByStyle(
     long: RelativeUnit(
-      future: PluralForms(
-        other: 'בעוד {0} שנים',
-        one: 'בעוד שנה',
-        two: 'בעוד שנתיים',
-      ),
-      past: PluralForms(
-        other: 'לפני {0} שנים',
-        one: 'לפני שנה',
-        two: 'לפני שנתיים',
-      ),
+      future: PluralForms(other: 'בעוד {0} שנים', one: 'בעוד שנה', two: 'בעוד שנתיים'),
+      past: PluralForms(other: 'לפני {0} שנים', one: 'לפני שנה', two: 'לפני שנתיים'),
       previous: 'בשנה שעברה',
       current: 'השנה',
       next: 'בשנה הבאה',
     ),
     short: RelativeUnit(
-      future: PluralForms(
-        other: 'בעוד {0} שנים',
-        one: 'בעוד שנה',
-        two: 'בעוד שנתיים ({0})',
-      ),
+      future: PluralForms(other: 'בעוד {0} שנים', one: 'בעוד שנה', two: 'בעוד שנתיים ({0})'),
       past: _f455,
       previous: 'בשנה שעברה',
       current: 'השנה',
       next: 'בשנה הבאה',
     ),
     narrow: RelativeUnit(
-      future: PluralForms(
-        other: 'בעוד {0} שנים',
-        one: 'בעוד שנה ({0})',
-        two: 'בעוד שנתיים ({0})',
-      ),
+      future: PluralForms(other: 'בעוד {0} שנים', one: 'בעוד שנה ({0})', two: 'בעוד שנתיים ({0})'),
       past: _f455,
       previous: 'בשנה שעברה',
       current: 'השנה',
@@ -28310,12 +23724,7 @@ const UnitData _d8 = UnitData(
     narrow: PluralForms(other: '{0} שע׳'),
   ),
   day: ByStyle(
-    long: PluralForms(
-      other: '{0} ימים',
-      one: '{0} יום',
-      two: 'יומיים',
-      many: '{0} יום',
-    ),
+    long: PluralForms(other: '{0} ימים', one: '{0} יום', two: 'יומיים', many: '{0} יום'),
     short: PluralForms(other: '{0} ימ׳', one: '{0} יום', two: 'יומיים'),
     narrow: PluralForms(other: '{0} י׳'),
   ),
@@ -28456,10 +23865,7 @@ const UnitData _d8 = UnitData(
 );
 const PluralForms _f457 = PluralForms(other: '{0} दिन में');
 const PluralForms _f458 = PluralForms(other: '{0} दिन पहले');
-const PluralForms _f459 = PluralForms(
-  other: '{0} तिमाहियों में',
-  one: '{0} तिमाही में',
-);
+const PluralForms _f459 = PluralForms(other: '{0} तिमाहियों में', one: '{0} तिमाही में');
 const PluralForms _f460 = PluralForms(other: '{0} वर्ष में');
 const PluralForms _f461 = PluralForms(other: '{0} वर्ष पहले');
 const PluralForms _f462 = PluralForms(other: '{0} से');
@@ -28482,10 +23888,7 @@ const PluralForms _f478 = PluralForms(other: '{0} ली');
 const PluralForms _f479 = PluralForms(other: '{0} घन मीटर');
 const PluralForms _f480 = PluralForms(other: '{0} g.');
 const ByStyle<PluralForms> _s272 = ByStyle(long: _f214, short: _f77);
-const PluralForms _f481 = PluralForms(
-  other: '{0} imp. galona',
-  one: '{0} imp. galon',
-);
+const PluralForms _f481 = PluralForms(other: '{0} imp. galona', one: '{0} imp. galon');
 const PluralForms _f482 = PluralForms(other: '{0} imp. gal.');
 const PluralForms _f483 = PluralForms(other: '{0} másodperc múlva');
 const PluralForms _f484 = PluralForms(other: '{0} perc múlva');
@@ -28511,11 +23914,7 @@ const PluralForms _f494 = PluralForms(other: '{0} շաբ առաջ');
 const PluralForms _f495 = PluralForms(other: '{0} տարուց');
 const PluralForms _f496 = PluralForms(other: 'dalam {0} jam');
 const PluralForms _f497 = PluralForms(other: '{0} jam lalu');
-const RelativeUnit _r24 = RelativeUnit(
-  future: _f496,
-  past: _f497,
-  current: 'jam ini',
-);
+const RelativeUnit _r24 = RelativeUnit(future: _f496, past: _f497, current: 'jam ini');
 const RelativeUnit _r25 = RelativeUnit(
   future: PluralForms(other: 'dlm {0} jam'),
   past: _f497,
@@ -28606,13 +24005,7 @@ const RelativeTimeData _t8 = RelativeTimeData(
       current: 'bulan ini',
       next: 'bulan depan',
     ),
-    short: RelativeUnit(
-      future: _f501,
-      past: _f502,
-      previous: 'bln lalu',
-      current: 'bln ini',
-      next: 'bln berikutnya',
-    ),
+    short: RelativeUnit(future: _f501, past: _f502, previous: 'bln lalu', current: 'bln ini', next: 'bln berikutnya'),
   ),
   quarter: ByStyle(
     long: RelativeUnit(
@@ -28877,31 +24270,11 @@ const RelativeTimeData _t9 = RelativeTimeData(
     ),
   ),
 );
-const ByStyle<PluralForms> _s285 = ByStyle(
-  long: _f292,
-  short: _f7,
-  narrow: _f8,
-);
-const ByStyle<PluralForms> _s286 = ByStyle(
-  long: _f293,
-  short: _f9,
-  narrow: _f10,
-);
-const ByStyle<PluralForms> _s287 = ByStyle(
-  long: _f294,
-  short: _f11,
-  narrow: _f12,
-);
-const ByStyle<PluralForms> _s288 = ByStyle(
-  long: _f295,
-  short: _f13,
-  narrow: _f14,
-);
-const ByStyle<PluralForms> _s289 = ByStyle(
-  long: _f296,
-  short: _f15,
-  narrow: _f16,
-);
+const ByStyle<PluralForms> _s285 = ByStyle(long: _f292, short: _f7, narrow: _f8);
+const ByStyle<PluralForms> _s286 = ByStyle(long: _f293, short: _f9, narrow: _f10);
+const ByStyle<PluralForms> _s287 = ByStyle(long: _f294, short: _f11, narrow: _f12);
+const ByStyle<PluralForms> _s288 = ByStyle(long: _f295, short: _f13, narrow: _f14);
+const ByStyle<PluralForms> _s289 = ByStyle(long: _f296, short: _f15, narrow: _f16);
 const UnitData _d10 = UnitData(
   second: ByStyle(
     long: PluralForms(other: '{0} secondi', one: '{0} secondo'),
@@ -28986,18 +24359,12 @@ const UnitData _d10 = UnitData(
     narrow: _f78,
   ),
   fahrenheit: ByStyle(
-    long: PluralForms(
-      other: '{0} gradi Fahrenheit',
-      one: '{0} grado Fahrenheit',
-    ),
+    long: PluralForms(other: '{0} gradi Fahrenheit', one: '{0} grado Fahrenheit'),
     short: _f28,
     narrow: _f79,
   ),
   kilometerPerHour: ByStyle(
-    long: PluralForms(
-      other: '{0} chilometri orari',
-      one: '{0} chilometro orario',
-    ),
+    long: PluralForms(other: '{0} chilometri orari', one: '{0} chilometro orario'),
     short: _f31,
     narrow: _f176,
   ),
@@ -29032,18 +24399,12 @@ const UnitData _d10 = UnitData(
     narrow: _f182,
   ),
   fluidOunceImperial: ByStyle(
-    long: PluralForms(
-      other: '{0} once liquide imperiali',
-      one: '{0} oncia liquida imperiale',
-    ),
+    long: PluralForms(other: '{0} once liquide imperiali', one: '{0} oncia liquida imperiale'),
     short: _f183,
     narrow: _f367,
   ),
   gallonImperial: ByStyle(
-    long: PluralForms(
-      other: '{0} galloni imperiali',
-      one: '{0} gallone imperiale',
-    ),
+    long: PluralForms(other: '{0} galloni imperiali', one: '{0} gallone imperiale'),
     short: _f184,
     narrow: PluralForms(other: '{0}gal im'),
   ),
@@ -29058,10 +24419,7 @@ const UnitData _d10 = UnitData(
     narrow: _f186,
   ),
   squareKilometer: ByStyle(
-    long: PluralForms(
-      other: '{0} chilometri quadrati',
-      one: '{0} chilometro quadrato',
-    ),
+    long: PluralForms(other: '{0} chilometri quadrati', one: '{0} chilometro quadrato'),
     short: _f40,
     narrow: _f187,
   ),
@@ -29104,12 +24462,7 @@ const ByStyle<PluralForms> _s291 = ByStyle(
   short: _f79,
 );
 const PluralForms _f530 = PluralForms(other: '{0}gal Imp.');
-const ListPattern _l7 = ListPattern(
-  two: '{0}{1}',
-  start: '{0}{1}',
-  middle: '{0}{1}',
-  end: '{0}{1}',
-);
+const ListPattern _l7 = ListPattern(two: '{0}{1}', start: '{0}{1}', middle: '{0}{1}', end: '{0}{1}');
 const ByStyle<ListPattern> _s292 = ByStyle(long: _l1, narrow: _l7);
 const PluralForms _f531 = PluralForms(other: '{0} წამში');
 const PluralForms _f532 = PluralForms(other: '{0} წუთში');
@@ -29136,9 +24489,7 @@ const PluralForms _f541 = PluralForms(other: '{0} апта');
 const ByStyle<PluralForms> _s294 = ByStyle(long: PluralForms(other: '{0} ай'));
 const PluralForms _f542 = PluralForms(other: '{0} жыл');
 const PluralForms _f543 = PluralForms(other: '{0} ж.');
-const ByStyle<PluralForms> _s295 = ByStyle(
-  long: PluralForms(other: '{0} байт'),
-);
+const ByStyle<PluralForms> _s295 = ByStyle(long: PluralForms(other: '{0} байт'));
 const PluralForms _f544 = PluralForms(other: '{0} кБ');
 const ByStyle<PluralForms> _s296 = ByStyle(
   long: PluralForms(other: '{0} килобайт'),
@@ -29191,10 +24542,7 @@ const PluralForms _f557 = PluralForms(other: '{0} នាទីទៀត');
 const PluralForms _f558 = PluralForms(other: '{0} ម៉ោង\u{200B}មុន');
 const PluralForms _f559 = PluralForms(other: '{0} ថ្ងៃទៀត');
 const PluralForms _f560 = PluralForms(other: '{0} អា');
-const PluralForms _f561 = PluralForms(
-  other: '{0} ತಿಂಗಳುಗಳಲ್ಲಿ',
-  one: '{0} ತಿಂಗಳಲ್ಲಿ',
-);
+const PluralForms _f561 = PluralForms(other: '{0} ತಿಂಗಳುಗಳಲ್ಲಿ', one: '{0} ತಿಂಗಳಲ್ಲಿ');
 const RelativeUnit _r27 = RelativeUnit(
   future: _f561,
   past: PluralForms(other: '{0} ತಿಂಗಳುಗಳ ಹಿಂದೆ', one: '{0} ತಿಂಗಳ ಹಿಂದೆ'),
@@ -29202,24 +24550,10 @@ const RelativeUnit _r27 = RelativeUnit(
   current: 'ಈ ತಿಂಗಳು',
   next: 'ಮುಂದಿನ ತಿಂಗಳು',
 );
-const PluralForms _f562 = PluralForms(
-  other: '{0} ತ್ರೈಮಾಸಿಕಗಳ ಹಿಂದೆ',
-  one: '{0} ತ್ರೈ.ಮಾ. ಹಿಂದೆ',
-);
-const PluralForms _f563 = PluralForms(
-  other: '{0} ವರ್ಷಗಳಲ್ಲಿ',
-  one: '{0} ವರ್ಷದಲ್ಲಿ',
-);
-const PluralForms _f564 = PluralForms(
-  other: '{0} ವರ್ಷಗಳ ಹಿಂದೆ',
-  one: '{0} ವರ್ಷದ ಹಿಂದೆ',
-);
-const ListPattern _l8 = ListPattern(
-  two: '{0} {1}',
-  start: '{0}, {1}',
-  middle: '{0}, {1}',
-  end: '{0}, {1}',
-);
+const PluralForms _f562 = PluralForms(other: '{0} ತ್ರೈಮಾಸಿಕಗಳ ಹಿಂದೆ', one: '{0} ತ್ರೈ.ಮಾ. ಹಿಂದೆ');
+const PluralForms _f563 = PluralForms(other: '{0} ವರ್ಷಗಳಲ್ಲಿ', one: '{0} ವರ್ಷದಲ್ಲಿ');
+const PluralForms _f564 = PluralForms(other: '{0} ವರ್ಷಗಳ ಹಿಂದೆ', one: '{0} ವರ್ಷದ ಹಿಂದೆ');
+const ListPattern _l8 = ListPattern(two: '{0} {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0}, {1}');
 const PluralForms _f565 = PluralForms(other: '{0}byte');
 const PluralForms _f566 = PluralForms(other: '{0} күн мурун');
 const PluralForms _f567 = PluralForms(other: '{0} ай мурун');
@@ -29255,26 +24589,11 @@ const PluralForms _f581 = PluralForms(other: '{0}с');
 const PluralForms _f582 = PluralForms(other: '{0} ми');
 const PluralForms _f583 = PluralForms(other: '{0} фт²');
 const PluralForms _f584 = PluralForms(other: '{0} से. पूर्वी');
-const PluralForms _f585 = PluralForms(
-  other: '{0} तासांपूर्वी',
-  one: '{0} तासापूर्वी',
-);
-const PluralForms _f586 = PluralForms(
-  other: '{0} दिवसांपूर्वी',
-  one: '{0} दिवसापूर्वी',
-);
-const PluralForms _f587 = PluralForms(
-  other: '{0} आठवड्यांपूर्वी',
-  one: '{0} आठवड्यापूर्वी',
-);
-const PluralForms _f588 = PluralForms(
-  other: '{0} महिन्यांपूर्वी',
-  one: '{0} महिन्यापूर्वी',
-);
-const PluralForms _f589 = PluralForms(
-  other: '{0} तिमाहींपूर्वी',
-  one: '{0} तिमाहीपूर्वी',
-);
+const PluralForms _f585 = PluralForms(other: '{0} तासांपूर्वी', one: '{0} तासापूर्वी');
+const PluralForms _f586 = PluralForms(other: '{0} दिवसांपूर्वी', one: '{0} दिवसापूर्वी');
+const PluralForms _f587 = PluralForms(other: '{0} आठवड्यांपूर्वी', one: '{0} आठवड्यापूर्वी');
+const PluralForms _f588 = PluralForms(other: '{0} महिन्यांपूर्वी', one: '{0} महिन्यापूर्वी');
+const PluralForms _f589 = PluralForms(other: '{0} तिमाहींपूर्वी', one: '{0} तिमाहीपूर्वी');
 const RelativeUnit _r28 = RelativeUnit(
   future: PluralForms(other: '{0} तिमाहींमध्ये', one: '{0} तिमाहीमध्ये'),
   past: _f589,
@@ -29282,15 +24601,9 @@ const RelativeUnit _r28 = RelativeUnit(
   current: 'ही तिमाही',
   next: 'पुढील तिमाही',
 );
-const PluralForms _f590 = PluralForms(
-  other: '{0} वर्षांपूर्वी',
-  one: '{0} वर्षापूर्वी',
-);
+const PluralForms _f590 = PluralForms(other: '{0} वर्षांपूर्वी', one: '{0} वर्षापूर्वी');
 const RelativeUnit _r29 = RelativeUnit(
-  future: PluralForms(
-    other: 'येत्या {0} वर्षांमध्ये',
-    one: 'येत्या {0} वर्षामध्ये',
-  ),
+  future: PluralForms(other: 'येत्या {0} वर्षांमध्ये', one: 'येत्या {0} वर्षामध्ये'),
   past: _f590,
   previous: 'मागील वर्ष',
   current: 'हे वर्ष',
@@ -29308,11 +24621,7 @@ const PluralForms _f599 = PluralForms(other: '{0} bulan lalu');
 const PluralForms _f600 = PluralForms(other: '{0} auns');
 const PluralForms _f601 = PluralForms(other: '{0} paun');
 const ByStyle<PluralForms> _s316 = ByStyle(long: _f48, narrow: _f395);
-const PluralForms _f602 = PluralForms(
-  other: '{0} min. ilu',
-  one: 'min. ilu',
-  many: '{0}-il min. ilu',
-);
+const PluralForms _f602 = PluralForms(other: '{0} min. ilu', one: 'min. ilu', many: '{0}-il min. ilu');
 const PluralForms _f603 = PluralForms(
   other: '{0} ġurnata ilu',
   one: 'ġurnata ilu',
@@ -29361,9 +24670,7 @@ const RelativeUnit _r30 = RelativeUnit(
   current: 'din is-sena',
   next: 'is-sena d-dieħla',
 );
-const PluralForms _f608 = PluralForms(
-  other: 'ပြီးခဲ့သည့် သုံးလပတ်ကာလ {0} ခုအတွင်း',
-);
+const PluralForms _f608 = PluralForms(other: 'ပြီးခဲ့သည့် သုံးလပတ်ကာလ {0} ခုအတွင်း');
 const PluralForms _f609 = PluralForms(other: 'om {0} kv.');
 const PluralForms _f610 = PluralForms(other: '+{0} kv.');
 const PluralForms _f611 = PluralForms(other: '+{0} år');
@@ -29380,10 +24687,7 @@ const RelativeTimeData _t10 = RelativeTimeData(
   minute: ByStyle(
     long: RelativeUnit(
       future: PluralForms(other: 'om {0} minutter', one: 'om {0} minutt'),
-      past: PluralForms(
-        other: 'for {0} minutter siden',
-        one: 'for {0} minutt siden',
-      ),
+      past: PluralForms(other: 'for {0} minutter siden', one: 'for {0} minutt siden'),
       current: 'dette minuttet',
     ),
     short: RelativeUnit(
@@ -29498,13 +24802,7 @@ const RelativeTimeData _t10 = RelativeTimeData(
     ),
   ),
   year: ByStyle(
-    long: RelativeUnit(
-      future: _f267,
-      past: _f268,
-      previous: 'i fjor',
-      current: 'i år',
-      next: 'neste år',
-    ),
+    long: RelativeUnit(future: _f267, past: _f268, previous: 'i fjor', current: 'i år', next: 'neste år'),
     narrow: RelativeUnit(
       future: _f611,
       past: PluralForms(other: '-{0} år'),
@@ -29518,42 +24816,14 @@ const ByStyle<PluralForms> _s317 = ByStyle(
   long: _f274,
   narrow: PluralForms(other: '{0}å'),
 );
-const ByStyle<PluralForms> _s318 = ByStyle(
-  long: _f147,
-  short: _f6,
-  narrow: _f239,
-);
-const ByStyle<PluralForms> _s319 = ByStyle(
-  long: _f17,
-  short: _f18,
-  narrow: _f163,
-);
-const ByStyle<PluralForms> _s320 = ByStyle(
-  long: _f19,
-  short: _f20,
-  narrow: _f169,
-);
+const ByStyle<PluralForms> _s318 = ByStyle(long: _f147, short: _f6, narrow: _f239);
+const ByStyle<PluralForms> _s319 = ByStyle(long: _f17, short: _f18, narrow: _f163);
+const ByStyle<PluralForms> _s320 = ByStyle(long: _f19, short: _f20, narrow: _f169);
 const PluralForms _f612 = PluralForms(other: '{0} fot');
-const ByStyle<PluralForms> _s321 = ByStyle(
-  long: _f22,
-  short: _f23,
-  narrow: _f172,
-);
-const ByStyle<PluralForms> _s322 = ByStyle(
-  long: _f24,
-  short: _f25,
-  narrow: _f173,
-);
-const ByStyle<PluralForms> _s323 = ByStyle(
-  long: _f33,
-  short: _f34,
-  narrow: _f178,
-);
-const ByStyle<PluralForms> _s324 = ByStyle(
-  long: _f35,
-  short: _f36,
-  narrow: _f179,
-);
+const ByStyle<PluralForms> _s321 = ByStyle(long: _f22, short: _f23, narrow: _f172);
+const ByStyle<PluralForms> _s322 = ByStyle(long: _f24, short: _f25, narrow: _f173);
+const ByStyle<PluralForms> _s323 = ByStyle(long: _f33, short: _f34, narrow: _f178);
+const ByStyle<PluralForms> _s324 = ByStyle(long: _f35, short: _f36, narrow: _f179);
 const PluralForms _f613 = PluralForms(other: '{0} kvadratfot');
 const PluralForms _f614 = PluralForms(other: '{0}fot²');
 const PluralForms _f615 = PluralForms(other: '{0} kvadratmile');
@@ -29602,10 +24872,7 @@ const UnitData _d11 = UnitData(
     narrow: PluralForms(other: '{0}km/t'),
   ),
   milePerHour: ByStyle(
-    long: PluralForms(
-      other: '{0} engelske mil per time',
-      one: '{0} engelsk mil per time',
-    ),
+    long: PluralForms(other: '{0} engelske mil per time', one: '{0} engelsk mil per time'),
     short: PluralForms(other: '{0} miles/t', one: '{0} mile/t'),
     narrow: PluralForms(other: '{0}mi/t'),
   ),
@@ -29622,10 +24889,7 @@ const UnitData _d11 = UnitData(
   ),
   gallon: _s275,
   fluidOunceImperial: ByStyle(
-    long: PluralForms(
-      other: '{0} britiske væskeunser',
-      one: '{0} britisk væskeunse',
-    ),
+    long: PluralForms(other: '{0} britiske væskeunser', one: '{0} britisk væskeunse'),
     short: _f220,
     narrow: _f248,
   ),
@@ -29657,71 +24921,30 @@ const PluralForms _f620 = PluralForms(other: '{0} imp. gallon');
 const PluralForms _f621 = PluralForms(other: '{0} imp. gal');
 const PluralForms _f622 = PluralForms(other: '{0} ତ୍ରୟ. ରେ');
 const PluralForms _f623 = PluralForms(other: '{0} ତ୍ରୟ. ପୂର୍ବେ');
-const PluralForms _f624 = PluralForms(
-  other: '{0} ਤਿਮਾਹੀਆਂ ਵਿੱਚ',
-  one: '{0} ਤਿਮਾਹੀ ਵਿੱਚ',
-);
-const PluralForms _f625 = PluralForms(
-  other: '{0} ਤਿਮਾਹੀਆਂ ਪਹਿਲਾਂ',
-  one: '{0} ਤਿਮਾਹੀ ਪਹਿਲਾਂ',
-);
-const PluralForms _f626 = PluralForms(
-  other: 'za {0} dnia',
-  one: 'za {0} dzień',
-  few: 'za {0} dni',
-  many: 'za {0} dni',
-);
+const PluralForms _f624 = PluralForms(other: '{0} ਤਿਮਾਹੀਆਂ ਵਿੱਚ', one: '{0} ਤਿਮਾਹੀ ਵਿੱਚ');
+const PluralForms _f625 = PluralForms(other: '{0} ਤਿਮਾਹੀਆਂ ਪਹਿਲਾਂ', one: '{0} ਤਿਮਾਹੀ ਪਹਿਲਾਂ');
+const PluralForms _f626 = PluralForms(other: 'za {0} dnia', one: 'za {0} dzień', few: 'za {0} dni', many: 'za {0} dni');
 const PluralForms _f627 = PluralForms(
   other: '{0} dnia temu',
   one: '{0} dzień temu',
   few: '{0} dni temu',
   many: '{0} dni temu',
 );
-const PluralForms _f628 = PluralForms(
-  other: 'په {0} ثانيو کې',
-  one: 'په {0} ثانيه کې',
-);
-const PluralForms _f629 = PluralForms(
-  other: 'په {0} دقيقو کې',
-  one: 'په {0} دقيقه کې',
-);
-const PluralForms _f630 = PluralForms(
-  other: 'په {0} اونيو کې',
-  one: 'په {0} اونۍ کې',
-);
+const PluralForms _f628 = PluralForms(other: 'په {0} ثانيو کې', one: 'په {0} ثانيه کې');
+const PluralForms _f629 = PluralForms(other: 'په {0} دقيقو کې', one: 'په {0} دقيقه کې');
+const PluralForms _f630 = PluralForms(other: 'په {0} اونيو کې', one: 'په {0} اونۍ کې');
 const PluralForms _f631 = PluralForms(other: '{0} اونۍ مخکې');
-const PluralForms _f632 = PluralForms(
-  other: 'په {0} کالونو کې',
-  one: 'په {0} کال کې',
-);
-const PluralForms _f633 = PluralForms(
-  other: '{0} کاله مخکې',
-  one: '{0} کال مخکې',
-);
-const PluralForms _f634 = PluralForms(
-  other: 'há {0} segundos',
-  one: 'há {0} segundo',
-);
-const PluralForms _f635 = PluralForms(
-  other: 'há {0} minutos',
-  one: 'há {0} minuto',
-);
-const PluralForms _f636 = PluralForms(
-  other: 'há {0} horas',
-  one: 'há {0} hora',
-);
+const PluralForms _f632 = PluralForms(other: 'په {0} کالونو کې', one: 'په {0} کال کې');
+const PluralForms _f633 = PluralForms(other: '{0} کاله مخکې', one: '{0} کال مخکې');
+const PluralForms _f634 = PluralForms(other: 'há {0} segundos', one: 'há {0} segundo');
+const PluralForms _f635 = PluralForms(other: 'há {0} minutos', one: 'há {0} minuto');
+const PluralForms _f636 = PluralForms(other: 'há {0} horas', one: 'há {0} hora');
 const PluralForms _f637 = PluralForms(other: 'há {0} h');
 const PluralForms _f638 = PluralForms(other: 'há {0} dias', one: 'há {0} dia');
-const PluralForms _f639 = PluralForms(
-  other: 'há {0} semanas',
-  one: 'há {0} semana',
-);
+const PluralForms _f639 = PluralForms(other: 'há {0} semanas', one: 'há {0} semana');
 const PluralForms _f640 = PluralForms(other: 'há {0} sem.');
 const PluralForms _f641 = PluralForms(other: 'há {0} meses', one: 'há {0} mês');
-const PluralForms _f642 = PluralForms(
-  other: 'há {0} trimestres',
-  one: 'há {0} trimestre',
-);
+const PluralForms _f642 = PluralForms(other: 'há {0} trimestres', one: 'há {0} trimestre');
 const PluralForms _f643 = PluralForms(other: 'há {0} trim.');
 const PluralForms _f644 = PluralForms(other: 'há {0} anos', one: 'há {0} ano');
 const RelativeTimeData _t11 = RelativeTimeData(
@@ -29830,45 +25053,26 @@ const ByStyle<PluralForms> _s327 = ByStyle(
   long: PluralForms(other: '{0} meses', one: '{0} mês'),
 );
 const ByStyle<PluralForms> _s328 = ByStyle(long: _f452);
-const ByStyle<PluralForms> _s329 = ByStyle(
-  long: _f453,
-  short: _f72,
-  narrow: _f170,
-);
+const ByStyle<PluralForms> _s329 = ByStyle(long: _f453, short: _f72, narrow: _f170);
 const ByStyle<PluralForms> _s330 = ByStyle(
   long: PluralForms(other: '{0} milhas', one: '{0} milha'),
   short: _f122,
 );
 const PluralForms _f645 = PluralForms(other: '{0} gramas', one: '{0} grama');
-const PluralForms _f646 = PluralForms(
-  other: '{0} quilogramas',
-  one: '{0} quilograma',
-);
+const PluralForms _f646 = PluralForms(other: '{0} quilogramas', one: '{0} quilograma');
 const ByStyle<PluralForms> _s331 = ByStyle(
   long: PluralForms(other: '{0} onças', one: '{0} onça'),
   short: _f75,
 );
 const ByStyle<PluralForms> _s332 = ByStyle(long: _f234, short: _f28);
-const PluralForms _f647 = PluralForms(
-  other: '{0} milhas por hora',
-  one: '{0} milha por hora',
-);
-const PluralForms _f648 = PluralForms(
-  other: '{0} onças fluidas',
-  one: '{0} onça fluida',
-);
+const PluralForms _f647 = PluralForms(other: '{0} milhas por hora', one: '{0} milha por hora');
+const PluralForms _f648 = PluralForms(other: '{0} onças fluidas', one: '{0} onça fluida');
 const ByStyle<PluralForms> _s333 = ByStyle(
   long: PluralForms(other: '{0} galões', one: '{0} galão'),
   short: _f154,
 );
-const PluralForms _f649 = PluralForms(
-  other: '{0} onças fluidas imperiais',
-  one: '{0} onça fluida imperial',
-);
-const PluralForms _f650 = PluralForms(
-  other: '{0} galões imperiais',
-  one: '{0} galão imperial',
-);
+const PluralForms _f649 = PluralForms(other: '{0} onças fluidas imperiais', one: '{0} onça fluida imperial');
+const PluralForms _f650 = PluralForms(other: '{0} galões imperiais', one: '{0} galão imperial');
 const ByStyle<PluralForms> _s334 = ByStyle(
   long: PluralForms(other: '{0} metros quadrados', one: '{0} metro quadrado'),
   short: _f38,
@@ -29914,10 +25118,7 @@ const UnitData _d12 = UnitData(
   celsius: _s107,
   fahrenheit: _s332,
   kilometerPerHour: ByStyle(
-    long: PluralForms(
-      other: '{0} quilômetros por hora',
-      one: '{0} quilômetro por hora',
-    ),
+    long: PluralForms(other: '{0} quilômetros por hora', one: '{0} quilômetro por hora'),
     short: _f31,
   ),
   milePerHour: ByStyle(long: _f647, short: _f123),
@@ -29938,10 +25139,7 @@ const UnitData _d12 = UnitData(
   squareMeter: _s334,
   hectare: _s335,
   squareKilometer: ByStyle(
-    long: PluralForms(
-      other: '{0} quilômetros quadrados',
-      one: '{0} quilômetro quadrado',
-    ),
+    long: PluralForms(other: '{0} quilômetros quadrados', one: '{0} quilômetro quadrado'),
     short: _f40,
   ),
   squareFoot: _s336,
@@ -29972,47 +25170,25 @@ const PluralForms _f669 = PluralForms(
   two: 'čez {0} leti',
   few: 'čez {0} leta',
 );
-const PluralForms _f670 = PluralForms(
-  other: 'pas {0} vjetësh',
-  one: 'pas {0} viti',
-);
-const PluralForms _f671 = PluralForms(
-  other: '{0} vjet më parë',
-  one: '{0} vit më parë',
-);
+const PluralForms _f670 = PluralForms(other: 'pas {0} vjetësh', one: 'pas {0} viti');
+const PluralForms _f671 = PluralForms(other: '{0} vjet më parë', one: '{0} vit më parë');
 const PluralForms _f672 = PluralForms(other: 'за {0} кв.');
 const PluralForms _f673 = PluralForms(other: '{0} миља', few: '{0} миље');
-const PluralForms _f674 = PluralForms(
-  other: '{0} унци',
-  one: '{0} унца',
-  few: '{0} унце',
-);
+const PluralForms _f674 = PluralForms(other: '{0} унци', one: '{0} унца', few: '{0} унце');
 const PluralForms _f675 = PluralForms(other: '{0}/gal Imp');
 const PluralForms _f676 = PluralForms(other: 'baada ya saa {0}');
-const PluralForms _f677 = PluralForms(
-  other: '{0} விநாடிகளில்',
-  one: '{0} விநாடியில்',
-);
+const PluralForms _f677 = PluralForms(other: '{0} விநாடிகளில்', one: '{0} விநாடியில்');
 const PluralForms _f678 = PluralForms(other: '{0} வி. முன்');
 const PluralForms _f679 = PluralForms(other: '{0} வி.');
 const PluralForms _f680 = PluralForms(other: '{0} நிமி.');
 const PluralForms _f681 = PluralForms(other: '{0} மணிநேரத்தில்');
 const PluralForms _f682 = PluralForms(other: '{0} ம. முன்');
 const PluralForms _f683 = PluralForms(other: '{0} ம.');
-const PluralForms _f684 = PluralForms(
-  other: '{0} காலாண்டுகளில்',
-  one: '+{0} காலாண்டில்',
-);
+const PluralForms _f684 = PluralForms(other: '{0} காலாண்டுகளில்', one: '+{0} காலாண்டில்');
 const PluralForms _f685 = PluralForms(other: '{0} கா. முன்');
-const PluralForms _f686 = PluralForms(
-  other: '{0} సెకన్లలో',
-  one: '{0} సెకనులో',
-);
+const PluralForms _f686 = PluralForms(other: '{0} సెకన్లలో', one: '{0} సెకనులో');
 const PluralForms _f687 = PluralForms(other: '{0} సెక. క్రితం');
-const PluralForms _f688 = PluralForms(
-  other: '{0} త్రైమాసికాల్లో',
-  one: '{0} త్రైమాసికంలో',
-);
+const PluralForms _f688 = PluralForms(other: '{0} త్రైమాసికాల్లో', one: '{0} త్రైమాసికంలో');
 const PluralForms _f689 = PluralForms(other: '{0} త్రైమా. క్రితం');
 const PluralForms _f690 = PluralForms(other: '{0} సం.ల్లో', one: '{0} సం.లో');
 const PluralForms _f691 = PluralForms(other: '{0} సం. క్రితం');
@@ -30038,19 +25214,10 @@ const PluralForms _f702 = PluralForms(other: '{0} р. тому');
 const PluralForms _f703 = PluralForms(other: '{0}г');
 const PluralForms _f704 = PluralForms(other: '{0}мл');
 const PluralForms _f705 = PluralForms(other: '{0} گھنٹے میں');
-const PluralForms _f706 = PluralForms(
-  other: '{0} گھنٹے پہلے',
-  one: '{0} گھنٹہ پہلے',
-);
+const PluralForms _f706 = PluralForms(other: '{0} گھنٹے پہلے', one: '{0} گھنٹہ پہلے');
 const PluralForms _f707 = PluralForms(other: '{0} دنوں میں', one: '{0} دن میں');
-const PluralForms _f708 = PluralForms(
-  other: '{0} ہفتے میں',
-  one: '{0} ہفتہ میں',
-);
-const PluralForms _f709 = PluralForms(
-  other: '{0} ہفتے پہلے',
-  one: '{0} ہفتہ پہلے',
-);
+const PluralForms _f708 = PluralForms(other: '{0} ہفتے میں', one: '{0} ہفتہ میں');
+const PluralForms _f709 = PluralForms(other: '{0} ہفتے پہلے', one: '{0} ہفتہ پہلے');
 const PluralForms _f710 = PluralForms(other: '{0} ماہ میں');
 const PluralForms _f711 = PluralForms(other: '{0} سہ ماہی میں');
 const RelativeUnit _r31 = RelativeUnit(
@@ -30261,11 +25428,7 @@ const UnitData _d13 = UnitData(
   squareMile: ByStyle(long: _f733, narrow: _f189),
 );
 const ByStyle<ListPattern> _s340 = ByStyle(long: _l7);
-const RelativeUnit _r32 = RelativeUnit(
-  future: _f513,
-  past: _f514,
-  current: '現在',
-);
+const RelativeUnit _r32 = RelativeUnit(future: _f513, past: _f514, current: '現在');
 const PluralForms _f734 = PluralForms(other: '{0} 分鐘後');
 const PluralForms _f735 = PluralForms(other: '{0} 分鐘前');
 const PluralForms _f736 = PluralForms(other: '{0} 小時後');
@@ -30347,10 +25510,7 @@ const PluralForms _f750 = PluralForms(other: 'amaviki angu-{0} edlule');
 const PluralForms _f751 = PluralForms(other: 'ezinyangeni ezingu-{0} ezizayo');
 const PluralForms _f752 = PluralForms(other: '{0} izinyanga ezedlule');
 const PluralForms _f753 = PluralForms(other: 'kumakota angu-{0} ezayo');
-const PluralForms _f754 = PluralForms(
-  other: '{0} amakota edlule',
-  one: '{0} amakota adlule',
-);
+const PluralForms _f754 = PluralForms(other: '{0} amakota edlule', one: '{0} amakota adlule');
 const PluralForms _f755 = PluralForms(other: 'eminyakeni engu-{0} ezayo');
 
 PluralCategory _plural0(PluralOperands o) {
@@ -30407,16 +25567,13 @@ PluralCategory _plural4(PluralOperands o) {
 }
 
 PluralCategory _plural5(PluralOperands o) {
-  if (o.n % 10 == 1 &&
-      !(o.n % 100 == 11 || o.n % 100 == 71 || o.n % 100 == 91)) {
+  if (o.n % 10 == 1 && !(o.n % 100 == 11 || o.n % 100 == 71 || o.n % 100 == 91)) {
     return .one;
   }
-  if (o.n % 10 == 2 &&
-      !(o.n % 100 == 12 || o.n % 100 == 72 || o.n % 100 == 92)) {
+  if (o.n % 10 == 2 && !(o.n % 100 == 12 || o.n % 100 == 72 || o.n % 100 == 92)) {
     return .two;
   }
-  if (((o.n % 10 >= 3 && o.n % 10 <= 4 && o.n % 10 % 1 == 0) ||
-          o.n % 10 == 9) &&
+  if (((o.n % 10 >= 3 && o.n % 10 <= 4 && o.n % 10 % 1 == 0) || o.n % 10 == 9) &&
       !((o.n % 100 >= 10 && o.n % 100 <= 19 && o.n % 100 % 1 == 0) ||
           (o.n % 100 >= 70 && o.n % 100 <= 79 && o.n % 100 % 1 == 0) ||
           (o.n % 100 >= 90 && o.n % 100 <= 99 && o.n % 100 % 1 == 0))) {
@@ -30429,15 +25586,11 @@ PluralCategory _plural5(PluralOperands o) {
 }
 
 PluralCategory _plural6(PluralOperands o) {
-  if ((o.v == 0 && o.i % 10 == 1 && o.i % 100 != 11) ||
-      (o.f % 10 == 1 && o.f % 100 != 11)) {
+  if ((o.v == 0 && o.i % 10 == 1 && o.i % 100 != 11) || (o.f % 10 == 1 && o.f % 100 != 11)) {
     return .one;
   }
-  if ((o.v == 0 &&
-          (o.i % 10 >= 2 && o.i % 10 <= 4) &&
-          !(o.i % 100 >= 12 && o.i % 100 <= 14)) ||
-      ((o.f % 10 >= 2 && o.f % 10 <= 4) &&
-          !(o.f % 100 >= 12 && o.f % 100 <= 14))) {
+  if ((o.v == 0 && (o.i % 10 >= 2 && o.i % 10 <= 4) && !(o.i % 100 >= 12 && o.i % 100 <= 14)) ||
+      ((o.f % 10 >= 2 && o.f % 10 <= 4) && !(o.f % 100 >= 12 && o.f % 100 <= 14))) {
     return .few;
   }
   return .other;
@@ -30447,8 +25600,7 @@ PluralCategory _plural7(PluralOperands o) {
   if (o.i == 1 && o.v == 0) {
     return .one;
   }
-  if ((o.e == 0 && o.i != 0 && o.i % 1000000 == 0 && o.v == 0) ||
-      !(o.e >= 0 && o.e <= 5)) {
+  if ((o.e == 0 && o.i != 0 && o.i % 1000000 == 0 && o.v == 0) || !(o.e >= 0 && o.e <= 5)) {
     return .many;
   }
   return .other;
@@ -30504,8 +25656,7 @@ PluralCategory _plural12(PluralOperands o) {
   if (o.n == 1) {
     return .one;
   }
-  if ((o.e == 0 && o.i != 0 && o.i % 1000000 == 0 && o.v == 0) ||
-      !(o.e >= 0 && o.e <= 5)) {
+  if ((o.e == 0 && o.i != 0 && o.i % 1000000 == 0 && o.v == 0) || !(o.e >= 0 && o.e <= 5)) {
     return .many;
   }
   return .other;
@@ -30524,8 +25675,7 @@ PluralCategory _plural14(PluralOperands o) {
   if ((o.i >= 0 && o.i <= 1)) {
     return .one;
   }
-  if ((o.e == 0 && o.i != 0 && o.i % 1000000 == 0 && o.v == 0) ||
-      !(o.e >= 0 && o.e <= 5)) {
+  if ((o.e == 0 && o.i != 0 && o.i % 1000000 == 0 && o.v == 0) || !(o.e >= 0 && o.e <= 5)) {
     return .many;
   }
   return .other;
@@ -30565,8 +25715,7 @@ PluralCategory _plural17(PluralOperands o) {
 }
 
 PluralCategory _plural18(PluralOperands o) {
-  if ((o.t == 0 && o.i % 10 == 1 && o.i % 100 != 11) ||
-      (o.t % 10 == 1 && o.t % 100 != 11)) {
+  if ((o.t == 0 && o.i % 10 == 1 && o.i % 100 != 11) || (o.t % 10 == 1 && o.t % 100 != 11)) {
     return .one;
   }
   return .other;
@@ -30580,8 +25729,7 @@ PluralCategory _plural19(PluralOperands o) {
 }
 
 PluralCategory _plural20(PluralOperands o) {
-  if (o.n % 10 == 1 &&
-      !(o.n % 100 >= 11 && o.n % 100 <= 19 && o.n % 100 % 1 == 0)) {
+  if (o.n % 10 == 1 && !(o.n % 100 >= 11 && o.n % 100 <= 19 && o.n % 100 % 1 == 0)) {
     return .one;
   }
   if ((o.n % 10 >= 2 && o.n % 10 <= 9 && o.n % 10 % 1 == 0) &&
@@ -30609,8 +25757,7 @@ PluralCategory _plural21(PluralOperands o) {
 }
 
 PluralCategory _plural22(PluralOperands o) {
-  if ((o.v == 0 && o.i % 10 == 1 && o.i % 100 != 11) ||
-      (o.f % 10 == 1 && o.f % 100 != 11)) {
+  if ((o.v == 0 && o.i % 10 == 1 && o.i % 100 != 11) || (o.f % 10 == 1 && o.f % 100 != 11)) {
     return .one;
   }
   return .other;
@@ -30636,9 +25783,7 @@ PluralCategory _plural24(PluralOperands o) {
   if (o.i == 1 && o.v == 0) {
     return .one;
   }
-  if (o.v == 0 &&
-      (o.i % 10 >= 2 && o.i % 10 <= 4) &&
-      !(o.i % 100 >= 12 && o.i % 100 <= 14)) {
+  if (o.v == 0 && (o.i % 10 >= 2 && o.i % 10 <= 4) && !(o.i % 100 >= 12 && o.i % 100 <= 14)) {
     return .few;
   }
   if ((o.v == 0 && o.i != 1 && (o.i % 10 >= 0 && o.i % 10 <= 1)) ||
@@ -30653,9 +25798,7 @@ PluralCategory _plural25(PluralOperands o) {
   if (o.i == 1 && o.v == 0) {
     return .one;
   }
-  if (o.v != 0 ||
-      o.n == 0 ||
-      (o.n != 1 && (o.n % 100 >= 1 && o.n % 100 <= 19 && o.n % 100 % 1 == 0))) {
+  if (o.v != 0 || o.n == 0 || (o.n != 1 && (o.n % 100 >= 1 && o.n % 100 <= 19 && o.n % 100 % 1 == 0))) {
     return .few;
   }
   return .other;
@@ -30665,9 +25808,7 @@ PluralCategory _plural26(PluralOperands o) {
   if (o.v == 0 && o.i % 10 == 1 && o.i % 100 != 11) {
     return .one;
   }
-  if (o.v == 0 &&
-      (o.i % 10 >= 2 && o.i % 10 <= 4) &&
-      !(o.i % 100 >= 12 && o.i % 100 <= 14)) {
+  if (o.v == 0 && (o.i % 10 >= 2 && o.i % 10 <= 4) && !(o.i % 100 >= 12 && o.i % 100 <= 14)) {
     return .few;
   }
   if ((o.v == 0 && o.i % 10 == 0) ||

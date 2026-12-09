@@ -39,15 +39,11 @@ import 'package:source_gen/source_gen.dart';
 /// Throws an [UnsupportedViewClassRefusal] that says why otherwise.
 ClassElement viewClassOf(Element view) {
   if (view is! ClassElement) {
-    throw UnsupportedViewClassRefusal(
-      view: view,
-      problem: ViewClassProblem.notClass,
-    );
+    throw UnsupportedViewClassRefusal(view: view, problem: ViewClassProblem.notClass);
   }
   final problem = switch (view) {
     _ when (view.name ?? '').startsWith('_') => ViewClassProblem.private,
-    _ when view.isAbstract || view.isSealed =>
-      ViewClassProblem.notConstructible,
+    _ when view.isAbstract || view.isSealed => ViewClassProblem.notConstructible,
     _ when view.typeParameters.isNotEmpty => ViewClassProblem.generic,
     _ when !_widget.isAssignableFrom(view) => ViewClassProblem.notWidget,
     _ => null,
@@ -82,7 +78,4 @@ ConstructorElement publicConstructorOf(ClassElement view) {
 
 /// The class every screen extends, found by name: it belongs to Flutter,
 /// which the builder, running outside of an app, cannot load.
-const TypeChecker _widget = TypeChecker.typeNamedLiterally(
-  'Widget',
-  inPackage: 'flutter',
-);
+const TypeChecker _widget = TypeChecker.typeNamedLiterally('Widget', inPackage: 'flutter');

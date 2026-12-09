@@ -30,16 +30,7 @@
 import 'package:fiber_app/fiber_app.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-const List<String> _amounts = [
-  '2.5',
-  '3.5',
-  '2.4',
-  '2.6',
-  '-2.5',
-  '-3.5',
-  '-2.4',
-  '-2.6',
-];
+const List<String> _amounts = ['2.5', '3.5', '2.4', '2.6', '-2.5', '-3.5', '-2.4', '-2.6'];
 
 final class _Expectation {
   final RoundingMode mode;
@@ -65,10 +56,7 @@ void main() {
       final mode = expectation.mode;
 
       // Act
-      final results = [
-        for (final text in _amounts)
-          Money.parse(text: text, currency: .jpy, rounding: mode).minorUnits,
-      ];
+      final results = [for (final text in _amounts) Money.parse(text: text, currency: .jpy, rounding: mode).minorUnits];
 
       // Assert
       expect(results, expectation.results);
@@ -81,8 +69,7 @@ void main() {
 
     // Act
     final results = [
-      for (final mode in RoundingMode.values)
-        Money.parse(text: text, currency: .eur, rounding: mode).minorUnits,
+      for (final mode in RoundingMode.values) Money.parse(text: text, currency: .eur, rounding: mode).minorUnits,
     ];
 
     // Assert
@@ -94,10 +81,7 @@ void main() {
     const texts = ['0.125', '0.135', '-0.125', '-0.135'];
 
     // Act
-    final results = [
-      for (final text in texts)
-        Money.parse(text: text, currency: .eur).minorUnits,
-    ];
+    final results = [for (final text in texts) Money.parse(text: text, currency: .eur).minorUnits];
 
     // Assert
     expect(results, [12, 14, -12, -14]);

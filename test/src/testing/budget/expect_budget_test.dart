@@ -42,9 +42,7 @@ void main() {
   setUp(resetProviderStats);
 
   group('expectBudget', () {
-    testWidgets('counts builds, select evaluations, frames, notifies', (
-      tester,
-    ) async {
+    testWidgets('counts builds, select evaluations, frames, notifies', (tester) async {
       // Arrange
       final vm = CartVM();
       await tester.pumpWidget(CartApp(vm: vm));
@@ -72,10 +70,7 @@ void main() {
       // Arrange
       Future<BudgetReport> tapToggle() async {
         await tester.pumpWidget(CartApp(vm: CartVM()));
-        final report = await expectBudget(
-          tester: tester,
-          action: () => tester.tap(find.text('Toggle')),
-        );
+        final report = await expectBudget(tester: tester, action: () => tester.tap(find.text('Toggle')));
         await tester.pumpWidget(const SizedBox());
         return report;
       }
@@ -88,36 +83,20 @@ void main() {
       expect(first.builds, 1);
       expect(first.frames, greaterThan(1), reason: 'the ink ripple animates');
       expect(
-        [
-          second.builds,
-          second.selectEvaluations,
-          second.frames,
-          second.notifies,
-        ],
+        [second.builds, second.selectEvaluations, second.frames, second.notifies],
         [first.builds, first.selectEvaluations, first.frames, first.notifies],
       );
-      expect(
-        second.widgetBuilds,
-        closeTo(first.widgetBuilds, _widgetBuildsSlack),
-      );
+      expect(second.widgetBuilds, closeTo(first.widgetBuilds, _widgetBuildsSlack));
     });
 
-    testWidgets('over budget: fails with the cost and the builds', (
-      tester,
-    ) async {
+    testWidgets('over budget: fails with the cost and the builds', (tester) async {
       // Arrange
       final vm = CartVM();
       await tester.pumpWidget(CartApp(vm: vm, isSloppy: true));
 
       // Act
       final message = await failureMessageOf(
-        expectBudget(
-          tester: tester,
-          action: () => vm.toggle(0),
-          maxBuilds: 1,
-          maxFrames: 1,
-          reason: 'toggle',
-        ),
+        expectBudget(tester: tester, action: () => vm.toggle(0), maxBuilds: 1, maxFrames: 1, reason: 'toggle'),
       );
 
       // Assert
@@ -130,14 +109,10 @@ void main() {
 
     testWidgets('an endless animation does not settle', (tester) async {
       // Arrange
-      await tester.pumpWidget(
-        const MaterialApp(home: CircularProgressIndicator()),
-      );
+      await tester.pumpWidget(const MaterialApp(home: CircularProgressIndicator()));
 
       // Act
-      final message = await failureMessageOf(
-        expectBudget(tester: tester, action: () {}, frameLimit: 50),
-      );
+      final message = await failureMessageOf(expectBudget(tester: tester, action: () {}, frameLimit: 50));
 
       // Assert
       expect(message, contains('still scheduled after the frame limit'));

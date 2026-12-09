@@ -41,9 +41,7 @@ const String _home = 'home';
 AppRouter _router() {
   final router = AppRouter(
     initialLocation: '/home',
-    routes: [
-      ViewRoute(path: '/home', view: Text, build: (_) => const Text(_home)),
-    ],
+    routes: [ViewRoute(path: '/home', view: Text, build: (_) => const Text(_home))],
   );
   addTearDown(router.dispose);
   return router;
@@ -77,8 +75,7 @@ final class _German {
   const _German();
 }
 
-FiberApp _app({AppRouter? router}) =>
-    FiberApp(router: router ?? _router(), title: _title);
+FiberApp _app({AppRouter? router}) => FiberApp(router: router ?? _router(), title: _title);
 
 /// Runs [app] as `main` does, inside the real time a start awaits, then
 /// draws its first frame.
@@ -109,17 +106,10 @@ void main() {
       // Arrange
       final router = AppRouter(
         initialLocation: '/home',
-        redirect: (state) =>
-            AnalytikaApp.isRunning.value && state.location != '/ready'
-            ? '/ready'
-            : null,
+        redirect: (state) => AnalytikaApp.isRunning.value && state.location != '/ready' ? '/ready' : null,
         routes: [
           ViewRoute(path: '/home', view: Text, build: (_) => const Text(_home)),
-          ViewRoute(
-            path: '/ready',
-            view: SizedBox,
-            build: (_) => const Text('ready'),
-          ),
+          ViewRoute(path: '/ready', view: SizedBox, build: (_) => const Text('ready')),
         ],
       );
       addTearDown(router.dispose);
@@ -147,19 +137,11 @@ void main() {
 
       // Assert
       final navigator = tester.widget<Navigator>(find.byType(Navigator));
-      expect(
-        navigator.observers.whereType<LogNavigatorObserver>(),
-        hasLength(1),
-      );
-      expect(
-        navigator.observers.whereType<AnalytikaNavigatorObserver>(),
-        hasLength(1),
-      );
+      expect(navigator.observers.whereType<LogNavigatorObserver>(), hasLength(1));
+      expect(navigator.observers.whereType<AnalytikaNavigatorObserver>(), hasLength(1));
     });
 
-    testWidgets('makes Format write in the language of the device', (
-      tester,
-    ) async {
+    testWidgets('makes Format write in the language of the device', (tester) async {
       // Arrange
       tester.platformDispatcher.localeTestValue = const Locale('fr', 'FR');
       addTearDown(tester.platformDispatcher.clearLocaleTestValue);
@@ -171,9 +153,7 @@ void main() {
       expect(Format.date.long(_friday), 'vendredi 27 novembre 2026');
     });
 
-    testWidgets('makes Format follow a change of language of the device', (
-      tester,
-    ) async {
+    testWidgets('makes Format follow a change of language of the device', (tester) async {
       // Arrange
       tester.platformDispatcher.localeTestValue = const Locale('de');
       addTearDown(tester.platformDispatcher.clearLocaleTestValue);
@@ -186,9 +166,7 @@ void main() {
       expect(Format.date.long(_friday), 'venerdì 27 novembre 2026');
     });
 
-    testWidgets('makes Currency.current follow the region of the device', (
-      tester,
-    ) async {
+    testWidgets('makes Currency.current follow the region of the device', (tester) async {
       // Arrange
       tester.platformDispatcher.localeTestValue = const Locale('en', 'CH');
       addTearDown(tester.platformDispatcher.clearLocaleTestValue);
@@ -223,10 +201,7 @@ void main() {
         title: _title,
         localization: const FiberLocalization(delegates: [_GermanDelegate()]),
       );
-      addTearDown(
-        () =>
-            Format.set(() => tester.platformDispatcher.locale.toLanguageTag()),
-      );
+      addTearDown(() => Format.set(() => tester.platformDispatcher.locale.toLanguageTag()));
 
       // Act
       await _run(tester, app);
@@ -263,15 +238,10 @@ void main() {
 
       // Assert
       expect(NetworkImageCache.isInitialized.value, isTrue);
-      expect(
-        NetworkImageCache.instance.options.ttl,
-        NetworkImageCacheOptions.defaultTtl,
-      );
+      expect(NetworkImageCache.instance.options.ttl, NetworkImageCacheOptions.defaultTtl);
     });
 
-    testWidgets('starts the image cache with the options main configured', (
-      tester,
-    ) async {
+    testWidgets('starts the image cache with the options main configured', (tester) async {
       // Arrange
       NetworkImageCache.configure(ttl: const Duration(days: 7));
 
@@ -293,10 +263,7 @@ void main() {
       // Assert
       expect(AppRouter.defaultObservers.factories, hasLength(2));
       final navigator = tester.widget<Navigator>(find.byType(Navigator));
-      expect(
-        navigator.observers.whereType<LogNavigatorObserver>(),
-        hasLength(1),
-      );
+      expect(navigator.observers.whereType<LogNavigatorObserver>(), hasLength(1));
     });
   });
 
@@ -324,10 +291,7 @@ void main() {
       NetworkImageCache.initialize();
 
       // Assert
-      expect(
-        NetworkImageCache.instance.options.ttl,
-        NetworkImageCacheOptions.defaultTtl,
-      );
+      expect(NetworkImageCache.instance.options.ttl, NetworkImageCacheOptions.defaultTtl);
       await tester.runAsync(NetworkImageCache.dispose);
     });
 
@@ -357,20 +321,14 @@ void main() {
   group('FiberApp', () {
     testWidgets('gives every parameter to FiberWidgetsApp', (tester) async {
       // Arrange
-      Widget builder(BuildContext context, Widget? child) =>
-          child ?? const SizedBox();
+      Widget builder(BuildContext context, Widget? child) => child ?? const SizedBox();
       final router = _router();
       const localization = FiberLocalization(
         locale: Locale('fr'),
         supportedLocales: [Locale('en'), Locale('fr')],
         delegates: GlobalMaterialLocalizations.delegates,
       );
-      final app = FiberApp(
-        router: router,
-        title: _title,
-        localization: localization,
-        builder: builder,
-      );
+      final app = FiberApp(router: router, title: _title, localization: localization, builder: builder);
 
       // Act
       await tester.pumpWidget(app);
@@ -388,18 +346,10 @@ void main() {
       await tester.pumpWidget(_app());
 
       // Assert
-      expect(
-        find.descendant(
-          of: find.byType(AnalytikaRoot),
-          matching: find.byType(FiberWidgetsApp),
-        ),
-        findsOneWidget,
-      );
+      expect(find.descendant(of: find.byType(AnalytikaRoot), matching: find.byType(FiberWidgetsApp)), findsOneWidget);
     });
 
-    testWidgets('leaves its router to the app when it leaves the tree', (
-      tester,
-    ) async {
+    testWidgets('leaves its router to the app when it leaves the tree', (tester) async {
       // Arrange
       final router = _router();
       await tester.pumpWidget(_app(router: router));

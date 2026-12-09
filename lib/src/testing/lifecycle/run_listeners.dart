@@ -29,8 +29,7 @@
 
 import 'package:fiber_app/src/state/notifier/lifecycle/notifier_lifecycle_listener.dart';
 import 'package:fiber_app/src/state/notifier/lifecycle/notify_after_dispose.dart';
-import 'package:fiber_app/src/state/notifier/provider_notifier.dart'
-    show ProviderNotifier;
+import 'package:fiber_app/src/state/notifier/provider_notifier.dart' show ProviderNotifier;
 import 'package:fiber_app/src/testing/lifecycle/notify_after_dispose.dart';
 import 'package:flutter/foundation.dart';
 
@@ -55,26 +54,17 @@ final class RunListeners {
   VoidCallback? _removeLifecycleListener;
 
   /// Listeners forwarding each event to the callback of the same name.
-  RunListeners({
-    required this.onError,
-    required this.onNotifyAfterDispose,
-    this.onCreated,
-  });
+  RunListeners({required this.onError, required this.onNotifyAfterDispose, this.onCreated});
 
   /// Installs the listeners.
   void start() {
     _previousOnError = FlutterError.onError;
     FlutterError.onError = onError;
     _removeNotifyListener = debugAddNotifyAfterDisposeListener(
-      (notifier, site) => onNotifyAfterDispose(
-        describeNotifyAfterDispose(notifier: notifier, site: site),
-      ),
+      (notifier, site) => onNotifyAfterDispose(describeNotifyAfterDispose(notifier: notifier, site: site)),
     );
     if (onCreated case final onCreated?) {
-      _removeLifecycleListener = debugAddNotifierLifecycleListener((
-        notifier,
-        created,
-      ) {
+      _removeLifecycleListener = debugAddNotifierLifecycleListener((notifier, created) {
         if (created) {
           onCreated(notifier);
         }

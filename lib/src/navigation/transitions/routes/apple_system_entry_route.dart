@@ -36,10 +36,7 @@ import 'package:flutter/foundation.dart';
 /// linearly so that it follows the finger during the back swipe.
 @internal
 final class AppleSystemEntryRoute extends CupertinoEntryRoute {
-  static final Animatable<Offset> _middleLeft = Tween<Offset>(
-    begin: Offset.zero,
-    end: const Offset(-1 / 3, 0),
-  );
+  static final Animatable<Offset> _middleLeft = Tween<Offset>(begin: Offset.zero, end: const Offset(-1 / 3, 0));
 
   /// The route that slides the page in as iOS does.
   AppleSystemEntryRoute(super.page);

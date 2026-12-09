@@ -34,13 +34,10 @@ import 'package:fiber_provider_devtools/src/service/offline/recorded_session.dar
 
 /// The session recorded from the real runtime by
 /// `test/contract/contract_test.dart`, read from the package root.
-RecordedSession loadSession() => RecordedSession.decode(
-  File('assets/recorded/session.json').readAsStringSync(),
-);
+RecordedSession loadSession() => RecordedSession.decode(File('assets/recorded/session.json').readAsStringSync());
 
 /// A fake service answering with the recorded stats and overlay.
-FakeProviderService recordedService() =>
-    FakeProviderService.fromSession(loadSession());
+FakeProviderService recordedService() => FakeProviderService.fromSession(loadSession());
 
 /// Lets the pending futures of the fake service complete.
 Future<void> settle() => Future<void>.delayed(Duration.zero);

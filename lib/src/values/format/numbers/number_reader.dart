@@ -51,21 +51,12 @@ final class NumberReader {
 
   /// The zero of each script of digits a user may type: ASCII,
   /// Arabic-Indic, Extended Arabic-Indic, Devanagari, Bengali and Myanmar.
-  static const List<int> _digitZeros = [
-    0x30,
-    0x660,
-    0x6F0,
-    0x966,
-    0x9E6,
-    0x1040,
-  ];
+  static const List<int> _digitZeros = [0x30, 0x660, 0x6F0, 0x966, 0x9E6, 0x1040];
 
   /// The marks that set the direction of a text, which a right-to-left
   /// language puts around a sign and a user never means as part of the
   /// number.
-  static final RegExp _directionMarks = RegExp(
-    '[\u061C\u200E\u200F\u202A-\u202E\u2066-\u2069]',
-  );
+  static final RegExp _directionMarks = RegExp('[\u061C\u200E\u200F\u202A-\u202E\u2066-\u2069]');
 
   /// The decimal separator of Arabic and Persian, `٫`, read in every
   /// language; where the language writes it, a dot is read as one too,
@@ -85,9 +76,7 @@ final class NumberReader {
 
   /// A number once its symbols are made plain: a sign, digits with `,`
   /// between the groups, and a fraction after a dot.
-  static final RegExp _plain = RegExp(
-    r'^([+-]?)([0-9]{1,3}(?:,[0-9]+)*|[0-9]+)?(?:\.([0-9]*))?$',
-  );
+  static final RegExp _plain = RegExp(r'^([+-]?)([0-9]{1,3}(?:,[0-9]+)*|[0-9]+)?(?:\.([0-9]*))?$');
 
   /// A reader of the numbers [format] writes.
   NumberReader(this.format);
@@ -123,16 +112,11 @@ final class NumberReader {
       final digit = _digitOf(rune);
       if (digit != null) {
         buffer.write(digit);
-      } else if (character == decimal ||
-          character == _arabicDecimal ||
-          (isArabicSeparated && character == '.')) {
+      } else if (character == decimal || character == _arabicDecimal || (isArabicSeparated && character == '.')) {
         buffer.write('.');
-      } else if (_isGroup(character: character, group: group) ||
-          (isArabicSeparated && character == ',')) {
+      } else if (_isGroup(character: character, group: group) || (isArabicSeparated && character == ',')) {
         buffer.write(',');
-      } else if (character == symbols.MINUS_SIGN ||
-          character == '-' ||
-          character == '\u2212') {
+      } else if (character == symbols.MINUS_SIGN || character == '-' || character == '\u2212') {
         buffer.write('-');
       } else if (character == symbols.PLUS_SIGN || character == '+') {
         buffer.write('+');

@@ -66,9 +66,7 @@ final class LocaleResolver {
     final candidates = <String>[tag];
     if (maximized != null && maximizedParts.length == 3) {
       final script = maximizedParts[1];
-      final region = parts.length > 1 && parts.last.length == 2
-          ? parts.last
-          : maximizedParts[2];
+      final region = parts.length > 1 && parts.last.length == 2 ? parts.last : maximizedParts[2];
       candidates
         ..add('$language-$script-$region')
         ..add('$language-$script');
@@ -81,35 +79,22 @@ final class LocaleResolver {
           locale: locale,
           folder: candidate,
           region: region,
-          isApproximate: _isApproximate(
-            parts: parts,
-            language: language,
-            folder: candidate,
-          ),
+          isApproximate: _isApproximate(parts: parts, language: language, folder: candidate),
         );
       }
     }
-    return LocaleResolution(
-      locale: locale,
-      folder: null,
-      region: region,
-      isApproximate: true,
-    );
+    return LocaleResolution(locale: locale, folder: null, region: region, isApproximate: true);
   }
 
   /// The country of an intl locale split into [parts]: its own region when
   /// it names a country, `null` when it names a wider area such as `419`,
   /// else the region of its likely tag [maximizedParts].
-  static String? _regionOf({
-    required List<String> parts,
-    required List<String> maximizedParts,
-  }) {
+  static String? _regionOf({required List<String> parts, required List<String> maximizedParts}) {
     if (parts.length > 1 && _countryPattern.hasMatch(parts.last)) {
       return parts.last;
     }
     if (parts.length > 1 && _areaPattern.hasMatch(parts.last)) return null;
-    if (maximizedParts.length == 3 &&
-        _countryPattern.hasMatch(maximizedParts[2])) {
+    if (maximizedParts.length == 3 && _countryPattern.hasMatch(maximizedParts[2])) {
       return maximizedParts[2];
     }
     return null;
@@ -117,11 +102,7 @@ final class LocaleResolver {
 
   /// Whether [folder] stands in for a region or script of [parts] that
   /// differs from the default one of [language].
-  bool _isApproximate({
-    required List<String> parts,
-    required String language,
-    required String folder,
-  }) {
+  bool _isApproximate({required List<String> parts, required String language, required String folder}) {
     if (parts.length == 1 || folder == parts.join('-')) return false;
     final defaultParts = (likely[language] ?? '').split('-');
     final folderParts = (likely[folder] ?? folder).split('-');

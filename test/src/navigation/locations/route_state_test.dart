@@ -30,8 +30,7 @@
 import 'package:fiber_app/fiber_app.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-RouteState _stateOf(String location) =>
-    RouteState(uri: Uri.parse(location), pathParameters: const {});
+RouteState _stateOf(String location) => RouteState(uri: Uri.parse(location), pathParameters: const {});
 
 void main() {
   test('the query parameters keep the last value of a repeated key', () {

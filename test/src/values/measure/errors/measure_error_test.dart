@@ -33,22 +33,16 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   final errors = <MeasureError, String>{
     NonFiniteMeasureError(double.infinity): 'Infinity is not a finite measure.',
-    MalformedMeasureError('12,5 km'):
-        "'12,5 km' is not a number followed by a unit, such as '12.5 km'.",
-    UnknownUnitError(text: '12 pc', unitText: 'pc'):
-        "'pc' in '12 pc' is not a known unit.",
+    MalformedMeasureError('12,5 km'): "'12,5 km' is not a number followed by a unit, such as '12.5 km'.",
+    UnknownUnitError(text: '12 pc', unitText: 'pc'): "'pc' in '12 pc' is not a known unit.",
     MeasureDivisionByZeroError('3 m'): 'Cannot divide 3 m by zero.',
-    InvalidStepError('0 m'):
-        'Cannot round to a step of 0 m: it must be above 0.',
+    InvalidStepError('0 m'): 'Cannot round to a step of 0 m: it must be above 0.',
     InvalidMeasureRatiosError(const [0]):
         'Cannot allocate by [0]: the ratios must not be negative and must add '
         'up to more than 0.',
-    InvalidMeasurePartsError(0):
-        'Cannot split in 0 parts: at least 1 is needed.',
-    BelowAbsoluteZeroError(-1):
-        '-1.0 K is below absolute zero: a temperature is at least 0 K.',
-    DataSizeOverflowError(BigInt.two.pow(64)):
-        '18446744073709551616 bytes do not fit in an integer.',
+    InvalidMeasurePartsError(0): 'Cannot split in 0 parts: at least 1 is needed.',
+    BelowAbsoluteZeroError(-1): '-1.0 K is below absolute zero: a temperature is at least 0 K.',
+    DataSizeOverflowError(BigInt.two.pow(64)): '18446744073709551616 bytes do not fit in an integer.',
     DurationOverflowError(1e300): '1e+300 seconds do not fit in a Duration.',
   };
 

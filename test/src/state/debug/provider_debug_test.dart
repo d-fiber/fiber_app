@@ -70,11 +70,7 @@ Future<void> _touchTwiceEnablingWarningsBeforeTheSecond({
   await tester.pump();
 }
 
-Widget _app({
-  required ProviderMyView vm,
-  bool select = true,
-  String? titleLabel,
-}) {
+Widget _app({required ProviderMyView vm, bool select = true, String? titleLabel}) {
   return Directionality(
     textDirection: TextDirection.ltr,
     child: Provider.value(
@@ -86,10 +82,7 @@ Widget _app({
             select: select ? (p) => p.title : null,
             builder: (p) => Text(p.title),
           ),
-          ProviderBuilder<ProviderMyView>(
-            select: select ? (p) => p.subtitle : null,
-            builder: (p) => Text(p.subtitle),
-          ),
+          ProviderBuilder<ProviderMyView>(select: select ? (p) => p.subtitle : null, builder: (p) => Text(p.subtitle)),
         ],
       ),
     ),
@@ -125,17 +118,11 @@ void main() {
       expect(stats.enabled, isFalse);
       expect(stats.consumers, isEmpty);
       expect(stats.notifiers, isEmpty);
-      expect(
-        vm.debugHasListeners,
-        isTrue,
-        reason: 'only the listeners of the consumers remain',
-      );
+      expect(vm.debugHasListeners, isTrue, reason: 'only the listeners of the consumers remain');
       expect(ProviderDebug.report(), contains('tracking disabled'));
     });
 
-    testWidgets('counts builds and skipped notifies per consumer', (
-      tester,
-    ) async {
+    testWidgets('counts builds and skipped notifies per consumer', (tester) async {
       // Arrange
       await tester.pumpWidget(_app(vm: vm, titleLabel: 'title'));
 
@@ -166,10 +153,7 @@ void main() {
             'creation location',
       );
       expect(subtitle.widgetType, 'ProviderBuilder<ProviderMyView>');
-      expect(
-        subtitle.location,
-        anyOf(isNull, contains('provider_debug_test.dart:')),
-      );
+      expect(subtitle.location, anyOf(isNull, contains('provider_debug_test.dart:')));
 
       final notifier = ProviderDebug.statsFor(vm);
       expect(notifier?.notifies, 2);
@@ -178,9 +162,7 @@ void main() {
       expectNoUselessNotifies();
     });
 
-    testWidgets('detects useless notifies and names the calling method', (
-      tester,
-    ) async {
+    testWidgets('detects useless notifies and names the calling method', (tester) async {
       // Arrange
       const sameTitle = 'title';
       await tester.pumpWidget(_app(vm: vm));
@@ -199,18 +181,9 @@ void main() {
       expect(notifier?.uselessNotifies, 3);
       expect(notifier?.uselessSites, hasLength(2));
       expect(notifier?.uselessSites.first.count, 2);
-      expect(
-        notifier?.uselessSites.first.origin,
-        startsWith('ProviderMyView.touch (provider_debug_test.dart:'),
-      );
-      expect(
-        notifier?.uselessSites.last.origin,
-        startsWith('ProviderMyView.setTitle (provider_debug_test.dart:'),
-      );
-      expect(
-        notifier?.uselessSites.first.stack.first,
-        notifier?.uselessSites.first.origin,
-      );
+      expect(notifier?.uselessSites.first.origin, startsWith('ProviderMyView.touch (provider_debug_test.dart:'));
+      expect(notifier?.uselessSites.last.origin, startsWith('ProviderMyView.setTitle (provider_debug_test.dart:'));
+      expect(notifier?.uselessSites.first.stack.first, notifier?.uselessSites.first.origin);
 
       expect(
         expectNoUselessNotifies,
@@ -218,54 +191,46 @@ void main() {
           isA<TestFailure>().having(
             (e) => e.message,
             'message',
-            allOf(
-              contains('ProviderMyView#'),
-              contains('ProviderMyView.touch'),
-            ),
+            allOf(contains('ProviderMyView#'), contains('ProviderMyView.touch')),
           ),
         ),
       );
     });
 
-    testWidgets(
-      'a notify is resolved as useless or useful without pumping a frame',
-      (tester) async {
-        // Arrange
-        await tester.pumpWidget(_app(vm: vm));
+    testWidgets('a notify is resolved as useless or useful without pumping a frame', (tester) async {
+      // Arrange
+      await tester.pumpWidget(_app(vm: vm));
 
-        // Act
-        vm.touch();
+      // Act
+      vm.touch();
 
-        // Assert
-        expect(
-          ProviderDebug.statsFor(vm)?.uselessNotifies,
-          1,
-          reason:
-              'without a pump nothing is dirty, so the notify is already '
-              'known as useless',
-        );
+      // Assert
+      expect(
+        ProviderDebug.statsFor(vm)?.uselessNotifies,
+        1,
+        reason:
+            'without a pump nothing is dirty, so the notify is already '
+            'known as useless',
+      );
 
-        // Act
-        vm.setTitle('changed');
+      // Act
+      vm.setTitle('changed');
 
-        // Assert
-        expect(
-          ProviderDebug.statsFor(vm)?.uselessNotifies,
-          1,
-          reason: 'a consumer is scheduled to rebuild: the notify is useful',
-        );
+      // Assert
+      expect(
+        ProviderDebug.statsFor(vm)?.uselessNotifies,
+        1,
+        reason: 'a consumer is scheduled to rebuild: the notify is useful',
+      );
 
-        // Act
-        await tester.pump();
+      // Act
+      await tester.pump();
 
-        // Assert
-        expect(ProviderDebug.statsFor(vm)?.uselessNotifies, 1);
-      },
-    );
+      // Assert
+      expect(ProviderDebug.statsFor(vm)?.uselessNotifies, 1);
+    });
 
-    testWidgets('notifies in the same frame as a rebuild count as useful', (
-      tester,
-    ) async {
+    testWidgets('notifies in the same frame as a rebuild count as useful', (tester) async {
       // Arrange
       await tester.pumpWidget(_app(vm: vm));
 
@@ -281,9 +246,7 @@ void main() {
       expect(notifier?.uselessNotifies, 0);
     });
 
-    testWidgets('consumers without select make every notify useful', (
-      tester,
-    ) async {
+    testWidgets('consumers without select make every notify useful', (tester) async {
       // Arrange
       await tester.pumpWidget(_app(vm: vm, select: false));
 
@@ -294,15 +257,10 @@ void main() {
       // Assert
       final stats = ProviderDebug.stats;
       expect(stats.uselessNotifies, 0);
-      expect(
-        stats.consumers.every((c) => c.builds == 2 && !c.hasSelect),
-        isTrue,
-      );
+      expect(stats.consumers.every((c) => c.builds == 2 && !c.hasSelect), isTrue);
     });
 
-    testWidgets('expectNoUselessNotifies can target one notifier', (
-      tester,
-    ) async {
+    testWidgets('expectNoUselessNotifies can target one notifier', (tester) async {
       // Arrange
       final other = ProviderMyView();
       await tester.pumpWidget(
@@ -313,18 +271,12 @@ void main() {
               Provider.value(
                 value: vm,
                 builder: (context, provider, child) =>
-                    ProviderBuilder<ProviderMyView>(
-                      select: (p) => p.title,
-                      builder: (p) => Text(p.title),
-                    ),
+                    ProviderBuilder<ProviderMyView>(select: (p) => p.title, builder: (p) => Text(p.title)),
               ),
               Provider.value(
                 value: other,
                 builder: (context, provider, child) =>
-                    ProviderBuilder<ProviderMyView>(
-                      select: (p) => p.title,
-                      builder: (p) => Text(p.title),
-                    ),
+                    ProviderBuilder<ProviderMyView>(select: (p) => p.title, builder: (p) => Text(p.title)),
               ),
             ],
           ),
@@ -338,96 +290,79 @@ void main() {
 
       // Assert
       expectNoUselessNotifies(notifier: vm);
-      expect(
-        () => expectNoUselessNotifies(notifier: other, reason: 'other'),
-        throwsA(isA<TestFailure>()),
-      );
+      expect(() => expectNoUselessNotifies(notifier: other, reason: 'other'), throwsA(isA<TestFailure>()));
     });
 
-    testWidgets(
-      'warnOnUselessNotify prints one debugPrint per useless notify made '
-      'while it is on',
-      (tester) async {
-        // Arrange
-        final logs = <String>[];
-        final previous = debugPrint;
-        debugPrint = (message, {wrapWidth}) => logs.add(message ?? '');
+    testWidgets('warnOnUselessNotify prints one debugPrint per useless notify made '
+        'while it is on', (tester) async {
+      // Arrange
+      final logs = <String>[];
+      final previous = debugPrint;
+      debugPrint = (message, {wrapWidth}) => logs.add(message ?? '');
 
-        // Act
-        try {
-          await _touchTwiceEnablingWarningsBeforeTheSecond(
-            tester: tester,
-            vm: vm,
-          );
-        } finally {
-          debugPrint = previous;
-        }
+      // Act
+      try {
+        await _touchTwiceEnablingWarningsBeforeTheSecond(tester: tester, vm: vm);
+      } finally {
+        debugPrint = previous;
+      }
 
-        // Assert
-        expect(logs, hasLength(1));
-        expect(
-          logs.single,
-          contains('useless notifyListeners() on ProviderMyView#'),
-        );
-        expect(logs.single, contains('ProviderMyView.touch'));
-      },
-    );
+      // Assert
+      expect(logs, hasLength(1));
+      expect(logs.single, contains('useless notifyListeners() on ProviderMyView#'));
+      expect(logs.single, contains('ProviderMyView.touch'));
+    });
 
-    testWidgets(
-      'disable removes the listeners, a dispose is tracked, reset clears',
-      (tester) async {
-        // Arrange
-        await tester.pumpWidget(_app(vm: vm));
-        vm.touch();
-        await tester.pump();
+    testWidgets('disable removes the listeners, a dispose is tracked, reset clears', (tester) async {
+      // Arrange
+      await tester.pumpWidget(_app(vm: vm));
+      vm.touch();
+      await tester.pump();
 
-        // Act
-        ProviderDebug.disable();
-        vm.touch();
-        await tester.pump();
+      // Act
+      ProviderDebug.disable();
+      vm.touch();
+      await tester.pump();
 
-        // Assert
-        expect(ProviderDebug.statsFor(vm)?.notifies, 1);
+      // Assert
+      expect(ProviderDebug.statsFor(vm)?.notifies, 1);
 
-        // Act
-        ProviderDebug.enable();
-        vm.setTitle('new');
-        await tester.pump();
-        vm.touch();
-        await tester.pump();
+      // Act
+      ProviderDebug.enable();
+      vm.setTitle('new');
+      await tester.pump();
+      vm.touch();
+      await tester.pump();
 
-        // Assert
-        expect(
-          ProviderDebug.statsFor(vm)?.notifies,
-          2,
-          reason:
-              're-enabled, the notifier is tracked again from the next build: '
-              'the setTitle made right after enable is not counted, the '
-              'title consumer rebuilt and listens again for the touch',
-        );
+      // Assert
+      expect(
+        ProviderDebug.statsFor(vm)?.notifies,
+        2,
+        reason:
+            're-enabled, the notifier is tracked again from the next build: '
+            'the setTitle made right after enable is not counted, the '
+            'title consumer rebuilt and listens again for the touch',
+      );
 
-        // Act
-        await tester.pumpWidget(const SizedBox());
+      // Act
+      await tester.pumpWidget(const SizedBox());
 
-        // Assert
-        final stats = ProviderDebug.stats;
-        expect(stats.consumers.every((c) => !c.mounted), isTrue);
-        expect(stats.notifiers.single.consumers, 0);
-        expect(ProviderDebug.report(), contains('(disposed)'));
-        expect(vm.debugHasListeners, isFalse);
+      // Assert
+      final stats = ProviderDebug.stats;
+      expect(stats.consumers.every((c) => !c.mounted), isTrue);
+      expect(stats.notifiers.single.consumers, 0);
+      expect(ProviderDebug.report(), contains('(disposed)'));
+      expect(vm.debugHasListeners, isFalse);
 
-        // Act
-        ProviderDebug.reset();
+      // Act
+      ProviderDebug.reset();
 
-        // Assert
-        expect(ProviderDebug.stats.consumers, isEmpty);
-        expect(ProviderDebug.stats.notifiers, isEmpty);
-      },
-    );
+      // Assert
+      expect(ProviderDebug.stats.consumers, isEmpty);
+      expect(ProviderDebug.stats.notifiers, isEmpty);
+    });
 
-    testWidgets('reset keeps tracking the consumers still mounted', (
-      tester,
-    ) async {
+    testWidgets('reset keeps tracking the consumers still mounted', (tester) async {
       // Arrange
       await tester.pumpWidget(_app(vm: vm));
       vm.touch();
@@ -447,63 +382,52 @@ void main() {
       expect(ProviderDebug.statsFor(vm)?.uselessNotifies, 1);
     });
 
-    testWidgets(
-      'follows a change of notifier instance and leaves the previous one',
-      (tester) async {
-        // Arrange
-        await tester.pumpWidget(_app(vm: vm));
-        final next = ProviderMyView();
+    testWidgets('follows a change of notifier instance and leaves the previous one', (tester) async {
+      // Arrange
+      await tester.pumpWidget(_app(vm: vm));
+      final next = ProviderMyView();
 
-        // Act
-        await tester.pumpWidget(_app(vm: next));
+      // Act
+      await tester.pumpWidget(_app(vm: next));
 
-        // Assert
-        expect(vm.debugHasListeners, isFalse);
+      // Assert
+      expect(vm.debugHasListeners, isFalse);
 
-        // Act
-        next.touch();
-        await tester.pump();
+      // Act
+      next.touch();
+      await tester.pump();
 
-        // Assert
-        expect(ProviderDebug.statsFor(next)?.uselessNotifies, 1);
-        expect(ProviderDebug.statsFor(next)?.consumers, 2);
-        expect(ProviderDebug.statsFor(vm)?.consumers, 0);
-      },
-    );
+      // Assert
+      expect(ProviderDebug.statsFor(next)?.uselessNotifies, 1);
+      expect(ProviderDebug.statsFor(next)?.consumers, 2);
+      expect(ProviderDebug.statsFor(vm)?.consumers, 0);
+    });
 
-    testWidgets(
-      'report and toJson describe the notifiers, the consumers and the '
-      'useless notifies',
-      (tester) async {
-        // Arrange
-        await tester.pumpWidget(_app(vm: vm, titleLabel: 'title'));
+    testWidgets('report and toJson describe the notifiers, the consumers and the '
+        'useless notifies', (tester) async {
+      // Arrange
+      await tester.pumpWidget(_app(vm: vm, titleLabel: 'title'));
 
-        // Act
-        vm.touch();
-        await tester.pump();
+      // Act
+      vm.touch();
+      await tester.pump();
 
-        // Assert
-        final report = ProviderDebug.report();
-        expect(report, contains('provider debug report'));
-        expect(report, contains('1 notifies, 1 useless, 2 consumer(s)'));
-        expect(report, contains('useless x1 from ProviderMyView.touch'));
-        expect(
-          report,
-          contains('title [select]: 1 builds, 1 skipped notifies'),
-        );
+      // Assert
+      final report = ProviderDebug.report();
+      expect(report, contains('provider debug report'));
+      expect(report, contains('1 notifies, 1 useless, 2 consumer(s)'));
+      expect(report, contains('useless x1 from ProviderMyView.touch'));
+      expect(report, contains('title [select]: 1 builds, 1 skipped notifies'));
 
-        final json = jsonDecode(
-          jsonEncode(ProviderDebug.toJson()),
-        ) as Map<String, Object?>;
-        expect(json['enabled'], isTrue);
-        expect(json['consumers'], hasLength(2));
-        final notifiers = json['notifiers']! as List<Object?>;
-        final notifier = notifiers.single! as Map<String, Object?>;
-        expect(notifier['type'], 'ProviderMyView');
-        expect(notifier['uselessNotifies'], 1);
-        expect(ProviderDebug.statsExtension, 'ext.provider.stats');
-      },
-    );
+      final json = jsonDecode(jsonEncode(ProviderDebug.toJson())) as Map<String, Object?>;
+      expect(json['enabled'], isTrue);
+      expect(json['consumers'], hasLength(2));
+      final notifiers = json['notifiers']! as List<Object?>;
+      final notifier = notifiers.single! as Map<String, Object?>;
+      expect(notifier['type'], 'ProviderMyView');
+      expect(notifier['uselessNotifies'], 1);
+      expect(ProviderDebug.statsExtension, 'ext.provider.stats');
+    });
   });
 
   test('expectNoUselessNotifies fails for a notifier that is not tracked', () {
@@ -555,16 +479,12 @@ void main() {
       await tester.pump();
 
       // Assert
-      final title = ProviderDebug.stats.consumers.singleWhere(
-        (consumer) => consumer.label == 'title',
-      );
+      final title = ProviderDebug.stats.consumers.singleWhere((consumer) => consumer.label == 'title');
       expect(title.builds, 2);
       expect(ProviderDebug.statsFor(vm)?.notifies, 1);
     });
 
-    testWidgets('explainRebuilds left on after disable prints nothing', (
-      tester,
-    ) async {
+    testWidgets('explainRebuilds left on after disable prints nothing', (tester) async {
       // Arrange
       final printed = <String>[];
       final previousPrint = debugPrint;
@@ -584,9 +504,7 @@ void main() {
       expect(ProviderDebug.rebuildLog, isEmpty);
     });
 
-    testWidgets('enable while builders are shown tracks them from then on', (
-      tester,
-    ) async {
+    testWidgets('enable while builders are shown tracks them from then on', (tester) async {
       // Arrange
       final vm = ProviderMyView();
       await tester.pumpWidget(_app(vm: vm, titleLabel: 'title'));
@@ -599,9 +517,7 @@ void main() {
       await tester.pump();
 
       // Assert
-      final title = ProviderDebug.stats.consumers.singleWhere(
-        (consumer) => consumer.label == 'title',
-      );
+      final title = ProviderDebug.stats.consumers.singleWhere((consumer) => consumer.label == 'title');
       expect(title.builds, 1);
       expect(ProviderDebug.statsFor(vm)?.uselessNotifies, 0);
     });

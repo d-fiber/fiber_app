@@ -82,15 +82,10 @@ final class NumberHelper {
   /// Throws an [InvalidDigitsError] unless [digits] is between 0 and 15.
   String decimal({required num value, int? digits}) {
     if (digits == null) {
-      return language.decimalFormat.writeNumber(
-        value: value,
-        digits: _defaultDigits,
-      );
+      return language.decimalFormat.writeNumber(value: value, digits: _defaultDigits);
     }
     checkDigits(digits);
-    return language
-        .decimalFormatWith(digits)
-        .writeNumber(value: value, digits: digits);
+    return language.decimalFormatWith(digits).writeNumber(value: value, digits: digits);
   }
 
   /// [value] rounded to a whole number, a half away from zero, its
@@ -108,17 +103,13 @@ final class NumberHelper {
   String percent({required num ratio, int digits = 0}) {
     checkDigits(digits);
     final locale = language.numberLocale;
-    final format = _percentFormats['$locale $digits'] ??=
-        NumberFormat.decimalPercentPattern(
-          locale: locale,
-          decimalDigits: digits,
-        );
+    final format = _percentFormats['$locale $digits'] ??= NumberFormat.decimalPercentPattern(
+      locale: locale,
+      decimalDigits: digits,
+    );
     final hundredths = ratio * 100;
     if (hundredths.isBeyondInt) {
-      return format.affixed(
-        core: format.scientific(hundredths),
-        isNegative: ratio.isNegative,
-      );
+      return format.affixed(core: format.scientific(hundredths), isNegative: ratio.isNegative);
     }
     final isZero = hundredths.withUnsignedZero(digits) == 0;
     return format.format(isZero ? 0 : ratio);
@@ -133,9 +124,7 @@ final class NumberHelper {
       return decimal(value: value);
     }
     final locale = language.numberLocale;
-    return (_compactFormats[locale] ??= NumberFormat.compact(
-      locale: locale,
-    )).format(value);
+    return (_compactFormats[locale] ??= NumberFormat.compact(locale: locale)).format(value);
   }
 
   /// The number [text] holds, written in the language of the app, `null`
@@ -148,8 +137,6 @@ final class NumberHelper {
   /// 123. Exponents, percentages, `NaN` and infinity are refused too.
   double? parse(String text) {
     final locale = language.numberLocale;
-    return (_readers[locale] ??= NumberReader(
-      language.decimalFormat,
-    )).read(text);
+    return (_readers[locale] ??= NumberReader(language.decimalFormat)).read(text);
   }
 }

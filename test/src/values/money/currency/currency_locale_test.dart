@@ -128,9 +128,7 @@ void main() {
       ];
 
       // Act
-      final currencies = [
-        for (final language in languages) Currency.languageOf(language),
-      ];
+      final currencies = [for (final language in languages) Currency.languageOf(language)];
 
       // Assert
       expect(currencies, [
@@ -171,9 +169,7 @@ void main() {
       ];
 
       // Act
-      final currencies = {
-        for (final spelling in spellings) Currency.languageOf(spelling),
-      };
+      final currencies = {for (final spelling in spellings) Currency.languageOf(spelling)};
 
       // Assert
       expect(currencies, {Currency.brl});

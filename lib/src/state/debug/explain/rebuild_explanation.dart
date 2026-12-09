@@ -114,22 +114,15 @@ final class RebuildExplanation {
         return changesText.isEmpty ? reason.description : changesText;
       case RebuildReason.shownAgain || RebuildReason.parentRebuilt:
         final details = [?detail, if (changesText.isNotEmpty) changesText];
-        return details.isEmpty
-            ? reason.description
-            : '${reason.description} (${details.join('; ')})';
-      case RebuildReason.firstBuild ||
-          RebuildReason.notifierChanged ||
-          RebuildReason.noSelect ||
-          RebuildReason.other:
+        return details.isEmpty ? reason.description : '${reason.description} (${details.join('; ')})';
+      case RebuildReason.firstBuild || RebuildReason.notifierChanged || RebuildReason.noSelect || RebuildReason.other:
         return reason.description;
     }
   }
 
   String get _changesText {
     if (changes.isEmpty) return '';
-    final more = totalChanges > changes.length
-        ? ', ... ${totalChanges - changes.length} more'
-        : '';
+    final more = totalChanges > changes.length ? ', ... ${totalChanges - changes.length} more' : '';
     return '${changes.join(', ')}$more';
   }
 

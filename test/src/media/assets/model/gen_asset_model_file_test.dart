@@ -55,10 +55,7 @@ final class _Product {
     final object = json! as Map<String, Object?>;
     return switch (object['price']) {
       final int price => _Product(name: '${object['name']}', price: price),
-      null => throw const _ModelFault(
-        key: 'price',
-        problem: 'the key "price" is missing',
-      ),
+      null => throw const _ModelFault(key: 'price', problem: 'the key "price" is missing'),
       final Object other => throw _ModelFault(
         key: 'price',
         problem: 'expected a whole number, found "$other" (String)',
@@ -77,13 +74,8 @@ void main() {
   group('GenAssetModelFile', () {
     test('reads an object into its model', () async {
       // Arrange
-      const file = GenAssetModelFile(
-        'assets/data/tea.json',
-        decode: _Product.fromJson,
-      );
-      final bundle = FakeAssetBundle.texts({
-        file.path: '{"name": "tea", "price": 3}',
-      });
+      const file = GenAssetModelFile('assets/data/tea.json', decode: _Product.fromJson);
+      final bundle = FakeAssetBundle.texts({file.path: '{"name": "tea", "price": 3}'});
 
       // Act
       final product = await file.get(bundle: bundle);
@@ -95,13 +87,8 @@ void main() {
 
     test('names the file and the key that do not fit the model', () async {
       // Arrange
-      const file = GenAssetModelFile(
-        'assets/data/tea.json',
-        decode: _Product.fromJson,
-      );
-      final bundle = FakeAssetBundle.texts({
-        file.path: '{"name": "tea", "price": "free"}',
-      });
+      const file = GenAssetModelFile('assets/data/tea.json', decode: _Product.fromJson);
+      final bundle = FakeAssetBundle.texts({file.path: '{"name": "tea", "price": "free"}'});
 
       // Act
       final product = file.get(bundle: bundle);
@@ -111,11 +98,7 @@ void main() {
         product,
         throwsA(
           isA<GenAssetException>()
-              .having(
-                (error) => error.code,
-                'code',
-                GenAssetErrorCode.jsonModelMismatch,
-              )
+              .having((error) => error.code, 'code', GenAssetErrorCode.jsonModelMismatch)
               .having(
                 (error) => error.message,
                 'message',
@@ -128,10 +111,7 @@ void main() {
 
     test('keeps what fromJson threw, and where it threw it', () async {
       // Arrange
-      const file = GenAssetModelFile(
-        'assets/data/tea.json',
-        decode: _Product.fromJson,
-      );
+      const file = GenAssetModelFile('assets/data/tea.json', decode: _Product.fromJson);
       final bundle = FakeAssetBundle.texts({file.path: '{"name": "tea"}'});
       GenAssetException? failure;
       StackTrace? stackTrace;
@@ -173,10 +153,7 @@ void main() {
 
     test('lets an error of fromJson through', () async {
       // Arrange
-      const file = GenAssetModelFile(
-        'assets/data/tea.json',
-        decode: _Product.fromJson,
-      );
+      const file = GenAssetModelFile('assets/data/tea.json', decode: _Product.fromJson);
       final bundle = FakeAssetBundle.texts({file.path: '["tea"]'});
 
       // Act
@@ -188,10 +165,7 @@ void main() {
 
     test('names the line of a file that is not JSON', () async {
       // Arrange
-      const file = GenAssetModelFile(
-        'assets/data/tea.json',
-        decode: _Product.fromJson,
-      );
+      const file = GenAssetModelFile('assets/data/tea.json', decode: _Product.fromJson);
       final bundle = FakeAssetBundle.texts({file.path: '{\n  "name": \n}'});
 
       // Act
@@ -200,13 +174,7 @@ void main() {
       // Assert
       await expectLater(
         product,
-        throwsA(
-          isA<GenAssetException>().having(
-            (error) => error.code,
-            'code',
-            GenAssetErrorCode.invalidJson,
-          ),
-        ),
+        throwsA(isA<GenAssetException>().having((error) => error.code, 'code', GenAssetErrorCode.invalidJson)),
       );
     });
   });
@@ -214,14 +182,8 @@ void main() {
   group('GenAssetModelListFile', () {
     test('reads each item of an array into its model', () async {
       // Arrange
-      const file = GenAssetModelListFile(
-        'assets/data/products.json',
-        decode: _Product.fromJson,
-      );
-      final bundle = FakeAssetBundle.texts({
-        file.path:
-            '[{"name": "tea", "price": 3}, {"name": "cake", "price": 5}]',
-      });
+      const file = GenAssetModelListFile('assets/data/products.json', decode: _Product.fromJson);
+      final bundle = FakeAssetBundle.texts({file.path: '[{"name": "tea", "price": 3}, {"name": "cake", "price": 5}]'});
 
       // Act
       final products = await file.get(bundle: bundle);
@@ -233,13 +195,8 @@ void main() {
 
     test('names the item and the key that do not fit the model', () async {
       // Arrange
-      const file = GenAssetModelListFile(
-        'assets/data/products.json',
-        decode: _Product.fromJson,
-      );
-      final bundle = FakeAssetBundle.texts({
-        file.path: '[{"name": "tea", "price": 3}, {"name": "cake"}]',
-      });
+      const file = GenAssetModelListFile('assets/data/products.json', decode: _Product.fromJson);
+      final bundle = FakeAssetBundle.texts({file.path: '[{"name": "tea", "price": 3}, {"name": "cake"}]'});
 
       // Act
       final products = file.get(bundle: bundle);
@@ -249,11 +206,7 @@ void main() {
         products,
         throwsA(
           isA<GenAssetException>()
-              .having(
-                (error) => error.code,
-                'code',
-                GenAssetErrorCode.jsonModelMismatch,
-              )
+              .having((error) => error.code, 'code', GenAssetErrorCode.jsonModelMismatch)
               .having(
                 (error) => error.message,
                 'message',
@@ -266,10 +219,7 @@ void main() {
 
     test('names the item of an exception that names no key', () async {
       // Arrange
-      const file = GenAssetModelListFile(
-        'assets/data/products.json',
-        decode: _refuse,
-      );
+      const file = GenAssetModelListFile('assets/data/products.json', decode: _refuse);
       final bundle = FakeAssetBundle.texts({file.path: '[{"name": "tea"}]'});
 
       // Act
@@ -291,10 +241,7 @@ void main() {
 
     test('names the file that holds an object instead of an array', () async {
       // Arrange
-      const file = GenAssetModelListFile(
-        'assets/data/products.json',
-        decode: _Product.fromJson,
-      );
+      const file = GenAssetModelListFile('assets/data/products.json', decode: _Product.fromJson);
       final bundle = FakeAssetBundle.texts({file.path: '{"name": "tea"}'});
 
       // Act
@@ -303,13 +250,7 @@ void main() {
       // Assert
       await expectLater(
         products,
-        throwsA(
-          isA<GenAssetException>().having(
-            (error) => error.code,
-            'code',
-            GenAssetErrorCode.unexpectedJsonShape,
-          ),
-        ),
+        throwsA(isA<GenAssetException>().having((error) => error.code, 'code', GenAssetErrorCode.unexpectedJsonShape)),
       );
     });
   });

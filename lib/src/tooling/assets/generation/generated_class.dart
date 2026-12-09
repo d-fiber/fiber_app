@@ -93,9 +93,7 @@ final class AssetsClass extends GeneratedClass {
     ..writeln('// ignore_for_file: type=lint')
     ..writeln()
     ..write(imports.lines)
-    ..writeln(
-      '/// The assets of the app, by folder: each file gives a typed asset',
-    )
+    ..writeln('/// The assets of the app, by folder: each file gives a typed asset')
     ..writeln('/// that does what its kind of file is for.')
     ..writeln('///')
     ..writeln('/// ```dart')
@@ -111,8 +109,7 @@ final class AssetsClass extends GeneratedClass {
     AssetFontFamily(:final name, :final family) =>
       'static const ${AssetKind.font.typeName} $name = '
           '${AssetKind.font.valueOf(dartStringLiteral(family))};',
-    AssetContainer(:final name, :final className) =>
-      'static const $className $name = $className._();',
+    AssetContainer(:final name, :final className) => 'static const $className $name = $className._();',
   };
 
   @override
@@ -140,9 +137,7 @@ final class AssetsClass extends GeneratedClass {
       ..writeln('  /// Every image, to precache them before a screen opens.')
       ..writeln('  static const List<GenAssetImage> allImages = [');
     for (final image in images) {
-      buffer.writeln(
-        '    ${AssetKind.image.valueOf(dartStringLiteral(image.path))},',
-      );
+      buffer.writeln('    ${AssetKind.image.valueOf(dartStringLiteral(image.path))},');
     }
     buffer.writeln('  ];');
   }
@@ -176,8 +171,7 @@ final class PrivateClass extends GeneratedClass {
     AssetFontFamily(:final name, :final family) =>
       '${AssetKind.font.typeName} get $name => '
           'const ${AssetKind.font.valueOf(dartStringLiteral(family))};',
-    AssetContainer(:final name, :final className) =>
-      '$className get $name => const $className._();',
+    AssetContainer(:final name, :final className) => '$className get $name => const $className._();',
   };
 
   @override
@@ -191,8 +185,7 @@ extension on AssetMember {
   String get getterDocumentation => switch (this) {
     AssetFolder(:final path) => 'The folder $path.',
     AssetGroup(:final files) => _pathsOf(files),
-    AssetFontFamily(:final family, :final files) =>
-      'The font family $family: ${_pathsOf(files)}.',
+    AssetFontFamily(:final family, :final files) => 'The font family $family: ${_pathsOf(files)}.',
     AssetFile(:final path) => path,
   };
 }
@@ -208,5 +201,4 @@ extension on AssetContainer {
 }
 
 /// The paths of [files], separated by commas.
-String _pathsOf(List<AssetFile> files) =>
-    files.map((file) => file.path).join(', ');
+String _pathsOf(List<AssetFile> files) => files.map((file) => file.path).join(', ');

@@ -37,10 +37,7 @@ import 'package:meta/meta.dart';
 /// A list of measures in one unit adds up in that unit, without a
 /// conversion.
 @internal
-Q sumOf<Q extends Quantity<Q, U>, U extends ScaledUnit>({
-  required Iterable<Q> measures,
-  required Q zero,
-}) {
+Q sumOf<Q extends Quantity<Q, U>, U extends ScaledUnit>({required Iterable<Q> measures, required Q zero}) {
   final iterator = measures.iterator;
   if (!iterator.moveNext()) return zero;
   var total = iterator.current;

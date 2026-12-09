@@ -63,15 +63,7 @@ const List<String> _names = [
 ];
 
 /// Names refused as a group, since `S` has or reads them, but fine as an id.
-const List<String> _idOnlyNames = [
-  'of',
-  'current',
-  'languages',
-  'delegate',
-  'language_of',
-  'int',
-  'identical',
-];
+const List<String> _idOnlyNames = ['of', 'current', 'languages', 'delegate', 'language_of', 'int', 'identical'];
 
 /// The columns of the CSV file: a plain language and two whose tags are a
 /// keyword (`new`) and a core type (`int`).
@@ -109,12 +101,7 @@ String _csv() {
 /// The text each key shows in each language, after the fallback.
 Map<String, Map<String, String>> _expected() => {
   for (final tag in _tags)
-    tag: {
-      for (final key in _keys)
-        key: _textsOf(key)[tag]!.isEmpty
-            ? _textsOf(key)['en']!
-            : _textsOf(key)[tag]!,
-    },
+    tag: {for (final key in _keys) key: _textsOf(key)[tag]!.isEmpty ? _textsOf(key)['en']! : _textsOf(key)[tag]!},
 };
 
 String _appTest() =>
@@ -162,10 +149,7 @@ ${[for (final key in _keys) "        r'$key': names.S.$key,"].join('\n')}
 void main() {
   test('names close to Dart keywords compile and give their texts', () async {
     // Arrange
-    final files = {
-      'lib/gen/names.g.dart': generatedOf(_csv()),
-      'test/names_test.dart': _appTest(),
-    };
+    final files = {'lib/gen/names.g.dart': generatedOf(_csv()), 'test/names_test.dart': _appTest()};
 
     // Act
     final output = await runFlutterApp(files);

@@ -27,10 +27,8 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/state/debug/trace/stack_frames.dart'
-    show debugNotifyCallSite;
-import 'package:fiber_app/src/state/debug/trace/stack_frames.dart'
-    show debugNotifyOrigin;
+import 'package:fiber_app/src/state/debug/trace/stack_frames.dart' show debugNotifyCallSite;
+import 'package:fiber_app/src/state/debug/trace/stack_frames.dart' show debugNotifyOrigin;
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

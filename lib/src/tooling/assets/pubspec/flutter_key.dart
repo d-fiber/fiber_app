@@ -33,8 +33,7 @@ import 'package:yaml/yaml.dart';
 /// pubspecs keep it, in its line endings, so that a section can be added
 /// under it.
 String withFlutterKey(String yaml) {
-  if (loadYaml(yaml) case final Map<Object?, Object?> document
-      when document.containsKey('flutter')) {
+  if (loadYaml(yaml) case final Map<Object?, Object?> document when document.containsKey('flutter')) {
     return yaml;
   }
   final newline = yaml.contains('\r\n') ? '\r\n' : '\n';

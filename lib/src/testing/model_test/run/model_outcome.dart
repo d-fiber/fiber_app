@@ -54,9 +54,7 @@ final class ModelOutcome<T extends ChangeNotifier> {
   ///
   /// Empty for a failure of the build, all the steps for a failure after
   /// dispose.
-  List<ModelStep<T>> get relevantSteps => _failedAt >= steps.length
-      ? List.of(steps)
-      : steps.sublist(0, _failedAt + 1);
+  List<ModelStep<T>> get relevantSteps => _failedAt >= steps.length ? List.of(steps) : steps.sublist(0, _failedAt + 1);
 
   /// Adds [step], logged by [stepLog].
   void add({required ModelStep<T> step, required StepLog stepLog}) {

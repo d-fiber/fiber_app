@@ -42,9 +42,7 @@ extension EnergyOperationsExtension on Energy {
   /// The power that uses or gives this energy in [duration], in watts.
   ///
   /// Throws a [MeasureDivisionByZeroError] when [duration] is zero.
-  Power per(Duration duration) => Power.watts(
-    baseValue / divisorSecondsOf(duration: duration, measure: '$this'),
-  );
+  Power per(Duration duration) => Power.watts(baseValue / divisorSecondsOf(duration: duration, measure: '$this'));
 
   /// How long [power] takes to use or give this energy, to the nearest
   /// microsecond: the time a charger of 11 kW takes to fill 60 kWh.

@@ -43,18 +43,9 @@ final class HomeView extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          TextButton(
-            onPressed: () => context.navigator.greeting('Ada'),
-            child: const Text('Path parameter'),
-          ),
-          TextButton(
-            onPressed: () => context.navigator.counter(3),
-            child: const Text('Query parameter'),
-          ),
-          TextButton(
-            onPressed: () => context.navigator.color(Shade.amber),
-            child: const Text('Enum parameter'),
-          ),
+          TextButton(onPressed: () => context.navigator.greeting('Ada'), child: const Text('Path parameter')),
+          TextButton(onPressed: () => context.navigator.counter(3), child: const Text('Query parameter')),
+          TextButton(onPressed: () => context.navigator.color(Shade.amber), child: const Text('Enum parameter')),
         ],
       ),
     ),

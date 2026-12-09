@@ -61,11 +61,7 @@ final class _Frame {
   final bool parsed;
 
   /// The frame of [member] at [location], [parsed] or not.
-  const _Frame({
-    required this.member,
-    required this.location,
-    required this.parsed,
-  });
+  const _Frame({required this.member, required this.location, required this.parsed});
 }
 
 /// The method that called `notifyListeners()`, read from [stack], as
@@ -97,9 +93,7 @@ List<String> debugNotifyFrames(StackTrace stack) {
   var isAfterNotify = false;
   for (final rawLine in stack.toString().split('\n')) {
     final line = rawLine.trim();
-    if (line.isEmpty ||
-        line == '<asynchronous suspension>' ||
-        line.startsWith('=====')) {
+    if (line.isEmpty || line == '<asynchronous suspension>' || line.startsWith('=====')) {
       continue;
     }
     final frame = _parseFrame(line);
@@ -123,17 +117,10 @@ List<String> debugNotifyFrames(StackTrace stack) {
 /// It keeps the whole URI, for the warning of a notify after dispose.
 @internal
 String debugNotifyCallSite(StackTrace stackTrace) {
-  final frames = stackTrace
-      .toString()
-      .split('\n')
-      .map((line) => line.trim())
-      .where((line) => line.isNotEmpty)
-      .toList();
+  final frames = stackTrace.toString().split('\n').map((line) => line.trim()).where((line) => line.isNotEmpty).toList();
   // The first notifyListeners frame is the one that warned; overrides
   // calling super are consecutive notifyListeners frames.
-  final notify = frames.indexWhere(
-    (frame) => frame.contains('notifyListeners'),
-  );
+  final notify = frames.indexWhere((frame) => frame.contains('notifyListeners'));
   var caller = notify + 1;
   while (caller < frames.length && frames[caller].contains('notifyListeners')) {
     caller++;
@@ -152,25 +139,13 @@ _Frame _parseFrame(String line) {
   // A group of a pattern that matched is never null: interpolating it reads
   // it without a null check.
   if (_vmFrame.firstMatch(line) case final match?) {
-    return _Frame(
-      member: '${match.group(1)}',
-      location: '${match.group(2)}',
-      parsed: true,
-    );
+    return _Frame(member: '${match.group(1)}', location: '${match.group(2)}', parsed: true);
   }
   if (_webFrame.firstMatch(line) case final match?) {
-    return _Frame(
-      member: '${match.group(3)}'.trim(),
-      location: '${match.group(1)}:${match.group(2)}',
-      parsed: true,
-    );
+    return _Frame(member: '${match.group(3)}'.trim(), location: '${match.group(1)}:${match.group(2)}', parsed: true);
   }
   if (_jsFrame.firstMatch(line) case final match?) {
-    return _Frame(
-      member: '${match.group(1)}',
-      location: '${match.group(2)}',
-      parsed: true,
-    );
+    return _Frame(member: '${match.group(1)}', location: '${match.group(2)}', parsed: true);
   }
   return _Frame(member: line, location: '', parsed: false);
 }
@@ -195,8 +170,5 @@ bool _isSkippedCallerFrame({required _Frame frame, required String line}) {
   if (location.startsWith('dart:') || location.startsWith('dart-sdk/')) {
     return true;
   }
-  return !frame.parsed &&
-      (line.startsWith('package:') ||
-          line.startsWith('dart:') ||
-          line.startsWith('dart-sdk/'));
+  return !frame.parsed && (line.startsWith('package:') || line.startsWith('dart:') || line.startsWith('dart-sdk/'));
 }

@@ -43,9 +43,7 @@ const _watchFilter = String.fromEnvironment('FUZZ_WATCHES');
 
 final List<int> _watches = [
   for (var i = 0; i < catalog.length; i++)
-    if (_watchFilter.isEmpty ||
-        _watchFilter.split(',').contains(catalog[i].name))
-      i,
+    if (_watchFilter.isEmpty || _watchFilter.split(',').contains(catalog[i].name)) i,
 ];
 
 /// Starts the per-watch counters of [Stats] (precision run).
@@ -62,26 +60,14 @@ final class StartCountingOp extends Op {
 /// [precision]: after the initial slots, only notifies (sync and deferred,
 /// never during a build) and pumps, so that every rebuild of a watch is
 /// caused by a notify.
-List<Op> generateOps({
-  required int seed,
-  int minOps = 20,
-  int maxOps = 100,
-  bool precision = false,
-}) {
+List<Op> generateOps({required int seed, int minOps = 20, int maxOps = 100, bool precision = false}) {
   final rng = Rng(seed);
   // Each sequence focuses on a few watches: most slots use them and most
   // mutations change what they read.
-  final focus = [
-    for (var i = 1 + rng.next(3); i > 0; i--)
-      _watches[rng.next(_watches.length)],
-  ];
+  final focus = [for (var i = 1 + rng.next(3); i > 0; i--) _watches[rng.next(_watches.length)]];
   final focusKinds = [for (final w in focus) ...catalog[w].kinds];
-  int watch() => rng.chance(0.75)
-      ? focus[rng.next(focus.length)]
-      : _watches[rng.next(_watches.length)];
-  int mutationKind() => rng.chance(0.75)
-      ? focusKinds[rng.next(focusKinds.length)]
-      : rng.next(mutationKinds);
+  int watch() => rng.chance(0.75) ? focus[rng.next(focus.length)] : _watches[rng.next(_watches.length)];
+  int mutationKind() => rng.chance(0.75) ? focusKinds[rng.next(focusKinds.length)] : rng.next(mutationKinds);
   final count = minOps + rng.next(maxOps - minOps + 1);
   final ops = <Op>[];
   int notifier() => rng.next(10) < 8 ? rng.next(2) : 2;
@@ -132,16 +118,7 @@ List<Op> generateOps({
     if (roll < 34) {
       ops.add(MutOp(k: k, kind: kind, a: a, b: b, notify: !rng.chance(0.04)));
     } else if (roll < 38) {
-      ops.add(
-        BurstOp(
-          k: k,
-          count: 2 + rng.next(40),
-          kind: kind,
-          a: a,
-          b: b,
-          how: rng.next(4),
-        ),
-      );
+      ops.add(BurstOp(k: k, count: 2 + rng.next(40), kind: kind, a: a, b: b, how: rng.next(4)));
     } else if (roll < 41) {
       ops.add(MutOp(k: k, kind: 48, a: a, b: b)); // notify without change
     } else if (roll < 50) {
@@ -169,21 +146,9 @@ List<Op> generateOps({
       );
     } else if (roll < 93) {
       final what = rng.next(11);
-      ops.add(
-        SlotOp(
-          what: what,
-          index: rng.next(8),
-          value: what == 2 ? watch() : rng.next(1000),
-        ),
-      );
+      ops.add(SlotOp(what: what, index: rng.next(8), value: what == 2 ? watch() : rng.next(1000)));
     } else if (roll < 96) {
-      ops.add(
-        SwapNotifierOp(
-          k: rng.next(2),
-          seed: rng.next(1 << 30),
-          mutations: rng.next(12),
-        ),
-      );
+      ops.add(SwapNotifierOp(k: rng.next(2), seed: rng.next(1 << 30), mutations: rng.next(12)));
     } else {
       ops.add(WorldOp(what: rng.next(6), kind: kind, a: a, b: b));
     }

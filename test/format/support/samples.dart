@@ -39,18 +39,11 @@ final class Samples {
   const Samples(this.now);
 
   /// [now] as a long date, a short date and a time.
-  List<String> dates() => [
-    Format.date.long(now),
-    Format.date.short(now),
-    Format.date.time(now),
-  ];
+  List<String> dates() => [Format.date.long(now), Format.date.short(now), Format.date.time(now)];
 
   /// Five minutes ago, yesterday and three weeks from now.
   List<String> relativeTimes() => [
-    Format.relative.from(
-      time: now.subtract(const Duration(minutes: 5)),
-      now: now,
-    ),
+    Format.relative.from(time: now.subtract(const Duration(minutes: 5)), now: now),
     Format.relative.from(time: now.subtract(const Duration(days: 1)), now: now),
     Format.relative.format(value: 3, unit: .week),
   ];
@@ -65,13 +58,8 @@ final class Samples {
   /// A price in euros, an exact sum of `Money`, a price in dollars and a
   /// bill split in three shares that add up to it.
   List<String> prices() {
-    final sum =
-        Money.of(amount: 0.1, currency: .eur) +
-        Money.of(amount: 0.2, currency: .eur);
-    final shares = Money.of(
-      amount: 10,
-      currency: .eur,
-    ).split(3).map((share) => Format.currency.format(money: share));
+    final sum = Money.of(amount: 0.1, currency: .eur) + Money.of(amount: 0.2, currency: .eur);
+    final shares = Money.of(amount: 10, currency: .eur).split(3).map((share) => Format.currency.format(money: share));
     return [
       Format.currency.format(money: Money.of(amount: 12.5, currency: .eur)),
       Format.currency.format(money: sum),

@@ -49,9 +49,7 @@ final class ExactDecimal {
 
   /// A plain decimal: an optional sign, digits with an optional dot, and an
   /// optional exponent.
-  static final RegExp _pattern = RegExp(
-    r'^([+-])?([0-9]*)(?:\.([0-9]*))?(?:[eE]([+-]?[0-9]+))?$',
-  );
+  static final RegExp _pattern = RegExp(r'^([+-])?([0-9]*)(?:\.([0-9]*))?(?:[eE]([+-]?[0-9]+))?$');
 
   /// The group of [_pattern] that holds the sign, read by index because a
   /// lookup by name costs more than the rest of the parse.
@@ -106,10 +104,7 @@ final class ExactDecimal {
     final unscaled = match[_signGroup] == '-' ? -digits : digits;
     final scale = fraction.length - exponent;
     if (scale < 0) {
-      return ExactDecimal(
-        unscaled: unscaled * BigInt.from(10).pow(-scale),
-        scale: 0,
-      );
+      return ExactDecimal(unscaled: unscaled * BigInt.from(10).pow(-scale), scale: 0);
     }
     return ExactDecimal(unscaled: unscaled, scale: scale);
   }

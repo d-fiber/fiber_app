@@ -101,9 +101,7 @@ void main() {
     // Assert
     expect(
       unwrapped(app.read(_generated)),
-      contains(
-        "GenAssetImage get all => const GenAssetImage('assets/icons/all.png');",
-      ),
+      contains("GenAssetImage get all => const GenAssetImage('assets/icons/all.png');"),
     );
   });
 
@@ -111,11 +109,7 @@ void main() {
     'two CJK names': ['中.png', '国.png'],
     'two names of symbols only': ['+.png', '-.png'],
     'a dash and an underscore': ['logo_dark.png', 'logo-dark.png'],
-    'a file named like the getter of another': [
-      'logo/mark.png',
-      'logo.png',
-      'logo_png.txt',
-    ],
+    'a file named like the getter of another': ['logo/mark.png', 'logo.png', 'logo_png.txt'],
     'two folders named alike': ['my-icons/a.png', 'my_icons/b.png'],
     'a name with and without accent': ['cafe.png', 'café.png'],
   };
@@ -137,45 +131,37 @@ void main() {
     });
   }
 
-  test(
-    'Logo.png and logo.png stop the command on a case-sensitive disk',
-    () async {
-      // Arrange
-      final app = ScenarioProject.create()
-        ..write(file: 'pubspec.yaml', text: 'name: a\n')
-        ..touch(['assets/Logo.png', 'assets/logo.png']);
+  test('Logo.png and logo.png stop the command on a case-sensitive disk', () async {
+    // Arrange
+    final app = ScenarioProject.create()
+      ..write(file: 'pubspec.yaml', text: 'name: a\n')
+      ..touch(['assets/Logo.png', 'assets/logo.png']);
 
-      // Act
-      final run = await app.assets();
+    // Act
+    final run = await app.assets();
 
-      // Assert
-      expect(run.exit, CommandExit.nameConflict);
-      expect(
-        run.err,
-        'assets/Logo.png and assets/logo.png would all be '
-        'Assets.logo.png: rename one of them.\n',
-      );
-    },
-    skip: isCaseSensitive ? false : 'the disk does not tell case apart',
-  );
+    // Assert
+    expect(run.exit, CommandExit.nameConflict);
+    expect(
+      run.err,
+      'assets/Logo.png and assets/logo.png would all be '
+      'Assets.logo.png: rename one of them.\n',
+    );
+  }, skip: isCaseSensitive ? false : 'the disk does not tell case apart');
 
-  test(
-    'photo.JPG and photo.jpg stop the command on a case-sensitive disk',
-    () async {
-      // Arrange
-      final app = ScenarioProject.create()
-        ..write(file: 'pubspec.yaml', text: 'name: a\n')
-        ..touch(['assets/photo.JPG', 'assets/photo.jpg']);
+  test('photo.JPG and photo.jpg stop the command on a case-sensitive disk', () async {
+    // Arrange
+    final app = ScenarioProject.create()
+      ..write(file: 'pubspec.yaml', text: 'name: a\n')
+      ..touch(['assets/photo.JPG', 'assets/photo.jpg']);
 
-      // Act
-      final run = await app.assets();
+    // Act
+    final run = await app.assets();
 
-      // Assert
-      expect(run.exit, CommandExit.nameConflict);
-      expect(run.err, contains('Assets.photo.jpg: rename one of them'));
-    },
-    skip: isCaseSensitive ? false : 'the disk does not tell case apart',
-  );
+    // Assert
+    expect(run.exit, CommandExit.nameConflict);
+    expect(run.err, contains('Assets.photo.jpg: rename one of them'));
+  }, skip: isCaseSensitive ? false : 'the disk does not tell case apart');
 
   test('Logo.png and logo.svg make one group, whatever the disk', () async {
     // Arrange
@@ -194,30 +180,23 @@ void main() {
     ]);
   });
 
-  test(
-    'names that differ only by separators and case make one group',
-    () async {
-      // Arrange
-      final app = ScenarioProject.create()
-        ..write(file: 'pubspec.yaml', text: 'name: a\n')
-        ..touch([
-          'assets/logo_dark.png',
-          'assets/logo-dark.svg',
-          'assets/logoDark.jpg',
-        ]);
+  test('names that differ only by separators and case make one group', () async {
+    // Arrange
+    final app = ScenarioProject.create()
+      ..write(file: 'pubspec.yaml', text: 'name: a\n')
+      ..touch(['assets/logo_dark.png', 'assets/logo-dark.svg', 'assets/logoDark.jpg']);
 
-      // Act
-      await app.assets();
+    // Act
+    await app.assets();
 
-      // Assert
-      expect(gettersOf(app.read(_generated)), [
-        'static const _LogoDark logoDark = _LogoDark._();',
-        "GenAssetSvg get svg => const GenAssetSvg('assets/logo-dark.svg');",
-        "GenAssetImage get jpg => const GenAssetImage('assets/logoDark.jpg');",
-        "GenAssetImage get png => const GenAssetImage('assets/logo_dark.png');",
-      ]);
-    },
-  );
+    // Assert
+    expect(gettersOf(app.read(_generated)), [
+      'static const _LogoDark logoDark = _LogoDark._();',
+      "GenAssetSvg get svg => const GenAssetSvg('assets/logo-dark.svg');",
+      "GenAssetImage get jpg => const GenAssetImage('assets/logoDark.jpg');",
+      "GenAssetImage get png => const GenAssetImage('assets/logo_dark.png');",
+    ]);
+  });
 
   test('a file without extension joins the group of its name', () async {
     // Arrange
@@ -231,9 +210,7 @@ void main() {
     // Assert
     expect(
       unwrapped(app.read(_generated)),
-      contains(
-        "GenAssetBinary get asset => const GenAssetBinary('assets/logo');",
-      ),
+      contains("GenAssetBinary get asset => const GenAssetBinary('assets/logo');"),
     );
   });
 
@@ -291,31 +268,17 @@ void main() {
           '  ...Assets.all,\n];\n',
     );
 
-    final pubGet = await Process.run(flutterTool, [
-      'pub',
-      'get',
-      '--offline',
-    ], workingDirectory: app.path);
+    final pubGet = await Process.run(flutterTool, ['pub', 'get', '--offline'], workingDirectory: app.path);
 
     // Act
-    final result = await Process.run(dartTool, [
-      'analyze',
-      '--fatal-infos',
-      p.join(app.path, 'lib'),
-    ]);
+    final result = await Process.run(dartTool, ['analyze', '--fatal-infos', p.join(app.path, 'lib')]);
 
     // Assert
     expect(pubGet.exitCode, 0, reason: '${pubGet.stderr}');
-    expect(
-      result.stdout,
-      contains('No issues found'),
-      reason: '${result.stdout}',
-    );
+    expect(result.stdout, contains('No issues found'), reason: '${result.stdout}');
     expect(
       unwrapped(app.read(_generated)),
-      contains(
-        r"static const GenAssetImage itS5 = GenAssetImage('assets/it\'s \$5.png');",
-      ),
+      contains(r"static const GenAssetImage itS5 = GenAssetImage('assets/it\'s \$5.png');"),
     );
   });
 }

@@ -59,18 +59,10 @@ Future<void> main() async {
   final source = CldrSource();
   try {
     final data = await source.fetch('cldr-core/supplemental/currencyData.json');
-    final names = await source.fetch(
-      'cldr-numbers-full/main/en/currencies.json',
-    );
+    final names = await source.fetch('cldr-numbers-full/main/en/currencies.json');
     final currencies = CurrencyFile(
-      currencyData: jsonObjectOf(
-        jsonObjectOf(data['supplemental'])['currencyData'],
-      ),
-      names: jsonObjectOf(
-        jsonObjectOf(
-          jsonObjectOf(jsonObjectOf(names['main'])['en'])['numbers'],
-        )['currencies'],
-      ),
+      currencyData: jsonObjectOf(jsonObjectOf(data['supplemental'])['currencyData']),
+      names: jsonObjectOf(jsonObjectOf(jsonObjectOf(jsonObjectOf(names['main'])['en'])['numbers'])['currencies']),
       likely: await source.likelySubtags(),
       available: await source.availableLocales(),
     );

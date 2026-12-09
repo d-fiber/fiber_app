@@ -64,11 +64,7 @@ void main() {
         hasLength(1),
         reason: 'the unlabelled count is keyed by its type and location',
       );
-      expect(
-        ProviderDebug.enabled,
-        isFalse,
-        reason: 'tracking is only enabled during the action',
-      );
+      expect(ProviderDebug.enabled, isFalse, reason: 'tracking is only enabled during the action');
     });
 
     testWidgets('fails with the reason of each rebuild', (tester) async {
@@ -78,13 +74,7 @@ void main() {
 
       // Act
       final message = await failureMessageOf(
-        expectRebuilds(
-          tester: tester,
-          action: () => vm.toggle(1),
-          exactly: {'row 1': 1},
-          others: 1,
-          reason: 'toggle',
-        ),
+        expectRebuilds(tester: tester, action: () => vm.toggle(1), exactly: {'row 1': 1}, others: 1, reason: 'toggle'),
       );
 
       // Assert
@@ -97,11 +87,7 @@ void main() {
           contains('row 0 x1: notified (no select), after $cartToggleFrame'),
         ),
       );
-      expect(
-        ProviderDebug.enabled,
-        isTrue,
-        reason: 'tracking stays enabled when it was before the action',
-      );
+      expect(ProviderDebug.enabled, isTrue, reason: 'tracking stays enabled when it was before the action');
     });
 
     testWidgets('reports unknown labels and a total over max', (tester) async {
@@ -110,12 +96,7 @@ void main() {
 
       // Act
       final message = await failureMessageOf(
-        expectRebuilds(
-          tester: tester,
-          action: () => vm.toggle(1),
-          exactly: {'row 9': 1},
-          max: 1,
-        ),
+        expectRebuilds(tester: tester, action: () => vm.toggle(1), exactly: {'row 9': 1}, max: 1),
       );
 
       // Assert
@@ -155,11 +136,7 @@ void main() {
       );
 
       // Act
-      await expectRebuilds(
-        tester: tester,
-        action: () => key.currentState?.toggleOnBuild(1),
-        exactly: {'row 1': 1},
-      );
+      await expectRebuilds(tester: tester, action: () => key.currentState?.toggleOnBuild(1), exactly: {'row 1': 1});
 
       // Assert
       expect(find.text('true'), findsOneWidget);

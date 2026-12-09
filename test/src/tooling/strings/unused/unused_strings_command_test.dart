@@ -44,10 +44,7 @@ const String _code = 'final label = S.common.next;\n';
 void main() {
   test('lists a string the code never reaches, and --fail fails', () async {
     // Arrange
-    final package = packageWith({
-      'assets/strings.csv': _csv,
-      'lib/main.dart': _code,
-    });
+    final package = packageWith({'assets/strings.csv': _csv, 'lib/main.dart': _code});
 
     // Act
     final result = await runScript(
@@ -63,17 +60,10 @@ void main() {
 
   test('without --fail, finding unused strings is not a failure', () async {
     // Arrange
-    final package = packageWith({
-      'assets/strings.csv': _csv,
-      'lib/main.dart': _code,
-    });
+    final package = packageWith({'assets/strings.csv': _csv, 'lib/main.dart': _code});
 
     // Act
-    final result = await runScript(
-      script: 'strings_unused',
-      arguments: ['assets/strings.csv'],
-      package: package,
-    );
+    final result = await runScript(script: 'strings_unused', arguments: ['assets/strings.csv'], package: package);
 
     // Assert
     expect(result.exitCode, 0);
@@ -81,10 +71,7 @@ void main() {
 
   test('refuses --dry-run, an option of clean only', () async {
     // Arrange
-    final package = packageWith({
-      'assets/strings.csv': _csv,
-      'lib/main.dart': _code,
-    });
+    final package = packageWith({'assets/strings.csv': _csv, 'lib/main.dart': _code});
 
     // Act
     final result = await runScript(

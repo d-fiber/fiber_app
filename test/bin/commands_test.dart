@@ -45,38 +45,25 @@ const String _csv =
 const String _code = 'final label = S.common.next;\n';
 
 void main() {
-  test(
-    'assets writes the accessors of the assets package and declares the folder',
-    () async {
-      // Arrange
-      final app = appWith({
-        'assets/images/logo.png': '',
-        'pubspec.yaml': 'name: shop\n',
-      });
+  test('assets writes the accessors of the assets package and declares the folder', () async {
+    // Arrange
+    final app = appWith({'assets/images/logo.png': '', 'pubspec.yaml': 'name: shop\n'});
 
-      // Act
-      final result = await runBin(script: 'assets', arguments: [], app: app);
+    // Act
+    final result = await runBin(script: 'assets', arguments: [], app: app);
 
-      // Assert
-      expect(result.exitCode, 0);
-      expect(
-        result.stdout,
-        contains('Wrote 1 assets to lib/gen/assets.g.dart'),
-      );
-      expect(File(p.join(app, 'lib/gen/assets.g.dart')).existsSync(), isTrue);
-    },
-  );
+    // Assert
+    expect(result.exitCode, 0);
+    expect(result.stdout, contains('Wrote 1 assets to lib/gen/assets.g.dart'));
+    expect(File(p.join(app, 'lib/gen/assets.g.dart')).existsSync(), isTrue);
+  });
 
   test('assets_unused lists the asset the code never names', () async {
     // Arrange
     final app = appWith({'assets/images/logo.png': '', 'lib/main.dart': ''});
 
     // Act
-    final result = await runBin(
-      script: 'assets_unused',
-      arguments: ['--fail'],
-      app: app,
-    );
+    final result = await runBin(script: 'assets_unused', arguments: ['--fail'], app: app);
 
     // Assert
     expect(result.exitCode, 1);
@@ -85,18 +72,10 @@ void main() {
 
   test('assets_clean with --dry-run deletes nothing', () async {
     // Arrange
-    final app = appWith({
-      'assets/images/logo.png': '',
-      'lib/main.dart': '',
-      'pubspec.yaml': 'name: shop\n',
-    });
+    final app = appWith({'assets/images/logo.png': '', 'lib/main.dart': '', 'pubspec.yaml': 'name: shop\n'});
 
     // Act
-    final result = await runBin(
-      script: 'assets_clean',
-      arguments: ['--dry-run'],
-      app: app,
-    );
+    final result = await runBin(script: 'assets_clean', arguments: ['--dry-run'], app: app);
 
     // Assert
     expect(result.stdout, contains('Dry run: nothing deleted.'));
@@ -108,11 +87,7 @@ void main() {
     final app = appWith({'lib/src/common/strings/strings.csv': _csv});
 
     // Act
-    final result = await runBin(
-      script: 'strings',
-      arguments: ['lib/src/common/strings/strings.csv'],
-      app: app,
-    );
+    final result = await runBin(script: 'strings', arguments: ['lib/src/common/strings/strings.csv'], app: app);
 
     // Assert
     expect(result.exitCode, 0);
@@ -124,36 +99,20 @@ void main() {
     final app = appWith({'lib/src/common/strings.csv': _csv});
 
     // Act
-    final result = await runBin(
-      script: 'strings',
-      arguments: ['lib/src/common/strings/strings.csv'],
-      app: app,
-    );
+    final result = await runBin(script: 'strings', arguments: ['lib/src/common/strings/strings.csv'], app: app);
 
     // Assert
     expect(result.exitCode, 66);
-    expect(
-      result.stderr,
-      contains(
-        'git mv lib/src/common/strings.csv lib/src/common/strings/strings.csv',
-      ),
-    );
+    expect(result.stderr, contains('git mv lib/src/common/strings.csv lib/src/common/strings/strings.csv'));
     expect(File(p.join(app, 'lib/gen/strings.g.dart')).existsSync(), isFalse);
   });
 
   test('strings_unused lists the string the code never reaches', () async {
     // Arrange
-    final app = appWith({
-      'lib/src/common/strings/strings.csv': _csv,
-      'lib/main.dart': _code,
-    });
+    final app = appWith({'lib/src/common/strings/strings.csv': _csv, 'lib/main.dart': _code});
 
     // Act
-    final result = await runBin(
-      script: 'strings_unused',
-      arguments: ['lib/src/common/strings/strings.csv'],
-      app: app,
-    );
+    final result = await runBin(script: 'strings_unused', arguments: ['lib/src/common/strings/strings.csv'], app: app);
 
     // Assert
     expect(result.exitCode, 0);
@@ -162,10 +121,7 @@ void main() {
 
   test('strings_clean with --dry-run removes nothing', () async {
     // Arrange
-    final app = appWith({
-      'lib/src/common/strings/strings.csv': _csv,
-      'lib/main.dart': _code,
-    });
+    final app = appWith({'lib/src/common/strings/strings.csv': _csv, 'lib/main.dart': _code});
 
     // Act
     final result = await runBin(
@@ -176,11 +132,7 @@ void main() {
 
     // Assert
     expect(result.stdout, contains('Dry run: nothing removed.'));
-    expect(
-      File(p.join(app, 'lib/src/common/strings/strings.csv'))
-          .readAsStringSync(),
-      _csv,
-    );
+    expect(File(p.join(app, 'lib/src/common/strings/strings.csv')).readAsStringSync(), _csv);
   });
 
   const wrongCommandLines = <String, List<String>>{
@@ -191,18 +143,13 @@ void main() {
     'strings_unused': ['--unknown'],
     'strings_clean': ['--unknown'],
   };
-  for (final MapEntry(key: script, value: arguments)
-      in wrongCommandLines.entries) {
+  for (final MapEntry(key: script, value: arguments) in wrongCommandLines.entries) {
     test('a wrong command line of $script names fiber_app:$script', () async {
       // Arrange
       final app = appWith({'lib/src/common/strings/strings.csv': _csv});
 
       // Act
-      final result = await runBin(
-        script: script,
-        arguments: arguments,
-        app: app,
-      );
+      final result = await runBin(script: script, arguments: arguments, app: app);
 
       // Assert
       expect(result.exitCode, 64);
@@ -216,11 +163,7 @@ void main() {
       final app = appWith({});
 
       // Act
-      final result = await runBin(
-        script: script,
-        arguments: ['--help'],
-        app: app,
-      );
+      final result = await runBin(script: script, arguments: ['--help'], app: app);
 
       // Assert
       expect(result.exitCode, 0);

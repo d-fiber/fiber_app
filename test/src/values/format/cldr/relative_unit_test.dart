@@ -45,19 +45,9 @@ void main() {
     );
 
     // Act
-    final phrases = [
-      for (var offset = -3; offset <= 3; offset++) day.phrase(offset),
-    ];
+    final phrases = [for (var offset = -3; offset <= 3; offset++) day.phrase(offset)];
 
     // Assert
-    expect(phrases, [
-      null,
-      'avant-hier',
-      'hier',
-      "aujourd'hui",
-      'demain',
-      'après-demain',
-      null,
-    ]);
+    expect(phrases, [null, 'avant-hier', 'hier', "aujourd'hui", 'demain', 'après-demain', null]);
   });
 }

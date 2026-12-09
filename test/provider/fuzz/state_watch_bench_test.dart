@@ -86,34 +86,14 @@ final class _BenchCase {
   final void Function(BigState state) change;
 
   /// The case [name], selecting with [select] and changing with [change].
-  const _BenchCase({
-    required this.name,
-    required this.select,
-    required this.change,
-  });
+  const _BenchCase({required this.name, required this.select, required this.change});
 }
 
 final List<_BenchCase> cases = [
-  _BenchCase(
-    name: 'List<int> 10k',
-    select: (s) => s.ints,
-    change: (s) => s.ints[s.ints.length - 1]++,
-  ),
-  _BenchCase(
-    name: 'List<String> 10k',
-    select: (s) => s.strings,
-    change: (s) => s.strings.last += '!',
-  ),
-  _BenchCase(
-    name: 'Set<int> 10k',
-    select: (s) => s.set,
-    change: (s) => s.set.add(s.set.length),
-  ),
-  _BenchCase(
-    name: 'Map<String,int> 10k',
-    select: (s) => s.map,
-    change: (s) => s.map['k0'] = -1,
-  ),
+  _BenchCase(name: 'List<int> 10k', select: (s) => s.ints, change: (s) => s.ints[s.ints.length - 1]++),
+  _BenchCase(name: 'List<String> 10k', select: (s) => s.strings, change: (s) => s.strings.last += '!'),
+  _BenchCase(name: 'Set<int> 10k', select: (s) => s.set, change: (s) => s.set.add(s.set.length)),
+  _BenchCase(name: 'Map<String,int> 10k', select: (s) => s.map, change: (s) => s.map['k0'] = -1),
   _BenchCase(
     name: 'List<Map<String,List<int>>> 1k x 5 x 2',
     select: (s) => s.nested,
@@ -124,34 +104,18 @@ final List<_BenchCase> cases = [
 void main() {
   for (final _BenchCase(:name, :select, :change) in cases) {
     for (final old in [false, true]) {
-      testWidgets('${old ? 'old' : 'new'} watch, $name', skip: !_enabled, (
-        tester,
-      ) async {
+      testWidgets('${old ? 'old' : 'new'} watch, $name', skip: !_enabled, (tester) async {
         // Arrange
         final notifier = BigNotifier();
         await tester.pumpWidget(
           old
-              ? _OldWatch<BigState, Object?>(
-                  notifier: notifier,
-                  select: select,
-                  builder: (_) => const SizedBox(),
-                )
-              : notifier.watch(
-                  select: select,
-                  builder: (_) => const SizedBox(),
-                ),
+              ? _OldWatch<BigState, Object?>(notifier: notifier, select: select, builder: (_) => const SizedBox())
+              : notifier.watch(select: select, builder: (_) => const SizedBox()),
         );
 
         // Act
-        final unchanged = await _unchangedNotifyCost(
-          tester: tester,
-          notifier: notifier,
-        );
-        final changed = await _changedNotifyCost(
-          tester: tester,
-          notifier: notifier,
-          change: change,
-        );
+        final unchanged = await _unchangedNotifyCost(tester: tester, notifier: notifier);
+        final changed = await _changedNotifyCost(tester: tester, notifier: notifier, change: change);
         final pump = await _emptyFrameCost(tester);
         print(
           '${old ? 'OLD' : 'NEW'} | ${name.padRight(40)} | '
@@ -171,10 +135,7 @@ void main() {
 ///
 /// Each notify is made in its own turn: several notifies in one turn would
 /// be handled as one.
-Future<double> _unchangedNotifyCost({
-  required WidgetTester tester,
-  required BigNotifier notifier,
-}) async {
+Future<double> _unchangedNotifyCost({required WidgetTester tester, required BigNotifier notifier}) async {
   for (var i = 0; i < _warmUpRuns; i++) {
     notifier.notify();
     await tester.pump();
@@ -224,11 +185,7 @@ final class _OldWatch<S, V> extends StatefulWidget {
   final V Function(S state) select;
   final Widget Function(V value) builder;
 
-  const _OldWatch({
-    required this.notifier,
-    required this.select,
-    required this.builder,
-  });
+  const _OldWatch({required this.notifier, required this.select, required this.builder});
 
   @override
   State<_OldWatch<S, V>> createState() => _OldWatchState<S, V>();
@@ -255,8 +212,7 @@ final class _OldWatchState<S, V> extends State<_OldWatch<S, V>> {
     if (_equality.equals(_snapshot, widget.select(widget.notifier.state))) {
       return;
     }
-    if (SchedulerBinding.instance.schedulerPhase ==
-        SchedulerPhase.persistentCallbacks) {
+    if (SchedulerBinding.instance.schedulerPhase == SchedulerPhase.persistentCallbacks) {
       _scheduled = true;
       SchedulerBinding.instance.addPostFrameCallback((_) {
         _scheduled = false;
@@ -287,10 +243,7 @@ Object? _deepCopy(Object? value) {
   if (value is List) return [for (final e in value) _deepCopy(e)];
   if (value is Set) return {for (final e in value) _deepCopy(e)};
   if (value is Map) {
-    return {
-      for (final entry in value.entries)
-        _deepCopy(entry.key): _deepCopy(entry.value),
-    };
+    return {for (final entry in value.entries) _deepCopy(entry.key): _deepCopy(entry.value)};
   }
   return value;
 }

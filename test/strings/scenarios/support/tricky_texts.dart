@@ -44,8 +44,7 @@ const Map<String, String> trickyTexts = {
 /// [trickyTexts] as a CSV file of one language, every cell quoted.
 String trickyCsv() {
   final rows = [
-    for (final MapEntry(key: id, value: text) in trickyTexts.entries)
-      'content;$id;"${text.replaceAll('"', '""')}"',
+    for (final MapEntry(key: id, value: text) in trickyTexts.entries) 'content;$id;"${text.replaceAll('"', '""')}"',
   ];
   return 'group;id;en\n${rows.join('\n')}\n';
 }

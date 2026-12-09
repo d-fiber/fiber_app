@@ -36,6 +36,5 @@ final class CounterView extends StatelessWidget {
   const CounterView({super.key, this.count = 0});
 
   @override
-  Widget build(BuildContext context) =>
-      Scaffold(appBar: AppBar(title: Text('Count $count')));
+  Widget build(BuildContext context) => Scaffold(appBar: AppBar(title: Text('Count $count')));
 }

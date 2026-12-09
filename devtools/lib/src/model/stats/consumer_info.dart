@@ -146,15 +146,10 @@ final class ConsumerInfo with Parity {
       skippedNotifies: skipped,
       rebuildReasons: _readReasonCounts(json['rebuildReasons']),
       lastRebuild: switch (json['lastRebuild']) {
-        final Map<Object?, Object?> last => RebuildEvent.fromJson(
-          json: last.cast<String, Object?>(),
-        ),
+        final Map<Object?, Object?> last => RebuildEvent.fromJson(json: last.cast<String, Object?>()),
         _ => null,
       },
-      selectEvaluations: lenientInt(
-        value: json['selectEvaluations'],
-        fallback: skipped + selectChanges,
-      ),
+      selectEvaluations: lenientInt(value: json['selectEvaluations'], fallback: skipped + selectChanges),
       selectChanges: selectChanges,
       sameTextChanges: lenientInt(value: json['sameTextChanges']),
       recordChanges: lenientInt(value: json['recordChanges']),
@@ -164,8 +159,7 @@ final class ConsumerInfo with Parity {
 
   /// The share of the `select` evaluations that avoided a rebuild, from 0 to
   /// 1, or `null` before any evaluation.
-  double? get filterRate =>
-      selectEvaluations == 0 ? null : skippedNotifies / selectEvaluations;
+  double? get filterRate => selectEvaluations == 0 ? null : skippedNotifies / selectEvaluations;
 
   /// The verdict shown in the builders table next to the runtime [hints].
   ///
@@ -176,12 +170,8 @@ final class ConsumerInfo with Parity {
   Efficacy get efficacy {
     if (hints.isNotEmpty) return Efficacy.warning;
     if (!hasSelect) {
-      final notified =
-          rebuildReasons[RebuildReasonName(RebuildReasonKind.noSelect.name)] ??
-          0;
-      return notified >= hotNoSelectBuilds
-          ? Efficacy.noSelectHot
-          : Efficacy.noSelect;
+      final notified = rebuildReasons[RebuildReasonName(RebuildReasonKind.noSelect.name)] ?? 0;
+      return notified >= hotNoSelectBuilds ? Efficacy.noSelectHot : Efficacy.noSelect;
     }
     final rate = filterRate;
     if (rate == null || selectEvaluations < minEvaluationsToJudge) {
@@ -214,6 +204,5 @@ final class ConsumerInfo with Parity {
 /// [json] is not a map.
 Map<RebuildReasonName, int> _readReasonCounts(Object? json) => {
   if (json is Map)
-    for (final entry in json.entries)
-      RebuildReasonName('${entry.key}'): lenientInt(value: entry.value),
+    for (final entry in json.entries) RebuildReasonName('${entry.key}'): lenientInt(value: entry.value),
 };

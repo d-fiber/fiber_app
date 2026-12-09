@@ -36,6 +36,5 @@ final class GreetingView extends StatelessWidget {
   const GreetingView({super.key, required this.name});
 
   @override
-  Widget build(BuildContext context) =>
-      Scaffold(appBar: AppBar(title: Text('Hello $name')));
+  Widget build(BuildContext context) => Scaffold(appBar: AppBar(title: Text('Hello $name')));
 }

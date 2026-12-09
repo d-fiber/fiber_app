@@ -42,21 +42,17 @@ const Key _detailKey = ValueKey<String>('detail');
 
 String _title() => 'Tasks';
 
-Widget _app(StackRouter router) =>
-    FiberWidgetsApp(routerConfig: router, title: _title);
+Widget _app(StackRouter router) => FiberWidgetsApp(routerConfig: router, title: _title);
 
 /// The variant that runs a test on [platform], which sets
 /// `debugDefaultTargetPlatformOverride` and resets it at the end.
-TargetPlatformVariant _on(FiberPlatform platform) =>
-    TargetPlatformVariant.only(platform.target);
+TargetPlatformVariant _on(FiberPlatform platform) => TargetPlatformVariant.only(platform.target);
 
 /// Makes the app behave like [platform] from its next build, within a
 /// test run on a variant of [_on], which resets it.
-void _switchTo(FiberPlatform platform) =>
-    debugDefaultTargetPlatformOverride = platform.target;
+void _switchTo(FiberPlatform platform) => debugDefaultTargetPlatformOverride = platform.target;
 
-StackRouter _router() =>
-    StackRouter(const Focus(autofocus: true, child: SizedBox(key: _homeKey)));
+StackRouter _router() => StackRouter(const Focus(autofocus: true, child: SizedBox(key: _homeKey)));
 
 final class _GreetingDelegate extends LocalizationsDelegate<String> {
   const _GreetingDelegate();
@@ -65,8 +61,7 @@ final class _GreetingDelegate extends LocalizationsDelegate<String> {
   bool isSupported(Locale locale) => true;
 
   @override
-  Future<String> load(Locale locale) =>
-      SynchronousFuture<String>('greeting ${locale.languageCode}');
+  Future<String> load(Locale locale) => SynchronousFuture<String>('greeting ${locale.languageCode}');
 
   @override
   bool shouldReload(_GreetingDelegate old) => false;
@@ -74,9 +69,7 @@ final class _GreetingDelegate extends LocalizationsDelegate<String> {
 
 void main() {
   group('FiberWidgetsApp', () {
-    testWidgets('builds a WidgetsApp of the router, not a Material one', (
-      tester,
-    ) async {
+    testWidgets('builds a WidgetsApp of the router, not a Material one', (tester) async {
       // Arrange
       final router = _router();
 
@@ -105,19 +98,14 @@ void main() {
       expect(tester.widget<Title>(find.byType(Title)).title, 'Tasks');
     });
 
-    testWidgets('asks the title again when the language changes', (
-      tester,
-    ) async {
+    testWidgets('asks the title again when the language changes', (tester) async {
       // Arrange
       final router = _router();
       var language = 'en';
       Widget app(Locale locale) => FiberWidgetsApp(
         routerConfig: router,
         title: () => language == 'fr' ? 'Tâches' : 'Tasks',
-        localization: FiberLocalization(
-          locale: locale,
-          supportedLocales: const <Locale>[Locale('en'), Locale('fr')],
-        ),
+        localization: FiberLocalization(locale: locale, supportedLocales: const <Locale>[Locale('en'), Locale('fr')]),
       );
       await tester.pumpWidget(app(const Locale('en')));
 
@@ -129,9 +117,7 @@ void main() {
       expect(tester.widget<Title>(find.byType(Title)).title, 'Tâches');
     });
 
-    testWidgets('uses the locale and the delegates it is given', (
-      tester,
-    ) async {
+    testWidgets('uses the locale and the delegates it is given', (tester) async {
       // Arrange
       final router = _router();
 
@@ -185,19 +171,12 @@ void main() {
         FiberWidgetsApp(
           routerConfig: router,
           title: _title,
-          builder: (context, child) =>
-              KeyedSubtree(key: wrapperKey, child: child ?? const SizedBox()),
+          builder: (context, child) => KeyedSubtree(key: wrapperKey, child: child ?? const SizedBox()),
         ),
       );
 
       // Assert
-      expect(
-        find.descendant(
-          of: find.byKey(wrapperKey),
-          matching: find.byKey(_homeKey),
-        ),
-        findsOneWidget,
-      );
+      expect(find.descendant(of: find.byKey(wrapperKey), matching: find.byKey(_homeKey)), findsOneWidget);
     });
 
     testWidgets('follows the device it runs on', (tester) async {
@@ -213,9 +192,7 @@ void main() {
     }, variant: TargetPlatformVariant.only(TargetPlatform.windows));
 
     for (final platform in FiberPlatform.values) {
-      testWidgets('scrolls like ${platform.name} when a test sets it', (
-        tester,
-      ) async {
+      testWidgets('scrolls like ${platform.name} when a test sets it', (tester) async {
         // Arrange
         final router = _router();
 
@@ -239,36 +216,24 @@ void main() {
 
       // Act
       await tester.pumpWidget(_app(router));
-      final android = HeroControllerScope.of(
-        tester.element(find.byType(WidgetsApp)),
-      );
+      final android = HeroControllerScope.of(tester.element(find.byType(WidgetsApp)));
       _switchTo(FiberPlatform.ios);
       await tester.pumpWidget(_app(router));
-      final ios = HeroControllerScope.of(
-        tester.element(find.byType(WidgetsApp)),
-      );
+      final ios = HeroControllerScope.of(tester.element(find.byType(WidgetsApp)));
 
       // Assert
-      expect(
-        android.createRectTween?.call(begin, end),
-        isA<MaterialRectArcTween>(),
-      );
+      expect(android.createRectTween?.call(begin, end), isA<MaterialRectArcTween>());
       expect(ios.createRectTween, isNull);
     }, variant: _on(FiberPlatform.android));
 
-    for (final platform in <FiberPlatform>[
-      FiberPlatform.windows,
-      FiberPlatform.linux,
-    ]) {
+    for (final platform in <FiberPlatform>[FiberPlatform.windows, FiberPlatform.linux]) {
       testWidgets(
         'goes back on Alt+Left on ${platform.name}',
         (tester) async {
           // Arrange
           final router = _router();
           await tester.pumpWidget(_app(router));
-          router.push(
-            const Focus(autofocus: true, child: SizedBox(key: _detailKey)),
-          );
+          router.push(const Focus(autofocus: true, child: SizedBox(key: _detailKey)));
           await tester.pumpAndSettle();
 
           // Act
@@ -292,9 +257,7 @@ void main() {
         // Arrange
         final router = _router();
         await tester.pumpWidget(_app(router));
-        router.push(
-          const Focus(autofocus: true, child: SizedBox(key: _detailKey)),
-        );
+        router.push(const Focus(autofocus: true, child: SizedBox(key: _detailKey)));
         await tester.pumpAndSettle();
 
         // Act
@@ -310,9 +273,7 @@ void main() {
       skip: kIsWeb,
     );
 
-    testWidgets('stays on the first page when there is nothing to go back to', (
-      tester,
-    ) async {
+    testWidgets('stays on the first page when there is nothing to go back to', (tester) async {
       // Arrange
       final router = _router();
       await tester.pumpWidget(_app(router));
@@ -328,10 +289,7 @@ void main() {
       expect(find.byKey(_homeKey), findsOneWidget);
     }, variant: _on(FiberPlatform.linux));
 
-    for (final platform in <FiberPlatform>[
-      FiberPlatform.linux,
-      FiberPlatform.windows,
-    ]) {
+    for (final platform in <FiberPlatform>[FiberPlatform.linux, FiberPlatform.windows]) {
       testWidgets(
         'asks to close the app on Ctrl+W on ${platform.name}',
         (tester) async {
@@ -339,11 +297,7 @@ void main() {
           var exits = 0;
           final router = StackRouter(
             Actions(
-              actions: <Type, Action<Intent>>{
-                ExitAppIntent: CallbackAction<ExitAppIntent>(
-                  onInvoke: (_) => exits++,
-                ),
-              },
+              actions: <Type, Action<Intent>>{ExitAppIntent: CallbackAction<ExitAppIntent>(onInvoke: (_) => exits++)},
               child: const Focus(autofocus: true, child: SizedBox()),
             ),
           );
@@ -370,11 +324,7 @@ void main() {
         var exits = 0;
         final router = StackRouter(
           Actions(
-            actions: <Type, Action<Intent>>{
-              ExitAppIntent: CallbackAction<ExitAppIntent>(
-                onInvoke: (_) => exits++,
-              ),
-            },
+            actions: <Type, Action<Intent>>{ExitAppIntent: CallbackAction<ExitAppIntent>(onInvoke: (_) => exits++)},
             child: const Focus(autofocus: true, child: SizedBox()),
           ),
         );
@@ -400,9 +350,7 @@ void main() {
         // Arrange
         final router = _router();
         await tester.pumpWidget(_app(router));
-        router.push(
-          const Focus(autofocus: true, child: SizedBox(key: _detailKey)),
-        );
+        router.push(const Focus(autofocus: true, child: SizedBox(key: _detailKey)));
         await tester.pumpAndSettle();
 
         // Act
@@ -418,9 +366,7 @@ void main() {
       skip: !kIsWeb,
     );
 
-    testWidgets('changes its behavior when the platform changes', (
-      tester,
-    ) async {
+    testWidgets('changes its behavior when the platform changes', (tester) async {
       // Arrange
       final router = _router();
       await tester.pumpWidget(_app(router));
@@ -432,10 +378,7 @@ void main() {
       // Assert
       final context = tester.element(find.byKey(_homeKey));
       expect(FiberPlatformScope.of(context), FiberPlatform.android);
-      expect(
-        ScrollConfiguration.of(context).getPlatform(context),
-        TargetPlatform.android,
-      );
+      expect(ScrollConfiguration.of(context).getPlatform(context), TargetPlatform.android);
     }, variant: _on(FiberPlatform.ios));
   });
 }

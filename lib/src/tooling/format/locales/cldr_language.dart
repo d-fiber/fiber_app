@@ -33,12 +33,7 @@ import 'package:meta/meta.dart';
 /// intl still uses, `in`, `iw` and `tl`, become `id`, `he` and `fil`, and
 /// every other code stays as it is.
 @internal
-String cldrLanguageOf(String intlLanguage) =>
-    _legacyLanguages[intlLanguage] ?? intlLanguage;
+String cldrLanguageOf(String intlLanguage) => _legacyLanguages[intlLanguage] ?? intlLanguage;
 
 /// The legacy language codes intl still uses, and their CLDR names.
-const Map<String, String> _legacyLanguages = {
-  'in': 'id',
-  'iw': 'he',
-  'tl': 'fil',
-};
+const Map<String, String> _legacyLanguages = {'in': 'id', 'iw': 'he', 'tl': 'fil'};

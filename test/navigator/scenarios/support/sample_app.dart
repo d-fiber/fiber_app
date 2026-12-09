@@ -47,10 +47,7 @@ abstract base class LabelScreen extends StatelessWidget {
     body: ListView(
       children: [
         Text(label),
-        TextButton(
-          onPressed: () => AppRouter.of(context).pop(result),
-          child: Text('close $label'),
-        ),
+        TextButton(onPressed: () => AppRouter.of(context).pop(result), child: Text('close $label')),
       ],
     ),
   );
@@ -71,8 +68,7 @@ final class HomeScreen extends LabelScreen {
 /// The screen at `/item/:id`, with an `int` id.
 final class ItemScreen extends LabelScreen {
   /// The item [id].
-  const ItemScreen({required int id, super.key, String? tab})
-    : super(label: 'item $id tab $tab', result: id);
+  const ItemScreen({required int id, super.key, String? tab}) : super(label: 'item $id tab $tab', result: id);
 }
 
 /// The screen at `/text/:value`, with a `String` value and a `q` query.
@@ -94,22 +90,19 @@ enum Shade {
 /// The screen at `/shade/:shade`.
 final class ShadeScreen extends LabelScreen {
   /// The [shade].
-  ShadeScreen({required Shade shade, super.key})
-    : super(label: 'shade ${shade.name}');
+  ShadeScreen({required Shade shade, super.key}) : super(label: 'shade ${shade.name}');
 }
 
 /// The screen at `/date/:date`.
 final class DateScreen extends LabelScreen {
   /// The [date].
-  DateScreen({required DateTime date, super.key})
-    : super(label: 'date ${date.toIso8601String()}');
+  DateScreen({required DateTime date, super.key}) : super(label: 'date ${date.toIso8601String()}');
 }
 
 /// The screen at `/a`, `/b`, `/c`... for the redirects.
 final class LetterScreen extends LabelScreen {
   /// The screen of [letter].
-  const LetterScreen({required String letter, super.key})
-    : super(label: letter);
+  const LetterScreen({required String letter, super.key}) : super(label: letter);
 }
 
 /// The screen at `/fade`, `/instant` and `/grow`, with their transition.
@@ -127,17 +120,12 @@ final class LockedScreen extends LabelScreen {
 /// The screen at `/note`, which shows the `note` of its query.
 final class NoteScreen extends LabelScreen {
   /// The screen of [note].
-  const NoteScreen({required String? note, super.key})
-    : super(label: 'note <$note>');
+  const NoteScreen({required String? note, super.key}) : super(label: 'note <$note>');
 }
 
 /// Grows the screen in, for the custom transition.
-Widget growIn(
-  BuildContext context,
-  Animation<double> animation,
-  Animation<double> secondaryAnimation,
-  Widget child,
-) => ScaleTransition(scale: animation, child: child);
+Widget growIn(BuildContext context, Animation<double> animation, Animation<double> secondaryAnimation, Widget child) =>
+    ScaleTransition(scale: animation, child: child);
 
 /// The routes of the scenarios, written as the builder writes them.
 List<ViewRoute> sampleRoutes() => [
@@ -154,16 +142,12 @@ List<ViewRoute> sampleRoutes() => [
   ViewRoute(
     path: '/text/:value',
     view: TextScreen,
-    build: (state) =>
-        TextScreen(value: state.path('value'), query: state.query('q')),
+    build: (state) => TextScreen(value: state.path('value'), query: state.query('q')),
   ),
   ViewRoute(
     path: '/shade/:shade',
     view: ShadeScreen,
-    build: (state) => switch (parseRouteEnum(
-      values: Shade.values,
-      text: state.path('shade'),
-    )) {
+    build: (state) => switch (parseRouteEnum(values: Shade.values, text: state.path('shade'))) {
       final shade? => ShadeScreen(shade: shade),
       null => null,
     },
@@ -242,10 +226,7 @@ AppRouter sampleRouter({
 }
 
 /// Shows [router] in an app and lets it settle.
-Future<AppRouter> pumpRouter({
-  required WidgetTester tester,
-  required AppRouter router,
-}) async {
+Future<AppRouter> pumpRouter({required WidgetTester tester, required AppRouter router}) async {
   await tester.pumpWidget(MaterialApp.router(routerConfig: router));
   await tester.pumpAndSettle();
   return router;
@@ -253,15 +234,10 @@ Future<AppRouter> pumpRouter({
 
 /// Opens [location] as the platform does for a deep link, and lets the
 /// app settle.
-Future<void> openDeepLink({
-  required WidgetTester tester,
-  required String location,
-}) async {
+Future<void> openDeepLink({required WidgetTester tester, required String location}) async {
   await tester.binding.handlePushRoute(location);
   await tester.pumpAndSettle();
 }
 
 /// The labels of the screens of [router], bottom first.
-List<String> labelsOf(AppRouter router) => [
-  for (final state in router.stack.value) state.location,
-];
+List<String> labelsOf(AppRouter router) => [for (final state in router.stack.value) state.location];

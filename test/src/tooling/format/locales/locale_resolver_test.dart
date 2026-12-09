@@ -33,12 +33,7 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   const resolver = LocaleResolver(
     available: {'en', 'pt', 'pt-PT', 'sr-Latn', 'he'},
-    likely: {
-      'en': 'en-Latn-US',
-      'pt': 'pt-Latn-BR',
-      'sr': 'sr-Cyrl-RS',
-      'he': 'he-Hebr-IL',
-    },
+    likely: {'en': 'en-Latn-US', 'pt': 'pt-Latn-BR', 'sr': 'sr-Cyrl-RS', 'he': 'he-Hebr-IL'},
   );
 
   test('takes the exact folder of a locale', () {

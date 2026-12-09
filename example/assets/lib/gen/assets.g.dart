@@ -61,12 +61,10 @@ final class _Data {
   GenAssetCsvFile get cities => const GenAssetCsvFile('assets/data/cities.csv');
 
   /// assets/data/message.txt
-  GenAssetTextFile get message =>
-      const GenAssetTextFile('assets/data/message.txt');
+  GenAssetTextFile get message => const GenAssetTextFile('assets/data/message.txt');
 
   /// assets/data/products.json
-  GenAssetJsonFile get products =>
-      const GenAssetJsonFile('assets/data/products.json');
+  GenAssetJsonFile get products => const GenAssetJsonFile('assets/data/products.json');
 }
 
 /// The folder assets/fonts.

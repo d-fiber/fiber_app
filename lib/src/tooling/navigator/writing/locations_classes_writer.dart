@@ -90,10 +90,7 @@ final class LocationsClassesWriter {
   }
 
   /// The member of the class of [parent] that gives [subfolder].
-  String _subfolderMember({
-    required NestedViewFolder subfolder,
-    required ViewFolder parent,
-  }) {
+  String _subfolderMember({required NestedViewFolder subfolder, required ViewFolder parent}) {
     final type = _classNameOf(subfolder);
     final name = subfolder.memberName;
     return switch (parent) {
@@ -104,11 +101,7 @@ final class LocationsClassesWriter {
 
   /// Writes the method [name] of the class of [folder] that gives the
   /// location of [view]: static at the root.
-  void _writeLocationMethod({
-    required ViewDeclaration view,
-    required ViewFolder folder,
-    required String name,
-  }) {
+  void _writeLocationMethod({required ViewDeclaration view, required ViewFolder folder, required String name}) {
     final modifier = folder is RootViewFolder ? 'static ' : '';
     buffer
       ..writeln('  /// The location of [${view.className}] (`${view.path}`).')
@@ -120,6 +113,5 @@ final class LocationsClassesWriter {
   }
 
   /// The name of the class of [folder]: `AppLocationsShop`.
-  static String _classNameOf(ViewFolder folder) =>
-      'AppLocations${folder.classSuffix}';
+  static String _classNameOf(ViewFolder folder) => 'AppLocations${folder.classSuffix}';
 }

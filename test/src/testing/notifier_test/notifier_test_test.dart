@@ -62,16 +62,10 @@ void main() {
 
     test('a wrong count lists the notifying methods', () async {
       // Arrange
-      Future<void> twoNotifies() => runNotifierTest<CartVM>(
-        build: CartVM.new,
-        act: (vm) => vm.toggleTwice(0),
-        expectNotifies: 1,
-      );
-      Future<void> noNotify() => runNotifierTest<CartVM>(
-        build: CartVM.new,
-        act: (vm) => vm.rename('cart'),
-        expectNotifies: 1,
-      );
+      Future<void> twoNotifies() =>
+          runNotifierTest<CartVM>(build: CartVM.new, act: (vm) => vm.toggleTwice(0), expectNotifies: 1);
+      Future<void> noNotify() =>
+          runNotifierTest<CartVM>(build: CartVM.new, act: (vm) => vm.rename('cart'), expectNotifies: 1);
 
       // Act
       final tooMany = await failureMessageOf(twoNotifies());
@@ -96,10 +90,7 @@ void main() {
 
       // Act
       await runNotifierTest<CartVM>(build: () => disposed = CartVM());
-      await runNotifierTest<CartVM>(
-        build: () => kept = CartVM(),
-        dispose: false,
-      );
+      await runNotifierTest<CartVM>(build: () => kept = CartVM(), dispose: false);
 
       // Assert
       expect(disposed.disposed, isTrue);

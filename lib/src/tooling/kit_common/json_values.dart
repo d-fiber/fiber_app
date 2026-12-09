@@ -29,9 +29,7 @@
 
 /// [value] when it is a JSON object, else an empty one, so that a path
 /// through the CLDR files that CLDR leaves out reads as nothing.
-Map<String, Object?> jsonObjectOf(Object? value) =>
-    value is Map<String, Object?> ? value : const {};
+Map<String, Object?> jsonObjectOf(Object? value) => value is Map<String, Object?> ? value : const {};
 
 /// [value] when it is a JSON array, else an empty one.
-List<Object?> jsonArrayOf(Object? value) =>
-    value is List<Object?> ? value : const [];
+List<Object?> jsonArrayOf(Object? value) => value is List<Object?> ? value : const [];

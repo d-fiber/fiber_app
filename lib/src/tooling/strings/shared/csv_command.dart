@@ -53,10 +53,8 @@ abstract base class CsvCommand {
 
   /// The line printed after a wrong command line:
   /// `Usage: dart run fiber_app:strings <strings.csv> [--output <file.dart>]`.
-  String get usage => [
-    'Usage: dart run $name <strings.csv>',
-    for (final option in acceptedOptions) option.usage,
-  ].join(' ');
+  String get usage =>
+      ['Usage: dart run $name <strings.csv>', for (final option in acceptedOptions) option.usage].join(' ');
 
   /// Runs the command with [arguments]: the CSV file, then the options.
   ///
@@ -78,10 +76,7 @@ abstract base class CsvCommand {
 
   StringOptions _optionsOf(List<String> arguments) {
     try {
-      return StringOptions.parse(
-        arguments: arguments,
-        accepted: acceptedOptions,
-      );
+      return StringOptions.parse(arguments: arguments, accepted: acceptedOptions);
     } on CommandLineException catch (mistake) {
       throw WrongCommandLine(mistake: mistake, usage: usage);
     }

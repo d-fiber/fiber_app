@@ -34,27 +34,9 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../support/normalize.dart';
 
-const List<int> _values = [
-  0,
-  1,
-  2,
-  3,
-  5,
-  11,
-  21,
-  22,
-  25,
-  101,
-  1001,
-  -1,
-  -2,
-  -5,
-  -101,
-  1000000,
-];
+const List<int> _values = [0, 1, 2, 3, 5, 11, 21, 22, 25, 101, 1001, -1, -2, -5, -101, 1000000];
 
-RelativeTimeHelper _helper(String tag) =>
-    RelativeTimeHelper(FormatLanguage.fixed(tag));
+RelativeTimeHelper _helper(String tag) => RelativeTimeHelper(FormatLanguage.fixed(tag));
 
 void main() {
   for (final locale in cldrLocales.keys) {
@@ -68,12 +50,7 @@ void main() {
         for (final style in FormatStyle.values) {
           for (final numeric in RelativeNumeric.values) {
             for (final value in _values) {
-              final text = helper.format(
-                value: value,
-                unit: unit,
-                style: style,
-                numeric: numeric,
-              );
+              final text = helper.format(value: value, unit: unit, style: style, numeric: numeric);
               if (text.trim().isEmpty || text.contains('{')) {
                 wrong.add('$unit $style $numeric $value: $text');
               }
@@ -89,48 +66,12 @@ void main() {
 
   const plurals = {
     'pl': ['za 1 dzień', 'za 2 dni', 'za 5 dni', 'za 22 dni', '5 dni temu'],
-    'ru': [
-      'через 1 день',
-      'через 2 дня',
-      'через 5 дней',
-      'через 22 дня',
-      '5 дней назад',
-    ],
-    'lt': [
-      'po 1 dienos',
-      'po 2 dienų',
-      'po 5 dienų',
-      'po 22 dienų',
-      'prieš 5 dienas',
-    ],
-    'sl': [
-      'čez 1 dan',
-      'čez 2 dneva',
-      'čez 5 dni',
-      'čez 22 dni',
-      'pred 5 dnevi',
-    ],
-    'ar': [
-      'خلال يوم واحد',
-      'خلال يومين',
-      'خلال 5 أيام',
-      'خلال 22 يومًا',
-      'قبل 5 أيام',
-    ],
-    'cy': [
-      'ymhen diwrnod',
-      'ymhen deuddydd',
-      'ymhen 5 diwrnod',
-      'ymhen 22 diwrnod',
-      '5 diwrnod yn ôl',
-    ],
-    'ga': [
-      'i gceann 1 lá',
-      'i gceann 2 lá',
-      'i gceann 5 lá',
-      'i gceann 22 lá',
-      '5 lá ó shin',
-    ],
+    'ru': ['через 1 день', 'через 2 дня', 'через 5 дней', 'через 22 дня', '5 дней назад'],
+    'lt': ['po 1 dienos', 'po 2 dienų', 'po 5 dienų', 'po 22 dienų', 'prieš 5 dienas'],
+    'sl': ['čez 1 dan', 'čez 2 dneva', 'čez 5 dni', 'čez 22 dni', 'pred 5 dnevi'],
+    'ar': ['خلال يوم واحد', 'خلال يومين', 'خلال 5 أيام', 'خلال 22 يومًا', 'قبل 5 أيام'],
+    'cy': ['ymhen diwrnod', 'ymhen deuddydd', 'ymhen 5 diwrnod', 'ymhen 22 diwrnod', '5 diwrnod yn ôl'],
+    'ga': ['i gceann 1 lá', 'i gceann 2 lá', 'i gceann 5 lá', 'i gceann 22 lá', '5 lá ó shin'],
   };
 
   for (final MapEntry(key: locale, value: expected) in plurals.entries) {
@@ -140,8 +81,7 @@ void main() {
 
       // Act
       final texts = [
-        for (final value in [1, 2, 5, 22, -5])
-          normalize(helper.format(value: value, unit: .day)),
+        for (final value in [1, 2, 5, 22, -5]) normalize(helper.format(value: value, unit: .day)),
       ];
 
       // Assert

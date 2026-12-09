@@ -118,30 +118,24 @@ void main() {
     setUp(capturePrintsAndEnableTheWarning);
     tearDown(restorePrintsAndTheWarning);
 
-    test(
-      'a forgotten subscription is reported with its location, once',
-      () async {
-        // Arrange
-        final controller = StreamController<String>.broadcast(sync: true);
-        final provider = ProviderLeaky(controller.stream)..dispose();
+    test('a forgotten subscription is reported with its location, once', () async {
+      // Arrange
+      final controller = StreamController<String>.broadcast(sync: true);
+      final provider = ProviderLeaky(controller.stream)..dispose();
 
-        // Act
-        controller
-          ..add('running')
-          ..add('stopped');
+      // Act
+      controller
+        ..add('running')
+        ..add('stopped');
 
-        // Assert
-        expect(printed, hasLength(1), reason: 'the same line is reported once');
-        expect(
-          printed.single,
-          contains('ProviderLeaky.notifyListeners() was called after dispose'),
-        );
-        expect(printed.single, contains('notify_after_dispose_test.dart:47'));
-        expect(printed.single, contains('.store(this)'));
-        expect(provider.state.status, 'stopped', reason: 'the leak is real');
-        await controller.close();
-      },
-    );
+      // Assert
+      expect(printed, hasLength(1), reason: 'the same line is reported once');
+      expect(printed.single, contains('ProviderLeaky.notifyListeners() was called after dispose'));
+      expect(printed.single, contains('notify_after_dispose_test.dart:47'));
+      expect(printed.single, contains('.store(this)'));
+      expect(provider.state.status, 'stopped', reason: 'the leak is real');
+      await controller.close();
+    });
 
     test('a stored subscription is cancelled: nothing reported', () async {
       // Arrange
@@ -171,29 +165,26 @@ void main() {
       await controller.close();
     });
 
-    test(
-      'an async method completing after dispose: both causes are listed',
-      () async {
-        // Arrange
-        final completer = Completer<String>();
-        final provider = ProviderLoading();
-        final loading = provider.load(completer.future);
-        provider.dispose();
+    test('an async method completing after dispose: both causes are listed', () async {
+      // Arrange
+      final completer = Completer<String>();
+      final provider = ProviderLoading();
+      final loading = provider.load(completer.future);
+      provider.dispose();
 
-        // Act
-        completer.complete('done');
-        await loading;
+      // Act
+      completer.complete('done');
+      await loading;
 
-        // Assert
-        expect(printed, hasLength(1));
-        final message = printed.single;
-        expect(message, contains('ProviderLoading.load'));
-        expect(message, contains('an async method completed after dispose'));
-        expect(message, contains('if (disposed) return;'));
-        expect(message, contains('.store(this)'));
-        expect(message, isNot(contains('most likely')));
-      },
-    );
+      // Assert
+      expect(printed, hasLength(1));
+      final message = printed.single;
+      expect(message, contains('ProviderLoading.load'));
+      expect(message, contains('an async method completed after dispose'));
+      expect(message, contains('if (disposed) return;'));
+      expect(message, contains('.store(this)'));
+      expect(message, isNot(contains('most likely')));
+    });
   });
 
   group('debugAddNotifyAfterDisposeListener', () {
@@ -204,8 +195,7 @@ void main() {
       // Arrange
       final calls = <_NotifyAfterDispose>[];
       final remove = debugAddNotifyAfterDisposeListener(
-        (notifier, site) =>
-            calls.add(_NotifyAfterDispose(notifier: notifier, site: site)),
+        (notifier, site) => calls.add(_NotifyAfterDispose(notifier: notifier, site: site)),
       );
       addTearDown(remove);
       final controller = StreamController<int>.broadcast(sync: true);
@@ -222,11 +212,7 @@ void main() {
       expect(calls.every((c) => identical(c.notifier, vm)), isTrue);
       expect(calls.first.site, contains('notify_after_dispose_test.dart:80'));
       expect(calls.map((c) => c.site).toSet(), hasLength(1));
-      expect(
-        printed,
-        hasLength(1),
-        reason: 'the printed warning stays de-duplicated per site',
-      );
+      expect(printed, hasLength(1), reason: 'the printed warning stays de-duplicated per site');
 
       // Act
       _LeakyVM(controller.stream).dispose();
@@ -240,11 +226,7 @@ void main() {
             'a second notifier on the same line: the listener fires for '
             'both leaky notifiers',
       );
-      expect(
-        printed,
-        hasLength(1),
-        reason: 'the warning is not printed again for the same line',
-      );
+      expect(printed, hasLength(1), reason: 'the warning is not printed again for the same line');
       await controller.close();
     });
 
@@ -252,9 +234,7 @@ void main() {
       // Arrange
       ProviderNotifier.debugWarnNotifyAfterDispose = false;
       var count = 0;
-      final remove = debugAddNotifyAfterDisposeListener(
-        (notifier, site) => count++,
-      );
+      final remove = debugAddNotifyAfterDisposeListener((notifier, site) => count++);
       addTearDown(remove);
       final controller = StreamController<int>.broadcast(sync: true);
       _LeakyVM(controller.stream).dispose();

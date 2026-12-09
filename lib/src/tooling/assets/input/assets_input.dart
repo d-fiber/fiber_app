@@ -53,12 +53,7 @@ final class AssetsInput {
   final String runtimeImport;
 
   /// Creates the input of a command from what it has read.
-  const AssetsInput({
-    required this.project,
-    required this.options,
-    required this.assets,
-    required this.runtimeImport,
-  });
+  const AssetsInput({required this.project, required this.options, required this.assets, required this.runtimeImport});
 }
 
 /// Reads the options of [arguments], then the assets folder of the app at
@@ -75,11 +70,7 @@ final class AssetsInput {
 /// a Dart file of the app or, for a command that writes, a file assets did
 /// not write, a missing or invalid pubspec, or assets that cannot be
 /// named.
-AssetsInput readAssetsInput({
-  required List<String> arguments,
-  required String project,
-  required CommandAccess access,
-}) {
+AssetsInput readAssetsInput({required List<String> arguments, required String project, required CommandAccess access}) {
   final options = AssetOptions.parse(arguments);
   _checkRoot(options.root);
   _checkOutputPlace(output: options.output, root: options.root);
@@ -107,9 +98,7 @@ void _checkRoot(String root) {
 /// Throws an [InvalidOutput] when [output] is not a Dart file of the app
 /// outside the assets folder [root].
 void _checkOutputPlace({required String output, required String root}) {
-  if (!output.endsWith('.dart') ||
-      _isOutside(output) ||
-      p.posix.isWithin(root, output)) {
+  if (!output.endsWith('.dart') || _isOutside(output) || p.posix.isWithin(root, output)) {
     throw InvalidOutput(output);
   }
 }
@@ -124,10 +113,7 @@ void _checkPubspec({required String project, required CommandAccess access}) {
   if (pubspec.existsSync()) {
     checkPubspec(yaml: pubspec.readAsStringSync(), project: project);
   } else if (access == CommandAccess.writes) {
-    throw PubspecNotFound(
-      project: p.normalize(p.absolute(project)),
-      parent: _parentWithPubspec(project),
-    );
+    throw PubspecNotFound(project: p.normalize(p.absolute(project)), parent: _parentWithPubspec(project));
   }
 }
 
@@ -144,10 +130,7 @@ void _checkOutputAuthor({required String project, required String output}) {
 
 /// Whether [path] is absolute or goes out of the app (`../shared`).
 bool _isOutside(String path) =>
-    p.posix.isAbsolute(path) ||
-    p.isAbsolute(path) ||
-    path == '..' ||
-    path.startsWith('../');
+    p.posix.isAbsolute(path) || p.isAbsolute(path) || path == '..' || path.startsWith('../');
 
 /// The nearest parent folder of [project] that holds a `pubspec.yaml`, or
 /// `null` when there is none.

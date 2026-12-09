@@ -47,18 +47,9 @@ void checkExtensionType({
   final name = extensionType.name ?? '';
   final representation = extensionType.representation;
   if (representation.type.nullabilitySuffix == NullabilitySuffix.question) {
-    throw NullableRepresentationRefusal(
-      parameter: parameter,
-      view: view,
-      extensionType: name,
-    );
+    throw NullableRepresentationRefusal(parameter: parameter, view: view, extensionType: name);
   }
-  if (extensionType.primaryConstructor.name != 'new' ||
-      !representation.isPublic) {
-    throw HiddenRepresentationRefusal(
-      parameter: parameter,
-      view: view,
-      extensionType: name,
-    );
+  if (extensionType.primaryConstructor.name != 'new' || !representation.isPublic) {
+    throw HiddenRepresentationRefusal(parameter: parameter, view: view, extensionType: name);
   }
 }

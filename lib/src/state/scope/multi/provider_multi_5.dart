@@ -77,14 +77,7 @@ final class ProviderMulti5<
   final P5 Function() create5;
 
   /// Builds the screen once. Never rebuilt by `notifyListeners()`.
-  final Widget Function(
-    BuildContext context,
-    P1 provider1,
-    P2 provider2,
-    P3 provider3,
-    P4 provider4,
-    P5 provider5,
-  )
+  final Widget Function(BuildContext context, P1 provider1, P2 provider2, P3 provider3, P4 provider4, P5 provider5)
   builder;
 
   /// The notifiers created by the `create` functions, given to [builder].

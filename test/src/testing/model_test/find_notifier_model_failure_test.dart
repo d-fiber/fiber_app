@@ -68,21 +68,19 @@ void main() {
 
     test('is deterministic for a given seed', () async {
       // Arrange
-      Future<ModelTestResult> findBug() =>
-          findNotifierModelFailure<PricedCartVM>(
-            build: () => PricedCartVM(true),
-            actions: pricedCartActions(),
-            invariants: pricedCartInvariants,
-            runs: 200,
-            seed: 3,
-          );
-      Future<ModelTestResult> runCorrectCart() =>
-          findNotifierModelFailure<PricedCartVM>(
-            build: PricedCartVM.new,
-            actions: pricedCartActions(),
-            runs: 10,
-            seed: 3,
-          );
+      Future<ModelTestResult> findBug() => findNotifierModelFailure<PricedCartVM>(
+        build: () => PricedCartVM(true),
+        actions: pricedCartActions(),
+        invariants: pricedCartInvariants,
+        runs: 200,
+        seed: 3,
+      );
+      Future<ModelTestResult> runCorrectCart() => findNotifierModelFailure<PricedCartVM>(
+        build: PricedCartVM.new,
+        actions: pricedCartActions(),
+        runs: 10,
+        seed: 3,
+      );
 
       // Act
       final a = _failureOf(await findBug());
@@ -118,10 +116,7 @@ void main() {
         build: PricedCartVM.new,
         actions: [
           ...pricedCartActions(),
-          NotifierAction(
-            name: 'toggle 3rd',
-            run: (notifier, random) => notifier.toggle(2),
-          ),
+          NotifierAction(name: 'toggle 3rd', run: (notifier, random) => notifier.toggle(2)),
         ],
         seed: 2,
       );
@@ -130,9 +125,7 @@ void main() {
       final failure = _failureOf(result);
       expect(failure.reason, matches(RegExp(r'step \d+ \(toggle 3rd\) threw')));
       expect(failure.details, contains('RangeError'));
-      expect(failure.sequence, [
-        'toggle 3rd',
-      ], reason: 'toggle(2) on an empty cart is enough');
+      expect(failure.sequence, ['toggle 3rd'], reason: 'toggle(2) on an empty cart is enough');
     });
 
     test('async actions with fakeAsync: a notify after dispose is replayed '
@@ -140,12 +133,7 @@ void main() {
       // Act
       final result = await findNotifierModelFailure<_LateVM>(
         build: _LateVM.new,
-        actions: [
-          NotifierAction(
-            name: 'load',
-            run: (notifier, random) => unawaited(notifier.load()),
-          ),
-        ],
+        actions: [NotifierAction(name: 'load', run: (notifier, random) => unawaited(notifier.load()))],
         fakeAsync: true,
         runs: 5,
         seed: 1,
@@ -170,33 +158,19 @@ void main() {
     test('a notify after dispose is shrunk among other actions, and found '
         'again by another search', () async {
       // Arrange
-      Future<ModelTestResult> findAmongNoops() =>
-          findNotifierModelFailure<_LateVM>(
-            build: _LateVM.new,
-            actions: [
-              NotifierAction(
-                name: 'noop',
-                run: (notifier, random) {},
-                weight: 5,
-              ),
-              NotifierAction(
-                name: 'load',
-                run: (notifier, random) => unawaited(notifier.load()),
-                when: (vm) => true,
-              ),
-            ],
-            fakeAsync: true,
-            maxSteps: 20,
-            seed: 3,
-          );
-      Future<ModelTestResult> findAlone() => findNotifierModelFailure<_LateVM>(
+      Future<ModelTestResult> findAmongNoops() => findNotifierModelFailure<_LateVM>(
         build: _LateVM.new,
         actions: [
-          NotifierAction(
-            name: 'load',
-            run: (notifier, random) => unawaited(notifier.load()),
-          ),
+          NotifierAction(name: 'noop', run: (notifier, random) {}, weight: 5),
+          NotifierAction(name: 'load', run: (notifier, random) => unawaited(notifier.load()), when: (vm) => true),
         ],
+        fakeAsync: true,
+        maxSteps: 20,
+        seed: 3,
+      );
+      Future<ModelTestResult> findAlone() => findNotifierModelFailure<_LateVM>(
+        build: _LateVM.new,
+        actions: [NotifierAction(name: 'load', run: (notifier, random) => unawaited(notifier.load()))],
         fakeAsync: true,
         runs: 1,
         seed: 1,
@@ -219,14 +193,8 @@ void main() {
         final result = await findNotifierModelFailure<_ParentVM>(
           build: () => _ParentVM(true),
           actions: [
-            NotifierAction(
-              name: 'inc',
-              run: (notifier, random) => notifier.inc(),
-            ),
-            NotifierAction(
-              name: 'open',
-              run: (notifier, random) => notifier.open(),
-            ),
+            NotifierAction(name: 'inc', run: (notifier, random) => notifier.inc()),
+            NotifierAction(name: 'open', run: (notifier, random) => notifier.open()),
           ],
           checkLeaks: true,
           seed: 1,
@@ -262,14 +230,8 @@ void main() {
         final result = await findNotifierModelFailure<_ParentVM>(
           build: _ParentVM.new,
           actions: [
-            NotifierAction(
-              name: 'inc',
-              run: (notifier, random) => notifier.inc(),
-            ),
-            NotifierAction(
-              name: 'open',
-              run: (notifier, random) => notifier.open(),
-            ),
+            NotifierAction(name: 'inc', run: (notifier, random) => notifier.inc()),
+            NotifierAction(name: 'open', run: (notifier, random) => notifier.open()),
           ],
           checkLeaks: true,
           runs: 20,
@@ -284,12 +246,7 @@ void main() {
         // Act
         final result = await findNotifierModelFailure<_ParentVM>(
           build: () => _ParentVM(true),
-          actions: [
-            NotifierAction(
-              name: 'open',
-              run: (notifier, random) => notifier.open(),
-            ),
-          ],
+          actions: [NotifierAction(name: 'open', run: (notifier, random) => notifier.open())],
           runs: 5,
           seed: 1,
         );
@@ -304,14 +261,8 @@ void main() {
       final result = await findNotifierModelFailure<_SaveVM>(
         build: _SaveVM.new,
         actions: [
-          NotifierAction(
-            name: 'inc',
-            run: (notifier, random) => notifier.inc(),
-          ),
-          NotifierAction(
-            name: 'save',
-            run: (notifier, random) => notifier.save(),
-          ),
+          NotifierAction(name: 'inc', run: (notifier, random) => notifier.inc()),
+          NotifierAction(name: 'save', run: (notifier, random) => notifier.save()),
         ],
         seed: 4,
       );
@@ -328,10 +279,7 @@ void main() {
       final result = await findNotifierModelFailure<_PollingVM>(
         build: _PollingVM.new,
         actions: [
-          NotifierAction(
-            name: 'poll',
-            run: (notifier, random) => notifier.startPolling(),
-          ),
+          NotifierAction(name: 'poll', run: (notifier, random) => notifier.startPolling()),
           NotifierAction(name: 'noop', run: (notifier, random) {}),
         ],
         fakeAsync: true,
@@ -340,10 +288,7 @@ void main() {
 
       // Assert
       final failure = _failureOf(result);
-      expect(
-        failure.reason,
-        startsWith('1 timer(s) still active after dispose'),
-      );
+      expect(failure.reason, startsWith('1 timer(s) still active after dispose'));
       expect(failure.sequence, ['poll']);
     });
 
@@ -354,9 +299,7 @@ void main() {
       // Act
       final result = await findNotifierModelFailure<PricedCartVM>(
         build: PricedCartVM.new,
-        actions: [
-          NotifierAction(name: 'hang', run: (notifier, random) => never.future),
-        ],
+        actions: [NotifierAction(name: 'hang', run: (notifier, random) => never.future)],
         fakeAsync: true,
         runs: 1,
         seed: 1,
@@ -373,12 +316,7 @@ void main() {
       // Act
       final result = await findNotifierModelFailure<DebouncedSearchVM>(
         build: DebouncedSearchVM.new,
-        actions: [
-          NotifierAction(
-            name: 'type',
-            run: (notifier, random) => notifier.type('x'),
-          ),
-        ],
+        actions: [NotifierAction(name: 'type', run: (notifier, random) => notifier.type('x'))],
         invariants: [(vm) => expect(vm.applied, '')],
         fakeAsync: true,
         maxElapse: const Duration(seconds: 1),
@@ -391,45 +329,25 @@ void main() {
       expect(failure.reason, contains('ms later'));
     });
 
-    test(
-      'uselessNotifySnapshot catches a notify that changed nothing',
-      () async {
-        // Act
-        final result = await findNotifierModelFailure<PricedCartVM>(
-          build: PricedCartVM.new,
-          actions: [
-            NotifierAction(
-              name: 'add',
-              run: (notifier, random) => notifier.add(CartItem(1)),
-            ),
-            NotifierAction(
-              name: 'rename',
-              run: (notifier, random) =>
-                  notifier.rename(random.pick(['cart', 'x'])),
-            ),
-          ],
-          uselessNotifySnapshot: (vm) => [
-            vm.state.title,
-            for (final item in vm.state.items) item.price,
-          ],
-          seed: 1,
-        );
+    test('uselessNotifySnapshot catches a notify that changed nothing', () async {
+      // Act
+      final result = await findNotifierModelFailure<PricedCartVM>(
+        build: PricedCartVM.new,
+        actions: [
+          NotifierAction(name: 'add', run: (notifier, random) => notifier.add(CartItem(1))),
+          NotifierAction(name: 'rename', run: (notifier, random) => notifier.rename(random.pick(['cart', 'x']))),
+        ],
+        uselessNotifySnapshot: (vm) => [vm.state.title, for (final item in vm.state.items) item.price],
+        seed: 1,
+      );
 
-        // Assert
-        final failure = _failureOf(result);
-        expect(
-          failure.reason,
-          startsWith('useless notifyListeners() after step'),
-        );
-        expect(failure.details, contains('rename'));
-        expect(
-          failure.sequence,
-          everyElement('rename'),
-          reason: "rename('cart') alone, or rename('x') twice",
-        );
-        expect(failure.sequence.length, lessThanOrEqualTo(2));
-      },
-    );
+      // Assert
+      final failure = _failureOf(result);
+      expect(failure.reason, startsWith('useless notifyListeners() after step'));
+      expect(failure.details, contains('rename'));
+      expect(failure.sequence, everyElement('rename'), reason: "rename('cart') alone, or rename('x') twice");
+      expect(failure.sequence.length, lessThanOrEqualTo(2));
+    });
   });
 }
 
@@ -515,11 +433,7 @@ final class _SaveVM extends ProviderNotifier<List<int>> {
   Future<void> save() async {
     await Future<void>.delayed(Duration.zero);
     if (count >= 2) {
-      FlutterError.reportError(
-        FlutterErrorDetails(
-          exception: StateError('save failed with count $count'),
-        ),
-      );
+      FlutterError.reportError(FlutterErrorDetails(exception: StateError('save failed with count $count')));
     }
   }
 }

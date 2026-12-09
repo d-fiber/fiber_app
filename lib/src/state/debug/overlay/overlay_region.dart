@@ -52,13 +52,8 @@ final class LegendRegion extends OverlayRegion {
 
   @override
   String describe({required List<OverlayBadge> badges, required Duration now}) {
-    final visible = [
-      for (final badge in badges)
-        overlayEntryOf(target: badge.target, now: now),
-    ];
-    final details = visible.isEmpty
-        ? ''
-        : ':\n  ${visible.map((entry) => entry.describe()).join('\n  ')}';
+    final visible = [for (final badge in badges) overlayEntryOf(target: badge.target, now: now)];
+    final details = visible.isEmpty ? '' : ':\n  ${visible.map((entry) => entry.describe()).join('\n  ')}';
     return 'rebuild overlay, ${visible.length} visible badge(s)$details';
   }
 }
@@ -73,14 +68,11 @@ final class BadgeRegion extends OverlayRegion {
   const BadgeRegion(this.target);
 
   @override
-  String describe({
-    required List<OverlayBadge> badges,
-    required Duration now,
-  }) => overlayEntryOf(target: target, now: now).describe();
+  String describe({required List<OverlayBadge> badges, required Duration now}) =>
+      overlayEntryOf(target: target, now: now).describe();
 
   @override
-  bool operator ==(Object other) =>
-      other is BadgeRegion && identical(other.target, target);
+  bool operator ==(Object other) => other is BadgeRegion && identical(other.target, target);
 
   @override
   int get hashCode => identityHashCode(target);

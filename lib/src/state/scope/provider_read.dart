@@ -70,6 +70,5 @@ extension ProviderReadExtension on BuildContext {
 bool _debugIsBuilding(BuildContext context) {
   if (context is! Element) return false;
   if (context.debugDoingBuild) return true;
-  return context.widget is ConstrainedLayoutBuilder &&
-      (context.owner?.debugBuilding ?? false);
+  return context.widget is ConstrainedLayoutBuilder && (context.owner?.debugBuilding ?? false);
 }

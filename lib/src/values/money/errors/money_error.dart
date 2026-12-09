@@ -87,8 +87,7 @@ final class MoneyDivisionByZeroError extends MoneyError {
   MoneyDivisionByZeroError({required this.minorUnits, required this.currency});
 
   @override
-  String get message =>
-      'Cannot divide ${moneyText(minorUnits: minorUnits, currency: currency)} by zero.';
+  String get message => 'Cannot divide ${moneyText(minorUnits: minorUnits, currency: currency)} by zero.';
 }
 
 /// A text or a number does not hold a finite decimal amount.
@@ -104,8 +103,7 @@ final class InvalidAmountError extends MoneyError {
   InvalidAmountError(this.text);
 
   @override
-  String get message =>
-      "'$text' is not a decimal amount such as '19.99' or '-0.5'.";
+  String get message => "'$text' is not a decimal amount such as '19.99' or '-0.5'.";
 }
 
 /// A result has more minor units than a 64-bit integer can count, about
@@ -121,8 +119,7 @@ final class MoneyOverflowError extends MoneyError {
   MoneyOverflowError({required this.minorUnits, required this.currency});
 
   @override
-  String get message =>
-      '$minorUnits minor units of ${currency.code} do not fit in an integer.';
+  String get message => '$minorUnits minor units of ${currency.code} do not fit in an integer.';
 }
 
 /// The ratios given to `Money.allocate` share nothing: the list is empty,

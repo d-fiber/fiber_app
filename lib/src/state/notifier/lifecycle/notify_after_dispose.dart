@@ -32,10 +32,7 @@ import 'package:flutter/foundation.dart';
 
 /// Called on every `notifyListeners()` received by a disposed
 /// [ProviderNotifier], with the calling line.
-typedef DebugNotifyAfterDisposeListener = void Function(
-  ProviderNotifier<Object?> notifier,
-  String site,
-);
+typedef DebugNotifyAfterDisposeListener = void Function(ProviderNotifier<Object?> notifier, String site);
 
 /// Calls [listener] on every `notifyListeners()` received by a disposed
 /// [ProviderNotifier].
@@ -44,18 +41,14 @@ typedef DebugNotifyAfterDisposeListener = void Function(
 /// [ProviderNotifier.debugWarnNotifyAfterDispose] is `false`. Returns the
 /// function that removes it. Does nothing outside debug mode. Used by
 /// `package:fiber_app/testing.dart`.
-VoidCallback debugAddNotifyAfterDisposeListener(
-  DebugNotifyAfterDisposeListener listener,
-) {
+VoidCallback debugAddNotifyAfterDisposeListener(DebugNotifyAfterDisposeListener listener) {
   if (!kDebugMode) return _doNothing;
   debugNotifyAfterDisposeListeners.add(listener);
   return () => debugRemoveNotifyAfterDisposeListener(listener);
 }
 
 /// Removes a listener added by [debugAddNotifyAfterDisposeListener].
-void debugRemoveNotifyAfterDisposeListener(
-  DebugNotifyAfterDisposeListener listener,
-) {
+void debugRemoveNotifyAfterDisposeListener(DebugNotifyAfterDisposeListener listener) {
   if (!kDebugMode) return;
   debugNotifyAfterDisposeListeners.remove(listener);
 }

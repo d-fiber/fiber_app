@@ -72,10 +72,7 @@ void main() {
     // Act
     final sums = [
       for (final total in totals)
-        allocation
-            ?.share(BigInt.from(total))
-            .fold(BigInt.zero, (sum, share) => sum + share)
-            .toInt(),
+        allocation?.share(BigInt.from(total)).fold(BigInt.zero, (sum, share) => sum + share).toInt(),
     ];
 
     // Assert
@@ -102,9 +99,7 @@ void main() {
     ];
 
     // Act
-    final allocations = [
-      for (final ratios in refused) Allocation.tryOf(ratios),
-    ];
+    final allocations = [for (final ratios in refused) Allocation.tryOf(ratios)];
 
     // Assert
     expect(allocations, everyElement(isNull));

@@ -51,10 +51,7 @@ void main() {
     expect(result.exitCode, 0);
     expect(result.stdout, contains('Wrote 1 assets to lib/gen/assets.g.dart'));
     expect(result.stdout, contains('Added to pubspec.yaml:'));
-    expect(
-      File(p.join(app, 'lib/gen/assets.g.dart')).readAsStringSync(),
-      contains('logo'),
-    );
+    expect(File(p.join(app, 'lib/gen/assets.g.dart')).readAsStringSync(), contains('logo'));
   });
 
   test('a wrong option prints the usage line of assets', () async {
@@ -62,36 +59,25 @@ void main() {
     final app = appWith(['assets/images/logo.png']);
 
     // Act
-    final result = await _runBin(
-      script: 'assets',
-      arguments: ['--unknown'],
-      app: app,
-    );
+    final result = await _runBin(script: 'assets', arguments: ['--unknown'], app: app);
 
     // Assert
     expect(result.exitCode, 64);
     expect(result.stderr, contains('Usage: dart run fiber_app:assets'));
   });
 
-  test(
-    'unused lists an asset the code never names, and --fail fails',
-    () async {
-      // Arrange
-      final app = appWith(['assets/images/logo.png', 'lib/main.dart']);
+  test('unused lists an asset the code never names, and --fail fails', () async {
+    // Arrange
+    final app = appWith(['assets/images/logo.png', 'lib/main.dart']);
 
-      // Act
-      final result = await _runBin(
-        script: 'assets_unused',
-        arguments: ['--fail'],
-        app: app,
-      );
+    // Act
+    final result = await _runBin(script: 'assets_unused', arguments: ['--fail'], app: app);
 
-      // Assert
-      expect(result.exitCode, 1);
-      expect(result.stdout, contains('1 unused assets:'));
-      expect(result.stdout, contains('assets/images/logo.png'));
-    },
-  );
+    // Assert
+    expect(result.exitCode, 1);
+    expect(result.stdout, contains('1 unused assets:'));
+    expect(result.stdout, contains('assets/images/logo.png'));
+  });
 
   test('clean with --dry-run deletes nothing', () async {
     // Arrange
@@ -99,11 +85,7 @@ void main() {
     File(p.join(app, 'pubspec.yaml')).writeAsStringSync('name: shop\n');
 
     // Act
-    final result = await _runBin(
-      script: 'assets_clean',
-      arguments: ['--dry-run', '--yes'],
-      app: app,
-    );
+    final result = await _runBin(script: 'assets_clean', arguments: ['--dry-run', '--yes'], app: app);
 
     // Assert
     expect(result.exitCode, 0);
@@ -117,11 +99,7 @@ void main() {
     File(p.join(app, 'pubspec.yaml')).writeAsStringSync('name: shop\n');
 
     // Act
-    final result = await _runBin(
-      script: 'assets_clean',
-      arguments: ['--yes'],
-      app: app,
-    );
+    final result = await _runBin(script: 'assets_clean', arguments: ['--yes'], app: app);
 
     // Assert
     expect(result.exitCode, 0);
@@ -131,11 +109,7 @@ void main() {
 
   test('generate stops on a folder named like a group of files', () async {
     // Arrange
-    final app = appWith([
-      'assets/images/logo/mark.png',
-      'assets/images/logo.png',
-      'assets/images/logo.svg',
-    ]);
+    final app = appWith(['assets/images/logo/mark.png', 'assets/images/logo.png', 'assets/images/logo.svg']);
     File(p.join(app, 'pubspec.yaml')).writeAsStringSync('name: shop\n');
 
     // Act
@@ -149,47 +123,30 @@ void main() {
 
   test('clean turns a group left with one file into a plain getter', () async {
     // Arrange
-    final app = appWith([
-      'assets/images/logo.png',
-      'assets/images/logo.svg',
-      'lib/main.dart',
-    ]);
+    final app = appWith(['assets/images/logo.png', 'assets/images/logo.svg', 'lib/main.dart']);
     File(p.join(app, 'pubspec.yaml')).writeAsStringSync('name: shop\n');
-    File(p.join(app, 'lib/main.dart'))
-        .writeAsStringSync('final logo = Assets.images.logo.png;\n');
+    File(p.join(app, 'lib/main.dart')).writeAsStringSync('final logo = Assets.images.logo.png;\n');
 
     // Act
-    final result = await _runBin(
-      script: 'assets_clean',
-      arguments: ['--yes'],
-      app: app,
-    );
+    final result = await _runBin(script: 'assets_clean', arguments: ['--yes'], app: app);
 
     // Assert
     expect(result.exitCode, 0);
     expect(result.stdout, contains('Assets.images.logo.png becomes'));
     expect(File(p.join(app, 'assets/images/logo.svg')).existsSync(), isFalse);
-    expect(
-      File(p.join(app, 'lib/main.dart')).readAsStringSync(),
-      'final logo = Assets.images.logo;\n',
-    );
+    expect(File(p.join(app, 'lib/main.dart')).readAsStringSync(), 'final logo = Assets.images.logo;\n');
     expect(
       File(p.join(app, 'lib/gen/assets.g.dart')).readAsStringSync(),
-      contains(
-        "GenAssetImage get logo => const GenAssetImage('assets/images/logo.png');",
-      ),
+      contains("GenAssetImage get logo => const GenAssetImage('assets/images/logo.png');"),
     );
   });
 }
 
 /// Runs the script [script] of `bin/` with [arguments] in the folder [app],
 /// as `dart run fiber_app:<script>` would, and waits for it to end.
-Future<ProcessResult> _runBin({
-  required String script,
-  required List<String> arguments,
-  required String app,
-}) => Process.run(dartTool, [
-  '--packages=${File('.dart_tool/package_config.json').absolute.path}',
-  File('bin/$script.dart').absolute.path,
-  ...arguments,
-], workingDirectory: app);
+Future<ProcessResult> _runBin({required String script, required List<String> arguments, required String app}) =>
+    Process.run(dartTool, [
+      '--packages=${File('.dart_tool/package_config.json').absolute.path}',
+      File('bin/$script.dart').absolute.path,
+      ...arguments,
+    ], workingDirectory: app);

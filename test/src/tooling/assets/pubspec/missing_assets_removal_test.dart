@@ -48,19 +48,12 @@ flutter:
 ''';
 
     // Act
-    final cleanup = removeMissingAssets(
-      yaml: yaml,
-      project: app,
-      root: 'assets',
-    );
+    final cleanup = removeMissingAssets(yaml: yaml, project: app, root: 'assets');
 
     // Assert
     expect(cleanup.removed, ['assets/old/', 'assets/readme.txt']);
     expect(cleanup.yaml, contains('# the images'));
-    expect(declaredAssets(cleanup.yaml), {
-      'assets/images/',
-      'packages/other/x.png',
-    });
+    expect(declaredAssets(cleanup.yaml), {'assets/images/', 'packages/other/x.png'});
   });
 
   test('removes the assets key when nothing is left', () {
@@ -69,11 +62,7 @@ flutter:
     const yaml = 'flutter:\n  assets:\n    - assets/old/\n';
 
     // Act
-    final cleanup = removeMissingAssets(
-      yaml: yaml,
-      project: app,
-      root: 'assets',
-    );
+    final cleanup = removeMissingAssets(yaml: yaml, project: app, root: 'assets');
 
     // Assert
     expect(declaredAssets(cleanup.yaml), isEmpty);
@@ -83,10 +72,7 @@ flutter:
   test('removes the fonts and the shaders whose file is gone, and a family '
       'left empty', () {
     // Arrange
-    final app = appWith([
-      'assets/fonts/Inter-Regular.ttf',
-      'assets/shaders/blur.frag',
-    ]);
+    final app = appWith(['assets/fonts/Inter-Regular.ttf', 'assets/shaders/blur.frag']);
     const yaml = '''
 flutter:
   fonts:
@@ -104,21 +90,11 @@ flutter:
 ''';
 
     // Act
-    final cleanup = removeMissingAssets(
-      yaml: yaml,
-      project: app,
-      root: 'assets',
-    );
+    final cleanup = removeMissingAssets(yaml: yaml, project: app, root: 'assets');
 
     // Assert
-    expect(cleanup.removed, [
-      'assets/fonts/Inter-Bold.ttf',
-      'assets/fonts/Old.ttf',
-      'assets/shaders/ripple.frag',
-    ]);
-    expect(declaredFontFamilies(cleanup.yaml), {
-      'assets/fonts/Inter-Regular.ttf': 'Inter',
-    });
+    expect(cleanup.removed, ['assets/fonts/Inter-Bold.ttf', 'assets/fonts/Old.ttf', 'assets/shaders/ripple.frag']);
+    expect(declaredFontFamilies(cleanup.yaml), {'assets/fonts/Inter-Regular.ttf': 'Inter'});
     expect(declaredShaders(cleanup.yaml), {'assets/shaders/blur.frag'});
   });
 
@@ -131,11 +107,7 @@ flutter:
         '  shaders:\n    - assets/shaders/old.frag\n';
 
     // Act
-    final cleanup = removeMissingAssets(
-      yaml: yaml,
-      project: app,
-      root: 'assets',
-    );
+    final cleanup = removeMissingAssets(yaml: yaml, project: app, root: 'assets');
 
     // Assert
     expect(cleanup.yaml, 'flutter:\n  {}\n');

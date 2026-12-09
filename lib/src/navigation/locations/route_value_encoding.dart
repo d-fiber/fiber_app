@@ -63,16 +63,10 @@ String routeSegment(Object value) {
 
 /// The location of [path] with the [query] parameters that are not
 /// `null`: `routeLocation(path: '/shop', query: {'tab': '2', 'q': null})` is `/shop?tab=2`.
-String routeLocation({
-  required String path,
-  required Map<String, String?> query,
-}) {
+String routeLocation({required String path, required Map<String, String?> query}) {
   final present = {
     for (final MapEntry(:key, :value) in query.entries)
       if (value != null) key: value,
   };
-  return Uri(
-    path: path,
-    queryParameters: present.isEmpty ? null : present,
-  ).toString();
+  return Uri(path: path, queryParameters: present.isEmpty ? null : present).toString();
 }

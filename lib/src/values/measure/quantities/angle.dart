@@ -57,8 +57,7 @@ final class Angle extends Quantity<Angle, AngleUnit> {
   /// [value] of [unit]: `Angle.of(value: 3, unit: AngleUnit.degree)`.
   ///
   /// Throws a [NonFiniteMeasureError] when [value] is `NaN` or infinite.
-  Angle.of({required num value, required AngleUnit unit})
-    : super(value: finiteValue(value), unit: unit);
+  Angle.of({required num value, required AngleUnit unit}) : super(value: finiteValue(value), unit: unit);
 
   /// [value] radians.
   Angle.radians(num value) : this.of(value: value, unit: .radian);
@@ -71,8 +70,7 @@ final class Angle extends Quantity<Angle, AngleUnit> {
 
   /// The sum of [angles], in the unit of the first one, or [zero] when there is
   /// none.
-  factory Angle.sum(Iterable<Angle> angles) =>
-      sumOf(measures: angles, zero: zero);
+  factory Angle.sum(Iterable<Angle> angles) => sumOf(measures: angles, zero: zero);
 
   /// The measure written [text], a number followed by a unit, such as
   /// `45°`.
@@ -99,8 +97,7 @@ final class Angle extends Quantity<Angle, AngleUnit> {
   double get turns => inUnit(.turn);
 
   @override
-  Angle create({required double value, required AngleUnit unit}) =>
-      Angle._(value: value, unit: unit);
+  Angle create({required double value, required AngleUnit unit}) => Angle._(value: value, unit: unit);
 
   /// The same direction within one turn, from zero up to a full turn
   /// excluded, in the unit of this angle: -90° is 270° and 450° is 90°.

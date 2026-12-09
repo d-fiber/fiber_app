@@ -68,7 +68,6 @@ final class PlayedStepLog extends StepLog {
   String describe() => [
     action,
     if (draws.isNotEmpty) '[${draws.join(', ')}]',
-    if (elapsed case final elapsed? when elapsed > Duration.zero)
-      '+${elapsed.inMilliseconds}ms',
+    if (elapsed case final elapsed? when elapsed > Duration.zero) '+${elapsed.inMilliseconds}ms',
   ].join(' ');
 }

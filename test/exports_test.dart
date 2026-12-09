@@ -52,14 +52,11 @@ final class _CartLogsWriter extends LogGroupWriter implements _CartLogs {
   const _CartLogsWriter() : super('cart');
 
   @override
-  void changed({required String action}) => super.writeInfo(
-    message: 'Cart $action.',
-    data: <String, Object?>{'action': action},
-  );
+  void changed({required String action}) =>
+      super.writeInfo(message: 'Cart $action.', data: <String, Object?>{'action': action});
 
   @override
-  void refused({Object? error}) =>
-      super.writeWarning(message: 'Cart refused.', error: error);
+  void refused({Object? error}) => super.writeWarning(message: 'Cart refused.', error: error);
 }
 
 final class _CartState {
@@ -118,9 +115,7 @@ void main() {
     expect(AnalytikaApp.isRunning.value, isFalse);
   });
 
-  testWidgets('a view records and its ViewModel logs with the one import', (
-    tester,
-  ) async {
+  testWidgets('a view records and its ViewModel logs with the one import', (tester) async {
     // Arrange
     final viewModel = _CartViewModel();
     addTearDown(viewModel.dispose);
@@ -162,9 +157,7 @@ void main() {
         .map((match) => match[0]!.replaceAll(RegExp(r'\s+'), ' '));
 
     // Assert
-    expect(analytikaExports, [
-      "export 'package:fiber_analytika_app/analytika_app.dart';",
-    ]);
+    expect(analytikaExports, ["export 'package:fiber_analytika_app/analytika_app.dart';"]);
   });
 
   test('the app side of the analytics comes from fiber_analytika_app, not '
@@ -174,9 +167,7 @@ void main() {
     final pubspec = File('pubspec.yaml').readAsStringSync();
 
     // Act
-    final ownCapture = library.where(
-      (line) => line.contains("'package:fiber_app/src/analytics/"),
-    );
+    final ownCapture = library.where((line) => line.contains("'package:fiber_app/src/analytics/"));
 
     // Assert
     expect(ownCapture, isEmpty);
@@ -226,18 +217,13 @@ void main() {
     expect(const DeepEquality().equals(<int>{1, 2}, <int>{2, 1}), isTrue);
   });
 
-  testWidgets('the one import gives the typed assets of assets.g.dart', (
-    tester,
-  ) async {
+  testWidgets('the one import gives the typed assets of assets.g.dart', (tester) async {
     // Arrange
     const logo = GenAssetImage('assets/images/logo.png');
     const icon = GenAssetSvg('assets/icons/cart.svg');
     const files = <GenAssetFile<GenAssetContent>>[
       GenAssetJsonFile('assets/data/products.json'),
-      GenAssetCsvFile(
-        'assets/data/codes.tsv',
-        delimiter: GenAssetCsvDelimiter.tab,
-      ),
+      GenAssetCsvFile('assets/data/codes.tsv', delimiter: GenAssetCsvDelimiter.tab),
       GenAssetTextFile('assets/legal/terms.md'),
     ];
 
@@ -245,15 +231,8 @@ void main() {
     await tester.pumpWidget(
       Column(
         children: [
-          logo.image(
-            height: 24,
-            fit: BoxFit.contain,
-            errorBuilder: (context, error, stackTrace) => const SizedBox(),
-          ),
-          icon.svg(
-            height: 24,
-            placeholderBuilder: (context) => const SizedBox(),
-          ),
+          logo.image(height: 24, fit: BoxFit.contain, errorBuilder: (context, error, stackTrace) => const SizedBox()),
+          icon.svg(height: 24, placeholderBuilder: (context) => const SizedBox()),
         ],
       ),
     );
@@ -270,27 +249,9 @@ void main() {
       ProviderStateNotifier<ChangeNotifier>,
       ProviderMulti2<ChangeNotifier, ChangeNotifier>,
       ProviderMulti3<ChangeNotifier, ChangeNotifier, ChangeNotifier>,
-      ProviderMulti4<
-        ChangeNotifier,
-        ChangeNotifier,
-        ChangeNotifier,
-        ChangeNotifier
-      >,
-      ProviderMulti5<
-        ChangeNotifier,
-        ChangeNotifier,
-        ChangeNotifier,
-        ChangeNotifier,
-        ChangeNotifier
-      >,
-      ProviderMulti6<
-        ChangeNotifier,
-        ChangeNotifier,
-        ChangeNotifier,
-        ChangeNotifier,
-        ChangeNotifier,
-        ChangeNotifier
-      >,
+      ProviderMulti4<ChangeNotifier, ChangeNotifier, ChangeNotifier, ChangeNotifier>,
+      ProviderMulti5<ChangeNotifier, ChangeNotifier, ChangeNotifier, ChangeNotifier, ChangeNotifier>,
+      ProviderMulti6<ChangeNotifier, ChangeNotifier, ChangeNotifier, ChangeNotifier, ChangeNotifier, ChangeNotifier>,
       ProviderNotifier<Object>,
       ProviderTickerMixin<Object>,
       ProviderBuilder<ChangeNotifier>,
@@ -381,12 +342,8 @@ void main() {
     final app = File('lib/fiber_app.dart').readAsLinesSync();
 
     // Act
-    final navigator = app.where(
-      (line) => line.startsWith("export 'package:fiber_app/src/navigation/"),
-    );
-    final assets = app.where(
-      (line) => line.startsWith("export 'package:fiber_app/src/media/"),
-    );
+    final navigator = app.where((line) => line.startsWith("export 'package:fiber_app/src/navigation/"));
+    final assets = app.where((line) => line.startsWith("export 'package:fiber_app/src/media/"));
 
     // Assert
     expect(navigator, isNotEmpty);
@@ -422,17 +379,12 @@ void main() {
     // Arrange
     const folders = ['values/format', 'values/measure', 'values/money'];
     final app = File('lib/fiber_app.dart').readAsStringSync();
-    final exports =
-        RegExp("export 'package:fiber_app/src/([a-z_]+/[a-z_]+)/([^']+)'")
-            .allMatches(app)
-            .where(
-              (match) => [...folders, 'values/kit_common'].contains(match[1]),
-            );
+    final exports = RegExp("export 'package:fiber_app/src/([a-z_]+/[a-z_]+)/([^']+)'")
+        .allMatches(app)
+        .where((match) => [...folders, 'values/kit_common'].contains(match[1]));
 
     // Act
-    final paths = [
-      for (final match in exports) 'lib/src/${match[1]}/${match[2]}',
-    ];
+    final paths = [for (final match in exports) 'lib/src/${match[1]}/${match[2]}'];
 
     // Assert
     for (final folder in folders) {
@@ -440,13 +392,10 @@ void main() {
     }
     expect(paths, everyElement(isNot(contains('/tooling/'))));
     expect(paths, everyElement(isNot(contains('/testing/'))));
-    expect(
-      paths.where((path) => path.startsWith('lib/src/values/kit_common/')),
-      [
-        'lib/src/values/kit_common/arithmetic/rounding_mode.dart',
-        'lib/src/values/kit_common/language/tagged_language.dart',
-      ],
-    );
+    expect(paths.where((path) => path.startsWith('lib/src/values/kit_common/')), [
+      'lib/src/values/kit_common/arithmetic/rounding_mode.dart',
+      'lib/src/values/kit_common/language/tagged_language.dart',
+    ]);
     for (final path in paths) {
       expect(File(path).existsSync(), isTrue, reason: path);
     }
@@ -462,9 +411,7 @@ void main() {
     final helpers = testing.where((line) => line.contains('network_media'));
 
     // Assert
-    expect(images, [
-      "export 'package:fiber_network_media_app/network_media_app.dart';",
-    ]);
+    expect(images, ["export 'package:fiber_network_media_app/network_media_app.dart';"]);
     expect(helpers, ["export 'package:fiber_network_media_app/testing.dart';"]);
     expect(Directory('lib/src/ui').existsSync(), isFalse);
   });

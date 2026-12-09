@@ -50,9 +50,7 @@ final class GraphView extends StatelessWidget {
   Widget build(BuildContext context) {
     final stats = controller.stats;
     final layout = controller.graphLayout;
-    if (stats == null ||
-        layout == null ||
-        (stats.consumers.isEmpty && stats.notifiers.isEmpty)) {
+    if (stats == null || layout == null || (stats.consumers.isEmpty && stats.notifiers.isEmpty)) {
       return const EmptyMessage(message: 'Nothing to draw yet.');
     }
     return Column(
@@ -91,10 +89,7 @@ final class _GraphCanvas extends StatelessWidget {
         children: [
           Positioned.fill(
             child: CustomPaint(
-              painter: GraphEdgesPainter(
-                layout: layout,
-                color: Theme.of(context).colorScheme.primary,
-              ),
+              painter: GraphEdgesPainter(layout: layout, color: Theme.of(context).colorScheme.primary),
             ),
           ),
           for (final node in layout.nodes)

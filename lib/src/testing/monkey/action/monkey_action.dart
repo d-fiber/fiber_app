@@ -65,11 +65,7 @@ sealed class MonkeyAction {
 
   /// Performs this action on one of [targets] and logs it in [context]
   /// after [prefix] (the step number).
-  Future<void> perform({
-    required MonkeyActionContext context,
-    required MonkeyTargets targets,
-    required String prefix,
-  });
+  Future<void> perform({required MonkeyActionContext context, required MonkeyTargets targets, required String prefix});
 }
 
 /// A tap at the center of a hit-testable gesture detector.
@@ -92,9 +88,7 @@ final class TapAction extends MonkeyAction {
   }) async {
     final target = context.pick(targets.tappable);
     final center = centerOf(target);
-    context.log.add(
-      '$prefix tap ${describeTarget(target)} at ${describePoint(center)}',
-    );
+    context.log.add('$prefix tap ${describeTarget(target)} at ${describePoint(center)}');
     await context.tester.tapAt(center);
   }
 }
@@ -189,10 +183,7 @@ final class EnterTextAction extends MonkeyAction {
       "$prefix enter '$text' in ${describeTarget(target)}"
       '${isDone ? ' + done' : ''}',
     );
-    await context.tester.enterText(
-      find.byElementPredicate((element) => identical(element, target)),
-      text,
-    );
+    await context.tester.enterText(find.byElementPredicate((element) => identical(element, target)), text);
     if (isDone) {
       await context.tester.testTextInput.receiveAction(TextInputAction.done);
     }

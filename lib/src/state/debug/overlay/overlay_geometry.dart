@@ -47,10 +47,7 @@ RenderObject overlayRenderRoot(RenderObject node) {
 ///
 /// With a [root], only if [target] is in that render tree.
 @internal
-Rect? overlayGlobalRect({
-  required DebugOverlayTarget target,
-  required RenderObject? root,
-}) {
+Rect? overlayGlobalRect({required DebugOverlayTarget target, required RenderObject? root}) {
   final state = target.state;
   if (state == null || !state.mounted) return null;
   try {
@@ -59,9 +56,7 @@ Rect? overlayGlobalRect({
     // Visibility(maintainState: true)...
     if (!TickerMode.getValuesNotifier(context).value.enabled) return null;
     final renderObject = context.findRenderObject();
-    return renderObject == null
-        ? null
-        : _paintedRect(target: renderObject, root: root);
+    return renderObject == null ? null : _paintedRect(target: renderObject, root: root);
   } on Object {
     // Best effort, for example in the middle of a GlobalKey move.
     return null;
@@ -86,10 +81,7 @@ List<RenderObject> _ancestorChain(RenderObject node) => [
   for (var parent = node.parent; parent != null; parent = parent.parent) parent,
 ];
 
-Rect? _paintedRect({
-  required RenderObject target,
-  required RenderObject? root,
-}) {
+Rect? _paintedRect({required RenderObject target, required RenderObject? root}) {
   if (!target.attached ||
       (target is RenderBox && !target.hasSize) ||
       (target is RenderSliver && target.geometry == null)) {

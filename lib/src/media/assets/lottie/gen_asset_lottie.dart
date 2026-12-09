@@ -95,9 +95,7 @@ final class GenAssetLottie with Parity {
     animate: isAnimated,
     repeat: repeat,
     reverse: reverse,
-    onLoaded: onLoaded == null
-        ? null
-        : (composition) => onLoaded(composition.duration),
+    onLoaded: onLoaded == null ? null : (composition) => onLoaded(composition.duration),
     errorBuilder: errorBuilder,
     bundle: bundle,
   );

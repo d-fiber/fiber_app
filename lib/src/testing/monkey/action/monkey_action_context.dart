@@ -63,8 +63,7 @@ final class MonkeyActionContext {
   });
 
   /// One of [targets], which must not be empty, drawn from [random].
-  Element pick(List<Element> targets) =>
-      targets[random.nextInt(targets.length)];
+  Element pick(List<Element> targets) => targets[random.nextInt(targets.length)];
 }
 
 /// [duration] in milliseconds, e.g. `300ms`.
@@ -84,5 +83,4 @@ Offset centerOf(Element element) {
 
 /// [offset] as the monkey log shows it, e.g. `(400.0, 300.0)`.
 @internal
-String describePoint(Offset offset) =>
-    '(${offset.dx.toStringAsFixed(1)}, ${offset.dy.toStringAsFixed(1)})';
+String describePoint(Offset offset) => '(${offset.dx.toStringAsFixed(1)}, ${offset.dy.toStringAsFixed(1)})';

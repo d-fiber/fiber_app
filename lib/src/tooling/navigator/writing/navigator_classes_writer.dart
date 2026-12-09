@@ -69,9 +69,7 @@ final class NavigatorClassesWriter {
       final subclass = 'AppNavigator${subfolder.classSuffix}';
       buffer
         ..writeln('  /// The screens of the folder ${subfolder.name}.')
-        ..writeln(
-          '  $subclass get ${subfolder.memberName} => $subclass._(_nav);',
-        )
+        ..writeln('  $subclass get ${subfolder.memberName} => $subclass._(_nav);')
         ..writeln();
     }
     for (final view in folder.otherViews) {
@@ -85,10 +83,7 @@ final class NavigatorClassesWriter {
 
   /// Writes the method [name] that opens [view] and completes with the
   /// result it is closed with.
-  void _writeOpenMethod({
-    required ViewDeclaration view,
-    required String name,
-  }) => buffer
+  void _writeOpenMethod({required ViewDeclaration view, required String name}) => buffer
     ..writeln('  /// Opens [${view.className}] (`${view.path}`), and completes')
     ..writeln('  /// with the result it is closed with.')
     ..writeln(

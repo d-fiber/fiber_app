@@ -82,20 +82,13 @@ Future<BudgetReport> expectBudget({
   try {
     await action();
     if (pump) {
-      isSettled = await _pumpUntilSettled(
-        tester: tester,
-        frameInterval: frameInterval,
-        frameLimit: frameLimit,
-      );
+      isSettled = await _pumpUntilSettled(tester: tester, frameInterval: frameInterval, frameLimit: frameLimit);
     }
   } finally {
     meter.stop();
   }
   final report = meter.report();
-  final errors = [
-    if (!isSettled) '$_unsettled: $frameLimit frames',
-    ...budget.violations(report),
-  ];
+  final errors = [if (!isSettled) '$_unsettled: $frameLimit frames', ...budget.violations(report)];
   if (errors.isNotEmpty) {
     fail(_describeOverBudget(errors: errors, meter: meter, reason: reason));
   }
@@ -121,16 +114,8 @@ Future<bool> _pumpUntilSettled({
   return true;
 }
 
-String _describeOverBudget({
-  required List<String> errors,
-  required BudgetMeter meter,
-  required String? reason,
-}) {
-  final buffer = describeFailedCheck(
-    check: 'expectBudget',
-    errors: errors,
-    reason: reason,
-  );
+String _describeOverBudget({required List<String> errors, required BudgetMeter meter, required String? reason}) {
+  final buffer = describeFailedCheck(check: 'expectBudget', errors: errors, reason: reason);
   buffer
     ..writeln('Cost: ${meter.report()}')
     ..writeln('Builds during the action:')

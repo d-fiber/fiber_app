@@ -59,10 +59,7 @@ const _batch = 250;
 const _maxReportsPerBatch = 3;
 
 /// The seeds of the precision run, which only notifies and pumps.
-const _precisionSeeds = int.fromEnvironment(
-  'FUZZ_PRECISION_SEEDS',
-  defaultValue: 500,
-);
+const _precisionSeeds = int.fromEnvironment('FUZZ_PRECISION_SEEDS', defaultValue: 500);
 
 /// The first seed of the precision run: a single seed from it replays a
 /// precision sequence.
@@ -101,13 +98,7 @@ void main() {
 
       // Act
       for (var seed = from; seed < to; seed++) {
-        final report = await runSeed(
-          tester: tester,
-          stats: stats,
-          seed: seed,
-          minOps: _minOps,
-          maxOps: _maxOps,
-        );
+        final report = await runSeed(tester: tester, stats: stats, seed: seed, minOps: _minOps, maxOps: _maxOps);
         if (report != null) {
           reports.add(report);
           if (reports.length >= _maxReportsPerBatch) break;
@@ -123,36 +114,33 @@ void main() {
   }
 
   final precision = Stats();
-  testWidgets(
-    'watch precision, seeds 0..${_precisionSeeds - 1}: rebuilds saved and '
-    'needed',
-    (tester) async {
-      // Arrange
-      final reports = <String>[];
+  testWidgets('watch precision, seeds 0..${_precisionSeeds - 1}: rebuilds saved and '
+      'needed', (tester) async {
+    // Arrange
+    final reports = <String>[];
 
-      // Act
-      for (var seed = 0; seed < _precisionSeeds; seed++) {
-        final report = await runSeed(
-          tester: tester,
-          stats: precision,
-          seed: _precisionSeedStart + seed,
-          minOps: _minOps,
-          maxOps: _maxOps,
-          precision: true,
-        );
-        if (report != null) {
-          reports.add(report);
-          break;
-        }
+    // Act
+    for (var seed = 0; seed < _precisionSeeds; seed++) {
+      final report = await runSeed(
+        tester: tester,
+        stats: precision,
+        seed: _precisionSeedStart + seed,
+        minOps: _minOps,
+        maxOps: _maxOps,
+        precision: true,
+      );
+      if (report != null) {
+        reports.add(report);
+        break;
       }
-      print(precision.precisionReport());
+    }
+    print(precision.precisionReport());
 
-      // Assert
-      if (reports.isNotEmpty) {
-        fail(reports.join('\n\n'));
-      }
-    },
-  );
+    // Assert
+    if (reports.isNotEmpty) {
+      fail(reports.join('\n\n'));
+    }
+  });
 
   tearDownAll(() {
     print('watch fuzz: $stats');

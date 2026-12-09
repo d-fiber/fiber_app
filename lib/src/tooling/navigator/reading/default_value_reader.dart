@@ -61,10 +61,7 @@ DartCode? defaultValueOf({
 
 /// The constant [value] of [type] as code, `null` when no literal writes
 /// it.
-DartCode? _literalOf({
-  required DartObject value,
-  required UrlType type,
-}) => switch (type.kind) {
+DartCode? _literalOf({required DartObject value, required UrlType type}) => switch (type.kind) {
   UrlValueKind.string => DartCode(stringLiteral(value.toStringValue() ?? '')),
   UrlValueKind.integer => DartCode('${value.toIntValue()}'),
   UrlValueKind.decimal => DartCode(doubleLiteral(value.toDoubleValue() ?? 0)),
@@ -86,9 +83,6 @@ DartCode? _literalOf({
 DartCode? _enumConstantOf({required DartObject value, required DartType type}) {
   final name = value.getField('_name')?.toStringValue();
   if (type is! InterfaceType || name == null) return null;
-  final enumeration = DartCode.reference(
-    name: type.element.name ?? '',
-    library: type.element.library.uri,
-  );
+  final enumeration = DartCode.reference(name: type.element.name ?? '', library: type.element.library.uri);
   return DartCode('$enumeration.$name');
 }

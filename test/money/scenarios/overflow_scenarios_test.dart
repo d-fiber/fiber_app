@@ -47,11 +47,9 @@ void main() {
       'largest * 2': () => largest * 2,
       'largest / 0.5': () => largest / 0.5,
       'percent 200 of largest': () => largest.percent(percent: 200),
-      'sum past largest': () =>
-          Money.sum(amounts: const [largest, cent], currency: .eur),
+      'sum past largest': () => Money.sum(amounts: const [largest, cent], currency: .eur),
       'of 1e17 euros': () => Money.of(amount: 1e17, currency: .eur),
-      'parse past largest': () =>
-          Money.parse(text: '92233720368547758.08', currency: .eur),
+      'parse past largest': () => Money.parse(text: '92233720368547758.08', currency: .eur),
     };
 
     // Act
@@ -59,11 +57,7 @@ void main() {
 
     // Assert
     for (final name in names) {
-      expect(
-        operations[name],
-        throwsA(isA<MoneyOverflowError>()),
-        reason: name,
-      );
+      expect(operations[name], throwsA(isA<MoneyOverflowError>()), reason: name);
     }
   });
 
@@ -79,11 +73,7 @@ void main() {
       doubled,
       throwsA(
         isA<MoneyOverflowError>()
-            .having(
-              (error) => error.minorUnits,
-              'minorUnits',
-              BigInt.parse('18446744073709551614'),
-            )
+            .having((error) => error.minorUnits, 'minorUnits', BigInt.parse('18446744073709551614'))
             .having((error) => error.currency, 'currency', Currency.eur),
       ),
     );
@@ -101,10 +91,7 @@ void main() {
     final total = Money.sum(amounts: amounts, currency: .eur);
 
     // Assert
-    expect(
-      total,
-      const Money.minor(minorUnits: _largest - 4, currency: Currency.eur),
-    );
+    expect(total, const Money.minor(minorUnits: _largest - 4, currency: Currency.eur));
   });
 
   test('the largest amount parses and writes exactly', () {

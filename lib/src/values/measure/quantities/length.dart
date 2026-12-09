@@ -60,8 +60,7 @@ final class Length extends Quantity<Length, LengthUnit> {
   /// [value] of [unit]: `Length.of(value: 3, unit: LengthUnit.kilometer)`.
   ///
   /// Throws a [NonFiniteMeasureError] when [value] is `NaN` or infinite.
-  Length.of({required num value, required LengthUnit unit})
-    : super(value: finiteValue(value), unit: unit);
+  Length.of({required num value, required LengthUnit unit}) : super(value: finiteValue(value), unit: unit);
 
   /// [value] meters.
   Length.meters(num value) : this.of(value: value, unit: .meter);
@@ -86,8 +85,7 @@ final class Length extends Quantity<Length, LengthUnit> {
 
   /// The sum of [lengths], in the unit of the first one, or [zero] when there is
   /// none.
-  factory Length.sum(Iterable<Length> lengths) =>
-      sumOf(measures: lengths, zero: zero);
+  factory Length.sum(Iterable<Length> lengths) => sumOf(measures: lengths, zero: zero);
 
   /// The measure written [text], a number followed by a unit, such as
   /// `12.5 km`.
@@ -99,15 +97,13 @@ final class Length extends Quantity<Length, LengthUnit> {
   ///
   /// Feet and inches may also be written together, such as `5'11"` or
   /// `5′ 11″`, which gives 71 inches.
-  factory Length.parse(String text) =>
-      _ofFeetAndInches(text) ?? _reader.parse(text);
+  factory Length.parse(String text) => _ofFeetAndInches(text) ?? _reader.parse(text);
 
   const Length._({required super.value, required super.unit});
 
   /// The measure written [text], as [Length.parse] reads it, or `null` when
   /// [text] holds none.
-  static Length? tryParse(String text) =>
-      _ofFeetAndInches(text) ?? _reader.tryParse(text);
+  static Length? tryParse(String text) => _ofFeetAndInches(text) ?? _reader.tryParse(text);
 
   /// The measure in meters.
   double get meters => inUnit(.meter);
@@ -131,8 +127,7 @@ final class Length extends Quantity<Length, LengthUnit> {
   double get miles => inUnit(.mile);
 
   @override
-  Length create({required double value, required LengthUnit unit}) =>
-      Length._(value: value, unit: unit);
+  Length create({required double value, required LengthUnit unit}) => Length._(value: value, unit: unit);
 
   /// The length [text] holds when it is feet followed by inches, such as
   /// `5'11"`, in inches; `null` for any other text.

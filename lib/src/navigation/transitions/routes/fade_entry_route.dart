@@ -39,8 +39,7 @@ final class FadeEntryRoute extends PlainEntryRoute {
   final Curve curve;
 
   /// The route that fades the page in along [curve].
-  FadeEntryRoute({required EntryRoutePage page, required this.curve})
-    : super(page);
+  FadeEntryRoute({required EntryRoutePage page, required this.curve}) : super(page);
 
   @override
   Duration get transitionDuration => const Duration(milliseconds: 250);

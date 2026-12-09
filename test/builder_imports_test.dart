@@ -33,9 +33,7 @@ import 'support/reached_imports.dart';
 
 /// Whether [uri] needs Flutter, which `build_runner` cannot load.
 bool _needsFlutter(String uri) =>
-    uri == 'package:flutter' ||
-    uri.startsWith('package:flutter/') ||
-    uri.startsWith('dart:ui');
+    uri == 'package:flutter' || uri.startsWith('package:flutter/') || uri.startsWith('dart:ui');
 
 void main() {
   test('builder.dart reaches neither Flutter nor dart:ui', () {

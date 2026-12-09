@@ -37,15 +37,11 @@ import 'package:yaml_edit/yaml_edit.dart';
 ///
 /// Flutter compiles a shader only when this section names it, so a shader
 /// missing from it fails to load at run time.
-List<String> undeclaredShaders({
-  required AssetFolder root,
-  required String yaml,
-}) {
+List<String> undeclaredShaders({required AssetFolder root, required String yaml}) {
   final declared = declaredShaders(yaml);
   return [
     for (final file in root.allFiles)
-      if (file.kind == AssetKind.shader && !declared.contains(file.path))
-        file.path,
+      if (file.kind == AssetKind.shader && !declared.contains(file.path)) file.path,
   ];
 }
 

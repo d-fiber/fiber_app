@@ -61,10 +61,7 @@ sealed class ParseOutcome<U extends NamedUnit> {
   /// The number is a plain decimal with a dot and an optional exponent;
   /// spaces, no-break spaces included, may surround it and separate it
   /// from the unit.
-  static ParseOutcome<U> read<U extends NamedUnit>({
-    required String text,
-    required UnitLookup<U> units,
-  }) {
+  static ParseOutcome<U> read<U extends NamedUnit>({required String text, required UnitLookup<U> units}) {
     final match = _pattern.firstMatch(text.trim());
     if (match == null) return ParseFailure(MalformedMeasureError(text));
     final unitText = match[_unitGroup] ?? '';

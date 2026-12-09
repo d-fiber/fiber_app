@@ -38,8 +38,7 @@ import 'package:meta/meta.dart';
 /// negative ratio or adds up to zero.
 @internal
 List<BigInt> sharesOf({required BigInt total, required List<int> ratios}) {
-  final allocation =
-      Allocation.tryOf(ratios) ?? (throw InvalidMeasureRatiosError(ratios));
+  final allocation = Allocation.tryOf(ratios) ?? (throw InvalidMeasureRatiosError(ratios));
   return allocation.share(total);
 }
 

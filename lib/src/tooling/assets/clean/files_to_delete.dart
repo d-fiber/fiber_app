@@ -38,10 +38,7 @@ import 'package:path/path.dart' as p;
 ///
 /// The variant folders of each folder are listed once, however many of
 /// its assets go.
-List<AssetPath> filesToDelete({
-  required String project,
-  required List<AssetFile> unused,
-}) {
+List<AssetPath> filesToDelete({required String project, required List<AssetFile> unused}) {
   final variantFoldersByFolder = <String, List<String>>{};
   final files = <AssetPath>[];
   for (final asset in unused) {
@@ -67,7 +64,6 @@ List<String> _variantFoldersIn(Directory folder) {
   if (!folder.existsSync()) return const [];
   return [
     for (final entity in folder.listSync())
-      if (entity is Directory && isVariantFolder(entity.path))
-        p.basename(entity.path),
+      if (entity is Directory && isVariantFolder(entity.path)) p.basename(entity.path),
   ]..sort();
 }

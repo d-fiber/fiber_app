@@ -35,21 +35,13 @@ import '../../../provider/support/testing/failure_message.dart';
 
 /// The weights that open the shop, tap Refresh and go back: enough to reach
 /// the planted notify after dispose of [_ShopVM.refresh].
-const _refreshAndBack = MonkeyWeights(
-  longPress: 0,
-  scroll: 0,
-  enterText: 0,
-  back: 3,
-  pump: 1,
-);
+const _refreshAndBack = MonkeyWeights(longPress: 0, scroll: 0, enterText: 0, back: 3, pump: 1);
 
 /// The `Open shop` button and the `Refresh` button.
 Finder _openShopOrRefresh() => find.byWidgetPredicate(
   (w) =>
       w.key == const Key('refresh') ||
-      w is ElevatedButton &&
-          w.child is Text &&
-          (w.child as Text?)?.data == 'Open shop',
+      w is ElevatedButton && w.child is Text && (w.child as Text?)?.data == 'Open shop',
 );
 
 /// Unmounts the screen after a failure and lets its timers run.
@@ -63,11 +55,7 @@ void main() {
 
   testWidgets('a correct screen survives 300 actions', (tester) async {
     // Act
-    final report = await monkeyTest(
-      tester: tester,
-      widget: const _ShopApp(_ShopVM.new),
-      seed: 1,
-    );
+    final report = await monkeyTest(tester: tester, widget: const _ShopApp(_ShopVM.new), seed: 1);
 
     // Assert
     expect(report.seed, 1);
@@ -82,41 +70,19 @@ void main() {
 
   testWidgets('same seed, same actions', (tester) async {
     // Act
-    final a = await monkeyTest(
-      tester: tester,
-      widget: const _ShopApp(_ShopVM.new),
-      steps: 150,
-      seed: 5,
-    );
-    final b = await monkeyTest(
-      tester: tester,
-      widget: const _ShopApp(_ShopVM.new),
-      steps: 150,
-      seed: 5,
-    );
-    final c = await monkeyTest(
-      tester: tester,
-      widget: const _ShopApp(_ShopVM.new),
-      steps: 150,
-      seed: 6,
-    );
+    final a = await monkeyTest(tester: tester, widget: const _ShopApp(_ShopVM.new), steps: 150, seed: 5);
+    final b = await monkeyTest(tester: tester, widget: const _ShopApp(_ShopVM.new), steps: 150, seed: 5);
+    final c = await monkeyTest(tester: tester, widget: const _ShopApp(_ShopVM.new), steps: 150, seed: 6);
 
     // Assert
     expect(a.log, b.log);
     expect(a.log, isNot(c.log));
   });
 
-  testWidgets('catches a planted exception, with the action log', (
-    tester,
-  ) async {
+  testWidgets('catches a planted exception, with the action log', (tester) async {
     // Act
     final message = await failureMessageOf(
-      monkeyTest(
-        tester: tester,
-        widget: _ShopApp(() => _ShopVM(boomAt: 2)),
-        seed: 1,
-        steps: 500,
-      ),
+      monkeyTest(tester: tester, widget: _ShopApp(() => _ShopVM(boomAt: 2)), seed: 1, steps: 500),
     );
 
     // Assert
@@ -128,9 +94,7 @@ void main() {
     await _cleanUp(tester);
   });
 
-  testWidgets('exclude: the planted exception is never reached', (
-    tester,
-  ) async {
+  testWidgets('exclude: the planted exception is never reached', (tester) async {
     // Act
     final report = await monkeyTest(
       tester: tester,
@@ -157,10 +121,7 @@ void main() {
     );
 
     // Assert
-    expect(
-      message,
-      contains('ShopVM.notifyListeners() was called after dispose'),
-    );
+    expect(message, contains('ShopVM.notifyListeners() was called after dispose'));
     expect(message, contains('(seed: 3)'));
     expect(message, contains('back (Navigator.maybePop)'));
     expect(message, contains('tap ElevatedButton'));
@@ -183,10 +144,7 @@ void main() {
       );
 
       // Assert
-      expect(
-        message,
-        contains('ShopVM.notifyListeners() was called after dispose'),
-      );
+      expect(message, contains('ShopVM.notifyListeners() was called after dispose'));
       expect(message, contains('monkey_test_test.dart'));
       await _cleanUp(tester);
     });
@@ -240,9 +198,7 @@ void main() {
     expect(report.seed, 1);
   });
 
-  testWidgets('checkLeaks without unmount: only disposed notifiers', (
-    tester,
-  ) async {
+  testWidgets('checkLeaks without unmount: only disposed notifiers', (tester) async {
     // Act
     final report = await monkeyTest(
       tester: tester,
@@ -319,11 +275,7 @@ final class _ShopVM extends ProviderNotifier<_ShopState> {
   final _BasketVM basket = _BasketVM();
   int booms = 0;
 
-  _ShopVM({
-    this.boomAt,
-    this.isRefreshLate = false,
-    this.isLeakingBasket = false,
-  }) : super(_ShopState());
+  _ShopVM({this.boomAt, this.isRefreshLate = false, this.isLeakingBasket = false}) : super(_ShopState());
 
   void add() {
     state.items.add('item ${state.items.length}');
@@ -382,27 +334,11 @@ final class _ShopPage extends StatelessWidget {
           children: [
             Wrap(
               children: [
-                ElevatedButton(
-                  onPressed: provider.add,
-                  child: const Text('Add'),
-                ),
-                ElevatedButton(
-                  onPressed: provider.clear,
-                  child: const Text('Clear'),
-                ),
-                ElevatedButton(
-                  key: const Key('refresh'),
-                  onPressed: provider.refresh,
-                  child: const Text('Refresh'),
-                ),
-                ElevatedButton(
-                  onPressed: provider.boom,
-                  child: const Text('Boom'),
-                ),
-                ElevatedButton(
-                  onPressed: provider.touch,
-                  child: const Text('Touch'),
-                ),
+                ElevatedButton(onPressed: provider.add, child: const Text('Add')),
+                ElevatedButton(onPressed: provider.clear, child: const Text('Clear')),
+                ElevatedButton(key: const Key('refresh'), onPressed: provider.refresh, child: const Text('Refresh')),
+                ElevatedButton(onPressed: provider.boom, child: const Text('Boom')),
+                ElevatedButton(onPressed: provider.touch, child: const Text('Touch')),
               ],
             ),
             TextField(onChanged: provider.rename),
@@ -421,10 +357,7 @@ final class _ShopPage extends StatelessWidget {
                 debugLabel: 'list',
                 select: (p) => p.state.items,
                 builder: (p) => ListView(
-                  children: [
-                    for (final item in p.state.items)
-                      ListTile(title: Text(item), onTap: () {}),
-                  ],
+                  children: [for (final item in p.state.items) ListTile(title: Text(item), onTap: () {})],
                 ),
               ),
             ),
@@ -448,9 +381,7 @@ final class _ShopApp extends StatelessWidget {
         builder: (context) => Scaffold(
           body: Center(
             child: ElevatedButton(
-              onPressed: () => Navigator.of(context).push(
-                MaterialPageRoute<void>(builder: (_) => _ShopPage(create)),
-              ),
+              onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => _ShopPage(create))),
               child: const Text('Open shop'),
             ),
           ),

@@ -32,11 +32,7 @@ import 'package:flutter/foundation.dart';
 /// The start of the failure message of a check of the kit, such as
 /// `expectBudget failed (reason):` followed by one indented line per error.
 @internal
-StringBuffer describeFailedCheck({
-  required String check,
-  required List<String> errors,
-  required String? reason,
-}) {
+StringBuffer describeFailedCheck({required String check, required List<String> errors, required String? reason}) {
   final buffer = StringBuffer('$check failed');
   if (reason != null) {
     buffer.write(' ($reason)');

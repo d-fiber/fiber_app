@@ -47,10 +47,7 @@ void main() {
       final outcome = await fixture.build(
         scenario: 'no_parameter',
         files: files,
-        usage: usageOf(
-          scenario: 'no_parameter',
-          body: 'context.navigator.home(); AppLocations.home();',
-        ),
+        usage: usageOf(scenario: 'no_parameter', body: 'context.navigator.home(); AppLocations.home();'),
       );
 
       // Assert
@@ -61,11 +58,7 @@ void main() {
     test('a view with one path parameter takes it positionally', () async {
       // Arrange
       final files = {
-        'order_view.dart': simpleView(
-          className: 'OrderView',
-          parameters: 'required this.id',
-          fields: 'final int id;',
-        ),
+        'order_view.dart': simpleView(className: 'OrderView', parameters: 'required this.id', fields: 'final int id;'),
       };
 
       // Act
@@ -82,21 +75,14 @@ void main() {
 
       // Assert
       expect(outcome.compileErrors, isEmpty);
-      expect(
-        outcome.code,
-        contains('Future<T?> order<T extends Object?>(int id)'),
-      );
+      expect(outcome.code, contains('Future<T?> order<T extends Object?>(int id)'));
     });
 
     test('a view with one query parameter takes it as an optional '
         'positional', () async {
       // Arrange
       final files = {
-        'map_view.dart': simpleView(
-          className: 'MapView',
-          parameters: 'this.zoom',
-          fields: 'final int? zoom;',
-        ),
+        'map_view.dart': simpleView(className: 'MapView', parameters: 'this.zoom', fields: 'final int? zoom;'),
       };
 
       // Act
@@ -198,18 +184,11 @@ void main() {
     test('a literal default is used when the URL lacks the value', () async {
       // Arrange
       final files = {
-        'cart_view.dart': simpleView(
-          className: 'CartView',
-          parameters: 'this.count = 2',
-          fields: 'final int count;',
-        ),
+        'cart_view.dart': simpleView(className: 'CartView', parameters: 'this.count = 2', fields: 'final int count;'),
       };
 
       // Act
-      final outcome = await fixture.build(
-        scenario: 'literal_default',
-        files: files,
-      );
+      final outcome = await fixture.build(scenario: 'literal_default', files: files);
 
       // Assert
       expect(outcome.compileErrors, isEmpty);
@@ -227,10 +206,7 @@ void main() {
       };
 
       // Act
-      final outcome = await fixture.build(
-        scenario: 'private_default',
-        files: files,
-      );
+      final outcome = await fixture.build(scenario: 'private_default', files: files);
 
       // Assert
       expect(outcome.compileErrors, isEmpty);
@@ -251,10 +227,7 @@ void main() {
       };
 
       // Act
-      final outcome = await fixture.build(
-        scenario: 'imported_default',
-        files: files,
-      );
+      final outcome = await fixture.build(scenario: 'imported_default', files: files);
 
       // Assert
       expect(outcome.compileErrors, isEmpty);
@@ -275,10 +248,7 @@ void main() {
       };
 
       // Act
-      final outcome = await fixture.build(
-        scenario: 'enum_default',
-        files: files,
-      );
+      final outcome = await fixture.build(scenario: 'enum_default', files: files);
 
       // Assert
       expect(outcome.compileErrors, isEmpty);
@@ -300,20 +270,13 @@ void main() {
       };
 
       // Act
-      final outcome = await fixture.build(
-        scenario: 'wrapped_enum_default',
-        files: files,
-      );
+      final outcome = await fixture.build(scenario: 'wrapped_enum_default', files: files);
 
       // Assert
       expect(outcome.compileErrors, isEmpty);
       expect(
         outcome.views.single.parameters.single,
-        isA<QueryParameter>().having(
-          (parameter) => parameter.defaultValue,
-          'defaultValue',
-          isNotNull,
-        ),
+        isA<QueryParameter>().having((parameter) => parameter.defaultValue, 'defaultValue', isNotNull),
       );
     });
   });
@@ -345,10 +308,7 @@ void main() {
 
       // Assert
       expect(outcome.compileErrors, isEmpty);
-      expect(
-        outcome.views.single.parameters,
-        everyElement(isA<QueryParameter>()),
-      );
+      expect(outcome.views.single.parameters, everyElement(isA<QueryParameter>()));
     });
 
     test('every type a URL can hold goes in the path and compiles', () async {
@@ -373,17 +333,11 @@ void main() {
       };
 
       // Act
-      final outcome = await fixture.build(
-        scenario: 'all_path_types',
-        files: files,
-      );
+      final outcome = await fixture.build(scenario: 'all_path_types', files: files);
 
       // Assert
       expect(outcome.compileErrors, isEmpty);
-      expect(
-        outcome.views.single.parameters,
-        everyElement(isA<PathParameter>()),
-      );
+      expect(outcome.views.single.parameters, everyElement(isA<PathParameter>()));
     });
 
     test('a type alias from another library compiles', () async {
@@ -402,10 +356,7 @@ void main() {
       final outcome = await fixture.build(
         scenario: 'type_alias',
         files: files,
-        usage: usageOf(
-          scenario: 'type_alias',
-          body: "context.navigator.code('a');",
-        ),
+        usage: usageOf(scenario: 'type_alias', body: "context.navigator.code('a');"),
       );
 
       // Assert
@@ -415,22 +366,15 @@ void main() {
     test('a private enum is refused with a message', () async {
       // Arrange
       final files = {
-        'secret_view.dart':
-            simpleView(
-              className: 'SecretView',
-              parameters: 'this.secret',
-              fields: 'final _Secret? secret;',
-            ).replaceFirst(
-              '@NavigatorView',
-              'enum _Secret { a }\n\n@NavigatorView',
-            ),
+        'secret_view.dart': simpleView(
+          className: 'SecretView',
+          parameters: 'this.secret',
+          fields: 'final _Secret? secret;',
+        ).replaceFirst('@NavigatorView', 'enum _Secret { a }\n\n@NavigatorView'),
       };
 
       // Act
-      final outcome = await fixture.build(
-        scenario: 'private_type',
-        files: files,
-      );
+      final outcome = await fixture.build(scenario: 'private_type', files: files);
 
       // Assert
       expect(outcome.error, contains('private'));
@@ -449,10 +393,7 @@ void main() {
       };
 
       // Act
-      final outcome = await fixture.build(
-        scenario: 'nullable_representation',
-        files: files,
-      );
+      final outcome = await fixture.build(scenario: 'nullable_representation', files: files);
 
       // Assert
       expect(outcome.error ?? outcome.compileErrors.join(), isNot(isEmpty));
@@ -511,10 +452,7 @@ void main() {
       };
 
       // Act
-      final outcome = await fixture.build(
-        scenario: 'same_type_name',
-        files: files,
-      );
+      final outcome = await fixture.build(scenario: 'same_type_name', files: files);
 
       // Assert
       expect(outcome.compileErrors, isEmpty);
@@ -523,14 +461,8 @@ void main() {
     test('two views of the same class name in two folders compile', () async {
       // Arrange
       final files = {
-        'a/detail_view.dart': simpleView(
-          className: 'DetailView',
-          name: 'detail',
-        ),
-        'b/detail_view.dart': simpleView(
-          className: 'DetailView',
-          name: 'detail',
-        ),
+        'a/detail_view.dart': simpleView(className: 'DetailView', name: 'detail'),
+        'b/detail_view.dart': simpleView(className: 'DetailView', name: 'detail'),
       };
 
       // Act
@@ -552,8 +484,7 @@ void main() {
       // Arrange
       final files = {
         'tab.dart': 'enum Tab { one, two }\n',
-        'a/first_view.dart':
-            '${simpleView(className: 'FirstView')}\nenum Tab { x }\n',
+        'a/first_view.dart': '${simpleView(className: 'FirstView')}\nenum Tab { x }\n',
         'b/second_view.dart': simpleView(
           className: 'SecondView',
           parameters: 'this.tab',
@@ -563,10 +494,7 @@ void main() {
       };
 
       // Act
-      final outcome = await fixture.build(
-        scenario: 'shadowed_type',
-        files: files,
-      );
+      final outcome = await fixture.build(scenario: 'shadowed_type', files: files);
 
       // Assert
       expect(outcome.compileErrors, isEmpty);
@@ -583,18 +511,12 @@ void main() {
             className: 'BadView',
             parameters: refusal.parameter,
             fields: refusal.field,
-            imports: [
-              'package:app/${refusal.scenario}/types.dart',
-              'package:flutter/foundation.dart',
-            ],
+            imports: ['package:app/${refusal.scenario}/types.dart', 'package:flutter/foundation.dart'],
           ),
         };
 
         // Act
-        final outcome = await fixture.build(
-          scenario: refusal.scenario,
-          files: files,
-        );
+        final outcome = await fixture.build(scenario: refusal.scenario, files: files);
 
         // Assert
         expect(outcome.code, isNull);
@@ -629,10 +551,7 @@ void main() {
       };
 
       // Act
-      final outcome = await fixture.build(
-        scenario: 'object_message',
-        files: files,
-      );
+      final outcome = await fixture.build(scenario: 'object_message', files: files);
 
       // Assert
       expect(
@@ -660,10 +579,7 @@ void main() {
       };
 
       // Act
-      final outcome = await fixture.build(
-        scenario: 'one_refused',
-        files: files,
-      );
+      final outcome = await fixture.build(scenario: 'one_refused', files: files);
 
       // Assert
       expect(outcome.error, contains('TagsView'));
@@ -691,22 +607,14 @@ void main() {
       final outcome = await fixture.build(
         scenario: 'builtin_names',
         files: files,
-        usage: usageOf(
-          scenario: 'builtin_names',
-          body: 'context.navigator.odd(get: 1, late: 2, required: 3);',
-        ),
+        usage: usageOf(scenario: 'builtin_names', body: 'context.navigator.odd(get: 1, late: 2, required: 3);'),
       );
 
       // Assert
       expect(outcome.compileErrors, isEmpty);
     });
 
-    for (final name in [
-      'T',
-      'routeLocation',
-      'routeSegment',
-      'encodeRouteValue',
-    ]) {
+    for (final name in ['T', 'routeLocation', 'routeSegment', 'encodeRouteValue']) {
       test('a parameter named $name compiles or is refused', () async {
         // Arrange
         final files = {
@@ -718,10 +626,7 @@ void main() {
         };
 
         // Act
-        final outcome = await fixture.build(
-          scenario: 'name_$name',
-          files: files,
-        );
+        final outcome = await fixture.build(scenario: 'name_$name', files: files);
 
         // Assert
         expect(outcome.compileErrors, isEmpty);
@@ -731,18 +636,11 @@ void main() {
     test(r'a parameter named with a $ is refused', () async {
       // Arrange
       final files = {
-        'odd_view.dart': simpleView(
-          className: 'OddView',
-          parameters: r'this.$state',
-          fields: r'final String? $state;',
-        ),
+        'odd_view.dart': simpleView(className: 'OddView', parameters: r'this.$state', fields: r'final String? $state;'),
       };
 
       // Act
-      final outcome = await fixture.build(
-        scenario: 'dollar_name',
-        files: files,
-      );
+      final outcome = await fixture.build(scenario: 'dollar_name', files: files);
 
       // Assert
       expect(outcome.error, contains(r'$'));
@@ -814,10 +712,7 @@ final class ItemsView<T> extends StatelessWidget {
       };
 
       // Act
-      final outcome = await fixture.build(
-        scenario: 'generic_view',
-        files: files,
-      );
+      final outcome = await fixture.build(scenario: 'generic_view', files: files);
 
       // Assert
       expect(outcome.error, contains('generic'));
@@ -825,18 +720,10 @@ final class ItemsView<T> extends StatelessWidget {
 
     test('a private class is refused', () async {
       // Arrange
-      final files = {
-        'hidden_view.dart': simpleView(
-          className: '_HiddenView',
-          name: 'hidden',
-        ),
-      };
+      final files = {'hidden_view.dart': simpleView(className: '_HiddenView', name: 'hidden')};
 
       // Act
-      final outcome = await fixture.build(
-        scenario: 'private_class',
-        files: files,
-      );
+      final outcome = await fixture.build(scenario: 'private_class', files: files);
 
       // Assert
       expect(outcome.error, contains('private'));
@@ -856,10 +743,7 @@ sealed class SealedView extends StatelessWidget {
       };
 
       // Act
-      final outcome = await fixture.build(
-        scenario: 'sealed_class',
-        files: files,
-      );
+      final outcome = await fixture.build(scenario: 'sealed_class', files: files);
 
       // Assert
       expect(outcome.error, isNotNull);
@@ -907,10 +791,7 @@ final class ItemView extends StatelessWidget {
       };
 
       // Act
-      final outcome = await fixture.build(
-        scenario: 'named_constructor',
-        files: files,
-      );
+      final outcome = await fixture.build(scenario: 'named_constructor', files: files);
 
       // Assert
       expect(outcome.error, contains('unnamed constructor'));
@@ -937,10 +818,7 @@ final class ItemView extends StatelessWidget {
       };
 
       // Act
-      final outcome = await fixture.build(
-        scenario: 'factory_constructor',
-        files: files,
-      );
+      final outcome = await fixture.build(scenario: 'factory_constructor', files: files);
 
       // Assert
       expect(outcome.compileErrors, isEmpty);
@@ -968,10 +846,7 @@ final class ItemView extends StatelessWidget {
       final outcome = await fixture.build(
         scenario: 'private_named',
         files: files,
-        usage: usageOf(
-          scenario: 'private_named',
-          body: 'context.navigator.item(1);',
-        ),
+        usage: usageOf(scenario: 'private_named', body: 'context.navigator.item(1);'),
       );
 
       // Assert
@@ -1058,12 +933,7 @@ const List<_Refusal> _refusals = [
     field: 'final (int, int)? value;',
     typeName: '(int, int)?',
   ),
-  _Refusal(
-    description: 'a dynamic',
-    scenario: 'refused_dynamic',
-    field: 'final dynamic value;',
-    typeName: 'dynamic',
-  ),
+  _Refusal(description: 'a dynamic', scenario: 'refused_dynamic', field: 'final dynamic value;', typeName: 'dynamic'),
   _Refusal(
     description: 'an Object?',
     scenario: 'refused_object_type',

@@ -54,12 +54,10 @@ extension NameCasesExtension on String {
   String get pascalCase => _words.map(_capitalized).join();
 
   /// The words of this name, in lower case.
-  List<String> get _words =>
-      replaceAllMapped(_camelHump, (match) => '${match[1]}_${match[2]}')
-          .split(_separators)
-          .where((word) => word.isNotEmpty)
-          .map((word) => word.toLowerCase())
-          .toList();
+  List<String> get _words => replaceAllMapped(
+    _camelHump,
+    (match) => '${match[1]}_${match[2]}',
+  ).split(_separators).where((word) => word.isNotEmpty).map((word) => word.toLowerCase()).toList();
 }
 
 /// A lower case letter or a digit followed by a capital, where camelCase
@@ -70,5 +68,4 @@ final RegExp _camelHump = RegExp('([a-z0-9])([A-Z])');
 final RegExp _separators = RegExp('[_-]+');
 
 /// [word] with its first letter in capital.
-String _capitalized(String word) =>
-    word.isEmpty ? word : word[0].toUpperCase() + word.substring(1);
+String _capitalized(String word) => word.isEmpty ? word : word[0].toUpperCase() + word.substring(1);

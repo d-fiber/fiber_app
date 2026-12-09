@@ -83,11 +83,8 @@ final class ProviderController extends ChangeNotifier {
   /// A controller driven by [service], refreshing the stats every
   /// [pollInterval], or only on demand when [pollInterval] is `null`, and
   /// keeping at most [maxEvents] events in the timeline.
-  ProviderController({
-    required this.service,
-    Duration? pollInterval = const Duration(seconds: 1),
-    int maxEvents = 5000,
-  }) : _timeline = EventTimeline(maxEvents) {
+  ProviderController({required this.service, Duration? pollInterval = const Duration(seconds: 1), int maxEvents = 5000})
+    : _timeline = EventTimeline(maxEvents) {
     _subscription = service.events.listen(_onEvent);
     service.connected.addListener(_onConnectionChanged);
     if (pollInterval != null) {
@@ -143,8 +140,7 @@ final class ProviderController extends ChangeNotifier {
   /// The id of the only notifier (`NotifierInfo.id`) whose events are
   /// visible, or `null` for all of them.
   NotifierId? get notifierFilter => _filter.notifierId;
-  set notifierFilter(NotifierId? value) =>
-      _updateTimeline(() => _filter.notifierId = value);
+  set notifierFilter(NotifierId? value) => _updateTimeline(() => _filter.notifierId = value);
 
   /// Which kinds of events are visible.
   TimelineKind get kind => _filter.kind;
@@ -152,8 +148,7 @@ final class ProviderController extends ChangeNotifier {
 
   /// Whether the first build of each builder is visible, `true` by default.
   bool get showsFirstBuilds => _filter.showsFirstBuilds;
-  set showsFirstBuilds(bool value) =>
-      _updateTimeline(() => _filter.showsFirstBuilds = value);
+  set showsFirstBuilds(bool value) => _updateTimeline(() => _filter.showsFirstBuilds = value);
 
   /// Whether the graph also shows the builders that left the widget tree.
   bool get showsDisposedBuilders => _showsDisposedBuilders;
@@ -165,35 +160,26 @@ final class ProviderController extends ChangeNotifier {
   /// The events matching the filters, newest first.
   ///
   /// Like the other lists below, it is cheap to read at every build.
-  List<ProviderEvent> get visibleEvents => _visibleEvents ??= _filter.apply(
-    events: _timeline.newestFirst,
-    resolver: _resolver,
-  );
+  List<ProviderEvent> get visibleEvents =>
+      _visibleEvents ??= _filter.apply(events: _timeline.newestFirst, resolver: _resolver);
 
   /// The builders of the last [stats], the most built first, or an empty
   /// list before any stats.
-  List<ConsumerInfo> get buildersByBuilds =>
-      _buildersByBuilds ??= List.unmodifiable(
-        <ConsumerInfo>[...?_stats?.consumers]
-          ..sort((a, b) => b.builds - a.builds),
-      );
+  List<ConsumerInfo> get buildersByBuilds => _buildersByBuilds ??= List.unmodifiable(
+    <ConsumerInfo>[...?_stats?.consumers]..sort((a, b) => b.builds - a.builds),
+  );
 
   /// The notifiers of the last [stats], the most uselessly notified first,
   /// or an empty list before any stats.
-  List<NotifierInfo> get notifiersByUselessNotifies =>
-      _notifiersByUselessNotifies ??= List.unmodifiable(
-        <NotifierInfo>[...?_stats?.notifiers]
-          ..sort((a, b) => b.uselessNotifies - a.uselessNotifies),
-      );
+  List<NotifierInfo> get notifiersByUselessNotifies => _notifiersByUselessNotifies ??= List.unmodifiable(
+    <NotifierInfo>[...?_stats?.notifiers]..sort((a, b) => b.uselessNotifies - a.uselessNotifies),
+  );
 
   /// The graph of the last [stats], with the disposed builders when
   /// [showsDisposedBuilders], or `null` before any stats.
   GraphLayout? get graphLayout => switch (_stats) {
     null => null,
-    final stats => _graphLayout ??= computeGraphLayout(
-      stats: stats,
-      includeDisposed: _showsDisposedBuilders,
-    ),
+    final stats => _graphLayout ??= computeGraphLayout(stats: stats, includeDisposed: _showsDisposedBuilders),
   };
 
   /// Finds the notifier of an event through the last [stats].
@@ -203,8 +189,7 @@ final class ProviderController extends ChangeNotifier {
   ///
   /// Newer runtimes send it in the event. For a rebuild event from an older
   /// runtime, it is found through the builder in the last [stats].
-  NotifierId? notifierIdOf(ProviderEvent event) =>
-      _resolver.notifierIdOf(event);
+  NotifierId? notifierIdOf(ProviderEvent event) => _resolver.notifierIdOf(event);
 
   /// Pauses the timeline, or resumes it and forgets the dropped events.
   void togglePause() => _updateTimeline(_timeline.togglePause);
@@ -242,8 +227,7 @@ final class ProviderController extends ChangeNotifier {
   /// Shows the on-device rebuild overlay when [isShown], hides it otherwise,
   /// then refreshes the stats, since showing it turns the tracking on.
   Future<void> setOverlay(bool isShown) async {
-    if (await _attemptThenNotify(() => service.setOverlay(isShown))
-        case final overlay?) {
+    if (await _attemptThenNotify(() => service.setOverlay(isShown)) case final overlay?) {
       _overlay = overlay;
     }
     await refreshStats();
@@ -341,9 +325,7 @@ final class ProviderController extends ChangeNotifier {
   /// then.
   void _notifyEventsAtNextFrame() {
     if (_eventsFrameCallbackId != null || _isDisposed) return;
-    _eventsFrameCallbackId = SchedulerBinding.instance.scheduleFrameCallback((
-      _,
-    ) {
+    _eventsFrameCallbackId = SchedulerBinding.instance.scheduleFrameCallback((_) {
       _eventsFrameCallbackId = null;
       notifyListeners();
     });

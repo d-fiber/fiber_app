@@ -77,16 +77,10 @@ Future<Map<String, int>> expectRebuilds({
       }
     },
   );
-  final expectation = _RebuildExpectation(
-    exactly: exactly,
-    others: others,
-    max: max,
-  );
+  final expectation = _RebuildExpectation(exactly: exactly, others: others, max: max);
   final errors = expectation.errorsIn(recording);
   if (errors.isNotEmpty) {
-    fail(
-      _describeFailure(errors: errors, recording: recording, reason: reason),
-    );
+    fail(_describeFailure(errors: errors, recording: recording, reason: reason));
   }
   return recording.counts;
 }
@@ -108,10 +102,8 @@ final class _RebuildExpectation {
   ];
 
   List<String> _exactlyErrors(Map<String, int> counts) => [
-    for (final MapEntry(key: label, value: expected)
-        in (exactly ?? const {}).entries)
-      if ((counts[label] ?? 0) != expected)
-        _describeExactlyError(label: label, expected: expected, counts: counts),
+    for (final MapEntry(key: label, value: expected) in (exactly ?? const {}).entries)
+      if ((counts[label] ?? 0) != expected) _describeExactlyError(label: label, expected: expected, counts: counts),
   ];
 
   String? _othersError(Map<String, int> counts) {
@@ -121,33 +113,17 @@ final class _RebuildExpectation {
     final actual = counts.entries
         .where((entry) => exactly == null || !exactly.containsKey(entry.key))
         .fold(0, (sum, entry) => sum + entry.value);
-    return actual == expected
-        ? null
-        : 'others: expected $expected build(s), got $actual';
+    return actual == expected ? null : 'others: expected $expected build(s), got $actual';
   }
 }
 
-String _describeExactlyError({
-  required String label,
-  required int expected,
-  required Map<String, int> counts,
-}) {
-  final hint = counts.containsKey(label) || expected == 0
-      ? ''
-      : ' (no builder labelled "$label" built)';
+String _describeExactlyError({required String label, required int expected, required Map<String, int> counts}) {
+  final hint = counts.containsKey(label) || expected == 0 ? '' : ' (no builder labelled "$label" built)';
   return '$label: expected $expected build(s), got ${counts[label] ?? 0}$hint';
 }
 
-String _describeFailure({
-  required List<String> errors,
-  required BudgetMeter recording,
-  required String? reason,
-}) {
-  final buffer = describeFailedCheck(
-    check: 'expectRebuilds',
-    errors: errors,
-    reason: reason,
-  );
+String _describeFailure({required List<String> errors, required BudgetMeter recording, required String? reason}) {
+  final buffer = describeFailedCheck(check: 'expectRebuilds', errors: errors, reason: reason);
   buffer
     ..writeln('Builds during the action:')
     ..write(recording.describeBuilds('  '));

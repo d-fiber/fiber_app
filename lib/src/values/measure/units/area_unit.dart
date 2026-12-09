@@ -41,73 +41,38 @@ import 'package:fiber_app/src/values/measure/units/scaled_unit.dart';
 /// ```
 enum AreaUnit implements ScaledUnit {
   /// A square millimeter.
-  squareMillimeter(
-    factor: 1e-6,
-    symbol: 'mm²',
-    names: ['mm2', 'square millimeter', 'square millimeters'],
-  ),
+  squareMillimeter(factor: 1e-6, symbol: 'mm²', names: ['mm2', 'square millimeter', 'square millimeters']),
 
   /// A square centimeter.
-  squareCentimeter(
-    factor: 1e-4,
-    symbol: 'cm²',
-    names: ['cm2', 'square centimeter', 'square centimeters'],
-  ),
+  squareCentimeter(factor: 1e-4, symbol: 'cm²', names: ['cm2', 'square centimeter', 'square centimeters']),
 
   /// A square meter, the SI unit of area.
   squareMeter(
     factor: 1,
     symbol: 'm²',
-    names: [
-      'm2',
-      'sqm',
-      'square meter',
-      'square meters',
-      'square metre',
-      'square metres',
-    ],
+    names: ['m2', 'sqm', 'square meter', 'square meters', 'square metre', 'square metres'],
   ),
 
   /// A hectare, 10000 square meters.
   hectare(factor: 10000, symbol: 'ha', names: ['hectare', 'hectares']),
 
   /// A square kilometer.
-  squareKilometer(
-    factor: 1000000,
-    symbol: 'km²',
-    names: ['km2', 'square kilometer', 'square kilometers'],
-  ),
+  squareKilometer(factor: 1000000, symbol: 'km²', names: ['km2', 'square kilometer', 'square kilometers']),
 
   /// A square inch, exactly 6.4516 square centimeters.
-  squareInch(
-    factor: 6.4516e-4,
-    symbol: 'in²',
-    names: ['in2', 'sq in', 'square inch', 'square inches'],
-  ),
+  squareInch(factor: 6.4516e-4, symbol: 'in²', names: ['in2', 'sq in', 'square inch', 'square inches']),
 
   /// A square foot, exactly 0.09290304 square meter.
-  squareFoot(
-    factor: 0.09290304,
-    symbol: 'ft²',
-    names: ['ft2', 'sq ft', 'square foot', 'square feet'],
-  ),
+  squareFoot(factor: 0.09290304, symbol: 'ft²', names: ['ft2', 'sq ft', 'square foot', 'square feet']),
 
   /// A square yard, exactly 0.83612736 square meter.
-  squareYard(
-    factor: 0.83612736,
-    symbol: 'yd²',
-    names: ['yd2', 'sq yd', 'square yard', 'square yards'],
-  ),
+  squareYard(factor: 0.83612736, symbol: 'yd²', names: ['yd2', 'sq yd', 'square yard', 'square yards']),
 
   /// An acre, 4840 square yards, exactly 4046.8564224 square meters.
   acre(factor: 4046.8564224, symbol: 'ac', names: ['acre', 'acres']),
 
   /// A square mile, 640 acres.
-  squareMile(
-    factor: 2589988.110336,
-    symbol: 'mi²',
-    names: ['mi2', 'sq mi', 'square mile', 'square miles'],
-  );
+  squareMile(factor: 2589988.110336, symbol: 'mi²', names: ['mi2', 'sq mi', 'square mile', 'square miles']);
 
   @override
   final double factor;
@@ -117,9 +82,5 @@ enum AreaUnit implements ScaledUnit {
   final List<String> names;
 
   /// A unit of [factor] square meters, written [symbol] and read by [names].
-  const AreaUnit({
-    required this.factor,
-    required this.symbol,
-    required this.names,
-  });
+  const AreaUnit({required this.factor, required this.symbol, required this.names});
 }

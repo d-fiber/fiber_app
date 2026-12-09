@@ -39,10 +39,8 @@ import '../support/bin_runner.dart';
 
 /// Runs [command] in [folder] with the Flutter SDK of the PATH, as a
 /// developer would in an app that depends on fiber_app.
-Future<ProcessResult> _run({
-  required List<String> command,
-  required String folder,
-}) => Process.run(command.first, command.sublist(1), workingDirectory: folder);
+Future<ProcessResult> _run({required List<String> command, required String folder}) =>
+    Process.run(command.first, command.sublist(1), workingDirectory: folder);
 
 /// A temporary Flutter app that depends on this fiber_app by path, its
 /// packages fetched, holding [files] with their texts.
@@ -54,10 +52,7 @@ Future<String> _appWithFiberApp(Map<String, String> files) async {
         '  fiber_app:\n    path: ${Directory.current.path}\n',
     ...files,
   });
-  final get = await _run(
-    command: ['flutter', 'pub', 'get', '--offline'],
-    folder: app,
-  );
+  final get = await _run(command: ['flutter', 'pub', 'get', '--offline'], folder: app);
   expect(get.exitCode, 0, reason: '${get.stdout}${get.stderr}');
   return app;
 }
@@ -65,24 +60,16 @@ Future<String> _appWithFiberApp(Map<String, String> files) async {
 void main() {
   test('dart run fiber_app:assets groups the files of one name', () async {
     // Arrange
-    final app = await _appWithFiberApp({
-      'assets/images/logo.png': '',
-      'assets/images/logo.svg': '',
-    });
+    final app = await _appWithFiberApp({'assets/images/logo.png': '', 'assets/images/logo.svg': ''});
 
     // Act
-    final result = await _run(
-      command: ['dart', 'run', 'fiber_app:assets'],
-      folder: app,
-    );
+    final result = await _run(command: ['dart', 'run', 'fiber_app:assets'], folder: app);
 
     // Assert
     expect(result.exitCode, 0, reason: '${result.stderr}');
     expect(
       File(p.join(app, 'lib/gen/assets.g.dart')).readAsStringSync(),
-      contains(
-        "GenAssetSvg get svg => const GenAssetSvg('assets/images/logo.svg');",
-      ),
+      contains("GenAssetSvg get svg => const GenAssetSvg('assets/images/logo.svg');"),
     );
     expect(
       File(p.join(app, 'pubspec.yaml')).readAsStringSync(),
@@ -90,31 +77,22 @@ void main() {
     );
   });
 
-  test(
-    'dart run fiber_app:assets_clean renames the getter it changes',
-    () async {
-      // Arrange
-      final app = await _appWithFiberApp({
-        'assets/images/logo.png': '',
-        'assets/images/logo.svg': '',
-        'lib/main.dart': 'final logo = Assets.images.logo.png;\n',
-      });
+  test('dart run fiber_app:assets_clean renames the getter it changes', () async {
+    // Arrange
+    final app = await _appWithFiberApp({
+      'assets/images/logo.png': '',
+      'assets/images/logo.svg': '',
+      'lib/main.dart': 'final logo = Assets.images.logo.png;\n',
+    });
 
-      // Act
-      final result = await _run(
-        command: ['dart', 'run', 'fiber_app:assets_clean', '--yes'],
-        folder: app,
-      );
+    // Act
+    final result = await _run(command: ['dart', 'run', 'fiber_app:assets_clean', '--yes'], folder: app);
 
-      // Assert
-      expect(result.exitCode, 0, reason: '${result.stderr}');
-      expect(File(p.join(app, 'assets/images/logo.svg')).existsSync(), isFalse);
-      expect(
-        File(p.join(app, 'lib/main.dart')).readAsStringSync(),
-        'final logo = Assets.images.logo;\n',
-      );
-    },
-  );
+    // Assert
+    expect(result.exitCode, 0, reason: '${result.stderr}');
+    expect(File(p.join(app, 'assets/images/logo.svg')).existsSync(), isFalse);
+    expect(File(p.join(app, 'lib/main.dart')).readAsStringSync(), 'final logo = Assets.images.logo;\n');
+  });
 
   test('the typed assets it writes compile in an app of fiber_app', () async {
     // Arrange
@@ -141,14 +119,8 @@ void main() {
     });
 
     // Act
-    final generate = await _run(
-      command: ['dart', 'run', 'fiber_app:assets'],
-      folder: app,
-    );
-    final analysis = await _run(
-      command: ['dart', 'analyze', '--fatal-infos', 'lib'],
-      folder: app,
-    );
+    final generate = await _run(command: ['dart', 'run', 'fiber_app:assets'], folder: app);
+    final analysis = await _run(command: ['dart', 'analyze', '--fatal-infos', 'lib'], folder: app);
 
     // Assert
     expect(generate.exitCode, 0, reason: '${generate.stderr}');
@@ -156,25 +128,15 @@ void main() {
       File(p.join(app, 'lib/gen/assets.g.dart')).readAsStringSync(),
       contains("import 'package:fiber_app/fiber_app.dart';"),
     );
-    expect(
-      analysis.stdout,
-      contains('No issues found'),
-      reason: '${analysis.stdout}',
-    );
+    expect(analysis.stdout, contains('No issues found'), reason: '${analysis.stdout}');
   });
 
   test('dart run fiber_app:assets stops on a name collision', () async {
     // Arrange
-    final app = await _appWithFiberApp({
-      'assets/logo_dark.png': '',
-      'assets/logo-dark.png': '',
-    });
+    final app = await _appWithFiberApp({'assets/logo_dark.png': '', 'assets/logo-dark.png': ''});
 
     // Act
-    final result = await _run(
-      command: ['dart', 'run', 'fiber_app:assets'],
-      folder: app,
-    );
+    final result = await _run(command: ['dart', 'run', 'fiber_app:assets'], folder: app);
 
     // Assert
     expect(result.exitCode, 65);

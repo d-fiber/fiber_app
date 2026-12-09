@@ -100,9 +100,7 @@ final class WitnessView extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Witness'),
-        actions: [
-          IconButton(onPressed: onPressed, icon: const Icon(Icons.settings)),
-        ],
+        actions: [IconButton(onPressed: onPressed, icon: const Icon(Icons.settings))],
       ),
       body: Column(
         mainAxisSize: MainAxisSize.min,
@@ -136,26 +134,16 @@ final class WitnessView extends StatelessWidget {
                   controlAffinity: ListTileControlAffinity.leading,
                   title: const Text('Done'),
                 ),
-                SwitchListTile(
-                  value: false,
-                  onChanged: (value) {},
-                  title: const Text('Sync'),
-                ),
+                SwitchListTile(value: false, onChanged: (value) {}, title: const Text('Sync')),
                 Center(
-                  child: FilledButton(
-                    onPressed: onPressed,
-                    child: const Text('Save'),
-                  ),
+                  child: FilledButton(onPressed: onPressed, child: const Text('Save')),
                 ),
               ],
             ),
           ),
         ],
       ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: onPressed,
-        child: const Icon(Icons.add),
-      ),
+      floatingActionButton: FloatingActionButton(onPressed: onPressed, child: const Icon(Icons.add)),
     );
   }
 }

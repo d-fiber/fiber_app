@@ -48,10 +48,7 @@ void main() {
     final root = readAssetTree(project: app, root: 'assets');
 
     // Assert
-    expect(root.allFiles.map((file) => file.path), [
-      'assets/images/app_logo.png',
-      'assets/images/icons/home.png',
-    ]);
+    expect(root.allFiles.map((file) => file.path), ['assets/images/app_logo.png', 'assets/images/icons/home.png']);
     final images = root.folders.single;
     expect(images.files.single.chain, 'Assets.images.appLogo');
     expect(images.folders.single.className, '_ImagesIcons');
@@ -77,14 +74,8 @@ void main() {
     expect(logo.chain, 'Assets.images.logo');
     expect(logo.className, '_ImagesLogo');
     expect(logo.files.map((file) => file.name), ['png', 'svg']);
-    expect(logo.files.map((file) => file.chain), [
-      'Assets.images.logo.png',
-      'Assets.images.logo.svg',
-    ]);
-    expect(
-      images.folders.single.loneFiles.single.chain,
-      'Assets.images.icons.home',
-    );
+    expect(logo.files.map((file) => file.chain), ['Assets.images.logo.png', 'Assets.images.logo.svg']);
+    expect(images.folders.single.loneFiles.single.chain, 'Assets.images.icons.home');
     expect(root.allFiles.map((file) => file.path), [
       'assets/images/logo.png',
       'assets/images/logo.svg',
@@ -135,11 +126,7 @@ void main() {
 
   test('stops when a folder has the name of a group next to it', () {
     // Arrange
-    final app = appWith([
-      'assets/images/logo/mark.png',
-      'assets/images/logo.png',
-      'assets/images/logo.svg',
-    ]);
+    final app = appWith(['assets/images/logo/mark.png', 'assets/images/logo.png', 'assets/images/logo.svg']);
 
     // Act
     AssetFolder read() => readAssetTree(project: app, root: 'assets');
@@ -173,20 +160,14 @@ void main() {
 
   test('gives a number to a class name another folder already has', () {
     // Arrange
-    final app = appWith([
-      'assets/images/logo.png',
-      'assets/images/logo.svg',
-      'assets/images_logo/mark.png',
-    ]);
+    final app = appWith(['assets/images/logo.png', 'assets/images/logo.svg', 'assets/images_logo/mark.png']);
 
     // Act
     final root = readAssetTree(project: app, root: 'assets');
 
     // Assert
     final images = root.folders.firstWhere((folder) => folder.name == 'images');
-    final imagesLogo = root.folders.firstWhere(
-      (folder) => folder.name == 'imagesLogo',
-    );
+    final imagesLogo = root.folders.firstWhere((folder) => folder.name == 'imagesLogo');
     expect(images.groups.single.className, '_ImagesLogo');
     expect(imagesLogo.className, '_ImagesLogo2');
   });
@@ -213,9 +194,7 @@ void main() {
     expect(root.loneFiles.single.name, 'itS');
     expect(
       assetsSourceOf(root: root, runtimeImport: fiberAppLibrary),
-      contains(
-        r"static const GenAssetJsonFile itS = GenAssetJsonFile('assets/it\'s\$.json');",
-      ),
+      contains(r"static const GenAssetJsonFile itS = GenAssetJsonFile('assets/it\'s\$.json');"),
     );
   });
 
@@ -234,10 +213,7 @@ void main() {
 
     // Assert
     expect(root.allFiles.map((file) => file.path), ['assets/images/logo.png']);
-    expect(root.allVariantSubfolderFiles, [
-      'assets/screens/2.0x/2.0x/home.png',
-      'assets/images/2.0x/icons/home.png',
-    ]);
+    expect(root.allVariantSubfolderFiles, ['assets/screens/2.0x/2.0x/home.png', 'assets/images/2.0x/icons/home.png']);
     expect(root.allOrphanVariants, isEmpty);
   });
 }

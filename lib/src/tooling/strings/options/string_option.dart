@@ -62,6 +62,5 @@ enum StringOption {
   bool get takesValue => valueName != null;
 
   /// How the usage line shows this option: `[--output <file.dart>]`.
-  String get usage =>
-      ['[$flag', if (valueName case final value?) ' $value', ']'].join();
+  String get usage => ['[$flag', if (valueName case final value?) ' $value', ']'].join();
 }

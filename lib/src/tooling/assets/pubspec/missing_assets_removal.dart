@@ -52,39 +52,16 @@ import 'package:yaml_edit/yaml_edit.dart';
 /// );
 /// cleanup.removed; // [assets/old_logo.png]
 /// ```
-PubspecCleanup removeMissingAssets({
-  required String yaml,
-  required String project,
-  required String root,
-}) {
-  final assets = _removeMissingAssetEntries(
-    yaml: yaml,
-    project: project,
-    root: root,
-  );
-  final fonts = _removeMissingFonts(
-    yaml: assets.yaml,
-    project: project,
-    root: root,
-  );
-  final shaders = _removeMissingShaders(
-    yaml: fonts.yaml,
-    project: project,
-    root: root,
-  );
-  return PubspecCleanup(
-    yaml: shaders.yaml,
-    removed: [...assets.removed, ...fonts.removed, ...shaders.removed],
-  );
+PubspecCleanup removeMissingAssets({required String yaml, required String project, required String root}) {
+  final assets = _removeMissingAssetEntries(yaml: yaml, project: project, root: root);
+  final fonts = _removeMissingFonts(yaml: assets.yaml, project: project, root: root);
+  final shaders = _removeMissingShaders(yaml: fonts.yaml, project: project, root: root);
+  return PubspecCleanup(yaml: shaders.yaml, removed: [...assets.removed, ...fonts.removed, ...shaders.removed]);
 }
 
 /// The pubspec [yaml] without the fonts of `flutter: fonts:` under [root]
 /// whose file no longer exists in the app at [project].
-PubspecCleanup _removeMissingFonts({
-  required String yaml,
-  required String project,
-  required String root,
-}) {
+PubspecCleanup _removeMissingFonts({required String yaml, required String project, required String root}) {
   final families = switch (loadYaml(yaml)) {
     {'flutter': {'fonts': final List<Object?> families}} => families,
     _ => const <Object?>[],
@@ -99,8 +76,7 @@ PubspecCleanup _removeMissingFonts({
     };
     final missing = [
       for (var font = 0; font < fonts.length; font++)
-        if (fonts[font] case {'asset': final String asset}
-            when _isGone(project: project, root: root, path: asset))
+        if (fonts[font] case {'asset': final String asset} when _isGone(project: project, root: root, path: asset))
           font,
     ];
     if (missing.isEmpty) continue;
@@ -128,20 +104,14 @@ PubspecCleanup _removeMissingFonts({
 
 /// The pubspec [yaml] without the shaders of `flutter: shaders:` under
 /// [root] whose file no longer exists in the app at [project].
-PubspecCleanup _removeMissingShaders({
-  required String yaml,
-  required String project,
-  required String root,
-}) {
+PubspecCleanup _removeMissingShaders({required String yaml, required String project, required String root}) {
   final shaders = switch (loadYaml(yaml)) {
     {'flutter': {'shaders': final List<Object?> shaders}} => shaders,
     _ => const <Object?>[],
   };
   final missing = [
     for (var index = 0; index < shaders.length; index++)
-      if (shaders[index] case final String path
-          when _isGone(project: project, root: root, path: path))
-        index,
+      if (shaders[index] case final String path when _isGone(project: project, root: root, path: path)) index,
   ];
   if (missing.isEmpty) return PubspecCleanup(yaml: yaml, removed: const []);
   final editor = YamlEditor(yaml);
@@ -163,30 +133,19 @@ PubspecCleanup _removeMissingShaders({
 
 /// Whether the file [path], under [root], no longer exists in the app at
 /// [project].
-bool _isGone({
-  required String project,
-  required String root,
-  required String path,
-}) {
+bool _isGone({required String project, required String root, required String path}) {
   final normalized = p.posix.normalize(path);
-  return _isUnder(root: root, path: normalized) &&
-      !_exists(project: project, path: normalized);
+  return _isUnder(root: root, path: normalized) && !_exists(project: project, path: normalized);
 }
 
 /// The pubspec [yaml] without the entries of `flutter: assets:` under
 /// [root] whose file or folder no longer exists in the app at [project].
-PubspecCleanup _removeMissingAssetEntries({
-  required String yaml,
-  required String project,
-  required String root,
-}) {
+PubspecCleanup _removeMissingAssetEntries({required String yaml, required String project, required String root}) {
   final paths = assetEntryPathsOf(yaml);
   final missing = <int>[];
   final removed = <String>[];
   for (var index = 0; index < paths.length; index++) {
-    if (paths[index] case final path?
-        when _isUnder(root: root, path: path) &&
-            !_exists(project: project, path: path)) {
+    if (paths[index] case final path? when _isUnder(root: root, path: path) && !_exists(project: project, path: path)) {
       missing.add(index);
       removed.add(path);
     }
@@ -197,9 +156,7 @@ PubspecCleanup _removeMissingAssetEntries({
     return PubspecCleanup(yaml: editor.toString(), removed: removed);
   }
   return PubspecCleanup(
-    yaml:
-        _withoutLines(yaml: yaml, indexes: missing) ??
-        _withoutEntries(yaml: yaml, indexes: missing),
+    yaml: _withoutLines(yaml: yaml, indexes: missing) ?? _withoutEntries(yaml: yaml, indexes: missing),
     removed: removed,
   );
 }
@@ -208,9 +165,7 @@ PubspecCleanup _removeMissingAssetEntries({
 /// ending with `/`, exists.
 bool _exists({required String project, required String path}) {
   final location = p.join(project, path);
-  return path.endsWith('/')
-      ? Directory(location).existsSync()
-      : File(location).existsSync();
+  return path.endsWith('/') ? Directory(location).existsSync() : File(location).existsSync();
 }
 
 /// [yaml] without the entries at [indexes] of `flutter: assets:`, for any
@@ -228,10 +183,7 @@ String _withoutEntries({required String yaml, required List<int> indexes}) {
 /// (a flow list `[a, b]`, a map entry with flavors).
 String? _withoutLines({required String yaml, required List<int> indexes}) {
   final assets = switch (loadYamlNode(yaml)) {
-    YamlMap(
-      nodes: {'flutter': YamlMap(nodes: {'assets': final YamlList list})},
-    ) =>
-      list,
+    YamlMap(nodes: {'flutter': YamlMap(nodes: {'assets': final YamlList list})}) => list,
     _ => null,
   };
   if (assets == null || assets.style != CollectionStyle.BLOCK) return null;
@@ -257,8 +209,6 @@ String? _withoutLines({required String yaml, required List<int> indexes}) {
 /// Whether [path], a file or a folder ending with `/`, is [root] or under
 /// it.
 bool _isUnder({required String root, required String path}) {
-  final withoutSlash = path.endsWith('/')
-      ? path.substring(0, path.length - 1)
-      : path;
+  final withoutSlash = path.endsWith('/') ? path.substring(0, path.length - 1) : path;
   return withoutSlash == root || p.posix.isWithin(root, withoutSlash);
 }

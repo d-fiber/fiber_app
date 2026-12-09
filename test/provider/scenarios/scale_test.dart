@@ -49,14 +49,10 @@ final class _Counter extends ProviderNotifier<_CountState> {
   }
 }
 
-Widget _wrap(Widget child) =>
-    Directionality(textDirection: TextDirection.ltr, child: child);
+Widget _wrap(Widget child) => Directionality(textDirection: TextDirection.ltr, child: child);
 
 Widget _shown({required _Counter counter, required Widget child}) =>
-    Provider<_Counter>.value(
-      value: counter,
-      builder: (context, provider, _) => child,
-    );
+    Provider<_Counter>.value(value: counter, builder: (context, provider, _) => child);
 
 /// [depth] builders nested in each other, each counting its builds in
 /// [builds] at its own depth.
@@ -72,111 +68,99 @@ Widget _nested({required int depth, required List<int> builds, int level = 0}) {
 }
 
 void main() {
-  testWidgets(
-    'a thousand screens are all disposed when they leave, with no listener left',
-    (tester) async {
-      // Arrange
-      final created = <_Counter>[];
-      final disposed = <ProviderNotifier<Object?>>{};
-      final removeLifecycleListener = debugAddNotifierLifecycleListener((
-        notifier,
-        isCreated,
-      ) {
-        if (!isCreated) disposed.add(notifier);
-      });
-      addTearDown(removeLifecycleListener);
-      await tester.pumpWidget(
-        _wrap(
-          Column(
+  testWidgets('a thousand screens are all disposed when they leave, with no listener left', (tester) async {
+    // Arrange
+    final created = <_Counter>[];
+    final disposed = <ProviderNotifier<Object?>>{};
+    final removeLifecycleListener = debugAddNotifierLifecycleListener((notifier, isCreated) {
+      if (!isCreated) disposed.add(notifier);
+    });
+    addTearDown(removeLifecycleListener);
+    await tester.pumpWidget(
+      _wrap(
+        Column(
+          children: [
+            for (var i = 0; i < 1000; i++)
+              Provider<_Counter>(
+                create: (_) {
+                  final counter = _Counter();
+                  created.add(counter);
+                  return counter;
+                },
+                builder: (context, provider, child) =>
+                    ProviderBuilder<_Counter>(select: (p) => p.state.value, builder: (p) => const SizedBox()),
+              ),
+          ],
+        ),
+      ),
+    );
+
+    // Act
+    await tester.pumpWidget(const SizedBox());
+
+    // Assert
+    expect(created, hasLength(1000));
+    expect(disposed, hasLength(1000));
+    expect(created.where((counter) => counter.debugHasListeners), isEmpty);
+  });
+
+  testWidgets('two thousand builders: a notify runs each select at most twice and builds only what changed', (
+    tester,
+  ) async {
+    // Arrange
+    final counter = _Counter();
+    var selects = 0;
+    var builds = 0;
+    await tester.pumpWidget(
+      _wrap(
+        _shown(
+          counter: counter,
+          child: Column(
             children: [
-              for (var i = 0; i < 1000; i++)
-                Provider<_Counter>(
-                  create: (_) {
-                    final counter = _Counter();
-                    created.add(counter);
-                    return counter;
+              for (var i = 0; i < 2000; i++)
+                ProviderBuilder<_Counter>(
+                  select: (p) {
+                    selects++;
+                    return p.state.value ~/ 2;
                   },
-                  builder: (context, provider, child) =>
-                      ProviderBuilder<_Counter>(
-                        select: (p) => p.state.value,
-                        builder: (p) => const SizedBox(),
-                      ),
+                  builder: (p) {
+                    builds++;
+                    return const SizedBox();
+                  },
                 ),
             ],
           ),
         ),
-      );
+      ),
+    );
+    selects = 0;
+    builds = 0;
 
-      // Act
-      await tester.pumpWidget(const SizedBox());
+    // Act
+    counter.increment();
+    await tester.pump();
 
-      // Assert
-      expect(created, hasLength(1000));
-      expect(disposed, hasLength(1000));
-      expect(created.where((counter) => counter.debugHasListeners), isEmpty);
-    },
-  );
+    // Assert
+    expect(selects, 2000, reason: '1 ~/ 2 is still 0: one check each');
+    expect(builds, 0);
 
-  testWidgets(
-    'two thousand builders: a notify runs each select at most twice and builds only what changed',
-    (tester) async {
-      // Arrange
-      final counter = _Counter();
-      var selects = 0;
-      var builds = 0;
-      await tester.pumpWidget(
-        _wrap(
-          _shown(
-            counter: counter,
-            child: Column(
-              children: [
-                for (var i = 0; i < 2000; i++)
-                  ProviderBuilder<_Counter>(
-                    select: (p) {
-                      selects++;
-                      return p.state.value ~/ 2;
-                    },
-                    builder: (p) {
-                      builds++;
-                      return const SizedBox();
-                    },
-                  ),
-              ],
-            ),
-          ),
-        ),
-      );
-      selects = 0;
-      builds = 0;
+    // Act
+    selects = 0;
+    counter.increment();
+    await tester.pump();
 
-      // Act
-      counter.increment();
-      await tester.pump();
+    // Assert
+    expect(selects, 4000, reason: 'one check, then one read by the build');
+    expect(builds, 2000);
 
-      // Assert
-      expect(selects, 2000, reason: '1 ~/ 2 is still 0: one check each');
-      expect(builds, 0);
+    // Act
+    await tester.pumpWidget(const SizedBox());
 
-      // Act
-      selects = 0;
-      counter.increment();
-      await tester.pump();
+    // Assert
+    expect(counter.debugHasListeners, isFalse);
+  });
 
-      // Assert
-      expect(selects, 4000, reason: 'one check, then one read by the build');
-      expect(builds, 2000);
-
-      // Act
-      await tester.pumpWidget(const SizedBox());
-
-      // Assert
-      expect(counter.debugHasListeners, isFalse);
-    },
-  );
-
-  testWidgets('two hundred nested builders each build once per change', (
-    tester,
-  ) async {
+  testWidgets('two hundred nested builders each build once per change', (tester) async {
     // Arrange
     const depth = 200;
     final counter = _Counter();
@@ -199,46 +183,43 @@ void main() {
     expect(builds.where((count) => count != 1), isEmpty);
   });
 
-  testWidgets(
-    'a long session of notifies builds once per frame and keeps the debug log bounded',
-    (tester) async {
-      // Arrange
-      resetProviderStats();
-      addTearDown(() {
-        ProviderDebug.disable();
-        ProviderDebug.reset();
-      });
-      final counter = _Counter();
-      var builds = 0;
-      await tester.pumpWidget(
-        _wrap(
-          _shown(
-            counter: counter,
-            child: ProviderBuilder<_Counter>(
-              select: (p) => p.state.value,
-              builder: (p) {
-                builds++;
-                return Text('${p.state.value}');
-              },
-            ),
+  testWidgets('a long session of notifies builds once per frame and keeps the debug log bounded', (tester) async {
+    // Arrange
+    resetProviderStats();
+    addTearDown(() {
+      ProviderDebug.disable();
+      ProviderDebug.reset();
+    });
+    final counter = _Counter();
+    var builds = 0;
+    await tester.pumpWidget(
+      _wrap(
+        _shown(
+          counter: counter,
+          child: ProviderBuilder<_Counter>(
+            select: (p) => p.state.value,
+            builder: (p) {
+              builds++;
+              return Text('${p.state.value}');
+            },
           ),
         ),
-      );
-      builds = 0;
+      ),
+    );
+    builds = 0;
 
-      // Act
-      for (var frame = 0; frame < 2000; frame++) {
-        counter
-          ..increment()
-          ..increment();
-        await tester.pump();
-      }
+    // Act
+    for (var frame = 0; frame < 2000; frame++) {
+      counter
+        ..increment()
+        ..increment();
+      await tester.pump();
+    }
 
-      // Assert
-      expect(builds, 2000);
-      expect(find.text('4000'), findsOneWidget);
-      expect(ProviderDebug.rebuildLog.length, _maxRebuildLogEntries);
-      expect(ProviderDebug.statsFor(counter)?.uselessNotifies, 0);
-    },
-  );
+    // Assert
+    expect(builds, 2000);
+    expect(find.text('4000'), findsOneWidget);
+    expect(ProviderDebug.rebuildLog.length, _maxRebuildLogEntries);
+    expect(ProviderDebug.statsFor(counter)?.uselessNotifies, 0);
+  });
 }

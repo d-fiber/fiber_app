@@ -41,15 +41,12 @@ final class _Screen extends StatelessWidget {
   const _Screen(this.label);
 
   @override
-  Widget build(BuildContext context) =>
-      Text('$label ${TickerMode.valuesOf(context).enabled}');
+  Widget build(BuildContext context) => Text('$label ${TickerMode.valuesOf(context).enabled}');
 }
 
 /// The route of the screen on top.
-ModalRoute<Object?>? _topRoute({
-  required WidgetTester tester,
-  required String label,
-}) => ModalRoute.of(tester.element(find.textContaining(label)));
+ModalRoute<Object?>? _topRoute({required WidgetTester tester, required String label}) =>
+    ModalRoute.of(tester.element(find.textContaining(label)));
 
 Future<AppRouter> _pumpApp({
   required WidgetTester tester,
@@ -92,39 +89,29 @@ void main() {
       // Assert
       final route = _topRoute(tester: tester, label: 'b');
       expect(route?.transitionDuration, const Duration(milliseconds: 350));
-      expect(
-        route?.reverseTransitionDuration,
-        const Duration(milliseconds: 500),
-      );
+      expect(route?.reverseTransitionDuration, const Duration(milliseconds: 500));
       expect(route, isA<CupertinoRouteTransitionMixin<Object?>>());
-      expect(
-        (route as CupertinoRouteTransitionMixin<Object?>?)?.popGestureEnabled,
-        isFalse,
-      );
+      expect((route as CupertinoRouteTransitionMixin<Object?>?)?.popGestureEnabled, isFalse);
     },
   );
 
-  testWidgets(
-    'system on Android is a fade of 250 ms',
-    variant: TargetPlatformVariant.only(TargetPlatform.android),
-    (tester) async {
-      // Arrange
-      final router = await _pumpApp(tester: tester);
-
-      // Act
-      unawaited(router.push<void>(location: '/b'));
-      await tester.pumpAndSettle();
-
-      // Assert
-      final route = _topRoute(tester: tester, label: 'b');
-      expect(route?.transitionDuration, const Duration(milliseconds: 250));
-      expect(route, isNot(isA<CupertinoRouteTransitionMixin<Object?>>()));
-    },
-  );
-
-  testWidgets('the transition of the view wins over the one of the router', (
+  testWidgets('system on Android is a fade of 250 ms', variant: TargetPlatformVariant.only(TargetPlatform.android), (
     tester,
   ) async {
+    // Arrange
+    final router = await _pumpApp(tester: tester);
+
+    // Act
+    unawaited(router.push<void>(location: '/b'));
+    await tester.pumpAndSettle();
+
+    // Assert
+    final route = _topRoute(tester: tester, label: 'b');
+    expect(route?.transitionDuration, const Duration(milliseconds: 250));
+    expect(route, isNot(isA<CupertinoRouteTransitionMixin<Object?>>()));
+  });
+
+  testWidgets('the transition of the view wins over the one of the router', (tester) async {
     // Arrange
     final router = await _pumpApp(
       tester: tester,
@@ -137,32 +124,19 @@ void main() {
     await tester.pumpAndSettle();
 
     // Assert
-    expect(
-      _topRoute(tester: tester, label: 'b')?.transitionDuration,
-      Duration.zero,
-    );
+    expect(_topRoute(tester: tester, label: 'b')?.transitionDuration, Duration.zero);
   });
 
-  testWidgets('the transition of the call wins over the one of the view', (
-    tester,
-  ) async {
+  testWidgets('the transition of the call wins over the one of the view', (tester) async {
     // Arrange
-    final router = await _pumpApp(
-      tester: tester,
-      viewTransition: NavigatorTransition.none,
-    );
+    final router = await _pumpApp(tester: tester, viewTransition: NavigatorTransition.none);
 
     // Act
-    unawaited(
-      router.push<void>(location: '/b', transition: NavigatorTransition.fade),
-    );
+    unawaited(router.push<void>(location: '/b', transition: NavigatorTransition.fade));
     await tester.pumpAndSettle();
 
     // Assert
-    expect(
-      _topRoute(tester: tester, label: 'b')?.transitionDuration,
-      const Duration(milliseconds: 250),
-    );
+    expect(_topRoute(tester: tester, label: 'b')?.transitionDuration, const Duration(milliseconds: 250));
   });
 
   testWidgets('a custom transition uses its own durations', (tester) async {
@@ -214,9 +188,5 @@ void main() {
   });
 }
 
-Widget _scale(
-  BuildContext context,
-  Animation<double> animation,
-  Animation<double> secondaryAnimation,
-  Widget child,
-) => ScaleTransition(scale: animation, child: child);
+Widget _scale(BuildContext context, Animation<double> animation, Animation<double> secondaryAnimation, Widget child) =>
+    ScaleTransition(scale: animation, child: child);

@@ -63,10 +63,5 @@ final class RebuildStep {
 
   /// A step named [name] that runs [action], then pumps frames unless
   /// [pump] is `false`, and checks [budget] if given.
-  const RebuildStep({
-    required this.name,
-    required this.action,
-    this.pump = true,
-    this.budget,
-  });
+  const RebuildStep({required this.name, required this.action, this.pump = true, this.budget});
 }

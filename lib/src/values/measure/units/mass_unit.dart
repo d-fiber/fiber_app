@@ -42,35 +42,19 @@ import 'package:fiber_app/src/values/measure/units/scaled_unit.dart';
 /// ```
 enum MassUnit implements ScaledUnit {
   /// A microgram, a millionth of a gram.
-  microgram(
-    factor: 1e-9,
-    symbol: 'µg',
-    names: ['μg', 'ug', 'mcg', 'microgram', 'micrograms'],
-  ),
+  microgram(factor: 1e-9, symbol: 'µg', names: ['μg', 'ug', 'mcg', 'microgram', 'micrograms']),
 
   /// A milligram, a thousandth of a gram.
   milligram(factor: 1e-6, symbol: 'mg', names: ['milligram', 'milligrams']),
 
   /// A gram, a thousandth of a kilogram.
-  gram(
-    factor: 1e-3,
-    symbol: 'g',
-    names: ['gram', 'grams', 'gramme', 'grammes'],
-  ),
+  gram(factor: 1e-3, symbol: 'g', names: ['gram', 'grams', 'gramme', 'grammes']),
 
   /// A kilogram, the SI base unit of mass.
-  kilogram(
-    factor: 1,
-    symbol: 'kg',
-    names: ['kilogram', 'kilograms', 'kilogramme', 'kilogrammes'],
-  ),
+  kilogram(factor: 1, symbol: 'kg', names: ['kilogram', 'kilograms', 'kilogramme', 'kilogrammes']),
 
   /// A metric tonne, 1000 kilograms.
-  tonne(
-    factor: 1000,
-    symbol: 't',
-    names: ['tonne', 'tonnes', 'metric ton', 'metric tons'],
-  ),
+  tonne(factor: 1000, symbol: 't', names: ['tonne', 'tonnes', 'metric ton', 'metric tons']),
 
   /// An avoirdupois ounce, a sixteenth of a pound, exactly 28.349523125 grams.
   ounce(factor: 0.028349523125, symbol: 'oz', names: ['ounce', 'ounces']),
@@ -82,18 +66,10 @@ enum MassUnit implements ScaledUnit {
   stone(factor: 6.35029318, symbol: 'st', names: ['stone', 'stones']),
 
   /// A US short ton, 2000 pounds, exactly 907.18474 kilograms.
-  shortTon(
-    factor: 907.18474,
-    symbol: 'sh tn',
-    names: ['short ton', 'short tons', 'US ton', 'US tons'],
-  ),
+  shortTon(factor: 907.18474, symbol: 'sh tn', names: ['short ton', 'short tons', 'US ton', 'US tons']),
 
   /// An imperial long ton, 2240 pounds, exactly 1016.0469088 kilograms.
-  longTon(
-    factor: 1016.0469088,
-    symbol: 'long tn',
-    names: ['long ton', 'long tons', 'imperial ton', 'imperial tons'],
-  );
+  longTon(factor: 1016.0469088, symbol: 'long tn', names: ['long ton', 'long tons', 'imperial ton', 'imperial tons']);
 
   @override
   final double factor;
@@ -103,9 +79,5 @@ enum MassUnit implements ScaledUnit {
   final List<String> names;
 
   /// A unit of [factor] kilograms, written [symbol] and read by [names].
-  const MassUnit({
-    required this.factor,
-    required this.symbol,
-    required this.names,
-  });
+  const MassUnit({required this.factor, required this.symbol, required this.names});
 }

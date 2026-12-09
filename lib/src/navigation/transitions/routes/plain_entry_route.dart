@@ -46,9 +46,6 @@ abstract base class PlainEntryRoute extends PageRoute<Object?> with EntryRoute {
   String? get barrierLabel => null;
 
   @override
-  Widget buildPage(
-    BuildContext context,
-    Animation<double> animation,
-    Animation<double> secondaryAnimation,
-  ) => content();
+  Widget buildPage(BuildContext context, Animation<double> animation, Animation<double> secondaryAnimation) =>
+      content();
 }

@@ -40,8 +40,7 @@ const String _csv =
     'settings;sync_now;Sync now;Synchroniser\n';
 
 List<String> _families(String csv) => <String>[
-  for (final string in RepeatedString.allIn(StringTable.parse(csv)))
-    '${string.keys.join(', ')} -> ${string.target}',
+  for (final string in RepeatedString.allIn(StringTable.parse(csv))) '${string.keys.join(', ')} -> ${string.target}',
 ];
 
 void main() {
@@ -77,9 +76,7 @@ void main() {
     );
 
     // Assert
-    expect(families, <String>[
-      'tasks.cancel, common.cancelAction -> common.cancelAction',
-    ]);
+    expect(families, <String>['tasks.cancel, common.cancelAction -> common.cancelAction']);
   });
 
   test('a long text keeps the id of its first row', () {
@@ -124,10 +121,7 @@ void main() {
     final table = StringTable.parse(_csv);
 
     // Act
-    final moved = CommonStrings.of(
-      csv: _csv,
-      repeated: RepeatedString.allIn(table),
-    );
+    final moved = CommonStrings.of(csv: _csv, repeated: RepeatedString.allIn(table));
 
     // Assert
     expect(
@@ -138,15 +132,12 @@ void main() {
       'tasks;remove;Remove;Supprimer\n'
       'settings;sync_now;Sync now;Synchroniser\n',
     );
-    expect(
-      moved.renames.map((from, to) => MapEntry('$from', '$to')),
-      <String, String>{
-        'app.title': 'common.tasks',
-        'tasks.title': 'common.tasks',
-        'tasks.settings': 'common.settings',
-        'settings.title': 'common.settings',
-      },
-    );
+    expect(moved.renames.map((from, to) => MapEntry('$from', '$to')), <String, String>{
+      'app.title': 'common.tasks',
+      'tasks.title': 'common.tasks',
+      'tasks.settings': 'common.settings',
+      'settings.title': 'common.settings',
+    });
   });
 
   test('the new row follows the rows of common, quotes and CRLF kept', () {
@@ -158,10 +149,7 @@ void main() {
         'home;hi;"Hello; you"';
 
     // Act
-    final moved = CommonStrings.of(
-      csv: csv,
-      repeated: RepeatedString.allIn(StringTable.parse(csv)),
-    );
+    final moved = CommonStrings.of(csv: csv, repeated: RepeatedString.allIn(StringTable.parse(csv)));
 
     // Assert
     expect(
@@ -180,10 +168,7 @@ void main() {
         'tasks;cancel;Cancel\n';
 
     // Act
-    final moved = CommonStrings.of(
-      csv: csv,
-      repeated: RepeatedString.allIn(StringTable.parse(csv)),
-    );
+    final moved = CommonStrings.of(csv: csv, repeated: RepeatedString.allIn(StringTable.parse(csv)));
 
     // Assert
     expect(moved.csv, 'group;id;en\ncommon;cancel;Cancel\n');
@@ -192,10 +177,7 @@ void main() {
   test('the chains of the moved strings read their new key', () {
     // Arrange
     final table = StringTable.parse(_csv);
-    final moved = CommonStrings.of(
-      csv: _csv,
-      repeated: RepeatedString.allIn(table),
-    );
+    final moved = CommonStrings.of(csv: _csv, repeated: RepeatedString.allIn(table));
     const source = '''
 import '../../../strings/sharing/gen/strings.g.dart' as strings;
 
@@ -225,9 +207,7 @@ final e = S.languageOf(Language.fr).common.settings;
 
   test('a group read whole is known, so its strings stay', () {
     // Act
-    final groups = StringChains.of(
-      'final texts = S.tasks; final a = S.add.save;',
-    ).wholeGroups;
+    final groups = StringChains.of('final texts = S.tasks; final a = S.add.save;').wholeGroups;
 
     // Assert
     expect(groups, <GroupName>{const GroupName('tasks')});
@@ -235,9 +215,7 @@ final e = S.languageOf(Language.fr).common.settings;
 
   test('languageOf kept whole is known, so no string moves', () {
     // Act
-    final chains = StringChains.of(
-      'final french = S.languageOf(Language.fr); final a = S.add.save;',
-    );
+    final chains = StringChains.of('final french = S.languageOf(Language.fr); final a = S.add.save;');
 
     // Assert
     expect(chains.readsEveryGroup, isTrue);

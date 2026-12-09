@@ -50,12 +50,7 @@ void main() {
         for (final style in FormatStyle.values) {
           for (final value in _values) {
             final digits = value is double ? 1 : 0;
-            final text = helper.format(
-              value: value,
-              unit: unit,
-              style: style,
-              digits: digits,
-            );
+            final text = helper.format(value: value, unit: unit, style: style, digits: digits);
             if (text.trim().isEmpty || text.contains('{')) {
               wrong.add('$unit $style $value: $text');
             }
@@ -76,9 +71,7 @@ void main() {
       const sizes = [999, 1000, 1001];
 
       // Act
-      final texts = [
-        for (final size in sizes) english.fileSize(size: DataSize.bytes(size)),
-      ];
+      final texts = [for (final size in sizes) english.fileSize(size: DataSize.bytes(size))];
 
       // Assert
       expect(texts, ['999 byte', '1.0 kB', '1.0 kB']);
@@ -101,9 +94,7 @@ void main() {
 
       // Act
       final one = english.fileSize(size: const DataSize.bytes(petabyte));
-      final many = english.fileSize(
-        size: const DataSize.bytes(petabyte * 1000),
-      );
+      final many = english.fileSize(size: const DataSize.bytes(petabyte * 1000));
 
       // Assert
       expect(one, '1.0 PB');
@@ -115,18 +106,9 @@ void main() {
       final french = _helper('fr');
 
       // Act
-      final englishKilobyte = english.fileSize(
-        size: const DataSize.bytes(1000),
-        style: .long,
-      );
-      final frenchKilobyte = french.fileSize(
-        size: const DataSize.bytes(1000),
-        style: .long,
-      );
-      final englishByte = english.fileSize(
-        size: const DataSize.bytes(1),
-        style: .long,
-      );
+      final englishKilobyte = english.fileSize(size: const DataSize.bytes(1000), style: .long);
+      final frenchKilobyte = french.fileSize(size: const DataSize.bytes(1000), style: .long);
+      final englishByte = english.fileSize(size: const DataSize.bytes(1), style: .long);
 
       // Assert
       expect(englishKilobyte, '1.0 kilobytes');
@@ -143,10 +125,7 @@ void main() {
       const meters = 999.6;
 
       // Act
-      final text = english.distance(
-        length: Length.meters(meters),
-        system: .metric,
-      );
+      final text = english.distance(length: Length.meters(meters), system: .metric);
 
       // Assert
       expect(text, '1.0 km');
@@ -180,14 +159,8 @@ void main() {
       const over = 161;
 
       // Act
-      final feet = english.distance(
-        length: Length.meters(under),
-        system: .imperial,
-      );
-      final miles = english.distance(
-        length: Length.meters(over),
-        system: .imperial,
-      );
+      final feet = english.distance(length: Length.meters(under), system: .imperial);
+      final miles = english.distance(length: Length.meters(over), system: .imperial);
 
       // Assert
       expect(feet, '528 ft');
@@ -204,18 +177,11 @@ void main() {
 
       // Act
       final celsius = [
-        for (final value in temperatures)
-          english.temperature(
-            temperature: Temperature.celsius(value),
-            scale: .celsius,
-          ),
+        for (final value in temperatures) english.temperature(temperature: Temperature.celsius(value), scale: .celsius),
       ];
       final fahrenheit = [
         for (final value in temperatures)
-          english.temperature(
-            temperature: Temperature.celsius(value),
-            scale: .fahrenheit,
-          ),
+          english.temperature(temperature: Temperature.celsius(value), scale: .fahrenheit),
       ];
 
       // Assert
@@ -232,10 +198,7 @@ void main() {
 
       // Assert
       expect(text, 'NaN°C');
-      expect(
-        () => Temperature.celsius(reading),
-        throwsA(isA<NonFiniteMeasureError>()),
-      );
+      expect(() => Temperature.celsius(reading), throwsA(isA<NonFiniteMeasureError>()));
     });
   });
 
@@ -267,10 +230,8 @@ void main() {
 
     // Act
     String format() => english.format(value: 1, unit: .hour, digits: -1);
-    String size() =>
-        english.fileSize(size: const DataSize.bytes(1), digits: 16);
-    String weight() =>
-        english.weight(mass: Mass.grams(1), system: .imperial, digits: -1);
+    String size() => english.fileSize(size: const DataSize.bytes(1), digits: 16);
+    String weight() => english.weight(mass: Mass.grams(1), system: .imperial, digits: -1);
 
     // Assert
     expect(format, throwsA(isA<InvalidDigitsError>()));

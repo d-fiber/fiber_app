@@ -165,10 +165,7 @@ final class _FiberWidgetsAppState extends State<FiberWidgetsApp> {
           shortcuts: appShortcutsOf(platform: _platform, isWeb: kIsWeb),
           actions: <Type, Action<Intent>>{
             ...WidgetsApp.defaultActions,
-            ScrollIntent: Action<ScrollIntent>.overridable(
-              context: context,
-              defaultAction: ScrollAction(),
-            ),
+            ScrollIntent: Action<ScrollIntent>.overridable(context: context, defaultAction: ScrollAction()),
             NavigateBackIntent: NavigateBackAction(),
             ExitAppIntent: ExitAppAction(),
           },
@@ -177,15 +174,10 @@ final class _FiberWidgetsAppState extends State<FiberWidgetsApp> {
     ),
   );
 
-  static HeroController _heroControllerOf(FiberPlatform platform) =>
-      switch (platform) {
-        FiberPlatform.android => HeroController(
-          createRectTween: (begin, end) =>
-              MaterialRectArcTween(begin: begin, end: end),
-        ),
-        FiberPlatform.ios ||
-        FiberPlatform.macos ||
-        FiberPlatform.windows ||
-        FiberPlatform.linux => HeroController(),
-      };
+  static HeroController _heroControllerOf(FiberPlatform platform) => switch (platform) {
+    FiberPlatform.android => HeroController(
+      createRectTween: (begin, end) => MaterialRectArcTween(begin: begin, end: end),
+    ),
+    FiberPlatform.ios || FiberPlatform.macos || FiberPlatform.windows || FiberPlatform.linux => HeroController(),
+  };
 }

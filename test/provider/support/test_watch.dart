@@ -37,11 +37,7 @@ extension TestWatchExtension<S> on ProviderNotifier<S> {
   /// [select] changes.
   ///
   /// The notifier is looked up as `ProviderNotifier<S>`.
-  Widget watch<V>({
-    required V Function(S state) select,
-    required Widget Function(V value) builder,
-    Key? key,
-  }) {
+  Widget watch<V>({required V Function(S state) select, required Widget Function(V value) builder, Key? key}) {
     return ProviderStateNotifier<ProviderNotifier<S>>.value(
       key: key,
       value: this,

@@ -73,33 +73,22 @@ final class StatsSnapshot with Parity {
   factory StatsSnapshot.fromJson(Map<String, Object?> json) {
     return StatsSnapshot(
       isTracking: json['enabled'] == true,
-      consumers: [
-        for (final consumer in lenientObjects(json['consumers']))
-          ConsumerInfo.fromJson(consumer),
-      ],
-      notifiers: [
-        for (final notifier in lenientObjects(json['notifiers']))
-          NotifierInfo.fromJson(notifier),
-      ],
+      consumers: [for (final consumer in lenientObjects(json['consumers'])) ConsumerInfo.fromJson(consumer)],
+      notifiers: [for (final notifier in lenientObjects(json['notifiers'])) NotifierInfo.fromJson(notifier)],
       hints: lenientStrings(json['hints']),
     );
   }
 
   /// The useless notifies of all the [notifiers].
-  int get uselessNotifies =>
-      notifiers.fold(0, (sum, notifier) => sum + notifier.uselessNotifies);
+  int get uselessNotifies => notifiers.fold(0, (sum, notifier) => sum + notifier.uselessNotifies);
 
   /// The builds of all the [consumers].
   int get builds => consumers.fold(0, (sum, consumer) => sum + consumer.builds);
 
   /// These stats with the tracking turned on when [isTracking], off
   /// otherwise.
-  StatsSnapshot withTracking(bool isTracking) => StatsSnapshot(
-    isTracking: isTracking,
-    consumers: consumers,
-    notifiers: notifiers,
-    hints: hints,
-  );
+  StatsSnapshot withTracking(bool isTracking) =>
+      StatsSnapshot(isTracking: isTracking, consumers: consumers, notifiers: notifiers, hints: hints);
 
   /// These stats with every counter cleared, as `ext.provider.reset` leaves
   /// them: the tracking stays as it was.

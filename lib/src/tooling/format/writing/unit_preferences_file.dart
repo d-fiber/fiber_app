@@ -52,19 +52,14 @@ final class UnitPreferencesFile {
   final String cldrVersion;
 
   /// Every [MeasureUnit] by its CLDR key.
-  static final Map<String, MeasureUnit> _unitsByKey = {
-    for (final unit in MeasureUnit.values) unit.cldrKey: unit,
-  };
+  static final Map<String, MeasureUnit> _unitsByKey = {for (final unit in MeasureUnit.values) unit.cldrKey: unit};
 
   /// The region code of the whole world.
   static const String _world = '001';
 
   /// The file of the `unitPreferenceData` of CLDR [preferences], whose
   /// release [cldrVersion] the comments name.
-  const UnitPreferencesFile({
-    required this.preferences,
-    required this.cldrVersion,
-  });
+  const UnitPreferencesFile({required this.preferences, required this.cldrVersion});
 
   /// The Dart source of the file, before `dart format`.
   ///
@@ -95,40 +90,26 @@ final class UnitPreferencesFile {
 
   /// The regions in the set of [preference], sorted.
   List<String> _regionsOf(RegionPreference preference) {
-    final byRegion = jsonObjectOf(
-      jsonObjectOf(preferences[preference.category])[preference.usage],
-    );
+    final byRegion = jsonObjectOf(jsonObjectOf(preferences[preference.category])[preference.usage]);
     final regions = <String>[];
     for (final region in byRegion.keys.toList()..sort()) {
-      final unit = _firstKnownUnit(
-        units: byRegion[region],
-        category: preference.category,
-      );
+      final unit = _firstKnownUnit(units: byRegion[region], category: preference.category);
       if (unit == null) {
-        throw CldrDataException(
-          problem: .unitMissing,
-          detail: '${preference.category} ${preference.usage} of $region',
-        );
+        throw CldrDataException(problem: .unitMissing, detail: '${preference.category} ${preference.usage} of $region');
       }
       if (preference.units.contains(unit)) {
         regions.add(region);
       }
     }
     if (regions.contains(_world)) {
-      throw CldrDataException(
-        problem: .worldInRegionSet,
-        detail: preference.constant,
-      );
+      throw CldrDataException(problem: .worldInRegionSet, detail: preference.constant);
     }
     return regions;
   }
 
   /// The first unit of the [category] in the preferences [units] of one
   /// region that [MeasureUnit] has.
-  static MeasureUnit? _firstKnownUnit({
-    required Object? units,
-    required String category,
-  }) {
+  static MeasureUnit? _firstKnownUnit({required Object? units, required String category}) {
     for (final item in jsonArrayOf(units)) {
       final unit = _unitsByKey['$category-${jsonObjectOf(item)['unit']}'];
       if (unit != null) return unit;

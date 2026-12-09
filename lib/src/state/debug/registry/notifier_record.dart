@@ -90,9 +90,7 @@ final class NotifierRecord {
   NotifierRecord({required this.id, required this.type});
 
   /// Whether a builder is dirty only to check its select on build.
-  bool get isCheckingOnBuild => consumers.any(
-    (consumer) => consumer.isCheckingOnBuild && consumer.isDirty,
-  );
+  bool get isCheckingOnBuild => consumers.any((consumer) => consumer.isCheckingOnBuild && consumer.isDirty);
 
   /// Starts counting the notifies for [consumer].
   void attach(TrackedConsumer consumer) {
@@ -134,8 +132,7 @@ final class NotifierRecord {
 
   /// Its stats as of now.
   NotifierStats snapshot() {
-    final sites = uselessSites.entries.toList()
-      ..sort((a, b) => b.value.count.compareTo(a.value.count));
+    final sites = uselessSites.entries.toList()..sort((a, b) => b.value.count.compareTo(a.value.count));
     return NotifierStats(
       id: id,
       type: type,
@@ -144,11 +141,7 @@ final class NotifierRecord {
       consumers: consumers.where((consumer) => consumer.state != null).length,
       uselessSites: [
         for (final entry in sites)
-          UselessNotifySite(
-            origin: entry.key,
-            count: entry.value.count,
-            stack: entry.value.stack,
-          ),
+          UselessNotifySite(origin: entry.key, count: entry.value.count, stack: entry.value.stack),
       ],
     );
   }

@@ -104,8 +104,7 @@ export 'package:fiber_app/src/navigation/matching/route_pattern.dart';
 export 'package:fiber_app/src/navigation/navigator_view.dart';
 export 'package:fiber_app/src/navigation/opening/route_mode.dart';
 export 'package:fiber_app/src/navigation/opening/route_navigation.dart';
-export 'package:fiber_app/src/navigation/resolution/route_redirector.dart'
-    show RouteRedirect;
+export 'package:fiber_app/src/navigation/resolution/route_redirector.dart' show RouteRedirect;
 export 'package:fiber_app/src/navigation/router/app_router.dart';
 export 'package:fiber_app/src/navigation/router/app_router_error.dart';
 export 'package:fiber_app/src/navigation/router/navigator_observer_registry.dart';
@@ -122,8 +121,7 @@ export 'package:fiber_app/src/state/debug/explain/rebuild_reason.dart';
 export 'package:fiber_app/src/state/debug/overlay/provider_debug_overlay.dart';
 export 'package:fiber_app/src/state/debug/overlay/rebuild_overlay_entry.dart';
 export 'package:fiber_app/src/state/debug/overlay/rebuild_overlay_kind.dart';
-export 'package:fiber_app/src/state/debug/provider_debug.dart'
-    show ProviderDebug;
+export 'package:fiber_app/src/state/debug/provider_debug.dart' show ProviderDebug;
 export 'package:fiber_app/src/state/debug/stats/consumer_stats.dart';
 export 'package:fiber_app/src/state/debug/stats/debug_consumer_id.dart';
 export 'package:fiber_app/src/state/debug/stats/debug_notifier_id.dart';
@@ -131,11 +129,9 @@ export 'package:fiber_app/src/state/debug/stats/notifier_stats.dart';
 export 'package:fiber_app/src/state/debug/stats/provider_stats.dart';
 export 'package:fiber_app/src/state/debug/stats/useless_notify_site.dart';
 export 'package:fiber_app/src/state/navigation/provider_route_observer.dart';
-export 'package:fiber_app/src/state/notifier/provider_notifier.dart'
-    show ProviderNotifier;
+export 'package:fiber_app/src/state/notifier/provider_notifier.dart' show ProviderNotifier;
 export 'package:fiber_app/src/state/notifier/resources/auto_dispose.dart';
-export 'package:fiber_app/src/state/notifier/ticker/provider_ticker_mixin.dart'
-    show ProviderTickerMixin;
+export 'package:fiber_app/src/state/notifier/ticker/provider_ticker_mixin.dart' show ProviderTickerMixin;
 export 'package:fiber_app/src/state/scope/create.dart';
 export 'package:fiber_app/src/state/scope/multi/provider_multi_2.dart';
 export 'package:fiber_app/src/state/scope/multi/provider_multi_3.dart';
@@ -166,10 +162,8 @@ export 'package:fiber_app/src/values/format/units/temperature_scale.dart';
 export 'package:fiber_app/src/values/format/units/unit_helper.dart';
 export 'package:fiber_app/src/values/format/units/unit_quantity.dart';
 export 'package:fiber_app/src/values/format/units/unit_system.dart';
-export 'package:fiber_app/src/values/kit_common/arithmetic/rounding_mode.dart'
-    show RoundingMode;
-export 'package:fiber_app/src/values/kit_common/language/tagged_language.dart'
-    show TaggedLanguage;
+export 'package:fiber_app/src/values/kit_common/arithmetic/rounding_mode.dart' show RoundingMode;
+export 'package:fiber_app/src/values/kit_common/language/tagged_language.dart' show TaggedLanguage;
 export 'package:fiber_app/src/values/measure/errors/measure_error.dart';
 export 'package:fiber_app/src/values/measure/extensions/acceleration_operations.dart';
 export 'package:fiber_app/src/values/measure/extensions/area_operations.dart';
@@ -211,16 +205,7 @@ export 'package:fiber_app/src/values/money/errors/money_division_by_zero_dividen
 export 'package:fiber_app/src/values/money/errors/money_error.dart';
 export 'package:fiber_app/src/values/money/money/money.dart';
 export 'package:fiber_log/write.dart'
-    show
-        DebugLog,
-        ErrorLog,
-        FatalLog,
-        InfoLog,
-        LogGroupWriter,
-        LogGroups,
-        LogMessages,
-        TraceLog,
-        WarningLog;
+    show DebugLog, ErrorLog, FatalLog, InfoLog, LogGroupWriter, LogGroups, LogMessages, TraceLog, WarningLog;
 export 'package:fiber_network_media_app/network_media_app.dart';
 export 'package:fiber_observable/observable.dart';
 export 'package:fiber_parity/parity.dart';

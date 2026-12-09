@@ -27,10 +27,8 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/state/debug/provider_debug.dart'
-    show ProviderDebug;
-import 'package:fiber_app/src/state/notifier/provider_notifier.dart'
-    show ProviderNotifier;
+import 'package:fiber_app/src/state/debug/provider_debug.dart' show ProviderDebug;
+import 'package:fiber_app/src/state/notifier/provider_notifier.dart' show ProviderNotifier;
 import 'package:fiber_app/src/testing/lifecycle/notifier_leaks.dart';
 import 'package:fiber_app/src/testing/lifecycle/run_listeners.dart';
 import 'package:fiber_app/src/testing/stats/tracking_session.dart';
@@ -103,10 +101,7 @@ final class MonkeyObserver {
   /// Leaks are judged only at the end of the test ([isEndOfTest]), and a
   /// notifier never disposed only once the screen was removed
   /// ([isUnmounted]).
-  List<String> problems({
-    required bool isEndOfTest,
-    required bool isUnmounted,
-  }) => [
+  List<String> problems({required bool isEndOfTest, required bool isUnmounted}) => [
     for (final error in _errors) error.toString(),
     if (checkNotifyAfterDispose) ..._warnings,
     if (checkLeaks && isEndOfTest) ?_describeLeaks(isUnmounted),
@@ -114,10 +109,7 @@ final class MonkeyObserver {
   ];
 
   String? _describeLeaks(bool requireDisposed) {
-    final leaks = describeLeaks(
-      notifiers: _created,
-      requireDisposed: requireDisposed,
-    );
+    final leaks = describeLeaks(notifiers: _created, requireDisposed: requireDisposed);
     if (leaks.isEmpty) return null;
     return 'Leaks (checkLeaks):\n${leaks.map((leak) => '  $leak').join('\n')}';
   }
@@ -127,8 +119,7 @@ final class MonkeyObserver {
     if (stats.uselessNotifies <= _uselessNotifiesBefore) return null;
     final sites = [
       for (final notifier in stats.notifiers)
-        for (final site in notifier.uselessSites)
-          '  ${notifier.label}: x${site.count} from ${site.origin}',
+        for (final site in notifier.uselessSites) '  ${notifier.label}: x${site.count} from ${site.origin}',
     ];
     return 'Useless notifyListeners():\n${sites.join('\n')}';
   }

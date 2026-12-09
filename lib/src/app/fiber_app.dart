@@ -125,11 +125,6 @@ final class FiberApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => AnalytikaRoot(
-    child: FiberWidgetsApp(
-      routerConfig: router,
-      title: title,
-      localization: localization,
-      builder: builder,
-    ),
+    child: FiberWidgetsApp(routerConfig: router, title: title, localization: localization, builder: builder),
   );
 }

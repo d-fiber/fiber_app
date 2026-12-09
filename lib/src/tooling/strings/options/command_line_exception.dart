@@ -51,8 +51,7 @@ final class SecondCsvFile extends CommandLineException {
   final String argument;
 
   /// The refusal of [argument], given after the CSV file.
-  SecondCsvFile(this.argument)
-    : super('One CSV file only, not also $argument.');
+  SecondCsvFile(this.argument) : super('One CSV file only, not also $argument.');
 }
 
 /// An argument starting with `--` that is not an option of the command.

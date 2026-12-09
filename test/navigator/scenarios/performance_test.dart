@@ -50,18 +50,8 @@ List<ViewDeclaration> _views(int count) => [
       isInitial: false,
       folders: ['folder${index % 20}'],
       parameters: const [
-        PathParameter(
-          name: 'id',
-          kind: UrlValueKind.integer,
-          type: DartCode('int'),
-          valueType: DartCode('int'),
-        ),
-        QueryParameter(
-          name: 'tab',
-          kind: UrlValueKind.string,
-          type: DartCode('String'),
-          valueType: DartCode('String'),
-        ),
+        PathParameter(name: 'id', kind: UrlValueKind.integer, type: DartCode('int'), valueType: DartCode('int')),
+        QueryParameter(name: 'tab', kind: UrlValueKind.string, type: DartCode('String'), valueType: DartCode('String')),
       ],
     ),
 ];
@@ -71,11 +61,7 @@ void main() {
     // Arrange
     final matcher = RouteMatcher([
       for (var index = 0; index < 1000; index++)
-        ViewRoute(
-          path: '/folder${index % 20}/screen$index/:id',
-          view: SizedBox,
-          build: (_) => const SizedBox(),
-        ),
+        ViewRoute(path: '/folder${index % 20}/screen$index/:id', view: SizedBox, build: (_) => const SizedBox()),
     ]);
     final last = Uri.parse('/folder19/screen999/42?tab=a');
     final watch = Stopwatch()..start();
@@ -108,32 +94,28 @@ void main() {
     expect(watch.elapsed, lessThan(const Duration(seconds: 10)));
   });
 
-  test(
-    'reading, writing and compiling 500 views takes under 2 minutes',
-    () async {
-      // Arrange
-      final fixture = await ViewFixture.create();
-      addTearDown(fixture.dispose);
-      final files = {
-        for (var index = 0; index < 500; index++)
-          'folder${index % 20}/screen_$index.dart': simpleView(
-            className: 'Screen${index}View',
-            name: 'screen$index',
-            parameters: 'required this.id, this.tab',
-            fields: 'final int id; final String? tab;',
-          ),
-      };
-      final watch = Stopwatch()..start();
+  test('reading, writing and compiling 500 views takes under 2 minutes', () async {
+    // Arrange
+    final fixture = await ViewFixture.create();
+    addTearDown(fixture.dispose);
+    final files = {
+      for (var index = 0; index < 500; index++)
+        'folder${index % 20}/screen_$index.dart': simpleView(
+          className: 'Screen${index}View',
+          name: 'screen$index',
+          parameters: 'required this.id, this.tab',
+          fields: 'final int id; final String? tab;',
+        ),
+    };
+    final watch = Stopwatch()..start();
 
-      // Act
-      final outcome = await fixture.build(scenario: 'many', files: files);
+    // Act
+    final outcome = await fixture.build(scenario: 'many', files: files);
 
-      // Assert
-      debugPrint('Fixture build of 500 views: ${watch.elapsedMilliseconds} ms');
-      expect(outcome.views, hasLength(500));
-      expect(outcome.compileErrors, isEmpty);
-      expect(watch.elapsed, lessThan(const Duration(minutes: 2)));
-    },
-    timeout: const Timeout(Duration(minutes: 3)),
-  );
+    // Assert
+    debugPrint('Fixture build of 500 views: ${watch.elapsedMilliseconds} ms');
+    expect(outcome.views, hasLength(500));
+    expect(outcome.compileErrors, isEmpty);
+    expect(watch.elapsed, lessThan(const Duration(minutes: 2)));
+  }, timeout: const Timeout(Duration(minutes: 3)));
 }

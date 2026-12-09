@@ -52,48 +52,12 @@ final class _Case {
 }
 
 const List<_Case> _cases = [
-  _Case(
-    tag: 'fr',
-    distance: '1,3 km',
-    weight: '3,5 kg',
-    temperature: '21 °C',
-    speed: '50 km/h',
-  ),
-  _Case(
-    tag: 'en',
-    distance: '0.8 mi',
-    weight: '7.7 lb',
-    temperature: '70°F',
-    speed: '31 mph',
-  ),
-  _Case(
-    tag: 'en_GB',
-    distance: '0.8 mi',
-    weight: '7.7 lb',
-    temperature: '21°C',
-    speed: '31 mph',
-  ),
-  _Case(
-    tag: 'de',
-    distance: '1,3 km',
-    weight: '3,5 kg',
-    temperature: '21 °C',
-    speed: '50 km/h',
-  ),
-  _Case(
-    tag: 'es_US',
-    distance: '0.8 mi',
-    weight: '7.7 lb',
-    temperature: '70 °F',
-    speed: '31 mi/h',
-  ),
-  _Case(
-    tag: 'ja',
-    distance: '1.3 km',
-    weight: '3.5 kg',
-    temperature: '21°C',
-    speed: '50 km/h',
-  ),
+  _Case(tag: 'fr', distance: '1,3 km', weight: '3,5 kg', temperature: '21 °C', speed: '50 km/h'),
+  _Case(tag: 'en', distance: '0.8 mi', weight: '7.7 lb', temperature: '70°F', speed: '31 mph'),
+  _Case(tag: 'en_GB', distance: '0.8 mi', weight: '7.7 lb', temperature: '21°C', speed: '31 mph'),
+  _Case(tag: 'de', distance: '1,3 km', weight: '3,5 kg', temperature: '21 °C', speed: '50 km/h'),
+  _Case(tag: 'es_US', distance: '0.8 mi', weight: '7.7 lb', temperature: '70 °F', speed: '31 mi/h'),
+  _Case(tag: 'ja', distance: '1.3 km', weight: '3.5 kg', temperature: '21°C', speed: '50 km/h'),
 ];
 
 void main() {
@@ -111,12 +75,7 @@ void main() {
       ].map(normalize);
 
       // Assert
-      expect(texts, [
-        example.distance,
-        example.weight,
-        example.temperature,
-        example.speed,
-      ]);
+      expect(texts, [example.distance, example.weight, example.temperature, example.speed]);
     });
   }
 
@@ -150,15 +109,7 @@ void main() {
     ].map(normalize);
 
     // Assert
-    expect(texts, [
-      '1,6 km',
-      '454 g',
-      '100 °C',
-      '36 km/h',
-      '1,6 Mo',
-      '3,8 l',
-      '4 047 m²',
-    ]);
+    expect(texts, ['1,6 km', '454 g', '100 °C', '36 km/h', '1,6 Mo', '3,8 l', '4 047 m²']);
   });
 
   test('each quantity is imperial in the regions CLDR 49 prefers it', () {
@@ -167,48 +118,25 @@ void main() {
 
     // Act
     final systems = {
-      for (final quantity in UnitQuantity.values)
-        quantity: [for (final region in regions) quantity.systemOf(region)],
+      for (final quantity in UnitQuantity.values) quantity: [for (final region in regions) quantity.systemOf(region)],
     };
 
     // Assert
     expect(systems, {
       for (final quantity in UnitQuantity.values)
-        quantity: [
-          UnitSystem.imperial,
-          UnitSystem.imperial,
-          ...List.filled(6, UnitSystem.metric),
-        ],
+        quantity: [UnitSystem.imperial, UnitSystem.imperial, ...List.filled(6, UnitSystem.metric)],
     });
   });
 
   test('TemperatureScale.ofRegion is Fahrenheit where CLDR says so', () {
     // Arrange
-    const regions = [
-      'US',
-      'BS',
-      'BZ',
-      'KY',
-      'PR',
-      'PW',
-      'LR',
-      'MM',
-      'GB',
-      'CA',
-      'FR',
-      null,
-    ];
+    const regions = ['US', 'BS', 'BZ', 'KY', 'PR', 'PW', 'LR', 'MM', 'GB', 'CA', 'FR', null];
 
     // Act
-    final scales = [
-      for (final region in regions) TemperatureScale.ofRegion(region),
-    ];
+    final scales = [for (final region in regions) TemperatureScale.ofRegion(region)];
 
     // Assert
-    expect(scales, [
-      ...List.filled(6, TemperatureScale.fahrenheit),
-      ...List.filled(6, TemperatureScale.celsius),
-    ]);
+    expect(scales, [...List.filled(6, TemperatureScale.fahrenheit), ...List.filled(6, TemperatureScale.celsius)]);
   });
 
   test('Format.unit writes a typed measure in the language of the app', () {

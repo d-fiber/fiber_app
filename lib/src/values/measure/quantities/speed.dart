@@ -58,16 +58,13 @@ final class Speed extends Quantity<Speed, SpeedUnit> {
   /// [value] of [unit]: `Speed.of(value: 3, unit: SpeedUnit.kilometerPerHour)`.
   ///
   /// Throws a [NonFiniteMeasureError] when [value] is `NaN` or infinite.
-  Speed.of({required num value, required SpeedUnit unit})
-    : super(value: finiteValue(value), unit: unit);
+  Speed.of({required num value, required SpeedUnit unit}) : super(value: finiteValue(value), unit: unit);
 
   /// [value] meters per second.
-  Speed.metersPerSecond(num value)
-    : this.of(value: value, unit: .meterPerSecond);
+  Speed.metersPerSecond(num value) : this.of(value: value, unit: .meterPerSecond);
 
   /// [value] kilometers per hour.
-  Speed.kilometersPerHour(num value)
-    : this.of(value: value, unit: .kilometerPerHour);
+  Speed.kilometersPerHour(num value) : this.of(value: value, unit: .kilometerPerHour);
 
   /// [value] miles per hour.
   Speed.milesPerHour(num value) : this.of(value: value, unit: .milePerHour);
@@ -77,8 +74,7 @@ final class Speed extends Quantity<Speed, SpeedUnit> {
 
   /// The sum of [speeds], in the unit of the first one, or [zero] when there is
   /// none.
-  factory Speed.sum(Iterable<Speed> speeds) =>
-      sumOf(measures: speeds, zero: zero);
+  factory Speed.sum(Iterable<Speed> speeds) => sumOf(measures: speeds, zero: zero);
 
   /// The measure written [text], a number followed by a unit, such as
   /// `90 km/h`.
@@ -108,6 +104,5 @@ final class Speed extends Quantity<Speed, SpeedUnit> {
   double get knots => inUnit(.knot);
 
   @override
-  Speed create({required double value, required SpeedUnit unit}) =>
-      Speed._(value: value, unit: unit);
+  Speed create({required double value, required SpeedUnit unit}) => Speed._(value: value, unit: unit);
 }

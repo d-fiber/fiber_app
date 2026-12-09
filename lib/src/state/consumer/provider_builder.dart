@@ -46,10 +46,7 @@ typedef ProviderBuilderCallback<T> = Widget Function(T provider);
 
 /// Builds the part of the screen of [ProviderBuilder.childBuilder] with the
 /// notifier, around a [child] built once by the caller.
-typedef ProviderChildBuilderCallback<T> = Widget Function(
-  T provider,
-  Widget child,
-);
+typedef ProviderChildBuilderCallback<T> = Widget Function(T provider, Widget child);
 
 /// The part of a screen that rebuilds when its notifier changes.
 ///
@@ -166,8 +163,7 @@ final class ProviderBuilder<T extends ChangeNotifier> extends StatefulWidget {
   State<ProviderBuilder<T>> createState() => _ProviderBuilderState<T>();
 }
 
-final class _ProviderBuilderState<T extends ChangeNotifier>
-    extends State<ProviderBuilder<T>>
+final class _ProviderBuilderState<T extends ChangeNotifier> extends State<ProviderBuilder<T>>
     implements DispatcherMember, DebugTrackedState {
   /// The notifier of the last build.
   T? _notifier;
@@ -190,8 +186,7 @@ final class _ProviderBuilderState<T extends ChangeNotifier>
   _ProviderBuilderState<ChangeNotifier>? _parentBuilder;
   ValueListenable<TickerModeData>? _tickerMode;
 
-  bool get _isHidden =>
-      !widget.updateWhenHidden && _tickerMode?.value.enabled == false;
+  bool get _isHidden => !widget.updateWhenHidden && _tickerMode?.value.enabled == false;
 
   @override
   RebuildOverlayKind get debugOverlayKind => RebuildOverlayKind.builder;
@@ -277,9 +272,7 @@ final class _ProviderBuilderState<T extends ChangeNotifier>
     if (_shouldCheckOnBuild) {
       _shouldCheckOnBuild = false;
       final last = _lastChild;
-      if (select != null &&
-          last != null &&
-          _isUnchanged(notifier: notifier, select: select)) {
+      if (select != null && last != null && _isUnchanged(notifier: notifier, select: select)) {
         _seenVersion = version;
         if (kDebugMode) {
           debugProviderConsumerSkip(this);
@@ -292,9 +285,7 @@ final class _ProviderBuilderState<T extends ChangeNotifier>
     _snapshot = changedSnapshot;
     _seenVersion = -1;
     // Captured before select and builder: a notify they make is newer.
-    final snapshot = select == null
-        ? changedSnapshot
-        : snapshotOf(select(notifier));
+    final snapshot = select == null ? changedSnapshot : snapshotOf(select(notifier));
     if (kDebugMode) {
       debugProviderConsumerBuild(
         DebugBuild(
@@ -335,8 +326,7 @@ final class _ProviderBuilderState<T extends ChangeNotifier>
       _tickerMode?.removeListener(_onTickerModeChanged);
       _tickerMode = tickerMode..addListener(_onTickerModeChanged);
     }
-    _parentBuilder = context
-        .findAncestorStateOfType<_ProviderBuilderState<ChangeNotifier>>();
+    _parentBuilder = context.findAncestorStateOfType<_ProviderBuilderState<ChangeNotifier>>();
   }
 
   // TickerMode notifies while an ancestor builds, so setState is allowed.
@@ -357,10 +347,7 @@ final class _ProviderBuilderState<T extends ChangeNotifier>
     return _dispatcher = Dispatcher.of(notifier)..add(this);
   }
 
-  bool _isUnchanged({
-    required T notifier,
-    required ProviderSelector<T> select,
-  }) {
+  bool _isUnchanged({required T notifier, required ProviderSelector<T> select}) {
     try {
       return snapshotMatches(snapshot: _snapshot, value: select(notifier));
     } on Object {
@@ -371,11 +358,7 @@ final class _ProviderBuilderState<T extends ChangeNotifier>
 
   /// Whether a `ProviderBuilder` above is going to rebuild.
   bool _isAncestorDirty() {
-    for (
-      var ancestor = _parentBuilder;
-      ancestor != null;
-      ancestor = ancestor._parentBuilder
-    ) {
+    for (var ancestor = _parentBuilder; ancestor != null; ancestor = ancestor._parentBuilder) {
       if (ancestor.mounted && _isDirty(ancestor.context)) return true;
     }
     return false;
@@ -383,10 +366,7 @@ final class _ProviderBuilderState<T extends ChangeNotifier>
 
   Widget _callBuilder(T notifier) => switch (widget) {
     ProviderBuilder(:final builder?) => builder(notifier),
-    ProviderBuilder(:final childBuilder!, :final child!) => childBuilder(
-      notifier,
-      child,
-    ),
+    ProviderBuilder(:final childBuilder!, :final child!) => childBuilder(notifier, child),
   };
 }
 

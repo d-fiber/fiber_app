@@ -56,10 +56,7 @@ void main() {
 
       // Act
       final short = helper.fileSize(size: const DataSize.bytes(1500000));
-      final long = helper.fileSize(
-        size: const DataSize.bytes(1500000),
-        style: .long,
-      );
+      final long = helper.fileSize(size: const DataSize.bytes(1500000), style: .long);
 
       // Assert
       expect(short, '1.5 MB');
@@ -71,10 +68,7 @@ void main() {
       final helper = _helper('en');
 
       // Act
-      final text = helper.fileSize(
-        size: const DataSize.bytes(1 << 62),
-        digits: 0,
-      );
+      final text = helper.fileSize(size: const DataSize.bytes(1 << 62), digits: 0);
 
       // Assert
       expect(text, '4,612 PB');
@@ -87,14 +81,8 @@ void main() {
       final helper = _helper('fr');
 
       // Act
-      final meters = helper.distance(
-        length: Length.meters(850),
-        system: .metric,
-      );
-      final kilometers = helper.distance(
-        length: Length.meters(1250),
-        system: .metric,
-      );
+      final meters = helper.distance(length: Length.meters(850), system: .metric);
+      final kilometers = helper.distance(length: Length.meters(1250), system: .metric);
 
       // Assert
       expect(normalize(meters), '850 m');
@@ -106,14 +94,8 @@ void main() {
       final helper = _helper('en');
 
       // Act
-      final feet = helper.distance(
-        length: Length.meters(30),
-        system: .imperial,
-      );
-      final miles = helper.distance(
-        length: Length.meters(5000),
-        system: .imperial,
-      );
+      final feet = helper.distance(length: Length.meters(30), system: .imperial);
+      final miles = helper.distance(length: Length.meters(5000), system: .imperial);
 
       // Assert
       expect(feet, '98 ft');
@@ -125,11 +107,7 @@ void main() {
       final helper = _helper('de');
 
       // Act
-      final text = helper.distance(
-        length: Length.meters(2500),
-        style: .long,
-        system: .metric,
-      );
+      final text = helper.distance(length: Length.meters(2500), style: .long, system: .metric);
 
       // Assert
       expect(text, '2,5 Kilometer');
@@ -171,14 +149,8 @@ void main() {
       final english = _helper('en');
 
       // Act
-      final frenchText = french.temperature(
-        temperature: Temperature.celsius(21.4),
-        scale: .celsius,
-      );
-      final englishText = english.temperature(
-        temperature: Temperature.celsius(21.4),
-        scale: .celsius,
-      );
+      final frenchText = french.temperature(temperature: Temperature.celsius(21.4), scale: .celsius);
+      final englishText = english.temperature(temperature: Temperature.celsius(21.4), scale: .celsius);
 
       // Assert
       expect(normalize(frenchText), '21 °C');
@@ -190,11 +162,7 @@ void main() {
       final helper = _helper('en');
 
       // Act
-      final text = helper.temperature(
-        temperature: Temperature.celsius(21),
-        scale: .fahrenheit,
-        style: .long,
-      );
+      final text = helper.temperature(temperature: Temperature.celsius(21), scale: .fahrenheit, style: .long);
 
       // Assert
       expect(text, '70 degrees Fahrenheit');
@@ -207,14 +175,8 @@ void main() {
       final helper = _helper('en');
 
       // Act
-      final metric = helper.speed(
-        speed: Speed.kilometersPerHour(50),
-        system: .metric,
-      );
-      final imperial = helper.speed(
-        speed: Speed.kilometersPerHour(50),
-        system: .imperial,
-      );
+      final metric = helper.speed(speed: Speed.kilometersPerHour(50), system: .metric);
+      final imperial = helper.speed(speed: Speed.kilometersPerHour(50), system: .imperial);
 
       // Assert
       expect(metric, '50 km/h');
@@ -241,12 +203,7 @@ void main() {
       final helper = _helper('en');
 
       // Act
-      final text = helper.format(
-        value: 1,
-        unit: .mile,
-        style: .long,
-        digits: 1,
-      );
+      final text = helper.format(value: 1, unit: .mile, style: .long, digits: 1);
 
       // Assert
       expect(text, '1.0 miles');

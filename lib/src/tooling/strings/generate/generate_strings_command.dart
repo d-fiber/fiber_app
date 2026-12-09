@@ -47,9 +47,7 @@ import 'package:fiber_app/src/tooling/strings/shared/strings_csv.dart';
 /// ```
 final class GenerateStringsCommand extends CsvCommand {
   /// The command, run by [name].
-  const GenerateStringsCommand([
-    super.name = const CommandName('fiber_app:strings'),
-  ]);
+  const GenerateStringsCommand([super.name = const CommandName('fiber_app:strings')]);
 
   @override
   List<StringOption> get acceptedOptions => const [StringOption.output];

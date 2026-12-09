@@ -55,22 +55,16 @@ final class RoutesBuilder implements Builder {
       views.addAll(await _viewsIn(asset: asset, buildStep: buildStep));
     }
     if (views.isEmpty) return;
-    await buildStep.writeAsString(
-      AssetId(buildStep.inputId.package, _output),
-      writeRoutes(views),
-    );
+    await buildStep.writeAsString(AssetId(buildStep.inputId.package, _output), writeRoutes(views));
   }
 
   /// The views saved in [asset] by the first pass.
-  static Future<List<ViewDeclaration>> _viewsIn({
-    required AssetId asset,
-    required BuildStep buildStep,
-  }) async => switch (jsonDecode(await buildStep.readAsString(asset))) {
-    final List<Object?> saved => [
-      for (final view in saved)
-        if (view case final Map<String, Object?> json)
-          ViewDeclaration.fromJson(json),
-    ],
-    _ => const [],
-  };
+  static Future<List<ViewDeclaration>> _viewsIn({required AssetId asset, required BuildStep buildStep}) async =>
+      switch (jsonDecode(await buildStep.readAsString(asset))) {
+        final List<Object?> saved => [
+          for (final view in saved)
+            if (view case final Map<String, Object?> json) ViewDeclaration.fromJson(json),
+        ],
+        _ => const [],
+      };
 }

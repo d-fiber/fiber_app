@@ -57,8 +57,7 @@ final class Area extends Quantity<Area, AreaUnit> {
   /// [value] of [unit]: `Area.of(value: 3, unit: AreaUnit.hectare)`.
   ///
   /// Throws a [NonFiniteMeasureError] when [value] is `NaN` or infinite.
-  Area.of({required num value, required AreaUnit unit})
-    : super(value: finiteValue(value), unit: unit);
+  Area.of({required num value, required AreaUnit unit}) : super(value: finiteValue(value), unit: unit);
 
   /// [value] square meters.
   Area.squareMeters(num value) : this.of(value: value, unit: .squareMeter);
@@ -67,8 +66,7 @@ final class Area extends Quantity<Area, AreaUnit> {
   Area.hectares(num value) : this.of(value: value, unit: .hectare);
 
   /// [value] square kilometers.
-  Area.squareKilometers(num value)
-    : this.of(value: value, unit: .squareKilometer);
+  Area.squareKilometers(num value) : this.of(value: value, unit: .squareKilometer);
 
   /// [value] square feet.
   Area.squareFeet(num value) : this.of(value: value, unit: .squareFoot);
@@ -111,6 +109,5 @@ final class Area extends Quantity<Area, AreaUnit> {
   double get acres => inUnit(.acre);
 
   @override
-  Area create({required double value, required AreaUnit unit}) =>
-      Area._(value: value, unit: unit);
+  Area create({required double value, required AreaUnit unit}) => Area._(value: value, unit: unit);
 }

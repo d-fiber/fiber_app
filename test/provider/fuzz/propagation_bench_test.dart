@@ -69,9 +69,7 @@ final class Model extends ChangeNotifier {
 String _us(double v) => v.toStringAsFixed(0).padLeft(6);
 
 void main() {
-  testWidgets('A. useless notify, 500 builders', skip: !_enabled, (
-    tester,
-  ) async {
+  testWidgets('A. useless notify, 500 builders', skip: !_enabled, (tester) async {
     // Arrange
     final m = Model();
     var selects = 0;
@@ -161,157 +159,145 @@ void main() {
     await tester.pumpWidget(const SizedBox());
   });
 
-  testWidgets(
-    'B. 100 notifies + 1 change per frame, 500 row builders',
-    skip: !_enabled,
-    (tester) async {
+  testWidgets('B. 100 notifies + 1 change per frame, 500 row builders', skip: !_enabled, (tester) async {
+    // Arrange
+    final m = Model();
+    var selects = 0;
+    var builds = 0;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Provider<Model>.value(
+          value: m,
+          builder: (context, provider, child) => Scaffold(
+            body: SingleChildScrollView(
+              child: Column(
+                children: [
+                  for (var i = 0; i < 500; i++)
+                    ProviderBuilder<Model>(
+                      select: (m) {
+                        selects++;
+                        return [m.rows[i].title, m.rows[i].done];
+                      },
+                      builder: (m) {
+                        builds++;
+                        return Text('${m.rows[i].title} ${m.rows[i].done}');
+                      },
+                    ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+    void mutate() {
+      for (var n = 0; n < 100; n++) {
+        m.touch();
+      }
+      m.rows[m.unrelated % 500].done ^= true;
+      m.notifyListeners();
+    }
+
+    for (var i = 0; i < 10; i++) {
+      mutate();
+      await tester.pump();
+    }
+
+    // Act
+    const iters = 60;
+    var notify = 0;
+    var frame = 0;
+    selects = 0;
+    builds = 0;
+    for (var i = 0; i < iters; i++) {
+      final sw = Stopwatch()..start();
+      mutate();
+      notify += sw.elapsedMicroseconds;
+      sw.reset();
+      await tester.pump();
+      frame += sw.elapsedMicroseconds;
+    }
+    print(
+      'B 101 notifies/frame x500 rows  | notify phase ${_us(notify / iters)} us'
+      ' | frame ${_us(frame / iters)} us | sum ${_us((notify + frame) / iters)} us'
+      ' | selects/frame ${(selects / iters).toStringAsFixed(0)}'
+      ' | builds/frame ${(builds / iters).toStringAsFixed(1)}',
+    );
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('C. hidden screen: 200 builders under an opaque route', skip: !_enabled, (tester) async {
+    for (final hidden in [false, true]) {
       // Arrange
       final m = Model();
       var selects = 0;
       var builds = 0;
+      final nav = GlobalKey<NavigatorState>();
       await tester.pumpWidget(
         MaterialApp(
+          navigatorKey: nav,
           home: Provider<Model>.value(
             value: m,
             builder: (context, provider, child) => Scaffold(
-              body: SingleChildScrollView(
-                child: Column(
-                  children: [
-                    for (var i = 0; i < 500; i++)
-                      ProviderBuilder<Model>(
-                        select: (m) {
-                          selects++;
-                          return [m.rows[i].title, m.rows[i].done];
-                        },
-                        builder: (m) {
-                          builds++;
-                          return Text('${m.rows[i].title} ${m.rows[i].done}');
-                        },
-                      ),
-                  ],
-                ),
+              body: Wrap(
+                children: [
+                  for (var i = 0; i < 200; i++)
+                    ProviderBuilder<Model>(
+                      select: (m) {
+                        selects++;
+                        return m.counter;
+                      },
+                      builder: (m) {
+                        builds++;
+                        return Text('${m.counter}');
+                      },
+                    ),
+                ],
               ),
             ),
           ),
         ),
       );
-      await tester.pump();
-      void mutate() {
-        for (var n = 0; n < 100; n++) {
-          m.touch();
-        }
-        m.rows[m.unrelated % 500].done ^= true;
-        m.notifyListeners();
+      if (hidden) {
+        nav.currentState!.push(MaterialPageRoute<void>(builder: (_) => const Scaffold(body: Text('B'))));
+        await tester.pumpAndSettle();
       }
-
-      for (var i = 0; i < 10; i++) {
-        mutate();
+      for (var i = 0; i < 20; i++) {
+        m.bump();
         await tester.pump();
       }
 
       // Act
-      const iters = 60;
-      var notify = 0;
-      var frame = 0;
+      const iters = 200;
       selects = 0;
       builds = 0;
+      final sw = Stopwatch()..start();
       for (var i = 0; i < iters; i++) {
-        final sw = Stopwatch()..start();
-        mutate();
-        notify += sw.elapsedMicroseconds;
-        sw.reset();
+        m.bump();
         await tester.pump();
-        frame += sw.elapsedMicroseconds;
       }
+      final perFrame = sw.elapsedMicroseconds / iters;
       print(
-        'B 101 notifies/frame x500 rows  | notify phase ${_us(notify / iters)} us'
-        ' | frame ${_us(frame / iters)} us | sum ${_us((notify + frame) / iters)} us'
-        ' | selects/frame ${(selects / iters).toStringAsFixed(0)}'
-        ' | builds/frame ${(builds / iters).toStringAsFixed(1)}',
+        'C ${hidden ? 'hidden ' : 'visible'} screen 200 builders      | '
+        'notify+frame ${_us(perFrame)} us | '
+        'selects/notify ${(selects / iters).toStringAsFixed(1)} | '
+        'builds/notify ${(builds / iters).toStringAsFixed(1)}',
       );
-      await tester.pumpWidget(const SizedBox());
-    },
-  );
-
-  testWidgets(
-    'C. hidden screen: 200 builders under an opaque route',
-    skip: !_enabled,
-    (tester) async {
-      for (final hidden in [false, true]) {
-        // Arrange
-        final m = Model();
-        var selects = 0;
-        var builds = 0;
-        final nav = GlobalKey<NavigatorState>();
-        await tester.pumpWidget(
-          MaterialApp(
-            navigatorKey: nav,
-            home: Provider<Model>.value(
-              value: m,
-              builder: (context, provider, child) => Scaffold(
-                body: Wrap(
-                  children: [
-                    for (var i = 0; i < 200; i++)
-                      ProviderBuilder<Model>(
-                        select: (m) {
-                          selects++;
-                          return m.counter;
-                        },
-                        builder: (m) {
-                          builds++;
-                          return Text('${m.counter}');
-                        },
-                      ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-        );
-        if (hidden) {
-          nav.currentState!.push(
-            MaterialPageRoute<void>(
-              builder: (_) => const Scaffold(body: Text('B')),
-            ),
-          );
-          await tester.pumpAndSettle();
-        }
-        for (var i = 0; i < 20; i++) {
-          m.bump();
-          await tester.pump();
-        }
-
-        // Act
-        const iters = 200;
-        selects = 0;
-        builds = 0;
-        final sw = Stopwatch()..start();
-        for (var i = 0; i < iters; i++) {
-          m.bump();
-          await tester.pump();
-        }
-        final perFrame = sw.elapsedMicroseconds / iters;
-        print(
-          'C ${hidden ? 'hidden ' : 'visible'} screen 200 builders      | '
-          'notify+frame ${_us(perFrame)} us | '
-          'selects/notify ${(selects / iters).toStringAsFixed(1)} | '
-          'builds/notify ${(builds / iters).toStringAsFixed(1)}',
-        );
-        if (hidden) {
-          nav.currentState!.pop();
-          await tester.pumpAndSettle();
-        }
-
-        // Assert
-        if (hidden) {
-          expect(
-            find.text('${m.counter}'),
-            findsNWidgets(200),
-            reason: 'back on the screen, every builder shows the current value',
-          );
-        }
-        await tester.pumpWidget(const SizedBox());
+      if (hidden) {
+        nav.currentState!.pop();
+        await tester.pumpAndSettle();
       }
-    },
-  );
+
+      // Assert
+      if (hidden) {
+        expect(
+          find.text('${m.counter}'),
+          findsNWidgets(200),
+          reason: 'back on the screen, every builder shows the current value',
+        );
+      }
+      await tester.pumpWidget(const SizedBox());
+    }
+  });
 }

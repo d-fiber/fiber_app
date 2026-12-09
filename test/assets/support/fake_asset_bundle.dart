@@ -52,10 +52,7 @@ final class FakeAssetBundle extends CachingAssetBundle {
 
   /// A bundle holding [texts], each encoded in UTF-8, by path.
   FakeAssetBundle.texts(Map<String, String> texts)
-    : _assets = {
-        for (final MapEntry(key: path, value: text) in texts.entries)
-          path: utf8.encode(text),
-      };
+    : _assets = {for (final MapEntry(key: path, value: text) in texts.entries) path: utf8.encode(text)};
 
   @override
   Future<ByteData> load(String key) async {

@@ -51,19 +51,11 @@ void checkMemberNames(ViewFolder folder) {
       throw InvalidFolderNameRefusal(folder: subfolder, problem: problem);
     }
     if (holders[name] case final holder?) {
-      throw FolderNameTakenRefusal(
-        folder: subfolder,
-        holder: holder,
-        parent: folder,
-      );
+      throw FolderNameTakenRefusal(folder: subfolder, holder: holder, parent: folder);
     }
     holders[name] = FolderMember(subfolder.name);
     if (subfolder.mainViews.toList() case [final main, final other, ...]) {
-      throw ViewNameTakenRefusal(
-        view: other,
-        holder: ViewMember(main),
-        folder: folder,
-      );
+      throw ViewNameTakenRefusal(view: other, holder: ViewMember(main), folder: folder);
     }
   }
   for (final view in folder.otherViews) {
@@ -78,8 +70,7 @@ void checkMemberNames(ViewFolder folder) {
 /// The members the classes of [folder] hold before its subfolders and its
 /// views.
 Map<String, MemberHolder> _reservedMembersOf(ViewFolder folder) => {
-  for (final member in _generatedClassMembers)
-    member: const GeneratedCodeMember(),
+  for (final member in _generatedClassMembers) member: const GeneratedCodeMember(),
   if (folder is RootViewFolder)
     for (final member in routerMemberNames) member: const RouterMember(),
 };

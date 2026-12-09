@@ -78,15 +78,11 @@ final class Money implements Comparable<Money> {
 
   /// Ten to the power of each count of decimals a [Currency] may have.
   static final List<BigInt> _scales = [
-    for (var digits = 0; digits <= _maxDigits; digits++)
-      BigInt.from(10).pow(digits),
+    for (var digits = 0; digits <= _maxDigits; digits++) BigInt.from(10).pow(digits),
   ];
 
   /// The most decimals any [Currency] has, 3 for the Kuwaiti dinar.
-  static final int _maxDigits = Currency.values.fold(
-    0,
-    (most, currency) => math.max(most, currency.digits),
-  );
+  static final int _maxDigits = Currency.values.fold(0, (most, currency) => math.max(most, currency.digits));
 
   /// [minorUnits] minor units of [currency]: `Money.minor(minorUnits: 1999, currency: .eur)` is
   /// 19.99 EUR and `Money.minor(minorUnits: 1999, currency: .jpy)` is 1999 JPY.
@@ -103,16 +99,8 @@ final class Money implements Comparable<Money> {
   /// is 12 cents, a half rounded to even. Throws an [InvalidAmountError]
   /// for a value that is not finite and a [MoneyOverflowError] for one too
   /// large to count.
-  factory Money.of({
-    required num amount,
-    required Currency currency,
-    RoundingMode rounding = .halfEven,
-  }) {
-    return Money._ofDecimal(
-      decimal: _decimalOf(amount),
-      currency: currency,
-      rounding: rounding,
-    );
+  factory Money.of({required num amount, required Currency currency, RoundingMode rounding = .halfEven}) {
+    return Money._ofDecimal(decimal: _decimalOf(amount), currency: currency, rounding: rounding);
   }
 
   /// The amount written [text] in major units of [currency], brought to
@@ -128,11 +116,7 @@ final class Money implements Comparable<Money> {
   /// Money.parse(text: '1.0005', currency: .kwd); // KWD 1.000, a half rounded to even
   /// Money.parse(text: '12,50', currency: .eur);  // throws InvalidAmountError
   /// ```
-  factory Money.parse({
-    required String text,
-    required Currency currency,
-    RoundingMode rounding = .halfEven,
-  }) {
+  factory Money.parse({required String text, required Currency currency, RoundingMode rounding = .halfEven}) {
     final money = tryParse(text: text, currency: currency, rounding: rounding);
     if (money == null) {
       throw InvalidAmountError(text);
@@ -149,10 +133,7 @@ final class Money implements Comparable<Money> {
   /// Money.sum(amounts: [Money.of(amount: 4.2, currency: .eur), Money.of(amount: 7.4, currency: .eur)], currency: .eur); // EUR 11.60
   /// Money.sum(amounts: [], currency: .jpy);                                         // JPY 0
   /// ```
-  factory Money.sum({
-    required Iterable<Money> amounts,
-    required Currency currency,
-  }) {
+  factory Money.sum({required Iterable<Money> amounts, required Currency currency}) {
     var total = 0;
     BigInt? bigTotal;
     for (final amount in amounts) {
@@ -177,10 +158,7 @@ final class Money implements Comparable<Money> {
     required Currency currency,
     required RoundingMode rounding,
   }) => Money._ofBig(
-    units: rounding.divide(
-      numerator: decimal.unscaled * _scaleOf(currency),
-      denominator: decimal.denominator,
-    ),
+    units: rounding.divide(numerator: decimal.unscaled * _scaleOf(currency), denominator: decimal.denominator),
     currency: currency,
   );
 
@@ -195,18 +173,10 @@ final class Money implements Comparable<Money> {
 
   /// The amount written [text], as [Money.parse] reads it, or `null` when
   /// [text] holds no decimal amount.
-  static Money? tryParse({
-    required String text,
-    required Currency currency,
-    RoundingMode rounding = .halfEven,
-  }) {
+  static Money? tryParse({required String text, required Currency currency, RoundingMode rounding = .halfEven}) {
     final decimal = ExactDecimal.tryParse(text);
     if (decimal == null) return null;
-    return Money._ofDecimal(
-      decimal: decimal,
-      currency: currency,
-      rounding: rounding,
-    );
+    return Money._ofDecimal(decimal: decimal, currency: currency, rounding: rounding);
   }
 
   /// The amount in major units as a `double`, such as `19.99`, for a chart
@@ -231,10 +201,7 @@ final class Money implements Comparable<Money> {
   Money operator +(Money other) {
     _checkCurrency(other);
     if (_isExact(minorUnits) && _isExact(other.minorUnits)) {
-      return Money.minor(
-        minorUnits: minorUnits + other.minorUnits,
-        currency: currency,
-      );
+      return Money.minor(minorUnits: minorUnits + other.minorUnits, currency: currency);
     }
     return Money._ofBig(units: _big + other._big, currency: currency);
   }
@@ -245,10 +212,7 @@ final class Money implements Comparable<Money> {
   Money operator -(Money other) {
     _checkCurrency(other);
     if (_isExact(minorUnits) && _isExact(other.minorUnits)) {
-      return Money.minor(
-        minorUnits: minorUnits - other.minorUnits,
-        currency: currency,
-      );
+      return Money.minor(minorUnits: minorUnits - other.minorUnits, currency: currency);
     }
     return Money._ofBig(units: _big - other._big, currency: currency);
   }
@@ -303,11 +267,7 @@ final class Money implements Comparable<Money> {
   /// ```
   Money multiply({required num factor, RoundingMode rounding = .halfEven}) {
     final decimal = _decimalOf(factor);
-    return _rounded(
-      numerator: _big * decimal.unscaled,
-      denominator: decimal.denominator,
-      rounding: rounding,
-    );
+    return _rounded(numerator: _big * decimal.unscaled, denominator: decimal.denominator, rounding: rounding);
   }
 
   /// This amount divided by [divisor], computed exactly and brought to
@@ -320,16 +280,9 @@ final class Money implements Comparable<Money> {
   Money divide({required num divisor, RoundingMode rounding = .halfEven}) {
     final decimal = _decimalOf(divisor);
     if (decimal.isZero) {
-      throw MoneyDivisionByZeroError(
-        minorUnits: minorUnits,
-        currency: currency,
-      );
+      throw MoneyDivisionByZeroError(minorUnits: minorUnits, currency: currency);
     }
-    return _rounded(
-      numerator: _big * decimal.denominator,
-      denominator: decimal.unscaled,
-      rounding: rounding,
-    );
+    return _rounded(numerator: _big * decimal.denominator, denominator: decimal.unscaled, rounding: rounding);
   }
 
   /// [percent] percent of this amount, brought to whole minor units by
@@ -366,12 +319,8 @@ final class Money implements Comparable<Money> {
   /// Money.of(amount: 0.05, currency: .eur).allocate([1, 1, 98]); // 0.00, 0.00, 0.05
   /// ```
   List<Money> allocate(List<int> ratios) {
-    final allocation =
-        Allocation.tryOf(ratios) ?? (throw InvalidRatiosError(ratios));
-    return [
-      for (final share in allocation.share(_big))
-        Money._ofBig(units: share, currency: currency),
-    ];
+    final allocation = Allocation.tryOf(ratios) ?? (throw InvalidRatiosError(ratios));
+    return [for (final share in allocation.share(_big)) Money._ofBig(units: share, currency: currency)];
   }
 
   /// This amount shared in [parts] equal shares, every minor unit kept: the
@@ -412,10 +361,7 @@ final class Money implements Comparable<Money> {
   }
 
   @override
-  bool operator ==(Object other) =>
-      other is Money &&
-      other.minorUnits == minorUnits &&
-      other.currency == currency;
+  bool operator ==(Object other) => other is Money && other.minorUnits == minorUnits && other.currency == currency;
 
   @override
   int get hashCode => Object.hash(minorUnits, currency);
@@ -429,8 +375,7 @@ final class Money implements Comparable<Money> {
   String toString() => moneyText(minorUnits: minorUnits, currency: currency);
 
   /// Whether [units] lies within [_exactLimit] of zero.
-  static bool _isExact(int units) =>
-      units >= -_exactLimit && units <= _exactLimit;
+  static bool _isExact(int units) => units >= -_exactLimit && units <= _exactLimit;
 
   /// The minor units of this amount, for the computations that may leave
   /// the range of an `int`.
@@ -445,19 +390,15 @@ final class Money implements Comparable<Money> {
 
   /// [numerator] over [denominator] minor units of [currency], brought to a
   /// whole count by [rounding].
-  Money _rounded({
-    required BigInt numerator,
-    required BigInt denominator,
-    required RoundingMode rounding,
-  }) => Money._ofBig(
-    units: rounding.divide(numerator: numerator, denominator: denominator),
-    currency: currency,
-  );
+  Money _rounded({required BigInt numerator, required BigInt denominator, required RoundingMode rounding}) =>
+      Money._ofBig(
+        units: rounding.divide(numerator: numerator, denominator: denominator),
+        currency: currency,
+      );
 
   /// [value] read as an exact decimal, or an [InvalidAmountError] when it
   /// is not finite.
-  static ExactDecimal _decimalOf(num value) =>
-      ExactDecimal.ofNum(value) ?? (throw InvalidAmountError('$value'));
+  static ExactDecimal _decimalOf(num value) => ExactDecimal.ofNum(value) ?? (throw InvalidAmountError('$value'));
 
   /// How many minor units of [currency] make one major unit: 100 for the
   /// euro, 1 for the yen.

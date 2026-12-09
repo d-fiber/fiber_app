@@ -48,10 +48,7 @@ void main() {
         await tester.pumpAndSettle();
         await tester.tap(find.text('Row 3'));
         await tester.pumpAndSettle();
-        final opened = find
-            .text('Go back with ⌘[, or tap here')
-            .evaluate()
-            .length;
+        final opened = find.text('Go back with ⌘[, or tap here').evaluate().length;
 
         await tester.sendKeyDownEvent(LogicalKeyboardKey.metaLeft);
         await tester.sendKeyEvent(LogicalKeyboardKey.bracketLeft);

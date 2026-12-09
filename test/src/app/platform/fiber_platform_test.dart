@@ -46,8 +46,7 @@ void main() {
 
       // Act
       final mapped = <TargetPlatform, FiberPlatform>{
-        for (final target in TargetPlatform.values)
-          target: FiberPlatform.of(target),
+        for (final target in TargetPlatform.values) target: FiberPlatform.of(target),
       };
 
       // Assert
@@ -59,9 +58,7 @@ void main() {
       const platforms = FiberPlatform.values;
 
       // Act
-      final roundTrip = <FiberPlatform>[
-        for (final platform in platforms) FiberPlatform.of(platform.target),
-      ];
+      final roundTrip = <FiberPlatform>[for (final platform in platforms) FiberPlatform.of(platform.target)];
 
       // Assert
       expect(roundTrip, platforms);
@@ -86,11 +83,7 @@ void main() {
       final desktops = platforms.where((platform) => platform.isDesktop);
 
       // Assert
-      expect(desktops, <FiberPlatform>[
-        FiberPlatform.macos,
-        FiberPlatform.windows,
-        FiberPlatform.linux,
-      ]);
+      expect(desktops, <FiberPlatform>[FiberPlatform.macos, FiberPlatform.windows, FiberPlatform.linux]);
     });
 
     test('tells the systems of Apple from the others', () {

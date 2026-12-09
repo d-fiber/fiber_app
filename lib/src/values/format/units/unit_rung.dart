@@ -53,12 +53,7 @@ final class UnitRung {
   final int? next;
 
   /// The measure as [value] of [unit], shown with [digits] decimals.
-  const UnitRung({
-    required this.unit,
-    required this.value,
-    required this.digits,
-    this.next,
-  });
+  const UnitRung({required this.unit, required this.value, required this.digits, this.next});
 
   /// Whether the measure is written on this rung: its value, once rounded
   /// to [digits], stays under [next], or this is the top rung.

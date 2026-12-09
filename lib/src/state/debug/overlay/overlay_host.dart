@@ -54,8 +54,7 @@ void debugRebuildOverlayToggled(bool value) {
   }
   ensureOverlayFrameCallback();
   final phase = SchedulerBinding.instance.schedulerPhase;
-  if (phase == SchedulerPhase.idle ||
-      phase == SchedulerPhase.postFrameCallbacks) {
+  if (phase == SchedulerPhase.idle || phase == SchedulerPhase.postFrameCallbacks) {
     _syncHost();
   } else {
     scheduleOverlaySync();
@@ -92,9 +91,7 @@ void scheduleOverlaySync() {
 /// Inserts the automatic overlay in the root `Overlay` when it is needed
 /// (shown, and no [ProviderDebugOverlay]), removes it otherwise.
 void _syncHost() {
-  final isWanted =
-      debugShowRebuildOverlay.value &&
-      !RenderRebuildOverlay.hosts.any((host) => !host.isAuto);
+  final isWanted = debugShowRebuildOverlay.value && !RenderRebuildOverlay.hosts.any((host) => !host.isAuto);
   if (_autoEntry case final entry?) {
     final overlay = _autoOverlay;
     final isOverlayMounted = overlay != null && overlay.mounted;
@@ -118,9 +115,7 @@ void _insertAutoEntry() {
     _warnNoHost();
     return;
   }
-  final entry = OverlayEntry(
-    builder: (_) => const RebuildOverlayLayer(isAuto: true),
-  );
+  final entry = OverlayEntry(builder: (_) => const RebuildOverlayLayer(isAuto: true));
   _autoEntry = entry;
   _autoOverlay = root;
   root.insert(entry);
@@ -129,9 +124,7 @@ void _insertAutoEntry() {
 /// Warns once that there is no `Overlay` to show the badges in, only when
 /// there is something to show: not while the app is torn down.
 void _warnNoHost() {
-  if (_hasWarnedNoHost ||
-      RenderRebuildOverlay.hosts.isNotEmpty ||
-      debugOverlayTargets().isEmpty) {
+  if (_hasWarnedNoHost || RenderRebuildOverlay.hosts.isNotEmpty || debugOverlayTargets().isEmpty) {
     return;
   }
   _hasWarnedNoHost = true;

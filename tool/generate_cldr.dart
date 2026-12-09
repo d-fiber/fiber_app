@@ -71,8 +71,7 @@ import 'package:intl/date_symbol_data_local.dart';
 const String _localesPath = 'lib/src/values/format/cldr/cldr_locales.g.dart';
 
 /// The file of the unit preferences, from the folder of `fiber_app`.
-const String _preferencesPath =
-    'lib/src/values/format/cldr/unit_preferences.g.dart';
+const String _preferencesPath = 'lib/src/values/format/cldr/unit_preferences.g.dart';
 
 /// How many CLDR folders download at once.
 const int _foldersAtOnce = 12;
@@ -96,22 +95,12 @@ final class _Generator {
 
   Future<void> run() async {
     final source = _downloads.source;
-    final resolver = LocaleResolver(
-      available: await source.availableLocales(),
-      likely: await source.likelySubtags(),
-    );
+    final resolver = LocaleResolver(available: await source.availableLocales(), likely: await source.likelySubtags());
     final locales = dateTimeSymbolMap().keys.toList()..sort();
-    final resolutions = [
-      for (final locale in locales) resolver.resolve(locale),
-    ];
-    final folderNames = {
-      for (final resolution in resolutions) ?resolution.folder,
-      'en',
-    };
+    final resolutions = [for (final locale in locales) resolver.resolve(locale)];
+    final folderNames = {for (final resolution in resolutions) ?resolution.folder, 'en'};
     final folders = await _downloads.folders(folderNames.toList()..sort());
-    final english =
-        folders['en'] ??
-        (throw const CldrDataException(problem: .englishMissing, detail: 'en'));
+    final english = folders['en'] ?? (throw const CldrDataException(problem: .englishMissing, detail: 'en'));
     final localesFile = LocalesFile(
       resolutions: resolutions,
       folders: folders,
@@ -120,10 +109,7 @@ final class _Generator {
     );
     File(_localesPath).writeAsStringSync(localesFile.render());
     File(_preferencesPath).writeAsStringSync(
-      UnitPreferencesFile(
-        preferences: await _downloads.unitPreferences(),
-        cldrVersion: cldrVersion,
-      ).render(),
+      UnitPreferencesFile(preferences: await _downloads.unitPreferences(), cldrVersion: cldrVersion).render(),
     );
 
     const paths = [_localesPath, _preferencesPath];
@@ -138,10 +124,7 @@ final class _Generator {
     final plurals = locales.plurals;
     final approximate = [
       for (final resolution in resolutions)
-        if (resolution case LocaleResolution(
-          isApproximate: true,
-          :final String folder,
-        ))
+        if (resolution case LocaleResolution(isApproximate: true, :final String folder))
           '${resolution.locale} ($folder)',
     ];
     stdout
@@ -154,8 +137,7 @@ final class _Generator {
   }
 
   /// [items] joined by commas, or `none`.
-  static String _listOrNone(List<String> items) =>
-      items.isEmpty ? 'none' : items.join(', ');
+  static String _listOrNone(List<String> items) => items.isEmpty ? 'none' : items.join(', ');
 }
 
 /// The CLDR files only format reads, downloaded through [source].
@@ -168,19 +150,13 @@ final class _CldrDownloads {
   /// The cardinal plural rules of each CLDR language.
   Future<Map<String, Object?>> pluralRules() async {
     final json = await source.fetch('cldr-core/supplemental/plurals.json');
-    return jsonObjectOf(
-      jsonObjectOf(json['supplemental'])['plurals-type-cardinal'],
-    );
+    return jsonObjectOf(jsonObjectOf(json['supplemental'])['plurals-type-cardinal']);
   }
 
   /// The unit preferences of each quantity, usage and region.
   Future<Map<String, Object?>> unitPreferences() async {
-    final json = await source.fetch(
-      'cldr-core/supplemental/unitPreferenceData.json',
-    );
-    return jsonObjectOf(
-      jsonObjectOf(json['supplemental'])['unitPreferenceData'],
-    );
+    final json = await source.fetch('cldr-core/supplemental/unitPreferenceData.json');
+    return jsonObjectOf(jsonObjectOf(json['supplemental'])['unitPreferenceData']);
   }
 
   /// The data of each of [names] that downloads, a few folders at once.
@@ -188,9 +164,7 @@ final class _CldrDownloads {
     final result = <String, CldrFolder>{};
     for (var start = 0; start < names.length; start += _foldersAtOnce) {
       final batch = names.skip(start).take(_foldersAtOnce).toList();
-      final downloads = await Future.wait([
-        for (final name in batch) _folder(name),
-      ]);
+      final downloads = await Future.wait([for (final name in batch) _folder(name)]);
       for (var index = 0; index < batch.length; index++) {
         if (downloads[index] case final CldrFolder folder) {
           result[batch[index]] = folder;
@@ -204,17 +178,11 @@ final class _CldrDownloads {
   /// output, when one of its files does not download.
   Future<CldrFolder?> _folder(String name) async {
     try {
-      final fields = await source.fetch(
-        'cldr-dates-full/main/$name/dateFields.json',
-      );
+      final fields = await source.fetch('cldr-dates-full/main/$name/dateFields.json');
       final units = await source.fetch('cldr-units-full/main/$name/units.json');
-      final lists = await source.fetch(
-        'cldr-misc-full/main/$name/listPatterns.json',
-      );
+      final lists = await source.fetch('cldr-misc-full/main/$name/listPatterns.json');
       return CldrFolder.fromJson(
-        fields: jsonObjectOf(
-          jsonObjectOf(_mainOf(json: fields, name: name)['dates'])['fields'],
-        ),
+        fields: jsonObjectOf(jsonObjectOf(_mainOf(json: fields, name: name)['dates'])['fields']),
         units: jsonObjectOf(_mainOf(json: units, name: name)['units']),
         lists: jsonObjectOf(_mainOf(json: lists, name: name)['listPatterns']),
       );
@@ -225,8 +193,6 @@ final class _CldrDownloads {
   }
 
   /// The `main` object of the folder [name] in [json].
-  static Map<String, Object?> _mainOf({
-    required Map<String, Object?> json,
-    required String name,
-  }) => jsonObjectOf(jsonObjectOf(json['main'])[name]);
+  static Map<String, Object?> _mainOf({required Map<String, Object?> json, required String name}) =>
+      jsonObjectOf(jsonObjectOf(json['main'])[name]);
 }

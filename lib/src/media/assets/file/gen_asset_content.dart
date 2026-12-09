@@ -77,11 +77,7 @@ final class GenAssetJson extends GenAssetContent {
   /// Throws a [GenAssetException] when the file holds something else.
   Map<String, Object?> get map => switch (value) {
     final Map<String, Object?> object => object,
-    _ => throw GenAssetException.unexpectedJsonShape(
-      path: path,
-      wanted: 'an object',
-      found: _shapeOf(value),
-    ),
+    _ => throw GenAssetException.unexpectedJsonShape(path: path, wanted: 'an object', found: _shapeOf(value)),
   };
 
   /// The JSON array at the top of the file.
@@ -89,11 +85,7 @@ final class GenAssetJson extends GenAssetContent {
   /// Throws a [GenAssetException] when the file holds something else.
   List<Object?> get list => switch (value) {
     final List<Object?> array => array,
-    _ => throw GenAssetException.unexpectedJsonShape(
-      path: path,
-      wanted: 'an array',
-      found: _shapeOf(value),
-    ),
+    _ => throw GenAssetException.unexpectedJsonShape(path: path, wanted: 'an array', found: _shapeOf(value)),
   };
 
   @override
@@ -138,10 +130,7 @@ final class GenAssetCsv extends GenAssetContent {
   /// columns, and a cell beyond the header is left out.
   List<Map<String, String>> get records => [
     for (final row in rows)
-      {
-        for (var column = 0; column < header.length; column++)
-          header[column]: column < row.length ? row[column] : '',
-      },
+      {for (var column = 0; column < header.length; column++) header[column]: column < row.length ? row[column] : ''},
   ];
 
   @override

@@ -52,9 +52,8 @@ extension NumberFormatWritingExtension on NumberFormat {
   /// [core], a number written without its sign, between the prefix and the
   /// suffix this format puts around a negative number when [isNegative] is
   /// true and around a positive one otherwise, such as `-` or `€`.
-  String affixed({required String core, required bool isNegative}) => isNegative
-      ? '$negativePrefix$core$negativeSuffix'
-      : '$positivePrefix$core$positiveSuffix';
+  String affixed({required String core, required bool isNegative}) =>
+      isNegative ? '$negativePrefix$core$negativeSuffix' : '$positivePrefix$core$positiveSuffix';
 
   /// The magnitude of [value] in scientific notation with the digits, the
   /// decimal separator and the exponent symbol of this format, such as
@@ -70,9 +69,7 @@ extension NumberFormatWritingExtension on NumberFormat {
       mantissa /= 10;
       exponent++;
     }
-    final text = mantissa
-        .toStringAsFixed(_mantissaDigits)
-        .replaceFirst(_trailingZeros, '');
+    final text = mantissa.toStringAsFixed(_mantissaDigits).replaceFirst(_trailingZeros, '');
     return '${symbols.localize(text)}${symbols.EXP_SYMBOL}'
         '${symbols.localize('$exponent')}';
   }

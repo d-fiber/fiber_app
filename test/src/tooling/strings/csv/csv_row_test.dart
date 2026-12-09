@@ -31,8 +31,7 @@ import 'package:fiber_app_lints/strings.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  CsvRow rowOf(List<String> cells) =>
-      CsvRow(cells: cells, start: 0, end: 0, line: LineNumber.first);
+  CsvRow rowOf(List<String> cells) => CsvRow(cells: cells, start: 0, end: 0, line: LineNumber.first);
 
   test('a row of empty or white space cells is blank', () {
     // Arrange

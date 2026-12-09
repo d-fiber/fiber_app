@@ -59,13 +59,8 @@ final class RebuildLog {
     for (final listener in List.of(listeners)) {
       listener(explanation);
     }
-    postProviderEvent(
-      eventKind: providerRebuildEvent,
-      eventData: explanation.toJson(),
-    );
-    if (debugExplainRebuilds &&
-        (explanation.reason != RebuildReason.firstBuild ||
-            debugExplainFirstBuilds)) {
+    postProviderEvent(eventKind: providerRebuildEvent, eventData: explanation.toJson());
+    if (debugExplainRebuilds && (explanation.reason != RebuildReason.firstBuild || debugExplainFirstBuilds)) {
       debugPrint('provider: $explanation');
     }
   }

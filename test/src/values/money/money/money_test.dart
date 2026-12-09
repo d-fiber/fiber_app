@@ -30,9 +30,7 @@
 import 'package:fiber_app/fiber_app.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-List<int> _units(List<Money> amounts) => [
-  for (final amount in amounts) amount.minorUnits,
-];
+List<int> _units(List<Money> amounts) => [for (final amount in amounts) amount.minorUnits];
 
 void main() {
   group('creating', () {
@@ -111,9 +109,7 @@ void main() {
       const texts = ['19.99', '-0.5', '.5', '+3', '3.', '1.5e3', '007.10'];
 
       // Act
-      final units = [
-        for (final text in texts) Money.parse(text: text, currency: .eur),
-      ];
+      final units = [for (final text in texts) Money.parse(text: text, currency: .eur)];
 
       // Assert
       expect(_units(units), [1999, -50, 50, 300, 300, 150000, 710]);
@@ -137,21 +133,13 @@ void main() {
       const texts = ['', '12,50', '1.2.3', 'abc', '.', '- 1', '1 000', '€5'];
 
       // Act
-      final parsed = [
-        for (final text in texts) Money.tryParse(text: text, currency: .eur),
-      ];
+      final parsed = [for (final text in texts) Money.tryParse(text: text, currency: .eur)];
 
       // Assert
       expect(parsed, everyElement(isNull));
       expect(
         () => Money.parse(text: '12,50', currency: .eur),
-        throwsA(
-          isA<InvalidAmountError>().having(
-            (error) => error.text,
-            'text',
-            '12,50',
-          ),
-        ),
+        throwsA(isA<InvalidAmountError>().having((error) => error.text, 'text', '12,50')),
       );
     });
 
@@ -224,14 +212,8 @@ void main() {
       // Act
       final tenth = subtotal.percent(percent: 10);
       final vat = price.percent(percent: 20);
-      final quarterDown = Money.of(
-        amount: 0.1,
-        currency: .eur,
-      ).percent(percent: 25, rounding: .down);
-      final decimalRate = Money.of(
-        amount: 200,
-        currency: .eur,
-      ).percent(percent: 5.5);
+      final quarterDown = Money.of(amount: 0.1, currency: .eur).percent(percent: 25, rounding: .down);
+      final decimalRate = Money.of(amount: 200, currency: .eur).percent(percent: 5.5);
 
       // Assert
       expect(tenth.minorUnits, 374);
@@ -259,19 +241,13 @@ void main() {
 
     test('adds and sums exactly past the doubles of the web', () {
       // Arrange
-      const large = Money.minor(
-        minorUnits: 4503599627370497,
-        currency: Currency.eur,
-      );
+      const large = Money.minor(minorUnits: 4503599627370497, currency: Currency.eur);
       const one = Money.minor(minorUnits: 1, currency: Currency.eur);
 
       // Act
       final sum = large + one;
       final difference = large - one;
-      final total = Money.sum(
-        amounts: const [large, large, one],
-        currency: .eur,
-      );
+      final total = Money.sum(amounts: const [large, large, one], currency: .eur);
 
       // Assert
       expect(sum.minorUnits, 4503599627370498);
@@ -298,10 +274,7 @@ void main() {
 
       // Act
       final weighted = bill.allocate([2, 1, 1]);
-      final withZero = const Money.minor(
-        minorUnits: 5,
-        currency: Currency.eur,
-      ).allocate([0, 1, 1]);
+      final withZero = const Money.minor(minorUnits: 5, currency: Currency.eur).allocate([0, 1, 1]);
       final negative = Money.of(amount: -1, currency: .eur).split(3);
 
       // Assert
@@ -336,8 +309,7 @@ void main() {
         for (var parts = 1; parts <= 12; parts++) {
           final shares = amount.split(parts);
           final total = Money.sum(amounts: shares, currency: .eur);
-          final spread =
-              shares.first.minorUnits.abs() - shares.last.minorUnits.abs();
+          final spread = shares.first.minorUnits.abs() - shares.last.minorUnits.abs();
           if (total != amount || spread < 0 || spread > 1) {
             failures.add('$amount in $parts');
           }

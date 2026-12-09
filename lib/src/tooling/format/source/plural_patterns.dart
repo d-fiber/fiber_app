@@ -45,12 +45,8 @@ final class PluralPatterns {
 
   /// The keys of [json] that start with [prefix], such as
   /// `unitPattern-count-one`.
-  factory PluralPatterns.fromJson({
-    required Map<String, Object?> json,
-    required String prefix,
-  }) => PluralPatterns({
+  factory PluralPatterns.fromJson({required Map<String, Object?> json, required String prefix}) => PluralPatterns({
     for (final category in PluralCategory.values)
-      if (json['$prefix-count-${category.name}'] case final String value)
-        category: value,
+      if (json['$prefix-count-${category.name}'] case final String value) category: value,
   });
 }

@@ -46,17 +46,14 @@ import 'package:flutter/scheduler.dart';
 /// frame for a notify made while building.
 @internal
 final class Dispatcher implements Flushable {
-  static final Expando<Dispatcher> _dispatchers = Expando<Dispatcher>(
-    'provider dispatcher',
-  );
+  static final Expando<Dispatcher> _dispatchers = Expando<Dispatcher>('provider dispatcher');
 
   /// The notifier listened to.
   final ChangeNotifier notifier;
 
   /// The members in mount order, so that an ancestor is usually evaluated
   /// before its descendants.
-  final LinkedHashSet<DispatcherMember> _members =
-      LinkedHashSet<DispatcherMember>.identity();
+  final LinkedHashSet<DispatcherMember> _members = LinkedHashSet<DispatcherMember>.identity();
   bool _isListening = false;
   bool _isFlushing = false;
 
@@ -77,8 +74,7 @@ final class Dispatcher implements Flushable {
 
   /// The dispatcher of [notifier], created if needed.
   // ignore: prefer_constructors_over_static_methods, one per notifier
-  static Dispatcher of(ChangeNotifier notifier) =>
-      _dispatchers[notifier] ??= Dispatcher._(notifier);
+  static Dispatcher of(ChangeNotifier notifier) => _dispatchers[notifier] ??= Dispatcher._(notifier);
 
   /// Starts evaluating [member] after the notifies.
   void add(DispatcherMember member) {

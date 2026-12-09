@@ -46,11 +46,7 @@ final class RecordedEvent {
   final Duration offset;
 
   /// An event of [kind] with [data], posted [offset] after the start.
-  const RecordedEvent({
-    required this.kind,
-    required this.data,
-    this.offset = Duration.zero,
-  });
+  const RecordedEvent({required this.kind, required this.data, this.offset = Duration.zero});
 
   /// The event described by [json] (`kind`, `data`, `offsetMs`).
   factory RecordedEvent.fromJson(Map<String, Object?> json) => RecordedEvent(
@@ -65,9 +61,7 @@ final class RecordedEvent {
     final at = start.add(offset);
     return ProviderEvent.fromExtensionEvent(
       kind: kind,
-      data: data.containsKey('timestamp')
-          ? {...data, 'timestamp': at.microsecondsSinceEpoch}
-          : data,
+      data: data.containsKey('timestamp') ? {...data, 'timestamp': at.microsecondsSinceEpoch} : data,
       timestamp: at,
     );
   }

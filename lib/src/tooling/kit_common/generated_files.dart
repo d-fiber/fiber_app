@@ -40,10 +40,7 @@ import 'dart:io';
 /// await formatGeneratedFiles(['lib/src/currency/currency.g.dart']);
 /// ```
 Future<void> formatGeneratedFiles(List<String> paths) async {
-  final result = await Process.run(Platform.resolvedExecutable, [
-    'format',
-    ...paths,
-  ]);
+  final result = await Process.run(Platform.resolvedExecutable, ['format', ...paths]);
   if (result.exitCode != 0) {
     stderr.writeln(result.stderr);
   }

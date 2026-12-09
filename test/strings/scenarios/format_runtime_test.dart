@@ -84,28 +84,22 @@ void main() {
 ''';
 
 void main() {
-  test(
-    'the generated delegate ties Format and Currency to the app language',
-    () async {
-      // Arrange
-      final files = {
-        'lib/gen/strings.g.dart': writeStrings(
-          table: StringTable.parse(_csv),
-          csvPath: 'assets/strings.csv',
-          format: FormatLibrary.fiberApp,
-        ),
-        'test/format_test.dart': _appTest,
-      };
-      final app = p.normalize(p.absolute('.'));
+  test('the generated delegate ties Format and Currency to the app language', () async {
+    // Arrange
+    final files = {
+      'lib/gen/strings.g.dart': writeStrings(
+        table: StringTable.parse(_csv),
+        csvPath: 'assets/strings.csv',
+        format: FormatLibrary.fiberApp,
+      ),
+      'test/format_test.dart': _appTest,
+    };
+    final app = p.normalize(p.absolute('.'));
 
-      // Act
-      final output = await runFlutterApp(
-        files,
-        pathDependencies: {'fiber_app': app},
-      );
+    // Act
+    final output = await runFlutterApp(files, pathDependencies: {'fiber_app': app});
 
-      // Assert
-      expect(output, contains('All tests passed!'));
-    },
-  );
+    // Assert
+    expect(output, contains('All tests passed!'));
+  });
 }

@@ -35,10 +35,7 @@ import 'package:flutter/services.dart';
 /// The list is a view on the bytes the bundle loaded, without a copy.
 ///
 /// Throws a `FlutterError` when the bundle does not hold the asset.
-Future<Uint8List> loadAssetBytes({
-  required String path,
-  AssetBundle? bundle,
-}) async {
+Future<Uint8List> loadAssetBytes({required String path, AssetBundle? bundle}) async {
   final data = await (bundle ?? rootBundle).load(path);
   return data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes);
 }

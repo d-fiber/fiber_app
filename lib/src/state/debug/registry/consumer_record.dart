@@ -43,9 +43,7 @@ import 'package:flutter/widgets.dart';
 
 /// What the tracking knows of one `ProviderBuilder`.
 @internal
-final class ConsumerRecord
-    with OverlayEvents
-    implements DebugOverlayTarget, TrackedConsumer {
+final class ConsumerRecord with OverlayEvents implements DebugOverlayTarget, TrackedConsumer {
   @override
   final DebugConsumerId id;
 
@@ -128,8 +126,7 @@ final class ConsumerRecord
   bool get willRebuild => isDirty && !isCheckingOnBuild;
 
   @override
-  String get label =>
-      debugLabel ?? (location == null ? widgetType : '$widgetType @ $location');
+  String get label => debugLabel ?? (location == null ? widgetType : '$widgetType @ $location');
 
   @override
   RebuildOverlayKind get kind => RebuildOverlayKind.builder;

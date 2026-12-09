@@ -53,8 +53,6 @@ final class ProviderDevToolsExtension extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const DevToolsExtension(
-      child: demoMode ? DemoExtensionBody() : VmExtensionBody(),
-    );
+    return const DevToolsExtension(child: demoMode ? DemoExtensionBody() : VmExtensionBody());
   }
 }

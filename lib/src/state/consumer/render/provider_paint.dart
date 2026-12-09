@@ -36,11 +36,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
 /// Paints with the current notifier, see [ProviderPaint.painter].
-typedef ProviderPainterCallback<T> = void Function(
-  T provider,
-  Canvas canvas,
-  Size size,
-);
+typedef ProviderPainterCallback<T> = void Function(T provider, Canvas canvas, Size size);
 
 /// A canvas painted from the nearest `Provider<T>`, repainted without
 /// rebuilding nor laying out again when the notifier changes.
@@ -107,8 +103,7 @@ final class ProviderPaint<T extends ChangeNotifier> extends StatefulWidget {
   State<ProviderPaint<T>> createState() => _ProviderPaintState<T>();
 }
 
-final class _ProviderPaintState<T extends ChangeNotifier>
-    extends RenderBindingState<T, ProviderPaint<T>> {
+final class _ProviderPaintState<T extends ChangeNotifier> extends RenderBindingState<T, ProviderPaint<T>> {
   final _Repaint _repaint = _Repaint();
 
   /// A copy of the value the canvas shows, or will show at the next paint.

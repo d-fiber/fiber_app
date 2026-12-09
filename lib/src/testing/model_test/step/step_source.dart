@@ -47,11 +47,7 @@ sealed class StepSource<T extends ChangeNotifier> {
   /// the run has no step left to play.
   ///
   /// Throws the `ModelRunFailure` of a step that fails.
-  Future<bool> playStep({
-    required StepPlayer<T> run,
-    required T notifier,
-    required int index,
-  });
+  Future<bool> playStep({required StepPlayer<T> run, required T notifier, required int index});
 }
 
 /// Steps drawn with [random] among the actions enabled at each step.
@@ -68,18 +64,10 @@ final class GeneratedSteps<T extends ChangeNotifier> extends StepSource<T> {
   const GeneratedSteps({required this.random, required this.length});
 
   @override
-  Future<bool> playStep({
-    required StepPlayer<T> run,
-    required T notifier,
-    required int index,
-  }) async {
+  Future<bool> playStep({required StepPlayer<T> run, required T notifier, required int index}) async {
     final enabled = run.enabledActions(notifier);
     if (enabled.isEmpty) return false;
-    final action = pickWeighted(
-      random: random,
-      choices: enabled,
-      weightOf: (action) => action.weight,
-    );
+    final action = pickWeighted(random: random, choices: enabled, weightOf: (action) => action.weight);
     final step = ModelStep<T>(action: action, seed: random.nextInt(1 << 32));
     await run.playAction(notifier: notifier, action: action, step: step);
     return true;
@@ -101,11 +89,7 @@ final class ReplayedSteps<T extends ChangeNotifier> extends StepSource<T> {
   int get length => steps.length;
 
   @override
-  Future<bool> playStep({
-    required StepPlayer<T> run,
-    required T notifier,
-    required int index,
-  }) async {
+  Future<bool> playStep({required StepPlayer<T> run, required T notifier, required int index}) async {
     final step = steps[index];
     final action = step.action;
     if (run.isEnabled(action: action, notifier: notifier)) {

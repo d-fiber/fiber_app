@@ -72,18 +72,13 @@ List<String> _importsOf(String path) => [
   ).unit.directives.whereType<UriBasedDirective>()) ...[
     ?directive.uri.stringValue,
     if (directive is NamespaceDirective)
-      for (final configuration in directive.configurations)
-        ?configuration.uri.stringValue,
+      for (final configuration in directive.configurations) ?configuration.uri.stringValue,
   ],
 ];
 
 /// The file [uri] leads to from the file [from], or `null` for a library of
 /// the SDK.
-String? _fileOf({
-  required String uri,
-  required String from,
-  required Map<String, String> packages,
-}) {
+String? _fileOf({required String uri, required String from, required Map<String, String> packages}) {
   if (uri.startsWith('dart:')) return null;
   if (!uri.startsWith('package:')) {
     return p.normalize(p.join(p.dirname(from), uri));
@@ -101,15 +96,7 @@ Map<String, String> _packageRoots() {
   final json = jsonDecode(config.readAsStringSync()) as Map<String, Object?>;
   return {
     for (final package in json['packages']! as List<Object?>)
-      if (package case {
-        'name': final String name,
-        'rootUri': final String root,
-        'packageUri': final String lib,
-      })
-        name: p.fromUri(
-          config.absolute.uri
-              .resolve(root.endsWith('/') ? root : '$root/')
-              .resolve(lib),
-        ),
+      if (package case {'name': final String name, 'rootUri': final String root, 'packageUri': final String lib})
+        name: p.fromUri(config.absolute.uri.resolve(root.endsWith('/') ? root : '$root/').resolve(lib)),
   };
 }

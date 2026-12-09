@@ -33,8 +33,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../../../../format/support/normalize.dart';
 
-RelativeTimeHelper _helper(String tag) =>
-    RelativeTimeHelper(FormatLanguage.fixed(tag));
+RelativeTimeHelper _helper(String tag) => RelativeTimeHelper(FormatLanguage.fixed(tag));
 
 void main() {
   group('format', () {
@@ -206,14 +205,7 @@ void main() {
           for (final style in FormatStyle.values) {
             texts
               ..add(helper.format(value: -7, unit: unit, style: style))
-              ..add(
-                helper.format(
-                  value: 1,
-                  unit: unit,
-                  style: style,
-                  numeric: .auto,
-                ),
-              );
+              ..add(helper.format(value: 1, unit: unit, style: style, numeric: .auto));
           }
         }
       }
@@ -254,10 +246,7 @@ void main() {
       final helper = _helper('fr');
 
       // Act
-      final text = helper.from(
-        time: now.subtract(const Duration(seconds: 30)),
-        now: now,
-      );
+      final text = helper.from(time: now.subtract(const Duration(seconds: 30)), now: now);
 
       // Assert
       expect(text, 'maintenant');
@@ -268,11 +257,7 @@ void main() {
       final helper = _helper('en');
 
       // Act
-      final text = helper.from(
-        time: now.subtract(const Duration(seconds: 30)),
-        now: now,
-        numeric: .always,
-      );
+      final text = helper.from(time: now.subtract(const Duration(seconds: 30)), now: now, numeric: .always);
 
       // Assert
       expect(text, '30 seconds ago');
@@ -283,10 +268,7 @@ void main() {
       final helper = _helper('fr');
 
       // Act
-      final text = helper.from(
-        time: now.subtract(const Duration(minutes: 5)),
-        now: now,
-      );
+      final text = helper.from(time: now.subtract(const Duration(minutes: 5)), now: now);
 
       // Assert
       expect(normalize(text), 'il y a 5 minutes');
@@ -297,10 +279,7 @@ void main() {
       final helper = _helper('en');
 
       // Act
-      final text = helper.from(
-        time: now.add(const Duration(hours: 3)),
-        now: now,
-      );
+      final text = helper.from(time: now.add(const Duration(hours: 3)), now: now);
 
       // Assert
       expect(text, 'in 3 hours');
@@ -322,11 +301,7 @@ void main() {
       final helper = _helper('de');
 
       // Act
-      final text = helper.from(
-        time: DateTime(2026, 11, 26, 9),
-        now: now,
-        numeric: .always,
-      );
+      final text = helper.from(time: DateTime(2026, 11, 26, 9), now: now, numeric: .always);
 
       // Assert
       expect(text, 'vor 1 Tag');
@@ -370,11 +345,7 @@ void main() {
       final helper = _helper('en');
 
       // Act
-      final text = helper.from(
-        time: DateTime(2029, 3, 3),
-        now: now,
-        style: .narrow,
-      );
+      final text = helper.from(time: DateTime(2029, 3, 3), now: now, style: .narrow);
 
       // Assert
       expect(text, 'in 3y');

@@ -48,148 +48,128 @@ final class _Counter extends ProviderNotifier<_CountState> {
   }
 }
 
-Widget _wrap(Widget child) =>
-    Directionality(textDirection: TextDirection.ltr, child: child);
+Widget _wrap(Widget child) => Directionality(textDirection: TextDirection.ltr, child: child);
 
 Widget _shown({required _Counter counter, required Widget child}) =>
-    Provider<_Counter>.value(
-      value: counter,
-      builder: (context, provider, _) => child,
-    );
+    Provider<_Counter>.value(value: counter, builder: (context, provider, _) => child);
 
 void main() {
-  testWidgets(
-    'a builder moved with a GlobalKey to another Provider follows the new one only',
-    (tester) async {
-      // Arrange
-      final left = _Counter();
-      final right = _Counter(value: 100);
-      final key = GlobalKey();
-      var builds = 0;
-      Widget builder() => ProviderBuilder<_Counter>(
-        key: key,
-        select: (p) => p.state.value,
-        builder: (p) {
-          builds++;
-          return Text('${p.state.value}');
-        },
-      );
-      Widget app({required bool isLeft}) => _wrap(
-        Column(
-          children: [
-            _shown(counter: left, child: isLeft ? builder() : const SizedBox()),
-            _shown(
-              counter: right,
-              child: isLeft ? const SizedBox() : builder(),
-            ),
-          ],
+  testWidgets('a builder moved with a GlobalKey to another Provider follows the new one only', (tester) async {
+    // Arrange
+    final left = _Counter();
+    final right = _Counter(value: 100);
+    final key = GlobalKey();
+    var builds = 0;
+    Widget builder() => ProviderBuilder<_Counter>(
+      key: key,
+      select: (p) => p.state.value,
+      builder: (p) {
+        builds++;
+        return Text('${p.state.value}');
+      },
+    );
+    Widget app({required bool isLeft}) => _wrap(
+      Column(
+        children: [
+          _shown(counter: left, child: isLeft ? builder() : const SizedBox()),
+          _shown(counter: right, child: isLeft ? const SizedBox() : builder()),
+        ],
+      ),
+    );
+    await tester.pumpWidget(app(isLeft: true));
+
+    // Act
+    await tester.pumpWidget(app(isLeft: false));
+
+    // Assert
+    expect(find.text('100'), findsOneWidget);
+    expect(left.debugHasListeners, isFalse, reason: 'no listener left behind');
+
+    // Act
+    builds = 0;
+    left.increment();
+    await tester.pump();
+
+    // Assert
+    expect(builds, 0);
+
+    // Act
+    right.increment();
+    await tester.pump();
+
+    // Assert
+    expect(builds, 1);
+    expect(find.text('101'), findsOneWidget);
+  });
+
+  testWidgets('a Provider.value swapped for another leaves no listener on the old one', (tester) async {
+    // Arrange
+    final first = _Counter();
+    final second = _Counter(value: 7);
+    var builds = 0;
+    Widget app(_Counter counter) => _wrap(
+      _shown(
+        counter: counter,
+        child: ProviderBuilder<_Counter>(
+          select: (p) => p.state.value,
+          builder: (p) {
+            builds++;
+            return Text('${p.state.value}');
+          },
         ),
-      );
-      await tester.pumpWidget(app(isLeft: true));
+      ),
+    );
+    await tester.pumpWidget(app(first));
 
-      // Act
-      await tester.pumpWidget(app(isLeft: false));
+    // Act
+    await tester.pumpWidget(app(second));
+    builds = 0;
+    first.increment();
+    await tester.pump();
 
-      // Assert
-      expect(find.text('100'), findsOneWidget);
-      expect(
-        left.debugHasListeners,
-        isFalse,
-        reason: 'no listener left behind',
-      );
+    // Assert
+    expect(first.debugHasListeners, isFalse);
+    expect(builds, 0);
+    expect(find.text('7'), findsOneWidget);
+  });
 
-      // Act
-      builds = 0;
-      left.increment();
-      await tester.pump();
-
-      // Assert
-      expect(builds, 0);
-
-      // Act
-      right.increment();
-      await tester.pump();
-
-      // Assert
-      expect(builds, 1);
-      expect(find.text('101'), findsOneWidget);
-    },
-  );
-
-  testWidgets(
-    'a Provider.value swapped for another leaves no listener on the old one',
-    (tester) async {
-      // Arrange
-      final first = _Counter();
-      final second = _Counter(value: 7);
-      var builds = 0;
-      Widget app(_Counter counter) => _wrap(
+  testWidgets('a parent and a child selecting the same value build once each per change', (tester) async {
+    // Arrange
+    final counter = _Counter();
+    var parentBuilds = 0;
+    var childBuilds = 0;
+    await tester.pumpWidget(
+      _wrap(
         _shown(
           counter: counter,
           child: ProviderBuilder<_Counter>(
             select: (p) => p.state.value,
             builder: (p) {
-              builds++;
-              return Text('${p.state.value}');
+              parentBuilds++;
+              return ProviderBuilder<_Counter>(
+                select: (p) => p.state.value,
+                builder: (p) {
+                  childBuilds++;
+                  return Text('${p.state.value}');
+                },
+              );
             },
           ),
         ),
-      );
-      await tester.pumpWidget(app(first));
+      ),
+    );
+    parentBuilds = 0;
+    childBuilds = 0;
 
-      // Act
-      await tester.pumpWidget(app(second));
-      builds = 0;
-      first.increment();
-      await tester.pump();
+    // Act
+    counter.increment();
+    await tester.pump();
 
-      // Assert
-      expect(first.debugHasListeners, isFalse);
-      expect(builds, 0);
-      expect(find.text('7'), findsOneWidget);
-    },
-  );
-
-  testWidgets(
-    'a parent and a child selecting the same value build once each per change',
-    (tester) async {
-      // Arrange
-      final counter = _Counter();
-      var parentBuilds = 0;
-      var childBuilds = 0;
-      await tester.pumpWidget(
-        _wrap(
-          _shown(
-            counter: counter,
-            child: ProviderBuilder<_Counter>(
-              select: (p) => p.state.value,
-              builder: (p) {
-                parentBuilds++;
-                return ProviderBuilder<_Counter>(
-                  select: (p) => p.state.value,
-                  builder: (p) {
-                    childBuilds++;
-                    return Text('${p.state.value}');
-                  },
-                );
-              },
-            ),
-          ),
-        ),
-      );
-      parentBuilds = 0;
-      childBuilds = 0;
-
-      // Act
-      counter.increment();
-      await tester.pump();
-
-      // Assert
-      expect(parentBuilds, 1);
-      expect(childBuilds, 1);
-      expect(find.text('1'), findsOneWidget);
-    },
-  );
+    // Assert
+    expect(parentBuilds, 1);
+    expect(childBuilds, 1);
+    expect(find.text('1'), findsOneWidget);
+  });
 
   testWidgets('three notifies from microtasks rebuild once', (tester) async {
     // Arrange
@@ -254,124 +234,107 @@ void main() {
     expect(find.text('5'), findsOneWidget);
   });
 
-  testWidgets(
-    'a notify made while painting is shown at the next frame without error',
-    (tester) async {
-      // Arrange
-      final painted = _Counter();
-      final other = _Counter();
-      await tester.pumpWidget(
-        _wrap(
-          Column(
-            children: [
-              _shown(
-                counter: painted,
-                child: ProviderPaint<_Counter>(
-                  size: const Size(10, 10),
-                  painter: (provider, canvas, size) {
-                    if (other.state.value < 3) other.increment();
-                  },
-                ),
+  testWidgets('a notify made while painting is shown at the next frame without error', (tester) async {
+    // Arrange
+    final painted = _Counter();
+    final other = _Counter();
+    await tester.pumpWidget(
+      _wrap(
+        Column(
+          children: [
+            _shown(
+              counter: painted,
+              child: ProviderPaint<_Counter>(
+                size: const Size(10, 10),
+                painter: (provider, canvas, size) {
+                  if (other.state.value < 3) other.increment();
+                },
               ),
-              _shown(
-                counter: other,
-                child: ProviderBuilder<_Counter>(
-                  builder: (p) => Text('other ${p.state.value}'),
-                ),
-              ),
-            ],
-          ),
-        ),
-      );
-
-      // Act
-      painted.increment();
-      await tester.pump();
-      await tester.pump();
-      await tester.pump();
-
-      // Assert
-      expect(tester.takeException(), isNull);
-      expect(find.text('other 3'), findsOneWidget);
-    },
-  );
-
-  testWidgets(
-    'a hidden builder removed before it is shown again leaves no listener',
-    (tester) async {
-      // Arrange
-      final counter = _Counter();
-      Widget app({required bool hasBuilder}) => _wrap(
-        _shown(
-          counter: counter,
-          child: TickerMode(
-            enabled: false,
-            child: hasBuilder
-                ? ProviderBuilder<_Counter>(
-                    builder: (p) => Text('${p.state.value}'),
-                  )
-                : const SizedBox(),
-          ),
-        ),
-      );
-      await tester.pumpWidget(app(hasBuilder: true));
-      counter.increment();
-      await tester.pump();
-
-      // Act
-      await tester.pumpWidget(app(hasBuilder: false));
-      counter.increment();
-      await tester.pump();
-
-      // Assert
-      expect(tester.takeException(), isNull);
-      expect(counter.debugHasListeners, isFalse);
-    },
-  );
-
-  testWidgets(
-    'a builder hidden during many notifies builds once when shown again',
-    (tester) async {
-      // Arrange
-      final counter = _Counter();
-      var builds = 0;
-      Widget app({required bool isShown}) => _wrap(
-        _shown(
-          counter: counter,
-          child: TickerMode(
-            enabled: isShown,
-            child: ProviderBuilder<_Counter>(
-              select: (p) => p.state.value,
-              builder: (p) {
-                builds++;
-                return Text('${p.state.value}');
-              },
             ),
+            _shown(
+              counter: other,
+              child: ProviderBuilder<_Counter>(builder: (p) => Text('other ${p.state.value}')),
+            ),
+          ],
+        ),
+      ),
+    );
+
+    // Act
+    painted.increment();
+    await tester.pump();
+    await tester.pump();
+    await tester.pump();
+
+    // Assert
+    expect(tester.takeException(), isNull);
+    expect(find.text('other 3'), findsOneWidget);
+  });
+
+  testWidgets('a hidden builder removed before it is shown again leaves no listener', (tester) async {
+    // Arrange
+    final counter = _Counter();
+    Widget app({required bool hasBuilder}) => _wrap(
+      _shown(
+        counter: counter,
+        child: TickerMode(
+          enabled: false,
+          child: hasBuilder ? ProviderBuilder<_Counter>(builder: (p) => Text('${p.state.value}')) : const SizedBox(),
+        ),
+      ),
+    );
+    await tester.pumpWidget(app(hasBuilder: true));
+    counter.increment();
+    await tester.pump();
+
+    // Act
+    await tester.pumpWidget(app(hasBuilder: false));
+    counter.increment();
+    await tester.pump();
+
+    // Assert
+    expect(tester.takeException(), isNull);
+    expect(counter.debugHasListeners, isFalse);
+  });
+
+  testWidgets('a builder hidden during many notifies builds once when shown again', (tester) async {
+    // Arrange
+    final counter = _Counter();
+    var builds = 0;
+    Widget app({required bool isShown}) => _wrap(
+      _shown(
+        counter: counter,
+        child: TickerMode(
+          enabled: isShown,
+          child: ProviderBuilder<_Counter>(
+            select: (p) => p.state.value,
+            builder: (p) {
+              builds++;
+              return Text('${p.state.value}');
+            },
           ),
         ),
-      );
-      await tester.pumpWidget(app(isShown: false));
-      builds = 0;
-      for (var i = 0; i < 50; i++) {
-        counter.increment();
-        await tester.pump();
-      }
+      ),
+    );
+    await tester.pumpWidget(app(isShown: false));
+    builds = 0;
+    for (var i = 0; i < 50; i++) {
+      counter.increment();
+      await tester.pump();
+    }
 
-      // Assert
-      expect(builds, 0);
+    // Assert
+    expect(builds, 0);
 
-      // Act
-      await tester.pumpWidget(app(isShown: true));
+    // Act
+    await tester.pumpWidget(app(isShown: true));
 
-      // Assert
-      expect(builds, 1);
-      expect(find.text('50'), findsOneWidget);
-    },
-  );
+    // Assert
+    expect(builds, 1);
+    expect(find.text('50'), findsOneWidget);
+  });
 
-  testWidgets('a ProviderBuilder.child keeps its child across rebuilds', (
-    tester,
-  ) async {
+  testWidgets('a ProviderBuilder.child keeps its child across rebuilds', (tester) async {
     // Arrange
     final counter = _Counter();
     var childBuilds = 0;

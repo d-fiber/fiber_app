@@ -58,6 +58,5 @@ final class EventNotifierResolver {
 
   /// The label of the notifier of [event] in [stats], or an empty string
   /// when unknown.
-  String notifierLabelOf(ProviderEvent event) =>
-      stats?.notifier(notifierIdOf(event))?.label ?? '';
+  String notifierLabelOf(ProviderEvent event) => stats?.notifier(notifierIdOf(event))?.label ?? '';
 }

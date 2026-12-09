@@ -51,21 +51,13 @@ final class CounterView extends StatelessWidget {
             select: (counter) => counter.state.seconds,
             builder: (counter) => Text('Open for ${counter.state.seconds} s'),
           ),
-          actions: [
-            IconButton(
-              onPressed: provider.reset,
-              icon: const Icon(Icons.refresh),
-            ),
-          ],
+          actions: [IconButton(onPressed: provider.reset, icon: const Icon(Icons.refresh))],
         ),
         body: Center(
           child: ProviderBuilder<CounterProvider>(
             debugLabel: 'count',
             select: (counter) => counter.state.count,
-            builder: (counter) => Text(
-              '${counter.state.count}',
-              style: Theme.of(context).textTheme.displayMedium,
-            ),
+            builder: (counter) => Text('${counter.state.count}', style: Theme.of(context).textTheme.displayMedium),
           ),
         ),
         floatingActionButton: const _IncrementButton(),

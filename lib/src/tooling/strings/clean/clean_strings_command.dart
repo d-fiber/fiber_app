@@ -54,9 +54,7 @@ import 'package:fiber_app/src/tooling/strings/shared/strings_csv.dart';
 /// ```
 final class CleanStringsCommand extends CsvCommand {
   /// The command, run by [name].
-  const CleanStringsCommand([
-    super.name = const CommandName('fiber_app:strings_clean'),
-  ]);
+  const CleanStringsCommand([super.name = const CommandName('fiber_app:strings_clean')]);
 
   @override
   List<StringOption> get acceptedOptions => const [

@@ -37,11 +37,7 @@ import 'package:flutter/foundation.dart';
 /// The same seed gives the same choices. [choices] must not be empty and
 /// their weights must be positive.
 @internal
-E pickWeighted<E>({
-  required math.Random random,
-  required List<E> choices,
-  required int Function(E choice) weightOf,
-}) {
+E pickWeighted<E>({required math.Random random, required List<E> choices, required int Function(E choice) weightOf}) {
   final total = choices.fold(0, (sum, choice) => sum + weightOf(choice));
   var remaining = random.nextInt(total);
   for (final choice in choices) {

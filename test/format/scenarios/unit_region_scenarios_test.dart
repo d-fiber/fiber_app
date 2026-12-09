@@ -42,43 +42,18 @@ final class _Region {
   const _Region({required this.tag, required this.expected});
 }
 
-const List<String> _imperial = [
-  '0.8 mi',
-  '7.7 lb',
-  '2.6 gal',
-  '560 sq ft',
-  '31 mph',
-];
+const List<String> _imperial = ['0.8 mi', '7.7 lb', '2.6 gal', '560 sq ft', '31 mph'];
 
-const List<String> _metric = [
-  '1.3 km',
-  '3.5 kg',
-  '21°C',
-  '10.0 L',
-  '52 m²',
-  '50 km/h',
-];
+const List<String> _metric = ['1.3 km', '3.5 kg', '21°C', '10.0 L', '52 m²', '50 km/h'];
 
 const List<_Region> _regions = [
-  _Region(
-    tag: 'en-US',
-    expected: ['0.8 mi', '7.7 lb', '71°F', '2.6 gal', '560 sq ft', '31 mph'],
-  ),
-  _Region(
-    tag: 'en-GB',
-    expected: ['0.8 mi', '7.7 lb', '21°C', '2.2 gal', '560 sq ft', '31 mph'],
-  ),
+  _Region(tag: 'en-US', expected: ['0.8 mi', '7.7 lb', '71°F', '2.6 gal', '560 sq ft', '31 mph']),
+  _Region(tag: 'en-GB', expected: ['0.8 mi', '7.7 lb', '21°C', '2.2 gal', '560 sq ft', '31 mph']),
   _Region(tag: 'en-LR', expected: _metric),
   _Region(tag: 'en-MM', expected: _metric),
   _Region(tag: 'en-FR', expected: _metric),
-  _Region(
-    tag: 'en-CA',
-    expected: ['1.3 km', '3.5 kg', '21 °C', '10.0 L', '52 m²', '50 km/h'],
-  ),
-  _Region(
-    tag: 'en-BS',
-    expected: ['1.3 km', '3.5 kg', '71°F', '10.0 L', '52 m²', '50 km/h'],
-  ),
+  _Region(tag: 'en-CA', expected: ['1.3 km', '3.5 kg', '21 °C', '10.0 L', '52 m²', '50 km/h']),
+  _Region(tag: 'en-BS', expected: ['1.3 km', '3.5 kg', '71°F', '10.0 L', '52 m²', '50 km/h']),
 ];
 
 void main() {

@@ -29,8 +29,7 @@
 
 import 'dart:convert';
 
-import 'package:fiber_app/src/state/debug/explain/rebuild_explanation.dart'
-    show RebuildExplanation;
+import 'package:fiber_app/src/state/debug/explain/rebuild_explanation.dart' show RebuildExplanation;
 import 'package:fiber_app/src/testing/rebuilds/profile/profile_diff.dart';
 import 'package:fiber_app/src/testing/rebuilds/profile/profile_files_web.dart'
     if (dart.library.io) 'package:fiber_app/src/testing/rebuilds/profile/profile_files.dart';
@@ -105,11 +104,7 @@ Future<void> expectRebuildProfile({
     recorded.expectWithinBudget(name);
     return;
   }
-  final expected = _readProfile(
-    name: name,
-    path: path,
-    actual: recorded.profiles,
-  );
+  final expected = _readProfile(name: name, path: path, actual: recorded.profiles);
   final diff = diffProfiles(expected: expected, actual: recorded.profiles);
   if (diff.isNotEmpty) {
     fail(
@@ -129,10 +124,7 @@ final class _RecordedSteps {
 
   _RecordedSteps._();
 
-  static Future<_RecordedSteps> record({
-    required WidgetTester tester,
-    required List<RebuildStep> steps,
-  }) async {
+  static Future<_RecordedSteps> record({required WidgetTester tester, required List<RebuildStep> steps}) async {
     final recorded = _RecordedSteps._();
     for (final step in steps) {
       await recorded._recordStep(tester: tester, step: step);
@@ -142,16 +134,11 @@ final class _RecordedSteps {
 
   void expectWithinBudget(String name) {
     if (overBudget.isNotEmpty) {
-      fail(
-        'Rebuild profile "$name": budget exceeded:\n${overBudget.join('\n')}',
-      );
+      fail('Rebuild profile "$name": budget exceeded:\n${overBudget.join('\n')}');
     }
   }
 
-  Future<void> _recordStep({
-    required WidgetTester tester,
-    required RebuildStep step,
-  }) async {
+  Future<void> _recordStep({required WidgetTester tester, required RebuildStep step}) async {
     final recording = await recordRebuilds(
       label: _profileLabel,
       action: () async {
@@ -161,9 +148,7 @@ final class _RecordedSteps {
         }
       },
     );
-    profiles.add(
-      StepProfile.fromRecording(name: step.name, recording: recording),
-    );
+    profiles.add(StepProfile.fromRecording(name: step.name, recording: recording));
     final budget = step.budget;
     final violations = budget?.violations(recording.report()) ?? const [];
     if (violations.isNotEmpty) {
@@ -178,13 +163,9 @@ final class _RecordedSteps {
 
 final _lineAndColumn = RegExp(r':\d+:\d+$');
 
-String _profileLabel(RebuildExplanation explanation) =>
-    explanation.label.replaceFirst(_lineAndColumn, '');
+String _profileLabel(RebuildExplanation explanation) => explanation.label.replaceFirst(_lineAndColumn, '');
 
-String _encodeProfile({
-  required String name,
-  required List<StepProfile> profiles,
-}) {
+String _encodeProfile({required String name, required List<StepProfile> profiles}) {
   final json = const JsonEncoder.withIndent('  ').convert({
     'name': name,
     'steps': [for (final profile in profiles) profile.toJson()],
@@ -194,11 +175,7 @@ String _encodeProfile({
 
 /// The steps saved at [path]; fails the test when the file is missing or
 /// unreadable, showing the [actual] profile in the first case.
-List<StepProfile> _readProfile({
-  required String name,
-  required String path,
-  required List<StepProfile> actual,
-}) {
+List<StepProfile> _readProfile({required String name, required String path, required List<StepProfile> actual}) {
   final content = readProfile(path);
   if (content == null) {
     fail(
@@ -209,9 +186,7 @@ List<StepProfile> _readProfile({
   }
   try {
     return switch (jsonDecode(content)) {
-      {'steps': final List<Object?> steps} => [
-        for (final step in steps) StepProfile.fromJson(step),
-      ],
+      {'steps': final List<Object?> steps} => [for (final step in steps) StepProfile.fromJson(step)],
       final other => throw FormatException('No "steps" list in $other'),
     };
   } on FormatException catch (error) {

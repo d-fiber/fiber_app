@@ -57,68 +57,49 @@ final class GenAssetException implements Exception {
   /// What failed while decoding the asset, `null` when nothing did.
   final Object? cause;
 
-  const GenAssetException._({
-    required this.code,
-    required this.path,
-    required this.message,
-    this.cause,
-  });
+  const GenAssetException._({required this.code, required this.path, required this.message, this.cause});
 
   /// The exception of the asset at [path], whose text is not valid JSON,
   /// as [cause] says.
   @internal
-  GenAssetException.invalidJson({
-    required String path,
-    required FormatException cause,
-  }) : this._(
-         code: GenAssetErrorCode.invalidJson,
-         path: path,
-         message: '$path is not valid JSON: ${_problemOf(cause)}.',
-         cause: cause,
-       );
+  GenAssetException.invalidJson({required String path, required FormatException cause})
+    : this._(
+        code: GenAssetErrorCode.invalidJson,
+        path: path,
+        message: '$path is not valid JSON: ${_problemOf(cause)}.',
+        cause: cause,
+      );
 
   /// The exception of the JSON of [path], read as a [wanted] (`an object`)
   /// while it holds [found] (`an array`).
   @internal
-  GenAssetException.unexpectedJsonShape({
-    required String path,
-    required String wanted,
-    required String found,
-  }) : this._(
-         code: GenAssetErrorCode.unexpectedJsonShape,
-         path: path,
-         message: '$path holds $found, not $wanted.',
-       );
+  GenAssetException.unexpectedJsonShape({required String path, required String wanted, required String found})
+    : this._(code: GenAssetErrorCode.unexpectedJsonShape, path: path, message: '$path holds $found, not $wanted.');
 
   /// The exception of the asset at [path], whose text is not valid CSV,
   /// as [cause] says.
   @internal
-  GenAssetException.invalidCsv({
-    required String path,
-    required FormatException cause,
-  }) : this._(
-         code: GenAssetErrorCode.invalidCsv,
-         path: path,
-         message: '$path is not valid CSV: ${_problemOf(cause)}.',
-         cause: cause,
-       );
+  GenAssetException.invalidCsv({required String path, required FormatException cause})
+    : this._(
+        code: GenAssetErrorCode.invalidCsv,
+        path: path,
+        message: '$path is not valid CSV: ${_problemOf(cause)}.',
+        cause: cause,
+      );
 
   /// The exception of the JSON of [path], which the `fromJson` of its
   /// model refused by throwing [cause], at the key [cause] names. [index]
   /// is the item that was read, when the file holds an array.
   @internal
-  GenAssetException.jsonModelMismatch({
-    required String path,
-    required Object cause,
-    int? index,
-  }) : this._(
-         code: GenAssetErrorCode.jsonModelMismatch,
-         path: path,
-         message:
-             '$path does not fit its model at '
-             '${_mismatchOf(cause: cause, index: index)}.',
-         cause: cause,
-       );
+  GenAssetException.jsonModelMismatch({required String path, required Object cause, int? index})
+    : this._(
+        code: GenAssetErrorCode.jsonModelMismatch,
+        path: path,
+        message:
+            '$path does not fit its model at '
+            '${_mismatchOf(cause: cause, index: index)}.',
+        cause: cause,
+      );
 
   @override
   String toString() => 'GenAssetException(${code.name}): $message';
@@ -126,10 +107,7 @@ final class GenAssetException implements Exception {
   /// The text of a fault of a `@Json` model, `JsonException(wrongType) at
   /// price: expected a whole number, found "free" (String).`: the key at
   /// fault, then what was expected and what was found.
-  static final RegExp _modelFault = RegExp(
-    r'^\w+\(\w+\) at (.+?): (.*)\.$',
-    dotAll: true,
-  );
+  static final RegExp _modelFault = RegExp(r'^\w+\(\w+\) at (.+?): (.*)\.$', dotAll: true);
 
   /// Where [cause] says the JSON does not fit, from the item at [index]
   /// when there is one, then what is wrong: `[1].price: the key "price" is

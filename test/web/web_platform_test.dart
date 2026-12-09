@@ -90,11 +90,10 @@ void main() {
       test('is ${visitor.expected.name} for ${visitor.navigatorPlatform} '
           'with ${visitor.maxTouchPoints} touch points', () {
         // Arrange
-        ui_web.browser.debugOperatingSystemOverride = ui_web.browser
-            .detectOperatingSystem(
-              overridePlatform: visitor.navigatorPlatform,
-              overrideMaxTouchPoints: visitor.maxTouchPoints,
-            );
+        ui_web.browser.debugOperatingSystemOverride = ui_web.browser.detectOperatingSystem(
+          overridePlatform: visitor.navigatorPlatform,
+          overrideMaxTouchPoints: visitor.maxTouchPoints,
+        );
 
         // Act
         final platform = FiberPlatform.current;

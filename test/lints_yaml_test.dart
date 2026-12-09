@@ -33,19 +33,15 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
 import 'package:yaml/yaml.dart';
 
-YamlMap _lints() =>
-    loadYaml(File('lib/lints.yaml').readAsStringSync()) as YamlMap;
+YamlMap _lints() => loadYaml(File('lib/lints.yaml').readAsStringSync()) as YamlMap;
 
 void main() {
   test('the plugin path leads to fiber_app_lints', () {
     // Arrange
-    final plugin =
-        (_lints()['plugins'] as YamlMap)['fiber_app_lints'] as YamlMap;
+    final plugin = (_lints()['plugins'] as YamlMap)['fiber_app_lints'] as YamlMap;
 
     // Act
-    final pubspec = File(
-      p.join('lib', plugin['path'] as String, 'pubspec.yaml'),
-    );
+    final pubspec = File(p.join('lib', plugin['path'] as String, 'pubspec.yaml'));
 
     // Assert
     final name = (loadYaml(pubspec.readAsStringSync()) as YamlMap)['name'];
@@ -60,10 +56,7 @@ void main() {
     final rules = File(p.join('lib', include));
 
     // Assert
-    expect(
-      p.normalize(rules.absolute.path),
-      p.normalize(File('../../analysis_options.yaml').absolute.path),
-    );
+    expect(p.normalize(rules.absolute.path), p.normalize(File('../../analysis_options.yaml').absolute.path));
     expect(rules.existsSync(), isTrue);
   });
 

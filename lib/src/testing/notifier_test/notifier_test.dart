@@ -29,8 +29,7 @@
 
 import 'dart:async';
 
-import 'package:fiber_app/src/state/debug/trace/stack_frames.dart'
-    show debugNotifyOrigin;
+import 'package:fiber_app/src/state/debug/trace/stack_frames.dart' show debugNotifyOrigin;
 import 'package:fiber_app/src/testing/lifecycle/disposed_notifier.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -69,13 +68,7 @@ void notifierTest<T extends ChangeNotifier>(
 }) {
   test(
     description,
-    () => runNotifierTest<T>(
-      build: build,
-      act: act,
-      expectNotifies: expectNotifies,
-      verify: verify,
-      dispose: dispose,
-    ),
+    () => runNotifierTest<T>(build: build, act: act, expectNotifies: expectNotifies, verify: verify, dispose: dispose),
     skip: skip,
     tags: tags,
   );
@@ -120,10 +113,7 @@ Future<void> runNotifierTest<T extends ChangeNotifier>({
   }
 }
 
-void _expectNotifyOrigins({
-  required List<String> origins,
-  required Object expectNotifies,
-}) {
+void _expectNotifyOrigins({required List<String> origins, required Object expectNotifies}) {
   final count = origins.length;
   final matcher = wrapMatcher(expectNotifies);
   if (matcher.matches(count, {})) return;

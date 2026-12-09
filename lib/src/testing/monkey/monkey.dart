@@ -81,22 +81,12 @@ final class Monkey {
     required List<String> texts,
     required this._observer,
   }) : _random = math.Random(seed) {
-    _context = MonkeyActionContext(
-      tester: _tester,
-      random: _random,
-      texts: texts,
-      maxPump: maxPump,
-      log: log,
-    );
+    _context = MonkeyActionContext(tester: _tester, random: _random, texts: texts, maxPump: maxPump, log: log);
   }
 
   /// Plays [steps] steps on [widget]; returns the failure message, or
   /// `null` when nothing went wrong.
-  Future<String?> run({
-    required Widget widget,
-    required int steps,
-    required bool unmountAtEnd,
-  }) async {
+  Future<String?> run({required Widget widget, required int steps, required bool unmountAtEnd}) async {
     _observer.start();
     try {
       // Uncaught async errors of the screen (futures started by a tap) are
@@ -105,13 +95,7 @@ final class Monkey {
       unawaited(
         runZonedGuarded(() async {
           try {
-            result.complete(
-              await _play(
-                widget: widget,
-                steps: steps,
-                unmountAtEnd: unmountAtEnd,
-              ),
-            );
+            result.complete(await _play(widget: widget, steps: steps, unmountAtEnd: unmountAtEnd));
           } on Object catch (error, stack) {
             result.complete('monkeyTest failed (seed: $seed): $error\n$stack');
           }
@@ -123,11 +107,7 @@ final class Monkey {
     }
   }
 
-  Future<String?> _play({
-    required Widget widget,
-    required int steps,
-    required bool unmountAtEnd,
-  }) async {
+  Future<String?> _play({required Widget widget, required int steps, required bool unmountAtEnd}) async {
     final startFailure = await _guard(
       where: 'pumpWidget',
       body: () async {
@@ -145,11 +125,7 @@ final class Monkey {
       final failure = await _guard(
         where: 'step $step/$steps',
         body: () async {
-          await action.perform(
-            context: _context,
-            targets: targets,
-            prefix: '#$step',
-          );
+          await action.perform(context: _context, targets: targets, prefix: '#$step');
           await _tester.pump();
         },
       );
@@ -157,18 +133,14 @@ final class Monkey {
     }
     _isEndOfTest = true;
     if (unmountAtEnd) return _guard(where: 'unmount', body: _unmount);
-    return _observer.checkLeaks
-        ? _guard(where: 'end', body: () async {})
-        : null;
+    return _observer.checkLeaks ? _guard(where: 'end', body: () async {}) : null;
   }
 
   /// Replaces the tree by an empty one and lets the work still running after
   /// the screen is gone (an unstored subscription, a timer, an async method)
   /// notify, so that it is caught too.
   Future<void> _unmount() async {
-    log.add(
-      'unmount (pumpWidget(SizedBox()), pump ${formatMilliseconds(maxPump)} x3)',
-    );
+    log.add('unmount (pumpWidget(SizedBox()), pump ${formatMilliseconds(maxPump)} x3)');
     await _tester.pumpWidget(const SizedBox());
     for (var i = 0; i < 3; i++) {
       await _tester.pump(maxPump);
@@ -188,27 +160,19 @@ final class Monkey {
   /// Runs [body], then returns the failure message if something went wrong
   /// (an exception, a reported error, a notify after dispose, a useless
   /// notify, a leak), or `null`.
-  Future<String?> _guard({
-    required String where,
-    required Future<void> Function() body,
-  }) async {
+  Future<String?> _guard({required String where, required Future<void> Function() body}) async {
     final problems = <String>[];
     try {
       await body();
     } on Object catch (error, stack) {
       problems.add('Exception during $where: $error\n$stack');
     }
-    problems.addAll(
-      _observer.problems(isEndOfTest: _isEndOfTest, isUnmounted: _isUnmounted),
-    );
+    problems.addAll(_observer.problems(isEndOfTest: _isEndOfTest, isUnmounted: _isUnmounted));
     if (problems.isEmpty) return null;
     return _describeFailure(where: where, problems: problems);
   }
 
-  String _describeFailure({
-    required String where,
-    required List<String> problems,
-  }) {
+  String _describeFailure({required String where, required List<String> problems}) {
     final buffer = StringBuffer('monkeyTest failed at $where (seed: $seed):\n');
     for (final problem in problems) {
       buffer.writeln(problem.trimRight());

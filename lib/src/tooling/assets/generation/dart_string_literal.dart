@@ -30,9 +30,6 @@
 /// [text] as a Dart string literal between single quotes, its `\`, `'`
 /// and `$` escaped: `it's` gives `'it\'s'`.
 String dartStringLiteral(String text) {
-  final escaped = text
-      .replaceAll(r'\', r'\\')
-      .replaceAll("'", r"\'")
-      .replaceAll(r'$', r'\$');
+  final escaped = text.replaceAll(r'\', r'\\').replaceAll("'", r"\'").replaceAll(r'$', r'\$');
   return "'$escaped'";
 }

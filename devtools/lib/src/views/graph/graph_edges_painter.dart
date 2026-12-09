@@ -55,25 +55,16 @@ final class GraphEdgesPainter extends CustomPainter {
       final halfWidth = (end.dx - start.dx) / 2;
       final path = Path()
         ..moveTo(start.dx, start.dy)
-        ..cubicTo(
-          start.dx + halfWidth,
-          start.dy,
-          end.dx - halfWidth,
-          end.dy,
-          end.dx,
-          end.dy,
-        );
+        ..cubicTo(start.dx + halfWidth, start.dy, end.dx - halfWidth, end.dy, end.dx, end.dy);
       canvas.drawPath(
         path,
         paint
           ..strokeWidth = 1 + edge.weight * 5
-          ..color = (edge.to.consumer.lastRebuild?.reason.color ?? color)
-              .withValues(alpha: 0.35 + edge.weight * 0.5),
+          ..color = (edge.to.consumer.lastRebuild?.reason.color ?? color).withValues(alpha: 0.35 + edge.weight * 0.5),
       );
     }
   }
 
   @override
-  bool shouldRepaint(GraphEdgesPainter oldDelegate) =>
-      oldDelegate.layout != layout || oldDelegate.color != color;
+  bool shouldRepaint(GraphEdgesPainter oldDelegate) => oldDelegate.layout != layout || oldDelegate.color != color;
 }

@@ -41,10 +41,7 @@ import 'package:meta/meta.dart';
 @internal
 String moneyText({required int minorUnits, required Currency currency}) {
   final digits = currency.digits;
-  final units = BigInt.from(minorUnits)
-      .abs()
-      .toString()
-      .padLeft(digits + 1, '0');
+  final units = BigInt.from(minorUnits).abs().toString().padLeft(digits + 1, '0');
   final sign = minorUnits < 0 ? '-' : '';
   if (digits == 0) return '${currency.code} $sign$units';
   final split = units.length - digits;

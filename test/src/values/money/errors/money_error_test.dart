@@ -86,13 +86,7 @@ void main() {
     // Assert
     expect(
       divide,
-      throwsA(
-        isA<MoneyDivisionByZeroError>().having(
-          (error) => error.message,
-          'message',
-          contains('EUR 12.50'),
-        ),
-      ),
+      throwsA(isA<MoneyDivisionByZeroError>().having((error) => error.message, 'message', contains('EUR 12.50'))),
     );
   });
 
@@ -104,16 +98,7 @@ void main() {
     Money divide() => amount.divide(divisor: 0);
 
     // Assert
-    expect(
-      divide,
-      throwsA(
-        isA<MoneyDivisionByZeroError>().having(
-          (error) => error.dividend,
-          'dividend',
-          amount,
-        ),
-      ),
-    );
+    expect(divide, throwsA(isA<MoneyDivisionByZeroError>().having((error) => error.dividend, 'dividend', amount)));
   });
 
   test('ratios that share nothing are kept in the error', () {
@@ -167,18 +152,11 @@ void main() {
 
   test('a result beyond an int throws an overflow', () {
     // Arrange
-    const largest = Money.minor(
-      minorUnits: 9223372036854775807,
-      currency: Currency.eur,
-    );
+    const largest = Money.minor(minorUnits: 9223372036854775807, currency: Currency.eur);
 
     // Act
-    Money add() =>
-        largest + const Money.minor(minorUnits: 1, currency: Currency.eur);
-    Money negate() => -const Money.minor(
-      minorUnits: -9223372036854775807 - 1,
-      currency: .eur,
-    );
+    Money add() => largest + const Money.minor(minorUnits: 1, currency: Currency.eur);
+    Money negate() => -const Money.minor(minorUnits: -9223372036854775807 - 1, currency: .eur);
 
     // Assert
     expect(add, throwsA(isA<MoneyOverflowError>()));
@@ -187,14 +165,10 @@ void main() {
 
   test('a difference below the smallest int throws an overflow', () {
     // Arrange
-    const smallest = Money.minor(
-      minorUnits: -9223372036854775807 - 1,
-      currency: Currency.eur,
-    );
+    const smallest = Money.minor(minorUnits: -9223372036854775807 - 1, currency: Currency.eur);
 
     // Act
-    Money subtract() =>
-        smallest - const Money.minor(minorUnits: 1, currency: Currency.eur);
+    Money subtract() => smallest - const Money.minor(minorUnits: 1, currency: Currency.eur);
 
     // Assert
     expect(subtract, throwsA(isA<MoneyOverflowError>()));
@@ -202,16 +176,11 @@ void main() {
 
   test('a sum past an int throws an overflow', () {
     // Arrange
-    const largest = Money.minor(
-      minorUnits: 9223372036854775807,
-      currency: Currency.eur,
-    );
+    const largest = Money.minor(minorUnits: 9223372036854775807, currency: Currency.eur);
 
     // Act
-    Money sum() =>
-        Money.sum(amounts: [largest, largest, -largest], currency: .eur);
-    Money overflow() =>
-        Money.sum(amounts: const [largest, largest], currency: .eur);
+    Money sum() => Money.sum(amounts: [largest, largest, -largest], currency: .eur);
+    Money overflow() => Money.sum(amounts: const [largest, largest], currency: .eur);
 
     // Assert
     expect(sum(), largest, reason: 'the sum stays exact past an int');

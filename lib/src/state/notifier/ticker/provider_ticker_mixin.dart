@@ -74,11 +74,7 @@ mixin ProviderTickerMixin<T> on ProviderNotifier<T> implements TickerProvider {
   @override
   Ticker createTicker(TickerCallback onTick) {
     assert(!disposed, 'A disposed $runtimeType created a ticker.');
-    final ticker = _ProviderTicker(
-      onTick,
-      owner: this,
-      debugLabel: 'created by $runtimeType',
-    );
+    final ticker = _ProviderTicker(onTick, owner: this, debugLabel: 'created by $runtimeType');
     _tickers.add(ticker);
     _update(ticker);
     return ticker;
@@ -137,10 +133,7 @@ final class _ProviderTicker extends Ticker {
 /// [context] is not shown: the `Provider` that created it calls this once,
 /// before `initState`.
 @internal
-void followTickerMode({
-  required ProviderNotifier<Object?> notifier,
-  required BuildContext context,
-}) {
+void followTickerMode({required ProviderNotifier<Object?> notifier, required BuildContext context}) {
   if (notifier is! ProviderTickerMixin<Object?>) return;
   final mode = TickerMode.getValuesNotifier(context);
   notifier._tickerMode?.removeListener(notifier._updateAll);

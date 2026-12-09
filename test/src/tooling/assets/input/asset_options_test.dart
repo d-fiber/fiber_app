@@ -48,10 +48,7 @@ void main() {
     const plain = <String>[];
 
     // Act
-    final modes = [
-      AssetOptions.parse(confirmed).cleanMode,
-      AssetOptions.parse(plain).cleanMode,
-    ];
+    final modes = [AssetOptions.parse(confirmed).cleanMode, AssetOptions.parse(plain).cleanMode];
 
     // Assert
     expect(modes, [CleanMode.confirmed, CleanMode.ask]);

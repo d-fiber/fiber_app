@@ -39,8 +39,7 @@ final class _Counter {
 }
 
 final class _BusyVM extends ProviderNotifier<_Counter> {
-  _BusyVM({required Stream<int> values, required ChangeNotifier other})
-    : super(_Counter()) {
+  _BusyVM({required Stream<int> values, required ChangeNotifier other}) : super(_Counter()) {
     values.listen((_) {}).store(this);
     listenTo(source: other, select: (o) => o.hashCode, onChange: (_) {});
   }

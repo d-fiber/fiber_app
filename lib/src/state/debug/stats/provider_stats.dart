@@ -55,15 +55,10 @@ final class ProviderStats {
   final List<NotifierStats> notifiers;
 
   /// The stats of [consumers] and [notifiers].
-  const ProviderStats({
-    required this.enabled,
-    required this.consumers,
-    required this.notifiers,
-  });
+  const ProviderStats({required this.enabled, required this.consumers, required this.notifiers});
 
   /// The number of useless notifies, all notifiers included.
-  int get uselessNotifies =>
-      notifiers.fold(0, (sum, notifier) => sum + notifier.uselessNotifies);
+  int get uselessNotifies => notifiers.fold(0, (sum, notifier) => sum + notifier.uselessNotifies);
 
   /// The advice about inefficient selects, see [ConsumerStats.hints],
   /// prefixed by the label of each builder.
@@ -88,11 +83,7 @@ final class ProviderStats {
       ..write(enabled ? '' : ' (tracking disabled)')
       ..writeln();
     if (consumers.isEmpty && notifiers.isEmpty) {
-      buffer.writeln(
-        enabled
-            ? '  Nothing tracked yet.'
-            : '  Nothing tracked. Call ProviderDebug.enable().',
-      );
+      buffer.writeln(enabled ? '  Nothing tracked yet.' : '  Nothing tracked. Call ProviderDebug.enable().');
       return buffer.toString();
     }
     _writeNotifiers(buffer);
@@ -124,8 +115,7 @@ final class ProviderStats {
       );
       if (consumer.rebuildReasons.isNotEmpty) {
         final reasons = [
-          for (final entry in consumer.rebuildReasons.entries)
-            '${entry.key.description} x${entry.value}',
+          for (final entry in consumer.rebuildReasons.entries) '${entry.key.description} x${entry.value}',
         ];
         buffer.writeln('    reasons: ${reasons.join(', ')}');
       }

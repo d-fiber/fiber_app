@@ -71,13 +71,7 @@ enum TemperatureUnit implements ScaledUnit {
     freezing: 32,
     absoluteZero: -459.67,
     symbol: '°F',
-    names: [
-      '℉',
-      'degF',
-      'fahrenheit',
-      'degree Fahrenheit',
-      'degrees Fahrenheit',
-    ],
+    names: ['℉', 'degF', 'fahrenheit', 'degree Fahrenheit', 'degrees Fahrenheit'],
   ),
 
   /// The degree Rankine, 5/9 of a kelvin, counted from absolute zero.

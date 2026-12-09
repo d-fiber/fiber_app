@@ -53,10 +53,5 @@ final class ModelTestResult {
 
   /// The result of [runs] runs with [seed], made by the kit.
   @internal
-  const ModelTestResult.fromRuns({
-    required this.seed,
-    required this.runs,
-    required this.steps,
-    this.failure,
-  });
+  const ModelTestResult.fromRuns({required this.seed, required this.runs, required this.steps, this.failure});
 }

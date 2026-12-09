@@ -66,11 +66,10 @@ abstract final class AppStartup {
   ///
   /// Calling it again returns the future of the first call. When it
   /// throws, a later call starts over.
-  static Future<void> start() =>
-      _starting ??= _start().catchError((Object error, StackTrace stackTrace) {
-        _starting = null;
-        Error.throwWithStackTrace(error, stackTrace);
-      });
+  static Future<void> start() => _starting ??= _start().catchError((Object error, StackTrace stackTrace) {
+    _starting = null;
+    Error.throwWithStackTrace(error, stackTrace);
+  });
 
   /// Undoes [start]: stops `AnalytikaApp`, removes the observers of the
   /// logs and the analytics from `AppRouter.defaultObservers`, disposes
@@ -114,12 +113,8 @@ abstract final class AppStartup {
   /// language of the app again each time a `FiberApp` builds its first
   /// frame, so it always replaces this one.
   static void _followDeviceLocale(WidgetsBinding binding) {
-    String deviceLanguage() =>
-        binding.platformDispatcher.locale.toLanguageTag();
+    String deviceLanguage() => binding.platformDispatcher.locale.toLanguageTag();
     Format.set(deviceLanguage);
-    Currency.useLocale(
-      region: () => binding.platformDispatcher.locale.countryCode,
-      language: deviceLanguage,
-    );
+    Currency.useLocale(region: () => binding.platformDispatcher.locale.countryCode, language: deviceLanguage);
   }
 }

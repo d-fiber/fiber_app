@@ -73,14 +73,7 @@ final class UnitHelper {
   /// The language the measures are written in.
   @internal
   final FormatLanguage language;
-  static const List<MeasureUnit> _sizes = [
-    .byte,
-    .kilobyte,
-    .megabyte,
-    .gigabyte,
-    .terabyte,
-    .petabyte,
-  ];
+  static const List<MeasureUnit> _sizes = [.byte, .kilobyte, .megabyte, .gigabyte, .terabyte, .petabyte];
   static const int _bytesPerKilobyte = 1000;
   static const int _metersPerKilometer = 1000;
   static const int _gramsPerKilogram = 1000;
@@ -109,12 +102,7 @@ final class UnitHelper {
   /// writes `1 mile` but `1.0 miles`. Pass `digits: 0` for the singular of a
   /// round number. Throws an [InvalidDigitsError] unless [digits] is between
   /// 0 and 15.
-  String format({
-    required num value,
-    required MeasureUnit unit,
-    FormatStyle style = .short,
-    int digits = 0,
-  }) {
+  String format({required num value, required MeasureUnit unit, FormatStyle style = .short, int digits = 0}) {
     checkDigits(digits);
     final data = language.cldr;
     final forms = data.units.of(unit).of(style);
@@ -124,12 +112,7 @@ final class UnitHelper {
       return forms.other.replaceAll('{0}', number);
     }
     final shown = value.withUnsignedZero(digits);
-    return data.plural(
-      forms: forms,
-      number: numbers.format(shown),
-      symbols: numbers.symbols,
-      needsNumber: shown < 0,
-    );
+    return data.plural(forms: forms, number: numbers.format(shown), symbols: numbers.symbols, needsNumber: shown < 0);
   }
 
   /// [size] in the largest unit that keeps the number at 1 or more once
@@ -146,26 +129,16 @@ final class UnitHelper {
   /// Format.unit.fileSize(size: DataSize.megabytes(1.5)); // 1,5 Mo
   /// Format.unit.fileSize(size: DataSize.mebibytes(1));   // 1,0 Mo, 1048576 bytes
   /// ```
-  String fileSize({
-    required DataSize size,
-    FormatStyle style = .short,
-    int digits = 1,
-  }) {
+  String fileSize({required DataSize size, FormatStyle style = .short, int digits = 1}) {
     checkDigits(digits);
     var value = size.bytes.toDouble();
     var index = 0;
     while (index < _sizes.length - 1 &&
-        roundedMagnitude(value: value, digits: index == 0 ? 0 : digits) >=
-            _bytesPerKilobyte) {
+        roundedMagnitude(value: value, digits: index == 0 ? 0 : digits) >= _bytesPerKilobyte) {
       value /= _bytesPerKilobyte;
       index++;
     }
-    return format(
-      value: value,
-      unit: _sizes[index],
-      style: style,
-      digits: index == 0 ? 0 : digits,
-    );
+    return format(value: value, unit: _sizes[index], style: style, digits: index == 0 ? 0 : digits);
   }
 
   /// [length] in meters under a kilometer and in kilometers past it, or in
@@ -183,12 +156,7 @@ final class UnitHelper {
   /// Format.unit.distance(length: Length.meters(1250)); // 1,3 km in French
   /// Format.unit.distance(length: Length.meters(1250)); // 0.8 mi in American English
   /// ```
-  String distance({
-    required Length length,
-    UnitSystem? system,
-    FormatStyle style = .short,
-    int digits = 1,
-  }) {
+  String distance({required Length length, UnitSystem? system, FormatStyle style = .short, int digits = 1}) {
     checkDigits(digits);
     final chosen = system ?? UnitQuantity.length.systemOf(language.region);
     if (chosen == .imperial) {
@@ -200,12 +168,7 @@ final class UnitHelper {
     final meters = length.inUnit(.meter);
     return roundedMagnitude(value: meters, digits: 0) < _metersPerKilometer
         ? format(value: meters, unit: .meter, style: style)
-        : format(
-            value: length.inUnit(.kilometer),
-            unit: .kilometer,
-            style: style,
-            digits: digits,
-          );
+        : format(value: length.inUnit(.kilometer), unit: .kilometer, style: style, digits: digits);
   }
 
   /// [mass] in grams under a kilogram and in kilograms past it, or in
@@ -220,34 +183,19 @@ final class UnitHelper {
   /// ```dart
   /// Format.unit.weight(mass: Mass.grams(3480)); // 3,5 kg in French
   /// ```
-  String weight({
-    required Mass mass,
-    UnitSystem? system,
-    FormatStyle style = .short,
-    int digits = 1,
-  }) {
+  String weight({required Mass mass, UnitSystem? system, FormatStyle style = .short, int digits = 1}) {
     checkDigits(digits);
     final chosen = system ?? UnitQuantity.mass.systemOf(language.region);
     if (chosen == .imperial) {
       final ounces = mass.inUnit(.ounce);
       return roundedMagnitude(value: ounces, digits: digits) < _ouncesPerPound
           ? format(value: ounces, unit: .ounce, style: style, digits: digits)
-          : format(
-              value: mass.inUnit(.pound),
-              unit: .pound,
-              style: style,
-              digits: digits,
-            );
+          : format(value: mass.inUnit(.pound), unit: .pound, style: style, digits: digits);
     }
     final grams = mass.inUnit(.gram);
     return roundedMagnitude(value: grams, digits: 0) < _gramsPerKilogram
         ? format(value: grams, unit: .gram, style: style)
-        : format(
-            value: mass.inUnit(.kilogram),
-            unit: .kilogram,
-            style: style,
-            digits: digits,
-          );
+        : format(value: mass.inUnit(.kilogram), unit: .kilogram, style: style, digits: digits);
   }
 
   /// [temperature] written in [scale]: `21 °C`, or `70 °F` once converted.
@@ -265,18 +213,8 @@ final class UnitHelper {
     FormatStyle style = .short,
     int digits = 0,
   }) => switch (scale ?? TemperatureScale.ofRegion(language.region)) {
-    .celsius => format(
-      value: temperature.inUnit(.celsius),
-      unit: .celsius,
-      style: style,
-      digits: digits,
-    ),
-    .fahrenheit => format(
-      value: temperature.inUnit(.fahrenheit),
-      unit: .fahrenheit,
-      style: style,
-      digits: digits,
-    ),
+    .celsius => format(value: temperature.inUnit(.celsius), unit: .celsius, style: style, digits: digits),
+    .fahrenheit => format(value: temperature.inUnit(.fahrenheit), unit: .fahrenheit, style: style, digits: digits),
   };
 
   /// [speed] in kilometers per hour, or in miles per hour for the imperial
@@ -288,25 +226,16 @@ final class UnitHelper {
   /// ```dart
   /// Format.unit.speed(speed: Speed.kilometersPerHour(50)); // 50 km/h in French
   /// ```
-  String speed({
-    required Speed speed,
-    UnitSystem? system,
-    FormatStyle style = .short,
-    int digits = 0,
-  }) => switch (system ?? UnitQuantity.speed.systemOf(language.region)) {
-    .metric => format(
-      value: speed.inUnit(.kilometerPerHour),
-      unit: .kilometerPerHour,
-      style: style,
-      digits: digits,
-    ),
-    .imperial => format(
-      value: speed.inUnit(.milePerHour),
-      unit: .milePerHour,
-      style: style,
-      digits: digits,
-    ),
-  };
+  String speed({required Speed speed, UnitSystem? system, FormatStyle style = .short, int digits = 0}) =>
+      switch (system ?? UnitQuantity.speed.systemOf(language.region)) {
+        .metric => format(
+          value: speed.inUnit(.kilometerPerHour),
+          unit: .kilometerPerHour,
+          style: style,
+          digits: digits,
+        ),
+        .imperial => format(value: speed.inUnit(.milePerHour), unit: .milePerHour, style: style, digits: digits),
+      };
 
   /// [volume] in milliliters under a liter, in liters under a cubic meter
   /// and in cubic meters past it, or in fluid ounces under a gallon and in
@@ -324,12 +253,7 @@ final class UnitHelper {
   /// Format.unit.volume(volume: Volume.milliliters(330)); // 11.2 fl oz in American English
   /// Format.unit.volume(volume: Volume.liters(10)); // 2.2 gal in British English
   /// ```
-  String volume({
-    required Volume volume,
-    UnitSystem? system,
-    FormatStyle style = .short,
-    int digits = 1,
-  }) {
+  String volume({required Volume volume, UnitSystem? system, FormatStyle style = .short, int digits = 1}) {
     checkDigits(digits);
     final chosen = system ?? UnitQuantity.volume.systemOf(language.region);
     if (chosen == .imperial) {
@@ -338,19 +262,13 @@ final class UnitHelper {
         rungs: [
           UnitRung(
             unit: isImperialGallon ? .fluidOunceImperial : .fluidOunce,
-            value: volume.inUnit(
-              isImperialGallon ? .fluidOunceImperial : .fluidOunceUs,
-            ),
+            value: volume.inUnit(isImperialGallon ? .fluidOunceImperial : .fluidOunceUs),
             digits: digits,
-            next: isImperialGallon
-                ? _fluidOuncesPerImperialGallon
-                : _fluidOuncesPerUsGallon,
+            next: isImperialGallon ? _fluidOuncesPerImperialGallon : _fluidOuncesPerUsGallon,
           ),
           UnitRung(
             unit: isImperialGallon ? .gallonImperial : .gallon,
-            value: volume.inUnit(
-              isImperialGallon ? .gallonImperial : .gallonUs,
-            ),
+            value: volume.inUnit(isImperialGallon ? .gallonImperial : .gallonUs),
             digits: digits,
           ),
         ],
@@ -359,23 +277,9 @@ final class UnitHelper {
     }
     return _climb(
       rungs: [
-        UnitRung(
-          unit: .milliliter,
-          value: volume.inUnit(.milliliter),
-          digits: 0,
-          next: _millilitersPerLiter,
-        ),
-        UnitRung(
-          unit: .liter,
-          value: volume.inUnit(.liter),
-          digits: digits,
-          next: _litersPerCubicMeter,
-        ),
-        UnitRung(
-          unit: .cubicMeter,
-          value: volume.inUnit(.cubicMeter),
-          digits: digits,
-        ),
+        UnitRung(unit: .milliliter, value: volume.inUnit(.milliliter), digits: 0, next: _millilitersPerLiter),
+        UnitRung(unit: .liter, value: volume.inUnit(.liter), digits: digits, next: _litersPerCubicMeter),
+        UnitRung(unit: .cubicMeter, value: volume.inUnit(.cubicMeter), digits: digits),
       ],
       style: style,
     );
@@ -396,57 +300,24 @@ final class UnitHelper {
   /// Format.unit.area(area: Area.hectares(2.5));     // 2,5 ha in French
   /// Format.unit.area(area: Area.squareMeters(52));  // 560 sq ft in American English
   /// ```
-  String area({
-    required Area area,
-    UnitSystem? system,
-    FormatStyle style = .short,
-    int digits = 1,
-  }) {
+  String area({required Area area, UnitSystem? system, FormatStyle style = .short, int digits = 1}) {
     checkDigits(digits);
     final chosen = system ?? UnitQuantity.area.systemOf(language.region);
     if (chosen == .imperial) {
       return _climb(
         rungs: [
-          UnitRung(
-            unit: .squareFoot,
-            value: area.inUnit(.squareFoot),
-            digits: 0,
-            next: _squareFeetPerAcre,
-          ),
-          UnitRung(
-            unit: .acre,
-            value: area.inUnit(.acre),
-            digits: digits,
-            next: _acresPerSquareMile,
-          ),
-          UnitRung(
-            unit: .squareMile,
-            value: area.inUnit(.squareMile),
-            digits: digits,
-          ),
+          UnitRung(unit: .squareFoot, value: area.inUnit(.squareFoot), digits: 0, next: _squareFeetPerAcre),
+          UnitRung(unit: .acre, value: area.inUnit(.acre), digits: digits, next: _acresPerSquareMile),
+          UnitRung(unit: .squareMile, value: area.inUnit(.squareMile), digits: digits),
         ],
         style: style,
       );
     }
     return _climb(
       rungs: [
-        UnitRung(
-          unit: .squareMeter,
-          value: area.inUnit(.squareMeter),
-          digits: 0,
-          next: _squareMetersPerHectare,
-        ),
-        UnitRung(
-          unit: .hectare,
-          value: area.inUnit(.hectare),
-          digits: digits,
-          next: _hectaresPerSquareKilometer,
-        ),
-        UnitRung(
-          unit: .squareKilometer,
-          value: area.inUnit(.squareKilometer),
-          digits: digits,
-        ),
+        UnitRung(unit: .squareMeter, value: area.inUnit(.squareMeter), digits: 0, next: _squareMetersPerHectare),
+        UnitRung(unit: .hectare, value: area.inUnit(.hectare), digits: digits, next: _hectaresPerSquareKilometer),
+        UnitRung(unit: .squareKilometer, value: area.inUnit(.squareKilometer), digits: digits),
       ],
       style: style,
     );
@@ -456,11 +327,6 @@ final class UnitHelper {
   /// rung that holds the measure, in [style].
   String _climb({required List<UnitRung> rungs, required FormatStyle style}) {
     final rung = rungs.firstWhere((rung) => rung.holdsTheMeasure);
-    return format(
-      value: rung.value,
-      unit: rung.unit,
-      style: style,
-      digits: rung.digits,
-    );
+    return format(value: rung.value, unit: rung.unit, style: style, digits: rung.digits);
   }
 }

@@ -45,14 +45,11 @@ void main() {
   setUp(() => service = recordedService());
   tearDown(() => service.dispose());
 
-  Finder switchOf(String key) =>
-      find.descendant(of: find.byKey(Key(key)), matching: find.byType(Switch));
+  Finder switchOf(String key) => find.descendant(of: find.byKey(Key(key)), matching: find.byType(Switch));
 
   Future<void> pumpScreen(WidgetTester tester) async {
     useDesktopSize(tester);
-    await tester.pumpWidget(
-      wrap(ProviderDevToolsBody(service: service, pollInterval: null)),
-    );
+    await tester.pumpWidget(wrap(ProviderDevToolsBody(service: service, pollInterval: null)));
     await tester.pumpAndSettle();
   }
 
@@ -72,40 +69,35 @@ void main() {
     expect(find.textContaining('11 useless notifies'), findsOneWidget);
   });
 
-  testWidgets(
-    'timeline: rebuilds with reason, diff, origin; useless notifies',
-    (tester) async {
-      // Arrange
-      await pumpScreen(tester);
-      expect(find.textContaining('No event yet'), findsOneWidget);
+  testWidgets('timeline: rebuilds with reason, diff, origin; useless notifies', (tester) async {
+    // Arrange
+    await pumpScreen(tester);
+    expect(find.textContaining('No event yet'), findsOneWidget);
 
-      // Act
-      await emitSession(tester);
+    // Act
+    await emitSession(tester);
 
-      // Assert
-      expect(find.byType(RebuildTile), findsWidgets);
-      expect(find.byType(UselessNotifyTile), findsWidgets);
-      final total = loadSession().events.length;
-      expect(find.text('$total / $total events'), findsOneWidget);
-      final newestCartTile = tester
-          .widgetList<RebuildTile>(find.byType(RebuildTile))
-          .firstWhere((t) => t.event.label == 'cart');
-      expect(
-        newestCartTile.event.reason,
-        RebuildReasonKind.selectChanged,
-        reason: 'newest first: the first cart tile is the last toggle',
-      );
-      expect(newestCartTile.notifier?.type, 'CartVM');
-      expect(find.text('select[1] true → false'), findsOneWidget);
-      expect(find.textContaining('after CartVM.toggle'), findsWidgets);
-      expect(find.text('selectChanged'), findsWidgets);
-      expect(find.text('useless notify'), findsWidgets);
-    },
-  );
+    // Assert
+    expect(find.byType(RebuildTile), findsWidgets);
+    expect(find.byType(UselessNotifyTile), findsWidgets);
+    final total = loadSession().events.length;
+    expect(find.text('$total / $total events'), findsOneWidget);
+    final newestCartTile = tester
+        .widgetList<RebuildTile>(find.byType(RebuildTile))
+        .firstWhere((t) => t.event.label == 'cart');
+    expect(
+      newestCartTile.event.reason,
+      RebuildReasonKind.selectChanged,
+      reason: 'newest first: the first cart tile is the last toggle',
+    );
+    expect(newestCartTile.notifier?.type, 'CartVM');
+    expect(find.text('select[1] true → false'), findsOneWidget);
+    expect(find.textContaining('after CartVM.toggle'), findsWidgets);
+    expect(find.text('selectChanged'), findsWidgets);
+    expect(find.text('useless notify'), findsWidgets);
+  });
 
-  testWidgets('timeline: text filter, kind filter, notifier filter', (
-    tester,
-  ) async {
+  testWidgets('timeline: text filter, kind filter, notifier filter', (tester) async {
     // Arrange
     await pumpScreen(tester);
     await emitSession(tester);
@@ -115,9 +107,7 @@ void main() {
     await tester.pumpAndSettle();
 
     // Assert
-    for (final tile in tester.widgetList<RebuildTile>(
-      find.byType(RebuildTile),
-    )) {
+    for (final tile in tester.widgetList<RebuildTile>(find.byType(RebuildTile))) {
       expect(tile.event.label, 'title');
     }
     expect(find.byType(UselessNotifyTile), findsNothing);
@@ -142,9 +132,7 @@ void main() {
 
     // Assert
     expect(find.byType(UselessNotifyTile), findsNothing);
-    for (final tile in tester.widgetList<RebuildTile>(
-      find.byType(RebuildTile),
-    )) {
+    for (final tile in tester.widgetList<RebuildTile>(find.byType(RebuildTile))) {
       expect(tile.notifier?.type, 'CartVM');
     }
   });
@@ -186,16 +174,12 @@ void main() {
     await tester.pumpAndSettle();
 
     // Assert
-    final builders = tester.widget<DataTable>(
-      find.byKey(const Key('builders-table')),
-    );
+    final builders = tester.widget<DataTable>(find.byKey(const Key('builders-table')));
     expect(builders.rows, hasLength(5));
     expect(find.text('everything (no select)'), findsOneWidget);
     expect(find.text('92%'), findsWidgets, reason: 'tens: 11 of 12 skipped');
     expect(find.textContaining('printing the same value'), findsWidgets);
-    final notifiers = tester.widget<DataTable>(
-      find.byKey(const Key('notifiers-table')),
-    );
+    final notifiers = tester.widget<DataTable>(find.byKey(const Key('notifiers-table')));
     expect(notifiers.rows, hasLength(2));
     expect(find.textContaining('×11  CounterVM.increment'), findsOneWidget);
   });
@@ -211,16 +195,10 @@ void main() {
 
     // Assert
     for (final n in stats.notifiers) {
-      expect(
-        find.byKey(Key('graph-node-${GraphNodeKey.notifier(n.id).value}')),
-        findsOneWidget,
-      );
+      expect(find.byKey(Key('graph-node-${GraphNodeKey.notifier(n.id).value}')), findsOneWidget);
     }
     for (final c in stats.consumers) {
-      expect(
-        find.byKey(Key('graph-node-${GraphNodeKey.builder(c.id).value}')),
-        findsOneWidget,
-      );
+      expect(find.byKey(Key('graph-node-${GraphNodeKey.builder(c.id).value}')), findsOneWidget);
     }
   });
 
@@ -270,10 +248,7 @@ void main() {
 
     // Assert
     expect(find.text('No app connected'), findsOneWidget);
-    expect(
-      tester.widget<Switch>(switchOf('tracking-switch')).onChanged,
-      isNull,
-    );
+    expect(tester.widget<Switch>(switchOf('tracking-switch')).onChanged, isNull);
 
     // Act
     service.isConnected = true;

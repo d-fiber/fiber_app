@@ -93,9 +93,7 @@ void _checkAssets({required Object? assets, required String project}) {
         _checkEntry(entry: entry, project: project);
       }
     default:
-      throw const InvalidPubspec(
-        'has a flutter: assets: entry that is not a list',
-      );
+      throw const InvalidPubspec('has a flutter: assets: entry that is not a list');
   }
 }
 
@@ -109,8 +107,7 @@ void _checkEntry({required Object? entry, required String project}) {
       'path',
     ),
   };
-  if (!path.endsWith('/') &&
-      FileSystemEntity.isDirectorySync(p.join(project, path))) {
+  if (!path.endsWith('/') && FileSystemEntity.isDirectorySync(p.join(project, path))) {
     throw FolderDeclaredAsFile(path);
   }
 }

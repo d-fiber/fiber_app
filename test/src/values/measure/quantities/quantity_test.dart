@@ -104,16 +104,7 @@ void main() {
       Length divide() => measure / 0;
 
       // Assert
-      expect(
-        divide,
-        throwsA(
-          isA<MeasureDivisionByZeroError>().having(
-            (error) => error.measure,
-            'measure',
-            '3 m',
-          ),
-        ),
-      );
+      expect(divide, throwsA(isA<MeasureDivisionByZeroError>().having((error) => error.measure, 'measure', '3 m')));
     });
 
     test('a ratio of two measures is a plain number', () {
@@ -186,11 +177,7 @@ void main() {
 
     test('sum adds a list in the unit of its first measure', () {
       // Arrange
-      final lengths = [
-        Length.meters(1),
-        Length.kilometers(1),
-        Length.meters(2),
-      ];
+      final lengths = [Length.meters(1), Length.kilometers(1), Length.meters(2)];
 
       // Act
       final total = Length.sum(lengths);
@@ -309,17 +296,11 @@ void main() {
       final mile = Length.miles(1);
 
       // Act
-      final close = mile.isCloseTo(
-        other: Length.meters(1609.3),
-        tolerance: Length.meters(1),
-      );
+      final close = mile.isCloseTo(other: Length.meters(1609.3), tolerance: Length.meters(1));
 
       // Assert
       expect(close, isTrue);
-      expect(
-        mile.isCloseTo(other: Length.meters(1600), tolerance: Length.meters(1)),
-        isFalse,
-      );
+      expect(mile.isCloseTo(other: Length.meters(1600), tolerance: Length.meters(1)), isFalse);
     });
 
     test('isZero, isNegative and isPositive read the sign', () {
@@ -328,8 +309,7 @@ void main() {
 
       // Act
       final signs = [
-        for (final measure in measures)
-          [measure.isNegative, measure.isZero, measure.isPositive],
+        for (final measure in measures) [measure.isNegative, measure.isZero, measure.isPositive],
       ];
 
       // Assert
@@ -379,11 +359,7 @@ void main() {
   group('Angle', () {
     test('normalized brings an angle within one turn', () {
       // Arrange
-      final angles = [
-        Angle.degrees(-90),
-        Angle.degrees(450),
-        Angle.degrees(360),
-      ];
+      final angles = [Angle.degrees(-90), Angle.degrees(450), Angle.degrees(360)];
 
       // Act
       final normalized = [for (final angle in angles) angle.normalized().value];

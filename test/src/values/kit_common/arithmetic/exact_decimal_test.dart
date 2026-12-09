@@ -48,9 +48,7 @@ void main() {
     const texts = ['-0.5', '.5', '3.', '+3', '1.5e3', '25E-1'];
 
     // Act
-    final values = [
-      for (final text in texts) ExactDecimal.tryParse(text)?.toDouble(),
-    ];
+    final values = [for (final text in texts) ExactDecimal.tryParse(text)?.toDouble()];
 
     // Assert
     expect(values, [-0.5, 0.5, 3, 3, 1500, 2.5]);
@@ -108,9 +106,7 @@ void main() {
     const texts = ['0', '-0.000', '0.001'];
 
     // Act
-    final zeros = [
-      for (final text in texts) ExactDecimal.tryParse(text)?.isZero,
-    ];
+    final zeros = [for (final text in texts) ExactDecimal.tryParse(text)?.isZero];
 
     // Assert
     expect(zeros, [true, true, false]);

@@ -57,9 +57,7 @@ final class PluralRuleCompiler {
 
   /// One relation of a rule: an operand, an optional modulo, `=` or `!=`,
   /// and a list of values and ranges.
-  static final RegExp _relation = RegExp(
-    r'^([nivwftce])(?:\s*%\s*([0-9]+))?\s*(!=|=)\s*([0-9.,]+)$',
-  );
+  static final RegExp _relation = RegExp(r'^([nivwftce])(?:\s*%\s*([0-9]+))?\s*(!=|=)\s*([0-9.,]+)$');
 
   /// A compiler of the `plurals-type-cardinal` object of `plurals.json`,
   /// which holds the rules of each CLDR language, such as `pt-PT`.
@@ -132,10 +130,7 @@ final class PluralRuleCompiler {
   static String _relationOf(String relation) {
     final match = _relation.firstMatch(relation.trim());
     if (match == null) {
-      throw CldrDataException(
-        problem: .unknownPluralRelation,
-        detail: relation,
-      );
+      throw CldrDataException(problem: .unknownPluralRelation, detail: relation);
     }
     final name = match[1] ?? '';
     final operand = 'o.${name == 'c' ? 'e' : name}';

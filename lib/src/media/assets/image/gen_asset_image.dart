@@ -125,8 +125,7 @@ final class GenAssetImage with Parity {
   /// ```dart
   /// await Assets.images.onboarding.precache(context);
   /// ```
-  Future<void> precache(BuildContext context) =>
-      precacheImage(provider, context);
+  Future<void> precache(BuildContext context) => precacheImage(provider, context);
 
   @override
   void props(ParityProps props) => props.value('path', path);

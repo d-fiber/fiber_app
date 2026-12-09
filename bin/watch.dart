@@ -41,8 +41,5 @@ import 'package:build_runner/src/build_runner.dart';
 /// dart run fiber_app:watch
 /// ```
 Future<void> main(List<String> arguments) async {
-  exitCode = await BuildRunner(
-    arguments: ['watch', ...arguments],
-    builderFactories: null,
-  ).run();
+  exitCode = await BuildRunner(arguments: ['watch', ...arguments], builderFactories: null).run();
 }

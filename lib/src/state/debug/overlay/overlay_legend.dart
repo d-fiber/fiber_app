@@ -65,10 +65,7 @@ final _rows = <_LegendRow>[
   _LegendRow(label: 'no select', color: RebuildReason.noSelect.color),
   _LegendRow(label: 'parent rebuilt', color: RebuildReason.parentRebuilt.color),
   _LegendRow(label: 'shown again', color: RebuildReason.shownAgain.color),
-  _LegendRow(
-    label: 'notifier changed',
-    color: RebuildReason.notifierChanged.color,
-  ),
+  _LegendRow(label: 'notifier changed', color: RebuildReason.notifierChanged.color),
   _LegendRow(label: 'first build', color: RebuildReason.firstBuild.color),
   _LegendRow(label: 'other', color: RebuildReason.other.color),
   const _LegendRow(label: 'opacity / paint', color: providerRenderUpdateColor),
@@ -116,39 +113,21 @@ final class OverlayLegend {
     _paintRow(canvas: canvas, topLeft: Offset(x, y), label: _title, dot: null);
     for (final row in _rows) {
       y += _rowHeight;
-      _paintRow(
-        canvas: canvas,
-        topLeft: Offset(x, y),
-        label: row.label,
-        dot: row.color,
-      );
+      _paintRow(canvas: canvas, topLeft: Offset(x, y), label: row.label, dot: row.color);
     }
     return legend;
   }
 
   /// Paints a row at [topLeft]: a [dot] of its color if given, then
   /// [label].
-  void _paintRow({
-    required Canvas canvas,
-    required Offset topLeft,
-    required String label,
-    required Color? dot,
-  }) {
+  void _paintRow({required Canvas canvas, required Offset topLeft, required String label, required Color? dot}) {
     if (dot != null) {
-      canvas.drawCircle(
-        topLeft + const Offset(4, _rowHeight / 2),
-        3.5,
-        Paint()..color = dot,
-      );
+      canvas.drawCircle(topLeft + const Offset(4, _rowHeight / 2), 3.5, Paint()..color = dot);
     }
     final text = TextPainter(
       text: TextSpan(
         text: label,
-        style: const TextStyle(
-          color: Color(0xFFFFFFFF),
-          fontSize: 9,
-          height: 1,
-        ),
+        style: const TextStyle(color: Color(0xFFFFFFFF), fontSize: 9, height: 1),
       ),
       textDirection: TextDirection.ltr,
       maxLines: 1,
@@ -156,10 +135,7 @@ final class OverlayLegend {
     )..layout(maxWidth: _width - 20);
     final textLeft = dot == null ? topLeft.dx : topLeft.dx + 12;
     text
-      ..paint(
-        canvas,
-        Offset(textLeft, topLeft.dy + (_rowHeight - text.height) / 2),
-      )
+      ..paint(canvas, Offset(textLeft, topLeft.dy + (_rowHeight - text.height) / 2))
       ..dispose();
   }
 }

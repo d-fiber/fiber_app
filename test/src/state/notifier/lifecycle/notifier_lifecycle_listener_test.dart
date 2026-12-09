@@ -64,30 +64,26 @@ void main() {
   });
 
   group('debugAddNotifierLifecycleListener', () {
-    test(
-      'reports each creation and disposal once, until the listener is removed',
-      () async {
-        // Arrange
-        final events = <_LifecycleEvent>[];
-        final remove = debugAddNotifierLifecycleListener(
-          (notifier, created) =>
-              events.add(_LifecycleEvent(notifier: notifier, created: created)),
-        );
-        final controller = StreamController<int>.broadcast(sync: true);
+    test('reports each creation and disposal once, until the listener is removed', () async {
+      // Arrange
+      final events = <_LifecycleEvent>[];
+      final remove = debugAddNotifierLifecycleListener(
+        (notifier, created) => events.add(_LifecycleEvent(notifier: notifier, created: created)),
+      );
+      final controller = StreamController<int>.broadcast(sync: true);
 
-        // Act
-        final a = _LeakyVM(controller.stream);
-        final b = _LeakyVM(controller.stream);
-        a.dispose();
-        remove();
-        b.dispose();
+      // Act
+      final a = _LeakyVM(controller.stream);
+      final b = _LeakyVM(controller.stream);
+      a.dispose();
+      remove();
+      b.dispose();
 
-        // Assert
-        expect(events.map((e) => e.notifier), [a, b, a]);
-        expect(events.map((e) => e.created), [true, true, false]);
-        await controller.close();
-      },
-    );
+      // Assert
+      expect(events.map((e) => e.notifier), [a, b, a]);
+      expect(events.map((e) => e.created), [true, true, false]);
+      await controller.close();
+    });
   });
 }
 

@@ -97,16 +97,14 @@ final class DateHelper {
 
   /// The date in words, with the day of the week:
   /// `vendredi 27 novembre 2026`.
-  String long(DateTime date) =>
-      format(moment: date, date: .yearMonthWeekdayDay);
+  String long(DateTime date) => format(moment: date, date: .yearMonthWeekdayDay);
 
   /// The time, on a 24 or 12 hour clock as the language uses: `14:05`,
   /// `2:05 PM`.
   String time(DateTime date) => format(moment: date, time: .hourMinute);
 
   /// The date in figures and the time: `27/11/2026 14:05`.
-  String dateTime(DateTime date) =>
-      format(moment: date, date: .yearNumMonthDay, time: .hourMinute);
+  String dateTime(DateTime date) => format(moment: date, date: .yearNumMonthDay, time: .hourMinute);
 
   /// The day and the month: `27 novembre`.
   String dayMonth(DateTime date) => format(moment: date, date: .monthDay);
@@ -126,9 +124,7 @@ final class DateHelper {
   String pattern({required DateTime date, required String pattern}) {
     _checkYear(date);
     final locale = language.dateLocale;
-    return _patternFormats
-        .putIfAbsent('$locale $pattern', () => DateFormat(pattern, locale))
-        .format(date);
+    return _patternFormats.putIfAbsent('$locale $pattern', () => DateFormat(pattern, locale)).format(date);
   }
 
   /// The date as ISO 8601 writes it, the same in every language:
@@ -140,11 +136,7 @@ final class DateHelper {
 
   /// A format of [locale] with the fields of [date], then those of [time],
   /// or the date in figures when both are `null`.
-  static DateFormat _build({
-    required String locale,
-    required DateStyle? date,
-    required TimeStyle? time,
-  }) {
+  static DateFormat _build({required String locale, required DateStyle? date, required TimeStyle? time}) {
     final formatter = DateFormat(null, locale);
     if (date != null) {
       formatter.addPattern(date.skeleton);

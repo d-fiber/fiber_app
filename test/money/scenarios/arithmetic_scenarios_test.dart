@@ -36,11 +36,7 @@ import '../support/exact_rounding.dart';
 
 const int _rounds = 3000;
 
-String? _mismatch({
-  required String label,
-  required BigInt expected,
-  required Money Function() compute,
-}) {
+String? _mismatch({required String label, required BigInt expected, required Money Function() compute}) {
   if (!expected.isValidInt) return null;
   final got = BigInt.from(compute().minorUnits);
   return got == expected ? null : '$label: got $got, expected $expected';
@@ -55,22 +51,17 @@ void main() {
 
       // Act
       for (var round = 0; round < _rounds; round++) {
-        final amount = Money.minor(
-          minorUnits: randomMinorUnits(random),
-          currency: .eur,
-        );
+        final amount = Money.minor(minorUnits: randomMinorUnits(random), currency: .eur);
         final factor = ExactFactor.random(random);
         final expected = exactRounding(
-          numerator:
-              BigInt.from(amount.minorUnits) * BigInt.from(factor.unscaled),
+          numerator: BigInt.from(amount.minorUnits) * BigInt.from(factor.unscaled),
           denominator: factor.denominator,
           rounding: rounding,
         );
         final mismatch = _mismatch(
           label: '$amount x ${factor.value}',
           expected: expected,
-          compute: () =>
-              amount.multiply(factor: factor.value, rounding: rounding),
+          compute: () => amount.multiply(factor: factor.value, rounding: rounding),
         );
         if (mismatch != null) {
           wrong.add(mismatch);
@@ -88,10 +79,7 @@ void main() {
 
       // Act
       for (var round = 0; round < _rounds; round++) {
-        final amount = Money.minor(
-          minorUnits: randomMinorUnits(random),
-          currency: .eur,
-        );
+        final amount = Money.minor(minorUnits: randomMinorUnits(random), currency: .eur);
         final factor = ExactFactor.random(random);
         if (factor.unscaled == 0) continue;
         final expected = exactRounding(
@@ -102,8 +90,7 @@ void main() {
         final mismatch = _mismatch(
           label: '$amount / ${factor.value}',
           expected: expected,
-          compute: () =>
-              amount.divide(divisor: factor.value, rounding: rounding),
+          compute: () => amount.divide(divisor: factor.value, rounding: rounding),
         );
         if (mismatch != null) {
           wrong.add(mismatch);
@@ -121,22 +108,17 @@ void main() {
 
       // Act
       for (var round = 0; round < _rounds; round++) {
-        final amount = Money.minor(
-          minorUnits: randomMinorUnits(random),
-          currency: .eur,
-        );
+        final amount = Money.minor(minorUnits: randomMinorUnits(random), currency: .eur);
         final factor = ExactFactor.random(random);
         final expected = exactRounding(
-          numerator:
-              BigInt.from(amount.minorUnits) * BigInt.from(factor.unscaled),
+          numerator: BigInt.from(amount.minorUnits) * BigInt.from(factor.unscaled),
           denominator: factor.denominator * BigInt.from(100),
           rounding: rounding,
         );
         final mismatch = _mismatch(
           label: '${factor.value}% of $amount',
           expected: expected,
-          compute: () =>
-              amount.percent(percent: factor.value, rounding: rounding),
+          compute: () => amount.percent(percent: factor.value, rounding: rounding),
         );
         if (mismatch != null) {
           wrong.add(mismatch);
@@ -155,14 +137,8 @@ void main() {
 
     // Act
     for (var round = 0; round < _rounds; round++) {
-      final first = Money.minor(
-        minorUnits: randomMinorUnits(random),
-        currency: .eur,
-      );
-      final second = Money.minor(
-        minorUnits: randomMinorUnits(random),
-        currency: .eur,
-      );
+      final first = Money.minor(minorUnits: randomMinorUnits(random), currency: .eur);
+      final second = Money.minor(minorUnits: randomMinorUnits(random), currency: .eur);
       final opposite = -first;
       if (first + second - second != first || -opposite != first) {
         wrong.add('$first and $second');

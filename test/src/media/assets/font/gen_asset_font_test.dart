@@ -40,14 +40,7 @@ void main() {
     final style = font.style(fontSize: 18, fontWeight: FontWeight.w600);
 
     // Assert
-    expect(
-      style,
-      const TextStyle(
-        fontFamily: 'Poppins',
-        fontSize: 18,
-        fontWeight: FontWeight.w600,
-      ),
-    );
+    expect(style, const TextStyle(fontFamily: 'Poppins', fontSize: 18, fontWeight: FontWeight.w600));
   });
 
   test('two fonts of the same family are equal', () {

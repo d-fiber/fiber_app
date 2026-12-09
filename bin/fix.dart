@@ -41,7 +41,4 @@ import 'package:fiber_lint_foundation/lint_foundation.dart';
 /// dart run fiber_app:fix lib/tasks
 /// ```
 Future<void> main(List<String> arguments) async =>
-    exitCode = await runFixCommand(
-      arguments: arguments,
-      lints: <Lint>[...commonLints, ...appLints],
-    );
+    exitCode = await runFixCommand(arguments: arguments, lints: <Lint>[...commonLints, ...appLints]);

@@ -84,9 +84,7 @@ Widget _screen({required _Feed Function() create}) => Directionality(
 /// Records the notifies received after dispose until the test ends.
 List<String> _recordNotifiesAfterDispose() {
   final sites = <String>[];
-  final remove = debugAddNotifyAfterDisposeListener(
-    (_, site) => sites.add(site),
-  );
+  final remove = debugAddNotifyAfterDisposeListener((_, site) => sites.add(site));
   addTearDown(remove);
   return sites;
 }
@@ -103,139 +101,108 @@ void main() {
     ProviderNotifier.debugWarnNotifyAfterDispose = previousWarning;
   });
 
-  testWidgets(
-    'an error of a stored stream is shown, the next value clears it',
-    (tester) async {
-      // Arrange
-      final statuses = StreamController<String>();
-      await tester.pumpWidget(
-        _screen(create: () => _Feed(statuses: statuses.stream)),
-      );
+  testWidgets('an error of a stored stream is shown, the next value clears it', (tester) async {
+    // Arrange
+    final statuses = StreamController<String>();
+    await tester.pumpWidget(_screen(create: () => _Feed(statuses: statuses.stream)));
 
-      // Act
-      statuses.addError('offline');
-      await tester.pump(Duration.zero);
+    // Act
+    statuses.addError('offline');
+    await tester.pump(Duration.zero);
 
-      // Assert
-      expect(find.text('idle offline'), findsOneWidget);
+    // Assert
+    expect(find.text('idle offline'), findsOneWidget);
 
-      // Act
-      statuses.add('online');
-      await tester.pump(Duration.zero);
+    // Act
+    statuses.add('online');
+    await tester.pump(Duration.zero);
 
-      // Assert
-      expect(find.text('online null'), findsOneWidget);
-      await statuses.close();
-    },
-  );
+    // Assert
+    expect(find.text('online null'), findsOneWidget);
+    await statuses.close();
+  });
 
-  testWidgets(
-    'a stored stream that emits after the screen closed reaches nothing',
-    (tester) async {
-      // Arrange
-      final sites = _recordNotifiesAfterDispose();
-      final statuses = StreamController<String>.broadcast();
-      await tester.pumpWidget(
-        _screen(create: () => _Feed(statuses: statuses.stream)),
-      );
+  testWidgets('a stored stream that emits after the screen closed reaches nothing', (tester) async {
+    // Arrange
+    final sites = _recordNotifiesAfterDispose();
+    final statuses = StreamController<String>.broadcast();
+    await tester.pumpWidget(_screen(create: () => _Feed(statuses: statuses.stream)));
 
-      // Act
-      await tester.pumpWidget(const SizedBox());
-      statuses
-        ..add('late')
-        ..addError('late error');
-      await tester.pump(Duration.zero);
+    // Act
+    await tester.pumpWidget(const SizedBox());
+    statuses
+      ..add('late')
+      ..addError('late error');
+    await tester.pump(Duration.zero);
 
-      // Assert
-      expect(statuses.hasListener, isFalse);
-      expect(sites, isEmpty);
-      expect(tester.takeException(), isNull);
-      await statuses.close();
-    },
-  );
+    // Assert
+    expect(statuses.hasListener, isFalse);
+    expect(sites, isEmpty);
+    expect(tester.takeException(), isNull);
+    await statuses.close();
+  });
 
-  testWidgets(
-    'a timer that fires after the screen closed is ignored and named',
-    (tester) async {
-      // Arrange
-      final sites = _recordNotifiesAfterDispose();
-      late _Feed feed;
-      await tester.pumpWidget(
-        _screen(
-          create: () =>
-              feed = _Feed(statuses: const Stream<String>.empty())
-                ..startPolling(),
-        ),
-      );
+  testWidgets('a timer that fires after the screen closed is ignored and named', (tester) async {
+    // Arrange
+    final sites = _recordNotifiesAfterDispose();
+    late _Feed feed;
+    await tester.pumpWidget(
+      _screen(create: () => feed = _Feed(statuses: const Stream<String>.empty())..startPolling()),
+    );
 
-      // Act
-      await tester.pumpWidget(const SizedBox());
-      await tester.pump(const Duration(seconds: 2));
+    // Act
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 2));
 
-      // Assert
-      expect(tester.takeException(), isNull);
-      expect(feed.disposed, isTrue);
-      expect(sites.single, contains('_Feed.startPolling'));
-    },
-  );
+    // Assert
+    expect(tester.takeException(), isNull);
+    expect(feed.disposed, isTrue);
+    expect(sites.single, contains('_Feed.startPolling'));
+  });
 
-  testWidgets(
-    'two loads completing in reverse order show the stale answer last',
-    (tester) async {
-      // Arrange
-      late _Feed feed;
-      final slow = Completer<String>();
-      final fast = Completer<String>();
-      await tester.pumpWidget(
-        _screen(
-          create: () => feed = _Feed(statuses: const Stream<String>.empty()),
-        ),
-      );
-      final slowLoad = feed.load(slow.future);
-      final fastLoad = feed.load(fast.future);
+  testWidgets('two loads completing in reverse order show the stale answer last', (tester) async {
+    // Arrange
+    late _Feed feed;
+    final slow = Completer<String>();
+    final fast = Completer<String>();
+    await tester.pumpWidget(_screen(create: () => feed = _Feed(statuses: const Stream<String>.empty())));
+    final slowLoad = feed.load(slow.future);
+    final fastLoad = feed.load(fast.future);
 
-      // Act
-      fast.complete('fast');
-      await fastLoad;
-      await tester.pump();
-      slow.complete('slow');
-      await slowLoad;
-      await tester.pump();
+    // Act
+    fast.complete('fast');
+    await fastLoad;
+    await tester.pump();
+    slow.complete('slow');
+    await slowLoad;
+    await tester.pump();
 
-      // Assert
-      expect(
-        find.text('slow null'),
-        findsOneWidget,
-        reason:
-            'provider does not cancel a stale request: the notifier must '
-            'ignore it itself',
-      );
-    },
-  );
+    // Assert
+    expect(
+      find.text('slow null'),
+      findsOneWidget,
+      reason:
+          'provider does not cancel a stale request: the notifier must '
+          'ignore it itself',
+    );
+  });
 
-  testWidgets(
-    'a load completing after the screen closed is ignored and named',
-    (tester) async {
-      // Arrange
-      final sites = _recordNotifiesAfterDispose();
-      late _Feed feed;
-      final request = Completer<String>();
-      await tester.pumpWidget(
-        _screen(
-          create: () => feed = _Feed(statuses: const Stream<String>.empty()),
-        ),
-      );
-      final loading = feed.load(request.future);
+  testWidgets('a load completing after the screen closed is ignored and named', (tester) async {
+    // Arrange
+    final sites = _recordNotifiesAfterDispose();
+    late _Feed feed;
+    final request = Completer<String>();
+    await tester.pumpWidget(_screen(create: () => feed = _Feed(statuses: const Stream<String>.empty())));
+    final loading = feed.load(request.future);
 
-      // Act
-      await tester.pumpWidget(const SizedBox());
-      request.complete('too late');
-      await loading;
+    // Act
+    await tester.pumpWidget(const SizedBox());
+    request.complete('too late');
+    await loading;
 
-      // Assert
-      expect(tester.takeException(), isNull);
-      expect(feed.state.status, 'too late');
-      expect(sites.single, contains('_Feed.load'));
-    },
-  );
+    // Assert
+    expect(tester.takeException(), isNull);
+    expect(feed.state.status, 'too late');
+    expect(sites.single, contains('_Feed.load'));
+  });
 }

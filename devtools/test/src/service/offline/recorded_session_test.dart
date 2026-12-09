@@ -75,10 +75,7 @@ void main() {
             .having((e) => e.notifierId, 'notifierId', isNotNull),
         reason: 'the recorded build time is moved to the replay time',
       );
-      expect(
-        events.whereType<RebuildEvent>().every((e) => e.notifierId != null),
-        isTrue,
-      );
+      expect(events.whereType<RebuildEvent>().every((e) => e.notifierId != null), isTrue);
     });
 
     test('overlay is shown with colored badges', () {

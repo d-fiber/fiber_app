@@ -70,11 +70,7 @@ void main() {
     const lottie = GenAssetLottie('assets/animations/dot.json');
 
     // Act
-    final duration = await _loadedDuration(
-      tester: tester,
-      lottie: lottie,
-      fixture: 'lottie/dot.json',
-    );
+    final duration = await _loadedDuration(tester: tester, lottie: lottie, fixture: 'lottie/dot.json');
 
     // Assert
     expect(duration, const Duration(seconds: 2));
@@ -85,11 +81,7 @@ void main() {
     const lottie = GenAssetLottie('assets/animations/dot.lottie');
 
     // Act
-    final duration = await _loadedDuration(
-      tester: tester,
-      lottie: lottie,
-      fixture: 'lottie/dot.lottie',
-    );
+    final duration = await _loadedDuration(tester: tester, lottie: lottie, fixture: 'lottie/dot.lottie');
 
     // Assert
     expect(duration, const Duration(seconds: 2));

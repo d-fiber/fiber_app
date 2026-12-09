@@ -34,28 +34,17 @@ import 'priced_cart_vm.dart';
 
 /// The actions of a model test of [PricedCartVM].
 List<NotifierAction<PricedCartVM>> pricedCartActions() => [
-  NotifierAction(
-    name: 'add',
-    run: (notifier, random) => notifier.add(CartItem(random.pick([1, 2, 5]))),
-  ),
+  NotifierAction(name: 'add', run: (notifier, random) => notifier.add(CartItem(random.pick([1, 2, 5])))),
   NotifierAction(
     name: 'toggle',
-    run: (notifier, random) =>
-        notifier.toggle(random.index(notifier.state.items.length)),
+    run: (notifier, random) => notifier.toggle(random.index(notifier.state.items.length)),
     when: (vm) => vm.state.items.isNotEmpty,
   ),
-  NotifierAction(
-    name: 'rename',
-    run: (notifier, random) => notifier.rename(random.string()),
-  ),
+  NotifierAction(name: 'rename', run: (notifier, random) => notifier.rename(random.string())),
   NotifierAction(name: 'clear', run: (notifier, random) => notifier.clear()),
 ];
 
 /// The invariant of [PricedCartVM]: the total is the sum of the prices.
 final pricedCartInvariants = <NotifierInvariant<PricedCartVM>>[
-  (vm) => expect(
-    vm.state.total,
-    vm.state.items.fold<int>(0, (sum, item) => sum + item.price),
-    reason: 'total',
-  ),
+  (vm) => expect(vm.state.total, vm.state.items.fold<int>(0, (sum, item) => sum + item.price), reason: 'total'),
 ];

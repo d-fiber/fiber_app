@@ -46,11 +46,7 @@ void main() {
       throwsA(
         isA<MissingKeyCell>()
             .having((refusal) => refusal.column, 'column', KeyColumn.id)
-            .having(
-              (refusal) => refusal.message,
-              'message',
-              'Line 2 has no id.',
-            ),
+            .having((refusal) => refusal.message, 'message', 'Line 2 has no id.'),
       ),
     );
   });

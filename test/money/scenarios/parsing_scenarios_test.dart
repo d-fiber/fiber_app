@@ -43,10 +43,7 @@ void main() {
     // Act
     for (var round = 0; round < 10000; round++) {
       final currency = Currency.values[random.nextInt(Currency.values.length)];
-      final amount = Money.minor(
-        minorUnits: randomMinorUnits(random),
-        currency: currency,
-      );
+      final amount = Money.minor(minorUnits: randomMinorUnits(random), currency: currency);
       final text = amount.toString().split(' ').last;
       if (Money.parse(text: text, currency: currency) != amount) {
         lost.add('$amount');
@@ -59,10 +56,7 @@ void main() {
 
   test('the smallest int is written with one minus sign and parses back', () {
     // Arrange
-    const smallest = Money.minor(
-      minorUnits: -9223372036854775807 - 1,
-      currency: Currency.eur,
-    );
+    const smallest = Money.minor(minorUnits: -9223372036854775807 - 1, currency: Currency.eur);
 
     // Act
     final text = smallest.toString();
@@ -113,9 +107,7 @@ void main() {
     ];
 
     // Act
-    final parsed = [
-      for (final text in texts) Money.tryParse(text: text, currency: .eur),
-    ];
+    final parsed = [for (final text in texts) Money.tryParse(text: text, currency: .eur)];
 
     // Assert
     expect(parsed, everyElement(isNull));
@@ -136,10 +128,7 @@ void main() {
     };
 
     // Act
-    final parsed = {
-      for (final text in texts.keys)
-        text: Money.parse(text: text, currency: .eur).minorUnits,
-    };
+    final parsed = {for (final text in texts.keys) text: Money.parse(text: text, currency: .eur).minorUnits};
 
     // Assert
     expect(parsed, texts);
@@ -178,12 +167,7 @@ void main() {
     // Act
     final byCode = {for (final code in codes) Currency.ofCode(code)};
     final byRegion = Currency.ofRegion('fr');
-    final unknown = [
-      Currency.ofCode('xxx'),
-      Currency.ofCode(' eur'),
-      Currency.ofRegion(''),
-      Currency.ofRegion('ZZ'),
-    ];
+    final unknown = [Currency.ofCode('xxx'), Currency.ofCode(' eur'), Currency.ofRegion(''), Currency.ofRegion('ZZ')];
 
     // Assert
     expect(byCode, {Currency.eur});

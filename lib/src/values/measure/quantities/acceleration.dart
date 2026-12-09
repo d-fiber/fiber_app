@@ -46,36 +46,28 @@ import 'package:fiber_app/src/values/measure/units/acceleration_unit.dart';
 /// ```
 final class Acceleration extends Quantity<Acceleration, AccelerationUnit> {
   /// No acceleration at all.
-  static const Acceleration zero = Acceleration._(
-    value: 0,
-    unit: .meterPerSecondSquared,
-  );
+  static const Acceleration zero = Acceleration._(value: 0, unit: .meterPerSecondSquared);
 
   /// Reads a measure from a text that names one of the units.
-  static final MeasureReader<Acceleration, AccelerationUnit> _reader =
-      MeasureReader(
-        units: AccelerationUnit.values,
-        build: (value, unit) => Acceleration.of(value: value, unit: unit),
-      );
+  static final MeasureReader<Acceleration, AccelerationUnit> _reader = MeasureReader(
+    units: AccelerationUnit.values,
+    build: (value, unit) => Acceleration.of(value: value, unit: unit),
+  );
 
   /// [value] of [unit]: `Acceleration.of(value: 3, unit: AccelerationUnit.standardGravity)`.
   ///
   /// Throws a [NonFiniteMeasureError] when [value] is `NaN` or infinite.
-  Acceleration.of({required num value, required AccelerationUnit unit})
-    : super(value: finiteValue(value), unit: unit);
+  Acceleration.of({required num value, required AccelerationUnit unit}) : super(value: finiteValue(value), unit: unit);
 
   /// [value] meters per second squared.
-  Acceleration.metersPerSecondSquared(num value)
-    : this.of(value: value, unit: .meterPerSecondSquared);
+  Acceleration.metersPerSecondSquared(num value) : this.of(value: value, unit: .meterPerSecondSquared);
 
   /// [value] standard gravities.
-  Acceleration.standardGravities(num value)
-    : this.of(value: value, unit: .standardGravity);
+  Acceleration.standardGravities(num value) : this.of(value: value, unit: .standardGravity);
 
   /// The sum of [accelerations], in the unit of the first one, or [zero] when
   /// there is none.
-  factory Acceleration.sum(Iterable<Acceleration> accelerations) =>
-      sumOf(measures: accelerations, zero: zero);
+  factory Acceleration.sum(Iterable<Acceleration> accelerations) => sumOf(measures: accelerations, zero: zero);
 
   /// The measure written [text], a number followed by a unit, such as
   /// `9.81 m/s²`.
@@ -99,8 +91,6 @@ final class Acceleration extends Quantity<Acceleration, AccelerationUnit> {
   double get standardGravities => inUnit(.standardGravity);
 
   @override
-  Acceleration create({
-    required double value,
-    required AccelerationUnit unit,
-  }) => Acceleration._(value: value, unit: unit);
+  Acceleration create({required double value, required AccelerationUnit unit}) =>
+      Acceleration._(value: value, unit: unit);
 }

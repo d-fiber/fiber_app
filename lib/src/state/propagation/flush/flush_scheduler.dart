@@ -85,8 +85,7 @@ final class FlushScheduler {
   /// Flushes the pending dispatchers, each one at most once: one notified
   /// again after its flush waits for the next frame instead of looping.
   void _flushAll() {
-    if (SchedulerBinding.instance.schedulerPhase ==
-        SchedulerPhase.persistentCallbacks) {
+    if (SchedulerBinding.instance.schedulerPhase == SchedulerPhase.persistentCallbacks) {
       if (_pending.isNotEmpty) {
         _schedule(FlushTrigger.postFrame);
       }
@@ -110,9 +109,7 @@ final class FlushScheduler {
       }
     } finally {
       // After an exception, the dispatchers not reached yet stay pending.
-      final rest = i < _pending.length
-          ? _pending.sublist(i + 1)
-          : const <Flushable>[];
+      final rest = i < _pending.length ? _pending.sublist(i + 1) : const <Flushable>[];
       _pending.clear();
       if (again != null) {
         _pending.addAll(again);

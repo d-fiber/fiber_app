@@ -40,9 +40,7 @@ void main() {
   group('folders', () {
     test('a view deep in folders opens through each of them', () async {
       // Arrange
-      final files = {
-        'a/b/c/d/e/leaf_view.dart': simpleView(className: 'LeafView'),
-      };
+      final files = {'a/b/c/d/e/leaf_view.dart': simpleView(className: 'LeafView')};
 
       // Act
       final outcome = await fixture.build(
@@ -67,10 +65,7 @@ void main() {
       final files = {'class/item_view.dart': simpleView(className: 'ItemView')};
 
       // Act
-      final outcome = await fixture.build(
-        scenario: 'keyword_folder',
-        files: files,
-      );
+      final outcome = await fixture.build(scenario: 'keyword_folder', files: files);
 
       // Assert
       expect(outcome.error, contains('reserved word'));
@@ -84,10 +79,7 @@ void main() {
       final outcome = await fixture.build(
         scenario: 'digit_folder',
         files: files,
-        usage: usageOf(
-          scenario: 'digit_folder',
-          body: 'context.navigator.v2.item();',
-        ),
+        usage: usageOf(scenario: 'digit_folder', body: 'context.navigator.v2.item();'),
       );
 
       // Assert
@@ -99,10 +91,7 @@ void main() {
       final files = {'2fa/code_view.dart': simpleView(className: 'CodeView')};
 
       // Act
-      final outcome = await fixture.build(
-        scenario: 'digit_start_folder',
-        files: files,
-      );
+      final outcome = await fixture.build(scenario: 'digit_start_folder', files: files);
 
       // Assert
       expect(outcome.error, contains('"2fa"'));
@@ -111,9 +100,7 @@ void main() {
     test('a folder with a space or an accent is refused with a message '
         'that says so', () async {
       // Arrange
-      final files = {
-        'my café/item_view.dart': simpleView(className: 'ItemView'),
-      };
+      final files = {'my café/item_view.dart': simpleView(className: 'ItemView')};
 
       // Act
       final outcome = await fixture.build(scenario: 'odd_folder', files: files);
@@ -127,35 +114,26 @@ void main() {
       final files = {'Shop/item_view.dart': simpleView(className: 'ItemView')};
 
       // Act
-      final outcome = await fixture.build(
-        scenario: 'upper_folder',
-        files: files,
-      );
+      final outcome = await fixture.build(scenario: 'upper_folder', files: files);
 
       // Assert
       expect(outcome.compileErrors, isEmpty);
       expect(outcome.views.single.path.pattern, '/shop/item');
     });
 
-    test(
-      'two sibling folders of the same camelCase name are refused',
-      () async {
-        // Arrange
-        final files = {
-          'shop_cart/a_view.dart': simpleView(className: 'AView'),
-          'shopCart/b_view.dart': simpleView(className: 'BView'),
-        };
+    test('two sibling folders of the same camelCase name are refused', () async {
+      // Arrange
+      final files = {
+        'shop_cart/a_view.dart': simpleView(className: 'AView'),
+        'shopCart/b_view.dart': simpleView(className: 'BView'),
+      };
 
-        // Act
-        final outcome = await fixture.build(
-          scenario: 'sibling_clash',
-          files: files,
-        );
+      // Act
+      final outcome = await fixture.build(scenario: 'sibling_clash', files: files);
 
-        // Assert
-        expect(outcome.error, contains('share the name'));
-      },
-    );
+      // Assert
+      expect(outcome.error, contains('share the name'));
+    });
 
     test('two folders at different depths whose classes would share a name '
         'are refused', () async {
@@ -166,10 +144,7 @@ void main() {
       };
 
       // Act
-      final outcome = await fixture.build(
-        scenario: 'class_clash',
-        files: files,
-      );
+      final outcome = await fixture.build(scenario: 'class_clash', files: files);
 
       // Assert
       expect(outcome.error ?? '', contains('AppNavigatorABC'));
@@ -191,10 +166,7 @@ void main() {
       final outcome = await fixture.build(
         scenario: 'main_view',
         files: files,
-        usage: usageOf(
-          scenario: 'main_view',
-          body: 'context.navigator.store(1); context.navigator.store.map();',
-        ),
+        usage: usageOf(scenario: 'main_view', body: 'context.navigator.store(1); context.navigator.store.map();'),
       );
 
       // Assert
@@ -209,10 +181,7 @@ void main() {
       };
 
       // Act
-      final outcome = await fixture.build(
-        scenario: 'view_folder_clash',
-        files: files,
-      );
+      final outcome = await fixture.build(scenario: 'view_folder_clash', files: files);
 
       // Assert
       expect(outcome.error, contains('cart'));
@@ -236,10 +205,7 @@ void main() {
       // Arrange
       final files = {
         'a/item_view.dart': simpleView(className: 'ItemView'),
-        'a/item/item_view.dart': simpleView(
-          className: 'ItemMainView',
-          name: 'item',
-        ),
+        'a/item/item_view.dart': simpleView(className: 'ItemMainView', name: 'item'),
       };
 
       // Act
@@ -268,10 +234,7 @@ void main() {
       };
 
       // Act
-      final outcome = await fixture.build(
-        scenario: 'same_pattern',
-        files: files,
-      );
+      final outcome = await fixture.build(scenario: 'same_pattern', files: files);
 
       // Assert
       expect(outcome.error, contains('same path'));
@@ -280,53 +243,32 @@ void main() {
     for (final name in ['', 'Product', 'product-view', 'class', 'productURL']) {
       test('the name "$name" is refused', () async {
         // Arrange
-        final files = {
-          'item_view.dart': simpleView(className: 'ItemView', name: name),
-        };
+        final files = {'item_view.dart': simpleView(className: 'ItemView', name: name)};
 
         // Act
-        final outcome = await fixture.build(
-          scenario: 'bad_name_${name.hashCode}',
-          files: files,
-        );
+        final outcome = await fixture.build(scenario: 'bad_name_${name.hashCode}', files: files);
 
         // Assert
         expect(outcome.error, contains('lowerCamelCase'));
       });
     }
 
-    for (final name in [
-      'runtimeType',
-      'noSuchMethod',
-      'toString',
-      'pop',
-      'call',
-    ]) {
-      test(
-        'the name "$name" taken by the generated classes is refused',
-        () async {
-          // Arrange
-          final files = {
-            'item_view.dart': simpleView(className: 'ItemView', name: name),
-          };
+    for (final name in ['runtimeType', 'noSuchMethod', 'toString', 'pop', 'call']) {
+      test('the name "$name" taken by the generated classes is refused', () async {
+        // Arrange
+        final files = {'item_view.dart': simpleView(className: 'ItemView', name: name)};
 
-          // Act
-          final outcome = await fixture.build(
-            scenario: 'taken_$name',
-            files: files,
-          );
+        // Act
+        final outcome = await fixture.build(scenario: 'taken_$name', files: files);
 
-          // Assert
-          expect(outcome.error, contains('share the name'));
-        },
-      );
+        // Assert
+        expect(outcome.error, contains('share the name'));
+      });
     }
 
     test('a name with a digit gives a kebab path', () async {
       // Arrange
-      final files = {
-        'item_view.dart': simpleView(className: 'ItemView', name: 'stepV2'),
-      };
+      final files = {'item_view.dart': simpleView(className: 'ItemView', name: 'stepV2')};
 
       // Act
       final outcome = await fixture.build(scenario: 'digit_name', files: files);
@@ -340,18 +282,14 @@ void main() {
       // Arrange
       final files = {
         'pair_view.dart':
-            simpleView(className: 'FirstView') +
-            simpleView(className: 'SecondView').split('\n').skip(2).join('\n'),
+            simpleView(className: 'FirstView') + simpleView(className: 'SecondView').split('\n').skip(2).join('\n'),
       };
 
       // Act
       final outcome = await fixture.build(
         scenario: 'two_in_file',
         files: files,
-        usage: usageOf(
-          scenario: 'two_in_file',
-          body: 'context.navigator.first(); context.navigator.second();',
-        ),
+        usage: usageOf(scenario: 'two_in_file', body: 'context.navigator.first(); context.navigator.second();'),
       );
 
       // Assert
@@ -387,21 +325,12 @@ void main() {
     test('two initial views are refused', () async {
       // Arrange
       final files = {
-        'a_view.dart': simpleView(
-          className: 'AView',
-          annotation: ', initial: true',
-        ),
-        'b_view.dart': simpleView(
-          className: 'BView',
-          annotation: ', initial: true',
-        ),
+        'a_view.dart': simpleView(className: 'AView', annotation: ', initial: true'),
+        'b_view.dart': simpleView(className: 'BView', annotation: ', initial: true'),
       };
 
       // Act
-      final outcome = await fixture.build(
-        scenario: 'two_initial',
-        files: files,
-      );
+      final outcome = await fixture.build(scenario: 'two_initial', files: files);
 
       // Assert
       expect(outcome.error, contains('Only one view can be initial'));
@@ -419,10 +348,7 @@ void main() {
       };
 
       // Act
-      final outcome = await fixture.build(
-        scenario: 'initial_path',
-        files: files,
-      );
+      final outcome = await fixture.build(scenario: 'initial_path', files: files);
 
       // Assert
       expect(outcome.error, contains('initial view'));
@@ -433,22 +359,15 @@ void main() {
     test('a transition through a constant of the app is accepted', () async {
       // Arrange
       final files = {
-        'item_view.dart':
-            simpleView(
-              className: 'ItemView',
-              annotation: ', transition: appFade',
-            ).replaceFirst(
-              '@NavigatorView',
-              'const NavigatorTransition appFade = '
-                  'NavigatorTransition.fade;\n\n@NavigatorView',
-            ),
+        'item_view.dart': simpleView(className: 'ItemView', annotation: ', transition: appFade').replaceFirst(
+          '@NavigatorView',
+          'const NavigatorTransition appFade = '
+              'NavigatorTransition.fade;\n\n@NavigatorView',
+        ),
       };
 
       // Act
-      final outcome = await fixture.build(
-        scenario: 'transition_constant',
-        files: files,
-      );
+      final outcome = await fixture.build(scenario: 'transition_constant', files: files);
 
       // Assert
       expect(outcome.error, isNull);
@@ -476,10 +395,7 @@ abstract final class Grow {
       };
 
       // Act
-      final outcome = await fixture.build(
-        scenario: 'transition_static',
-        files: files,
-      );
+      final outcome = await fixture.build(scenario: 'transition_static', files: files);
 
       // Assert
       expect(outcome.compileErrors, isEmpty);
@@ -493,8 +409,7 @@ abstract final class Grow {
         'item_view.dart':
             simpleView(
               className: 'ItemView',
-              annotation:
-                  ', transition: NavigatorTransition.custom(builder: _grow)',
+              annotation: ', transition: NavigatorTransition.custom(builder: _grow)',
             ).replaceFirst('@NavigatorView', '''
 Widget _grow(BuildContext context, Animation<double> animation,
         Animation<double> secondary, Widget child) =>
@@ -504,10 +419,7 @@ Widget _grow(BuildContext context, Animation<double> animation,
       };
 
       // Act
-      final outcome = await fixture.build(
-        scenario: 'transition_private',
-        files: files,
-      );
+      final outcome = await fixture.build(scenario: 'transition_private', files: files);
 
       // Assert
       expect(outcome.error, contains('public'));
@@ -515,18 +427,10 @@ Widget _grow(BuildContext context, Animation<double> animation,
 
     test('gesturePop false reaches the route', () async {
       // Arrange
-      final files = {
-        'pay_view.dart': simpleView(
-          className: 'PayView',
-          annotation: ', gesturePop: false',
-        ),
-      };
+      final files = {'pay_view.dart': simpleView(className: 'PayView', annotation: ', gesturePop: false')};
 
       // Act
-      final outcome = await fixture.build(
-        scenario: 'gesture_pop',
-        files: files,
-      );
+      final outcome = await fixture.build(scenario: 'gesture_pop', files: files);
 
       // Assert
       expect(outcome.code, contains('gesturePop: false'));

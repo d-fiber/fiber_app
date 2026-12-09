@@ -48,15 +48,10 @@ final class RouteNavigation {
 
   /// Opens with [router], as [mode] says, animated with [transition]
   /// (the one of the screen when `null`).
-  const RouteNavigation({
-    required this.router,
-    this.mode = RouteMode.push,
-    this.transition,
-  });
+  const RouteNavigation({required this.router, this.mode = RouteMode.push, this.transition});
 
   /// This navigation in another [mode].
-  RouteNavigation withMode(RouteMode mode) =>
-      RouteNavigation(router: router, mode: mode, transition: transition);
+  RouteNavigation withMode(RouteMode mode) => RouteNavigation(router: router, mode: mode, transition: transition);
 
   /// This navigation with another [transition].
   RouteNavigation withTransition(NavigatorTransition transition) =>

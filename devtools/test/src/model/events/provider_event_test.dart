@@ -80,28 +80,19 @@ void main() {
         },
         timestamp: DateTime(2026),
       );
-      final mistyped = RebuildEvent.fromJson(
-        json: {'notifierId': 'x', 'timestamp': 'y'},
-        timestamp: DateTime(2026),
-      );
+      final mistyped = RebuildEvent.fromJson(json: {'notifierId': 'x', 'timestamp': 'y'}, timestamp: DateTime(2026));
 
       // Assert
       expect(e.notifierId, 7);
       expect(e.timeSource, RebuildTimeSource.build);
-      expect(
-        e.timestamp,
-        built,
-        reason: 'the build time, to the microsecond, wins over the VM time',
-      );
+      expect(e.timestamp, built, reason: 'the build time, to the microsecond, wins over the VM time');
       expect(mistyped.notifierId, isNull);
       expect(mistyped.timestamp, DateTime(2026));
     });
 
     test('is lenient: missing / mistyped fields, unknown reason', () {
       // Act
-      final e = RebuildEvent.fromJson(
-        json: {'reason': 'teleported', 'changes': 'x'},
-      );
+      final e = RebuildEvent.fromJson(json: {'reason': 'teleported', 'changes': 'x'});
 
       // Assert
       expect(e.label, '?');
@@ -115,22 +106,11 @@ void main() {
 
   test('fromExtensionEvent ignores other kinds and null data', () {
     // Act
-    final otherKind = ProviderEvent.fromExtensionEvent(
-      kind: 'Flutter.Frame',
-      data: const {},
-    );
-    final withoutData = ProviderEvent.fromExtensionEvent(
-      kind: ProviderEventKind.rebuild.wireName,
-      data: null,
-    );
+    final otherKind = ProviderEvent.fromExtensionEvent(kind: 'Flutter.Frame', data: const {});
+    final withoutData = ProviderEvent.fromExtensionEvent(kind: ProviderEventKind.rebuild.wireName, data: null);
     final useless = ProviderEvent.fromExtensionEvent(
       kind: ProviderEventKind.uselessNotify.wireName,
-      data: const {
-        'notifierId': 4,
-        'notifierType': 'VM',
-        'origin': 'VM.touch (vm.dart:1:1)',
-        'count': 2,
-      },
+      data: const {'notifierId': 4, 'notifierType': 'VM', 'origin': 'VM.touch (vm.dart:1:1)', 'count': 2},
       timestamp: DateTime.fromMillisecondsSinceEpoch(1000),
     );
 
@@ -142,11 +122,7 @@ void main() {
       isA<UselessNotifyEvent>()
           .having((e) => e.notifierLabel, 'notifierLabel', 'VM#4')
           .having((e) => e.count, 'count', 2)
-          .having(
-            (e) => e.timestamp,
-            'timestamp',
-            DateTime.fromMillisecondsSinceEpoch(1000),
-          ),
+          .having((e) => e.timestamp, 'timestamp', DateTime.fromMillisecondsSinceEpoch(1000)),
     );
   });
 }

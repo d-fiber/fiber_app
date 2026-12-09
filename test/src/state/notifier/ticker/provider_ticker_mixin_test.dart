@@ -36,8 +36,7 @@ final class _TabsState {
   late final AnimationController fade;
 }
 
-final class _TabsProvider extends ProviderNotifier<_TabsState>
-    with ProviderTickerMixin<_TabsState> {
+final class _TabsProvider extends ProviderNotifier<_TabsState> with ProviderTickerMixin<_TabsState> {
   final bool disposeControllers;
 
   _TabsProvider({this.disposeControllers = true}) : super(_TabsState()) {
@@ -46,10 +45,7 @@ final class _TabsProvider extends ProviderNotifier<_TabsState>
 
   @override
   void initState(BuildContext context) {
-    state.fade = AnimationController(
-      vsync: this,
-      duration: const Duration(seconds: 1),
-    );
+    state.fade = AnimationController(vsync: this, duration: const Duration(seconds: 1));
   }
 
   @override
@@ -62,22 +58,16 @@ final class _TabsProvider extends ProviderNotifier<_TabsState>
   }
 }
 
-Widget _screen({required _TabsProvider Function() create, bool on = true}) =>
-    Directionality(
-      textDirection: TextDirection.ltr,
-      child: TickerMode(
-        enabled: on,
-        child: Provider<_TabsProvider>(
-          create: (_) => create(),
-          builder: (context, provider, child) => const SizedBox(),
-        ),
-      ),
-    );
+Widget _screen({required _TabsProvider Function() create, bool on = true}) => Directionality(
+  textDirection: TextDirection.ltr,
+  child: TickerMode(
+    enabled: on,
+    child: Provider<_TabsProvider>(create: (_) => create(), builder: (context, provider, child) => const SizedBox()),
+  ),
+);
 
 void main() {
-  testWidgets('a controller created in initState runs with the frames', (
-    tester,
-  ) async {
+  testWidgets('a controller created in initState runs with the frames', (tester) async {
     // Arrange
     late _TabsProvider provider;
     await tester.pumpWidget(_screen(create: () => provider = _TabsProvider()));
@@ -91,9 +81,7 @@ void main() {
     expect(provider.state.fade.value, closeTo(0.5, 0.01));
   });
 
-  testWidgets('a controller created in the constructor switches tabs', (
-    tester,
-  ) async {
+  testWidgets('a controller created in the constructor switches tabs', (tester) async {
     // Arrange
     late _TabsProvider provider;
     await tester.pumpWidget(_screen(create: () => provider = _TabsProvider()));
@@ -107,14 +95,10 @@ void main() {
     expect(provider.state.tabs.animation!.value, 1);
   });
 
-  testWidgets('the tickers are muted while the screen is not shown', (
-    tester,
-  ) async {
+  testWidgets('the tickers are muted while the screen is not shown', (tester) async {
     // Arrange
     late _TabsProvider provider;
-    await tester.pumpWidget(
-      _screen(create: () => provider = _TabsProvider(), on: false),
-    );
+    await tester.pumpWidget(_screen(create: () => provider = _TabsProvider(), on: false));
 
     // Act
     provider.state.fade.forward().ignore();
@@ -130,9 +114,7 @@ void main() {
     expect(provider.state.fade.value, greaterThan(0));
   });
 
-  testWidgets('disposing of the controllers leaves no ticker behind', (
-    tester,
-  ) async {
+  testWidgets('disposing of the controllers leaves no ticker behind', (tester) async {
     // Arrange
     late _TabsProvider provider;
     await tester.pumpWidget(_screen(create: () => provider = _TabsProvider()));
@@ -150,11 +132,7 @@ void main() {
   testWidgets('a ticker still running at dispose is reported', (tester) async {
     // Arrange
     late _TabsProvider provider;
-    await tester.pumpWidget(
-      _screen(
-        create: () => provider = _TabsProvider(disposeControllers: false),
-      ),
-    );
+    await tester.pumpWidget(_screen(create: () => provider = _TabsProvider(disposeControllers: false)));
     provider.state.fade.repeat().ignore();
     await tester.pump();
 
@@ -162,52 +140,40 @@ void main() {
     await tester.pumpWidget(const SizedBox());
 
     // Assert
-    expect(
-      tester.takeException().toString(),
-      contains('_TabsProvider was disposed with 1 running ticker(s)'),
-    );
+    expect(tester.takeException().toString(), contains('_TabsProvider was disposed with 1 running ticker(s)'));
     provider.state.fade.dispose();
   });
 
-  testWidgets(
-    'a screen moved under a TickerMode that is off mutes its tickers',
-    (tester) async {
-      // Arrange
-      final key = GlobalKey();
-      late _TabsProvider provider;
-      Widget screen() => Provider<_TabsProvider>(
-        key: key,
-        create: (_) => provider = _TabsProvider(),
-        builder: (context, provider, child) => const SizedBox(),
-      );
-      Widget app({required bool isShown}) => Directionality(
-        textDirection: TextDirection.ltr,
-        child: Column(
-          children: [
-            TickerMode(
-              enabled: true,
-              child: isShown ? screen() : const SizedBox(),
-            ),
-            TickerMode(
-              enabled: false,
-              child: isShown ? const SizedBox() : screen(),
-            ),
-          ],
-        ),
-      );
-      await tester.pumpWidget(app(isShown: true));
-      provider.state.fade.repeat().ignore();
-      await tester.pump();
+  testWidgets('a screen moved under a TickerMode that is off mutes its tickers', (tester) async {
+    // Arrange
+    final key = GlobalKey();
+    late _TabsProvider provider;
+    Widget screen() => Provider<_TabsProvider>(
+      key: key,
+      create: (_) => provider = _TabsProvider(),
+      builder: (context, provider, child) => const SizedBox(),
+    );
+    Widget app({required bool isShown}) => Directionality(
+      textDirection: TextDirection.ltr,
+      child: Column(
+        children: [
+          TickerMode(enabled: true, child: isShown ? screen() : const SizedBox()),
+          TickerMode(enabled: false, child: isShown ? const SizedBox() : screen()),
+        ],
+      ),
+    );
+    await tester.pumpWidget(app(isShown: true));
+    provider.state.fade.repeat().ignore();
+    await tester.pump();
 
-      // Act
-      await tester.pumpWidget(app(isShown: false));
-      final valueWhenMoved = provider.state.fade.value;
-      await tester.pump(const Duration(milliseconds: 300));
+    // Act
+    await tester.pumpWidget(app(isShown: false));
+    final valueWhenMoved = provider.state.fade.value;
+    await tester.pump(const Duration(milliseconds: 300));
 
-      // Assert
-      expect(provider.state.fade.value, valueWhenMoved);
-      expect(provider.disposed, isFalse, reason: 'moved, not recreated');
-      provider.state.fade.stop();
-    },
-  );
+    // Assert
+    expect(provider.state.fade.value, valueWhenMoved);
+    expect(provider.disposed, isFalse, reason: 'moved, not recreated');
+    provider.state.fade.stop();
+  });
 }

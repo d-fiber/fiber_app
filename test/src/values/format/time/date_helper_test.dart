@@ -92,11 +92,7 @@ void main() {
     final helper = _helper('fr');
 
     // Act
-    final text = helper.format(
-      moment: _date,
-      date: .abbrMonthWeekdayDay,
-      time: .hourMinute,
-    );
+    final text = helper.format(moment: _date, date: .abbrMonthWeekdayDay, time: .hourMinute);
 
     // Assert
     expect(text, 'ven. 27 nov. 14:05');

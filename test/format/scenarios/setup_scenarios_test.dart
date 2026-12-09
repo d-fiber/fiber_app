@@ -82,8 +82,7 @@ void main() {
     // Act
     final number = NumberHelper(language).decimal(value: 1.5);
     final price = CurrencyHelper(language: language).price(amount: 1);
-    final duration = DurationHelper(language)
-        .long(duration: const Duration(hours: 1));
+    final duration = DurationHelper(language).long(duration: const Duration(hours: 1));
     final relative = RelativeTimeHelper(language).format(value: -1, unit: .day);
 
     // Assert

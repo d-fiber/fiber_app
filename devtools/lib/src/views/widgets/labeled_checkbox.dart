@@ -45,22 +45,14 @@ final class LabeledCheckbox extends StatelessWidget {
 
   /// A checkbox reading [value], labelled [label], reporting changes to
   /// [onChanged].
-  const LabeledCheckbox({
-    super.key,
-    required this.label,
-    required this.value,
-    required this.onChanged,
-  });
+  const LabeledCheckbox({super.key, required this.label, required this.value, required this.onChanged});
 
   @override
   Widget build(BuildContext context) {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Checkbox(
-          value: value,
-          onChanged: (checked) => onChanged(checked ?? false),
-        ),
+        Checkbox(value: value, onChanged: (checked) => onChanged(checked ?? false)),
         Text(label),
       ],
     );

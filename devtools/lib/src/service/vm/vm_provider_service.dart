@@ -58,9 +58,7 @@ final class VmProviderService implements ProviderService {
   StreamSubscription<Event>? _subscription;
 
   /// A service that talks to the app connected to [manager].
-  VmProviderService(ServiceManager manager)
-    : _manager = manager,
-      _evaluator = ExplainRebuildsEvaluator(manager) {
+  VmProviderService(ServiceManager manager) : _manager = manager, _evaluator = ExplainRebuildsEvaluator(manager) {
     _manager.connectedState.addListener(_onConnectionChanged);
     _onConnectionChanged();
   }
@@ -72,18 +70,14 @@ final class VmProviderService implements ProviderService {
   Stream<ProviderEvent> get events => _events.stream;
 
   @override
-  Future<StatsSnapshot> fetchStats() async =>
-      StatsSnapshot.fromJson(await _call(extension: ProviderExtension.stats));
+  Future<StatsSnapshot> fetchStats() async => StatsSnapshot.fromJson(await _call(extension: ProviderExtension.stats));
 
   @override
   Future<void> resetStats() => _call(extension: ProviderExtension.reset);
 
   @override
   Future<bool> setTracking(bool isEnabled) async {
-    final result = await _call(
-      extension: ProviderExtension.setEnabled,
-      arguments: {'enabled': '$isEnabled'},
-    );
+    final result = await _call(extension: ProviderExtension.setEnabled, arguments: {'enabled': '$isEnabled'});
     return result['enabled'] == true;
   }
 
@@ -93,19 +87,13 @@ final class VmProviderService implements ProviderService {
 
   @override
   Future<OverlayStatus> setOverlay(bool isShown) async =>
-      OverlayStatus.fromJson(
-        await _call(
-          extension: ProviderExtension.overlay,
-          arguments: {'enabled': '$isShown'},
-        ),
-      );
+      OverlayStatus.fromJson(await _call(extension: ProviderExtension.overlay, arguments: {'enabled': '$isShown'}));
 
   @override
   Future<bool?> fetchExplainRebuilds() => _explainRebuilds(null);
 
   @override
-  Future<bool?> setExplainRebuilds(bool isEnabled) =>
-      _explainRebuilds(isEnabled);
+  Future<bool?> setExplainRebuilds(bool isEnabled) => _explainRebuilds(isEnabled);
 
   @override
   void dispose() {
@@ -128,9 +116,7 @@ final class VmProviderService implements ProviderService {
       return await _callExplainRebuildsExtension(newValue);
     } on RPCError catch (error) {
       final isOlderRuntime = error.code == RPCErrorKind.kMethodNotFound.code;
-      return isOlderRuntime
-          ? _evaluator.evaluate(service: service, newValue: newValue)
-          : null;
+      return isOlderRuntime ? _evaluator.evaluate(service: service, newValue: newValue) : null;
     } on Object {
       return null;
     }
@@ -138,8 +124,7 @@ final class VmProviderService implements ProviderService {
 
   void _onConnectionChanged() {
     final service = _manager.service;
-    final isConnected =
-        _manager.connectedState.value.connected && service != null;
+    final isConnected = _manager.connectedState.value.connected && service != null;
     _forgetPreviousApp();
     if (isConnected) {
       _listenToExtensionEvents(service);
@@ -160,9 +145,7 @@ final class VmProviderService implements ProviderService {
         kind: event.extensionKind,
         data: event.extensionData?.data.cast<String, Object?>(),
         timestamp: switch (event.timestamp) {
-          final milliseconds? => DateTime.fromMillisecondsSinceEpoch(
-            milliseconds,
-          ),
+          final milliseconds? => DateTime.fromMillisecondsSinceEpoch(milliseconds),
           null => null,
         },
       );
@@ -174,19 +157,13 @@ final class VmProviderService implements ProviderService {
 
   /// The answer of [extension] called with [arguments], or a
   /// [ProviderUnavailable] thrown when the app cannot answer.
-  Future<Map<String, Object?>> _call({
-    required ProviderExtension extension,
-    Map<String, String>? arguments,
-  }) async {
+  Future<Map<String, Object?>> _call({required ProviderExtension extension, Map<String, String>? arguments}) async {
     if (!_connected.value) {
       throw const ProviderUnavailable('No app connected.');
     }
     final method = extension.method;
     try {
-      final response = await _manager.callServiceExtensionOnMainIsolate(
-        method,
-        args: arguments,
-      );
+      final response = await _manager.callServiceExtensionOnMainIsolate(method, args: arguments);
       return decodeExtensionResult(response.json);
     } on RPCError catch (error) {
       if (error.code == RPCErrorKind.kMethodNotFound.code) {

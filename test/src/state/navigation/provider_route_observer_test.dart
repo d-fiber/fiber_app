@@ -68,26 +68,19 @@ final class _ThrowingHidden extends ProviderNotifier<_ScreenState> {
   void hidden() => throw StateError('hidden failed');
 }
 
-Widget _page({required List<String> events, required String name}) =>
-    Provider<_Screen>(
-      create: (_) => _Screen(events: events, name: name),
-      builder: (context, provider, child) => Text(name),
-    );
+Widget _page({required List<String> events, required String name}) => Provider<_Screen>(
+  create: (_) => _Screen(events: events, name: name),
+  builder: (context, provider, child) => Text(name),
+);
 
-Widget _app({required List<String> events, bool hasObserver = true}) =>
-    MaterialApp(
-      navigatorObservers: [if (hasObserver) ProviderRouteObserver()],
-      home: _page(events: events, name: 'home'),
-    );
+Widget _app({required List<String> events, bool hasObserver = true}) => MaterialApp(
+  navigatorObservers: [if (hasObserver) ProviderRouteObserver()],
+  home: _page(events: events, name: 'home'),
+);
 
-NavigatorState _navigator(WidgetTester tester) =>
-    tester.state<NavigatorState>(find.byType(Navigator));
+NavigatorState _navigator(WidgetTester tester) => tester.state<NavigatorState>(find.byType(Navigator));
 
-Future<void> _push({
-  required WidgetTester tester,
-  required List<String> events,
-  required String name,
-}) async {
+Future<void> _push({required WidgetTester tester, required List<String> events, required String name}) async {
   unawaited(
     _navigator(tester).push(
       MaterialPageRoute<void>(
@@ -104,9 +97,7 @@ Future<void> _pop(WidgetTester tester) async {
 }
 
 void main() {
-  testWidgets('the first display calls neither visible nor hidden', (
-    tester,
-  ) async {
+  testWidgets('the first display calls neither visible nor hidden', (tester) async {
     // Arrange
     final events = <String>[];
 
@@ -129,23 +120,20 @@ void main() {
     expect(events, ['home hidden']);
   });
 
-  testWidgets(
-    'popping hides the leaving screen first, then shows the one below, '
-    'then disposes the leaving one',
-    (tester) async {
-      // Arrange
-      final events = <String>[];
-      await tester.pumpWidget(_app(events: events));
-      await _push(tester: tester, events: events, name: 'detail');
-      events.clear();
+  testWidgets('popping hides the leaving screen first, then shows the one below, '
+      'then disposes the leaving one', (tester) async {
+    // Arrange
+    final events = <String>[];
+    await tester.pumpWidget(_app(events: events));
+    await _push(tester: tester, events: events, name: 'detail');
+    events.clear();
 
-      // Act
-      await _pop(tester);
+    // Act
+    await _pop(tester);
 
-      // Assert
-      expect(events, ['detail hidden', 'home visible', 'detail dispose']);
-    },
-  );
+    // Assert
+    expect(events, ['detail hidden', 'home visible', 'detail dispose']);
+  });
 
   testWidgets('each return to the screen calls visible again', (tester) async {
     // Arrange
@@ -159,12 +147,7 @@ void main() {
     await _pop(tester);
 
     // Assert
-    expect(events.where((e) => e.startsWith('home')), [
-      'home hidden',
-      'home visible',
-      'home hidden',
-      'home visible',
-    ]);
+    expect(events.where((e) => e.startsWith('home')), ['home hidden', 'home visible', 'home hidden', 'home visible']);
     final home = tester.element(find.text('home'));
     expect(home.read<_Screen>().state.visibleCount, 2);
   });
@@ -176,9 +159,7 @@ void main() {
     final context = tester.element(find.text('home'));
 
     // Act
-    unawaited(
-      showDialog<void>(context: context, builder: (_) => const Text('dialog')),
-    );
+    unawaited(showDialog<void>(context: context, builder: (_) => const Text('dialog')));
     await tester.pumpAndSettle();
     await _pop(tester);
 
@@ -186,9 +167,7 @@ void main() {
     expect(events, isEmpty);
   });
 
-  testWidgets('without ProviderRouteObserver, nothing is called', (
-    tester,
-  ) async {
+  testWidgets('without ProviderRouteObserver, nothing is called', (tester) async {
     // Arrange
     final events = <String>[];
     await tester.pumpWidget(_app(events: events, hasObserver: false));
@@ -201,9 +180,7 @@ void main() {
     expect(events, ['detail dispose']);
   });
 
-  testWidgets('a Provider above the navigator is not tied to a route', (
-    tester,
-  ) async {
+  testWidgets('a Provider above the navigator is not tied to a route', (tester) async {
     // Arrange
     final events = <String>[];
     await tester.pumpWidget(
@@ -223,9 +200,7 @@ void main() {
     expect(events, ['home hidden']);
   });
 
-  testWidgets('an exception in hidden is reported, the others still run', (
-    tester,
-  ) async {
+  testWidgets('an exception in hidden is reported, the others still run', (tester) async {
     // Arrange
     final events = <String>[];
     await tester.pumpWidget(
@@ -233,8 +208,7 @@ void main() {
         navigatorObservers: [ProviderRouteObserver()],
         home: Provider<_ThrowingHidden>(
           create: (_) => _ThrowingHidden(),
-          builder: (context, provider, child) =>
-              _page(events: events, name: 'home'),
+          builder: (context, provider, child) => _page(events: events, name: 'home'),
         ),
       ),
     );
@@ -243,10 +217,7 @@ void main() {
     await _push(tester: tester, events: events, name: 'detail');
 
     // Assert
-    expect(
-      tester.takeException(),
-      isA<StateError>().having((e) => e.message, 'message', 'hidden failed'),
-    );
+    expect(tester.takeException(), isA<StateError>().having((e) => e.message, 'message', 'hidden failed'));
     expect(events, ['home hidden']);
   });
 }

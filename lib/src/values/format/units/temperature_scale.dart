@@ -48,6 +48,5 @@ enum TemperatureScale {
   /// [celsius] for every other region and for `null`.
   ///
   /// `UnitHelper` writes in it when a call gives no scale.
-  static TemperatureScale ofRegion(String? region) =>
-      fahrenheitRegions.contains(region) ? fahrenheit : celsius;
+  static TemperatureScale ofRegion(String? region) => fahrenheitRegions.contains(region) ? fahrenheit : celsius;
 }

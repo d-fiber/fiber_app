@@ -82,12 +82,7 @@ void main() {
     final lines = helper().map(normalize);
 
     // Assert
-    expect(lines, [
-      '12,50 €',
-      '0,30 €',
-      '1 234,50 USD',
-      '3,34 € + 3,33 € + 3,33 €',
-    ]);
+    expect(lines, ['12,50 €', '0,30 €', '1 234,50 USD', '3,34 € + 3,33 € + 3,33 €']);
   });
 
   test('durations', () {

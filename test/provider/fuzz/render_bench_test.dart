@@ -89,26 +89,20 @@ final class _BarPainter extends CustomPainter {
   _BarPainter(this.value);
 
   @override
-  void paint(Canvas canvas, Size size) =>
-      _bar(value: value, canvas: canvas, size: size);
+  void paint(Canvas canvas, Size size) => _bar(value: value, canvas: canvas, size: size);
 
   @override
   bool shouldRepaint(_BarPainter oldDelegate) => oldDelegate.value != value;
 }
 
-Widget _screen({required Model m, required Widget Function(int i) item}) =>
-    MaterialApp(
-      home: Provider<Model>.value(
-        value: m,
-        builder: (context, provider, child) => Scaffold(
-          body: SingleChildScrollView(
-            child: Wrap(
-              children: [for (var i = 0; i < _instances; i++) item(i)],
-            ),
-          ),
-        ),
-      ),
-    );
+Widget _screen({required Model m, required Widget Function(int i) item}) => MaterialApp(
+  home: Provider<Model>.value(
+    value: m,
+    builder: (context, provider, child) => Scaffold(
+      body: SingleChildScrollView(child: Wrap(children: [for (var i = 0; i < _instances; i++) item(i)])),
+    ),
+  ),
+);
 
 final class _Phases {
   double notify = 0;
@@ -174,9 +168,7 @@ final _rows = <String>[];
 
 void _report({required String label, required _Phases p, _Phases? base}) {
   String f(double v) => (v / p.n).toStringAsFixed(0).padLeft(6);
-  final ratio = base == null
-      ? ''
-      : '  x${(base.total / p.total).toStringAsFixed(1)}';
+  final ratio = base == null ? '' : '  x${(base.total / p.total).toStringAsFixed(1)}';
   final row =
       '${label.padRight(42)} notify${f(p.notify)} build${f(p.build)} '
       'layout${f(p.layout)} paint${f(p.paint)} | total '
@@ -193,107 +185,79 @@ void main() {
     }
   });
 
-  testWidgets(
-    'opacity: ProviderBuilder > Opacity vs ProviderOpacity',
-    skip: !_enabled,
-    (tester) async {
-      // Act
-      var m = Model();
-      final rebuild = await _run(
-        tester: tester,
+  testWidgets('opacity: ProviderBuilder > Opacity vs ProviderOpacity', skip: !_enabled, (tester) async {
+    // Act
+    var m = Model();
+    final rebuild = await _run(
+      tester: tester,
+      m: m,
+      app: _screen(
         m: m,
-        app: _screen(
-          m: m,
-          item: (i) => ProviderBuilder<Model>(
-            select: (m) => m.opacity,
-            builder: (m) => Opacity(opacity: m.opacity, child: const Heavy()),
-          ),
+        item: (i) => ProviderBuilder<Model>(
+          select: (m) => m.opacity,
+          builder: (m) => Opacity(opacity: m.opacity, child: const Heavy()),
         ),
-      );
-      _report(label: 'O ProviderBuilder > Opacity(Heavy)', p: rebuild);
-      m = Model();
-      final direct = await _run(
-        tester: tester,
+      ),
+    );
+    _report(label: 'O ProviderBuilder > Opacity(Heavy)', p: rebuild);
+    m = Model();
+    final direct = await _run(
+      tester: tester,
+      m: m,
+      app: _screen(
         m: m,
-        app: _screen(
-          m: m,
-          item: (i) => ProviderOpacity<Model>(
-            opacity: (m) => m.opacity,
-            child: const Heavy(),
-          ),
-        ),
-      );
-      _report(label: 'O ProviderOpacity(Heavy)', p: direct, base: rebuild);
-    },
-  );
+        item: (i) => ProviderOpacity<Model>(opacity: (m) => m.opacity, child: const Heavy()),
+      ),
+    );
+    _report(label: 'O ProviderOpacity(Heavy)', p: direct, base: rebuild);
+  });
 
-  testWidgets(
-    'progress bar: ProviderBuilder > CustomPaint vs ProviderPaint',
-    skip: !_enabled,
-    (tester) async {
-      // Act
-      var m = Model();
-      final rebuild = await _run(
-        tester: tester,
+  testWidgets('progress bar: ProviderBuilder > CustomPaint vs ProviderPaint', skip: !_enabled, (tester) async {
+    // Act
+    var m = Model();
+    final rebuild = await _run(
+      tester: tester,
+      m: m,
+      app: _screen(
         m: m,
-        app: _screen(
-          m: m,
-          item: (i) => ProviderBuilder<Model>(
-            select: (m) => m.progress,
-            builder: (m) => SizedBox(
-              width: 40,
-              height: 4,
-              child: CustomPaint(painter: _BarPainter(m.progress)),
-            ),
-          ),
+        item: (i) => ProviderBuilder<Model>(
+          select: (m) => m.progress,
+          builder: (m) => SizedBox(width: 40, height: 4, child: CustomPaint(painter: _BarPainter(m.progress))),
         ),
-      );
-      _report(label: 'P ProviderBuilder > CustomPaint', p: rebuild);
-      m = Model();
-      final material = await _run(
-        tester: tester,
+      ),
+    );
+    _report(label: 'P ProviderBuilder > CustomPaint', p: rebuild);
+    m = Model();
+    final material = await _run(
+      tester: tester,
+      m: m,
+      app: _screen(
         m: m,
-        app: _screen(
-          m: m,
-          item: (i) => ProviderBuilder<Model>(
-            select: (m) => m.progress,
-            builder: (m) => SizedBox(
-              width: 40,
-              child: LinearProgressIndicator(value: m.progress),
-            ),
-          ),
+        item: (i) => ProviderBuilder<Model>(
+          select: (m) => m.progress,
+          builder: (m) => SizedBox(width: 40, child: LinearProgressIndicator(value: m.progress)),
         ),
-      );
-      _report(
-        label: 'P ProviderBuilder > LinearProgressIndicator',
-        p: material,
-      );
-      m = Model();
-      final direct = await _run(
-        tester: tester,
+      ),
+    );
+    _report(label: 'P ProviderBuilder > LinearProgressIndicator', p: material);
+    m = Model();
+    final direct = await _run(
+      tester: tester,
+      m: m,
+      app: _screen(
         m: m,
-        app: _screen(
-          m: m,
-          item: (i) => ProviderPaint<Model>(
-            select: (m) => m.progress,
-            size: const Size(40, 4),
-            painter: (provider, canvas, size) =>
-                _bar(value: provider.progress, canvas: canvas, size: size),
-          ),
+        item: (i) => ProviderPaint<Model>(
+          select: (m) => m.progress,
+          size: const Size(40, 4),
+          painter: (provider, canvas, size) => _bar(value: provider.progress, canvas: canvas, size: size),
         ),
-      );
-      _report(label: 'P ProviderPaint', p: direct, base: rebuild);
-      _report(
-        label: 'P ProviderPaint (vs LinearProgressIndicator)',
-        p: direct,
-        base: material,
-      );
-    },
-  );
+      ),
+    );
+    _report(label: 'P ProviderPaint', p: direct, base: rebuild);
+    _report(label: 'P ProviderPaint (vs LinearProgressIndicator)', p: direct, base: material);
+  });
 
-  testWidgets('subtree: rebuilt vs ProviderBuilder.child', skip: !_enabled, (
-    tester,
-  ) async {
+  testWidgets('subtree: rebuilt vs ProviderBuilder.child', skip: !_enabled, (tester) async {
     // Act
     var m = Model();
     final rebuilt = await _run(
@@ -307,9 +271,7 @@ void main() {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text('${m.counter}'),
-              Column(
-                children: [for (var j = 0; j < 5; j++) Heavy(key: ValueKey(j))],
-              ),
+              Column(children: [for (var j = 0; j < 5; j++) Heavy(key: ValueKey(j))]),
             ],
           ),
         ),
@@ -324,13 +286,9 @@ void main() {
         m: m,
         item: (i) => ProviderBuilder<Model>.child(
           select: (m) => m.counter,
-          child: Column(
-            children: [for (var j = 0; j < 5; j++) Heavy(key: ValueKey(j))],
-          ),
-          builder: (provider, child) => Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [Text('${provider.counter}'), child],
-          ),
+          child: Column(children: [for (var j = 0; j < 5; j++) Heavy(key: ValueKey(j))]),
+          builder: (provider, child) =>
+              Row(mainAxisSize: MainAxisSize.min, children: [Text('${provider.counter}'), child]),
         ),
       ),
     );

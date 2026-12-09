@@ -40,10 +40,7 @@ void main() {
     'profile;edit;Edit\n',
   );
 
-  List<String> unused(String source) => [
-    for (final key in (StringUsages()..addSource(source)).unusedIn(table))
-      '$key',
-  ];
+  List<String> unused(String source) => [for (final key in (StringUsages()..addSource(source)).unusedIn(table)) '$key'];
 
   test('counts a getter and a whole group, not a comment', () {
     // Arrange
@@ -105,12 +102,7 @@ final c = s.common.cancel;
     final result = unused(source);
 
     // Assert
-    expect(result, [
-      'common.next',
-      'common.cancel',
-      'auth.signIn',
-      'auth.signUp',
-    ]);
+    expect(result, ['common.next', 'common.cancel', 'auth.signIn', 'auth.signUp']);
   });
 
   test('adds up the usages of several sources', () {

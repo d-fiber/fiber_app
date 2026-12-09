@@ -44,8 +44,7 @@ Future<AppRouter> _pumpApp(WidgetTester tester) async {
   return appRouter;
 }
 
-BuildContext _context(WidgetTester tester) =>
-    tester.element(find.byType(Scaffold).last);
+BuildContext _context(WidgetTester tester) => tester.element(find.byType(Scaffold).last);
 
 void main() {
   testWidgets('the app starts on the initial view', (tester) async {
@@ -77,9 +76,7 @@ void main() {
     expect(find.text('Count 3'), findsOneWidget);
   });
 
-  testWidgets('an enum parameter goes in the query by its name', (
-    tester,
-  ) async {
+  testWidgets('an enum parameter goes in the query by its name', (tester) async {
     final appRouter = await _pumpApp(tester);
 
     unawaited(_context(tester).navigator.color(Shade.amber));
@@ -90,9 +87,7 @@ void main() {
     expect(find.text('amber'), findsOneWidget);
   });
 
-  testWidgets('a deep link reads its parameters back from the URL', (
-    tester,
-  ) async {
+  testWidgets('a deep link reads its parameters back from the URL', (tester) async {
     await _pumpApp(tester);
 
     await tester.binding.handlePushRoute('/greeting/Bob');

@@ -33,14 +33,8 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   test('ProviderEventKind.parse', () {
     // Assert
-    expect(
-      ProviderEventKind.parse('provider:rebuild'),
-      ProviderEventKind.rebuild,
-    );
-    expect(
-      ProviderEventKind.parse('provider:useless_notify'),
-      ProviderEventKind.uselessNotify,
-    );
+    expect(ProviderEventKind.parse('provider:rebuild'), ProviderEventKind.rebuild);
+    expect(ProviderEventKind.parse('provider:useless_notify'), ProviderEventKind.uselessNotify);
     expect(ProviderEventKind.parse('Flutter.Frame'), isNull);
     expect(ProviderEventKind.parse(null), isNull);
   });

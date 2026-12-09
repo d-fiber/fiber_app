@@ -32,8 +32,7 @@ import 'package:meta/meta.dart';
 
 /// [duration] in seconds, its microseconds included.
 @internal
-double secondsOf(Duration duration) =>
-    duration.inMicroseconds / Duration.microsecondsPerSecond;
+double secondsOf(Duration duration) => duration.inMicroseconds / Duration.microsecondsPerSecond;
 
 /// The seconds a derived operation divides by: those of [duration], or a
 /// [MeasureDivisionByZeroError] for [measure] when [duration] is zero.

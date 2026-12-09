@@ -56,14 +56,9 @@ final class CommandConsole {
 
   /// Creates a console writing what a command does to [out], its errors
   /// to [err], and asking through [confirm].
-  const CommandConsole({
-    required this.out,
-    required this.err,
-    required this.confirm,
-  });
+  const CommandConsole({required this.out, required this.err, required this.confirm});
 
   /// The console of the terminal: stdout, stderr, and a question asked on
   /// stdin, answered no when there is no terminal.
-  CommandConsole.terminal()
-    : this(out: stdout, err: stderr, confirm: confirmOnTerminal);
+  CommandConsole.terminal() : this(out: stdout, err: stderr, confirm: confirmOnTerminal);
 }

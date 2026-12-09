@@ -44,10 +44,8 @@ import 'package:fiber_app/src/media/assets/file/gen_asset_csv_delimiter.dart';
 /// csvRowsOf(text: 'name,price\n"tea, green",3\n', delimiter: .comma);
 /// // [[name, price], [tea, green, 3]]
 /// ```
-List<List<String>> csvRowsOf({
-  required String text,
-  required GenAssetCsvDelimiter delimiter,
-}) => (_CsvReader(text: text, delimiter: delimiter.character)..read()).rows;
+List<List<String>> csvRowsOf({required String text, required GenAssetCsvDelimiter delimiter}) =>
+    (_CsvReader(text: text, delimiter: delimiter.character)..read()).rows;
 
 /// A reader that walks a CSV text once, character by character.
 final class _CsvReader {

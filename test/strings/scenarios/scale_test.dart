@@ -44,9 +44,7 @@ const int _rowCount = 10000;
 String _bigCsv() {
   final buffer = StringBuffer('group;id;en;fr;de\n');
   for (var index = 0; index < _rowCount; index++) {
-    buffer.writeln(
-      'group${index ~/ 100};id$index;Text $index;Texte $index;Text $index',
-    );
+    buffer.writeln('group${index ~/ 100};id$index;Text $index;Texte $index;Text $index');
   }
   return buffer.toString();
 }
@@ -81,34 +79,19 @@ void main() {
 
   test('10,000 rows go through unused and clean', () async {
     // Arrange
-    final app = packageWith({
-      'strings.csv': _bigCsv(),
-      'lib/main.dart': _bigApp(),
-    });
+    final app = packageWith({'strings.csv': _bigCsv(), 'lib/main.dart': _bigApp()});
     final watch = Stopwatch()..start();
 
     // Act
-    final unused = await runScript(
-      script: 'strings_unused',
-      arguments: ['strings.csv'],
-      package: app,
-    );
+    final unused = await runScript(script: 'strings_unused', arguments: ['strings.csv'], package: app);
     final unusedTime = watch.elapsedMilliseconds;
-    final clean = await runScript(
-      script: 'strings_clean',
-      arguments: ['strings.csv', '--yes'],
-      package: app,
-    );
+    final clean = await runScript(script: 'strings_clean', arguments: ['strings.csv', '--yes'], package: app);
     final cleanTime = watch.elapsedMilliseconds - unusedTime;
     stdout.writeln('10,000 rows: unused $unusedTime ms, clean $cleanTime ms');
 
     // Assert
     expect(unused.stdout, contains('5000 unused strings'));
     expect(clean.stdout, contains('Removed 5000 rows'));
-    expect(
-      StringTable.parse(File(p.join(app, 'strings.csv')).readAsStringSync())
-          .stringCount,
-      5000,
-    );
+    expect(StringTable.parse(File(p.join(app, 'strings.csv')).readAsStringSync()).stringCount, 5000);
   });
 }

@@ -44,13 +44,10 @@ import 'package:flutter/widgets.dart';
 /// ```
 final class NavigateBackAction extends ContextAction<NavigateBackIntent> {
   @override
-  bool isEnabled(NavigateBackIntent intent, [BuildContext? context]) =>
-      _navigatorOf(context)?.canPop() ?? false;
+  bool isEnabled(NavigateBackIntent intent, [BuildContext? context]) => _navigatorOf(context)?.canPop() ?? false;
 
   @override
-  Future<bool>? invoke(NavigateBackIntent intent, [BuildContext? context]) =>
-      _navigatorOf(context)?.maybePop();
+  Future<bool>? invoke(NavigateBackIntent intent, [BuildContext? context]) => _navigatorOf(context)?.maybePop();
 
-  NavigatorState? _navigatorOf(BuildContext? context) =>
-      context == null ? null : Navigator.maybeOf(context);
+  NavigatorState? _navigatorOf(BuildContext? context) => context == null ? null : Navigator.maybeOf(context);
 }

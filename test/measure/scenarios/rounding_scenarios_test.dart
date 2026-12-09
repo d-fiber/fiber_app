@@ -57,10 +57,7 @@ void main() {
 
       // Act
       final rounded = [
-        for (final mass in masses)
-          mass
-              .roundTo(step: Mass.kilograms(1), rounding: expectation.mode)
-              .value,
+        for (final mass in masses) mass.roundTo(step: Mass.kilograms(1), rounding: expectation.mode).value,
       ];
 
       // Assert
@@ -73,10 +70,7 @@ void main() {
 
       // Act
       final rounded = [
-        for (final mass in masses)
-          mass
-              .roundTo(step: Mass.kilograms(0.5), rounding: expectation.mode)
-              .value,
+        for (final mass in masses) mass.roundTo(step: Mass.kilograms(0.5), rounding: expectation.mode).value,
       ];
 
       // Assert
@@ -85,16 +79,11 @@ void main() {
 
     test('${expectation.mode.name} keeps zero and an exact step', () {
       // Arrange
-      final measures = [
-        Length.meters(0),
-        Length.meters(-0.0),
-        Length.meters(300),
-      ];
+      final measures = [Length.meters(0), Length.meters(-0.0), Length.meters(300)];
 
       // Act
       final rounded = [
-        for (final measure in measures)
-          measure.roundTo(step: Length.meters(100), rounding: expectation.mode),
+        for (final measure in measures) measure.roundTo(step: Length.meters(100), rounding: expectation.mode),
       ];
 
       // Assert
@@ -108,9 +97,7 @@ void main() {
       // Act
       final rounded = [
         for (final k in thousandths)
-          Length.meters(k / 1000)
-              .roundTo(step: Length.meters(0.25), rounding: expectation.mode)
-              .value,
+          Length.meters(k / 1000).roundTo(step: Length.meters(0.25), rounding: expectation.mode).value,
       ];
 
       // Assert
@@ -187,10 +174,7 @@ void main() {
     final length = Length.meters(3);
 
     // Act
-    final calls = [
-      () => length.roundTo(step: Length.zero),
-      () => length.roundTo(step: Length.meters(-1)),
-    ];
+    final calls = [() => length.roundTo(step: Length.zero), () => length.roundTo(step: Length.meters(-1))];
 
     // Assert
     for (final call in calls) {

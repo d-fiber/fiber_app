@@ -50,10 +50,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Bonjour'), findsOne);
-    expect(
-      find.text('Choisissez une langue ; les textes changent tout de suite.'),
-      findsOne,
-    );
+    expect(find.text('Choisissez une langue ; les textes changent tout de suite.'), findsOne);
   });
 
   testWidgets('the phone language follows the phone again', (tester) async {
@@ -68,9 +65,7 @@ void main() {
     expect(find.text('Hello'), findsOne);
   });
 
-  testWidgets('languageOf gives a text in one language, whatever S.current', (
-    tester,
-  ) async {
+  testWidgets('languageOf gives a text in one language, whatever S.current', (tester) async {
     await tester.pumpWidget(const ExampleApp());
 
     final title = S.languageOf(Language.fr).home.title;
@@ -80,9 +75,7 @@ void main() {
     expect(find.text('Hello'), findsOne);
   });
 
-  testWidgets('the same id in two groups keeps two different texts', (
-    tester,
-  ) async {
+  testWidgets('the same id in two groups keeps two different texts', (tester) async {
     await tester.pumpWidget(const ExampleApp());
 
     final texts = [S.home.next, S.common.next];

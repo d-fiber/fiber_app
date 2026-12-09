@@ -49,9 +49,5 @@ abstract interface class StepPlayer<T extends ChangeNotifier> {
   /// Runs [action] on [notifier] as [step], then checks the notifier.
   ///
   /// Throws the `ModelRunFailure` of an action or a check that fails.
-  Future<void> playAction({
-    required T notifier,
-    required NotifierAction<T> action,
-    required ModelStep<T> step,
-  });
+  Future<void> playAction({required T notifier, required NotifierAction<T> action, required ModelStep<T> step});
 }

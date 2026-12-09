@@ -49,21 +49,13 @@ final class FiberPlatformScope extends InheritedWidget {
   final FiberPlatform platform;
 
   /// Makes [child] and the widgets below it behave like [platform].
-  const FiberPlatformScope({
-    super.key,
-    required this.platform,
-    required super.child,
-  });
+  const FiberPlatformScope({super.key, required this.platform, required super.child});
 
   /// The system of the nearest scope above [context], or
   /// [FiberPlatform.current] when there is none.
   static FiberPlatform of(BuildContext context) =>
-      context
-          .dependOnInheritedWidgetOfExactType<FiberPlatformScope>()
-          ?.platform ??
-      FiberPlatform.current;
+      context.dependOnInheritedWidgetOfExactType<FiberPlatformScope>()?.platform ?? FiberPlatform.current;
 
   @override
-  bool updateShouldNotify(FiberPlatformScope oldWidget) =>
-      platform != oldWidget.platform;
+  bool updateShouldNotify(FiberPlatformScope oldWidget) => platform != oldWidget.platform;
 }

@@ -77,8 +77,7 @@ final class ProviderOpacity<T extends ChangeNotifier> extends StatefulWidget {
   State<ProviderOpacity<T>> createState() => _ProviderOpacityState<T>();
 }
 
-final class _ProviderOpacityState<T extends ChangeNotifier>
-    extends RenderBindingState<T, ProviderOpacity<T>> {
+final class _ProviderOpacityState<T extends ChangeNotifier> extends RenderBindingState<T, ProviderOpacity<T>> {
   final _OpacityValue _opacity = _OpacityValue();
 
   @override
@@ -114,10 +113,7 @@ final class _ProviderOpacityState<T extends ChangeNotifier>
 
   double _read(T notifier) {
     final value = widget.opacity(notifier);
-    assert(
-      value >= 0 && value <= 1,
-      'ProviderOpacity<$T>: opacity must be between 0 and 1, got $value',
-    );
+    assert(value >= 0 && value <= 1, 'ProviderOpacity<$T>: opacity must be between 0 and 1, got $value');
     return clampDouble(value, 0, 1);
   }
 }

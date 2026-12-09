@@ -71,24 +71,14 @@ final class AssetCleanup {
     ];
     _deleteEmptyFolders(deleted);
     await _removeFromPubspec();
-    final assetsAfter = readAssetTree(
-      project: input.project,
-      root: input.options.root,
-    );
-    await _renameInCode(
-      renamedChains(before: input.assets, after: assetsAfter),
-    );
+    final assetsAfter = readAssetTree(project: input.project, root: input.options.root);
+    await _renameInCode(renamedChains(before: input.assets, after: assetsAfter));
     await writeProjectFile(
       project: input.project,
       path: input.options.output,
-      text: assetsSourceOf(
-        root: assetsAfter,
-        runtimeImport: input.runtimeImport,
-      ),
+      text: assetsSourceOf(root: assetsAfter, runtimeImport: input.runtimeImport),
     );
-    console.out.writeln(
-      'Deleted ${deleted.length} files, wrote ${input.options.output}',
-    );
+    console.out.writeln('Deleted ${deleted.length} files, wrote ${input.options.output}');
     for (final failure in failures) {
       console.err.writeln(failure.message);
     }
@@ -97,11 +87,7 @@ final class AssetCleanup {
 
   /// Deletes the folders that [deleted] left empty, and lists them.
   void _deleteEmptyFolders(List<String> deleted) {
-    final folders = deleteEmptyFolders(
-      project: input.project,
-      root: input.options.root,
-      deletedFiles: deleted,
-    );
+    final folders = deleteEmptyFolders(project: input.project, root: input.options.root, deletedFiles: deleted);
     for (final folder in folders) {
       console.out.writeln('Deleted the empty folder $folder');
     }
@@ -116,11 +102,7 @@ final class AssetCleanup {
       root: input.options.root,
     );
     if (cleanup.removed.isEmpty) return;
-    await writeProjectFile(
-      project: input.project,
-      path: 'pubspec.yaml',
-      text: cleanup.yaml,
-    );
+    await writeProjectFile(project: input.project, path: 'pubspec.yaml', text: cleanup.yaml);
     console.out.writeln('Removed from pubspec.yaml:');
     for (final path in cleanup.removed) {
       console.out.writeln('  - $path');
@@ -136,29 +118,18 @@ final class AssetCleanup {
     if (renamed.isEmpty) return;
     final renamer = ChainRenamer(renamed);
     final project = input.project;
-    for (final file in packageDartFiles(
-      project: project,
-      generated: input.options.output,
-    )) {
-      final path = p.posix.joinAll(
-        p.split(p.relative(file.path, from: project)),
-      );
+    for (final file in packageDartFiles(project: project, generated: input.options.output)) {
+      final path = p.posix.joinAll(p.split(p.relative(file.path, from: project)));
       final String source;
       try {
         source = await file.readAsString();
       } on FileSystemException {
-        console.err.writeln(
-          'Warning: cannot read $path as UTF-8, rename its getters by hand.',
-        );
+        console.err.writeln('Warning: cannot read $path as UTF-8, rename its getters by hand.');
         continue;
       }
       final renamedSource = renamer.rename(source);
       if (renamedSource != source) {
-        await writeProjectFile(
-          project: project,
-          path: path,
-          text: renamedSource,
-        );
+        await writeProjectFile(project: project, path: path, text: renamedSource);
       }
     }
     console.out.writeln('Renamed in the code, as names no longer collide:');

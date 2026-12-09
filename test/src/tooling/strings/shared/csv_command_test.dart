@@ -35,11 +35,7 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   test('each usage line lists the options of its command, by its name', () {
     // Arrange
-    const commands = [
-      GenerateStringsCommand(),
-      UnusedStringsCommand(),
-      CleanStringsCommand(),
-    ];
+    const commands = [GenerateStringsCommand(), UnusedStringsCommand(), CleanStringsCommand()];
 
     // Act
     final usages = [for (final command in commands) command.usage];

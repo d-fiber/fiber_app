@@ -84,90 +84,79 @@ final class _ProviderHooked extends ProviderNotifier<_ServerState> {
   void initState(BuildContext context) => events.add('initState');
 
   @override
-  void lifeCycle({
-    required BuildContext context,
-    required AppLifecycleState lifecycle,
-  }) => events.add('lifeCycle ${lifecycle.name}');
+  void lifeCycle({required BuildContext context, required AppLifecycleState lifecycle}) =>
+      events.add('lifeCycle ${lifecycle.name}');
 }
 
-Widget _wrap(Widget child) =>
-    Directionality(textDirection: TextDirection.ltr, child: child);
+Widget _wrap(Widget child) => Directionality(textDirection: TextDirection.ltr, child: child);
 
 void main() {
   late _ProviderServer server;
 
-  testWidgets(
-    'ProviderBuilder dependents are notified, the created provider is disposed',
-    (tester) async {
-      // Arrange
-      var builds = 0;
-      await tester.pumpWidget(
-        _wrap(
-          ProviderStateNotifier<_ProviderServer>(
-            create: (_) => server = _ProviderServer(),
-            child: ProviderBuilder<_ProviderServer>(
-              builder: (provider) {
-                builds++;
-                return Text(provider.state.status);
-              },
-            ),
+  testWidgets('ProviderBuilder dependents are notified, the created provider is disposed', (tester) async {
+    // Arrange
+    var builds = 0;
+    await tester.pumpWidget(
+      _wrap(
+        ProviderStateNotifier<_ProviderServer>(
+          create: (_) => server = _ProviderServer(),
+          child: ProviderBuilder<_ProviderServer>(
+            builder: (provider) {
+              builds++;
+              return Text(provider.state.status);
+            },
           ),
         ),
-      );
+      ),
+    );
 
-      // Act
-      server.setStatus('running');
-      await tester.pump();
+    // Act
+    server.setStatus('running');
+    await tester.pump();
 
-      // Assert
-      expect(find.text('running'), findsOneWidget);
-      expect(builds, 2);
+    // Assert
+    expect(find.text('running'), findsOneWidget);
+    expect(builds, 2);
 
-      // Act
-      await tester.pumpWidget(const SizedBox());
+    // Act
+    await tester.pumpWidget(const SizedBox());
 
-      // Assert
-      expect(server.disposed, isTrue);
-    },
-  );
+    // Assert
+    expect(server.disposed, isTrue);
+  });
 
-  testWidgets(
-    'a notify during build does not throw, dependents are updated next frame',
-    (tester) async {
-      // Act
-      await tester.pumpWidget(
-        _wrap(
-          ProviderStateNotifier<_ProviderServer>(
-            create: (_) => server = _ProviderServer(),
-            child: Column(
-              children: [
-                ProviderBuilder<_ProviderServer>(
-                  builder: (provider) => Text(provider.state.status),
-                ),
-                LayoutBuilder(
-                  builder: (context, _) {
-                    if (server.state.status == 'idle') {
-                      server.setStatus('running');
-                    }
-                    return const SizedBox();
-                  },
-                ),
-              ],
-            ),
+  testWidgets('a notify during build does not throw, dependents are updated next frame', (tester) async {
+    // Act
+    await tester.pumpWidget(
+      _wrap(
+        ProviderStateNotifier<_ProviderServer>(
+          create: (_) => server = _ProviderServer(),
+          child: Column(
+            children: [
+              ProviderBuilder<_ProviderServer>(builder: (provider) => Text(provider.state.status)),
+              LayoutBuilder(
+                builder: (context, _) {
+                  if (server.state.status == 'idle') {
+                    server.setStatus('running');
+                  }
+                  return const SizedBox();
+                },
+              ),
+            ],
           ),
         ),
-      );
+      ),
+    );
 
-      // Assert
-      expect(tester.takeException(), isNull);
+    // Assert
+    expect(tester.takeException(), isNull);
 
-      // Act
-      await tester.pump();
+    // Act
+    await tester.pump();
 
-      // Assert
-      expect(find.text('running'), findsOneWidget);
-    },
-  );
+    // Assert
+    expect(find.text('running'), findsOneWidget);
+  });
 
   testWidgets('ProviderStateNotifier.value does not dispose', (tester) async {
     // Arrange
@@ -176,10 +165,7 @@ void main() {
       _wrap(
         ProviderStateNotifier.value(
           value: external,
-          child: ProviderBuilder<_ProviderServer>(
-            select: (p) => p.state.status,
-            builder: (p) => Text(p.state.status),
-          ),
+          child: ProviderBuilder<_ProviderServer>(select: (p) => p.state.status, builder: (p) => Text(p.state.status)),
         ),
       ),
     );
@@ -199,41 +185,31 @@ void main() {
     external.dispose();
   });
 
-  testWidgets(
-    'a lazy ProviderStateNotifier is not created when nothing reads it',
-    (tester) async {
-      // Arrange
-      var created = 0;
+  testWidgets('a lazy ProviderStateNotifier is not created when nothing reads it', (tester) async {
+    // Arrange
+    var created = 0;
 
-      // Act
-      await tester.pumpWidget(
-        _wrap(
-          ProviderStateNotifier<_ProviderAb>(
-            create: (_) {
-              created++;
-              return _ProviderAb();
-            },
-            child: const Text('nothing reads it'),
-          ),
-        ),
-      );
-
-      // Assert
-      expect(created, 0);
-    },
-  );
-
-  testWidgets('refuses ChangeNotifier as its type argument, in debug', (
-    tester,
-  ) async {
     // Act
     await tester.pumpWidget(
       _wrap(
-        ProviderStateNotifier<ChangeNotifier>(
-          create: (_) => _ProviderServer(),
-          child: const SizedBox(),
+        ProviderStateNotifier<_ProviderAb>(
+          create: (_) {
+            created++;
+            return _ProviderAb();
+          },
+          child: const Text('nothing reads it'),
         ),
       ),
+    );
+
+    // Assert
+    expect(created, 0);
+  });
+
+  testWidgets('refuses ChangeNotifier as its type argument, in debug', (tester) async {
+    // Act
+    await tester.pumpWidget(
+      _wrap(ProviderStateNotifier<ChangeNotifier>(create: (_) => _ProviderServer(), child: const SizedBox())),
     );
 
     // Assert
@@ -250,17 +226,9 @@ void main() {
     );
   });
 
-  testWidgets('throws a ProviderMissingContentError without child or builder', (
-    tester,
-  ) async {
+  testWidgets('throws a ProviderMissingContentError without child or builder', (tester) async {
     // Act
-    await tester.pumpWidget(
-      _wrap(
-        ProviderStateNotifier<_ProviderServer>(
-          create: (_) => _ProviderServer(),
-        ),
-      ),
-    );
+    await tester.pumpWidget(_wrap(ProviderStateNotifier<_ProviderServer>(create: (_) => _ProviderServer())));
 
     // Assert
     expect(
@@ -276,74 +244,58 @@ void main() {
     );
   });
 
-  testWidgets(
-    'a lazy ProviderStateNotifier starts initState and lifeCycle at the first read',
-    (tester) async {
-      // Arrange
-      addTearDown(
-        () => tester.binding.handleAppLifecycleStateChanged(
-          AppLifecycleState.resumed,
-        ),
-      );
-      final events = <String>[];
-      late BuildContext below;
-      await tester.pumpWidget(
-        _wrap(
-          ProviderStateNotifier<_ProviderHooked>(
-            create: (_) {
-              events.add('create');
-              return _ProviderHooked(events);
+  testWidgets('a lazy ProviderStateNotifier starts initState and lifeCycle at the first read', (tester) async {
+    // Arrange
+    addTearDown(() => tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed));
+    final events = <String>[];
+    late BuildContext below;
+    await tester.pumpWidget(
+      _wrap(
+        ProviderStateNotifier<_ProviderHooked>(
+          create: (_) {
+            events.add('create');
+            return _ProviderHooked(events);
+          },
+          child: Builder(
+            builder: (context) {
+              below = context;
+              return const SizedBox();
             },
-            child: Builder(
-              builder: (context) {
-                below = context;
-                return const SizedBox();
-              },
-            ),
           ),
         ),
-      );
-      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
-      final beforeRead = List.of(events);
+      ),
+    );
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    final beforeRead = List.of(events);
 
-      // Act
-      below.read<_ProviderHooked>();
-      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+    // Act
+    below.read<_ProviderHooked>();
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
 
-      // Assert
-      expect(beforeRead, isEmpty);
-      expect(events, ['create', 'initState', 'lifeCycle hidden']);
-    },
-  );
+    // Assert
+    expect(beforeRead, isEmpty);
+    expect(events, ['create', 'initState', 'lifeCycle hidden']);
+  });
 
-  testWidgets(
-    'ProviderStateNotifier.value gets neither initState nor lifeCycle',
-    (tester) async {
-      // Arrange
-      addTearDown(
-        () => tester.binding.handleAppLifecycleStateChanged(
-          AppLifecycleState.resumed,
+  testWidgets('ProviderStateNotifier.value gets neither initState nor lifeCycle', (tester) async {
+    // Arrange
+    addTearDown(() => tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed));
+    final events = <String>[];
+    final external = _ProviderHooked(events);
+    addTearDown(external.dispose);
+    await tester.pumpWidget(
+      _wrap(
+        ProviderStateNotifier<_ProviderHooked>.value(
+          value: external,
+          child: ProviderBuilder<_ProviderHooked>(builder: (p) => Text(p.state.status)),
         ),
-      );
-      final events = <String>[];
-      final external = _ProviderHooked(events);
-      addTearDown(external.dispose);
-      await tester.pumpWidget(
-        _wrap(
-          ProviderStateNotifier<_ProviderHooked>.value(
-            value: external,
-            child: ProviderBuilder<_ProviderHooked>(
-              builder: (p) => Text(p.state.status),
-            ),
-          ),
-        ),
-      );
+      ),
+    );
 
-      // Act
-      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    // Act
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
 
-      // Assert
-      expect(events, isEmpty);
-    },
-  );
+    // Assert
+    expect(events, isEmpty);
+  });
 }

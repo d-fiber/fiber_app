@@ -32,8 +32,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:yaml/yaml.dart';
 
-YamlMap _yaml(String path) =>
-    loadYaml(File(path).readAsStringSync()) as YamlMap;
+YamlMap _yaml(String path) => loadYaml(File(path).readAsStringSync()) as YamlMap;
 
 YamlMap _builders(String path) => _yaml(path)['builders'] as YamlMap;
 

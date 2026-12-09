@@ -53,11 +53,7 @@ final class RelativeField {
   final Map<RelativeOffset, String> phrases;
 
   /// A field of [future] and [past] forms and the [phrases] of its offsets.
-  const RelativeField({
-    required this.future,
-    required this.past,
-    required this.phrases,
-  });
+  const RelativeField({required this.future, required this.past, required this.phrases});
 
   /// A field of `dateFields.json`, such as the one of `day-short`.
   factory RelativeField.fromJson(Map<String, Object?> json) => RelativeField(
@@ -65,14 +61,10 @@ final class RelativeField {
       json: jsonObjectOf(json['relativeTime-type-future']),
       prefix: 'relativeTimePattern',
     ),
-    past: PluralPatterns.fromJson(
-      json: jsonObjectOf(json['relativeTime-type-past']),
-      prefix: 'relativeTimePattern',
-    ),
+    past: PluralPatterns.fromJson(json: jsonObjectOf(json['relativeTime-type-past']), prefix: 'relativeTimePattern'),
     phrases: {
       for (final offset in RelativeOffset.values)
-        if (json['relative-type-${offset.offset}'] case final String phrase)
-          offset: phrase,
+        if (json['relative-type-${offset.offset}'] case final String phrase) offset: phrase,
     },
   );
 }

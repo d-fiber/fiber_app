@@ -76,8 +76,7 @@ final class GenAssetSvg with Parity {
     bool allowDrawingOutsideViewBox = false,
     Clip clipBehavior = Clip.hardEdge,
     WidgetBuilder? placeholderBuilder,
-    Widget Function(BuildContext context, Object error, StackTrace stackTrace)?
-    errorBuilder,
+    Widget Function(BuildContext context, Object error, StackTrace stackTrace)? errorBuilder,
     AssetBundle? bundle,
   }) => SvgPicture.asset(
     path,

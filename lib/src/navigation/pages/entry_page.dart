@@ -58,6 +58,5 @@ final class EntryPage extends EntryRoutePage {
   void complete(Object? result) => entry.complete(result);
 
   @override
-  Route<Object?> createRoute(BuildContext context) =>
-      entry.transition.createRoute(this);
+  Route<Object?> createRoute(BuildContext context) => entry.transition.createRoute(this);
 }

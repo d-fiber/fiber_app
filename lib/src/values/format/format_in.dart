@@ -71,19 +71,14 @@ final class FormatIn {
   /// The helpers in [language], their prices in the currency of
   /// [appCurrency] when a call names none.
   @internal
-  FormatIn({
-    required FormatLanguage language,
-    required CurrencyHelper appCurrency,
-  }) : date = DateHelper(language),
-       relative = RelativeTimeHelper(language),
-       number = NumberHelper(language),
-       duration = DurationHelper(language),
-       unit = UnitHelper(language),
-       _currency = CurrencyHelper(
-         language: language,
-         currency: appCurrency.currency,
-       ),
-       _appCurrency = appCurrency;
+  FormatIn({required FormatLanguage language, required CurrencyHelper appCurrency})
+    : date = DateHelper(language),
+      relative = RelativeTimeHelper(language),
+      number = NumberHelper(language),
+      duration = DurationHelper(language),
+      unit = UnitHelper(language),
+      _currency = CurrencyHelper(language: language, currency: appCurrency.currency),
+      _appCurrency = appCurrency;
 
   /// Prices, in the currency `Format.currency` uses when a call names none:
   /// `currency.format(money: total)`.

@@ -40,44 +40,16 @@ final class _VolumeCase {
   final List<String> metric;
   final List<String> imperial;
 
-  const _VolumeCase({
-    required this.tag,
-    required this.metric,
-    required this.imperial,
-  });
+  const _VolumeCase({required this.tag, required this.metric, required this.imperial});
 }
 
 const List<_VolumeCase> _cases = [
-  _VolumeCase(
-    tag: 'en_US',
-    metric: ['330 mL', '1.5 L', '2.5 m³'],
-    imperial: ['11.2 fl oz', '2.6 gal'],
-  ),
-  _VolumeCase(
-    tag: 'en_GB',
-    metric: ['330 ml', '1.5 l', '2.5 m³'],
-    imperial: ['11.6 fl oz', '2.2 gal'],
-  ),
-  _VolumeCase(
-    tag: 'fr',
-    metric: ['330 ml', '1,5 l', '2,5 m³'],
-    imperial: ['11,2 fl oz', '2,6 gal'],
-  ),
-  _VolumeCase(
-    tag: 'de',
-    metric: ['330 ml', '1,5 l', '2,5 m³'],
-    imperial: ['11,2 fl oz', '2,6 gal'],
-  ),
-  _VolumeCase(
-    tag: 'ar',
-    metric: ['330 ملتر', '1.5 لتر', '2.5 م³'],
-    imperial: ['11.2 أونصة سائلة', '2.6 غالون'],
-  ),
-  _VolumeCase(
-    tag: 'ja',
-    metric: ['330 ml', '1.5 L', '2.5 m³'],
-    imperial: ['11.2 fl oz', '2.6 gal'],
-  ),
+  _VolumeCase(tag: 'en_US', metric: ['330 mL', '1.5 L', '2.5 m³'], imperial: ['11.2 fl oz', '2.6 gal']),
+  _VolumeCase(tag: 'en_GB', metric: ['330 ml', '1.5 l', '2.5 m³'], imperial: ['11.6 fl oz', '2.2 gal']),
+  _VolumeCase(tag: 'fr', metric: ['330 ml', '1,5 l', '2,5 m³'], imperial: ['11,2 fl oz', '2,6 gal']),
+  _VolumeCase(tag: 'de', metric: ['330 ml', '1,5 l', '2,5 m³'], imperial: ['11,2 fl oz', '2,6 gal']),
+  _VolumeCase(tag: 'ar', metric: ['330 ملتر', '1.5 لتر', '2.5 م³'], imperial: ['11.2 أونصة سائلة', '2.6 غالون']),
+  _VolumeCase(tag: 'ja', metric: ['330 ml', '1.5 L', '2.5 m³'], imperial: ['11.2 fl oz', '2.6 gal']),
 ];
 
 void main() {
@@ -146,14 +118,8 @@ void main() {
     final helper = _helper('en_US');
 
     // Act
-    final liter = helper.volume(
-      volume: Volume.milliliters(999.6),
-      system: .metric,
-    );
-    final cubicMeter = helper.volume(
-      volume: Volume.liters(999.96),
-      system: .metric,
-    );
+    final liter = helper.volume(volume: Volume.milliliters(999.6), system: .metric);
+    final cubicMeter = helper.volume(volume: Volume.liters(999.96), system: .metric);
     final gallon = helper.volume(
       volume: Volume.of(value: 127.99, unit: .fluidOunceUs),
       system: .imperial,
@@ -173,43 +139,16 @@ void main() {
 
     // Act
     final texts = [
-      english.volume(
-        volume: Volume.liters(1),
-        system: .metric,
-        style: .long,
-        digits: 0,
-      ),
-      english.volume(
-        volume: Volume.liters(2),
-        system: .metric,
-        style: .long,
-        digits: 0,
-      ),
+      english.volume(volume: Volume.liters(1), system: .metric, style: .long, digits: 0),
+      english.volume(volume: Volume.liters(2), system: .metric, style: .long, digits: 0),
       french.volume(volume: Volume.liters(1.2), system: .metric, style: .long),
       french.volume(volume: Volume.liters(2.5), system: .metric, style: .long),
-      arabic.volume(
-        volume: Volume.liters(1),
-        system: .metric,
-        style: .long,
-        digits: 0,
-      ),
-      arabic.volume(
-        volume: Volume.liters(3),
-        system: .metric,
-        style: .long,
-        digits: 0,
-      ),
+      arabic.volume(volume: Volume.liters(1), system: .metric, style: .long, digits: 0),
+      arabic.volume(volume: Volume.liters(3), system: .metric, style: .long, digits: 0),
     ].map(normalize);
 
     // Assert
-    expect(texts, [
-      '1 liter',
-      '2 liters',
-      '1,2 litre',
-      '2,5 litres',
-      'لتر',
-      '3 لتر',
-    ]);
+    expect(texts, ['1 liter', '2 liters', '1,2 litre', '2,5 litres', 'لتر', '3 لتر']);
   });
 
   test('refuses a count of digits out of range', () {

@@ -20,25 +20,15 @@ final List<ViewRoute> _appRoutes = [
     view: _i0.ColorView,
     transition: NavigatorTransition.fade,
     build: ($state) => _i0.ColorView(
-      shade:
-          parseRouteEnum(
-            values: _i4.Shade.values,
-            text: $state.query('shade'),
-          ) ??
-          _i4.Shade.teal,
+      shade: parseRouteEnum(values: _i4.Shade.values, text: $state.query('shade')) ?? _i4.Shade.teal,
     ),
   ),
   ViewRoute(
     path: '/counter',
     view: _i1.CounterView,
-    build: ($state) =>
-        _i1.CounterView(count: parseRouteInt($state.query('count')) ?? 0),
+    build: ($state) => _i1.CounterView(count: parseRouteInt($state.query('count')) ?? 0),
   ),
-  ViewRoute(
-    path: '/home',
-    view: _i3.HomeView,
-    build: ($state) => _i3.HomeView(),
-  ),
+  ViewRoute(path: '/home', view: _i3.HomeView, build: ($state) => _i3.HomeView()),
   ViewRoute(
     path: '/greeting/:name',
     view: _i2.GreetingView,
@@ -75,8 +65,7 @@ AppRouter router({
 extension AppRouterContextExtension on BuildContext {
   /// Opens a screen (`context.navigator.settings()`), tells where the user
   /// is (`context.navigator.current.value`).
-  AppNavigator get navigator =>
-      AppNavigator._(RouteNavigation(router: AppRouter.of(this)));
+  AppNavigator get navigator => AppNavigator._(RouteNavigation(router: AppRouter.of(this)));
 }
 
 /// The screens of the app.
@@ -96,8 +85,7 @@ final class AppNavigator {
   /// The next screen comes in with [transition], whatever its
   /// `@NavigatorView` says:
   /// `context.navigator.transition(NavigatorTransition.fade).search()`.
-  AppNavigator transition(NavigatorTransition transition) =>
-      AppNavigator._(_nav.withTransition(transition));
+  AppNavigator transition(NavigatorTransition transition) => AppNavigator._(_nav.withTransition(transition));
 
   /// The screen on top: `.value` now, `.stream` for each new screen.
   Observable<RouteState?> get current => _nav.router.current;
@@ -140,44 +128,35 @@ final class AppNavigator {
 
   /// Opens [ColorView] (`/color`), and completes
   /// with the result it is closed with.
-  Future<T?> color<T extends Object?>([_i4.Shade? shade]) => _nav.open<T>(
-    routeLocation(path: '/color', query: {'shade': encodeRouteValue(shade)}),
-  );
+  Future<T?> color<T extends Object?>([_i4.Shade? shade]) =>
+      _nav.open<T>(routeLocation(path: '/color', query: {'shade': encodeRouteValue(shade)}));
 
   /// Opens [CounterView] (`/counter`), and completes
   /// with the result it is closed with.
-  Future<T?> counter<T extends Object?>([int? count]) => _nav.open<T>(
-    routeLocation(path: '/counter', query: {'count': encodeRouteValue(count)}),
-  );
+  Future<T?> counter<T extends Object?>([int? count]) =>
+      _nav.open<T>(routeLocation(path: '/counter', query: {'count': encodeRouteValue(count)}));
 
   /// Opens [GreetingView] (`/greeting/:name`), and completes
   /// with the result it is closed with.
-  Future<T?> greeting<T extends Object?>(String name) => _nav.open<T>(
-    routeLocation(path: '/greeting/${routeSegment(name)}', query: const {}),
-  );
+  Future<T?> greeting<T extends Object?>(String name) =>
+      _nav.open<T>(routeLocation(path: '/greeting/${routeSegment(name)}', query: const {}));
 
   /// Opens [HomeView] (`/home`), and completes
   /// with the result it is closed with.
-  Future<T?> home<T extends Object?>() =>
-      _nav.open<T>(routeLocation(path: '/home', query: const {}));
+  Future<T?> home<T extends Object?>() => _nav.open<T>(routeLocation(path: '/home', query: const {}));
 }
 
 /// The location of each screen, for the redirect of the
 /// router and `state.isIn(AppLocations.auth)`.
 abstract final class AppLocations {
   /// The location of [ColorView] (`/color`).
-  static String color([_i4.Shade? shade]) =>
-      routeLocation(path: '/color', query: {'shade': encodeRouteValue(shade)});
+  static String color([_i4.Shade? shade]) => routeLocation(path: '/color', query: {'shade': encodeRouteValue(shade)});
 
   /// The location of [CounterView] (`/counter`).
-  static String counter([int? count]) => routeLocation(
-    path: '/counter',
-    query: {'count': encodeRouteValue(count)},
-  );
+  static String counter([int? count]) => routeLocation(path: '/counter', query: {'count': encodeRouteValue(count)});
 
   /// The location of [GreetingView] (`/greeting/:name`).
-  static String greeting(String name) =>
-      routeLocation(path: '/greeting/${routeSegment(name)}', query: const {});
+  static String greeting(String name) => routeLocation(path: '/greeting/${routeSegment(name)}', query: const {});
 
   /// The location of [HomeView] (`/home`).
   static String home() => routeLocation(path: '/home', query: const {});

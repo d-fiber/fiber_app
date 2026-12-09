@@ -38,14 +38,8 @@ import 'package:source_gen/source_gen.dart';
 /// the error points at the parameter in the source.
 sealed class ParameterRefusal extends InvalidGenerationSource {
   /// The refusal of [parameter] of the view [view], for [reason].
-  ParameterRefusal({
-    required FormalParameterElement parameter,
-    required String view,
-    required String reason,
-  }) : super(
-         'The parameter "${parameter.name ?? ''}" of $view $reason.',
-         element: parameter,
-       );
+  ParameterRefusal({required FormalParameterElement parameter, required String view, required String reason})
+    : super('The parameter "${parameter.name ?? ''}" of $view $reason.', element: parameter);
 }
 
 /// The parameter is positional, and the route passes each value by its
@@ -71,12 +65,8 @@ final class ReservedParameterNameRefusal extends ParameterRefusal {
 /// The type of the parameter did not resolve, usually a missing import.
 final class UnresolvedParameterTypeRefusal extends ParameterRefusal {
   /// The refusal of [parameter] of the view [view].
-  UnresolvedParameterTypeRefusal({
-    required super.parameter,
-    required super.view,
-  }) : super(
-         reason: 'has a type the analyzer could not resolve: check its import',
-       );
+  UnresolvedParameterTypeRefusal({required super.parameter, required super.view})
+    : super(reason: 'has a type the analyzer could not resolve: check its import');
 }
 
 /// The type of the parameter is one a URL can hold, but the generated file
@@ -92,14 +82,8 @@ final class UnnamableParameterTypeRefusal extends ParameterRefusal {
 final class PrivateParameterTypeRefusal extends ParameterRefusal {
   /// The refusal of [parameter] of the view [view], whose type is the
   /// private [type].
-  PrivateParameterTypeRefusal({
-    required super.parameter,
-    required super.view,
-    required String type,
-  }) : super(
-         reason:
-             'is a $type, which is private: the generated file cannot name it',
-       );
+  PrivateParameterTypeRefusal({required super.parameter, required super.view, required String type})
+    : super(reason: 'is a $type, which is private: the generated file cannot name it');
 }
 
 /// The parameter is an extension type over a nullable value, which a path
@@ -107,15 +91,12 @@ final class PrivateParameterTypeRefusal extends ParameterRefusal {
 final class NullableRepresentationRefusal extends ParameterRefusal {
   /// The refusal of [parameter] of the view [view], whose type is the
   /// extension type [extensionType].
-  NullableRepresentationRefusal({
-    required super.parameter,
-    required super.view,
-    required String extensionType,
-  }) : super(
-         reason:
-             'is a $extensionType, which wraps a nullable value: wrap a '
-             'non-nullable one and make the parameter nullable instead',
-       );
+  NullableRepresentationRefusal({required super.parameter, required super.view, required String extensionType})
+    : super(
+        reason:
+            'is a $extensionType, which wraps a nullable value: wrap a '
+            'non-nullable one and make the parameter nullable instead',
+      );
 }
 
 /// The parameter is an extension type the route can neither build from its
@@ -123,16 +104,13 @@ final class NullableRepresentationRefusal extends ParameterRefusal {
 final class HiddenRepresentationRefusal extends ParameterRefusal {
   /// The refusal of [parameter] of the view [view], whose type is the
   /// extension type [extensionType].
-  HiddenRepresentationRefusal({
-    required super.parameter,
-    required super.view,
-    required String extensionType,
-  }) : super(
-         reason:
-             'is a $extensionType, which goes in the URL: give it a public '
-             'unnamed constructor and a public representation '
-             '(extension type $extensionType(String value))',
-       );
+  HiddenRepresentationRefusal({required super.parameter, required super.view, required String extensionType})
+    : super(
+        reason:
+            'is a $extensionType, which goes in the URL: give it a public '
+            'unnamed constructor and a public representation '
+            '(extension type $extensionType(String value))',
+      );
 }
 
 /// The parameter has a type a URL cannot hold: an object, a list, a
@@ -149,22 +127,18 @@ final class TypeOutsideUrlRefusal extends ParameterRefusal {
 
   /// The refusal of [parameter] of the view [view], whose type reads
   /// [type] (`Item?`, or `Basket, an extension type over List<int>`).
-  TypeOutsideUrlRefusal({
-    required super.parameter,
-    required super.view,
-    required String type,
-  }) : super(
-         reason:
-             'has the type $type, which a URL cannot hold. A @NavigatorView '
-             'takes only $_urlTypes, so that the screen opens the same from '
-             'a link, a reload of the page or the browser history. Pass an '
-             'id in the URL instead (required this.'
-             '${_idName(parameter.name ?? '')}) and load the object in the '
-             'screen, through its ViewModel or a service',
-       );
+  TypeOutsideUrlRefusal({required super.parameter, required super.view, required String type})
+    : super(
+        reason:
+            'has the type $type, which a URL cannot hold. A @NavigatorView '
+            'takes only $_urlTypes, so that the screen opens the same from '
+            'a link, a reload of the page or the browser history. Pass an '
+            'id in the URL instead (required this.'
+            '${_idName(parameter.name ?? '')}) and load the object in the '
+            'screen, through its ViewModel or a service',
+      );
 
   /// The name of the id the message advises for the parameter [name]:
   /// `itemId` for `item`.
-  static String _idName(String name) =>
-      name.endsWith('Id') || name == 'id' ? name : '${name}Id';
+  static String _idName(String name) => name.endsWith('Id') || name == 'id' ? name : '${name}Id';
 }

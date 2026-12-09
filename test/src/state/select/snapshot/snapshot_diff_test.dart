@@ -27,10 +27,8 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/state/select/snapshot/snapshot.dart'
-    show changedSnapshot, snapshotOf;
-import 'package:fiber_app/src/state/select/snapshot/snapshot_diff.dart'
-    show debugSnapshotDiff;
+import 'package:fiber_app/src/state/select/snapshot/snapshot.dart' show changedSnapshot, snapshotOf;
+import 'package:fiber_app/src/state/select/snapshot/snapshot_diff.dart' show debugSnapshotDiff;
 import 'package:flutter_test/flutter_test.dart';
 
 final class _BoxWithoutEquality {
@@ -75,11 +73,7 @@ void main() {
       final reordered = _diff(a: {'a': 1, 'b': 2}, b: {'b': 2, 'a': 1});
 
       // Assert
-      expect(nested, [
-        "select['a'][0] 1 → 2",
-        "select['c'] added: 'y'",
-        "select['b'] removed (was 'x')",
-      ]);
+      expect(nested, ["select['a'][0] 1 → 2", "select['c'] added: 'y'", "select['b'] removed (was 'x')"]);
       expect(reordered, ["select key order changed: 'a', 'b' → 'b', 'a'"]);
     });
 
@@ -89,10 +83,7 @@ void main() {
       final number = _diff(a: 1, b: 1.0);
       final set = _diff(a: {1, 2}, b: {1, 3});
       final kind = _diff(a: [1], b: {1});
-      final record = debugSnapshotDiff(
-        before: snapshotOf(1),
-        after: changedSnapshot,
-      );
+      final record = debugSnapshotDiff(before: snapshotOf(1), after: changedSnapshot);
 
       // Assert
       expect(string, ["select 'a' → 'b'"]);
@@ -125,10 +116,7 @@ void main() {
 
     test('the list of changes is truncated, the total is kept', () {
       // Act
-      final result = debugSnapshotDiff(
-        before: snapshotOf(List.filled(20, 0)),
-        after: snapshotOf(List.filled(20, 1)),
-      );
+      final result = debugSnapshotDiff(before: snapshotOf(List.filled(20, 0)), after: snapshotOf(List.filled(20, 1)));
 
       // Assert
       expect(result.total, 20);

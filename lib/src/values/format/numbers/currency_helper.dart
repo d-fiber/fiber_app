@@ -66,10 +66,7 @@ final class CurrencyHelper {
   /// table for every language keeps a price the same symbol everywhere.
   static final Map<Currency, String> _englishSymbols = {
     for (final currency in Currency.values)
-      currency: NumberFormat.simpleCurrency(
-        locale: 'en',
-        name: currency.code,
-      ).currencySymbol,
+      currency: NumberFormat.simpleCurrency(locale: 'en', name: currency.code).currencySymbol,
   };
 
   /// The symbols that more than one currency uses.
@@ -117,10 +114,7 @@ final class CurrencyHelper {
     final chosen = currency ?? this.currency;
     final shown = digits ?? chosen.digits;
     checkDigits(shown);
-    return _formatter(
-      currency: chosen,
-      digits: shown,
-    ).writeNumber(value: amount, digits: shown);
+    return _formatter(currency: chosen, digits: shown).writeNumber(value: amount, digits: shown);
   }
 
   /// [money] in its own currency, with the decimals of that currency unless
@@ -142,35 +136,26 @@ final class CurrencyHelper {
     checkDigits(shown);
     final formatter = _formatter(currency: currency, digits: shown);
     final dropped = currency.digits - shown;
-    final units = dropped > 0
-        ? money.divide(divisor: tenToThe(dropped)).minorUnits
-        : money.minorUnits;
+    final units = dropped > 0 ? money.divide(divisor: tenToThe(dropped)).minorUnits : money.minorUnits;
     final unitDigits = dropped > 0 ? shown : currency.digits;
     final scale = tenToThe(unitDigits);
     final whole = units ~/ scale;
-    final fraction =
-        units.remainder(scale).abs() * tenToThe(shown - unitDigits);
+    final fraction = units.remainder(scale).abs() * tenToThe(shown - unitDigits);
     final text = formatter.format(whole);
     final isWrittenNegative = whole < 0;
-    final prefix = isWrittenNegative
-        ? formatter.negativePrefix
-        : formatter.positivePrefix;
-    final suffix = isWrittenNegative
-        ? formatter.negativeSuffix
-        : formatter.positiveSuffix;
+    final prefix = isWrittenNegative ? formatter.negativePrefix : formatter.positivePrefix;
+    final suffix = isWrittenNegative ? formatter.negativeSuffix : formatter.positiveSuffix;
     var core = text.substring(prefix.length, text.length - suffix.length);
     if (shown > 0) {
       core =
-          core.substring(0, core.length - shown) +
-          formatter.symbols.localize(fraction.toString().padLeft(shown, '0'));
+          core.substring(0, core.length - shown) + formatter.symbols.localize(fraction.toString().padLeft(shown, '0'));
     }
     return formatter.affixed(core: core, isNegative: units < 0);
   }
 
   /// [money] shortened for a small space, in its own currency, with the
   /// same symbol as [format]: `1,25 M €`.
-  String formatCompact(Money money) =>
-      compact(amount: money.amount, currency: money.currency);
+  String formatCompact(Money money) => compact(amount: money.amount, currency: money.currency);
 
   /// [amount] shortened for a small space, with the same symbol as
   /// [price]: `1,25 M €`.
@@ -184,13 +169,11 @@ final class CurrencyHelper {
     }
     final locale = language.numberLocale;
     final shown = symbol(chosen);
-    return (_compactFormats['$locale ${chosen.code} $shown'] ??=
-            NumberFormat.compactCurrency(
-              locale: locale,
-              name: chosen.code,
-              symbol: shown,
-            ))
-        .format(amount);
+    return (_compactFormats['$locale ${chosen.code} $shown'] ??= NumberFormat.compactCurrency(
+      locale: locale,
+      name: chosen.code,
+      symbol: shown,
+    )).format(amount);
   }
 
   /// The symbol of [currency], or of the default one: `€`, `¥`.
@@ -213,12 +196,11 @@ final class CurrencyHelper {
   NumberFormat _formatter({required Currency currency, required int digits}) {
     final locale = language.numberLocale;
     final shown = symbol(currency);
-    return _currencyFormats['$locale ${currency.code} $shown $digits'] ??=
-        NumberFormat.currency(
-          locale: locale,
-          name: currency.code,
-          symbol: shown,
-          decimalDigits: digits,
-        );
+    return _currencyFormats['$locale ${currency.code} $shown $digits'] ??= NumberFormat.currency(
+      locale: locale,
+      name: currency.code,
+      symbol: shown,
+      decimalDigits: digits,
+    );
   }
 }

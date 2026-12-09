@@ -81,10 +81,7 @@ void main() {
     await app.assets();
 
     // Assert
-    expect(
-      unwrapped(app.read(_generated)),
-      contains('static const _Logo logo = _Logo._();'),
-    );
+    expect(unwrapped(app.read(_generated)), contains('static const _Logo logo = _Logo._();'));
   });
 
   test('a group losing one of two files turns back into a getter', () async {
@@ -106,18 +103,13 @@ void main() {
     expect(run.out, contains('Assets.logo.png becomes Assets.logo'));
     expect(app.read('lib/main.dart'), 'final a = Assets.logo;\n');
     expect(app.read('test/main_test.dart'), 'final b = Assets.logo;\n');
-    expect(gettersOf(app.read(_generated)), [
-      "static const GenAssetImage logo = GenAssetImage('assets/logo.png');",
-    ]);
+    expect(gettersOf(app.read(_generated)), ["static const GenAssetImage logo = GenAssetImage('assets/logo.png');"]);
   });
 
   test('a group losing two of three files turns back into a getter', () async {
     // Arrange
     final app = ScenarioProject.create()
-      ..writeAll({
-        'pubspec.yaml': 'name: a\n',
-        'lib/main.dart': 'final a = Assets.logo.webp;\n',
-      })
+      ..writeAll({'pubspec.yaml': 'name: a\n', 'lib/main.dart': 'final a = Assets.logo.webp;\n'})
       ..touch(['assets/logo.png', 'assets/logo.svg', 'assets/logo.webp']);
     await app.assets();
 
@@ -132,10 +124,7 @@ void main() {
   test('a group losing one of three files stays a group', () async {
     // Arrange
     final app = ScenarioProject.create()
-      ..writeAll({
-        'pubspec.yaml': 'name: a\n',
-        'lib/main.dart': 'final a = [Assets.logo.webp, Assets.logo.png];\n',
-      })
+      ..writeAll({'pubspec.yaml': 'name: a\n', 'lib/main.dart': 'final a = [Assets.logo.webp, Assets.logo.png];\n'})
       ..touch(['assets/logo.png', 'assets/logo.svg', 'assets/logo.webp']);
     await app.assets();
 
@@ -144,10 +133,7 @@ void main() {
 
     // Assert
     expect(run.out, isNot(contains('becomes')));
-    expect(
-      app.read('lib/main.dart'),
-      'final a = [Assets.logo.webp, Assets.logo.png];\n',
-    );
+    expect(app.read('lib/main.dart'), 'final a = [Assets.logo.webp, Assets.logo.png];\n');
   });
 
   test('a file gaining a sibling turns into a group, so its uses no longer '
@@ -164,25 +150,14 @@ void main() {
     await app.assets();
 
     // Assert
-    expect(
-      before,
-      contains(
-        "static const GenAssetImage logo = GenAssetImage('assets/logo.png');",
-      ),
-    );
-    expect(
-      unwrapped(app.read(_generated)),
-      contains('static const _Logo logo = _Logo._();'),
-    );
+    expect(before, contains("static const GenAssetImage logo = GenAssetImage('assets/logo.png');"));
+    expect(unwrapped(app.read(_generated)), contains('static const _Logo logo = _Logo._();'));
   });
 
   test('the whole group in use keeps every file of it', () async {
     // Arrange
     final app = ScenarioProject.create()
-      ..writeAll({
-        'pubspec.yaml': 'name: a\n',
-        'lib/main.dart': 'final logo = Assets.logo;\n',
-      })
+      ..writeAll({'pubspec.yaml': 'name: a\n', 'lib/main.dart': 'final logo = Assets.logo;\n'})
       ..touch(['assets/logo.png', 'assets/logo.svg']);
 
     // Act

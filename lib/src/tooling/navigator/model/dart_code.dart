@@ -48,13 +48,10 @@ extension type const DartCode(String text) {
 
   /// The declaration [name] of the library [library], such as a class
   /// (`ProductView`) or a static member (`Transitions.scale`).
-  factory DartCode.reference({required String name, required Uri library}) =>
-      DartCode('@{$library}$name');
+  factory DartCode.reference({required String name, required Uri library}) => DartCode('@{$library}$name');
 
   /// The URIs of the libraries this code names, each once.
-  Set<String> get libraries => {
-    for (final match in _reference.allMatches(text)) match[1] ?? '',
-  };
+  Set<String> get libraries => {for (final match in _reference.allMatches(text)) match[1] ?? ''};
 
   /// This code with each reference replaced by the prefix [prefixes] gives
   /// its library, then a dot.

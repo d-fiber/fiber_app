@@ -57,8 +57,7 @@ final class ProviderScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               ControlsBar(controller: controller),
-              if (controller.error case final error?
-                  when controller.isConnected)
+              if (controller.error case final error? when controller.isConnected)
                 MaterialBanner(
                   key: const Key('error-banner'),
                   content: Text(error),

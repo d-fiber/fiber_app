@@ -43,22 +43,14 @@ void main() {
       'assets/images/2.0x/other.svg',
     ]);
     const unused = [
-      AssetFile(
-        name: 'logo',
-        path: AssetPath('assets/images/logo.svg'),
-        chain: AssetChain('Assets.images.logo'),
-      ),
+      AssetFile(name: 'logo', path: AssetPath('assets/images/logo.svg'), chain: AssetChain('Assets.images.logo')),
     ];
 
     // Act
     final files = filesToDelete(project: app, unused: unused);
 
     // Assert
-    expect(files, [
-      'assets/images/logo.svg',
-      'assets/images/2.0x/logo.svg',
-      'assets/images/3.0x/logo.svg',
-    ]);
+    expect(files, ['assets/images/logo.svg', 'assets/images/2.0x/logo.svg', 'assets/images/3.0x/logo.svg']);
   });
 
   test('deletes the variants of several assets of one folder', () {
@@ -71,26 +63,10 @@ void main() {
       'assets/icons/c.png',
     ]);
     const unused = [
-      AssetFile(
-        name: 'a',
-        path: AssetPath('assets/images/a.png'),
-        chain: AssetChain('Assets.images.a'),
-      ),
-      AssetFile(
-        name: 'c',
-        path: AssetPath('assets/icons/c.png'),
-        chain: AssetChain('Assets.icons.c'),
-      ),
-      AssetFile(
-        name: 'b',
-        path: AssetPath('assets/images/b.png'),
-        chain: AssetChain('Assets.images.b'),
-      ),
-      AssetFile(
-        name: 'd',
-        path: AssetPath('assets/gone/d.png'),
-        chain: AssetChain('Assets.gone.d'),
-      ),
+      AssetFile(name: 'a', path: AssetPath('assets/images/a.png'), chain: AssetChain('Assets.images.a')),
+      AssetFile(name: 'c', path: AssetPath('assets/icons/c.png'), chain: AssetChain('Assets.icons.c')),
+      AssetFile(name: 'b', path: AssetPath('assets/images/b.png'), chain: AssetChain('Assets.images.b')),
+      AssetFile(name: 'd', path: AssetPath('assets/gone/d.png'), chain: AssetChain('Assets.gone.d')),
     ];
 
     // Act
@@ -116,11 +92,7 @@ void main() {
       'assets/images/logo.png',
     ]);
     const unused = [
-      AssetFile(
-        name: 'logo',
-        path: AssetPath('assets/images/logo.png'),
-        chain: AssetChain('Assets.images.logo'),
-      ),
+      AssetFile(name: 'logo', path: AssetPath('assets/images/logo.png'), chain: AssetChain('Assets.images.logo')),
     ];
 
     // Act

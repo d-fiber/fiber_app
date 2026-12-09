@@ -47,10 +47,7 @@ final class RebuildOverlayLayer extends SingleChildRenderObjectWidget {
       RenderRebuildOverlay(isAuto: isAuto, view: View.maybeOf(context));
 
   @override
-  void updateRenderObject(
-    BuildContext context,
-    RenderRebuildOverlay renderObject,
-  ) {
+  void updateRenderObject(BuildContext context, RenderRebuildOverlay renderObject) {
     renderObject.view = View.maybeOf(context);
   }
 }

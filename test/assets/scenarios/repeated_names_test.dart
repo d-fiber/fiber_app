@@ -123,10 +123,7 @@ void main() {
   test('ten folders x/ inside each other give ten classes, one more X '
       'at each level', () async {
     // Arrange
-    final app = _appWith([
-      'x/top.png',
-      '${List.filled(10, 'x').join('/')}/deep.png',
-    ]);
+    final app = _appWith(['x/top.png', '${List.filled(10, 'x').join('/')}/deep.png']);
 
     // Act
     await app.assets();
@@ -139,16 +136,9 @@ void main() {
     expect(generated, isNot(contains('final class _${'X' * 11}')));
     expect(
       generated,
-      contains(
-        "GenAssetImage get deep => const GenAssetImage('assets/x/x/x/x/x/x/x/x/x/x/deep.png');",
-      ),
+      contains("GenAssetImage get deep => const GenAssetImage('assets/x/x/x/x/x/x/x/x/x/x/deep.png');"),
     );
-    expect(
-      generated,
-      contains(
-        "GenAssetImage get top => const GenAssetImage('assets/x/top.png');",
-      ),
-    );
+    expect(generated, contains("GenAssetImage get top => const GenAssetImage('assets/x/top.png');"));
   });
 
   test('a folder named like its parent is reached twice by name', () async {
@@ -188,11 +178,7 @@ void main() {
   test('a group named like its folder is reached through both names, and '
       'a folder of the same class name gets a number', () async {
     // Arrange
-    final app = _appWith([
-      'icons/icons.png',
-      'icons/icons.svg',
-      'icons_icons/a.png',
-    ]);
+    final app = _appWith(['icons/icons.png', 'icons/icons.svg', 'icons_icons/a.png']);
 
     // Act
     await app.assets();
@@ -216,10 +202,7 @@ void main() {
     '@@@/ and 🎉/': ['@@@/a.png', '🎉/b.png'],
     'v1.2/ and v1_2/': ['v1.2/a.png', 'v1_2/b.png'],
     '_x/ and x/': ['_x/a.png', 'x/b.png'],
-    'a folder logo_/ and a file logo without extension': [
-      'logo_/a.png',
-      'logo',
-    ],
+    'a folder logo_/ and a file logo without extension': ['logo_/a.png', 'logo'],
     'images/icons/ and images/icons.png beside images/iconsPng/': [
       'images/icons/a.png',
       'images/icons.png',
@@ -245,11 +228,7 @@ void main() {
   test('a folder icons/ beside the group icons.png and icons.svg, deep in '
       'folders of the same name, stops the command', () async {
     // Arrange
-    final app = _appWith([
-      'icons/icons/icons.png',
-      'icons/icons/icons.svg',
-      'icons/icons/icons/a.png',
-    ]);
+    final app = _appWith(['icons/icons/icons.png', 'icons/icons/icons.svg', 'icons/icons/icons/a.png']);
 
     // Act
     final run = await app.assets();
@@ -356,11 +335,7 @@ void main() {
   test('a variant folder inside folders of the same name serves the file '
       'right above it', () async {
     // Arrange
-    final app = _appWith([
-      'icons/icons/home.png',
-      'icons/icons/2.0x/home.png',
-      'icons/2.0x/icons/2.0x/home.png',
-    ]);
+    final app = _appWith(['icons/icons/home.png', 'icons/icons/2.0x/home.png', 'icons/2.0x/icons/2.0x/home.png']);
 
     // Act
     final run = await app.assets();
@@ -371,10 +346,7 @@ void main() {
       '_IconsIcons get icons => const _IconsIcons._();',
       "GenAssetImage get home => const GenAssetImage('assets/icons/icons/home.png');",
     ]);
-    expect(
-      app.read('pubspec.yaml'),
-      'name: a\nflutter:\n  assets:\n    - assets/icons/icons/\n',
-    );
+    expect(app.read('pubspec.yaml'), 'name: a\nflutter:\n  assets:\n    - assets/icons/icons/\n');
     expect(
       run.err,
       'Warning: assets/icons/2.0x/icons/2.0x/home.png is in a sub-folder of '
@@ -383,43 +355,34 @@ void main() {
     );
   });
 
-  test(
-    'a file in a sub-folder of a variant folder is reported, not named',
-    () async {
-      // Arrange
-      final app = _appWith([
-        'images/icons/home.png',
-        'images/2.0x/icons/home.png',
-      ]);
+  test('a file in a sub-folder of a variant folder is reported, not named', () async {
+    // Arrange
+    final app = _appWith(['images/icons/home.png', 'images/2.0x/icons/home.png']);
 
-      // Act
-      final run = await app.assets();
+    // Act
+    final run = await app.assets();
 
-      // Assert
-      expect(run.exit, CommandExit.success);
-      expect(
-        run.err,
-        'Warning: assets/images/2.0x/icons/home.png is in a sub-folder of a '
-        'resolution variant folder, where Flutter never loads it: move it '
-        'out.\n',
-      );
-      expect(gettersOf(app.read(_generated)), [
-        'static const _Images images = _Images._();',
-        '_ImagesIcons get icons => const _ImagesIcons._();',
-        "GenAssetImage get home => const GenAssetImage('assets/images/icons/home.png');",
-      ]);
-    },
-  );
+    // Assert
+    expect(run.exit, CommandExit.success);
+    expect(
+      run.err,
+      'Warning: assets/images/2.0x/icons/home.png is in a sub-folder of a '
+      'resolution variant folder, where Flutter never loads it: move it '
+      'out.\n',
+    );
+    expect(gettersOf(app.read(_generated)), [
+      'static const _Images images = _Images._();',
+      '_ImagesIcons get icons => const _ImagesIcons._();',
+      "GenAssetImage get home => const GenAssetImage('assets/images/icons/home.png');",
+    ]);
+  });
 
   test('a link named like an ancestor, to a folder out of the tree, is '
       'followed', () async {
     // Arrange
     final app = _appWith(['images/icons/a.png'])
       ..touch(['shared/images/b.png'])
-      ..link(
-        link: 'assets/images/icons/images',
-        target: '../../../shared/images',
-      );
+      ..link(link: 'assets/images/icons/images', target: '../../../shared/images');
 
     // Act
     final run = await app.assets();
@@ -435,43 +398,36 @@ void main() {
     ]);
   });
 
-  test(
-    'a link named like its parent and pointing to it stops the command',
-    () async {
-      // Arrange
-      final app = _appWith(['images/icons/a.png'])
-        ..link(link: 'assets/images/icons/icons', target: '..');
+  test('a link named like its parent and pointing to it stops the command', () async {
+    // Arrange
+    final app = _appWith(['images/icons/a.png'])..link(link: 'assets/images/icons/icons', target: '..');
 
-      // Act
-      final run = await app.assets();
+    // Act
+    final run = await app.assets();
 
-      // Assert
-      expect(run.exit, CommandExit.invalidProject);
-      expect(
-        run.err,
-        'The link assets/images/icons/icons/ points to a folder that holds it: '
-        'remove the link.\n',
-      );
-      expect(app.exists(_generated), isFalse);
-    },
-  );
+    // Assert
+    expect(run.exit, CommandExit.invalidProject);
+    expect(
+      run.err,
+      'The link assets/images/icons/icons/ points to a folder that holds it: '
+      'remove the link.\n',
+    );
+    expect(app.exists(_generated), isFalse);
+  });
 
-  test(
-    'two sibling folders that link to each other stop the command',
-    () async {
-      // Arrange
-      final app = _appWith(['a/x.png', 'b/y.png'])
-        ..link(link: 'assets/a/b', target: '../b')
-        ..link(link: 'assets/b/a', target: '../a');
+  test('two sibling folders that link to each other stop the command', () async {
+    // Arrange
+    final app = _appWith(['a/x.png', 'b/y.png'])
+      ..link(link: 'assets/a/b', target: '../b')
+      ..link(link: 'assets/b/a', target: '../a');
 
-      // Act
-      final run = await app.assets();
+    // Act
+    final run = await app.assets();
 
-      // Assert
-      expect(run.exit, CommandExit.invalidProject);
-      expect(run.err, contains('The link assets/a/b/a/ points to a folder'));
-    },
-  );
+    // Assert
+    expect(run.exit, CommandExit.invalidProject);
+    expect(run.err, contains('The link assets/a/b/a/ points to a folder'));
+  });
 
   test('two links to one folder give each its getter and its paths', () async {
     // Arrange
@@ -548,8 +504,7 @@ void main() {
       'Assets.icons.home': 'assets/icons/home.bin',
       'Assets.images.icons.star': 'assets/images/icons/star.bin',
       'Assets.images.icons.icons.home': 'assets/images/icons/icons/home.bin',
-      'Assets.images.icons.a.icons.home':
-          'assets/images/icons/a/icons/home.bin',
+      'Assets.images.icons.a.icons.home': 'assets/images/icons/a/icons/home.bin',
       'Assets.a.b.a.b.x': 'assets/a/b/a/b/x.bin',
       'Assets.aB.x': 'assets/a_b/x.bin',
       'Assets.x.x.x.x.x.x.x.x.x.x.deep': 'assets/x/x/x/x/x/x/x/x/x/x/deep.bin',
@@ -564,22 +519,17 @@ void main() {
       'Assets.assetNew.assetNew': 'assets/new/new.bin',
       'Assets.assets.assets.x': 'assets/assets/assets/x.bin',
       'Assets.values.values': 'assets/values/values.bin',
-      'Assets.assetToString.assetHashCode.assetRuntimeType':
-          'assets/toString/hashCode/runtimeType.bin',
+      'Assets.assetToString.assetHashCode.assetRuntimeType': 'assets/toString/hashCode/runtimeType.bin',
       'Assets.assetAll.all': 'assets/all/all.bin',
       'Assets.asset1.asset1.x': 'assets/1/1/x.bin',
       'Assets.asset.asset.asset': 'assets/@@@/@@@/@@@.bin',
       'Assets.images.asset.x': 'assets/images/🎉/x.bin',
       'Assets.v12.v12': 'assets/v1.2/v1.2.bin',
       'Assets.creme.creme': 'assets/crème/crème.bin',
-      'Assets.$longGetter.$longGetter.$longGetter':
-          'assets/$long/$long/$long.bin',
+      'Assets.$longGetter.$longGetter.$longGetter': 'assets/$long/$long/$long.bin',
     };
     final app = ScenarioProject.create()
-      ..write(
-        file: 'pubspec.yaml',
-        text: 'name: a\nenvironment:\n  sdk: ">=3.0.0 <4.0.0"\n',
-      )
+      ..write(file: 'pubspec.yaml', text: 'name: a\nenvironment:\n  sdk: ">=3.0.0 <4.0.0"\n')
       ..touch([...paths.values, 'assets/images/icons/a/2.0x/x.bin'])
       ..write(file: 'lib/binary.dart', text: _plainBinaryType)
       ..write(
@@ -595,75 +545,49 @@ void main() {
             '}\n',
       );
     await app.assets(['--import', 'package:a/binary.dart']);
-    await Process.run(dartTool, [
-      'pub',
-      'get',
-      '--offline',
-    ], workingDirectory: app.path);
+    await Process.run(dartTool, ['pub', 'get', '--offline'], workingDirectory: app.path);
 
     // Act
-    final analysis = await Process.run(dartTool, [
-      'analyze',
-      '--fatal-infos',
-      app.path,
-    ]);
-    final run = await Process.run(dartTool, [
-      p.join(app.path, 'bin', 'paths.dart'),
-    ], stdoutEncoding: utf8);
+    final analysis = await Process.run(dartTool, ['analyze', '--fatal-infos', app.path]);
+    final run = await Process.run(dartTool, [p.join(app.path, 'bin', 'paths.dart')], stdoutEncoding: utf8);
 
     // Assert
-    expect(
-      analysis.stdout,
-      contains('No issues found'),
-      reason: '${analysis.stdout}',
-    );
+    expect(analysis.stdout, contains('No issues found'), reason: '${analysis.stdout}');
     expect(run.stdout, '${paths.values.join('\n')}\n', reason: '${run.stderr}');
   });
 
-  test(
-    'unused tells apart the files that share a name at several depths',
-    () async {
-      // Arrange
-      final app =
-          _appWith([
-            'icons/home.png',
-            'images/icons/star.png',
-            'images/icons/icons/home.png',
-            'images/icons/a/icons/home.png',
-          ])..write(
-            file: 'lib/main.dart',
-            text: 'final a = [Assets.icons, Assets.images.icons.icons.home];\n',
-          );
-      await app.assets();
+  test('unused tells apart the files that share a name at several depths', () async {
+    // Arrange
+    final app = _appWith([
+      'icons/home.png',
+      'images/icons/star.png',
+      'images/icons/icons/home.png',
+      'images/icons/a/icons/home.png',
+    ])..write(file: 'lib/main.dart', text: 'final a = [Assets.icons, Assets.images.icons.icons.home];\n');
+    await app.assets();
 
-      // Act
-      final run = await app.unused();
+    // Act
+    final run = await app.unused();
 
-      // Assert
-      expect(
-        run.out,
-        '2 unused assets:\n'
-        '  assets/images/icons/star.png\n'
-        '  assets/images/icons/a/icons/home.png\n',
-      );
-    },
-  );
+    // Assert
+    expect(
+      run.out,
+      '2 unused assets:\n'
+      '  assets/images/icons/star.png\n'
+      '  assets/images/icons/a/icons/home.png\n',
+    );
+  });
 
   test('clean renames the getter of the group it broke up, not the group '
       'of the same name deeper', () async {
     // Arrange
-    final app =
-        _appWith([
-          'icons/icons.png',
-          'icons/icons.svg',
-          'images/icons/icons.png',
-          'images/icons/icons.svg',
-        ])..write(
-          file: 'lib/main.dart',
-          text:
-              'final a = [Assets.icons.icons.png, '
-              'Assets.images.icons.icons.png, Assets.images.icons.icons.svg];\n',
-        );
+    final app = _appWith(['icons/icons.png', 'icons/icons.svg', 'images/icons/icons.png', 'images/icons/icons.svg'])
+      ..write(
+        file: 'lib/main.dart',
+        text:
+            'final a = [Assets.icons.icons.png, '
+            'Assets.images.icons.icons.png, Assets.images.icons.icons.svg];\n',
+      );
     await app.assets();
 
     // Act
@@ -671,10 +595,7 @@ void main() {
 
     // Assert
     expect(run.exit, CommandExit.success);
-    expect(
-      run.out,
-      contains('Assets.icons.icons.png becomes Assets.icons.icons'),
-    );
+    expect(run.out, contains('Assets.icons.icons.png becomes Assets.icons.icons'));
     expect(
       app.read('lib/main.dart'),
       'final a = [Assets.icons.icons, '
@@ -687,17 +608,13 @@ void main() {
       'name goes, only at the depth it went', () async {
     // Arrange
     final app =
-        _appWith([
-          'icons/icons.png',
-          'icons/icons/old.png',
-          'images/icons/icons.png',
-          'images/icons/icons/fresh.png',
-        ])..write(
-          file: 'lib/main.dart',
-          text:
-              'final a = [Assets.icons.iconsPng, Assets.images.icons.iconsPng, '
-              'Assets.images.icons.icons.fresh];\n',
-        );
+        _appWith(['icons/icons.png', 'icons/icons/old.png', 'images/icons/icons.png', 'images/icons/icons/fresh.png'])
+          ..write(
+            file: 'lib/main.dart',
+            text:
+                'final a = [Assets.icons.iconsPng, Assets.images.icons.iconsPng, '
+                'Assets.images.icons.icons.fresh];\n',
+          );
     await app.assets();
 
     // Act
@@ -713,9 +630,7 @@ void main() {
     expect(app.exists('assets/icons/icons'), isFalse);
     expect(
       gettersOf(app.read(_generated)),
-      contains(
-        "GenAssetImage get icons => const GenAssetImage('assets/icons/icons.png');",
-      ),
+      contains("GenAssetImage get icons => const GenAssetImage('assets/icons/icons.png');"),
     );
   });
 }

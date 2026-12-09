@@ -70,12 +70,10 @@ sealed class ViewFolder {
 
   /// The views named like this folder. The build stops when there are two,
   /// since both would open with a call of the folder.
-  Iterable<ViewDeclaration> get mainViews =>
-      _views.where((view) => view.isMain);
+  Iterable<ViewDeclaration> get mainViews => _views.where((view) => view.isMain);
 
   /// The views of this folder other than its [mainView], in their order.
-  Iterable<ViewDeclaration> get otherViews =>
-      _views.where((view) => !view.isMain);
+  Iterable<ViewDeclaration> get otherViews => _views.where((view) => !view.isMain);
 
   /// The end of the names of the classes of this folder: `ShopCart` for
   /// `AppNavigatorShopCart`, empty for the root.
@@ -97,9 +95,7 @@ sealed class ViewFolder {
       return;
     }
     final name = view.folders[depth];
-    _subfolders
-        .putIfAbsent(name, () => NestedViewFolder([...folders, name]))
-        .add(view);
+    _subfolders.putIfAbsent(name, () => NestedViewFolder([...folders, name])).add(view);
   }
 }
 
@@ -140,13 +136,11 @@ final class NestedViewFolder extends ViewFolder {
   String get displayPath => folders.join('/');
 
   /// The path every location of this folder starts with: `/shop/cart`.
-  String get locationPath =>
-      '/${folders.map((folder) => folder.kebabCase).join('/')}';
+  String get locationPath => '/${folders.map((folder) => folder.kebabCase).join('/')}';
 
   @override
   String get description => 'the folder $displayPath';
 
   @override
-  String get navigatorPath =>
-      '.${folders.map((folder) => folder.camelCase).join('.')}';
+  String get navigatorPath => '.${folders.map((folder) => folder.camelCase).join('.')}';
 }

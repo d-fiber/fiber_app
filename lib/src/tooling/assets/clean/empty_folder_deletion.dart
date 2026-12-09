@@ -39,17 +39,11 @@ import 'package:path/path.dart' as p;
 /// symbolic link, and never a folder the deletion did not empty, such as a
 /// placeholder that only holds a `.gitkeep`. A folder that cannot be
 /// deleted stays.
-List<String> deleteEmptyFolders({
-  required String project,
-  required String root,
-  required List<String> deletedFiles,
-}) {
+List<String> deleteEmptyFolders({required String project, required String root, required List<String> deletedFiles}) {
   final deleted = <String>[];
   for (final folder in _foldersOf(files: deletedFiles, root: root)) {
     final directory = Directory(p.join(project, folder));
-    if (!directory.existsSync() ||
-        FileSystemEntity.isLinkSync(directory.path) ||
-        _holdsFiles(directory)) {
+    if (!directory.existsSync() || FileSystemEntity.isLinkSync(directory.path) || _holdsFiles(directory)) {
       continue;
     }
     try {
@@ -67,24 +61,15 @@ List<String> deleteEmptyFolders({
 List<String> _foldersOf({required List<String> files, required String root}) {
   final folders = <String>{};
   for (final file in files) {
-    for (
-      var folder = p.posix.dirname(file);
-      p.posix.isWithin(root, folder);
-      folder = p.posix.dirname(folder)
-    ) {
+    for (var folder = p.posix.dirname(file); p.posix.isWithin(root, folder); folder = p.posix.dirname(folder)) {
       folders.add(folder);
     }
   }
-  return folders.toList()
-    ..sort((first, second) => second.length.compareTo(first.length));
+  return folders.toList()..sort((first, second) => second.length.compareTo(first.length));
 }
 
 /// Whether [directory] holds a file or a link at any depth, hidden files
 /// aside.
 bool _holdsFiles(Directory directory) => directory
     .listSync(recursive: true, followLinks: false)
-    .any(
-      (entity) =>
-          entity is Link ||
-          (entity is File && !p.basename(entity.path).startsWith('.')),
-    );
+    .any((entity) => entity is Link || (entity is File && !p.basename(entity.path).startsWith('.')));

@@ -39,8 +39,7 @@ import 'package:flutter/widgets.dart';
 /// Its dependents are only told when the notifier is replaced by another
 /// instance; a `notifyListeners()` never goes through this widget.
 @internal
-final class NotifierScope<P extends ChangeNotifier> extends InheritedWidget
-    implements NotifierSourceHolder<P> {
+final class NotifierScope<P extends ChangeNotifier> extends InheritedWidget implements NotifierSourceHolder<P> {
   @override
   final NotifierSource<P> source;
 

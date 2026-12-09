@@ -87,14 +87,7 @@ final e = Assets.images.icons.home.x.y;
     final result = unused(source: source);
 
     // Assert
-    expect(
-      result,
-      unorderedEquals([
-        'assets/icon.png',
-        'assets/images/icons/settings.png',
-        'assets/flags/fr.png',
-      ]),
-    );
+    expect(result, unorderedEquals(['assets/icon.png', 'assets/images/icons/settings.png', 'assets/flags/fr.png']));
   });
 
   test('does not count the bare Assets as a whole folder', () {

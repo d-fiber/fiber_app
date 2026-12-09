@@ -75,10 +75,7 @@ void main() {
     compiler.nameFor('xx');
 
     // Assert
-    expect(
-      compiler.render(),
-      contains('(o.n >= 2 && o.n <= 4 && o.n % 1 == 0)'),
-    );
+    expect(compiler.render(), contains('(o.n >= 2 && o.n <= 4 && o.n % 1 == 0)'));
   });
 
   test('gives the other category to a language without rules', () {

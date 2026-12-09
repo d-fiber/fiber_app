@@ -60,10 +60,7 @@ final class CartApp extends StatelessWidget {
                 select: isSloppy ? null : (p) => p.state.selected[i],
                 builder: (p) => Text('$i ${p.state.selected[i]}'),
               ),
-            ElevatedButton(
-              onPressed: () => vm.toggle(0),
-              child: const Text('Toggle'),
-            ),
+            ElevatedButton(onPressed: () => vm.toggle(0), child: const Text('Toggle')),
           ],
         ),
       ),

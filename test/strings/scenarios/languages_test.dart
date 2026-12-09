@@ -43,10 +43,7 @@ void main() {
 
     // Assert
     expect(generated, containsCode("String get next => 'Next';"));
-    expect(
-      generated,
-      containsCode("en(tag: 'en', locale: Locale.fromSubtags("),
-    );
+    expect(generated, containsCode("en(tag: 'en', locale: Locale.fromSubtags("));
   });
 
   test('20 languages give 20 values in the order of the columns', () {
@@ -83,10 +80,7 @@ void main() {
 
     // Assert
     expect(table.languages, ['pt-BR', 'zh-Hant-TW', 'es-419', 'zh-Hans']);
-    expect(
-      [for (final language in table.languages) language.memberName],
-      ['ptBr', 'zhHantTw', 'es419', 'zhHans'],
-    );
+    expect([for (final language in table.languages) language.memberName], ['ptBr', 'zhHantTw', 'es419', 'zhHans']);
     expect(
       generated,
       containsCode(
@@ -94,12 +88,7 @@ void main() {
         "countryCode: 'TW')",
       ),
     );
-    expect(
-      generated,
-      containsCode(
-        "Locale.fromSubtags(languageCode: 'es', countryCode: '419')",
-      ),
-    );
+    expect(generated, containsCode("Locale.fromSubtags(languageCode: 'es', countryCode: '419')"));
   });
 
   test('uppercase and underscore spellings are normalized', () {
@@ -121,10 +110,7 @@ void main() {
     StringTable parse() => StringTable.parse(csv);
 
     // Assert
-    expect(
-      parse,
-      throwsA(isRefusal<RepeatedLanguage>(['Line 1', '"pt_br"', 'twice'])),
-    );
+    expect(parse, throwsA(isRefusal<RepeatedLanguage>(['Line 1', '"pt_br"', 'twice'])));
   });
 
   for (final invalid in ['english', 'fr fr', '1a', 'e', 'en-', 'en-USA-x']) {
@@ -136,12 +122,7 @@ void main() {
       StringTable parse() => StringTable.parse(csv);
 
       // Assert
-      expect(
-        parse,
-        throwsA(
-          isRefusal<UnsupportedLanguageColumn>(['Line 1', invalid, 'BCP 47']),
-        ),
-      );
+      expect(parse, throwsA(isRefusal<UnsupportedLanguageColumn>(['Line 1', invalid, 'BCP 47'])));
     });
   }
 
@@ -153,12 +134,7 @@ void main() {
     StringTable parse() => StringTable.parse(csv);
 
     // Assert
-    expect(
-      parse,
-      throwsA(
-        isRefusal<UnsupportedLanguageColumn>(['Line 1', 'sl-rozaj', 'BCP 47']),
-      ),
-    );
+    expect(parse, throwsA(isRefusal<UnsupportedLanguageColumn>(['Line 1', 'sl-rozaj', 'BCP 47'])));
   });
 
   test('a tag that names a member of the enum gets language in front', () {
@@ -169,10 +145,7 @@ void main() {
     final table = StringTable.parse(csv);
 
     // Assert
-    expect(
-      [for (final language in table.languages) language.memberName],
-      ['languageTag', 'languageIs', 'languageIn'],
-    );
+    expect([for (final language in table.languages) language.memberName], ['languageTag', 'languageIs', 'languageIn']);
   });
 
   test('a fully empty language column falls back to the row', () {

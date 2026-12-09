@@ -45,10 +45,7 @@ import 'package:source_gen/source_gen.dart';
 /// Throws an [UnsupportedTransitionRefusal] for a custom transition whose
 /// builder is not a public top-level or static function, which the
 /// generated file could not name.
-DartCode transitionCodeOf({
-  required ConstantReader constant,
-  required ClassElement view,
-}) {
+DartCode transitionCodeOf({required ConstantReader constant, required ClassElement view}) {
   final transition = constant.objectValue;
   final className = transition.type?.element?.name;
   if (_namedTransitions[className] case final name?) {
@@ -64,8 +61,7 @@ DartCode transitionCodeOf({
     [
       'NavigatorTransition.custom(builder: $builder',
       if (duration != null) ', duration: Duration(microseconds: $duration)',
-      if (reverse != null)
-        ', reverseDuration: Duration(microseconds: $reverse)',
+      if (reverse != null) ', reverseDuration: Duration(microseconds: $reverse)',
       ')',
     ].join(),
   );
@@ -83,24 +79,20 @@ const Map<String, String> _namedTransitions = {
 
 /// The builder of the custom [transition], named through its library,
 /// `null` when it is not a public top-level or static function.
-DartCode? _builderOf(DartObject transition) =>
-    switch (transition.getField('builder')?.toFunctionValue()) {
-      TopLevelFunctionElement(:final name?, :final library, isPublic: true) =>
-        DartCode.reference(name: name, library: library.uri),
-      MethodElement(
-        isStatic: true,
-        isPublic: true,
-        :final name?,
-        enclosingElement: InterfaceElement(
-          name: final owner?,
-          isPublic: true,
-          :final library,
-        ),
-      ) =>
-        DartCode.reference(name: '$owner.$name', library: library.uri),
-      _ => null,
-    };
+DartCode? _builderOf(DartObject transition) => switch (transition.getField('builder')?.toFunctionValue()) {
+  TopLevelFunctionElement(:final name?, :final library, isPublic: true) => DartCode.reference(
+    name: name,
+    library: library.uri,
+  ),
+  MethodElement(
+    isStatic: true,
+    isPublic: true,
+    :final name?,
+    enclosingElement: InterfaceElement(name: final owner?, isPublic: true, :final library),
+  ) =>
+    DartCode.reference(name: '$owner.$name', library: library.uri),
+  _ => null,
+};
 
 /// The microseconds of the constant [duration], `null` for `null`.
-int? _microsecondsOf(DartObject? duration) =>
-    duration?.getField('inMicroseconds')?.toIntValue();
+int? _microsecondsOf(DartObject? duration) => duration?.getField('inMicroseconds')?.toIntValue();

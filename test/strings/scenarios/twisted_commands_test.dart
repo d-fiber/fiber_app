@@ -62,11 +62,7 @@ void main() {
     });
 
     // Act
-    final clean = await runScript(
-      script: 'strings_clean',
-      arguments: ['assets/strings.csv', '--yes'],
-      package: app,
-    );
+    final clean = await runScript(script: 'strings_clean', arguments: ['assets/strings.csv', '--yes'], package: app);
 
     // Assert
     expect(clean.exitCode, 0, reason: '${clean.stderr}');
@@ -86,18 +82,11 @@ void main() {
     });
 
     // Act
-    final clean = await runScript(
-      script: 'strings_clean',
-      arguments: ['assets/strings.csv', '--yes'],
-      package: app,
-    );
+    final clean = await runScript(script: 'strings_clean', arguments: ['assets/strings.csv', '--yes'], package: app);
 
     // Assert
     expect(clean.stdout, contains('S.common.back'));
-    expect(
-      File(p.join(app, 'assets/strings.csv')).readAsStringSync(),
-      'group;id;en\ncommon;next;Next\n',
-    );
+    expect(File(p.join(app, 'assets/strings.csv')).readAsStringSync(), 'group;id;en\ncommon;next;Next\n');
   });
 
   test('a CSV file that is not UTF-8 stops with its line and 65', () async {
@@ -105,18 +94,10 @@ void main() {
     final app = packageWith({});
     File(p.join(app, 'assets/strings.csv'))
       ..createSync(recursive: true)
-      ..writeAsBytesSync([
-        ...'group;id;fr\ncommon;cafe;Caf'.codeUnits,
-        0xE9,
-        0x0A,
-      ]);
+      ..writeAsBytesSync([...'group;id;fr\ncommon;cafe;Caf'.codeUnits, 0xE9, 0x0A]);
 
     // Act
-    final result = await runScript(
-      script: 'strings',
-      arguments: ['assets/strings.csv'],
-      package: app,
-    );
+    final result = await runScript(script: 'strings', arguments: ['assets/strings.csv'], package: app);
 
     // Assert
     expect(result.exitCode, 65);
@@ -134,17 +115,9 @@ void main() {
     final generated = File(p.join(app, 'lib/gen/strings.g.dart'));
 
     // Act
-    await runScript(
-      script: 'strings',
-      arguments: ['assets/strings.csv'],
-      package: app,
-    );
+    await runScript(script: 'strings', arguments: ['assets/strings.csv'], package: app);
     final first = generated.readAsStringSync();
-    await runScript(
-      script: 'strings',
-      arguments: ['assets/strings.csv'],
-      package: app,
-    );
+    await runScript(script: 'strings', arguments: ['assets/strings.csv'], package: app);
 
     // Assert
     expect(generated.readAsStringSync(), first);

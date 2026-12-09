@@ -38,6 +38,5 @@ import 'package:fiber_app/src/values/measure/time/duration_seconds.dart';
 /// ```
 extension PowerOperationsExtension on Power {
   /// The energy this power uses or gives during [duration], in joules.
-  Energy over(Duration duration) =>
-      Energy.joules(baseValue * secondsOf(duration));
+  Energy over(Duration duration) => Energy.joules(baseValue * secondsOf(duration));
 }

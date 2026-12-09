@@ -27,8 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/state/notifier/provider_notifier.dart'
-    show ProviderNotifier;
+import 'package:fiber_app/src/state/notifier/provider_notifier.dart' show ProviderNotifier;
 import 'package:flutter/foundation.dart';
 
 /// Whether [notifier] is a `ProviderNotifier` already disposed.
@@ -36,5 +35,4 @@ import 'package:flutter/foundation.dart';
 /// A plain `ChangeNotifier` does not say whether it was disposed, so it is
 /// never seen as disposed.
 @internal
-bool isDisposedNotifier(ChangeNotifier notifier) =>
-    notifier is ProviderNotifier && notifier.disposed;
+bool isDisposedNotifier(ChangeNotifier notifier) => notifier is ProviderNotifier && notifier.disposed;

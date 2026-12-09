@@ -33,13 +33,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../support/normalize.dart';
 
-const List<int> _sizesWithOneDecimal = [
-  750,
-  2000,
-  1500000,
-  3200000000,
-  4100000000000,
-];
+const List<int> _sizesWithOneDecimal = [750, 2000, 1500000, 3200000000, 4100000000000];
 
 final class _RoundTripCase {
   final String tag;
@@ -65,8 +59,7 @@ void main() {
       final parsed = [
         for (final size in _sizesWithOneDecimal)
           DataSize.parse(
-            normalize(helper.fileSize(size: DataSize.bytes(size)))
-                .replaceAll(example.decimalSeparator, '.'),
+            normalize(helper.fileSize(size: DataSize.bytes(size))).replaceAll(example.decimalSeparator, '.'),
           ).bytes,
       ];
 

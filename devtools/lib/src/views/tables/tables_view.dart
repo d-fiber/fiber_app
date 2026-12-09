@@ -56,14 +56,10 @@ final class TablesView extends StatelessWidget {
       padding: const EdgeInsets.all(8),
       children: [
         const _SectionTitle('Builders'),
-        _HorizontalScroll(
-          BuildersTable(stats: stats, builders: controller.buildersByBuilds),
-        ),
+        _HorizontalScroll(BuildersTable(stats: stats, builders: controller.buildersByBuilds)),
         const SizedBox(height: 24),
         const _SectionTitle('Notifiers'),
-        _HorizontalScroll(
-          NotifiersTable(notifiers: controller.notifiersByUselessNotifies),
-        ),
+        _HorizontalScroll(NotifiersTable(notifiers: controller.notifiersByUselessNotifies)),
         if (stats.hints.isNotEmpty) ...[
           const SizedBox(height: 24),
           const _SectionTitle('Hints'),
@@ -81,8 +77,7 @@ final class TablesView extends StatelessWidget {
 
 String _emptyMessage(StatsSnapshot? stats) => switch (stats) {
   null => 'No stats yet (no answer from ext.provider.stats).',
-  StatsSnapshot(isTracking: true) =>
-    'Nothing tracked yet: interact with the app.',
+  StatsSnapshot(isTracking: true) => 'Nothing tracked yet: interact with the app.',
   StatsSnapshot() => 'Tracking is disabled: turn it on above.',
 };
 
@@ -92,8 +87,7 @@ final class _SectionTitle extends StatelessWidget {
   const _SectionTitle(this.title);
 
   @override
-  Widget build(BuildContext context) =>
-      Text(title, style: Theme.of(context).textTheme.titleMedium);
+  Widget build(BuildContext context) => Text(title, style: Theme.of(context).textTheme.titleMedium);
 }
 
 final class _HorizontalScroll extends StatelessWidget {
@@ -102,6 +96,5 @@ final class _HorizontalScroll extends StatelessWidget {
   const _HorizontalScroll(this.child);
 
   @override
-  Widget build(BuildContext context) =>
-      SingleChildScrollView(scrollDirection: Axis.horizontal, child: child);
+  Widget build(BuildContext context) => SingleChildScrollView(scrollDirection: Axis.horizontal, child: child);
 }

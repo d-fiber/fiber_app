@@ -31,11 +31,9 @@ import 'package:fiber_app_lints/assets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  test(
-    'reads the JSON files mapped to a model, in the order of the pubspec',
-    () {
-      // Arrange
-      const yaml = '''
+  test('reads the JSON files mapped to a model, in the order of the pubspec', () {
+    // Arrange
+    const yaml = '''
 fiber_app:
   assets:
     json:
@@ -47,22 +45,18 @@ fiber_app:
         import: package:shop/src/product.dart
 ''';
 
-      // Act
-      final models = jsonModelsOf(yaml);
+    // Act
+    final models = jsonModelsOf(yaml);
 
-      // Assert
-      expect(
-        [
-          for (final model in models)
-            '${model.asset} ${model.model} ${model.library}',
-        ],
-        [
-          'assets/data/shop.json Shop package:services/services.dart',
-          'assets/data/products.json Product package:shop/src/product.dart',
-        ],
-      );
-    },
-  );
+    // Assert
+    expect(
+      [for (final model in models) '${model.asset} ${model.model} ${model.library}'],
+      [
+        'assets/data/shop.json Shop package:services/services.dart',
+        'assets/data/products.json Product package:shop/src/product.dart',
+      ],
+    );
+  });
 
   test('a pubspec without settings maps nothing', () {
     // Arrange
@@ -83,8 +77,7 @@ fiber_app:
       'fiber_app:\n  assets:\n    jsn: {}\n': 'jsn',
       'fiber_app:\n  assets:\n    json:\n      a.csv:\n        model: A\n        import: package:a/a.dart\n':
           'not the path of a .json file',
-      'fiber_app:\n  assets:\n    json:\n      a.json:\n        model: A\n':
-          'without exactly a model: and an import:',
+      'fiber_app:\n  assets:\n    json:\n      a.json:\n        model: A\n': 'without exactly a model: and an import:',
       'fiber_app:\n  assets:\n    json:\n      a.json:\n        model: a-b\n        import: package:a/a.dart\n':
           'not the name of a Dart class',
       'fiber_app:\n  assets:\n    json:\n      a.json:\n        model: A\n        import: lib/a.dart\n':

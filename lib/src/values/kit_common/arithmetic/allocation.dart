@@ -64,9 +64,7 @@ final class Allocation {
       if (ratio < 0) return null;
       total += BigInt.from(ratio);
     }
-    return total == BigInt.zero
-        ? null
-        : Allocation._(ratios: ratios, ratioTotal: total);
+    return total == BigInt.zero ? null : Allocation._(ratios: ratios, ratioTotal: total);
   }
 
   /// [total] shared in proportion to [ratios], one share per ratio in the
@@ -94,9 +92,8 @@ final class Allocation {
   /// The indexes of [losses] from the largest to the smallest, the earlier
   /// first on a tie, so leftover units go where the cut lost the most.
   static List<int> _byLargestLoss(List<BigInt> losses) =>
-      List<int>.generate(losses.length, (index) => index)
-        ..sort((first, second) {
-          final byLoss = losses[second].compareTo(losses[first]);
-          return byLoss != 0 ? byLoss : first.compareTo(second);
-        });
+      List<int>.generate(losses.length, (index) => index)..sort((first, second) {
+        final byLoss = losses[second].compareTo(losses[first]);
+        return byLoss != 0 ? byLoss : first.compareTo(second);
+      });
 }

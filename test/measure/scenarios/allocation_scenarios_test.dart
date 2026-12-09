@@ -30,10 +30,8 @@
 import 'package:fiber_app/fiber_app.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-BigInt _grams(List<Mass> shares) => shares.fold(
-  BigInt.zero,
-  (total, share) => total + BigInt.from(share.inUnit(.gram).round()),
-);
+BigInt _grams(List<Mass> shares) =>
+    shares.fold(BigInt.zero, (total, share) => total + BigInt.from(share.inUnit(.gram).round()));
 
 void main() {
   test('split shares a weight in equal grams, the first taking the rest', () {
@@ -98,16 +96,12 @@ void main() {
 
     // Act
     final shares = [
-      for (final weight in weights)
-        weight.allocate(ratios: [3, 5, 7, 0, 11], step: Mass.grams(1)),
+      for (final weight in weights) weight.allocate(ratios: [3, 5, 7, 0, 11], step: Mass.grams(1)),
     ];
 
     // Assert
     for (var index = 0; index < weights.length; index++) {
-      expect(
-        _grams(shares[index]),
-        BigInt.from(weights[index].inUnit(.gram).round()),
-      );
+      expect(_grams(shares[index]), BigInt.from(weights[index].inUnit(.gram).round()));
       expect(shares[index][3], Mass.grams(0));
     }
   });
@@ -148,12 +142,7 @@ void main() {
     List<Mass> split() => weight.split(parts: 0, step: Mass.grams(1));
 
     // Assert
-    expect(
-      split,
-      throwsA(
-        isA<InvalidMeasurePartsError>().having((e) => e.parts, 'parts', 0),
-      ),
-    );
+    expect(split, throwsA(isA<InvalidMeasurePartsError>().having((e) => e.parts, 'parts', 0)));
   });
 
   test('a step of zero throws an InvalidStepError', () {

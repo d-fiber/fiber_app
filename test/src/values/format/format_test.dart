@@ -53,17 +53,9 @@ void main() {
     Format.set(() => language);
 
     // Act
-    final french = Format.relative.format(
-      value: -1,
-      unit: .day,
-      numeric: .auto,
-    );
+    final french = Format.relative.format(value: -1, unit: .day, numeric: .auto);
     language = 'de';
-    final german = Format.relative.format(
-      value: -1,
-      unit: .day,
-      numeric: .auto,
-    );
+    final german = Format.relative.format(value: -1, unit: .day, numeric: .auto);
 
     // Assert
     expect(french, 'hier');
@@ -96,17 +88,9 @@ void main() {
     final french = Format.languageOf(_Language.fr);
 
     // Act
-    final whileGerman = french.relative.format(
-      value: -1,
-      unit: .day,
-      numeric: .auto,
-    );
+    final whileGerman = french.relative.format(value: -1, unit: .day, numeric: .auto);
     language = 'en';
-    final whileEnglish = french.relative.format(
-      value: -1,
-      unit: .day,
-      numeric: .auto,
-    );
+    final whileEnglish = french.relative.format(value: -1, unit: .day, numeric: .auto);
 
     // Assert
     expect(whileGerman, 'hier');
@@ -139,9 +123,7 @@ void main() {
     final price = french.currency.format(
       money: Money.parse(text: '12.50', currency: .eur),
     );
-    final duration = french.duration.long(
-      duration: const Duration(hours: 1, minutes: 5),
-    );
+    final duration = french.duration.long(duration: const Duration(hours: 1, minutes: 5));
     final distance = french.unit.distance(length: Length.meters(1250));
 
     // Assert

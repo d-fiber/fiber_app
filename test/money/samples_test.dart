@@ -53,11 +53,7 @@ void main() {
     final lines = sample();
 
     // Assert
-    expect(lines, [
-      'EUR 12.34 (2 digits)',
-      'JPY 1234 (0 digits)',
-      'KWD 1.234 (3 digits)',
-    ]);
+    expect(lines, ['EUR 12.34 (2 digits)', 'JPY 1234 (0 digits)', 'KWD 1.234 (3 digits)']);
   });
 
   test('exact sum', () {
@@ -90,10 +86,7 @@ void main() {
     final lines = sample();
 
     // Assert
-    expect(lines, [
-      'EUR 3.34 + EUR 3.33 + EUR 3.33',
-      'EUR 5.00 + EUR 2.50 + EUR 2.50',
-    ]);
+    expect(lines, ['EUR 3.34 + EUR 3.33 + EUR 3.33', 'EUR 5.00 + EUR 2.50 + EUR 2.50']);
   });
 
   test('sum', () {
@@ -126,9 +119,6 @@ void main() {
     final message = sample();
 
     // Assert
-    expect(
-      message,
-      'Cannot combine EUR with USD: both amounts must be in the same currency.',
-    );
+    expect(message, 'Cannot combine EUR with USD: both amounts must be in the same currency.');
   });
 }

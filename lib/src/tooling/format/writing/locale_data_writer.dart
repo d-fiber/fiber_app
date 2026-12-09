@@ -55,20 +55,12 @@ final class LocaleDataWriter {
   const LocaleDataWriter(this.constants);
 
   /// The `RelativeTimeData` of [folder], [english] filling its gaps.
-  String relativeTimeData({
-    required CldrFolder folder,
-    required CldrFolder english,
-  }) {
+  String relativeTimeData({required CldrFolder folder, required CldrFolder english}) {
     final fields = StringBuffer();
     for (final unit in TimeUnit.values) {
-      fields.write(
-        '${unit.name}: ${_relativeStyles(unit: unit, folder: folder, english: english)}, ',
-      );
+      fields.write('${unit.name}: ${_relativeStyles(unit: unit, folder: folder, english: english)}, ');
     }
-    return constants.intern(
-      kind: .relativeTimeData,
-      expression: 'RelativeTimeData($fields)',
-    );
+    return constants.intern(kind: .relativeTimeData, expression: 'RelativeTimeData($fields)');
   }
 
   /// The `UnitData` of [folder], [english] filling its gaps.
@@ -77,18 +69,11 @@ final class LocaleDataWriter {
     for (final unit in MeasureUnit.values) {
       final byStyle = <String>[];
       for (final style in FormatStyle.values) {
-        final patterns =
-            folder.units[style]?[unit] ?? english.units[style]?[unit];
+        final patterns = folder.units[style]?[unit] ?? english.units[style]?[unit];
         final previous = byStyle.isEmpty ? null : byStyle.last;
-        byStyle.add(
-          patterns == null
-              ? previous ?? _pluralForms(PluralPatterns.empty)
-              : _pluralForms(patterns),
-        );
+        byStyle.add(patterns == null ? previous ?? _pluralForms(PluralPatterns.empty) : _pluralForms(patterns));
       }
-      fields.write(
-        '${unit.name}: ${_byStyle(kind: .pluralFormsByStyle, byStyle: byStyle)}, ',
-      );
+      fields.write('${unit.name}: ${_byStyle(kind: .pluralFormsByStyle, byStyle: byStyle)}, ');
     }
     return constants.intern(kind: .unitData, expression: 'UnitData($fields)');
   }
@@ -100,32 +85,19 @@ final class LocaleDataWriter {
     for (final style in FormatStyle.values) {
       final pattern = folder.lists[style] ?? english.lists[style];
       final previous = byStyle.isEmpty ? null : byStyle.last;
-      byStyle.add(
-        pattern == null && previous != null
-            ? previous
-            : _listPattern(pattern ?? ListPatternParts.empty),
-      );
+      byStyle.add(pattern == null && previous != null ? previous : _listPattern(pattern ?? ListPatternParts.empty));
     }
     return _byStyle(kind: .listPatternByStyle, byStyle: byStyle);
   }
 
   /// The relative times of [unit] in every style.
-  String _relativeStyles({
-    required TimeUnit unit,
-    required CldrFolder folder,
-    required CldrFolder english,
-  }) {
+  String _relativeStyles({required TimeUnit unit, required CldrFolder folder, required CldrFolder english}) {
     final byStyle = <String>[];
     for (final style in FormatStyle.values) {
-      final field =
-          folder.relative[unit]?[style] ?? english.relative[unit]?[style];
+      final field = folder.relative[unit]?[style] ?? english.relative[unit]?[style];
       final previous = byStyle.isEmpty ? null : byStyle.last;
       final expression = field == null
-          ? previous ??
-                _relativeUnit(
-                  english.relative[unit]?[FormatStyle.long] ??
-                      RelativeField.empty,
-                )
+          ? previous ?? _relativeUnit(english.relative[unit]?[FormatStyle.long] ?? RelativeField.empty)
           : _relativeUnit(field);
       byStyle.add(expression);
     }
@@ -140,10 +112,7 @@ final class LocaleDataWriter {
     for (final MapEntry(key: offset, value: phrase) in field.phrases.entries) {
       phrases.write(', ${offset.name}: ${dartLiteral(phrase)}');
     }
-    return constants.intern(
-      kind: .relativeUnit,
-      expression: 'RelativeUnit(future: $future, past: $past$phrases)',
-    );
+    return constants.intern(kind: .relativeUnit, expression: 'RelativeUnit(future: $future, past: $past$phrases)');
   }
 
   /// The `ListPattern` of [pattern].
@@ -167,10 +136,7 @@ final class LocaleDataWriter {
       if (category == .other || value == null || value == other) continue;
       arguments.add('${category.name}: ${dartLiteral(value)}');
     }
-    return constants.intern(
-      kind: .pluralForms,
-      expression: 'PluralForms(${arguments.join(', ')})',
-    );
+    return constants.intern(kind: .pluralForms, expression: 'PluralForms(${arguments.join(', ')})');
   }
 
   /// A `ByStyle` of the three values [byStyle] lists in the order of

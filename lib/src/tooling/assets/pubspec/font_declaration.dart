@@ -37,10 +37,7 @@ import 'package:yaml_edit/yaml_edit.dart';
 /// does not declare yet, in the order of their paths.
 ///
 /// A file declared by hand, under any family, is left as it is.
-List<AssetFontFile> undeclaredFonts({
-  required AssetFolder root,
-  required String yaml,
-}) {
+List<AssetFontFile> undeclaredFonts({required AssetFolder root, required String yaml}) {
   final declared = declaredFontFamilies(yaml);
   return [
     for (final file in root.allFiles)
@@ -66,10 +63,7 @@ List<AssetFontFile> undeclaredFonts({
 ///           weight: 700
 ///           style: italic
 /// ```
-String declareFonts({
-  required String yaml,
-  required List<AssetFontFile> fonts,
-}) {
+String declareFonts({required String yaml, required List<AssetFontFile> fonts}) {
   if (fonts.isEmpty) return yaml;
   final byFamily = <String, List<AssetFontFile>>{};
   for (final font in fonts) {
@@ -84,11 +78,7 @@ String declareFonts({
 
 /// [yaml] with [files] declared in [family], which joins the families of
 /// `flutter: fonts:`, or creates that list.
-String _withFamilyFonts({
-  required String yaml,
-  required String family,
-  required List<AssetFontFile> files,
-}) {
+String _withFamilyFonts({required String yaml, required String family, required List<AssetFontFile> files}) {
   final flutter = switch (loadYamlNode(yaml)) {
     YamlMap(:final nodes) => nodes['flutter'],
     _ => null,
@@ -116,10 +106,7 @@ String _withFamilyFonts({
     return editor.toString();
   }
   final index = families.nodes.indexWhere(
-    (node) =>
-        node is YamlMap &&
-        node['family'] == family &&
-        node.nodes['fonts'] is YamlList,
+    (node) => node is YamlMap && node['family'] == family && node.nodes['fonts'] is YamlList,
   );
   if (index == -1) {
     return appendToBlockList(
@@ -132,11 +119,7 @@ String _withFamilyFonts({
   final declared = families.nodes[index];
   if (declared is YamlMap) {
     if (declared.nodes['fonts'] case final YamlList list) {
-      if (appendToBlockList(
-            yaml: yaml,
-            list: list,
-            lines: [for (final file in files) ..._entryLines(file)],
-          )
+      if (appendToBlockList(yaml: yaml, list: list, lines: [for (final file in files) ..._entryLines(file)])
           case final appended?) {
         return appended;
       }
@@ -150,10 +133,7 @@ String _withFamilyFonts({
 
 /// The lines of a new family [family] made of [files], as an item of
 /// `flutter: fonts:`.
-List<String> _familyLines({
-  required String family,
-  required List<AssetFontFile> files,
-}) => [
+List<String> _familyLines({required String family, required List<AssetFontFile> files}) => [
   '- family: ${yamlScalar(family)}',
   '  fonts:',
   for (final file in files)
@@ -164,8 +144,7 @@ List<String> _familyLines({
 /// family.
 List<String> _entryLines(AssetFontFile font) => [
   '- asset: ${yamlScalar(font.path)}',
-  if (font.face.weight != FontFace.regularWeight)
-    '  weight: ${font.face.weight}',
+  if (font.face.weight != FontFace.regularWeight) '  weight: ${font.face.weight}',
   if (font.face.isItalic) '  style: italic',
 ];
 

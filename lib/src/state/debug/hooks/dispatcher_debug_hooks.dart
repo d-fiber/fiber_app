@@ -46,10 +46,7 @@ void debugDispatcherNotify(ChangeNotifier notifier) {
 /// [isDeferred] tells that some builders are hidden and evaluate when they
 /// are shown.
 @internal
-void debugDispatcherFlushed({
-  required ChangeNotifier notifier,
-  required bool isDeferred,
-}) {
+void debugDispatcherFlushed({required ChangeNotifier notifier, required bool isDeferred}) {
   if (!kDebugMode || !debugRegistry.isEnabled) {
     // Disabled: `disable` judged the pending notifies and none was recorded
     // since, so the lookup is skipped on every flush.

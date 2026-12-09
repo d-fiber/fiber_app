@@ -44,21 +44,14 @@ final class ProviderDevToolsBody extends StatefulWidget {
   final Duration? pollInterval;
 
   /// The extension reading [service], refreshed every [pollInterval].
-  const ProviderDevToolsBody({
-    super.key,
-    required this.service,
-    this.pollInterval = const Duration(seconds: 1),
-  });
+  const ProviderDevToolsBody({super.key, required this.service, this.pollInterval = const Duration(seconds: 1)});
 
   @override
   State<ProviderDevToolsBody> createState() => _ProviderDevToolsBodyState();
 }
 
 final class _ProviderDevToolsBodyState extends State<ProviderDevToolsBody> {
-  late final _controller = ProviderController(
-    service: widget.service,
-    pollInterval: widget.pollInterval,
-  );
+  late final _controller = ProviderController(service: widget.service, pollInterval: widget.pollInterval);
 
   @override
   void dispose() {

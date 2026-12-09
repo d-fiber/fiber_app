@@ -41,10 +41,7 @@ import 'package:flutter/widgets.dart';
 /// [state] is the `ProviderOpacity` or `ProviderPaint` state, counted for
 /// the rebuild overlay.
 @internal
-void debugProviderRenderUpdate({
-  required ChangeNotifier notifier,
-  State? state,
-}) {
+void debugProviderRenderUpdate({required ChangeNotifier notifier, State? state}) {
   if (!kDebugMode || !debugRegistry.isEnabled) return;
   debugRegistry.onRenderUpdate(notifier);
   if (state != null) {

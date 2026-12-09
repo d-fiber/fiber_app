@@ -56,10 +56,7 @@ final class ViewCollector implements Builder {
   Future<void> build(BuildStep buildStep) async {
     final input = buildStep.inputId;
     if (!await _mayDeclareView(input: input, buildStep: buildStep)) return;
-    final views = _reader.viewsOf(
-      library: await buildStep.inputLibrary,
-      path: input.path,
-    );
+    final views = _reader.viewsOf(library: await buildStep.inputLibrary, path: input.path);
     if (views.isEmpty) return;
     await buildStep.writeAsString(
       input.changeExtension('.view.json'),
@@ -69,10 +66,7 @@ final class ViewCollector implements Builder {
 
   /// Whether [input] is a library of `lib/` written by hand whose text may
   /// declare a view.
-  static Future<bool> _mayDeclareView({
-    required AssetId input,
-    required BuildStep buildStep,
-  }) async =>
+  static Future<bool> _mayDeclareView({required AssetId input, required BuildStep buildStep}) async =>
       input.path.startsWith('lib/') &&
       !input.path.endsWith('.g.dart') &&
       ViewReader.mayDeclareView(await buildStep.readAsString(input)) &&

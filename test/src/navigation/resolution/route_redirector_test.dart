@@ -35,10 +35,7 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   test('a redirect to the location itself lets the navigation through', () {
     // Arrange
-    final redirector = RouteRedirector(
-      matcher: RouteMatcher(const []),
-      redirect: (state) => '${state.uri}',
-    );
+    final redirector = RouteRedirector(matcher: RouteMatcher(const []), redirect: (state) => '${state.uri}');
 
     // Act
     final target = redirector.targetOf(Uri.parse('/a'));
@@ -79,11 +76,7 @@ void main() {
     expect(
       targetOf,
       throwsA(
-        isA<RedirectLoopError>().having(
-          (error) => error.maxRedirects,
-          'maxRedirects',
-          RouteRedirector.maxRedirects,
-        ),
+        isA<RedirectLoopError>().having((error) => error.maxRedirects, 'maxRedirects', RouteRedirector.maxRedirects),
       ),
     );
   });

@@ -39,12 +39,7 @@ import 'package:flutter/rendering.dart';
 const _maxBadgeShifts = 12;
 
 /// The style of the count in a badge.
-const _badgeTextStyle = TextStyle(
-  color: Color(0xFFFFFFFF),
-  fontSize: 10,
-  height: 1,
-  fontWeight: FontWeight.w600,
-);
+const _badgeTextStyle = TextStyle(color: Color(0xFFFFFFFF), fontSize: 10, height: 1, fontWeight: FontWeight.w600);
 
 /// Paints the flashes and the badges of the rebuild overlay on [canvas],
 /// for an overlay of [size] painted at [offset], as of [now].
@@ -63,12 +58,7 @@ final class OverlayPainter {
   final Duration now;
 
   /// A painter on [canvas] for one paint of the overlay.
-  const OverlayPainter({
-    required this.canvas,
-    required this.offset,
-    required this.size,
-    required this.now,
-  });
+  const OverlayPainter({required this.canvas, required this.offset, required this.size, required this.now});
 
   /// Paints a fading flash over each target updated less than
   /// [overlayFlashDuration] ago.
@@ -76,15 +66,11 @@ final class OverlayPainter {
     for (final OverlayVisibleTarget(:target, :rect) in targets) {
       final age = overlayAgeOf(target: target, now: now);
       if (age >= overlayFlashDuration) continue;
-      final fading =
-          1 - age.inMicroseconds / overlayFlashDuration.inMicroseconds;
+      final fading = 1 - age.inMicroseconds / overlayFlashDuration.inMicroseconds;
       final color = target.color;
       final shifted = rect.shift(offset);
       canvas
-        ..drawRect(
-          shifted,
-          Paint()..color = color.withValues(alpha: 0.25 * fading),
-        )
+        ..drawRect(shifted, Paint()..color = color.withValues(alpha: 0.25 * fading))
         ..drawRect(
           shifted.deflate(1),
           Paint()
@@ -104,21 +90,10 @@ final class OverlayPainter {
         text: TextSpan(text: target.badgeText, style: _badgeTextStyle),
         textDirection: TextDirection.ltr,
       )..layout();
-      final badge = _placeBadge(
-        rect: rect,
-        badgeSize: Size(text.width + 8, text.height + 4),
-        placed: badges,
-      );
-      final shape = RRect.fromRectAndRadius(
-        badge.shift(offset),
-        const Radius.circular(4),
-      );
+      final badge = _placeBadge(rect: rect, badgeSize: Size(text.width + 8, text.height + 4), placed: badges);
+      final shape = RRect.fromRectAndRadius(badge.shift(offset), const Radius.circular(4));
       canvas
-        ..drawRRect(
-          shape,
-          Paint()
-            ..color = overlayHeatColor(overlayRateOf(target: target, now: now)),
-        )
+        ..drawRRect(shape, Paint()..color = overlayHeatColor(overlayRateOf(target: target, now: now)))
         ..drawRRect(
           shape,
           Paint()
@@ -139,11 +114,7 @@ final class OverlayPainter {
   ///
   /// Nested targets often share a corner: the badge is shifted left, then
   /// down when there is no room on the left.
-  Rect _placeBadge({
-    required Rect rect,
-    required Size badgeSize,
-    required List<OverlayBadge> placed,
-  }) {
+  Rect _placeBadge({required Rect rect, required Size badgeSize, required List<OverlayBadge> placed}) {
     final Size(:width, :height) = badgeSize;
     var badge = Rect.fromLTWH(
       clampDouble(rect.right - width, 0, math.max(0, size.width - width)),
@@ -151,15 +122,9 @@ final class OverlayPainter {
       width,
       height,
     );
-    for (
-      var i = 0;
-      i < _maxBadgeShifts && placed.any((b) => b.rect.overlaps(badge));
-      i++
-    ) {
+    for (var i = 0; i < _maxBadgeShifts && placed.any((b) => b.rect.overlaps(badge)); i++) {
       final left = badge.left - width - 2;
-      badge = left >= 0
-          ? badge.shift(Offset(left - badge.left, 0))
-          : badge.shift(Offset(0, height + 2));
+      badge = left >= 0 ? badge.shift(Offset(left - badge.left, 0)) : badge.shift(Offset(0, height + 2));
     }
     return badge;
   }

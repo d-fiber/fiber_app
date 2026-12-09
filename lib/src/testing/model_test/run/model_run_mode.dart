@@ -41,10 +41,8 @@ sealed class ModelRunMode {
   const ModelRunMode();
 
   /// The mode of `notifierModelTest(fakeAsync:, maxElapse:)`.
-  factory ModelRunMode.of({
-    required bool fakeAsync,
-    required Duration? maxElapse,
-  }) => fakeAsync ? FakeAsyncMode(maxElapse) : const RealAsyncMode();
+  factory ModelRunMode.of({required bool fakeAsync, required Duration? maxElapse}) =>
+      fakeAsync ? FakeAsyncMode(maxElapse) : const RealAsyncMode();
 
   /// The longest fake time elapsed after a step, or `null` for none.
   Duration? get maxElapse;
@@ -66,17 +64,11 @@ final class FakeAsyncMode extends ModelRunMode {
 
   @override
   Future<void> execute<T extends ChangeNotifier>(ModelRun<T> run) async {
-    runZonedGuarded(
-      () => FakeAsync().run((async) => _play(run: run, async: async)),
-      run.reportUncaught,
-    );
+    runZonedGuarded(() => FakeAsync().run((async) => _play(run: run, async: async)), run.reportUncaught);
     run.failOnUnhandledErrors('unhandled error after dispose');
   }
 
-  void _play<T extends ChangeNotifier>({
-    required ModelRun<T> run,
-    required FakeAsync async,
-  }) {
+  void _play<T extends ChangeNotifier>({required ModelRun<T> run, required FakeAsync async}) {
     var isDone = false;
     unawaited(run.play().whenComplete(() => isDone = true));
     try {
@@ -85,18 +77,13 @@ final class FakeAsyncMode extends ModelRunMode {
       // flushTimers throws a StateError when timers keep coming for an hour
       // of fake time.
       run.outcome.recordFailure(
-        failure: ModelRunFailure(
-          reason: 'timers did not settle within an hour of fake time',
-          details: '$error',
-        ),
+        failure: ModelRunFailure(reason: 'timers did not settle within an hour of fake time', details: '$error'),
       );
       return;
     }
     if (!isDone) {
       run.outcome.recordFailure(
-        failure: const ModelRunFailure(
-          reason: 'a step never completed (awaiting a future that never completes?)',
-        ),
+        failure: const ModelRunFailure(reason: 'a step never completed (awaiting a future that never completes?)'),
       );
       return;
     }

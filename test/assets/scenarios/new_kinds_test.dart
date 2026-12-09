@@ -37,18 +37,11 @@ import 'scenario_project.dart';
 const String _generated = 'lib/gen/assets.g.dart';
 
 /// An app holding two Poppins fonts, a shader and an image.
-ScenarioProject _appWithFontsAndShader({String pubspec = 'name: shop\n'}) =>
-    ScenarioProject.create()
-      ..write(file: 'pubspec.yaml', text: pubspec)
-      ..writeBytes(
-        file: 'assets/fonts/Poppins-Regular.ttf',
-        bytes: fixtureBytes('fonts/Poppins-Regular.ttf'),
-      )
-      ..writeBytes(
-        file: 'assets/fonts/Poppins-Bold.ttf',
-        bytes: fixtureBytes('fonts/Poppins-Bold.ttf'),
-      )
-      ..touch(['assets/shaders/ripple.frag', 'assets/images/logo.png']);
+ScenarioProject _appWithFontsAndShader({String pubspec = 'name: shop\n'}) => ScenarioProject.create()
+  ..write(file: 'pubspec.yaml', text: pubspec)
+  ..writeBytes(file: 'assets/fonts/Poppins-Regular.ttf', bytes: fixtureBytes('fonts/Poppins-Regular.ttf'))
+  ..writeBytes(file: 'assets/fonts/Poppins-Bold.ttf', bytes: fixtureBytes('fonts/Poppins-Bold.ttf'))
+  ..touch(['assets/shaders/ripple.frag', 'assets/images/logo.png']);
 
 void main() {
   test('assets declares the fonts and the shaders, once', () async {
@@ -126,9 +119,7 @@ void main() {
     expect(run.err, isEmpty);
     expect(
       gettersOf(app.read(_generated)),
-      contains(
-        "GenAssetBinary get hero => const GenAssetBinary('assets/anims/hero.riv');",
-      ),
+      contains("GenAssetBinary get hero => const GenAssetBinary('assets/anims/hero.riv');"),
     );
   });
 
@@ -164,8 +155,7 @@ void main() {
 
   test('clean deletes an unused font and its line in fonts:', () async {
     // Arrange
-    final app = _appWithFontsAndShader()
-      ..touch(['assets/fonts/Inter-Regular.ttf']);
+    final app = _appWithFontsAndShader()..touch(['assets/fonts/Inter-Regular.ttf']);
     await app.assets();
     app.write(
       file: 'lib/main.dart',

@@ -71,10 +71,7 @@ void main() {
 
     // Assert
     expect(getter, isA<LanguageSwitchGetter>());
-    expect(
-      getter.expression,
-      "switch (_language ?? S.current) { Language.fr => 'Suivant', _ => 'Next' }",
-    );
+    expect(getter.expression, "switch (_language ?? S.current) { Language.fr => 'Suivant', _ => 'Next' }");
   });
 
   test('the comment shows the fallback on one line', () {

@@ -56,11 +56,7 @@ void main() {
       // Act
       for (final duration in _durations) {
         for (final style in FormatStyle.values) {
-          final text = helper.format(
-            duration: duration,
-            style: style,
-            maxUnits: 4,
-          );
+          final text = helper.format(duration: duration, style: style, maxUnits: 4);
           if (text.trim().isEmpty || text.contains('{')) {
             wrong.add('$duration $style: $text');
           }
@@ -74,18 +70,12 @@ void main() {
     test('a negative duration shows its minus sign in $locale', () {
       // Arrange
       final helper = _helper(locale);
-      final minus = FormatLanguage.fixed(locale)
-          .decimalFormat
-          .symbols
-          .MINUS_SIGN;
+      final minus = FormatLanguage.fixed(locale).decimalFormat.symbols.MINUS_SIGN;
 
       // Act
       final texts = [
         for (final style in FormatStyle.values)
-          helper.format(
-            duration: const Duration(hours: -1, minutes: -5),
-            style: style,
-          ),
+          helper.format(duration: const Duration(hours: -1, minutes: -5), style: style),
       ];
 
       // Assert
@@ -164,10 +154,8 @@ void main() {
     final helper = _helper('en');
 
     // Act
-    String none() =>
-        helper.long(duration: const Duration(hours: 1), maxUnits: 0);
-    String negative() =>
-        helper.short(duration: const Duration(hours: 1), maxUnits: -1);
+    String none() => helper.long(duration: const Duration(hours: 1), maxUnits: 0);
+    String negative() => helper.short(duration: const Duration(hours: 1), maxUnits: -1);
 
     // Assert
     expect(none, throwsA(isA<InvalidMaxUnitsError>()));

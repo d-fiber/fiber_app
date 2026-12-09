@@ -59,13 +59,8 @@ final class DebugLiveSubscriptions {
 /// Anything left after dispose is a leak, typically a `dispose` override
 /// that does not call `super.dispose()`. Always empty outside debug mode.
 /// Used by `package:fiber_app/testing.dart`.
-DebugLiveSubscriptions debugLiveSubscriptions(
-  ProviderNotifier<Object?> notifier,
-) {
+DebugLiveSubscriptions debugLiveSubscriptions(ProviderNotifier<Object?> notifier) {
   if (!kDebugMode) return const DebugLiveSubscriptions();
   final resources = notifierResourcesOf(notifier);
-  return DebugLiveSubscriptions(
-    subscriptions: resources.subscriptions.length,
-    listenTo: resources.listeners.length,
-  );
+  return DebugLiveSubscriptions(subscriptions: resources.subscriptions.length, listenTo: resources.listeners.length);
 }

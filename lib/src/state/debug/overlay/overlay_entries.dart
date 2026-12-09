@@ -79,11 +79,7 @@ List<RebuildOverlayEntry> debugRebuildOverlayEntries() {
 
 /// The badge of [target] at [now], painted at [rect].
 @internal
-RebuildOverlayEntry overlayEntryOf({
-  required DebugOverlayTarget target,
-  required Duration now,
-  Rect? rect,
-}) {
+RebuildOverlayEntry overlayEntryOf({required DebugOverlayTarget target, required Duration now, Rect? rect}) {
   final rate = overlayRateOf(target: target, now: now);
   return RebuildOverlayEntry(
     id: target.id,
@@ -101,30 +97,21 @@ RebuildOverlayEntry overlayEntryOf({
 
 /// The time since the last build or update of [target], a day if none.
 @internal
-Duration overlayAgeOf({
-  required DebugOverlayTarget target,
-  required Duration now,
-}) {
+Duration overlayAgeOf({required DebugOverlayTarget target, required Duration now}) {
   final last = target.lastEventTime;
   return last == null ? _neverAge : now - last;
 }
 
 /// The builds or updates of [target] per second, over [overlayRateWindow].
 @internal
-double overlayRateOf({
-  required DebugOverlayTarget target,
-  required Duration now,
-}) =>
-    target.eventsSince(now - overlayRateWindow) /
-    (overlayRateWindow.inMicroseconds / Duration.microsecondsPerSecond);
+double overlayRateOf({required DebugOverlayTarget target, required Duration now}) =>
+    target.eventsSince(now - overlayRateWindow) / (overlayRateWindow.inMicroseconds / Duration.microsecondsPerSecond);
 
 /// The background of a badge: dark at 0 rebuilds per second, orange at half
 /// [RebuildOverlayEntry.hotRate], red above.
 @internal
 Color overlayHeatColor(double rate) {
   final t = clampDouble(rate / RebuildOverlayEntry.hotRate, 0, 1);
-  final color = t < 0.5
-      ? Color.lerp(_cold, _warm, t * 2)
-      : Color.lerp(_warm, _hot, (t - 0.5) * 2);
+  final color = t < 0.5 ? Color.lerp(_cold, _warm, t * 2) : Color.lerp(_warm, _hot, (t - 0.5) * 2);
   return color ?? _cold;
 }

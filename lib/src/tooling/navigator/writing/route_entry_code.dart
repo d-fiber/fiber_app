@@ -80,43 +80,30 @@ final class _RouteEntryCode {
   /// parsed path parameters when there are some.
   String get _buildBody {
     if (_parsedPathParameters.isEmpty) return '=> $_screen';
-    final locals = [
-      for (final parameter in _parsedPathParameters)
-        _localDeclarationOf(parameter),
-    ];
-    final missing = [
-      for (final parameter in _parsedPathParameters)
-        '${_localOf(parameter)} == null',
-    ];
+    final locals = [for (final parameter in _parsedPathParameters) _localDeclarationOf(parameter)];
+    final missing = [for (final parameter in _parsedPathParameters) '${_localOf(parameter)} == null'];
     return '{ ${locals.join(' ')} '
         'if (${missing.join(' || ')}) { return null; } '
         'return $_screen; }';
   }
 
   /// The call of the constructor of the screen.
-  String get _screen =>
-      '${view.classCode}(${view.parameters.map(_argumentCode).join(', ')})';
+  String get _screen => '${view.classCode}(${view.parameters.map(_argumentCode).join(', ')})';
 
   /// [parameter] as a named argument of the constructor.
   String _argumentCode(ViewParameter parameter) {
     final value = switch (parameter) {
       PathParameter() => _wrapped(
         parameter: parameter,
-        value: _parsedPathParameters.contains(parameter)
-            ? _localOf(parameter)
-            : _pathText(parameter),
+        value: _parsedPathParameters.contains(parameter) ? _localOf(parameter) : _pathText(parameter),
       ),
       QueryParameter() => _wrappedWhenPresent(
         parameter: parameter,
-        value: _readCode(
-          parameter: parameter,
-          from: "\$state.query('${parameter.name}')",
-        ),
+        value: _readCode(parameter: parameter, from: "\$state.query('${parameter.name}')"),
       ),
     };
     return switch (parameter) {
-      QueryParameter(:final defaultValue?) =>
-        '${parameter.name}: $value ?? $defaultValue',
+      QueryParameter(:final defaultValue?) => '${parameter.name}: $value ?? $defaultValue',
       _ => '${parameter.name}: $value',
     };
   }
@@ -129,40 +116,28 @@ final class _RouteEntryCode {
   }
 
   /// The local that holds the parsed value of [parameter]: `$0`.
-  String _localOf(PathParameter parameter) =>
-      '\$${_parsedPathParameters.indexOf(parameter)}';
+  String _localOf(PathParameter parameter) => '\$${_parsedPathParameters.indexOf(parameter)}';
 
   /// The text of the path the value of [parameter] is in.
-  static String _pathText(PathParameter parameter) =>
-      "\$state.path('${parameter.name}')";
+  static String _pathText(PathParameter parameter) => "\$state.path('${parameter.name}')";
 
   /// The expression that reads the value of [parameter] from the URL text
   /// [from]: the text itself, or the call of the parser of its kind.
-  static String _readCode({
-    required ViewParameter parameter,
-    required String from,
-  }) => switch (parameter.kind) {
+  static String _readCode({required ViewParameter parameter, required String from}) => switch (parameter.kind) {
     UrlValueKind(parser: null) => from,
-    UrlValueKind.enumValue =>
-      '${parameter.kind.parser}(values: ${parameter.valueType}.values, text: $from)',
+    UrlValueKind.enumValue => '${parameter.kind.parser}(values: ${parameter.valueType}.values, text: $from)',
     UrlValueKind(:final parser?) => '$parser($from)',
   };
 
   /// The [value] of [parameter], which is never `null`, wrapped in its
   /// extension type when it has one.
-  static String _wrapped({
-    required ViewParameter parameter,
-    required String value,
-  }) => parameter.representationField == null
-      ? value
-      : '${parameter.type}($value)';
+  static String _wrapped({required ViewParameter parameter, required String value}) =>
+      parameter.representationField == null ? value : '${parameter.type}($value)';
 
   /// The [value] of [parameter], which may be `null`, wrapped in its
   /// extension type when it has one and the value is there.
-  static String _wrappedWhenPresent({
-    required ViewParameter parameter,
-    required String value,
-  }) => parameter.representationField == null
+  static String _wrappedWhenPresent({required ViewParameter parameter, required String value}) =>
+      parameter.representationField == null
       ? value
       : 'switch ($value) { final \$value? => ${parameter.type}(\$value), '
             'null => null }';

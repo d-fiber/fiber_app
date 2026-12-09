@@ -92,10 +92,7 @@ final class RenderRebuildOverlay extends RenderProxyBox {
   }
 
   /// Whether this overlay paints the badges.
-  bool get isActive =>
-      debugShowRebuildOverlay.value &&
-      debugRegistry.isEnabled &&
-      identical(primary, this);
+  bool get isActive => debugShowRebuildOverlay.value && debugRegistry.isEnabled && identical(primary, this);
 
   /// The badges painted by the last paint, in local coordinates.
   @visibleForTesting
@@ -161,9 +158,7 @@ final class RenderRebuildOverlay extends RenderProxyBox {
         final pressed = _pressed;
         _pressed = null;
         if (pressed != null && _regionAt(event.localPosition) == pressed) {
-          debugPrint(
-            'provider: ${pressed.describe(badges: _badges, now: debugOverlayNow())}',
-          );
+          debugPrint('provider: ${pressed.describe(badges: _badges, now: debugOverlayNow())}');
         }
       case PointerCancelEvent():
         _pressed = null;
@@ -185,19 +180,11 @@ final class RenderRebuildOverlay extends RenderProxyBox {
     canvas
       ..save()
       ..clipRect((Offset.zero & size).shift(offset));
-    final painter = OverlayPainter(
-      canvas: canvas,
-      offset: offset,
-      size: size,
-      now: now,
-    );
+    final painter = OverlayPainter(canvas: canvas, offset: offset, size: size, now: now);
     // Flashes first, below all the badges.
     painter.paintFlashes(targets);
     final badges = painter.paintBadges(targets);
-    _legend = OverlayLegend(
-      size: size,
-      view: _view,
-    ).paint(canvas: canvas, offset: offset);
+    _legend = OverlayLegend(size: size, view: _view).paint(canvas: canvas, offset: offset);
     canvas.restore();
     _badges = badges;
     _painted = _signature(targets);
@@ -208,10 +195,7 @@ final class RenderRebuildOverlay extends RenderProxyBox {
     if (!attached || !isActive) return;
     final now = debugOverlayNow();
     final targets = _visibleTargets();
-    final isAnimating = targets.any(
-      (visible) =>
-          overlayAgeOf(target: visible.target, now: now) < overlayRateWindow,
-    );
+    final isAnimating = targets.any((visible) => overlayAgeOf(target: visible.target, now: now) < overlayRateWindow);
     if (isAnimating || !listEquals(_signature(targets), _painted)) {
       markNeedsPaint();
     }
@@ -251,10 +235,7 @@ final class RenderRebuildOverlay extends RenderProxyBox {
     return [
       for (final target in debugOverlayTargets())
         if (overlayGlobalRect(target: target, root: root) case final rect?)
-          OverlayVisibleTarget(
-            target: target,
-            rect: MatrixUtils.transformRect(inverse, rect),
-          ),
+          OverlayVisibleTarget(target: target, rect: MatrixUtils.transformRect(inverse, rect)),
     ];
   }
 

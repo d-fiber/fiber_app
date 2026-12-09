@@ -38,5 +38,4 @@ import 'package:fiber_app/src/tooling/strings/unused/unused_strings_command.dart
 /// dart run fiber_app:strings_unused lib/src/common/strings/strings.csv
 /// dart run fiber_app:strings_unused lib/src/common/strings/strings.csv --include-test --fail
 /// ```
-Future<void> main(List<String> arguments) =>
-    const UnusedStringsCommand().run(arguments);
+Future<void> main(List<String> arguments) => const UnusedStringsCommand().run(arguments);

@@ -92,11 +92,7 @@ final class UselessNotifyJudge {
   /// [settled] is a builder that is still dirty, because it is building,
   /// but will not rebuild because of these notifies. With [isForced], the
   /// notifies are judged even if a builder still checks on build.
-  void judgeAwaiting({
-    required NotifierRecord notifier,
-    bool isForced = false,
-    ConsumerRecord? settled,
-  }) {
+  void judgeAwaiting({required NotifierRecord notifier, bool isForced = false, ConsumerRecord? settled}) {
     final awaiting = List.of(notifier.awaiting);
     notifier.awaiting.clear();
     for (final notify in awaiting) {
@@ -111,10 +107,7 @@ final class UselessNotifyJudge {
 
   /// Counts [notify] as useless for [notifier], posts it to DevTools and
   /// prints it when `ProviderDebug.warnOnUselessNotify` asks for it.
-  void _report({
-    required NotifierRecord notifier,
-    required PendingNotify notify,
-  }) {
+  void _report({required NotifierRecord notifier, required PendingNotify notify}) {
     final frames = debugNotifyFrames(notify.stack);
     final origin = frames.isEmpty ? '<unknown>' : frames.first;
     notifier.uselessNotifies++;
@@ -123,12 +116,7 @@ final class UselessNotifyJudge {
       ..stack = frames;
     postProviderEvent(
       eventKind: providerUselessNotifyEvent,
-      eventData: {
-        'notifierId': notifier.id,
-        'notifierType': notifier.type,
-        'origin': origin,
-        'count': site.count,
-      },
+      eventData: {'notifierId': notifier.id, 'notifierType': notifier.type, 'origin': origin, 'count': site.count},
     );
     if (debugWarnOnUselessNotify) {
       debugPrint(

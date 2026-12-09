@@ -50,8 +50,7 @@ import 'package:flutter/widgets.dart';
 ///
 /// Each notifier can also be read lower in the tree with
 /// `context.read<P1>()`. The two types must be different.
-final class ProviderMulti2<P1 extends ChangeNotifier, P2 extends ChangeNotifier>
-    extends ProviderMulti {
+final class ProviderMulti2<P1 extends ChangeNotifier, P2 extends ChangeNotifier> extends ProviderMulti {
   /// Creates notifier 1, once.
   final P1 Function() create1;
 
@@ -59,24 +58,14 @@ final class ProviderMulti2<P1 extends ChangeNotifier, P2 extends ChangeNotifier>
   final P2 Function() create2;
 
   /// Builds the screen once. Never rebuilt by `notifyListeners()`.
-  final Widget Function(BuildContext context, P1 provider1, P2 provider2)
-  builder;
+  final Widget Function(BuildContext context, P1 provider1, P2 provider2) builder;
 
   /// The notifiers created by the `create` functions, given to [builder].
-  const ProviderMulti2({
-    super.key,
-    required this.create1,
-    required this.create2,
-    required this.builder,
-  });
+  const ProviderMulti2({super.key, required this.create1, required this.create2, required this.builder});
 
   @override
-  List<ProviderMultiSlot<ChangeNotifier>> get slots => [
-    ProviderMultiSlot<P1>(create1),
-    ProviderMultiSlot<P2>(create2),
-  ];
+  List<ProviderMultiSlot<ChangeNotifier>> get slots => [ProviderMultiSlot<P1>(create1), ProviderMultiSlot<P2>(create2)];
 
   @override
-  Widget buildScreen(BuildContext context) =>
-      builder(context, findNotifier<P1>(context), findNotifier<P2>(context));
+  Widget buildScreen(BuildContext context) => builder(context, findNotifier<P1>(context), findNotifier<P2>(context));
 }

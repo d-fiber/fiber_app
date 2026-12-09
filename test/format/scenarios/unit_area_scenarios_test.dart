@@ -40,44 +40,16 @@ final class _AreaCase {
   final List<String> metric;
   final List<String> imperial;
 
-  const _AreaCase({
-    required this.tag,
-    required this.metric,
-    required this.imperial,
-  });
+  const _AreaCase({required this.tag, required this.metric, required this.imperial});
 }
 
 const List<_AreaCase> _cases = [
-  _AreaCase(
-    tag: 'en_US',
-    metric: ['52 m²', '2.5 ha', '3.0 km²'],
-    imperial: ['560 sq ft', '4.9 ac', '1.9 sq mi'],
-  ),
-  _AreaCase(
-    tag: 'en_GB',
-    metric: ['52 m²', '2.5 ha', '3.0 km²'],
-    imperial: ['560 sq ft', '4.9 ac', '1.9 sq mi'],
-  ),
-  _AreaCase(
-    tag: 'fr',
-    metric: ['52 m²', '2,5 ha', '3,0 km²'],
-    imperial: ['560 pi²', '4,9 ac', '1,9 mi²'],
-  ),
-  _AreaCase(
-    tag: 'de',
-    metric: ['52 m²', '2,5 ha', '3,0 km²'],
-    imperial: ['560 ft²', '4,9 ac', '1,9 mi²'],
-  ),
-  _AreaCase(
-    tag: 'ar',
-    metric: ['52 م²', '2.5 هكتار', '3.0 كم²'],
-    imperial: ['560 قدم²', '4.9 فدان', '1.9 ميل²'],
-  ),
-  _AreaCase(
-    tag: 'ja',
-    metric: ['52 m²', '2.5 ha', '3.0 km²'],
-    imperial: ['560 ft²', '4.9 ac', '1.9 mi²'],
-  ),
+  _AreaCase(tag: 'en_US', metric: ['52 m²', '2.5 ha', '3.0 km²'], imperial: ['560 sq ft', '4.9 ac', '1.9 sq mi']),
+  _AreaCase(tag: 'en_GB', metric: ['52 m²', '2.5 ha', '3.0 km²'], imperial: ['560 sq ft', '4.9 ac', '1.9 sq mi']),
+  _AreaCase(tag: 'fr', metric: ['52 m²', '2,5 ha', '3,0 km²'], imperial: ['560 pi²', '4,9 ac', '1,9 mi²']),
+  _AreaCase(tag: 'de', metric: ['52 m²', '2,5 ha', '3,0 km²'], imperial: ['560 ft²', '4,9 ac', '1,9 mi²']),
+  _AreaCase(tag: 'ar', metric: ['52 م²', '2.5 هكتار', '3.0 كم²'], imperial: ['560 قدم²', '4.9 فدان', '1.9 ميل²']),
+  _AreaCase(tag: 'ja', metric: ['52 m²', '2.5 ha', '3.0 km²'], imperial: ['560 ft²', '4.9 ac', '1.9 mi²']),
 ];
 
 void main() {
@@ -136,14 +108,8 @@ void main() {
     final helper = _helper('en_US');
 
     // Act
-    final hectare = helper.area(
-      area: Area.squareMeters(9999.6),
-      system: .metric,
-    );
-    final squareKilometer = helper.area(
-      area: Area.hectares(99.96),
-      system: .metric,
-    );
+    final hectare = helper.area(area: Area.squareMeters(9999.6), system: .metric);
+    final squareKilometer = helper.area(area: Area.hectares(99.96), system: .metric);
     final acre = helper.area(
       area: Area.of(value: 43559.6, unit: .squareFoot),
       system: .imperial,
@@ -182,14 +148,7 @@ void main() {
     ].map(normalize);
 
     // Assert
-    expect(texts, [
-      '1 square meter',
-      '2 square meters',
-      '1,2 hectare',
-      '2,5 hectares',
-      'فدان',
-      '3 فدان',
-    ]);
+    expect(texts, ['1 square meter', '2 square meters', '1,2 hectare', '2,5 hectares', 'فدان', '3 فدان']);
   });
 
   test('refuses a count of digits out of range', () {

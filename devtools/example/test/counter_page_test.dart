@@ -31,19 +31,14 @@ import 'package:fiber_app/fiber_app.dart';
 import 'package:fiber_app/testing.dart';
 import 'package:provider_devtools_example/counter_page.dart';
 
-ConsumerStats _consumer(String label) =>
-    ProviderDebug.stats.consumers.singleWhere((c) => c.label == label);
+ConsumerStats _consumer(String label) => ProviderDebug.stats.consumers.singleWhere((c) => c.label == label);
 
-NotifierStats _counter() => ProviderDebug.stats.notifiers.singleWhere(
-  (n) => n.type == 'CounterViewModel',
-);
+NotifierStats _counter() => ProviderDebug.stats.notifiers.singleWhere((n) => n.type == 'CounterViewModel');
 
 void main() {
   setUp(resetProviderStats);
 
-  testWidgets('a tap on plus rebuilds the count and skips the name', (
-    tester,
-  ) async {
+  testWidgets('a tap on plus rebuilds the count and skips the name', (tester) async {
     await tester.pumpWidget(const MaterialApp(home: CounterPage()));
 
     await expectRebuilds(
@@ -56,9 +51,7 @@ void main() {
     expectNoUselessNotifies();
   });
 
-  testWidgets('refresh is a useless notify from CounterViewModel.refresh', (
-    tester,
-  ) async {
+  testWidgets('refresh is a useless notify from CounterViewModel.refresh', (tester) async {
     await tester.pumpWidget(const MaterialApp(home: CounterPage()));
 
     await tester.tap(find.byTooltip('Refresh'));
@@ -66,15 +59,10 @@ void main() {
 
     final counter = _counter();
     expect(counter.uselessNotifies, 1);
-    expect(
-      counter.uselessSites.single.origin,
-      startsWith('CounterViewModel.refresh'),
-    );
+    expect(counter.uselessSites.single.origin, startsWith('CounterViewModel.refresh'));
   });
 
-  testWidgets('both builders point to the counter in the graph', (
-    tester,
-  ) async {
+  testWidgets('both builders point to the counter in the graph', (tester) async {
     await tester.pumpWidget(const MaterialApp(home: CounterPage()));
 
     final counter = _counter();

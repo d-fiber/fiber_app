@@ -34,12 +34,7 @@ import 'package:meta/meta.dart';
 @internal
 final class ListPatternParts {
   /// A pattern CLDR does not define.
-  static const ListPatternParts empty = ListPatternParts(
-    two: '',
-    start: '',
-    middle: '',
-    end: '',
-  );
+  static const ListPatternParts empty = ListPatternParts(two: '', start: '', middle: '', end: '');
 
   /// The join of a list of two items.
   final String two;
@@ -54,21 +49,11 @@ final class ListPatternParts {
   final String end;
 
   /// The joins of a list pattern.
-  const ListPatternParts({
-    required this.two,
-    required this.start,
-    required this.middle,
-    required this.end,
-  });
+  const ListPatternParts({required this.two, required this.start, required this.middle, required this.end});
 
   /// A list pattern of `listPatterns.json`.
   factory ListPatternParts.fromJson(Map<String, Object?> json) {
     String part(String key) => json[key]?.toString() ?? '';
-    return ListPatternParts(
-      two: part('2'),
-      start: part('start'),
-      middle: part('middle'),
-      end: part('end'),
-    );
+    return ListPatternParts(two: part('2'), start: part('start'), middle: part('middle'), end: part('end'));
   }
 }

@@ -160,22 +160,19 @@ ${[for (final id in trickyTexts.keys) "      '$id': content.S.content.$id,"].joi
 ''';
 
 void main() {
-  test(
-    'the generated code compiles and resolves languages at run time',
-    () async {
-      // Arrange
-      final files = {
-        'lib/gen/content.g.dart': generatedOf(trickyCsv()),
-        'lib/gen/world.g.dart': generatedOf(_worldCsv),
-        'lib/gen/europe.g.dart': generatedOf(_europeCsv),
-        'test/strings_test.dart': _appTest(),
-      };
+  test('the generated code compiles and resolves languages at run time', () async {
+    // Arrange
+    final files = {
+      'lib/gen/content.g.dart': generatedOf(trickyCsv()),
+      'lib/gen/world.g.dart': generatedOf(_worldCsv),
+      'lib/gen/europe.g.dart': generatedOf(_europeCsv),
+      'test/strings_test.dart': _appTest(),
+    };
 
-      // Act
-      final output = await runFlutterApp(files);
+    // Act
+    final output = await runFlutterApp(files);
 
-      // Assert
-      expect(output, contains('All tests passed!'));
-    },
-  );
+    // Assert
+    expect(output, contains('All tests passed!'));
+  });
 }

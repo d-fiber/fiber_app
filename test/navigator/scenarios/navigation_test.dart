@@ -38,27 +38,22 @@ import 'package:flutter_test/flutter_test.dart';
 import 'support/sample_app.dart';
 
 /// The route of the screen showing [label].
-ModalRoute<Object?>? _routeOf({
-  required WidgetTester tester,
-  required String label,
-}) => ModalRoute.of(tester.element(find.text(label, skipOffstage: false)));
+ModalRoute<Object?>? _routeOf({required WidgetTester tester, required String label}) =>
+    ModalRoute.of(tester.element(find.text(label, skipOffstage: false)));
 
 /// Sends the platform message of a browser back or forward to [location],
 /// whose saved stack is [locations].
-Future<void> _restore({
-  required WidgetTester tester,
-  required String location,
-  required List<String> locations,
-}) => tester.binding.defaultBinaryMessenger.handlePlatformMessage(
-  SystemChannels.navigation.name,
-  SystemChannels.navigation.codec.encodeMethodCall(
-    MethodCall('pushRouteInformation', {
-      'location': location,
-      'state': {'locations': locations},
-    }),
-  ),
-  (_) {},
-);
+Future<void> _restore({required WidgetTester tester, required String location, required List<String> locations}) =>
+    tester.binding.defaultBinaryMessenger.handlePlatformMessage(
+      SystemChannels.navigation.name,
+      SystemChannels.navigation.codec.encodeMethodCall(
+        MethodCall('pushRouteInformation', {
+          'location': location,
+          'state': {'locations': locations},
+        }),
+      ),
+      (_) {},
+    );
 
 /// A screen that navigates while it builds.
 final class _EagerScreen extends StatelessWidget {
@@ -73,9 +68,7 @@ final class _EagerScreen extends StatelessWidget {
 
 void main() {
   group('stack', () {
-    testWidgets('push, replace and go build the expected stacks', (
-      tester,
-    ) async {
+    testWidgets('push, replace and go build the expected stacks', (tester) async {
       // Arrange
       final router = await pumpRouter(tester: tester, router: sampleRouter());
 
@@ -96,9 +89,7 @@ void main() {
       expect(labelsOf(router), ['/d']);
     });
 
-    testWidgets('replacing a pushed screen completes its push with null', (
-      tester,
-    ) async {
+    testWidgets('replacing a pushed screen completes its push with null', (tester) async {
       // Arrange
       final router = await pumpRouter(tester: tester, router: sampleRouter());
       final first = router.push<int>(location: '/a');
@@ -142,9 +133,7 @@ void main() {
       expect(find.text('home'), findsOneWidget);
     });
 
-    testWidgets('popUntil closes down to the last screen of a type', (
-      tester,
-    ) async {
+    testWidgets('popUntil closes down to the last screen of a type', (tester) async {
       // Arrange
       final router = await pumpRouter(tester: tester, router: sampleRouter());
       for (final location in ['/item/1', '/a', '/item/2', '/b', '/c']) {
@@ -160,9 +149,7 @@ void main() {
       expect(labelsOf(router), ['/home', '/item/1', '/a', '/item/2']);
     });
 
-    testWidgets('popUntil a type not in the stack closes down to the root', (
-      tester,
-    ) async {
+    testWidgets('popUntil a type not in the stack closes down to the root', (tester) async {
       // Arrange
       final router = await pumpRouter(tester: tester, router: sampleRouter());
       unawaited(router.push<void>(location: '/a'));
@@ -243,10 +230,7 @@ void main() {
       expect(fade?.transitionDuration, const Duration(milliseconds: 250));
       expect(instant?.transitionDuration, Duration.zero);
       expect(grow?.transitionDuration, const Duration(milliseconds: 400));
-      expect(
-        grow?.reverseTransitionDuration,
-        const Duration(milliseconds: 100),
-      );
+      expect(grow?.reverseTransitionDuration, const Duration(milliseconds: 100));
     });
 
     testWidgets('a fade is half way after half its duration', (tester) async {
@@ -259,44 +243,26 @@ void main() {
       await tester.pump(const Duration(milliseconds: 125));
 
       // Assert
-      expect(
-        _routeOf(tester: tester, label: 'fade')?.animation?.value,
-        closeTo(0.5, 0.01),
-      );
+      expect(_routeOf(tester: tester, label: 'fade')?.animation?.value, closeTo(0.5, 0.01));
       expect(find.text('home', skipOffstage: false), findsOneWidget);
     });
 
-    testWidgets('the transition of a call wins over the one of the view', (
-      tester,
-    ) async {
+    testWidgets('the transition of a call wins over the one of the view', (tester) async {
       // Arrange
       final router = await pumpRouter(tester: tester, router: sampleRouter());
 
       // Act
-      unawaited(
-        router.push<void>(
-          location: '/fade',
-          transition: NavigatorTransition.none,
-        ),
-      );
+      unawaited(router.push<void>(location: '/fade', transition: NavigatorTransition.none));
       await tester.pump();
 
       // Assert
-      expect(
-        _routeOf(tester: tester, label: 'fade')?.transitionDuration,
-        Duration.zero,
-      );
+      expect(_routeOf(tester: tester, label: 'fade')?.transitionDuration, Duration.zero);
     });
 
     testWidgets('gesturePop false turns the back swipe off', (tester) async {
       // Arrange
       final router = await pumpRouter(tester: tester, router: sampleRouter());
-      unawaited(
-        router.push<void>(
-          location: '/a',
-          transition: NavigatorTransition.cupertino,
-        ),
-      );
+      unawaited(router.push<void>(location: '/a', transition: NavigatorTransition.cupertino));
       await tester.pumpAndSettle();
 
       // Act
@@ -306,10 +272,7 @@ void main() {
       // Assert
       final locked = _routeOf(tester: tester, label: 'locked');
       final open = _routeOf(tester: tester, label: 'a');
-      expect(
-        (locked! as CupertinoRouteTransitionMixin<Object?>).popGestureEnabled,
-        isFalse,
-      );
+      expect((locked! as CupertinoRouteTransitionMixin<Object?>).popGestureEnabled, isFalse);
       expect(open, isA<CupertinoRouteTransitionMixin<Object?>>());
     });
   });
@@ -348,18 +311,10 @@ void main() {
       final opened = router.stack.value[1];
 
       // Act
-      await _restore(
-        tester: tester,
-        location: '/a',
-        locations: const ['/home', '/note?note=kept', '/a'],
-      );
+      await _restore(tester: tester, location: '/a', locations: const ['/home', '/note?note=kept', '/a']);
       await tester.pumpAndSettle();
       final kept = router.stack.value[1];
-      await _restore(
-        tester: tester,
-        location: '/note?note=again',
-        locations: const ['/b', '/note?note=again'],
-      );
+      await _restore(tester: tester, location: '/note?note=again', locations: const ['/b', '/note?note=again']);
       await tester.pumpAndSettle();
 
       // Assert
@@ -368,9 +323,7 @@ void main() {
       expect(find.text('note <again>'), findsOneWidget);
     });
 
-    testWidgets('a deep link opens the screen with the values of its URL', (
-      tester,
-    ) async {
+    testWidgets('a deep link opens the screen with the values of its URL', (tester) async {
       // Arrange
       await pumpRouter(tester: tester, router: sampleRouter());
 
@@ -398,9 +351,7 @@ void main() {
       expect(router.location.value, Uri.parse('/item/19'));
     });
 
-    testWidgets('a pop right after a push closes the pushed screen', (
-      tester,
-    ) async {
+    testWidgets('a pop right after a push closes the pushed screen', (tester) async {
       // Arrange
       final router = await pumpRouter(tester: tester, router: sampleRouter());
 
@@ -419,11 +370,7 @@ void main() {
       // Arrange
       final router = AppRouter(
         routes: [
-          ViewRoute(
-            path: '/',
-            view: _EagerScreen,
-            build: (_) => const _EagerScreen(),
-          ),
+          ViewRoute(path: '/', view: _EagerScreen, build: (_) => const _EagerScreen()),
           ...sampleRoutes().skip(1),
         ],
       );
@@ -441,10 +388,7 @@ void main() {
     testWidgets('a navigation after the router is disposed throws a '
         'DisposedAppRouterError', (tester) async {
       // Arrange
-      final router = AppRouter(
-        routes: sampleRoutes(),
-        initialLocation: '/home',
-      );
+      final router = AppRouter(routes: sampleRoutes(), initialLocation: '/home');
       await pumpRouter(tester: tester, router: router);
       await tester.pumpWidget(const SizedBox());
       router.dispose();
@@ -475,9 +419,7 @@ void main() {
       expect(find.text('b'), findsOneWidget);
     });
 
-    testWidgets('a navigator nested in a screen still finds the router', (
-      tester,
-    ) async {
+    testWidgets('a navigator nested in a screen still finds the router', (tester) async {
       // Arrange
       final router = AppRouter(
         routes: [
@@ -487,9 +429,7 @@ void main() {
             build: (_) => Navigator(
               onGenerateRoute: (_) => MaterialPageRoute<void>(
                 builder: (context) => TextButton(
-                  onPressed: () => unawaited(
-                    AppRouter.of(context).push<void>(location: '/a'),
-                  ),
+                  onPressed: () => unawaited(AppRouter.of(context).push<void>(location: '/a')),
                   child: const Text('inner'),
                 ),
               ),
@@ -511,26 +451,18 @@ void main() {
   });
 
   group('platform', () {
-    testWidgets('the URL reported to the platform follows the stack', (
-      tester,
-    ) async {
+    testWidgets('the URL reported to the platform follows the stack', (tester) async {
       // Arrange
       final reported = <String>[];
-      tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
-        SystemChannels.navigation,
-        (call) async {
-          if (call.method == 'routeInformationUpdated') {
-            final arguments = call.arguments as Map<Object?, Object?>;
-            reported.add('${arguments['uri']} ${arguments['replace']}');
-          }
-          return null;
-        },
-      );
+      tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.navigation, (call) async {
+        if (call.method == 'routeInformationUpdated') {
+          final arguments = call.arguments as Map<Object?, Object?>;
+          reported.add('${arguments['uri']} ${arguments['replace']}');
+        }
+        return null;
+      });
       addTearDown(
-        () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
-          SystemChannels.navigation,
-          null,
-        ),
+        () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.navigation, null),
       );
       final router = await pumpRouter(tester: tester, router: sampleRouter());
 

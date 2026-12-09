@@ -38,8 +38,7 @@ import 'package:source_gen/source_gen.dart';
 /// class in the source.
 sealed class ViewRefusal extends InvalidGenerationSource {
   /// The refusal of [view] with [message].
-  ViewRefusal({required String message, required Element view})
-    : super(message, element: view);
+  ViewRefusal({required String message, required Element view}) : super(message, element: view);
 }
 
 /// The `name` of the annotation is not lowerCamelCase: it would not name
@@ -59,15 +58,13 @@ final class InvalidViewNameRefusal extends ViewRefusal {
 /// which the route could build.
 final class UnsupportedViewClassRefusal extends ViewRefusal {
   /// The refusal of [view], for [problem].
-  UnsupportedViewClassRefusal({
-    required Element view,
-    required ViewClassProblem problem,
-  }) : super(
-         message:
-             '@NavigatorView goes on a public, concrete, non-generic widget: '
-             '${view.name ?? ''} ${problem.description}.',
-         view: view,
-       );
+  UnsupportedViewClassRefusal({required Element view, required ViewClassProblem problem})
+    : super(
+        message:
+            '@NavigatorView goes on a public, concrete, non-generic widget: '
+            '${view.name ?? ''} ${problem.description}.',
+        view: view,
+      );
 }
 
 /// Why a declaration cannot be the screen of a route.
@@ -137,14 +134,11 @@ final class UnsupportedTransitionRefusal extends ViewRefusal {
 /// The file of the view is outside the folder the routes start from.
 final class ViewOutsideRootRefusal extends ViewRefusal {
   /// The refusal of [view], whose file is in [folder], outside of [root].
-  ViewOutsideRootRefusal({
-    required ClassElement view,
-    required String folder,
-    required String root,
-  }) : super(
-         message:
-             'This view is in $folder, outside of the root of the routes '
-             '($root, the "root" option of fiber_app|views in build.yaml).',
-         view: view,
-       );
+  ViewOutsideRootRefusal({required ClassElement view, required String folder, required String root})
+    : super(
+        message:
+            'This view is in $folder, outside of the root of the routes '
+            '($root, the "root" option of fiber_app|views in build.yaml).',
+        view: view,
+      );
 }

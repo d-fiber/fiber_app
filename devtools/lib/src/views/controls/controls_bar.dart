@@ -66,18 +66,14 @@ final class ControlsBar extends StatelessWidget {
             label: 'Tracking',
             tooltip: 'ProviderDebug.enable() / disable()',
             value: stats?.isTracking ?? false,
-            onChanged: isConnected
-                ? (value) => unawaited(controller.setTracking(value))
-                : null,
+            onChanged: isConnected ? (value) => unawaited(controller.setTracking(value)) : null,
           ),
           LabeledSwitch(
             key: const Key('overlay-switch'),
             label: 'Rebuild overlay',
             tooltip: 'ProviderDebug.showRebuildOverlay: badges on the device',
             value: controller.overlay?.isShown ?? false,
-            onChanged: isConnected
-                ? (value) => unawaited(controller.setOverlay(value))
-                : null,
+            onChanged: isConnected ? (value) => unawaited(controller.setOverlay(value)) : null,
           ),
           LabeledSwitch(
             key: const Key('explain-switch'),
@@ -88,9 +84,7 @@ final class ControlsBar extends StatelessWidget {
                 : 'ProviderDebug.explainRebuilds: debugPrint each rebuild '
                       'in the app console',
             value: controller.explainRebuilds ?? false,
-            onChanged: isConnected
-                ? (value) => unawaited(controller.setExplainRebuilds(value))
-                : null,
+            onChanged: isConnected ? (value) => unawaited(controller.setExplainRebuilds(value)) : null,
           ),
           LabeledCheckbox(
             key: const Key('auto-refresh'),
@@ -102,17 +96,13 @@ final class ControlsBar extends StatelessWidget {
             key: const Key('refresh-button'),
             tooltip: 'Refresh the stats',
             icon: const Icon(Icons.refresh),
-            onPressed: isConnected
-                ? () => unawaited(controller.refreshAll())
-                : null,
+            onPressed: isConnected ? () => unawaited(controller.refreshAll()) : null,
           ),
           OutlinedButton.icon(
             key: const Key('reset-button'),
             icon: const Icon(Icons.restart_alt),
             label: const Text('Reset stats'),
-            onPressed: isConnected
-                ? () => unawaited(controller.resetStats())
-                : null,
+            onPressed: isConnected ? () => unawaited(controller.resetStats()) : null,
           ),
           if (stats != null) _StatsSummary(stats),
         ],

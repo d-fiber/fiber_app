@@ -40,17 +40,7 @@ typedef MeasureParser<Q> = Q Function(String text);
 
 /// The values every family test converts, from tiny to large, negative and
 /// zero included.
-const List<double> familyValues = [
-  0,
-  1,
-  -1,
-  0.1,
-  2.5,
-  1234.5678,
-  -98765.4321,
-  1e-6,
-  1e9,
-];
+const List<double> familyValues = [0, 1, -1, 0.1, 2.5, 1234.5678, -98765.4321, 1e-6, 1e9];
 
 /// Registers the tests every linear quantity passes: each unit round trips
 /// through each other unit, reads back exactly in its own unit, is equal to
@@ -66,14 +56,10 @@ void testFamily<Q extends Quantity<Q, U>, U extends ScaledUnit>({
       for (final to in units) {
         test('${from.symbol} round trips through ${to.symbol}', () {
           // Arrange
-          final measures = [
-            for (final value in familyValues) build(value, from),
-          ];
+          final measures = [for (final value in familyValues) build(value, from)];
 
           // Act
-          final back = [
-            for (final measure in measures) measure.toUnit(to).inUnit(from),
-          ];
+          final back = [for (final measure in measures) measure.toUnit(to).inUnit(from)];
 
           // Assert
           for (var index = 0; index < familyValues.length; index++) {
@@ -117,10 +103,7 @@ void testFamily<Q extends Quantity<Q, U>, U extends ScaledUnit>({
 
       test('${from.symbol} is read back from its symbol and every name', () {
         // Arrange
-        final texts = [
-          '2 ${from.symbol}',
-          for (final name in from.names) '2 $name',
-        ];
+        final texts = ['2 ${from.symbol}', for (final name in from.names) '2 $name'];
 
         // Act
         final measures = [for (final text in texts) parse(text)];
@@ -167,10 +150,7 @@ void testFamily<Q extends Quantity<Q, U>, U extends ScaledUnit>({
 
       // Assert
       for (var index = 1; index < sorted.length; index++) {
-        expect(
-          sorted[index - 1].baseValue,
-          lessThanOrEqualTo(sorted[index].baseValue),
-        );
+        expect(sorted[index - 1].baseValue, lessThanOrEqualTo(sorted[index].baseValue));
       }
     });
   });

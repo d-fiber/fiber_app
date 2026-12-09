@@ -57,14 +57,12 @@ const String cldrVersion = '49.0.0';
 /// ```
 final class CldrSource {
   /// A source that downloads up to [connections] files at once.
-  CldrSource({int connections = 6})
-    : _client = HttpClient()..maxConnectionsPerHost = connections;
+  CldrSource({int connections = 6}) : _client = HttpClient()..maxConnectionsPerHost = connections;
 
   final HttpClient _client;
 
   /// Where the files of the release are downloaded from.
-  static const String _base =
-      'https://raw.githubusercontent.com/unicode-org/cldr-json/$cldrVersion/cldr-json';
+  static const String _base = 'https://raw.githubusercontent.com/unicode-org/cldr-json/$cldrVersion/cldr-json';
 
   /// The folders CLDR has data for, such as `pt` and `pt-PT`.
   Future<Set<String>> availableLocales() async {
@@ -76,12 +74,8 @@ final class CldrSource {
   /// The likely full tag of each tag, such as `pt` to `pt-Latn-BR`.
   Future<Map<String, String>> likelySubtags() async {
     final json = await fetch('cldr-core/supplemental/likelySubtags.json');
-    final subtags = jsonObjectOf(
-      jsonObjectOf(json['supplemental'])['likelySubtags'],
-    );
-    return {
-      for (final entry in subtags.entries) entry.key: entry.value.toString(),
-    };
+    final subtags = jsonObjectOf(jsonObjectOf(json['supplemental'])['likelySubtags']);
+    return {for (final entry in subtags.entries) entry.key: entry.value.toString()};
   }
 
   /// The JSON object of the file at [path] in the release, such as

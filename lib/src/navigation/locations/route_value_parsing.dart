@@ -39,8 +39,7 @@ library;
 int? parseRouteInt(String? text) => text == null ? null : int.tryParse(text);
 
 /// [text] as a `double`, `null` when it is not one.
-double? parseRouteDouble(String? text) =>
-    text == null ? null : double.tryParse(text);
+double? parseRouteDouble(String? text) => text == null ? null : double.tryParse(text);
 
 /// [text] as a `num`, an `int` when it has no decimal part, `null` when it
 /// is not a number.
@@ -64,11 +63,8 @@ bool? parseRouteBool(String? text) => switch (text) {
 };
 
 /// [text] as a date in ISO 8601, `null` when it is not one.
-DateTime? parseRouteDateTime(String? text) =>
-    text == null ? null : DateTime.tryParse(text);
+DateTime? parseRouteDateTime(String? text) => text == null ? null : DateTime.tryParse(text);
 
 /// The value of [values] named [text], `null` when none is.
-T? parseRouteEnum<T extends Enum>({
-  required List<T> values,
-  required String? text,
-}) => text == null ? null : values.asNameMap()[text];
+T? parseRouteEnum<T extends Enum>({required List<T> values, required String? text}) =>
+    text == null ? null : values.asNameMap()[text];

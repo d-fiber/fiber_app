@@ -43,8 +43,7 @@ void main() {
   group('the assets folder', () {
     test('a missing assets folder stops before writing anything', () async {
       // Arrange
-      final app = ScenarioProject.create()
-        ..write(file: 'pubspec.yaml', text: 'name: a\n');
+      final app = ScenarioProject.create()..write(file: 'pubspec.yaml', text: 'name: a\n');
 
       // Act
       final run = await app.assets();
@@ -67,10 +66,7 @@ void main() {
       // Assert
       expect(run.exit, CommandExit.success);
       expect(run.out, contains('Wrote 0 assets'));
-      expect(
-        unwrapped(app.read(_generated)),
-        contains('static const List<String> all = [];'),
-      );
+      expect(unwrapped(app.read(_generated)), contains('static const List<String> all = [];'));
       expect(app.read('pubspec.yaml'), 'name: a\n');
     });
 
@@ -176,11 +172,7 @@ void main() {
       final run = await const GenerateAssetsCommand().execute(
         arguments: const [],
         project: p.join(app.path, 'lib'),
-        console: CommandConsole(
-          out: StringBuffer(),
-          err: StringBuffer(),
-          confirm: (_) => false,
-        ),
+        console: CommandConsole(out: StringBuffer(), err: StringBuffer(), confirm: (_) => false),
       );
 
       // Assert
@@ -195,10 +187,7 @@ void main() {
         ..touch(['lib/assets/x.png']);
 
       // Act
-      final message = PubspecNotFound(
-        project: p.join(app.path, 'lib'),
-        parent: app.path,
-      ).message;
+      final message = PubspecNotFound(project: p.join(app.path, 'lib'), parent: app.path).message;
 
       // Assert
       expect(message, contains('run the command from the root of the app'));
@@ -220,33 +209,20 @@ void main() {
     test('a package of a monorepo is cleaned on its own', () async {
       // Arrange
       final repo = ScenarioProject.create()
-        ..write(
-          file: 'pubspec.yaml',
-          text: 'name: repo\nworkspace:\n  - packages/shop\n',
-        )
-        ..write(
-          file: 'packages/shop/pubspec.yaml',
-          text: 'name: shop\nresolution: workspace\n',
-        )
+        ..write(file: 'pubspec.yaml', text: 'name: repo\nworkspace:\n  - packages/shop\n')
+        ..write(file: 'packages/shop/pubspec.yaml', text: 'name: shop\nresolution: workspace\n')
         ..touch(['packages/shop/assets/logo.png', 'assets/root.png']);
 
       // Act
       final run = await const GenerateAssetsCommand().execute(
         arguments: const [],
         project: p.join(repo.path, 'packages/shop'),
-        console: CommandConsole(
-          out: StringBuffer(),
-          err: StringBuffer(),
-          confirm: (_) => false,
-        ),
+        console: CommandConsole(out: StringBuffer(), err: StringBuffer(), confirm: (_) => false),
       );
 
       // Assert
       expect(run, CommandExit.success);
-      expect(
-        repo.read('packages/shop/$_generated'),
-        contains("'assets/logo.png'"),
-      );
+      expect(repo.read('packages/shop/$_generated'), contains("'assets/logo.png'"));
       expect(repo.read('packages/shop/pubspec.yaml'), contains('- assets/'));
       expect(repo.read('pubspec.yaml'), isNot(contains('flutter')));
     });
@@ -264,10 +240,7 @@ void main() {
 
       // Assert
       expect(run.exit, CommandExit.success);
-      expect(
-        app.read('pubspec.yaml'),
-        'name: a\nflutter:\n  assets:\n    - assets/images/\n',
-      );
+      expect(app.read('pubspec.yaml'), 'name: a\nflutter:\n  assets:\n    - assets/images/\n');
     });
 
     test('an empty flutter: entry gets its assets', () async {
@@ -280,19 +253,13 @@ void main() {
       await app.assets();
 
       // Assert
-      expect(
-        app.read('pubspec.yaml'),
-        'name: a\nflutter:\n  assets:\n    - assets/images/\n',
-      );
+      expect(app.read('pubspec.yaml'), 'name: a\nflutter:\n  assets:\n    - assets/images/\n');
     });
 
     test('a flutter section without assets: keeps its other keys', () async {
       // Arrange
       final app = ScenarioProject.create()
-        ..write(
-          file: 'pubspec.yaml',
-          text: 'name: a\nflutter:\n  uses-material-design: true\n',
-        )
+        ..write(file: 'pubspec.yaml', text: 'name: a\nflutter:\n  uses-material-design: true\n')
         ..touch(['assets/images/logo.png']);
 
       // Act
@@ -335,10 +302,7 @@ void main() {
     test('files declared one by one count as their folder', () async {
       // Arrange
       final app = ScenarioProject.create()
-        ..write(
-          file: 'pubspec.yaml',
-          text: 'name: a\nflutter:\n  assets:\n    - assets/images/logo.png\n',
-        )
+        ..write(file: 'pubspec.yaml', text: 'name: a\nflutter:\n  assets:\n    - assets/images/logo.png\n')
         ..touch(['assets/images/logo.png']);
 
       // Act
@@ -348,28 +312,18 @@ void main() {
       expect(run.out, contains('Every asset is already in pubspec.yaml'));
     });
 
-    test(
-      'a new file next to files declared one by one adds the folder',
-      () async {
-        // Arrange
-        final app = ScenarioProject.create()
-          ..write(
-            file: 'pubspec.yaml',
-            text:
-                'name: a\nflutter:\n  assets:\n    - assets/images/logo.png\n',
-          )
-          ..touch(['assets/images/logo.png', 'assets/images/icon.png']);
+    test('a new file next to files declared one by one adds the folder', () async {
+      // Arrange
+      final app = ScenarioProject.create()
+        ..write(file: 'pubspec.yaml', text: 'name: a\nflutter:\n  assets:\n    - assets/images/logo.png\n')
+        ..touch(['assets/images/logo.png', 'assets/images/icon.png']);
 
-        // Act
-        await app.assets();
+      // Act
+      await app.assets();
 
-        // Assert
-        expect(
-          app.read('pubspec.yaml'),
-          endsWith('- assets/images/logo.png\n    - assets/images/\n'),
-        );
-      },
-    );
+      // Assert
+      expect(app.read('pubspec.yaml'), endsWith('- assets/images/logo.png\n    - assets/images/\n'));
+    });
 
     test('a folder declared without its trailing slash is refused', () async {
       // Arrange
@@ -432,10 +386,7 @@ void main() {
       // Assert
       expect(run.exit, CommandExit.success);
       expect(app.read('pubspec.yaml'), yaml);
-      expect(
-        unwrapped(app.read(_generated)),
-        contains("GenAssetFont get inter => const GenAssetFont('Inter');"),
-      );
+      expect(unwrapped(app.read(_generated)), contains("GenAssetFont get inter => const GenAssetFont('Inter');"));
     });
 
     test('comments and blank lines are kept', () async {
@@ -463,10 +414,7 @@ void main() {
     test('CRLF line endings are kept', () async {
       // Arrange
       final app = ScenarioProject.create()
-        ..write(
-          file: 'pubspec.yaml',
-          text: 'name: a\r\nflutter:\r\n  assets:\r\n    - assets/data/\r\n',
-        )
+        ..write(file: 'pubspec.yaml', text: 'name: a\r\nflutter:\r\n  assets:\r\n    - assets/data/\r\n')
         ..touch(['assets/data/menu.json', 'assets/images/logo.png']);
 
       // Act
@@ -483,10 +431,7 @@ void main() {
     test('an indentation of four spaces is kept', () async {
       // Arrange
       final app = ScenarioProject.create()
-        ..write(
-          file: 'pubspec.yaml',
-          text: 'name: a\nflutter:\n    assets:\n        - assets/data/\n',
-        )
+        ..write(file: 'pubspec.yaml', text: 'name: a\nflutter:\n    assets:\n        - assets/data/\n')
         ..touch(['assets/data/menu.json', 'assets/images/logo.png']);
 
       // Act
@@ -503,20 +448,14 @@ void main() {
     test('a flow-style list gets the new folder in the same style', () async {
       // Arrange
       final app = ScenarioProject.create()
-        ..write(
-          file: 'pubspec.yaml',
-          text: 'name: a\nflutter:\n  assets: [assets/data/]\n',
-        )
+        ..write(file: 'pubspec.yaml', text: 'name: a\nflutter:\n  assets: [assets/data/]\n')
         ..touch(['assets/data/menu.json', 'assets/images/logo.png']);
 
       // Act
       await app.assets();
 
       // Assert
-      expect(
-        app.read('pubspec.yaml'),
-        'name: a\nflutter:\n  assets: [assets/data/, assets/images/]\n',
-      );
+      expect(app.read('pubspec.yaml'), 'name: a\nflutter:\n  assets: [assets/data/, assets/images/]\n');
     });
   });
 
@@ -541,10 +480,7 @@ void main() {
         ..write(file: 'pubspec.yaml', text: 'name: a\n')
         ..touch(['assets/logo.png']);
       await app.assets();
-      app.write(
-        file: _generated,
-        text: '${unwrapped(app.read(_generated))}\nconst hack = 1;\n',
-      );
+      app.write(file: _generated, text: '${unwrapped(app.read(_generated))}\nconst hack = 1;\n');
 
       // Act
       final run = await app.assets();
@@ -566,10 +502,7 @@ void main() {
 
       // Assert
       expect(run.exit, CommandExit.invalidProject);
-      expect(
-        run.err,
-        contains('lib/main.dart was not written by the assets package'),
-      );
+      expect(run.err, contains('lib/main.dart was not written by the assets package'));
       expect(app.read('lib/main.dart'), 'void main() {}\n');
       expect(app.read('pubspec.yaml'), 'name: a\n');
     });
@@ -590,26 +523,22 @@ void main() {
       });
     }
 
-    test(
-      'a read-only generated file stops the command with a message',
-      () async {
-        // Arrange
-        final app = ScenarioProject.create()
-          ..write(file: 'pubspec.yaml', text: 'name: a\n')
-          ..touch(['assets/logo.png']);
-        await app.assets();
-        app.touch(['assets/icon.png']);
-        Process.runSync('chmod', ['444', p.join(app.path, _generated)]);
+    test('a read-only generated file stops the command with a message', () async {
+      // Arrange
+      final app = ScenarioProject.create()
+        ..write(file: 'pubspec.yaml', text: 'name: a\n')
+        ..touch(['assets/logo.png']);
+      await app.assets();
+      app.touch(['assets/icon.png']);
+      Process.runSync('chmod', ['444', p.join(app.path, _generated)]);
 
-        // Act
-        final run = await app.assets();
+      // Act
+      final run = await app.assets();
 
-        // Assert
-        expect(run.exit, CommandExit.cannotWrite);
-        expect(run.err, contains('Cannot write $_generated'));
-        expect(unwrapped(app.read(_generated)), isNot(contains('icon')));
-      },
-      skip: Platform.isWindows ? 'chmod is not available' : false,
-    );
+      // Assert
+      expect(run.exit, CommandExit.cannotWrite);
+      expect(run.err, contains('Cannot write $_generated'));
+      expect(unwrapped(app.read(_generated)), isNot(contains('icon')));
+    }, skip: Platform.isWindows ? 'chmod is not available' : false);
   });
 }

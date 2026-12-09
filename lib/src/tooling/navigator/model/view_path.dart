@@ -45,8 +45,7 @@ final class ViewPath {
   final String pattern;
 
   /// The path made of [segments], from the root.
-  ViewPath(this.segments)
-    : pattern = '/${segments.map((segment) => segment.pattern).join('/')}';
+  ViewPath(this.segments) : pattern = '/${segments.map((segment) => segment.pattern).join('/')}';
 
   /// The path with its parameters unnamed (`/shop/product/:`): two views
   /// of the same shape open the same locations, whatever the names of

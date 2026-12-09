@@ -126,8 +126,5 @@ abstract final class Format {
   /// Format.languageOf(Language.en).unit.distance(length: Length.meters(1250)); // 0.8 mi
   /// ```
   static FormatIn languageOf(TaggedLanguage language) =>
-      _languages[language.tag] ??= FormatIn(
-        language: FormatLanguage.fixed(language.tag),
-        appCurrency: currency,
-      );
+      _languages[language.tag] ??= FormatIn(language: FormatLanguage.fixed(language.tag), appCurrency: currency);
 }

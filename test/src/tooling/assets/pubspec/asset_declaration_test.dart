@@ -94,11 +94,7 @@ flutter:
       'or shaders, and leaves out a folder of fonts only', () {
     // Arrange
     final root = readAssetTree(
-      project: appWith([
-        'assets/fonts/Inter-Bold.ttf',
-        'assets/effects/ripple.frag',
-        'assets/effects/noise.png',
-      ]),
+      project: appWith(['assets/fonts/Inter-Bold.ttf', 'assets/effects/ripple.frag', 'assets/effects/noise.png']),
       root: 'assets',
     );
 
@@ -111,10 +107,7 @@ flutter:
 
   test('stops on a folder of assets: that holds a shader', () {
     // Arrange
-    final root = readAssetTree(
-      project: appWith(['assets/effects/ripple.frag']),
-      root: 'assets',
-    );
+    final root = readAssetTree(project: appWith(['assets/effects/ripple.frag']), root: 'assets');
     const yaml = 'name: a\nflutter:\n  assets:\n    - assets/effects/\n';
 
     // Act
@@ -126,11 +119,7 @@ flutter:
       throwsA(
         isA<ShaderDeclaredAsAsset>()
             .having((error) => error.entry, 'entry', 'assets/effects/')
-            .having(
-              (error) => error.shader,
-              'shader',
-              'assets/effects/ripple.frag',
-            ),
+            .having((error) => error.shader, 'shader', 'assets/effects/ripple.frag'),
       ),
     );
   });

@@ -34,28 +34,21 @@ import 'package:flutter/foundation.dart';
 ///
 /// [created] is `true` when called from the constructor, where the fields
 /// of the subclass may not be set yet, and `false` once, on dispose.
-typedef DebugNotifierLifecycleListener = void Function(
-  ProviderNotifier<Object?> notifier,
-  bool created,
-);
+typedef DebugNotifierLifecycleListener = void Function(ProviderNotifier<Object?> notifier, bool created);
 
 /// Calls [listener] when a [ProviderNotifier] is created or disposed, for
 /// example to find the notifiers a test created and never disposed.
 ///
 /// Returns the function that removes it. Does nothing outside debug mode.
 /// Used by `package:fiber_app/testing.dart`.
-VoidCallback debugAddNotifierLifecycleListener(
-  DebugNotifierLifecycleListener listener,
-) {
+VoidCallback debugAddNotifierLifecycleListener(DebugNotifierLifecycleListener listener) {
   if (!kDebugMode) return _doNothing;
   debugNotifierLifecycleListeners.add(listener);
   return () => debugRemoveNotifierLifecycleListener(listener);
 }
 
 /// Removes a listener added by [debugAddNotifierLifecycleListener].
-void debugRemoveNotifierLifecycleListener(
-  DebugNotifierLifecycleListener listener,
-) {
+void debugRemoveNotifierLifecycleListener(DebugNotifierLifecycleListener listener) {
   if (!kDebugMode) return;
   debugNotifierLifecycleListeners.remove(listener);
 }

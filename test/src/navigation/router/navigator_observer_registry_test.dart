@@ -43,8 +43,7 @@ final class _RecordingObserver extends NavigatorObserver {
   }
 
   @override
-  void didPush(Route<Object?> route, Route<Object?>? previousRoute) =>
-      pushed.add(route.settings.name ?? '');
+  void didPush(Route<Object?> route, Route<Object?>? previousRoute) => pushed.add(route.settings.name ?? '');
 }
 
 /// An observer of the app, given to one router only.
@@ -53,18 +52,14 @@ final class _OwnObserver extends NavigatorObserver {}
 AppRouter _router([List<NavigatorObserver> observers = const []]) => AppRouter(
   initialLocation: '/home',
   observers: observers,
-  routes: [
-    ViewRoute(path: '/home', view: Text, build: (_) => const Text('home')),
-  ],
+  routes: [ViewRoute(path: '/home', view: Text, build: (_) => const Text('home'))],
 );
 
 void main() {
   setUp(_created.clear);
   tearDown(AppRouter.defaultObservers.clear);
 
-  testWidgets('a default observer watches the navigator of a router', (
-    tester,
-  ) async {
+  testWidgets('a default observer watches the navigator of a router', (tester) async {
     // Arrange
     AppRouter.defaultObservers.add(_RecordingObserver.new);
     final router = _router();
@@ -78,9 +73,7 @@ void main() {
     expect(_created.single.pushed, ['/home']);
   });
 
-  testWidgets('each router creates its own observer from a factory', (
-    tester,
-  ) async {
+  testWidgets('each router creates its own observer from a factory', (tester) async {
     // Arrange
     AppRouter.defaultObservers.add(_RecordingObserver.new);
     final first = _router();
@@ -129,9 +122,7 @@ void main() {
     expect(AppRouter.defaultObservers.create(), isEmpty);
   });
 
-  testWidgets('the observers of a router follow the default ones', (
-    tester,
-  ) async {
+  testWidgets('the observers of a router follow the default ones', (tester) async {
     // Arrange
     AppRouter.defaultObservers.add(_RecordingObserver.new);
     final own = _OwnObserver();

@@ -36,8 +36,7 @@ import '../../../../support/stack_router.dart';
 
 const Key _pageKey = ValueKey<String>('page');
 
-Widget _appOf(StackRouter router) =>
-    WidgetsApp.router(routerConfig: router, color: const Color(0xFF000000));
+Widget _appOf(StackRouter router) => WidgetsApp.router(routerConfig: router, color: const Color(0xFF000000));
 
 void main() {
   group('NavigateBackAction', () {

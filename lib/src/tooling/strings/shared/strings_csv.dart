@@ -47,11 +47,7 @@ final class StringsCsv {
   /// The strings of the file.
   final StringTable table;
 
-  const StringsCsv._({
-    required this.path,
-    required this.text,
-    required this.table,
-  });
+  const StringsCsv._({required this.path, required this.text, required this.table});
 
   /// The CSV file at [path], read and checked.
   ///
@@ -67,11 +63,7 @@ final class StringsCsv {
     }
     try {
       final text = decodeCsv(await File(path).readAsBytes());
-      return StringsCsv._(
-        path: path,
-        text: text,
-        table: StringTable.parse(text),
-      );
+      return StringsCsv._(path: path, text: text, table: StringTable.parse(text));
     } on FileSystemException catch (error) {
       throw UnreadableCsvFile(path: path, reason: error.message);
     } on FormatException catch (mistake) {
@@ -87,37 +79,25 @@ final class StringsCsv {
     if (_endsWith(path: posix, suffix: StringsLocation.formerPath)) {
       return path;
     }
-    if (!_endsWith(path: posix, suffix: StringsLocation.path) ||
-        File(path).existsSync()) {
+    if (!_endsWith(path: posix, suffix: StringsLocation.path) || File(path).existsSync()) {
       return null;
     }
-    final former =
-        posix.substring(0, posix.length - StringsLocation.path.length) +
-        StringsLocation.formerPath;
+    final former = posix.substring(0, posix.length - StringsLocation.path.length) + StringsLocation.formerPath;
     return File(former).existsSync() ? former : null;
   }
 
-  static bool _endsWith({required String path, required String suffix}) =>
-      path == suffix || path.endsWith('/$suffix');
+  static bool _endsWith({required String path, required String suffix}) => path == suffix || path.endsWith('/$suffix');
 
   /// This file without the rows of [keys], every other character kept.
   ///
   /// Nothing is written until [save].
   StringsCsv withoutStrings(List<StringKey> keys) {
-    final cleaned = withoutRows(
-      csv: text,
-      rows: [for (final key in keys) ?table.rows[key]],
-    );
-    return StringsCsv._(
-      path: path,
-      text: cleaned,
-      table: StringTable.parse(cleaned),
-    );
+    final cleaned = withoutRows(csv: text, rows: [for (final key in keys) ?table.rows[key]]);
+    return StringsCsv._(path: path, text: cleaned, table: StringTable.parse(cleaned));
   }
 
   /// This file holding [text] instead, which [save] writes.
-  StringsCsv withText(String text) =>
-      StringsCsv._(path: path, text: text, table: StringTable.parse(text));
+  StringsCsv withText(String text) => StringsCsv._(path: path, text: text, table: StringTable.parse(text));
 
   /// Writes [text] to the file at [path].
   Future<void> save() => File(path).writeAsString(text);
@@ -129,8 +109,6 @@ final class StringsCsv {
     final file = File(output);
     final format = await formatLibraryFor(output);
     await file.parent.create(recursive: true);
-    await file.writeAsString(
-      writeStrings(table: table, csvPath: path, format: format),
-    );
+    await file.writeAsString(writeStrings(table: table, csvPath: path, format: format));
   }
 }

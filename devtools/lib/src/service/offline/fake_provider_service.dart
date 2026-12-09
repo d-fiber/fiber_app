@@ -90,8 +90,7 @@ final class FakeProviderService implements ProviderService {
   /// A service answering the stats and overlay of [session], which can post
   /// its events with [emitSession] or [replay].
   factory FakeProviderService.fromSession(RecordedSession session) =>
-      FakeProviderService(stats: session.stats, overlay: session.overlay)
-        .._session = session;
+      FakeProviderService(stats: session.stats, overlay: session.overlay).._session = session;
 
   @override
   ValueListenable<bool> get connected => _connected;
@@ -111,16 +110,8 @@ final class FakeProviderService implements ProviderService {
   /// Posts an event of [kind] with the payload [data], dated [at] or now,
   /// read like a live event. A kind that is not a `provider` event posts
   /// nothing.
-  void emitRaw({
-    required String kind,
-    required Map<String, Object?> data,
-    DateTime? at,
-  }) {
-    final event = ProviderEvent.fromExtensionEvent(
-      kind: kind,
-      data: data,
-      timestamp: at,
-    );
+  void emitRaw({required String kind, required Map<String, Object?> data, DateTime? at}) {
+    final event = ProviderEvent.fromExtensionEvent(kind: kind, data: data, timestamp: at);
     if (event != null) {
       _events.add(event);
     }

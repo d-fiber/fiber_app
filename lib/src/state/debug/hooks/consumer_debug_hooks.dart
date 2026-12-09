@@ -89,16 +89,9 @@ void debugAdoptMountedConsumers() {
       if (state case final DebugTrackedState tracked) {
         switch (tracked.debugOverlayKind) {
           case RebuildOverlayKind.builder:
-            debugRegistry.adoptConsumer(
-              state: state,
-              debugLabel: tracked.debugLabel,
-              child: tracked.debugChild,
-            );
+            debugRegistry.adoptConsumer(state: state, debugLabel: tracked.debugLabel, child: tracked.debugChild);
           case RebuildOverlayKind.opacity || RebuildOverlayKind.paint:
-            debugRegistry.renderRecord(
-              state: state,
-              kind: tracked.debugOverlayKind,
-            );
+            debugRegistry.renderRecord(state: state, kind: tracked.debugOverlayKind);
         }
       }
     }

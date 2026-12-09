@@ -40,9 +40,7 @@ void main() {
     test('gives a JSON object as a map', () async {
       // Arrange
       const file = GenAssetJsonFile('assets/data/settings.json');
-      final bundle = FakeAssetBundle.texts({
-        file.path: '{"dark": true, "size": 14}',
-      });
+      final bundle = FakeAssetBundle.texts({file.path: '{"dark": true, "size": 14}'});
 
       // Act
       final json = await file.get(bundle: bundle);
@@ -55,9 +53,7 @@ void main() {
     test('gives a JSON array as a list, after a byte order mark', () async {
       // Arrange
       const file = GenAssetJsonFile('assets/data/products.json');
-      final bundle = FakeAssetBundle.texts({
-        file.path: '﻿[{"id": 1}, {"id": 2}]',
-      });
+      final bundle = FakeAssetBundle.texts({file.path: '﻿[{"id": 1}, {"id": 2}]'});
 
       // Act
       final json = await file.get(bundle: bundle);
@@ -83,19 +79,12 @@ void main() {
         content,
         throwsA(
           isA<GenAssetException>()
-              .having(
-                (error) => error.code,
-                'code',
-                GenAssetErrorCode.invalidJson,
-              )
+              .having((error) => error.code, 'code', GenAssetErrorCode.invalidJson)
               .having((error) => error.path, 'path', file.path)
               .having(
                 (error) => error.message,
                 'message',
-                allOf(
-                  startsWith('assets/data/broken.json is not valid JSON: '),
-                  contains('(line 3, column 1)'),
-                ),
+                allOf(startsWith('assets/data/broken.json is not valid JSON: '), contains('(line 3, column 1)')),
               ),
         ),
       );
@@ -115,16 +104,8 @@ void main() {
         read,
         throwsA(
           isA<GenAssetException>()
-              .having(
-                (error) => error.code,
-                'code',
-                GenAssetErrorCode.unexpectedJsonShape,
-              )
-              .having(
-                (error) => error.message,
-                'message',
-                'assets/data/list.json holds an array, not an object.',
-              ),
+              .having((error) => error.code, 'code', GenAssetErrorCode.unexpectedJsonShape)
+              .having((error) => error.message, 'message', 'assets/data/list.json holds an array, not an object.'),
         ),
       );
     });
@@ -134,9 +115,7 @@ void main() {
     test('gives the header, the rows and the records', () async {
       // Arrange
       const file = GenAssetCsvFile('assets/data/prices.csv');
-      final bundle = FakeAssetBundle.texts({
-        file.path: 'name;price\r\ntea;"3,50"\r\ncoffee\r\n',
-      });
+      final bundle = FakeAssetBundle.texts({file.path: 'name;price\r\ntea;"3,50"\r\ncoffee\r\n'});
 
       // Act
       final csv = await file.get(bundle: bundle);
@@ -155,10 +134,7 @@ void main() {
 
     test('splits by the delimiter it is given', () async {
       // Arrange
-      const file = GenAssetCsvFile(
-        'assets/data/codes.tsv',
-        delimiter: GenAssetCsvDelimiter.tab,
-      );
+      const file = GenAssetCsvFile('assets/data/codes.tsv', delimiter: GenAssetCsvDelimiter.tab);
       final bundle = FakeAssetBundle.texts({file.path: 'a,b\tc\n1,2\t3\n'});
 
       // Act
@@ -197,11 +173,7 @@ void main() {
         content,
         throwsA(
           isA<GenAssetException>()
-              .having(
-                (error) => error.code,
-                'code',
-                GenAssetErrorCode.invalidCsv,
-              )
+              .having((error) => error.code, 'code', GenAssetErrorCode.invalidCsv)
               .having(
                 (error) => error.message,
                 'message',
@@ -217,9 +189,7 @@ void main() {
     test('gives the text and its lines', () async {
       // Arrange
       const file = GenAssetTextFile('assets/legal/terms.md');
-      final bundle = FakeAssetBundle.texts({
-        file.path: '﻿# Terms\r\nBe nice.\n',
-      });
+      final bundle = FakeAssetBundle.texts({file.path: '﻿# Terms\r\nBe nice.\n'});
 
       // Act
       final text = await file.get(bundle: bundle);
@@ -243,11 +213,7 @@ void main() {
 
   test('a switch over the content covers every kind of file', () async {
     // Arrange
-    final bundle = FakeAssetBundle.texts({
-      'a.json': '{}',
-      'b.csv': 'x',
-      'c.txt': 'hello',
-    });
+    final bundle = FakeAssetBundle.texts({'a.json': '{}', 'b.csv': 'x', 'c.txt': 'hello'});
     final files = <GenAssetFile<GenAssetContent>>[
       const GenAssetJsonFile('a.json'),
       const GenAssetCsvFile('b.csv'),

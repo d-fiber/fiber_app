@@ -28,8 +28,7 @@
 // in legal action.
 
 import 'package:fiber_app/fiber_app.dart';
-import 'package:fiber_app/src/state/debug/service/debug_protocol.dart'
-    show debugProviderPostEvent;
+import 'package:fiber_app/src/state/debug/service/debug_protocol.dart' show debugProviderPostEvent;
 import 'package:fiber_app/testing.dart';
 import 'package:flutter/widgets.dart';
 
@@ -120,132 +119,98 @@ void main() {
       ProviderDebug.reset();
     });
 
-    testWidgets(
-      'a changed select is explained by its path diff and the notifying '
-      'method',
-      (tester) async {
-        // Arrange
-        await tester.pumpWidget(_app(vm: vm));
-        ProviderDebug.explainRebuilds = true;
+    testWidgets('a changed select is explained by its path diff and the notifying '
+        'method', (tester) async {
+      // Arrange
+      await tester.pumpWidget(_app(vm: vm));
+      ProviderDebug.explainRebuilds = true;
 
-        // Act
-        final logs = await _captureLogsAsync(() async {
-          vm.toggle(1);
-          await tester.pump();
-        });
+      // Act
+      final logs = await _captureLogsAsync(() async {
+        vm.toggle(1);
+        await tester.pump();
+      });
 
-        // Assert
-        expect(logs, hasLength(1));
-        expect(
-          logs.single,
-          matches(
-            RegExp(
-              r'^provider: \[cart\] rebuilt: select\[1\] false → true, '
-              r'after CartVM\.toggle \(rebuild_explainer_test\.dart:\d+:\d+\)$',
-            ),
+      // Assert
+      expect(logs, hasLength(1));
+      expect(
+        logs.single,
+        matches(
+          RegExp(
+            r'^provider: \[cart\] rebuilt: select\[1\] false → true, '
+            r'after CartVM\.toggle \(rebuild_explainer_test\.dart:\d+:\d+\)$',
           ),
-        );
-        final cart = ProviderDebug.stats.consumers.firstWhere(
-          (c) => c.label == 'cart',
-        );
-        expect(cart.lastRebuild?.reason, RebuildReason.selectChanged);
-        expect(cart.lastRebuild?.changes, ['select[1] false → true']);
-        expect(cart.rebuildReasons, {
-          RebuildReason.firstBuild: 1,
-          RebuildReason.selectChanged: 1,
-        });
-        expect(
-          ProviderDebug.report(),
-          contains('reasons: first build x1, select changed x1'),
-        );
-      },
-    );
+        ),
+      );
+      final cart = ProviderDebug.stats.consumers.firstWhere((c) => c.label == 'cart');
+      expect(cart.lastRebuild?.reason, RebuildReason.selectChanged);
+      expect(cart.lastRebuild?.changes, ['select[1] false → true']);
+      expect(cart.rebuildReasons, {RebuildReason.firstBuild: 1, RebuildReason.selectChanged: 1});
+      expect(ProviderDebug.report(), contains('reasons: first build x1, select changed x1'));
+    });
 
-    testWidgets(
-      'coalesced notifies make one rebuild that counts them and lists all '
-      'the changes',
-      (tester) async {
-        // Arrange
-        await tester.pumpWidget(_app(vm: vm));
+    testWidgets('coalesced notifies make one rebuild that counts them and lists all '
+        'the changes', (tester) async {
+      // Arrange
+      await tester.pumpWidget(_app(vm: vm));
 
-        // Act
-        vm
-          ..toggle(0)
-          ..toggle(1)
-          ..toggle(2);
-        await tester.pump();
+      // Act
+      vm
+        ..toggle(0)
+        ..toggle(1)
+        ..toggle(2);
+      await tester.pump();
 
-        // Assert
-        final log = ProviderDebug.rebuildLog
-            .where((e) => e.label == 'cart')
-            .toList();
-        expect(
-          log.map((e) => e.reason),
-          [RebuildReason.firstBuild, RebuildReason.selectChanged],
-          reason:
-              'one rebuild for the three notifies, the first marked it dirty',
-        );
-        expect(log.last.notifies, 3);
-        expect(log.last.changes, [
-          'select[0] false → true',
-          'select[1] false → true',
-          'select[2] false → true',
-        ]);
-        expect(log.last.message, contains(', after CartVM.toggle ('));
-        expect(log.last.message, endsWith('(+2 other notifies)'));
-      },
-    );
+      // Assert
+      final log = ProviderDebug.rebuildLog.where((e) => e.label == 'cart').toList();
+      expect(log.map((e) => e.reason), [
+        RebuildReason.firstBuild,
+        RebuildReason.selectChanged,
+      ], reason: 'one rebuild for the three notifies, the first marked it dirty');
+      expect(log.last.notifies, 3);
+      expect(log.last.changes, ['select[0] false → true', 'select[1] false → true', 'select[2] false → true']);
+      expect(log.last.message, contains(', after CartVM.toggle ('));
+      expect(log.last.message, endsWith('(+2 other notifies)'));
+    });
 
-    testWidgets(
-      'the reasons no select, parent rebuilt, notifier changed and first '
-      'build',
-      (tester) async {
-        // Arrange
-        await tester.pumpWidget(_app(vm: vm, selectTitle: false));
+    testWidgets('the reasons no select, parent rebuilt, notifier changed and first '
+        'build', (tester) async {
+      // Arrange
+      await tester.pumpWidget(_app(vm: vm, selectTitle: false));
 
-        // Act
-        vm.touch();
-        await tester.pump();
+      // Act
+      vm.touch();
+      await tester.pump();
 
-        // Assert
-        var title = ProviderDebug.rebuildLog.lastWhere(
-          (e) => e.label == 'title',
-        );
-        expect(title.reason, RebuildReason.noSelect);
-        expect(
-          title.message,
-          startsWith('notified (no select), after CartVM.touch'),
-        );
+      // Assert
+      var title = ProviderDebug.rebuildLog.lastWhere((e) => e.label == 'title');
+      expect(title.reason, RebuildReason.noSelect);
+      expect(title.message, startsWith('notified (no select), after CartVM.touch'));
 
-        // Act
-        await tester.pumpWidget(_app(vm: vm, selectTitle: false));
+      // Act
+      await tester.pumpWidget(_app(vm: vm, selectTitle: false));
 
-        // Assert
-        title = ProviderDebug.rebuildLog.lastWhere((e) => e.label == 'title');
-        expect(
-          title.reason,
-          RebuildReason.parentRebuilt,
-          reason: 'the parent gave a new widget',
-        );
-        expect(title.origin, isNull);
+      // Assert
+      title = ProviderDebug.rebuildLog.lastWhere((e) => e.label == 'title');
+      expect(title.reason, RebuildReason.parentRebuilt, reason: 'the parent gave a new widget');
+      expect(title.origin, isNull);
 
-        // Act
-        final other = CartVM();
-        await tester.pumpWidget(_app(vm: other, selectTitle: false));
+      // Act
+      final other = CartVM();
+      await tester.pumpWidget(_app(vm: other, selectTitle: false));
 
-        // Assert
-        title = ProviderDebug.rebuildLog.lastWhere((e) => e.label == 'title');
-        expect(title.reason, RebuildReason.notifierChanged);
+      // Assert
+      title = ProviderDebug.rebuildLog.lastWhere((e) => e.label == 'title');
+      expect(title.reason, RebuildReason.notifierChanged);
 
-        // Act
-        await tester.pumpWidget(const SizedBox());
-        await tester.pumpWidget(_app(vm: other, selectTitle: false));
+      // Act
+      await tester.pumpWidget(const SizedBox());
+      await tester.pumpWidget(_app(vm: other, selectTitle: false));
 
-        // Assert
-        title = ProviderDebug.rebuildLog.lastWhere((e) => e.label == 'title');
-        expect(title.reason, RebuildReason.firstBuild);
-      },
-    );
+      // Assert
+      title = ProviderDebug.rebuildLog.lastWhere((e) => e.label == 'title');
+      expect(title.reason, RebuildReason.firstBuild);
+    });
 
     testWidgets('first builds are only printed when asked', (tester) async {
       // Arrange
@@ -263,122 +228,96 @@ void main() {
       logs = await _captureLogsAsync(() => tester.pumpWidget(_app(vm: vm)));
 
       // Assert
-      expect(logs, [
-        'provider: [cart] rebuilt: first build',
-        'provider: [title] rebuilt: first build',
-      ]);
+      expect(logs, ['provider: [cart] rebuilt: first build', 'provider: [title] rebuilt: first build']);
     });
 
-    testWidgets(
-      'a builder notified while hidden rebuilds as shown again when shown',
-      (tester) async {
-        // Arrange
-        var enabled = true;
-        late StateSetter setOuter;
-        final sameAppNotRebuiltByTheParent = _app(vm: vm);
-        await tester.pumpWidget(
-          StatefulBuilder(
-            builder: (context, setState) {
-              setOuter = setState;
-              return TickerMode(
-                enabled: enabled,
-                child: sameAppNotRebuiltByTheParent,
-              );
-            },
-          ),
-        );
+    testWidgets('a builder notified while hidden rebuilds as shown again when shown', (tester) async {
+      // Arrange
+      var enabled = true;
+      late StateSetter setOuter;
+      final sameAppNotRebuiltByTheParent = _app(vm: vm);
+      await tester.pumpWidget(
+        StatefulBuilder(
+          builder: (context, setState) {
+            setOuter = setState;
+            return TickerMode(enabled: enabled, child: sameAppNotRebuiltByTheParent);
+          },
+        ),
+      );
 
-        // Act
-        setOuter(() => enabled = false);
-        await tester.pump();
-        vm.toggle(0);
-        await tester.pump();
+      // Act
+      setOuter(() => enabled = false);
+      await tester.pump();
+      vm.toggle(0);
+      await tester.pump();
 
-        // Assert
-        expect(
-          ProviderDebug.rebuildLog.where((e) => e.label == 'cart'),
-          hasLength(1),
-        );
+      // Assert
+      expect(ProviderDebug.rebuildLog.where((e) => e.label == 'cart'), hasLength(1));
 
-        // Act
-        setOuter(() => enabled = true);
-        await tester.pump();
+      // Act
+      setOuter(() => enabled = true);
+      await tester.pump();
 
-        // Assert
-        final cart = ProviderDebug.rebuildLog.lastWhere(
-          (e) => e.label == 'cart',
-        );
-        expect(cart.reason, RebuildReason.shownAgain);
-        expect(
-          cart.message,
-          startsWith(
-            'shown again after being hidden (select[0] false → true), '
-            'after CartVM.toggle',
-          ),
-        );
-        expect(
-          ProviderDebug.rebuildLog.where((e) => e.label == 'title'),
-          hasLength(1),
-          reason: 'the title did not change: evaluated, not rebuilt',
-        );
-      },
-    );
+      // Assert
+      final cart = ProviderDebug.rebuildLog.lastWhere((e) => e.label == 'cart');
+      expect(cart.reason, RebuildReason.shownAgain);
+      expect(
+        cart.message,
+        startsWith(
+          'shown again after being hidden (select[0] false → true), '
+          'after CartVM.toggle',
+        ),
+      );
+      expect(
+        ProviderDebug.rebuildLog.where((e) => e.label == 'title'),
+        hasLength(1),
+        reason: 'the title did not change: evaluated, not rebuilt',
+      );
+    });
 
-    testWidgets(
-      'ProviderBuilder.child rebuilt by its parent says whether its child '
-      'is new',
-      (tester) async {
-        // Arrange
-        const child = Text('cover');
-        Widget app(Widget c) => _app(
-          vm: vm,
-          extra: ProviderBuilder<CartVM>.child(
-            debugLabel: 'framed',
-            select: (p) => p.state.title,
-            child: c,
-            builder: (provider, child) => child,
-          ),
-        );
-        await tester.pumpWidget(app(child));
+    testWidgets('ProviderBuilder.child rebuilt by its parent says whether its child '
+        'is new', (tester) async {
+      // Arrange
+      const child = Text('cover');
+      Widget app(Widget c) => _app(
+        vm: vm,
+        extra: ProviderBuilder<CartVM>.child(
+          debugLabel: 'framed',
+          select: (p) => p.state.title,
+          child: c,
+          builder: (provider, child) => child,
+        ),
+      );
+      await tester.pumpWidget(app(child));
 
-        // Act
-        await tester.pumpWidget(app(child));
+      // Act
+      await tester.pumpWidget(app(child));
 
-        // Assert
-        var framed = ProviderDebug.rebuildLog.lastWhere(
-          (e) => e.label == 'framed',
-        );
-        expect(
-          framed.message,
-          'parent rebuilt it (same child: only the builder part rebuilt)',
-        );
+      // Assert
+      var framed = ProviderDebug.rebuildLog.lastWhere((e) => e.label == 'framed');
+      expect(framed.message, 'parent rebuilt it (same child: only the builder part rebuilt)');
 
-        // Act
-        await tester.pumpWidget(app(const Text('other')));
+      // Act
+      await tester.pumpWidget(app(const Text('other')));
 
-        // Assert
-        framed = ProviderDebug.rebuildLog.lastWhere((e) => e.label == 'framed');
-        expect(framed.detail, 'new child: the child subtree rebuilds too');
+      // Assert
+      framed = ProviderDebug.rebuildLog.lastWhere((e) => e.label == 'framed');
+      expect(framed.detail, 'new child: the child subtree rebuilds too');
 
-        // Act
-        vm.rename('x');
-        await tester.pump();
+      // Act
+      vm.rename('x');
+      await tester.pump();
 
-        // Assert
-        framed = ProviderDebug.rebuildLog.lastWhere((e) => e.label == 'framed');
-        expect(
-          framed.message,
-          startsWith("select 'cart' → 'x', after CartVM.rename"),
-        );
-      },
-    );
+      // Assert
+      framed = ProviderDebug.rebuildLog.lastWhere((e) => e.label == 'framed');
+      expect(framed.message, startsWith("select 'cart' → 'x', after CartVM.rename"));
+    });
 
     testWidgets('posts a provider:rebuild event per rebuild', (tester) async {
       // Arrange
       final events = <_PostedEvent>[];
       final previous = debugProviderPostEvent;
-      debugProviderPostEvent = (kind, data) =>
-          events.add(_PostedEvent(kind: kind, data: data));
+      debugProviderPostEvent = (kind, data) => events.add(_PostedEvent(kind: kind, data: data));
       addTearDown(() => debugProviderPostEvent = previous);
       await tester.pumpWidget(_app(vm: vm));
 
@@ -387,9 +326,7 @@ void main() {
       await tester.pump();
 
       // Assert
-      final rebuilds = events
-          .where((e) => e.kind == ProviderDebug.rebuildEvent)
-          .toList();
+      final rebuilds = events.where((e) => e.kind == ProviderDebug.rebuildEvent).toList();
       expect(rebuilds, hasLength(3));
       expect(rebuilds.last.data['label'], 'cart');
       expect(rebuilds.last.data['reason'], 'selectChanged');
@@ -403,10 +340,7 @@ void main() {
         inInclusiveRange(now - _oneMinuteInMicroseconds, now),
         reason: 'the event carries the time of the build',
       );
-      expect(
-        timestamp,
-        greaterThanOrEqualTo(rebuilds.first.data['timestamp']! as int),
-      );
+      expect(timestamp, greaterThanOrEqualTo(rebuilds.first.data['timestamp']! as int));
       expect(
         rebuilds.last.data.keys,
         containsAll(<String>[
@@ -424,9 +358,7 @@ void main() {
       );
     });
 
-    testWidgets('nothing is printed nor recorded when disabled', (
-      tester,
-    ) async {
+    testWidgets('nothing is printed nor recorded when disabled', (tester) async {
       // Arrange
       ProviderDebug.disable();
       final events = <String>[];
@@ -451,26 +383,21 @@ void main() {
       expect(ProviderDebug.explainRebuilds, isFalse);
     });
 
-    testWidgets(
-      'with the tracking on and explainRebuilds off, rebuilds are recorded '
-      'but not printed',
-      (tester) async {
-        // Act
-        final logs = await _captureLogsAsync(() async {
-          await tester.pumpWidget(_app(vm: vm));
-          vm.toggle(0);
-          await tester.pump();
-        });
+    testWidgets('with the tracking on and explainRebuilds off, rebuilds are recorded '
+        'but not printed', (tester) async {
+      // Act
+      final logs = await _captureLogsAsync(() async {
+        await tester.pumpWidget(_app(vm: vm));
+        vm.toggle(0);
+        await tester.pump();
+      });
 
-        // Assert
-        expect(logs, isEmpty);
-        expect(ProviderDebug.rebuildLog, hasLength(3));
-      },
-    );
+      // Assert
+      expect(logs, isEmpty);
+      expect(ProviderDebug.rebuildLog, hasLength(3));
+    });
 
-    testWidgets('setting explainRebuilds to true enables the tracking', (
-      tester,
-    ) async {
+    testWidgets('setting explainRebuilds to true enables the tracking', (tester) async {
       // Arrange
       ProviderDebug.disable();
 

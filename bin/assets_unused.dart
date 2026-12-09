@@ -38,5 +38,4 @@ import 'package:fiber_app/src/tooling/assets/command/unused_assets_command.dart'
 /// dart run fiber_app:assets_unused
 /// dart run fiber_app:assets_unused --include-test --fail
 /// ```
-Future<void> main(List<String> arguments) =>
-    const UnusedAssetsCommand().run(arguments);
+Future<void> main(List<String> arguments) => const UnusedAssetsCommand().run(arguments);

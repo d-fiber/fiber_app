@@ -52,13 +52,7 @@ final class MutOp extends Op {
   final int b;
   final bool notify;
 
-  const MutOp({
-    required this.k,
-    required this.kind,
-    required this.a,
-    required this.b,
-    this.notify = true,
-  });
+  const MutOp({required this.k, required this.kind, required this.a, required this.b, this.notify = true});
 
   @override
   Future<void> run(Runner r) async {
@@ -75,8 +69,7 @@ final class MutOp extends Op {
   }
 
   @override
-  String toString() =>
-      'Mut(n$k, ${describeMutation(kind: kind, a: a, b: b)}${notify ? '' : ', NO notify'})';
+  String toString() => 'Mut(n$k, ${describeMutation(kind: kind, a: a, b: b)}${notify ? '' : ', NO notify'})';
 }
 
 /// Many notifies in a row on notifier [k]: alternately the mutation [kind]
@@ -104,20 +97,14 @@ final class BurstOp extends Op {
   Future<void> run(Runner r) async {
     final world = r.world;
     for (var i = 0; i < count; i++) {
-      void apply(FuzzState s) =>
-          mutate(st: s, kind: i.isEven ? kind : 48, a: a + i * 7, b: b + i);
+      void apply(FuzzState s) => mutate(st: s, kind: i.isEven ? kind : 48, a: a + i * 7, b: b + i);
       switch (how) {
         case 0:
           world.mutateAndNotify(k: k, apply: apply);
         case 1:
-          scheduleMicrotask(
-            r.guard(() => world.mutateAndNotify(k: k, apply: apply)),
-          );
+          scheduleMicrotask(r.guard(() => world.mutateAndNotify(k: k, apply: apply)));
         case 2:
-          Timer(
-            Duration.zero,
-            r.guard(() => world.mutateAndNotify(k: k, apply: apply)),
-          );
+          Timer(Duration.zero, r.guard(() => world.mutateAndNotify(k: k, apply: apply)));
         default:
           final n = world.ns[k];
           if (n != null) {
@@ -159,14 +146,9 @@ final class DeferredMutOp extends Op {
     void apply(FuzzState s) => mutate(st: s, kind: kind, a: a, b: b);
     switch (how) {
       case Deferral.microtask:
-        scheduleMicrotask(
-          r.guard(() => world.mutateAndNotify(k: k, apply: apply)),
-        );
+        scheduleMicrotask(r.guard(() => world.mutateAndNotify(k: k, apply: apply)));
       case Deferral.timer:
-        Timer(
-          Duration(milliseconds: ms),
-          r.guard(() => world.mutateAndNotify(k: k, apply: apply)),
-        );
+        Timer(Duration(milliseconds: ms), r.guard(() => world.mutateAndNotify(k: k, apply: apply)));
       case Deferral.stream:
         final n = world.ns[k];
         if (n != null) {
@@ -227,16 +209,7 @@ final class AddSlotOp extends Op {
   Future<void> run(Runner r) async {
     final w = r.world;
     if (w.slots.length >= 8) return;
-    w.slots.add(
-      Slot(
-        id: w.nextSlotId++,
-        watch: watch,
-        notifier: notifier,
-        side: side,
-        hide: hide,
-        exposure: exposure,
-      ),
-    );
+    w.slots.add(Slot(id: w.nextSlotId++, watch: watch, notifier: notifier, side: side, hide: hide, exposure: exposure));
     w.invalidateSlots();
   }
 
@@ -323,11 +296,7 @@ final class SwapNotifierOp extends Op {
   final int seed;
   final int mutations;
 
-  const SwapNotifierOp({
-    required this.k,
-    required this.seed,
-    required this.mutations,
-  });
+  const SwapNotifierOp({required this.k, required this.seed, required this.mutations});
 
   @override
   Future<void> run(Runner r) async {
@@ -336,12 +305,7 @@ final class SwapNotifierOp extends Op {
     final n = w.newNotifier();
     final rng = Rng(seed);
     for (var i = 0; i < mutations; i++) {
-      mutate(
-        st: n.state,
-        kind: rng.next(mutationKinds),
-        a: rng.next(1000),
-        b: rng.next(1000),
-      );
+      mutate(st: n.state, kind: rng.next(mutationKinds), a: rng.next(1000), b: rng.next(1000));
     }
     w.ns[k] = n;
     if (old != null) {
@@ -366,12 +330,7 @@ final class WorldOp extends Op {
   final int a;
   final int b;
 
-  const WorldOp({
-    required this.what,
-    required this.kind,
-    required this.a,
-    required this.b,
-  });
+  const WorldOp({required this.what, required this.kind, required this.a, required this.b});
 
   @override
   Future<void> run(Runner r) async {

@@ -54,12 +54,9 @@ final class ModelShrinker<T extends ChangeNotifier> {
   bool _isExhausted = false;
 
   /// A shrinker of [failing], replaying with [_runner].
-  ModelShrinker({
-    required this._runner,
-    required ModelOutcome<T> failing,
-    required this.maxReplays,
-  }) : _best = failing,
-       _current = failing.relevantSteps;
+  ModelShrinker({required this._runner, required ModelOutcome<T> failing, required this.maxReplays})
+    : _best = failing,
+      _current = failing.relevantSteps;
 
   /// The shortest failing run found so far.
   ModelOutcome<T> get best => _best;
@@ -80,9 +77,7 @@ final class ModelShrinker<T extends ChangeNotifier> {
     while (_current.isNotEmpty && !_isExhausted) {
       final hasRemoved = await _removeChunks(chunk);
       if (chunk == 1 && !hasRemoved) break;
-      chunk = hasRemoved
-          ? math.max(1, math.min(chunk, _current.length ~/ 2))
-          : math.max(1, chunk ~/ 2);
+      chunk = hasRemoved ? math.max(1, math.min(chunk, _current.length ~/ 2)) : math.max(1, chunk ~/ 2);
     }
     await _dropSkippedSteps();
   }

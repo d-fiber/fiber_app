@@ -34,11 +34,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
 /// The signature of [Provider.builder].
-typedef ProviderWidgetBuilder<T> = Widget Function(
-  BuildContext context,
-  T provider,
-  Widget? child,
-);
+typedef ProviderWidgetBuilder<T> = Widget Function(BuildContext context, T provider, Widget? child);
 
 /// Creates the view model of a screen and builds the screen once.
 ///
@@ -74,35 +70,23 @@ final class Provider<T extends ChangeNotifier> extends StatelessWidget {
 
   /// Creates the notifier with [create] and disposes it when this widget is
   /// removed from the tree.
-  const Provider({
-    super.key,
-    required Create<T> this.create,
-    required this.builder,
-    this.child,
-  }) : value = null;
+  const Provider({super.key, required Create<T> this.create, required this.builder, this.child}) : value = null;
 
   /// Exposes an existing [value]. It is not disposed when this widget is
   /// removed from the tree.
-  const Provider.value({
-    super.key,
-    required T this.value,
-    required this.builder,
-    this.child,
-  }) : create = null;
+  const Provider.value({super.key, required T this.value, required this.builder, this.child}) : create = null;
 
   @override
   Widget build(BuildContext context) {
     return switch (this) {
       Provider<T>(:final value?) => ProviderStateNotifier<T>.value(
         value: value,
-        builder: (context, child) =>
-            _ProviderScreen<T>(builder: builder, child: child),
+        builder: (context, child) => _ProviderScreen<T>(builder: builder, child: child),
         child: child,
       ),
       Provider<T>(:final create!) => ProviderStateNotifier<T>(
         create: create,
-        builder: (context, child) =>
-            _ProviderScreen<T>(builder: builder, child: child),
+        builder: (context, child) => _ProviderScreen<T>(builder: builder, child: child),
         child: child,
       ),
     };
@@ -125,6 +109,5 @@ final class _ProviderScreen<T extends ChangeNotifier> extends StatelessWidget {
   const _ProviderScreen({required this.builder, required this.child});
 
   @override
-  Widget build(BuildContext context) =>
-      builder(context, findNotifier<T>(context), child);
+  Widget build(BuildContext context) => builder(context, findNotifier<T>(context), child);
 }

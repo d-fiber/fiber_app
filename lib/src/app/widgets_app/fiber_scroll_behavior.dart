@@ -65,23 +65,15 @@ final class FiberScrollBehavior extends ScrollBehavior {
   TargetPlatform getPlatform(BuildContext context) => platform.target;
 
   @override
-  Widget buildOverscrollIndicator(
-    BuildContext context,
-    Widget child,
-    ScrollableDetails details,
-  ) => switch (platform) {
+  Widget buildOverscrollIndicator(BuildContext context, Widget child, ScrollableDetails details) => switch (platform) {
     FiberPlatform.android => StretchingOverscrollIndicator(
       axisDirection: details.direction,
       clipBehavior: details.decorationClipBehavior ?? Clip.hardEdge,
       child: child,
     ),
-    FiberPlatform.ios ||
-    FiberPlatform.macos ||
-    FiberPlatform.windows ||
-    FiberPlatform.linux => child,
+    FiberPlatform.ios || FiberPlatform.macos || FiberPlatform.windows || FiberPlatform.linux => child,
   };
 
   @override
-  bool shouldNotify(FiberScrollBehavior oldDelegate) =>
-      platform != oldDelegate.platform;
+  bool shouldNotify(FiberScrollBehavior oldDelegate) => platform != oldDelegate.platform;
 }
