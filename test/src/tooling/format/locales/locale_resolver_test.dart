@@ -32,7 +32,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   const resolver = LocaleResolver(
-    available: {'en', 'pt', 'pt-PT', 'sr-Latn', 'he'},
+    available: ['en', 'pt', 'pt-PT', 'sr-Latn', 'he'],
     likely: {'en': 'en-Latn-US', 'pt': 'pt-Latn-BR', 'sr': 'sr-Cyrl-RS', 'he': 'he-Hebr-IL'},
   );
 

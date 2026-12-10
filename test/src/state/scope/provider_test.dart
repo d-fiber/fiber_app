@@ -376,4 +376,33 @@ void main() {
     await tester.pumpWidget(const SizedBox());
     notifier.dispose();
   });
+
+  test('a Provider from create describes its factory and holds no value', () {
+    // Arrange
+    final provider = Provider(
+      create: (_) => _ProviderMyView(),
+      builder: (context, provider, child) => const SizedBox(),
+    );
+
+    // Act
+    final description = provider.toDiagnosticsNode().getProperties().map((property) => property.name).toList();
+
+    // Assert
+    expect(description, contains('create'));
+    expect(description, isNot(contains('value')));
+  });
+
+  test('a Provider from value describes its notifier and has no factory', () {
+    // Arrange
+    final notifier = _ProviderMyView();
+    final provider = Provider.value(value: notifier, builder: (context, provider, child) => const SizedBox());
+
+    // Act
+    final description = provider.toDiagnosticsNode().getProperties().map((property) => property.name).toList();
+
+    // Assert
+    expect(description, contains('value'));
+    expect(description, isNot(contains('create')));
+    notifier.dispose();
+  });
 }

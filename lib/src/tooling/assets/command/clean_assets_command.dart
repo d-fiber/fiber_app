@@ -48,9 +48,14 @@ final class CleanAssetsCommand extends AssetsCommand {
   const CleanAssetsCommand([super.name = const CommandName('fiber_app:assets_clean')]);
 
   @override
-  String get optionsUsage =>
-      '[--root <folder>] [--output <file.dart>] [--import <library>] '
-      '[--include-test] [--dry-run] [--yes]';
+  List<AssetOption> get options => const [
+    AssetOption.root,
+    AssetOption.output,
+    AssetOption.import,
+    AssetOption.includeTest,
+    AssetOption.dryRun,
+    AssetOption.yes,
+  ];
 
   @override
   CommandAccess get access => CommandAccess.writes;

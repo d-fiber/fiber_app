@@ -59,13 +59,13 @@ List<String> deleteEmptyFolders({required String project, required String root, 
 /// Every folder under [root] that holds one of [files], at any depth, the
 /// deepest first.
 List<String> _foldersOf({required List<String> files, required String root}) {
-  final folders = <String>{};
+  final folders = <String>[];
   for (final file in files) {
     for (var folder = p.posix.dirname(file); p.posix.isWithin(root, folder); folder = p.posix.dirname(folder)) {
-      folders.add(folder);
+      if (!folders.contains(folder)) folders.add(folder);
     }
   }
-  return folders.toList()..sort((first, second) => second.length.compareTo(first.length));
+  return folders..sort((first, second) => second.length.compareTo(first.length));
 }
 
 /// Whether [directory] holds a file or a link at any depth, hidden files

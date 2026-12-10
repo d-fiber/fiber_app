@@ -50,7 +50,7 @@ final class CurrencyFile {
 
   /// The CLDR locales with data of their own, such as `pt-BR`: only their
   /// languages get a likely country, which keeps the file small.
-  final Set<String> available;
+  final List<String> available;
   int _count = 0;
 
   /// A language alone, such as `pt`, or with its script, such as `zh-Hant`.
@@ -123,7 +123,7 @@ final class CurrencyFile {
   /// with its script, kept only when that country has a currency of its
   /// own in [byRegion].
   void _writeLanguageRegions({required StringBuffer file, required Map<String, String> byRegion}) {
-    final languages = {for (final locale in available) locale.split('-').first};
+    final languages = [for (final locale in available) locale.split('-').first];
     file
       ..writeln()
       ..writeln('const Map<String, String> _languageRegions = {');

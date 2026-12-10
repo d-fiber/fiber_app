@@ -74,7 +74,7 @@ final RegExp _digit = RegExp('[0-9]');
 final RegExp _identifier = RegExp(r'^[a-zA-Z_][a-zA-Z0-9_]*$');
 
 /// The reserved words of Dart, which cannot name a member.
-const Set<String> _reservedWords = {
+const List<String> _reservedWords = [
   'assert',
   'break',
   'case',
@@ -108,4 +108,4 @@ const Set<String> _reservedWords = {
   'void',
   'while',
   'with',
-};
+];

@@ -29,8 +29,9 @@
 
 import 'package:meta/meta.dart';
 
-/// The base of the errors the kits throw: `FormatError`, `MeasureError` and
-/// `MoneyError`.
+/// The base of the errors the kits throw: `FormatError`, `MeasureError`,
+/// `MoneyError`, and `InvalidRatiosError` and `InvalidPartsError`, which
+/// money and measures share.
 ///
 /// Each kit keeps its own sealed family, so a caller still matches the
 /// cases of one kit, and every error prints its [message] alike.

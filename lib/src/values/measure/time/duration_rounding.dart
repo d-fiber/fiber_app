@@ -28,6 +28,7 @@
 // in legal action.
 
 import 'package:fiber_app/src/values/kit_common/arithmetic/rounding_mode.dart';
+import 'package:fiber_app/src/values/kit_common/errors/share_error.dart';
 import 'package:fiber_app/src/values/measure/errors/measure_error.dart';
 import 'package:fiber_app/src/values/measure/numbers/shares.dart';
 
@@ -57,7 +58,7 @@ extension DurationRoundingExtension on Duration {
   /// This duration shared in proportion to [ratios] in whole microseconds,
   /// which add up to this duration.
   ///
-  /// Throws an [InvalidMeasureRatiosError] when [ratios] is empty, holds a
+  /// Throws an [InvalidRatiosError] when [ratios] is empty, holds a
   /// negative ratio or adds up to zero.
   List<Duration> allocate(List<int> ratios) => [
     for (final share in sharesOf(total: BigInt.from(inMicroseconds), ratios: ratios))
@@ -67,6 +68,6 @@ extension DurationRoundingExtension on Duration {
   /// This duration shared in [parts] equal shares of whole microseconds,
   /// which add up to this duration.
   ///
-  /// Throws an [InvalidMeasurePartsError] when [parts] is less than 1.
+  /// Throws an [InvalidPartsError] when [parts] is less than 1.
   List<Duration> split(int parts) => allocate(equalRatios(parts));
 }

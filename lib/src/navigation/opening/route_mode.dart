@@ -27,14 +27,68 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'package:fiber_app/src/navigation/router/app_router.dart';
+import 'package:fiber_app/src/navigation/transitions/navigator_transition.dart';
+
 /// How a typed method of `context.navigator` opens its screen.
+///
+/// Each mode opens the screen itself, so a new mode comes with its way of
+/// opening and no caller has to learn about it:
+///
+/// ```dart
+/// RouteMode.replace.open<void>(router: router, location: '/store');
+/// ```
 enum RouteMode {
   /// On top of the current screen (`context.navigator.store(...)`).
-  push,
+  push(_push),
 
   /// In place of the current screen (`context.navigator.replace.store(...)`).
-  replace,
+  replace(_replace),
 
   /// Alone, every other screen closed (`context.navigator.reset.app()`).
-  reset,
+  reset(_reset);
+
+  /// How this mode opens a location.
+  final Future<T?> Function<T extends Object?>({
+    required AppRouter router,
+    required String location,
+    required NavigatorTransition? transition,
+  })
+  _opener;
+
+  /// The mode that opens a location with [_opener].
+  const RouteMode(this._opener);
+
+  /// Opens [location] with [router], animated with [transition] (the one
+  /// of the screen when `null`), and completes with the result of the
+  /// screen, `null` for [reset].
+  Future<T?> open<T extends Object?>({
+    required AppRouter router,
+    required String location,
+    NavigatorTransition? transition,
+  }) => _opener<T>(router: router, location: location, transition: transition);
+
+  /// Opens [location] on top of the current screen.
+  static Future<T?> _push<T extends Object?>({
+    required AppRouter router,
+    required String location,
+    required NavigatorTransition? transition,
+  }) => router.push<T>(location: location, transition: transition);
+
+  /// Opens [location] in place of the current screen.
+  static Future<T?> _replace<T extends Object?>({
+    required AppRouter router,
+    required String location,
+    required NavigatorTransition? transition,
+  }) => router.replace<T>(location: location, transition: transition);
+
+  /// Opens [location] alone, which gives no result back.
+  static Future<T?> _reset<T extends Object?>({
+    required AppRouter router,
+    required String location,
+    required NavigatorTransition? transition,
+  }) {
+    router.go(location: location, transition: transition);
+    return Future<T?>.value();
+  }
 }

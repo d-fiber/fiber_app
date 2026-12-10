@@ -68,11 +68,11 @@ final class NumberReader {
   static const String _arabicGroup = '\u066C';
 
   /// The spaces that may stand for one another as a separator of groups.
-  static const Set<String> _spaces = {' ', '\u00A0', '\u202F'};
+  static const List<String> _spaces = [' ', '\u00A0', '\u202F'];
 
   /// The apostrophes that may stand for one another as a separator of
   /// groups, as Swiss German writes `1’234`.
-  static const Set<String> _apostrophes = {"'", '\u2019'};
+  static const List<String> _apostrophes = ["'", '\u2019'];
 
   /// A number once its symbols are made plain: a sign, digits with `,`
   /// between the groups, and a fraction after a dot.

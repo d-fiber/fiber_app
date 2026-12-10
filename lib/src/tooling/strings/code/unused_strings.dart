@@ -32,12 +32,12 @@ import 'package:fiber_app/src/tooling/strings/csv/strings_csv.dart';
 import 'package:fiber_app/src/tooling/strings/options/string_options.dart';
 import 'package:fiber_app_lints/strings.dart';
 
-/// The strings of the CSV file of a command that the code of the package
-/// in the current folder never reaches, which `unused` lists and `clean`
+/// The strings of the CSV file of a command that the code of its package
+/// never reaches, which `unused` lists and `clean`
 /// removes.
 ///
 /// ```dart
-/// final unused = await UnusedStrings.find(options);
+/// final unused = await UnusedStrings.find(project: '.', options: options);
 /// unused.chains; // [S.common.cancel]
 /// ```
 final class UnusedStrings {
@@ -50,14 +50,14 @@ final class UnusedStrings {
 
   const UnusedStrings._({required this.csv, required this.keys});
 
-  /// The unused strings of the CSV file of [options], the code read as
-  /// [options] select it.
+  /// The unused strings of the CSV file of [options] in the package at
+  /// [project], the code read as [options] select it.
   ///
-  /// Throws a `MissingLibFolder` when the current folder has no `lib`,
-  /// before the CSV file is read, then the failures of [StringsCsv.read].
-  static Future<UnusedStrings> find(StringOptions options) async {
-    final code = PackageCode.inCurrentFolder(options);
-    final csv = await StringsCsv.read(options.csv);
+  /// Throws a `MissingLibFolder` when [project] has no `lib`, before the
+  /// CSV file is read, then the failures of [StringsCsv.read].
+  static Future<UnusedStrings> find({required String project, required StringOptions options}) async {
+    final code = PackageCode.of(project: project, options: options);
+    final csv = await StringsCsv.read(project: project, path: options.csv);
     return UnusedStrings._(csv: csv, keys: await code.unusedStringsOf(csv.table));
   }
 

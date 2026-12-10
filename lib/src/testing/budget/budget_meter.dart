@@ -54,7 +54,7 @@ final class BudgetMeter {
 
   /// The reason of the first build of each key.
   final Map<String, String> examples = {};
-  final Set<DebugConsumerId> _builders = {};
+  final Map<DebugConsumerId, int> _buildsByBuilder = {};
   final TrackingSession _tracking = TrackingSession();
   final WidgetBuildCounter _widgetBuilds = WidgetBuildCounter();
   VoidCallback? _removeRebuildListener;
@@ -88,7 +88,7 @@ final class BudgetMeter {
   int get builds => explanations.length;
 
   /// The distinct `ProviderBuilder`s that built.
-  int get builders => _builders.length;
+  int get builders => _buildsByBuilder.length;
 
   /// Starts counting. Fails the test outside of debug mode, where rebuilds
   /// are not counted.
@@ -150,7 +150,7 @@ final class BudgetMeter {
       null => explanation.label,
     };
     explanations.add(explanation);
-    _builders.add(explanation.consumerId);
+    _buildsByBuilder.update(explanation.consumerId, (builds) => builds + 1, ifAbsent: () => 1);
     counts[key] = (counts[key] ?? 0) + 1;
     examples.putIfAbsent(key, () => explanation.message);
   }

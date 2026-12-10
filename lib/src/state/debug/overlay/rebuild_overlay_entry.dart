@@ -30,7 +30,6 @@
 import 'package:fiber_app/src/state/debug/explain/rebuild_explanation.dart';
 import 'package:fiber_app/src/state/debug/explain/rebuild_reason.dart';
 import 'package:fiber_app/src/state/debug/overlay/rebuild_overlay_kind.dart';
-import 'package:fiber_app/src/state/debug/overlay/rebuild_overlay_kind_text.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 

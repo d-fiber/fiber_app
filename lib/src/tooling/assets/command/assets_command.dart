@@ -59,9 +59,13 @@ abstract base class AssetsCommand extends ToolCommand {
   /// Creates the command, run by [name].
   const AssetsCommand(super.name);
 
-  /// The options the command takes, as its usage line shows them after
-  /// its name: `[--root <folder>] [--output <file.dart>]`.
-  String get optionsUsage;
+  /// The options the command uses, in the order its usage line shows them
+  /// after its name: `[--root <folder>] [--output <file.dart>]`.
+  List<AssetOption> get options;
+
+  /// The line printed after a wrong command line:
+  /// `Usage: dart run fiber_app:assets [--root <folder>] ...`.
+  String get usage => usageWith(AssetOption.usageOf(options));
 
   /// Whether the command only reads the app or writes in it.
   CommandAccess get access;
@@ -89,7 +93,7 @@ abstract base class AssetsCommand extends ToolCommand {
     } on FormatException catch (error) {
       console.err
         ..writeln(error.message)
-        ..writeln(usageWith(optionsUsage));
+        ..writeln(usage);
       return CommandExit.usage;
     } on AssetsException catch (error) {
       console.err.writeln(error.message);

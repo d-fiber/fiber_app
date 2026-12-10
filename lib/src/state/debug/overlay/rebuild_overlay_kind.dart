@@ -27,16 +27,40 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-/// The kind of widget a badge of the rebuild overlay is drawn on.
+import 'package:flutter/foundation.dart';
+
+/// The kind of widget a badge of the rebuild overlay is drawn on, and how
+/// the overlay writes its count.
+///
+/// ```dart
+/// RebuildOverlayKind.opacity.badgePrefix; // 'o', for the badge 'o3'
+/// RebuildOverlayKind.paint.describeCount(3); // '3 repaints'
+/// ```
 enum RebuildOverlayKind {
   /// A `ProviderBuilder`: the badge counts its builds.
-  builder,
+  builder(badgePrefix: '', countNoun: 'builds'),
 
   /// A `ProviderOpacity`: the badge counts the opacity updates, which do not
   /// rebuild.
-  opacity,
+  opacity(badgePrefix: 'o', countNoun: 'opacity updates'),
 
   /// A `ProviderPaint`: the badge counts the repaints after notifies, which
   /// do not rebuild.
-  paint,
+  paint(badgePrefix: 'p', countNoun: 'repaints');
+
+  /// The letter before the count in a badge: none for a builder, `o` for an
+  /// opacity widget, `p` for a paint widget.
+  @internal
+  final String badgePrefix;
+
+  /// What the count counts, in words.
+  final String _countNoun;
+
+  /// The kind whose badge starts with [badgePrefix] and whose count reads
+  /// as [_countNoun].
+  const RebuildOverlayKind({required this.badgePrefix, required this._countNoun});
+
+  /// [count] builds or updates in words, as a tap on the badge prints them.
+  @internal
+  String describeCount(int count) => '$count $_countNoun';
 }

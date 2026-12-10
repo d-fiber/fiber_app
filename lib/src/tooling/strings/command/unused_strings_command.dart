@@ -54,8 +54,12 @@ final class UnusedStringsCommand extends CsvCommand {
   List<StringOption> get acceptedOptions => const [StringOption.output, StringOption.includeTest, StringOption.fail];
 
   @override
-  Future<void> runWith({required StringOptions options, required CommandConsole console}) async {
-    final unused = await UnusedStrings.find(options);
+  Future<void> runWith({
+    required StringOptions options,
+    required String project,
+    required CommandConsole console,
+  }) async {
+    final unused = await UnusedStrings.find(project: project, options: options);
     if (unused.isEmpty) {
       console.out.writeln('Every string is used.');
       return;

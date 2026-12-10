@@ -78,7 +78,7 @@ Map<String, MemberHolder> _reservedMembersOf(ViewFolder folder) => {
 /// The members every generated class has: those of every Dart object,
 /// `call` for the main view, `path` for the folders of `AppLocations`, and
 /// the functions their methods call to write a location.
-const Set<String> _generatedClassMembers = {
+const List<String> _generatedClassMembers = [
   'call',
   'path',
   'hashCode',
@@ -86,4 +86,4 @@ const Set<String> _generatedClassMembers = {
   'runtimeType',
   'noSuchMethod',
   ...locationHelperNames,
-};
+];

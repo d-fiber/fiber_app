@@ -83,7 +83,8 @@ final class NotifierHooks with WidgetsBindingObserver {
     );
     WidgetsBinding.instance.addObserver(hooks);
     if (hooks._routeObserver case final observer?) {
-      routeSubscribersOf(observer).add(hooks.topRouteChanged);
+      final subscribers = routeSubscribersOf(observer);
+      if (!subscribers.contains(hooks.topRouteChanged)) subscribers.add(hooks.topRouteChanged);
     }
     SchedulerBinding.instance
       ..addPostFrameCallback(hooks._firstFrameDone, debugLabel: 'provider ready')

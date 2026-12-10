@@ -27,6 +27,8 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'package:fiber_app/src/values/format/time/moment_style.dart';
+
 /// The fields a date shows, for `Format.date.format`.
 ///
 /// A style names the fields, not their order: each language arranges them
@@ -38,7 +40,7 @@
 /// Format.date.format(moment: date, date: .yearAbbrMonthDay); // 27 nov. 2026
 /// Format.date.format(moment: date, date: .abbrQuarter);      // T4
 /// ```
-enum DateStyle {
+enum DateStyle implements MomentStyle {
   /// The day of the month: `27`.
   day('d'),
 
@@ -127,7 +129,7 @@ enum DateStyle {
   /// The quarter and the year: `4e trimestre 2026`.
   yearQuarter('yQQQQ');
 
-  /// The fields of this style in date pattern letters, such as `yMMMd`.
+  @override
   final String skeleton;
 
   const DateStyle(this.skeleton);

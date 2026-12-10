@@ -33,11 +33,12 @@ import 'package:flutter/widgets.dart';
 
 /// The listeners of each navigator observer, kept outside it so that its
 /// public API stays the one of [NavigatorObserver].
-final Expando<Set<TopRouteListener>> _subscribers = Expando('provider route subscribers');
+final Expando<List<TopRouteListener>> _subscribers = Expando('provider route subscribers');
 
 /// The subscribers of [observer], in subscription order.
 @internal
-Set<TopRouteListener> routeSubscribersOf(NavigatorObserver observer) => _subscribers[observer] ??= <TopRouteListener>{};
+List<TopRouteListener> routeSubscribersOf(NavigatorObserver observer) =>
+    _subscribers[observer] ??= <TopRouteListener>[];
 
 /// Tells every subscriber of [observer] that the top route changed: first
 /// the ones whose route stopped being the top one, then the others.

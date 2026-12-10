@@ -41,7 +41,7 @@ import 'package:flutter/foundation.dart';
 @internal
 List<String> diffProfiles({required List<StepProfile> expected, required List<StepProfile> actual}) {
   final expectedByName = {for (final step in expected) step.name: step};
-  final actualNames = {for (final step in actual) step.name};
+  final actualNames = [for (final step in actual) step.name];
   return [
     for (final step in actual)
       ...switch (expectedByName[step.name]) {
@@ -70,7 +70,11 @@ List<String> _describeChange({required StepProfile saved, required StepProfile s
 }
 
 List<String> _describeLabelChanges({required StepProfile saved, required StepProfile step}) {
-  final labels = {...saved.rebuilds.keys, ...step.rebuilds.keys}.toList()..sort();
+  final labels = [
+    ...saved.rebuilds.keys,
+    for (final label in step.rebuilds.keys)
+      if (!saved.rebuilds.containsKey(label)) label,
+  ]..sort();
   return [
     for (final label in labels)
       if ((saved.rebuilds[label] ?? 0) != (step.rebuilds[label] ?? 0))

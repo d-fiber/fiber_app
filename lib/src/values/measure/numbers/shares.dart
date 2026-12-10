@@ -28,26 +28,26 @@
 // in legal action.
 
 import 'package:fiber_app/src/values/kit_common/arithmetic/allocation.dart';
-import 'package:fiber_app/src/values/measure/errors/measure_error.dart';
+import 'package:fiber_app/src/values/kit_common/errors/share_error.dart';
 import 'package:meta/meta.dart';
 
 /// [total] shared in proportion to [ratios], the shares adding up to
 /// [total].
 ///
-/// Throws an [InvalidMeasureRatiosError] when [ratios] is empty, holds a
+/// Throws an [InvalidRatiosError] when [ratios] is empty, holds a
 /// negative ratio or adds up to zero.
 @internal
 List<BigInt> sharesOf({required BigInt total, required List<int> ratios}) {
-  final allocation = Allocation.tryOf(ratios) ?? (throw InvalidMeasureRatiosError(ratios));
+  final allocation = Allocation.tryOf(ratios) ?? (throw InvalidRatiosError(ratios));
   return allocation.share(total);
 }
 
 /// The ratios that share an amount in [parts] equal shares, or an
-/// [InvalidMeasurePartsError] when [parts] is less than 1.
+/// [InvalidPartsError] when [parts] is less than 1.
 @internal
 List<int> equalRatios(int parts) {
   if (parts < 1) {
-    throw InvalidMeasurePartsError(parts);
+    throw InvalidPartsError(parts);
   }
   return List<int>.filled(parts, 1);
 }

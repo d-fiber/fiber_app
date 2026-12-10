@@ -30,6 +30,7 @@
 import 'package:fiber_app/src/values/format/errors/format_error.dart';
 import 'package:fiber_app/src/values/format/language/format_language.dart';
 import 'package:fiber_app/src/values/format/time/date_style.dart';
+import 'package:fiber_app/src/values/format/time/moment_style.dart';
 import 'package:fiber_app/src/values/format/time/time_style.dart';
 import 'package:intl/intl.dart';
 import 'package:meta/meta.dart';
@@ -138,14 +139,9 @@ final class DateHelper {
   /// or the date in figures when both are `null`.
   static DateFormat _build({required String locale, required DateStyle? date, required TimeStyle? time}) {
     final formatter = DateFormat(null, locale);
-    if (date != null) {
-      formatter.addPattern(date.skeleton);
-    }
-    if (time != null) {
-      formatter.addPattern(time.skeleton);
-    }
-    if (date == null && time == null) {
-      formatter.addPattern(DateStyle.yearNumMonthDay.skeleton);
+    final styles = <MomentStyle>[?date, ?time];
+    for (final style in styles.isEmpty ? const <MomentStyle>[DateStyle.yearNumMonthDay] : styles) {
+      formatter.addPattern(style.skeleton);
     }
     return formatter;
   }

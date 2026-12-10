@@ -40,7 +40,7 @@ import 'package:meta/meta.dart';
 @internal
 final class LocaleResolver {
   /// The folders CLDR has, such as `pt` and `pt-PT`.
-  final Set<String> available;
+  final List<String> available;
 
   /// The likely full tag of each tag, such as `pt` to `pt-Latn-BR`.
   final Map<String, String> likely;
@@ -106,8 +106,8 @@ final class LocaleResolver {
     if (parts.length == 1 || folder == parts.join('-')) return false;
     final defaultParts = (likely[language] ?? '').split('-');
     final folderParts = (likely[folder] ?? folder).split('-');
-    final asked = parts.skip(1).toSet();
-    final covered = {...defaultParts.skip(1), ...folderParts.skip(1)};
+    final asked = parts.skip(1);
+    final covered = [...defaultParts.skip(1), ...folderParts.skip(1)];
     return !asked.every(covered.contains);
   }
 }

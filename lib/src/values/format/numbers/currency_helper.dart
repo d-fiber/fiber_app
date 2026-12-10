@@ -71,12 +71,15 @@ final class CurrencyHelper {
   };
 
   /// The symbols that more than one currency uses.
-  static final Set<String> _sharedSymbols = () {
-    final seen = <String>{};
-    final shared = <String>{};
+  static final List<String> _sharedSymbols = () {
+    final seen = <String>[];
+    final shared = <String>[];
     for (final entry in _englishSymbols.entries) {
       final symbol = entry.value;
-      if (symbol != entry.key.code && !seen.add(symbol)) {
+      if (symbol == entry.key.code) continue;
+      if (!seen.contains(symbol)) {
+        seen.add(symbol);
+      } else if (!shared.contains(symbol)) {
         shared.add(symbol);
       }
     }

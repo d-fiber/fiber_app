@@ -50,7 +50,7 @@ import 'package:meta/meta.dart';
 /// final tag = LocaleTag.parse('zh-Hant-HK');
 /// tag.name;                          // zh_Hant_HK
 /// tag.country;                       // HK
-/// tag.resolve({'zh', 'zh_HK'}.contains); // zh_HK
+/// tag.resolve(['zh', 'zh_HK'].contains); // zh_HK
 /// ```
 @immutable
 final class LocaleTag {

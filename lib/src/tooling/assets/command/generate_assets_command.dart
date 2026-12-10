@@ -49,7 +49,7 @@ final class GenerateAssetsCommand extends AssetsCommand {
   const GenerateAssetsCommand([super.name = const CommandName('fiber_app:assets')]);
 
   @override
-  String get optionsUsage => '[--root <folder>] [--output <file.dart>] [--import <library>]';
+  List<AssetOption> get options => const [AssetOption.root, AssetOption.output, AssetOption.import];
 
   @override
   CommandAccess get access => CommandAccess.writes;

@@ -97,21 +97,20 @@ void main() {
     expect(_created.first, isNot(same(_created.last)));
   });
 
-  test('a factory added twice creates one observer', () {
+  test('a factory added twice is kept once', () {
     // Arrange
-    AppRouter.defaultObservers
+    final registry = AppRouter.defaultObservers;
+
+    // Act
+    registry
       ..add(_RecordingObserver.new)
       ..add(_RecordingObserver.new);
 
-    // Act
-    final observers = AppRouter.defaultObservers.create();
-
     // Assert
-    expect(observers, hasLength(1));
-    expect(AppRouter.defaultObservers.factories, hasLength(1));
+    expect(registry.factories, hasLength(1));
   });
 
-  test('a removed factory creates nothing', () {
+  test('a removed factory is no longer kept', () {
     // Arrange
     AppRouter.defaultObservers.add(_RecordingObserver.new);
 
@@ -119,7 +118,7 @@ void main() {
     AppRouter.defaultObservers.remove(_RecordingObserver.new);
 
     // Assert
-    expect(AppRouter.defaultObservers.create(), isEmpty);
+    expect(AppRouter.defaultObservers.factories, isEmpty);
   });
 
   testWidgets('the observers of a router follow the default ones', (tester) async {

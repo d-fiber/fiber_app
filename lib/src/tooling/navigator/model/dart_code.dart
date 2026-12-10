@@ -51,7 +51,14 @@ extension type const DartCode(String text) {
   factory DartCode.reference({required String name, required Uri library}) => DartCode('@{$library}$name');
 
   /// The URIs of the libraries this code names, each once.
-  Set<String> get libraries => {for (final match in _reference.allMatches(text)) match[1] ?? ''};
+  List<String> get libraries {
+    final libraries = <String>[];
+    for (final match in _reference.allMatches(text)) {
+      final library = match[1] ?? '';
+      if (!libraries.contains(library)) libraries.add(library);
+    }
+    return libraries;
+  }
 
   /// This code with each reference replaced by the prefix [prefixes] gives
   /// its library, then a dot.

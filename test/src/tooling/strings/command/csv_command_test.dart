@@ -27,10 +27,55 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'dart:io';
+
+import 'package:fiber_app/src/tooling/shared/console/command_console.dart';
 import 'package:fiber_app/src/tooling/strings/command/clean_strings_command.dart';
+import 'package:fiber_app/src/tooling/strings/command/csv_command.dart';
 import 'package:fiber_app/src/tooling/strings/command/generate_strings_command.dart';
 import 'package:fiber_app/src/tooling/strings/command/unused_strings_command.dart';
+import 'package:fiber_app_lints/strings.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:path/path.dart' as p;
+
+const String _csvPath = 'lib/src/common/strings/strings.csv';
+
+/// A new package folder holding [files], each path from the package.
+String _packageWith(Map<String, String> files) {
+  final package = Directory.systemTemp.createTempSync('csv_command_test').path;
+  addTearDown(() => Directory(package).deleteSync(recursive: true));
+  for (final MapEntry(key: path, value: content) in files.entries) {
+    File(p.join(package, path))
+      ..createSync(recursive: true)
+      ..writeAsStringSync(content);
+  }
+  return package;
+}
+
+/// What a command wrote, and how it ended.
+final class _Outcome {
+  final CommandExit exit;
+  final String out;
+  final String err;
+
+  const _Outcome({required this.exit, required this.out, required this.err});
+}
+
+/// Runs [command] with [arguments] in the package at [project], on buffers.
+Future<_Outcome> _execute({
+  required CsvCommand command,
+  required List<String> arguments,
+  required String project,
+}) async {
+  final out = StringBuffer();
+  final err = StringBuffer();
+  final exit = await command.execute(
+    arguments: arguments,
+    project: project,
+    console: CommandConsole(out: out, err: err, confirm: (_) => false),
+  );
+  return _Outcome(exit: exit, out: out.toString(), err: err.toString());
+}
 
 void main() {
   test('each usage line lists the options of its command, by its name', () {
@@ -46,5 +91,120 @@ void main() {
       'Usage: dart run fiber_app:strings_unused <strings.csv> [--output <file.dart>] [--include-test] [--fail]',
       'Usage: dart run fiber_app:strings_clean <strings.csv> [--output <file.dart>] [--include-test] [--dry-run] [--yes]',
     ]);
+  });
+
+  test('generate writes the getters in the package it is given and ends with success', () async {
+    // Arrange
+    final package = _packageWith({_csvPath: 'group;id;en\ncommon;next;Next\n'});
+
+    // Act
+    final outcome = await _execute(
+      command: const GenerateStringsCommand(),
+      arguments: const [_csvPath],
+      project: package,
+    );
+
+    // Assert
+    expect(outcome.exit, CommandExit.success);
+    expect(outcome.out, 'Wrote 1 strings in 1 groups and 1 languages to lib/gen/app/strings.g.dart\n');
+    expect(outcome.err, isEmpty);
+    expect(File(p.join(package, 'lib/gen/app/strings.g.dart')).existsSync(), isTrue);
+  });
+
+  test('a command line without CSV file prints the usage line and ends with usage', () async {
+    // Arrange
+    final package = _packageWith({});
+    const command = GenerateStringsCommand();
+
+    // Act
+    final outcome = await _execute(command: command, arguments: const [], project: package);
+
+    // Assert
+    expect(outcome.exit, CommandExit.usage);
+    expect(outcome.err, 'Give the CSV file of the strings.\n${command.usage}\n');
+  });
+
+  test('a missing CSV file ends with noInput', () async {
+    // Arrange
+    final package = _packageWith({});
+
+    // Act
+    final outcome = await _execute(
+      command: const GenerateStringsCommand(),
+      arguments: const [_csvPath],
+      project: package,
+    );
+
+    // Assert
+    expect(outcome.exit, CommandExit.noInput);
+    expect(outcome.err, startsWith('Cannot read $_csvPath: '));
+  });
+
+  test('a CSV file with a mistake ends with dataError', () async {
+    // Arrange
+    final package = _packageWith({_csvPath: 'group;id;en\ncommon;;Next\n'});
+
+    // Act
+    final outcome = await _execute(
+      command: const GenerateStringsCommand(),
+      arguments: const [_csvPath],
+      project: package,
+    );
+
+    // Assert
+    expect(outcome.exit, CommandExit.dataError);
+    expect(outcome.err, startsWith('$_csvPath: '));
+  });
+
+  test('unused --fail lists the unused strings and ends with unusedFound', () async {
+    // Arrange
+    final package = _packageWith({_csvPath: 'group;id;en\ncommon;next;Next\n', 'lib/main.dart': 'void main() {}\n'});
+
+    // Act
+    final outcome = await _execute(
+      command: const UnusedStringsCommand(),
+      arguments: const [_csvPath, '--fail'],
+      project: package,
+    );
+
+    // Assert
+    expect(outcome.exit, CommandExit.unusedFound);
+    expect(outcome.out, '1 unused strings:\n  S.common.next\n');
+    expect(outcome.err, isEmpty);
+  });
+
+  test('unused in a package without lib ends with noInput', () async {
+    // Arrange
+    final package = _packageWith({_csvPath: 'group;id;en\ncommon;next;Next\n'});
+    File(p.join(package, 'lib', 'src', 'common', 'strings', 'strings.csv')).renameSync(p.join(package, 'strings.csv'));
+    Directory(p.join(package, 'lib')).deleteSync(recursive: true);
+
+    // Act
+    final outcome = await _execute(
+      command: const UnusedStringsCommand(),
+      arguments: const ['strings.csv'],
+      project: package,
+    );
+
+    // Assert
+    expect(outcome.exit, CommandExit.noInput);
+    expect(outcome.err, startsWith('No lib folder in ${p.normalize(p.absolute(package))}: '));
+  });
+
+  test('a generated file that cannot be written ends with cannotWrite', () async {
+    // Arrange
+    final package = _packageWith({_csvPath: 'group;id;en\ncommon;next;Next\n'});
+    Directory(p.join(package, 'lib', 'gen', 'app', 'strings.g.dart')).createSync(recursive: true);
+
+    // Act
+    final outcome = await _execute(
+      command: const GenerateStringsCommand(),
+      arguments: const [_csvPath],
+      project: package,
+    );
+
+    // Assert
+    expect(outcome.exit, CommandExit.cannotWrite);
+    expect(outcome.err, startsWith('Cannot write ${p.join(package, 'lib/gen/app/strings.g.dart')} ('));
   });
 }

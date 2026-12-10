@@ -51,7 +51,7 @@ String describeTarget(Element element) {
 
 /// The widgets in the way between a gesture detector and the widget the user
 /// wrote: never the type shown.
-const _plumbing = {
+const _plumbing = [
   'RawGestureDetector',
   'GestureDetector',
   'Semantics',
@@ -116,7 +116,7 @@ const _plumbing = {
   'Viewport',
   'LayoutBuilder',
   'Baseline',
-};
+];
 
 /// How many ancestors are looked at for a widget created by the app.
 const _maxAncestors = 40;

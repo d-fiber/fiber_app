@@ -44,7 +44,12 @@ final class UnusedAssetsCommand extends AssetsCommand {
   const UnusedAssetsCommand([super.name = const CommandName('fiber_app:assets_unused')]);
 
   @override
-  String get optionsUsage => '[--root <folder>] [--output <file.dart>] [--include-test] [--fail]';
+  List<AssetOption> get options => const [
+    AssetOption.root,
+    AssetOption.output,
+    AssetOption.includeTest,
+    AssetOption.fail,
+  ];
 
   @override
   CommandAccess get access => CommandAccess.readOnly;

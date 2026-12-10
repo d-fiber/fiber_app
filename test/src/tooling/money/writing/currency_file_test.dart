@@ -54,7 +54,7 @@ void main() {
       'BRL': {'displayName': 'Brazilian Real'},
     },
     likely: likely,
-    available: {'fr', 'pt', 'pt-PT'},
+    available: ['fr', 'pt', 'pt-PT'],
   );
 
   test('writes the likely country of the languages of CLDR', () {

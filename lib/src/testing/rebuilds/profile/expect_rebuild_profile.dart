@@ -82,7 +82,7 @@ Future<void> expectRebuildProfile({
   String directory = 'goldens',
 }) async {
   assert(
-    steps.map((step) => step.name).toSet().length == steps.length,
+    steps.every((step) => steps.where((other) => other.name == step.name).length == 1),
     'expectRebuildProfile: step names must be unique',
   );
   if (!profileFilesSupported) {

@@ -35,13 +35,13 @@ import 'package:fiber_app/src/tooling/shared/code/generated_header.dart';
 import 'package:fiber_app/src/values/format/units/measure_unit.dart';
 import 'package:meta/meta.dart';
 
-/// The content of `unit_preferences.g.dart`: one set of regions for each
+/// The content of `unit_preferences.g.dart`: one list of regions for each
 /// [RegionPreference], read from the unit preferences of CLDR.
 ///
 /// A region takes the first unit of its preferences that [MeasureUnit] has,
 /// such as the pound after the ton it lacks; a region CLDR does not list
 /// takes the preferences of the world, `001`, which must stay out of every
-/// set.
+/// list.
 @internal
 final class UnitPreferencesFile {
   /// The preferences of each quantity, then of each usage, then of each
@@ -64,7 +64,7 @@ final class UnitPreferencesFile {
   /// The Dart source of the file, before `dart format`.
   ///
   /// Throws a [CldrDataException] when a region prefers no unit
-  /// [MeasureUnit] has, or when the world would land in a set.
+  /// [MeasureUnit] has, or when the world would land in a list.
   String render() {
     final file = StringBuffer()
       ..write(generatedHeader)
@@ -82,13 +82,13 @@ final class UnitPreferencesFile {
           '/// from the `${preference.usage}` usage of its '
           '`${preference.category}` unit preferences.',
         )
-        ..writeln('const Set<String> ${preference.constant} = {$list};')
+        ..writeln('const List<String> ${preference.constant} = [$list];')
         ..writeln();
     }
     return file.toString();
   }
 
-  /// The regions in the set of [preference], sorted.
+  /// The regions in the list of [preference], sorted.
   List<String> _regionsOf(RegionPreference preference) {
     final byRegion = jsonObjectOf(jsonObjectOf(preferences[preference.category])[preference.usage]);
     final regions = <String>[];

@@ -72,7 +72,7 @@ Future<ModelTestResult> findNotifierModelFailure<T extends ChangeNotifier>({
 }) async {
   assert(actions.isNotEmpty, 'notifierModelTest: no actions');
   assert(
-    actions.map((action) => action.name).toSet().length == actions.length,
+    actions.every((action) => actions.where((other) => other.name == action.name).length == 1),
     'notifierModelTest: action names must be unique',
   );
   assert(maxElapse == null || fakeAsync, 'notifierModelTest: maxElapse needs fakeAsync: true');

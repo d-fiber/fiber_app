@@ -27,37 +27,20 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-/// How a command of `strings` ends, as the exit code the shell
-/// reads.
+/// The fields a moment shows, written as a skeleton: what `DateStyle` and
+/// `TimeStyle` share.
 ///
-/// The codes follow the BSD `sysexits.h` convention, so a CI script can
-/// tell a wrong command line from a CSV file it cannot read.
+/// A skeleton names the fields in date pattern letters, not their order:
+/// each language arranges them and adds its own words. Code that only
+/// needs the letters, such as a format that joins a date and a time, takes
+/// a [MomentStyle] and accepts both:
 ///
 /// ```dart
-/// exitCode = CommandExit.usage.code; // 64
+/// final styles = <MomentStyle>[DateStyle.yearAbbrMonthDay, TimeStyle.hourMinute];
+/// styles.map((style) => style.skeleton).join(); // yMMMdjm
 /// ```
-enum CommandExit {
-  /// `unused --fail` found strings the code never reaches.
-  unusedFound(1),
-
-  /// The command line is wrong: no CSV file, an unknown option or a
-  /// missing value.
-  usage(64),
-
-  /// The CSV file is read but wrong: a bad header, a row without id, an id
-  /// twice in a group.
-  dataError(65),
-
-  /// The CSV file cannot be read, or `unused` and `clean` run from a folder
-  /// without `lib`.
-  noInput(66),
-
-  /// The CSV file, the generated file or a Dart file of the package cannot
-  /// be written: it or its folder is read-only, or it is a folder.
-  cannotWrite(73);
-
-  /// The exit code of the process.
-  final int code;
-
-  const CommandExit(this.code);
+abstract interface class MomentStyle {
+  /// The fields of this style in date pattern letters, such as `yMMMd` or
+  /// `jm`.
+  String get skeleton;
 }

@@ -108,7 +108,7 @@ void main() {
 
     // Assert
     expect(shares, const [Duration(hours: 6), Duration(hours: 2)]);
-    expect(() => shift.allocate([0]), throwsA(isA<InvalidMeasureRatiosError>()));
-    expect(() => shift.split(0), throwsA(isA<InvalidMeasurePartsError>()));
+    expect(() => shift.allocate([0]), throwsA(isA<InvalidRatiosError>()));
+    expect(() => shift.split(0), throwsA(isA<InvalidPartsError>()));
   });
 }

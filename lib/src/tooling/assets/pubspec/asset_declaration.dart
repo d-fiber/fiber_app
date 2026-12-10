@@ -42,12 +42,12 @@ import 'package:yaml_edit/yaml_edit.dart';
 /// and Flutter refuses a shader in a folder of `assets:`, so the other
 /// files of such a folder are declared one by one.
 List<String> undeclaredAssetEntries({required AssetFolder root, required String yaml}) {
-  final declared = {...declaredAssets(yaml), ...fontAssets(yaml)};
+  final declared = [...declaredAssets(yaml), ...fontAssets(yaml)];
   return [for (final folder in root.allFolders) ..._missingEntriesOf(folder: folder, declared: declared)];
 }
 
 /// The entries [folder] misses, the paths of [declared] being declared.
-List<String> _missingEntriesOf({required AssetFolder folder, required Set<String> declared}) {
+List<String> _missingEntriesOf({required AssetFolder folder, required List<String> declared}) {
   if (declared.contains(folder.path.asFolderEntry)) return const [];
   final missing = [
     for (final file in folder.files)

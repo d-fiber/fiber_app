@@ -64,7 +64,7 @@ final class AssetCleanup {
   /// the disk; it is reported and gives [CommandExit.cannotWrite].
   Future<CommandExit> deleteAll(List<String> files) async {
     final failures = deleteFiles(project: input.project, files: files);
-    final failed = {for (final failure in failures) failure.path};
+    final failed = [for (final failure in failures) failure.path];
     final deleted = [
       for (final file in files)
         if (!failed.contains(file)) file,

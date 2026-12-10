@@ -27,12 +27,15 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'dart:io';
+
 import 'package:fiber_app/src/tooling/shared/command/tool_command.dart';
 import 'package:fiber_app/src/tooling/shared/console/command_console.dart';
 import 'package:fiber_app/src/tooling/strings/errors/command_failure.dart';
 import 'package:fiber_app/src/tooling/strings/options/command_line_exception.dart';
 import 'package:fiber_app/src/tooling/strings/options/string_option.dart';
 import 'package:fiber_app/src/tooling/strings/options/string_options.dart';
+import 'package:fiber_app_lints/strings.dart';
 import 'package:meta/meta.dart';
 
 /// A command of `strings`, which works on the CSV file of the strings.
@@ -53,25 +56,48 @@ abstract base class CsvCommand extends ToolCommand {
   /// `Usage: dart run fiber_app:strings <strings.csv> [--output <file.dart>]`.
   String get usage => usageWith(['<strings.csv>', for (final option in acceptedOptions) option.usage].join(' '));
 
-  /// Runs the command with [arguments]: the CSV file, then the options.
-  ///
-  /// Writes what it did on stdout. When it cannot do its work, writes why on
-  /// stderr and sets the exit code (see `CommandExit`).
+  /// Runs the command in the current folder with [arguments], the CSV
+  /// file then the options, on the terminal, and sets [exitCode] to how it
+  /// ended.
   @override
   Future<void> run(List<String> arguments) async {
+    final exit = await execute(arguments: arguments, project: '.', console: CommandConsole.terminal());
+    exitCode = exit.code;
+  }
+
+  /// Runs the command in the package at [project] with [arguments], the
+  /// CSV file then the options, both from [project], writing to [console],
+  /// and returns how it ended.
+  ///
+  /// When it cannot do its work, it writes why on the errors of [console]
+  /// and returns the [CommandExit] of the [CommandFailure]:
+  ///
+  /// ```dart
+  /// final exit = await const GenerateStringsCommand().execute(
+  ///   arguments: const ['lib/src/common/strings/strings.csv'],
+  ///   project: 'path/to/app',
+  ///   console: CommandConsole(out: out, err: err, confirm: (_) => false),
+  /// );
+  /// ```
+  Future<CommandExit> execute({
+    required List<String> arguments,
+    required String project,
+    required CommandConsole console,
+  }) async {
     try {
-      await runWith(options: _optionsOf(arguments), console: CommandConsole.terminal());
+      await runWith(options: _optionsOf(arguments), project: project, console: console);
+      return CommandExit.success;
     } on CommandFailure catch (failure) {
-      failure.report();
+      return failure.reportTo(console);
     }
   }
 
-  /// Does the work of the command with the [options] of its command line,
-  /// writing what it does to [console].
+  /// Does the work of the command in the package at [project] with the
+  /// [options] of its command line, writing what it does to [console].
   ///
   /// Throws a [CommandFailure] to stop with an error.
   @protected
-  Future<void> runWith({required StringOptions options, required CommandConsole console});
+  Future<void> runWith({required StringOptions options, required String project, required CommandConsole console});
 
   StringOptions _optionsOf(List<String> arguments) {
     try {

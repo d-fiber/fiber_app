@@ -54,4 +54,4 @@ void checkParameter({required FormalParameterElement parameter, required String 
 /// The names the generated methods use in their body, which a parameter of
 /// the same name would hide: the type argument `T` of the result, and the
 /// functions that write a location.
-const Set<String> _namesOfGeneratedCode = {'T', ...locationHelperNames};
+const List<String> _namesOfGeneratedCode = ['T', ...locationHelperNames];

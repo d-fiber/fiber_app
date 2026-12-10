@@ -27,29 +27,29 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/state/debug/overlay/rebuild_overlay_kind.dart';
-import 'package:flutter/foundation.dart';
+import 'package:fiber_app/fiber_app.dart';
+import 'package:flutter_test/flutter_test.dart';
 
-/// How the rebuild overlay writes the count of each kind of widget.
-///
-/// ```dart
-/// RebuildOverlayKind.opacity.badgePrefix; // 'o', for the badge 'o3'
-/// RebuildOverlayKind.paint.describeCount(3); // '3 repaints'
-/// ```
-@internal
-extension RebuildOverlayKindTextExtension on RebuildOverlayKind {
-  /// The letter before the count in a badge: none for a builder, `o` for an
-  /// opacity widget, `p` for a paint widget.
-  String get badgePrefix => switch (this) {
-    RebuildOverlayKind.builder => '',
-    RebuildOverlayKind.opacity => 'o',
-    RebuildOverlayKind.paint => 'p',
-  };
+void main() {
+  test('a date style and a time style give their skeletons through MomentStyle', () {
+    // Arrange
+    const styles = <MomentStyle>[DateStyle.yearAbbrMonthDay, TimeStyle.hourMinute];
 
-  /// [count] builds or updates in words, as a tap on the badge prints them.
-  String describeCount(int count) => switch (this) {
-    RebuildOverlayKind.builder => '$count builds',
-    RebuildOverlayKind.opacity => '$count opacity updates',
-    RebuildOverlayKind.paint => '$count repaints',
-  };
+    // Act
+    final skeletons = [for (final style in styles) style.skeleton];
+
+    // Assert
+    expect(skeletons, ['yMMMd', 'jm']);
+  });
+
+  test('every style has a skeleton of its own', () {
+    // Arrange
+    final styles = <MomentStyle>[...DateStyle.values, ...TimeStyle.values];
+
+    // Act
+    final skeletons = {for (final style in styles) style.skeleton};
+
+    // Assert
+    expect(skeletons, hasLength(styles.length));
+  });
 }

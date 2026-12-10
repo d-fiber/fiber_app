@@ -65,7 +65,7 @@ final class AppRouterDelegate extends RouterDelegate<RouteStack>
 
   @override
   Future<void> setNewRoutePath(RouteStack configuration) {
-    final kept = configuration.entries.toSet();
+    final kept = configuration.entries;
     for (final entry in _stack.entries) {
       if (!kept.contains(entry)) {
         entry.complete(null);

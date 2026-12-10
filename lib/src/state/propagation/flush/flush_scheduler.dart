@@ -43,7 +43,7 @@ final FlushScheduler flushScheduler = FlushScheduler();
 @internal
 final class FlushScheduler {
   final List<Flushable> _pending = [];
-  final Set<FlushTrigger> _scheduled = {};
+  final List<FlushTrigger> _scheduled = [];
   final List<Flushable> _syncUsed = [];
 
   /// The number of flush rounds started.
@@ -75,7 +75,8 @@ final class FlushScheduler {
   }
 
   void _schedule(FlushTrigger trigger) {
-    if (!_scheduled.add(trigger)) return;
+    if (_scheduled.contains(trigger)) return;
+    _scheduled.add(trigger);
     trigger.register(() {
       _scheduled.remove(trigger);
       _flushAll();

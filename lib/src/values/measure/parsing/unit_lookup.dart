@@ -46,11 +46,12 @@ final class UnitLookup<U extends NamedUnit> {
 
   /// A lookup over [units], every value of one unit enum.
   UnitLookup(List<U> units) {
-    final folded = <String, Set<U>>{};
+    final folded = <String, List<U>>{};
     for (final unit in units) {
       for (final text in [unit.symbol, ...unit.names]) {
         _exact.putIfAbsent(text, () => unit);
-        folded.putIfAbsent(text.toLowerCase(), () => <U>{}).add(unit);
+        final matches = folded.putIfAbsent(text.toLowerCase(), () => <U>[]);
+        if (!matches.contains(unit)) matches.add(unit);
       }
     }
     for (final MapEntry(key: text, value: matches) in folded.entries) {

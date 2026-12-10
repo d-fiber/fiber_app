@@ -60,7 +60,7 @@ void main() {
     final app = _appWith({'lib/src/common/strings/strings.csv': _csv});
 
     // Act
-    final csv = await StringsCsv.read(p.join(app, 'lib/src/common/strings/strings.csv'));
+    final csv = await StringsCsv.read(project: app, path: 'lib/src/common/strings/strings.csv');
 
     // Assert
     expect(csv.text, _csv);
@@ -72,7 +72,7 @@ void main() {
     final former = p.join(app, 'lib/src/common/strings.csv');
 
     // Act
-    final read = StringsCsv.read(former);
+    final read = StringsCsv.read(project: '.', path: former);
 
     // Assert
     await expectLater(
@@ -86,18 +86,12 @@ void main() {
     final app = _appWith({'lib/src/common/strings.csv': _csv});
 
     // Act
-    final read = StringsCsv.read(p.join(app, 'lib/src/common/strings/strings.csv'));
+    final read = StringsCsv.read(project: app, path: 'lib/src/common/strings/strings.csv');
 
     // Assert
     await expectLater(
       read,
-      throwsA(
-        isA<CsvAtFormerPlace>().having(
-          (failure) => failure.path,
-          'path',
-          '${p.split(app).join('/')}/lib/src/common/strings.csv',
-        ),
-      ),
+      throwsA(isA<CsvAtFormerPlace>().having((failure) => failure.path, 'path', 'lib/src/common/strings.csv')),
     );
   });
 
@@ -117,7 +111,7 @@ void main() {
     final app = _appWith({});
 
     // Act
-    final read = StringsCsv.read(p.join(app, 'lib/src/common/strings/strings.csv'));
+    final read = StringsCsv.read(project: app, path: 'lib/src/common/strings/strings.csv');
 
     // Assert
     await expectLater(read, throwsA(isA<UnreadableCsvFile>()));

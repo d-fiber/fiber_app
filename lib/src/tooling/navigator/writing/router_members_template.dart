@@ -89,7 +89,7 @@ const String routerMembersTemplate = '''
 ''';
 
 /// The names of the members of [routerMembersTemplate].
-const Set<String> routerMemberNames = {
+const List<String> routerMemberNames = [
   'replace',
   'reset',
   'transition',
@@ -105,4 +105,4 @@ const Set<String> routerMemberNames = {
   'popToRoot',
   'pop',
   'canPop',
-};
+];

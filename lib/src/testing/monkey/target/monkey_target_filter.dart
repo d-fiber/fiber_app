@@ -39,10 +39,10 @@ import 'package:flutter_test/flutter_test.dart';
 /// button, not a gesture detector wrapping the whole page.
 @internal
 final class MonkeyTargetFilter {
-  final Set<Element> _excluded;
+  final List<Element> _excluded;
 
   /// The allowed elements, or `null` when everything is allowed.
-  final Set<Element>? _allowed;
+  final List<Element>? _allowed;
 
   /// The filter of [exclude] and [only] on the current tree.
   MonkeyTargetFilter({required List<Finder> exclude, required Finder? only})
@@ -73,14 +73,18 @@ final class MonkeyTargetFilter {
 }
 
 /// [elements], and the nearest target (gesture detector, scrollable, text
-/// field) containing each one.
-Set<Element> _withTargets(Iterable<Element> elements) {
-  final result = <Element>{};
+/// field) containing each one, each element once.
+List<Element> _withTargets(Iterable<Element> elements) {
+  final result = <Element>[];
+  void keep(Element element) {
+    if (!result.contains(element)) result.add(element);
+  }
+
   for (final element in elements) {
-    result.add(element);
+    keep(element);
     element.visitAncestorElements((ancestor) {
       if (_isTarget(ancestor.widget)) {
-        result.add(ancestor);
+        keep(ancestor);
         return false;
       }
       return true;

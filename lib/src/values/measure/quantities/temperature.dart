@@ -163,11 +163,6 @@ final class Temperature with Ordered<Temperature> {
   /// ```
   TemperatureDelta difference(Temperature other) => TemperatureDelta.of(value: value - other.inUnit(unit), unit: unit);
 
-  /// [lower] when this temperature is below it, [upper] when it is above
-  /// it, and this temperature otherwise; [upper] wins when [lower] is above
-  /// it.
-  Temperature clamp({required Temperature lower, required Temperature upper}) => max(lower).min(upper);
-
   /// Whether this temperature and [other] differ by at most [tolerance],
   /// whatever their scales.
   bool isCloseTo({required Temperature other, required TemperatureDelta tolerance}) =>

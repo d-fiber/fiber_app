@@ -74,7 +74,4 @@ final class NavigatorObserverRegistry {
 
   /// Removes every factory.
   void clear() => _factories.clear();
-
-  /// A new observer from each factory, in their order, for one navigator.
-  List<NavigatorObserver> create() => [for (final factory in _factories) factory()];
 }

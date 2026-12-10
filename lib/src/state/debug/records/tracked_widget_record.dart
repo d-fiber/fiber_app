@@ -29,7 +29,6 @@
 
 import 'package:fiber_app/src/state/debug/overlay/debug_overlay_target.dart';
 import 'package:fiber_app/src/state/debug/overlay/overlay_events.dart';
-import 'package:fiber_app/src/state/debug/overlay/rebuild_overlay_kind_text.dart';
 import 'package:fiber_app/src/state/debug/trace/creation_location.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';

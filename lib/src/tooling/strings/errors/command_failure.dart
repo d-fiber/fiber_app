@@ -27,17 +27,15 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'dart:io';
-
-import 'package:fiber_app/src/tooling/strings/errors/command_exit.dart';
+import 'package:fiber_app/src/tooling/shared/console/command_console.dart';
 import 'package:fiber_app/src/tooling/strings/options/command_line_exception.dart';
 import 'package:fiber_app_lints/strings.dart';
 
 /// Why a command of `strings` stops before the end of its work, with what it
 /// tells the user and the exit code a script reads.
 ///
-/// Throw it from any step of a command: the command prints it and sets the
-/// exit code.
+/// Throw it from any step of a command: the command prints it and ends
+/// with its exit code.
 sealed class CommandFailure implements Exception {
   const CommandFailure();
 
@@ -48,10 +46,10 @@ sealed class CommandFailure implements Exception {
   /// none when the command already said it on stdout.
   List<String> get lines;
 
-  /// Writes [lines] on stderr and sets the exit code to [exit].
-  void report() {
-    lines.forEach(stderr.writeln);
-    exitCode = exit.code;
+  /// Writes [lines] on the errors of [console] and returns [exit].
+  CommandExit reportTo(CommandConsole console) {
+    lines.forEach(console.err.writeln);
+    return exit;
   }
 }
 

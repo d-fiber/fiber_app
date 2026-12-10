@@ -27,6 +27,8 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'package:fiber_app/src/values/format/time/moment_style.dart';
+
 /// The fields a time shows, for `Format.date.format`.
 ///
 /// The styles named `hour` follow the clock of the language, 24 hours in
@@ -37,7 +39,7 @@
 /// Format.date.format(moment: date, time: .hourMinute);                         // 14:05
 /// Format.date.format(moment: date, date: .yearNumMonthDay, time: .hourMinute); // 27/11/2026 14:05
 /// ```
-enum TimeStyle {
+enum TimeStyle implements MomentStyle {
   /// The hour on a 24 hour clock: `14`.
   hour24('H'),
 
@@ -67,7 +69,7 @@ enum TimeStyle {
   /// The seconds: `9`.
   second('s');
 
-  /// The fields of this style in date pattern letters, such as `jm`.
+  @override
   final String skeleton;
 
   const TimeStyle(this.skeleton);

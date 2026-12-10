@@ -33,7 +33,7 @@ import 'package:fiber_app/src/tooling/navigator/model/view_parameter.dart';
 
 /// The functions the body of a generated method calls, which a member or a
 /// parameter of the same name would hide.
-const Set<String> locationHelperNames = {'routeLocation', 'routeSegment', 'encodeRouteValue'};
+const List<String> locationHelperNames = ['routeLocation', 'routeSegment', 'encodeRouteValue'];
 
 /// The location of [view] for the values of its parameters, as the body of
 /// its methods writes it: each path parameter escaped as a segment, each

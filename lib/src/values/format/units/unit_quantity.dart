@@ -59,7 +59,7 @@ enum UnitQuantity {
   area(imperialAreaRegions);
 
   /// The regions whose first unit for this kind of measure is imperial.
-  final Set<String> _imperialRegions;
+  final List<String> _imperialRegions;
 
   const UnitQuantity(this._imperialRegions);
 

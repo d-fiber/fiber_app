@@ -65,10 +65,10 @@ final class CldrSource {
   static const String _base = 'https://raw.githubusercontent.com/unicode-org/cldr-json/$cldrVersion/cldr-json';
 
   /// The folders CLDR has data for, such as `pt` and `pt-PT`.
-  Future<Set<String>> availableLocales() async {
+  Future<List<String>> availableLocales() async {
     final json = await fetch('cldr-core/availableLocales.json');
     final root = jsonObjectOf(json['availableLocales']);
-    return {for (final locale in jsonArrayOf(root['full'])) locale.toString()};
+    return [for (final locale in jsonArrayOf(root['full'])) locale.toString()];
   }
 
   /// The likely full tag of each tag, such as `pt` to `pt-Latn-BR`.

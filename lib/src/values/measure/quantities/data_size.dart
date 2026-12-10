@@ -30,6 +30,7 @@
 import 'package:fiber_app/src/values/kit_common/arithmetic/rounding_mode.dart';
 import 'package:fiber_app/src/values/kit_common/arithmetic/safe_integer.dart';
 import 'package:fiber_app/src/values/kit_common/comparison/ordered.dart';
+import 'package:fiber_app/src/values/kit_common/errors/share_error.dart';
 import 'package:fiber_app/src/values/measure/errors/measure_error.dart';
 import 'package:fiber_app/src/values/measure/numbers/finite_value.dart';
 import 'package:fiber_app/src/values/measure/numbers/shares.dart';
@@ -217,10 +218,6 @@ final class DataSize with Ordered<DataSize> {
   /// The size without its sign.
   DataSize abs() => isNegative ? -this : this;
 
-  /// [lower] when this size is below it, [upper] when it is above it, and
-  /// this size otherwise; [upper] wins when [lower] is above it.
-  DataSize clamp({required DataSize lower, required DataSize upper}) => max(lower).min(upper);
-
   /// This size brought to a whole number of [step]s by [rounding], such as
   /// a size billed by the started block of 4 KiB with `rounding: .up`.
   ///
@@ -239,7 +236,7 @@ final class DataSize with Ordered<DataSize> {
   /// This size shared in proportion to [ratios] in whole bytes, which add
   /// up to this size.
   ///
-  /// Throws an [InvalidMeasureRatiosError] when [ratios] is empty, holds a
+  /// Throws an [InvalidRatiosError] when [ratios] is empty, holds a
   /// negative ratio or adds up to zero.
   List<DataSize> allocate(List<int> ratios) => [
     for (final share in sharesOf(total: _big, ratios: ratios)) DataSize.bytes(share.toInt()),
@@ -248,7 +245,7 @@ final class DataSize with Ordered<DataSize> {
   /// This size shared in [parts] equal shares of whole bytes, the first
   /// shares taking the bytes an equal cut leaves over.
   ///
-  /// Throws an [InvalidMeasurePartsError] when [parts] is less than 1.
+  /// Throws an [InvalidPartsError] when [parts] is less than 1.
   List<DataSize> split(int parts) => allocate(equalRatios(parts));
 
   /// A negative number when this size is less than [other], zero when they

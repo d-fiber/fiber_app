@@ -358,6 +358,39 @@ void main() {
       expect(small.max(large), large);
     });
 
+    test('clamp keeps an amount between two bounds', () {
+      // Arrange
+      final low = Money.of(amount: 5, currency: .eur);
+      final high = Money.of(amount: 10, currency: .eur);
+      final middle = Money.of(amount: 7, currency: .eur);
+
+      // Act
+      final clamped = [
+        middle.clamp(lower: low, upper: high),
+        Money.of(amount: 1, currency: .eur).clamp(lower: low, upper: high),
+        Money.of(amount: 20, currency: .eur).clamp(lower: low, upper: high),
+        middle.clamp(lower: high, upper: low),
+      ];
+
+      // Assert
+      expect(clamped, [same(middle), same(low), same(high), same(low)]);
+    });
+
+    test('clamp throws for a bound in another currency', () {
+      // Arrange
+      final amount = Money.of(amount: 7, currency: .eur);
+      final dollars = Money.of(amount: 5, currency: .usd);
+
+      // Act
+      void clamp() => amount.clamp(
+        lower: dollars,
+        upper: Money.of(amount: 10, currency: .eur),
+      );
+
+      // Assert
+      expect(clamp, throwsA(isA<CurrencyMismatchError>()));
+    });
+
     test('equal amounts share a hash code', () {
       // Arrange
       final first = Money.parse(text: '12.50', currency: .eur);

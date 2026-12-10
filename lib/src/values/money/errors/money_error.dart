@@ -33,10 +33,11 @@ import 'package:fiber_app/src/values/money/currency/currency.g.dart';
 
 /// A mistake in a computation on `Money`, thrown instead of a wrong amount.
 ///
-/// Money that silently mixes euros with dollars, divides by zero, reads
-/// `12,5O` as twelve euros or shares a bill in no part would put a wrong
-/// figure on a bill. Each case
-/// is a subclass, so a caller can match the one it expects:
+/// Money that silently mixes euros with dollars, divides by zero or reads
+/// `12,5O` as twelve euros would put a wrong figure on a bill. Each case
+/// is a subclass, so a caller can match the one it expects. A bad share
+/// throws an `InvalidRatiosError` or an `InvalidPartsError` instead, which
+/// the measures throw too:
 ///
 /// ```dart
 /// try {
@@ -113,31 +114,4 @@ final class MoneyOverflowError extends MoneyError {
 
   @override
   String get message => '$minorUnits minor units of ${currency.code} do not fit in an integer.';
-}
-
-/// The ratios given to `Money.allocate` share nothing: the list is empty,
-/// holds a negative ratio or adds up to zero.
-final class InvalidRatiosError extends MoneyError {
-  /// The ratios that were given, in their order.
-  final List<int> ratios;
-
-  /// An error for the ratios [ratios].
-  InvalidRatiosError(this.ratios);
-
-  @override
-  String get message =>
-      'Cannot allocate by $ratios: the ratios must not be negative and must '
-      'add up to more than 0.';
-}
-
-/// `Money.split` was asked for fewer than one part.
-final class InvalidPartsError extends MoneyError {
-  /// The count of parts that was asked.
-  final int parts;
-
-  /// An error for a split in [parts] parts.
-  InvalidPartsError(this.parts);
-
-  @override
-  String get message => 'Cannot split in $parts parts: at least 1 is needed.';
 }

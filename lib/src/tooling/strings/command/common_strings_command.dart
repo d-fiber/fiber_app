@@ -70,9 +70,13 @@ final class CommonStringsCommand extends CsvCommand {
   ];
 
   @override
-  Future<void> runWith({required StringOptions options, required CommandConsole console}) async {
-    final csv = await StringsCsv.read(options.csv);
-    final files = await _dartFiles(generated: options.output);
+  Future<void> runWith({
+    required StringOptions options,
+    required String project,
+    required CommandConsole console,
+  }) async {
+    final csv = await StringsCsv.read(project: project, path: options.csv);
+    final files = await _dartFiles(project: project, generated: options.output);
     final chains = [for (final source in files.values) StringChains.of(source)];
     if (chains.any((source) => source.readsEveryGroup)) {
       console.out.writeln(
@@ -110,7 +114,7 @@ final class CommonStringsCommand extends CsvCommand {
     required List<StringChains> chains,
     required CommandConsole console,
   }) {
-    final wholeGroups = {for (final source in chains) ...source.wholeGroups};
+    final wholeGroups = [for (final source in chains) ...source.wholeGroups];
     final movable = <RepeatedString>[];
     for (final string in RepeatedString.allIn(csv.table)) {
       final whole = string.moved.where((key) => wholeGroups.contains(key.group));
@@ -143,10 +147,11 @@ final class CommonStringsCommand extends CsvCommand {
   /// The chains of the rows of [string], separated by commas.
   static String _chainsOf(RepeatedString string) => string.keys.map((key) => key.chain).join(', ');
 
-  /// The text of every Dart file of `lib/` and `test/`, by path from the
-  /// package (`lib/main.dart`), the generated file of the strings left out.
-  static Future<Map<String, String>> _dartFiles({required String generated}) async => {
-    for (final file in dartFilesOf(project: '.', folders: const ['lib', 'test'], generated: generated))
+  /// The text of every Dart file of `lib/` and `test/` of the package at
+  /// [project], by path as the command reaches it (`lib/main.dart` from the
+  /// package itself), the generated file of the strings left out.
+  static Future<Map<String, String>> _dartFiles({required String project, required String generated}) async => {
+    for (final file in dartFilesOf(project: project, folders: const ['lib', 'test'], generated: generated))
       p.normalize(file.path): await file.readAsString(),
   };
 }

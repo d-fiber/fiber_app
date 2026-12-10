@@ -54,14 +54,10 @@ typedef ProviderWidgetBuilder<T> = Widget Function(BuildContext context, T provi
 /// ```
 ///
 /// Use [Provider.value] to show a notifier owned elsewhere.
-final class Provider<T extends ChangeNotifier> extends StatelessWidget {
-  /// Creates the notifier, once. `null` with [Provider.value].
-  final Create<T>? create;
-
-  /// The existing notifier given to [Provider.value], `null` with the
-  /// default constructor.
-  final T? value;
-
+///
+/// Each constructor builds its own kind of scope, so a [Provider] always
+/// holds exactly one of a factory or an existing notifier, never both.
+sealed class Provider<T extends ChangeNotifier> extends StatelessWidget {
   /// Builds the screen. Never rebuilt by `notifyListeners()`.
   final ProviderWidgetBuilder<T> builder;
 
@@ -70,27 +66,54 @@ final class Provider<T extends ChangeNotifier> extends StatelessWidget {
 
   /// Creates the notifier with [create] and disposes it when this widget is
   /// removed from the tree.
-  const Provider({super.key, required Create<T> this.create, required this.builder, this.child}) : value = null;
+  const factory Provider({
+    Key? key,
+    required Create<T> create,
+    required ProviderWidgetBuilder<T> builder,
+    Widget? child,
+  }) = _CreatingProvider<T>;
 
   /// Exposes an existing [value]. It is not disposed when this widget is
   /// removed from the tree.
-  const Provider.value({super.key, required T this.value, required this.builder, this.child}) : create = null;
+  const factory Provider.value({Key? key, required T value, required ProviderWidgetBuilder<T> builder, Widget? child}) =
+      _ValueProvider<T>;
 
-  @override
-  Widget build(BuildContext context) => switch (this) {
-    Provider<T>(:final value?) => ProviderStateNotifier<T>.value(value: value, builder: _screen, child: child),
-    Provider<T>(:final create!) => ProviderStateNotifier<T>(create: create, builder: _screen, child: child),
-  };
+  /// Gives [builder] and [child] to both kinds of scope.
+  const Provider._({super.key, required this.builder, required this.child});
 
   /// The screen below the scope of the notifier, built once.
   Widget _screen(BuildContext context, Widget? child) => _ProviderScreen<T>(builder: builder, child: child);
+}
+
+/// A [Provider] that creates its notifier and disposes it.
+final class _CreatingProvider<T extends ChangeNotifier> extends Provider<T> {
+  final Create<T> create;
+
+  const _CreatingProvider({super.key, required this.create, required super.builder, super.child}) : super._();
+
+  @override
+  Widget build(BuildContext context) => ProviderStateNotifier<T>(create: create, builder: _screen, child: child);
 
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
-    properties
-      ..add(DiagnosticsProperty<T>('value', value, defaultValue: null))
-      ..add(FlagProperty('create', value: create != null, ifTrue: 'create'));
+    properties.add(FlagProperty('create', value: true, ifTrue: 'create'));
+  }
+}
+
+/// A [Provider] that exposes a notifier owned elsewhere.
+final class _ValueProvider<T extends ChangeNotifier> extends Provider<T> {
+  final T value;
+
+  const _ValueProvider({super.key, required this.value, required super.builder, super.child}) : super._();
+
+  @override
+  Widget build(BuildContext context) => ProviderStateNotifier<T>.value(value: value, builder: _screen, child: child);
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    properties.add(DiagnosticsProperty<T>('value', value));
   }
 }
 

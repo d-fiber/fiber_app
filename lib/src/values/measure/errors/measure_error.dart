@@ -32,10 +32,11 @@ import 'package:fiber_app/src/values/kit_common/errors/kit_error.dart';
 /// A mistake in a computation on a measure, thrown instead of a wrong
 /// figure.
 ///
-/// A measure that silently became infinite, a text such as `12 parsecs`
-/// read as twelve meters or a weight shared in no part would put a wrong
-/// figure on a label or an invoice. Each case is a subclass, so a caller
-/// can match the one it expects:
+/// A measure that silently became infinite or a text such as `12 parsecs`
+/// read as twelve meters would put a wrong figure on a label or an
+/// invoice. Each case is a subclass, so a caller can match the one it
+/// expects. A bad share throws an `InvalidRatiosError` or an
+/// `InvalidPartsError` instead, which `Money` throws too:
 ///
 /// ```dart
 /// try {
@@ -113,33 +114,6 @@ final class InvalidStepError extends MeasureError {
 
   @override
   String get message => 'Cannot round to a step of $step: it must be above 0.';
-}
-
-/// The ratios given to `allocate` share nothing: the list is empty, holds a
-/// negative ratio or adds up to zero.
-final class InvalidMeasureRatiosError extends MeasureError {
-  /// The ratios that were given, in their order.
-  final List<int> ratios;
-
-  /// An error for the ratios [ratios].
-  InvalidMeasureRatiosError(this.ratios);
-
-  @override
-  String get message =>
-      'Cannot allocate by $ratios: the ratios must not be negative and must '
-      'add up to more than 0.';
-}
-
-/// `split` was asked for fewer than one part.
-final class InvalidMeasurePartsError extends MeasureError {
-  /// The count of parts that was asked.
-  final int parts;
-
-  /// An error for a split in [parts] parts.
-  InvalidMeasurePartsError(this.parts);
-
-  @override
-  String get message => 'Cannot split in $parts parts: at least 1 is needed.';
 }
 
 /// A temperature would be below absolute zero, 0 K.

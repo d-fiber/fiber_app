@@ -69,7 +69,7 @@ import 'package:flutter/widgets.dart';
 /// ticker still running then is reported in debug mode, since it would
 /// keep asking for frames for a screen that is gone.
 mixin ProviderTickerMixin<T> on ProviderNotifier<T> implements TickerProvider {
-  final Set<Ticker> _tickers = <Ticker>{};
+  final List<Ticker> _tickers = <Ticker>[];
   ValueListenable<TickerModeData>? _tickerMode;
 
   @override

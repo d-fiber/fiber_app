@@ -77,7 +77,7 @@ final class StringOptions {
   /// ```
   factory StringOptions.parse({required List<String> arguments, required List<StringOption> accepted}) {
     String? csv;
-    final flags = <StringOption>{};
+    final flags = <StringOption>[];
     final values = <StringOption, String>{};
     for (var index = 0; index < arguments.length; index++) {
       final argument = arguments[index];
@@ -90,7 +90,7 @@ final class StringOptions {
       }
       final option = _optionOf(argument: argument, accepted: accepted);
       if (!option.takesValue) {
-        flags.add(option);
+        if (!flags.contains(option)) flags.add(option);
         continue;
       }
       index++;

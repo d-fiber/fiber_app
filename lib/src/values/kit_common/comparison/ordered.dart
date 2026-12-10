@@ -30,7 +30,7 @@
 import 'package:meta/meta.dart';
 
 /// The comparisons of a value ordered by [compareTo]: the four operators,
-/// [min] and [max].
+/// [min], [max] and [clamp].
 ///
 /// `Money`, `DataSize`, `Temperature` and every `Quantity` mix it in, so
 /// they compare alike. Each comparison throws what [compareTo] throws, such
@@ -54,6 +54,14 @@ mixin Ordered<T extends Ordered<T>> implements Comparable<T> {
 
   /// The larger of this value and [other], this one when they are equal.
   T max(T other) => this >= other ? _self : other;
+
+  /// [lower] when this value is below it, [upper] when it is above it, and
+  /// this value otherwise; [upper] wins when [lower] is above it.
+  ///
+  /// ```dart
+  /// Mass.grams(1).clamp(lower: Mass.kilograms(1), upper: Mass.kilograms(5)); // 1 kg
+  /// ```
+  T clamp({required T lower, required T upper}) => max(lower).min(upper);
 
   /// This value, typed as the class that mixes [Ordered] in.
   T get _self => this as T;

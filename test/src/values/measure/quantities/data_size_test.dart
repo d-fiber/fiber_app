@@ -196,8 +196,8 @@ void main() {
     // Assert
     expect(shares, [const DataSize.bytes(4), const DataSize.bytes(3), const DataSize.bytes(3)]);
     expect(DataSize.sum(size.allocate([1, 2, 3, 4])), size);
-    expect(() => size.split(0), throwsA(isA<InvalidMeasurePartsError>()));
-    expect(() => size.allocate([]), throwsA(isA<InvalidMeasureRatiosError>()));
+    expect(() => size.split(0), throwsA(isA<InvalidPartsError>()));
+    expect(() => size.allocate([]), throwsA(isA<InvalidRatiosError>()));
   });
 
   test('sizes compare, sort and hash by their bytes', () {

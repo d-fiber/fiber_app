@@ -59,15 +59,6 @@ final class RouteNavigation {
 
   /// Opens [location], and completes with the result of the screen
   /// (`null` for [RouteMode.reset]).
-  Future<T?> open<T extends Object?>(String location) {
-    switch (mode) {
-      case RouteMode.push:
-        return router.push<T>(location: location, transition: transition);
-      case RouteMode.replace:
-        return router.replace<T>(location: location, transition: transition);
-      case RouteMode.reset:
-        router.go(location: location, transition: transition);
-        return Future.value();
-    }
-  }
+  Future<T?> open<T extends Object?>(String location) =>
+      mode.open<T>(router: router, location: location, transition: transition);
 }

@@ -30,7 +30,7 @@
 import 'package:flutter/foundation.dart';
 
 /// The keys of the warnings already printed.
-final Set<String> _printedKeys = {};
+final List<String> _printedKeys = [];
 
 /// Prints the warning that [message] writes, the first time only for
 /// [key].
@@ -43,6 +43,7 @@ final Set<String> _printedKeys = {};
 /// ```
 @internal
 void debugPrintOnce({required String key, required String Function() message}) {
-  if (!_printedKeys.add(key)) return;
+  if (_printedKeys.contains(key)) return;
+  _printedKeys.add(key);
   debugPrint(message());
 }

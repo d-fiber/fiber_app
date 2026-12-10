@@ -30,7 +30,7 @@
 import 'package:fiber_app/src/values/format/units/measure_unit.dart';
 import 'package:meta/meta.dart';
 
-/// A set of regions `unit_preferences.g.dart` declares: the regions whose
+/// A list of regions `unit_preferences.g.dart` declares: the regions whose
 /// first unit for one usage of one quantity, among the units of
 /// [MeasureUnit], is one of [units].
 ///
@@ -45,7 +45,7 @@ enum RegionPreference {
     measures: 'lengths',
     category: 'length',
     usage: 'default',
-    units: {MeasureUnit.foot, MeasureUnit.mile},
+    units: [MeasureUnit.foot, MeasureUnit.mile],
   ),
 
   /// The regions that weigh in ounces and pounds.
@@ -54,7 +54,7 @@ enum RegionPreference {
     measures: 'masses',
     category: 'mass',
     usage: 'default',
-    units: {MeasureUnit.ounce, MeasureUnit.pound},
+    units: [MeasureUnit.ounce, MeasureUnit.pound],
   ),
 
   /// The regions that measure speeds in miles per hour.
@@ -63,7 +63,7 @@ enum RegionPreference {
     measures: 'speeds',
     category: 'speed',
     usage: 'default',
-    units: {MeasureUnit.milePerHour},
+    units: [MeasureUnit.milePerHour],
   ),
 
   /// The regions that measure fluids in fluid ounces and gallons.
@@ -72,7 +72,7 @@ enum RegionPreference {
     measures: 'fluid volumes',
     category: 'volume',
     usage: 'fluid',
-    units: {MeasureUnit.fluidOunce, MeasureUnit.gallon, MeasureUnit.fluidOunceImperial, MeasureUnit.gallonImperial},
+    units: [MeasureUnit.fluidOunce, MeasureUnit.gallon, MeasureUnit.fluidOunceImperial, MeasureUnit.gallonImperial],
   ),
 
   /// The regions that measure areas in square feet, acres and square miles.
@@ -81,7 +81,7 @@ enum RegionPreference {
     measures: 'areas',
     category: 'area',
     usage: 'default',
-    units: {MeasureUnit.squareFoot, MeasureUnit.acre, MeasureUnit.squareMile},
+    units: [MeasureUnit.squareFoot, MeasureUnit.acre, MeasureUnit.squareMile],
   ),
 
   /// The regions whose gallon is the imperial one.
@@ -90,7 +90,7 @@ enum RegionPreference {
     measures: 'fluid volumes',
     category: 'volume',
     usage: 'fluid',
-    units: {MeasureUnit.fluidOunceImperial, MeasureUnit.gallonImperial},
+    units: [MeasureUnit.fluidOunceImperial, MeasureUnit.gallonImperial],
   ),
 
   /// The regions that give the weather in degrees Fahrenheit.
@@ -99,13 +99,13 @@ enum RegionPreference {
     measures: 'weather temperatures',
     category: 'temperature',
     usage: 'weather',
-    units: {MeasureUnit.fahrenheit},
+    units: [MeasureUnit.fahrenheit],
   );
 
-  /// The name of the generated set.
+  /// The name of the generated list.
   final String constant;
 
-  /// What the regions measure in [units], for the comment of the set, such
+  /// What the regions measure in [units], for the comment of the list, such
   /// as `fluid volumes`.
   final String measures;
 
@@ -115,10 +115,10 @@ enum RegionPreference {
   /// The usage of the preferences, such as `default` or `weather`.
   final String usage;
 
-  /// The units whose preference puts a region in the set.
-  final Set<MeasureUnit> units;
+  /// The units whose preference puts a region in the list.
+  final List<MeasureUnit> units;
 
-  /// The set named [constant], of the regions that measure [measures] of
+  /// The list named [constant], of the regions that measure [measures] of
   /// the [category] and [usage] of CLDR in one of [units].
   const RegionPreference({
     required this.constant,

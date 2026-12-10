@@ -28,23 +28,55 @@
 // in legal action.
 
 import 'package:fiber_app/fiber_app.dart';
-import 'package:fiber_app/src/state/debug/overlay/rebuild_overlay_kind_text.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  test('prefixes the badge of an opacity and a paint widget only', () {
+  test('an amount and a measure shared by bad ratios throw the same error', () {
+    // Arrange
+    final bill = Money.of(amount: 10, currency: .eur);
+    final mass = Mass.kilograms(10);
+    final error = isA<InvalidRatiosError>()
+        .having((error) => error.ratios, 'ratios', const [0])
+        .having(
+          (error) => error.message,
+          'message',
+          'Cannot allocate by [0]: the ratios must not be negative and must add up to more than 0.',
+        );
+
     // Act
-    final prefixes = [for (final kind in RebuildOverlayKind.values) kind.badgePrefix];
+    List<Money> allocateBill() => bill.allocate(const [0]);
+    List<Mass> allocateMass() => mass.allocate(ratios: const [0], step: Mass.grams(1));
 
     // Assert
-    expect(prefixes, ['', 'o', 'p']);
+    expect(allocateBill, throwsA(error));
+    expect(allocateMass, throwsA(error));
   });
 
-  test('names the count of each kind in words', () {
+  test('an amount and a measure split in no part throw the same error', () {
+    // Arrange
+    final bill = Money.of(amount: 10, currency: .eur);
+    const shift = Duration(hours: 1);
+    final error = isA<InvalidPartsError>()
+        .having((error) => error.parts, 'parts', 0)
+        .having((error) => error.message, 'message', 'Cannot split in 0 parts: at least 1 is needed.');
+
     // Act
-    final counts = [for (final kind in RebuildOverlayKind.values) kind.describeCount(3)];
+    List<Money> splitBill() => bill.split(0);
+    List<Duration> splitShift() => shift.split(0);
 
     // Assert
-    expect(counts, ['3 builds', '3 opacity updates', '3 repaints']);
+    expect(splitBill, throwsA(error));
+    expect(splitShift, throwsA(error));
+  });
+
+  test('a share error belongs to neither the money nor the measure family', () {
+    // Arrange
+    final errors = <Error>[InvalidRatiosError(const []), InvalidPartsError(0)];
+
+    // Act
+    final kitSpecific = errors.where((error) => error is MoneyError || error is MeasureError).toList();
+
+    // Assert
+    expect(kitSpecific, isEmpty);
   });
 }

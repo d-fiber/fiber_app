@@ -52,8 +52,12 @@ final class GenerateStringsCommand extends CsvCommand {
   List<StringOption> get acceptedOptions => const [StringOption.output];
 
   @override
-  Future<void> runWith({required StringOptions options, required CommandConsole console}) async {
-    final csv = await StringsCsv.read(options.csv);
+  Future<void> runWith({
+    required StringOptions options,
+    required String project,
+    required CommandConsole console,
+  }) async {
+    final csv = await StringsCsv.read(project: project, path: options.csv);
     await csv.writeGeneratedFile(options.output);
     final table = csv.table;
     console.out.writeln(

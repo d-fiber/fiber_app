@@ -29,6 +29,7 @@
 
 import 'package:fiber_app/src/values/kit_common/arithmetic/rounding_mode.dart';
 import 'package:fiber_app/src/values/kit_common/comparison/ordered.dart';
+import 'package:fiber_app/src/values/kit_common/errors/share_error.dart';
 import 'package:fiber_app/src/values/measure/errors/measure_error.dart';
 import 'package:fiber_app/src/values/measure/numbers/finite_value.dart';
 import 'package:fiber_app/src/values/measure/numbers/number_text.dart';
@@ -145,10 +146,6 @@ abstract base class Quantity<Q extends Quantity<Q, U>, U extends ScaledUnit> wit
   /// The measure without its sign.
   Q abs() => isNegative ? -this : _self;
 
-  /// [lower] when this measure is below it, [upper] when it is above it,
-  /// and this measure otherwise; [upper] wins when [lower] is above it.
-  Q clamp({required Q lower, required Q upper}) => max(lower).min(upper);
-
   /// Whether this measure and [other] differ by at most [tolerance],
   /// whatever their units.
   ///
@@ -184,7 +181,7 @@ abstract base class Quantity<Q extends Quantity<Q, U>, U extends ScaledUnit> wit
   /// The shares add up exactly to this measure rounded to [step] by
   /// [rounding], so no gram is lost when a parcel is shared. Throws an
   /// [InvalidStepError] unless [step] is above zero and an
-  /// [InvalidMeasureRatiosError] when [ratios] is empty, holds a negative
+  /// [InvalidRatiosError] when [ratios] is empty, holds a negative
   /// ratio or adds up to zero.
   ///
   /// ```dart
@@ -200,7 +197,7 @@ abstract base class Quantity<Q extends Quantity<Q, U>, U extends ScaledUnit> wit
   /// This measure shared in [parts] equal shares of whole [step]s, which
   /// add up to the measure rounded to [step], as [allocate] shares it.
   ///
-  /// Throws an [InvalidMeasurePartsError] when [parts] is less than 1.
+  /// Throws an [InvalidPartsError] when [parts] is less than 1.
   ///
   /// ```dart
   /// Length.meters(10).split(parts: 3, step: Length.centimeters(1)); // 334 cm, 333 cm, 333 cm

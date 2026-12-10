@@ -29,38 +29,47 @@
 
 import 'dart:io';
 
+import 'package:fiber_app/src/tooling/shared/files/project_path.dart';
 import 'package:fiber_app/src/tooling/strings/errors/command_failure.dart';
 import 'package:fiber_app/src/tooling/strings/options/string_options.dart';
 import 'package:fiber_app_lints/strings.dart';
+import 'package:path/path.dart' as p;
 
 /// The Dart code of the package a command runs in, which uses the strings:
 /// its `lib` folder, and its `test` folder with `--include-test`.
 final class PackageCode {
+  /// The package, as the command reaches it.
+  final String _project;
+
   /// The folders read, from the root of the package.
   final List<String> _folders;
 
   /// The generated file, left aside since it names every string.
   final String _generatedFile;
 
-  const PackageCode._({required this._folders, required this._generatedFile});
+  const PackageCode._({required this._project, required this._folders, required this._generatedFile});
 
-  /// The code of the package in the current folder, as [options] select it.
+  /// The code of the package at [project], as [options] select it.
   ///
-  /// Throws a [MissingLibFolder] when the current folder has no `lib`: the
-  /// command does not run from the root of a package, and would find every
-  /// string unused.
-  factory PackageCode.inCurrentFolder(StringOptions options) {
-    if (!Directory(_libFolder).existsSync()) {
-      throw MissingLibFolder(Directory.current.path);
+  /// Throws a [MissingLibFolder] when [project] has no `lib`: the command
+  /// does not run from the root of a package, and would find every string
+  /// unused.
+  factory PackageCode.of({required String project, required StringOptions options}) {
+    if (!Directory(pathInProject(project: project, path: _libFolder)).existsSync()) {
+      throw MissingLibFolder(p.normalize(p.absolute(project)));
     }
-    return PackageCode._(folders: [_libFolder, if (options.includeTests) _testFolder], generatedFile: options.output);
+    return PackageCode._(
+      project: project,
+      folders: [_libFolder, if (options.includeTests) _testFolder],
+      generatedFile: options.output,
+    );
   }
 
   /// The keys of the strings of [table] this code never reaches, in the
   /// order of the table.
   Future<List<StringKey>> unusedStringsOf(StringTable table) async {
     final usages = StringUsages();
-    await usages.addFolders(project: '.', folders: _folders, generated: _generatedFile);
+    await usages.addFolders(project: _project, folders: _folders, generated: _generatedFile);
     return usages.unusedIn(table);
   }
 }

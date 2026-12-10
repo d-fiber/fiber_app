@@ -117,7 +117,7 @@ void main() {
     expect([for (final share in shares) share.value], [0.4, 0.3, 0.3]);
   });
 
-  test('ratios that share nothing throw an InvalidMeasureRatiosError', () {
+  test('ratios that share nothing throw an InvalidRatiosError', () {
     // Arrange
     final weight = Mass.kilograms(1);
 
@@ -130,11 +130,11 @@ void main() {
 
     // Assert
     for (final call in calls) {
-      expect(call, throwsA(isA<InvalidMeasureRatiosError>()));
+      expect(call, throwsA(isA<InvalidRatiosError>()));
     }
   });
 
-  test('fewer than one part throws an InvalidMeasurePartsError', () {
+  test('fewer than one part throws an InvalidPartsError', () {
     // Arrange
     final weight = Mass.kilograms(1);
 
@@ -142,7 +142,7 @@ void main() {
     List<Mass> split() => weight.split(parts: 0, step: Mass.grams(1));
 
     // Assert
-    expect(split, throwsA(isA<InvalidMeasurePartsError>().having((e) => e.parts, 'parts', 0)));
+    expect(split, throwsA(isA<InvalidPartsError>().having((e) => e.parts, 'parts', 0)));
   });
 
   test('a step of zero throws an InvalidStepError', () {
