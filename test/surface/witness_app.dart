@@ -28,6 +28,7 @@
 // in legal action.
 
 import 'package:fiber_app/fiber_app.dart';
+import 'package:fiber_app/theme/mobile.dart';
 
 /// An app written with `fiber_app.dart` alone, as an app of Fiber is: it
 /// names every part of Flutter that `flutter_surface.dart` exports, the way
@@ -104,7 +105,12 @@ final class WitnessView extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: const FiberText('Witness', style: _style),
-        actions: [IconButton(onPressed: onPressed, icon: const Icon(Icons.settings))],
+        actions: [
+          IconButton(
+            onPressed: onPressed,
+            icon: const FiberIcon(FiberIcons.gear, size: 24, color: Color(0xFF1C1D27)),
+          ),
+        ],
       ),
       body: Column(
         mainAxisSize: MainAxisSize.min,
@@ -167,7 +173,10 @@ final class WitnessView extends StatelessWidget {
           ),
         ],
       ),
-      floatingActionButton: FloatingActionButton(onPressed: onPressed, child: const Icon(Icons.add)),
+      floatingActionButton: FloatingActionButton(
+        onPressed: onPressed,
+        child: const FiberIcon(FiberIcons.add, size: 24, color: Color(0xFFFFFFFF)),
+      ),
     );
   }
 }

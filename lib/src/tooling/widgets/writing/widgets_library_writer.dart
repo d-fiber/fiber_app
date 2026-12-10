@@ -40,6 +40,7 @@ import 'package:fiber_app/src/tooling/widgets/model/widgets_theme.dart';
 /// the widget it holds without the `fiber_` of the primitive it builds on.
 const List<String> widgetsFilePaths = <String>[
   _barrelPath,
+  _iconPath,
   _gapPath,
   _separatorPath,
   _linkTextPath,
@@ -48,6 +49,7 @@ const List<String> widgetsFilePaths = <String>[
 ];
 
 const String _barrelPath = 'widgets.g.dart';
+const String _iconPath = 'icon/icon.g.dart';
 const String _gapPath = 'layout/gap.g.dart';
 const String _separatorPath = 'layout/separator.g.dart';
 const String _linkTextPath = 'text/link_text.g.dart';
@@ -55,8 +57,11 @@ const String _richTextPath = 'text/rich_text.g.dart';
 const String _textPath = 'text/text.g.dart';
 
 /// The files of `lib/gen/widgets/` for [theme], formatted, empty when the
-/// theme has neither a style nor a space.
+/// theme has neither a style, a space nor an icon.
 ///
+/// `icon/icon.g.dart` holds `Icon`, one constructor per icon of the
+/// `FiberIcons` of the family of the app, and is written when the theme
+/// imports the theme library of a family;
 /// `text/text.g.dart`, `text/rich_text.g.dart` and `text/link_text.g.dart`
 /// hold `Text`, `RichText` and `LinkText`, one constructor per style of
 /// the fonts, and are written when the fonts have a style;
@@ -76,7 +81,17 @@ const String _textPath = 'text/text.g.dart';
 List<WidgetsFile> writeWidgets(WidgetsTheme theme) {
   final fonts = theme.fonts.isEmpty ? '' : _fontFunctions(theme);
   final spaces = theme.spaces.isEmpty ? '' : _spaceFunctions(theme);
+  final iconsLibrary = theme.iconsLibrary;
   final widgets = <WidgetsFile>[
+    if (iconsLibrary != null && theme.icons.isNotEmpty)
+      _file(
+        path: _iconPath,
+        theme: theme,
+        fiber: const <String>['FamilyIcon', 'FiberIcon'],
+        flutter: const <String>['BuildContext', 'Color', 'StatelessWidget', 'Widget'],
+        family: iconsLibrary,
+        body: _icon(theme),
+      ),
     if (theme.spaces.isNotEmpty) ...<WidgetsFile>[
       _file(
         path: _gapPath,
@@ -153,18 +168,21 @@ WidgetsFile _barrel(List<WidgetsFile> widgets) {
   return WidgetsFile(path: _barrelPath, code: formatDartSource('$_header\n${exports.join('\n')}\n'));
 }
 
-/// The file at [path]: its imports of [fiber], [flutter] and the theme,
-/// then [body].
+/// The file at [path]: its imports of [fiber], [flutter], the `FiberIcons`
+/// of [family] when given, and the theme, then [body].
 WidgetsFile _file({
   required String path,
   required WidgetsTheme theme,
   required List<String> fiber,
   required List<String> flutter,
   required String body,
+  Uri? family,
 }) {
   final library = StringBuffer()
     ..writeln(_header)
-    ..writeln("import 'package:fiber_app/fiber_app.dart' show ${fiber.join(', ')};")
+    ..writeln("import 'package:fiber_app/fiber_app.dart' show ${fiber.join(', ')};");
+  if (family != null) library.writeln("import '$family' show FiberIcons;");
+  library
     ..writeln("import 'package:flutter/widgets.dart' show ${flutter.join(', ')};")
     ..writeln()
     ..writeln("import '${theme.library}' show ${theme.themeClass};")
@@ -184,6 +202,66 @@ String _spaceFunctions(WidgetsTheme theme) => [
   for (final space in theme.spaces)
     'double ${_functionOf(prefix: '_space', value: space)}() => ${theme.spacingCode}.${space.name};\n',
 ].join('\n');
+
+String _icon(WidgetsTheme theme) {
+  final library = StringBuffer()
+    ..writeln('/// An icon of the family of the app, one constructor for each, drawn with')
+    ..writeln('/// the glyph of the system it runs on, [defaultSize] logical pixels wide, in')
+    ..writeln('/// `${theme.textColor}` unless [size] and [color] say otherwise:')
+    ..writeln('///')
+    ..writeln('/// ```dart')
+    ..writeln('/// Icon.${theme.icons.first.name}(semanticLabel: S.home.add);')
+    ..writeln('/// ```')
+    ..writeln('///')
+    ..writeln('/// Each glyph grows by a scale measured for it, so that every icon fills its')
+    ..writeln('/// square alike whatever the font it comes from. The icons are those of')
+    ..writeln('/// `FiberIcons`: an icon that a system of the family cannot draw is not')
+    ..writeln('/// there.')
+    ..writeln('final class Icon extends StatelessWidget {')
+    ..writeln('  /// The size of an icon that gives none, the size Material and iOS draw')
+    ..writeln('  /// their icons at.')
+    ..writeln('  static const double defaultSize = 24;')
+    ..writeln()
+    ..writeln('  final FamilyIcon _icon;')
+    ..writeln()
+    ..writeln('  /// The side of the square of the icon, in logical pixels.')
+    ..writeln('  final double size;')
+    ..writeln()
+    ..writeln('  /// The color of the icon, `${theme.textColor}` when null.')
+    ..writeln('  final Color? color;')
+    ..writeln()
+    ..writeln('  /// What a screen reader says of the icon; nothing when null, for an')
+    ..writeln('  /// icon beside a text that says it already.')
+    ..writeln('  final String? semanticLabel;')
+    ..writeln()
+    ..writeln('  /// Whether the glyph grows by its measured scale; when false, it is drawn')
+    ..writeln('  /// as its font draws it.')
+    ..writeln('  final bool useScale;');
+  for (final icon in theme.icons) {
+    library
+      ..writeln()
+      ..write(_docs(value: icon, last: 'The icon `FiberIcons.${icon.name}`.'))
+      ..writeln('  const Icon.${icon.name}({')
+      ..writeln('    super.key,')
+      ..writeln('    this.size = defaultSize,')
+      ..writeln('    this.color,')
+      ..writeln('    this.semanticLabel,')
+      ..writeln('    this.useScale = true,')
+      ..writeln('  }) : _icon = FiberIcons.${icon.name};');
+  }
+  library
+    ..writeln()
+    ..writeln('  @override')
+    ..writeln('  Widget build(BuildContext context) => FiberIcon(')
+    ..writeln('    _icon,')
+    ..writeln('    size: size,')
+    ..writeln('    color: color ?? ${theme.textColor},')
+    ..writeln('    semanticLabel: semanticLabel,')
+    ..writeln('    useScale: useScale,')
+    ..writeln('  );')
+    ..writeln('}');
+  return library.toString();
+}
 
 String _text(WidgetsTheme theme) {
   final library = StringBuffer()

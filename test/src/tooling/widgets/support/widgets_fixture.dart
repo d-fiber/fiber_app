@@ -129,6 +129,8 @@ final class WidgetsFixture {
             relative: 'lib/$scenario/usage.dart',
             content: [
               "import 'package:fiber_app/fiber_app.dart';",
+              if (read.iconsLibrary case final family? when usage.contains('FiberIcons'))
+                "import '$family' show FiberIcons;",
               "import 'widgets.g.dart';",
               '',
               'List<Widget> use() => [',
@@ -287,6 +289,11 @@ final class Transitions extends FiberTransitions {
   ThemeChangeAnimation get themeChange => const ThemeChangeAnimation.fade(duration: Duration(milliseconds: 300));
 }
 ''';
+
+/// A theme library like [mobileTheme] that imports the theme library of
+/// [family], such as `desktop`.
+String familyTheme({required String family, required String fonts, required String spacing}) =>
+    mobileTheme(fonts: fonts, spacing: spacing).replaceFirst('theme/mobile.dart', 'theme/$family.dart');
 
 /// The families of `Colors` of [mobileTheme]: action with a link, and an
 /// outline with a separator.

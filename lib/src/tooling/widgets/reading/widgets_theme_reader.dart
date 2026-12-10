@@ -44,6 +44,10 @@ import 'package:source_gen/source_gen.dart';
 /// part counts, those of the app and those it inherits from Fiber, each
 /// with the first documentation found from the app up to Fiber.
 ///
+/// The icons come from the theme library of the family the theme imports,
+/// such as `package:fiber_app/theme/mobile.dart`: every constant of its
+/// `FiberIcons`, the icons each system of the family draws.
+///
 /// ```dart
 /// final theme = readWidgetsTheme(await buildStep.resolver.libraryFor(themeId));
 /// ```
@@ -60,6 +64,7 @@ WidgetsTheme? readWidgetsTheme(LibraryElement library) {
   final textColor = colorAt(const <String>['text', 'primary']);
   final brandColor = colorAt(const <String>['action', 'primary']);
   if (textColor == null || brandColor == null) return null;
+  final family = _familyLibraryOf(library);
   return WidgetsTheme(
     library: library.uri,
     themeClass: themeName,
@@ -70,7 +75,45 @@ WidgetsTheme? readWidgetsTheme(LibraryElement library) {
     textColor: textColor,
     linkColor: colorAt(const <String>['action', 'link']) ?? brandColor,
     separatorColor: colorAt(const <String>['outline', 'separator']),
+    iconsLibrary: family?.uri,
+    icons: family == null ? const <ThemeValue>[] : _iconsOf(family),
   );
+}
+
+/// The libraries of Fiber that give the theme of a family.
+const List<String> _familyLibraries = <String>[
+  'package:fiber_app/theme/desktop.dart',
+  'package:fiber_app/theme/mobile.dart',
+  'package:fiber_app/theme/web.dart',
+];
+
+/// The theme library of a family that [library] imports, `null` when it
+/// imports none.
+LibraryElement? _familyLibraryOf(LibraryElement library) {
+  for (final import in library.firstFragment.libraryImports) {
+    final imported = import.importedLibrary;
+    if (imported != null && _familyLibraries.contains('${imported.uri}')) return imported;
+  }
+  return null;
+}
+
+/// The constants of the `FiberIcons` that [family] exports, in the order
+/// they are written, each with its documentation.
+List<ThemeValue> _iconsOf(LibraryElement family) {
+  final icons = family.exportNamespace.get2('FiberIcons');
+  if (icons is! ClassElement) return const <ThemeValue>[];
+  return <ThemeValue>[
+    for (final field in icons.fields)
+      if (field.isStatic && field.isConst && field.type.element?.name == 'ThemeIcon')
+        if (field.name case final name?)
+          ThemeValue(
+            name: name,
+            docs: switch (field.documentationComment) {
+              final comment? => _linesOf(comment),
+              null => const <String>[],
+            },
+          ),
+  ];
 }
 
 /// The base of every theme class, found by name: it imports Flutter,

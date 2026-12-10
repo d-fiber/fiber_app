@@ -38,7 +38,10 @@
 /// The `Text` of Flutter is not among them: the app writes its texts with
 /// its own `Text`, generated into `lib/gen/widgets/text/text.g.dart` from the
 /// styles of its theme, such as `Text.title1(S.home.title)`, so that the
-/// two names never meet in a screen.
+/// two names never meet in a screen. Nor are its `Icon` and `Icons`: the
+/// app draws its own `Icon`, generated into `lib/gen/widgets/icon/icon.g.dart`
+/// from the icons of its family, such as `Icon.checkmark()`, each with the
+/// glyph of the system it runs on.
 ///
 /// ```dart
 /// import 'package:fiber_app/fiber_app.dart';
@@ -47,7 +50,7 @@
 ///   const HelloView({super.key});
 ///
 ///   @override
-///   Widget build(BuildContext context) => const Center(child: Icon(Icons.check));
+///   Widget build(BuildContext context) => const Center(child: Icon.checkmark());
 /// }
 /// ```
 library;
@@ -92,8 +95,6 @@ export 'package:flutter/material.dart'
         Padding,
         SizedBox,
         BoxFit,
-        Icon,
-        Icons,
         Image,
         TextAlign,
         TextDecoration,

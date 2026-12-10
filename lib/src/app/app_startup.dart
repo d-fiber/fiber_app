@@ -32,6 +32,7 @@ import 'package:fiber_app/src/navigation/router/app_router.dart';
 import 'package:fiber_app/src/navigation/router/navigator_observer_registry.dart';
 import 'package:fiber_app/src/values/format/format.dart';
 import 'package:fiber_app/src/values/money/currency/currency.g.dart';
+import 'package:fiber_app/src/widgets/icon/icon_fonts.dart';
 import 'package:fiber_log/log.dart' show LogNavigatorObserver;
 import 'package:fiber_network_media_app/network_media_app.dart';
 import 'package:flutter/foundation.dart';
@@ -94,6 +95,11 @@ abstract final class AppStartup {
       stop: _removeScreenObservers,
     ),
     const AppStartupStep(name: 'AnalytikaApp', start: AnalytikaApp.start, stop: _stopAnalytika),
+    const AppStartupStep(
+      name: 'the licences of the icon fonts',
+      start: IconFonts.registerLicenses,
+      stop: _keepLicenses,
+    ),
   ];
 
   static Future<void>? _starting;
@@ -116,6 +122,8 @@ abstract final class AppStartup {
   /// - Starts `AnalytikaApp`, which records everything it can on every
   ///   screen, and writes nothing until the services started the
   ///   analytics.
+  /// - Adds the licences of the Yaru and Lucide icon fonts to the licence
+  ///   page of the app.
   ///
   /// Calling it again returns the future of the first call.
   ///
@@ -195,6 +203,11 @@ abstract final class AppStartup {
       }
     }
   }
+
+  /// Keeps the licences of the icon fonts: the licence page offers no way
+  /// to take one away, and [IconFonts.registerLicenses] adds them once
+  /// whatever the number of starts.
+  static Future<void> _keepLicenses() async {}
 
   /// Points `Format` and `Currency` to the locale of the device.
   ///

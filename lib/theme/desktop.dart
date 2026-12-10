@@ -58,13 +58,21 @@
 /// }
 /// ```
 ///
+/// It also gives `FiberIcons`, the icons the app draws, each a `ThemeIcon`
+/// with a Cupertino glyph for macOS, a Fluent glyph for Windows and a Yaru
+/// glyph for Linux, and a scale measured for each; an icon one of the
+/// three cannot draw is not there. The generated `Icon` has one
+/// constructor per icon, such as `Icon.heartFill()`.
+///
 /// The names of Flutter that a `ThemeChangeAnimation.custom` draws the
 /// change of mode with, such as `ClipRect`, `Align`, `Transform` and
 /// `Curves`, come from `fiber_app.dart`, with the rest of Flutter.
 library;
 
 export 'package:fiber_app/src/app/theme/desktop/fiber_fonts.dart';
+export 'package:fiber_app/src/app/theme/desktop/fiber_icons.g.dart';
 export 'package:fiber_app/src/app/theme/desktop/fiber_interaction.dart';
 export 'package:fiber_app/src/app/theme/desktop/fiber_theme.dart';
 export 'package:fiber_app/src/app/theme/desktop/theme_font.dart';
+export 'package:fiber_app/src/app/theme/desktop/theme_icon.dart';
 export 'package:fiber_app/src/app/theme/theme_parts.dart';

@@ -27,6 +27,8 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'package:fiber_app/src/widgets/icon/family_icon.dart';
+import 'package:fiber_app/src/widgets/icon/fiber_icon.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
@@ -49,7 +51,7 @@ enum FiberRichTextIconPosition {
 /// ```dart
 /// FiberRichTextItem(S.signUp.accept);
 /// FiberRichTextItem(S.signUp.terms, onTap: openTerms);
-/// FiberRichTextItem(S.common.next, icon: Icons.arrow_forward, iconPosition: FiberRichTextIconPosition.right, onTap: next);
+/// FiberRichTextItem(S.common.next, icon: FiberIcons.arrowRight, iconPosition: FiberRichTextIconPosition.right, onTap: next);
 /// FiberRichTextItem(S.cart.total, style: Theme.fonts.body1Strong);
 /// ```
 final class FiberRichTextItem {
@@ -64,9 +66,9 @@ final class FiberRichTextItem {
   /// the line for a piece with an [onTap], its text color otherwise.
   final Color? color;
 
-  /// An icon beside the text, at 0.7 of the size of its font; none when
-  /// null.
-  final IconData? icon;
+  /// An icon beside the text, at 0.7 of the size of its font, drawn with
+  /// the glyph of the system the app runs on; none when null.
+  final FamilyIcon? icon;
 
   /// The side of the text the [icon] sits on.
   final FiberRichTextIconPosition iconPosition;
@@ -236,10 +238,14 @@ final class _FiberRichTextState extends State<FiberRichText> {
   WidgetSpan _iconSpan({
     required FiberRichTextItem item,
     required String text,
-    required IconData icon,
+    required FamilyIcon icon,
     required TextStyle style,
   }) {
-    final drawn = Icon(icon, color: style.color, size: (style.fontSize ?? 14) * 0.7);
+    final drawn = FiberIcon(
+      icon,
+      size: (style.fontSize ?? 14) * 0.7,
+      color: style.color ?? DefaultTextStyle.of(context).style.color ?? const Color(0xFF000000),
+    );
     final spacing = SizedBox(width: widget.iconSpacing);
     final isLeft = item.iconPosition == FiberRichTextIconPosition.left;
     return WidgetSpan(

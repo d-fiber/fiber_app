@@ -28,7 +28,7 @@
 // in legal action.
 
 import 'package:fiber_app/fiber_app.dart';
-import 'package:flutter/material.dart' show Text, Theme;
+import 'package:flutter/material.dart' show Icon, Icons, Text, Theme;
 import 'package:provider_devtools_example/counter_view_model.dart';
 
 final class CounterPage extends StatelessWidget {

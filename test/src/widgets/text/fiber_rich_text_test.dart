@@ -28,6 +28,7 @@
 // in legal action.
 
 import 'package:fiber_app/fiber_app.dart';
+import 'package:fiber_app/theme/web.dart' show ThemeIcon;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/widgets.dart';
@@ -161,7 +162,7 @@ void main() {
         items: [
           FiberRichTextItem(
             'Next',
-            icon: const IconData(0xe5c8),
+            icon: const ThemeIcon.all(IconGlyph(IconData(0xe5c8), scale: 1.5)),
             iconPosition: FiberRichTextIconPosition.right,
             onTap: () => taps++,
             hapticFeedback: false,

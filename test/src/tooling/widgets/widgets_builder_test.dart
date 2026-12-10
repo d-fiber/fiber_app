@@ -27,6 +27,9 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'package:fiber_app/src/app/theme/desktop/fiber_icons.g.dart' as desktop;
+import 'package:fiber_app/src/app/theme/mobile/fiber_icons.g.dart' as mobile;
+import 'package:fiber_app/src/app/theme/web/fiber_icons.g.dart' as web;
 import 'package:fiber_app/src/tooling/widgets/writing/widgets_library_writer.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -81,7 +84,7 @@ void main() {
 const RichText.body1(
   items: [FiberRichTextItem('By signing up you accept the'), FiberRichTextItem('terms', style: TextStyle())],
 ),
-RichText.title1(items: [FiberRichTextItem('Next', icon: Icons.check, onTap: () {})], linkColor: Color(0xFF000000)),
+RichText.title1(items: [FiberRichTextItem('Next', icon: FiberIcons.checkmark, onTap: () {})], linkColor: Color(0xFF000000)),
 LinkText.body1('Forgot password?', onTap: () {}),
 LinkText.title1('Help', onTap: () {}, isEnabled: false, color: Color(0xFF000000)),
 ''',
@@ -112,6 +115,7 @@ LinkText.title1('Help', onTap: () {}, isEnabled: false, color: Color(0xFF000000)
     expect(outcome.compileErrors, isEmpty);
     expect(outcome.paths, <String>[
       'widgets.g.dart',
+      'icon/icon.g.dart',
       'layout/gap.g.dart',
       'layout/separator.g.dart',
       'text/link_text.g.dart',
@@ -122,6 +126,7 @@ LinkText.title1('Help', onTap: () {}, isEnabled: false, color: Color(0xFF000000)
     expect(
       outcome.code('widgets.g.dart'),
       contains(
+        "export 'icon/icon.g.dart';\n"
         "export 'layout/gap.g.dart';\n"
         "export 'layout/separator.g.dart';\n"
         "export 'text/link_text.g.dart';\n"
@@ -160,6 +165,7 @@ LinkText.title1('Help', onTap: () {}, isEnabled: false, color: Color(0xFF000000)
     expect(outcome.code('layout/separator.g.dart'), isNot(before.code('layout/separator.g.dart')));
     for (final path in <String>[
       'widgets.g.dart',
+      'icon/icon.g.dart',
       'text/text.g.dart',
       'text/rich_text.g.dart',
       'text/link_text.g.dart',
@@ -251,11 +257,62 @@ final class BrandColors extends FiberActionColors {
     expect(outcome.compileErrors, isEmpty);
     expect(outcome.paths, <String>[
       'widgets.g.dart',
+      'icon/icon.g.dart',
       'text/link_text.g.dart',
       'text/rich_text.g.dart',
       'text/text.g.dart',
     ]);
     expect(outcome.code('widgets.g.dart'), isNot(contains('layout/')));
+  });
+
+  test('writes one Icon constructor per icon of the family of the theme, in the text color', () async {
+    // Act
+    final outcome = await fixture.build(
+      scenario: 'icon_mobile',
+      theme: mobileTheme(fonts: _fonts, spacing: _spacing),
+      usage: "const Icon.add(), const Icon.heartFill(size: 32, color: Color(0xFF000000), semanticLabel: 'Like'),",
+    );
+
+    // Assert
+    expect(outcome.compileErrors, isEmpty);
+    expect([for (final icon in outcome.theme!.icons) icon.name], hasLength(mobile.FiberIcons.values.length));
+    final icon = outcome.code('icon/icon.g.dart');
+    expect(icon, contains("import 'package:fiber_app/theme/mobile.dart' show FiberIcons;"));
+    expect(icon, contains('static const double defaultSize = 24;'));
+    expect(icon, contains(': _icon = FiberIcons.heartFill;'));
+    expect(icon, contains('/// android `favorite`, ios `heart_fill`.'));
+    expect(icon, contains('color: color ?? Theme.colors.text.primary,'));
+  });
+
+  test('a desktop theme gets the icons every computer draws', () async {
+    // Act
+    final outcome = await fixture.build(
+      scenario: 'icon_desktop',
+      theme: familyTheme(family: 'desktop', fonts: _fonts, spacing: _spacing),
+      usage: 'const Icon.add(), const Icon.heartFill(useScale: false),',
+    );
+
+    // Assert
+    expect(outcome.compileErrors, isEmpty);
+    expect(outcome.theme!.icons, hasLength(desktop.FiberIcons.values.length));
+    expect(
+      outcome.code('icon/icon.g.dart'),
+      contains("import 'package:fiber_app/theme/desktop.dart' show FiberIcons;"),
+    );
+  });
+
+  test('a web theme gets the icons of Lucide, and no filled icon', () async {
+    // Act
+    final outcome = await fixture.build(
+      scenario: 'icon_web',
+      theme: familyTheme(family: 'web', fonts: _fonts, spacing: _spacing),
+      usage: 'const Icon.heart(),',
+    );
+
+    // Assert
+    expect(outcome.compileErrors, isEmpty);
+    expect(outcome.theme!.icons, hasLength(web.FiberIcons.values.length));
+    expect(outcome.code('icon/icon.g.dart'), isNot(contains('Icon.heartFill(')));
   });
 
   test('a library without a theme class writes nothing', () async {

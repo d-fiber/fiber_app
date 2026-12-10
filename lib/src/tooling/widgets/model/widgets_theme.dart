@@ -46,6 +46,8 @@ import 'package:fiber_app/src/tooling/widgets/model/theme_value.dart';
 ///   textColor: 'Theme.colors.text.primary',
 ///   linkColor: 'Theme.colors.action.link',
 ///   separatorColor: 'Theme.colors.outline.separator',
+///   iconsLibrary: Uri.parse('package:fiber_app/theme/mobile.dart'),
+///   icons: [ThemeValue(name: 'add', docs: [])],
 /// );
 /// ```
 final class WidgetsTheme {
@@ -79,6 +81,15 @@ final class WidgetsTheme {
   /// theme has none: each `Separator` then asks for its color.
   final String? separatorColor;
 
+  /// The theme library of the family of the app, such as
+  /// `package:fiber_app/theme/mobile.dart`, which gives its `FiberIcons`;
+  /// `null` when the theme imports none.
+  final Uri? iconsLibrary;
+
+  /// Every icon of the `FiberIcons` of [iconsLibrary], one `Icon`
+  /// constructor each.
+  final List<ThemeValue> icons;
+
   /// The names of a theme.
   const WidgetsTheme({
     required this.library,
@@ -90,5 +101,7 @@ final class WidgetsTheme {
     required this.textColor,
     required this.linkColor,
     required this.separatorColor,
+    required this.iconsLibrary,
+    required this.icons,
   });
 }
