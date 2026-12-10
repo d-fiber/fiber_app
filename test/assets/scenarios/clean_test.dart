@@ -89,6 +89,19 @@ void main() {
       expect(unwrapped(app.read(_generated)), isNot(contains('old.png')));
     });
 
+    test('--yes deletes without asking, then writes the accessors again', () async {
+      // Arrange
+      final app = _appWithOneUnused();
+
+      // Act
+      final run = await app.clean(arguments: ['--yes']);
+
+      // Assert
+      expect(run.exit, CommandExit.success);
+      expect(app.filesUnder('assets'), ['assets/images/logo.png']);
+      expect(unwrapped(app.read(_generated)), allOf(contains('logo.png'), isNot(contains('old.png'))));
+    });
+
     test('nothing to clean says so and writes nothing', () async {
       // Arrange
       final app = ScenarioProject.create()
