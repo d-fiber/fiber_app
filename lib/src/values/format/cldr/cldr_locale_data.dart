@@ -112,7 +112,6 @@ final class CldrLocaleData {
   /// The data of [tag], such as `fr`, `pt-BR` or `de_CH`: the exact locale
   /// when there is one, else the closest one `LocaleTag.resolve` finds,
   /// else English.
-
   static CldrLocaleData of(String tag) =>
       _byTag[tag] ??= cldrLocales[LocaleTag.parse(tag).resolve(cldrLocales.containsKey)] ?? _english;
 

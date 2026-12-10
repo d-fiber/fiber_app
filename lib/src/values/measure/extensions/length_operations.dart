@@ -47,7 +47,7 @@ extension LengthOperationsExtension on Length {
   ///
   /// Throws a [MeasureDivisionByZeroError] when [duration] is zero.
   Speed per(Duration duration) =>
-      Speed.metersPerSecond(baseValue / divisorSecondsOf(duration: duration, measure: '$this'));
+      Speed.metersPerSecond(perSecond(amount: baseValue, duration: duration, measure: '$this'));
 
   /// The area of a rectangle of this length by [other], in square meters.
   Area by(Length other) => Area.squareMeters(baseValue * other.baseValue);
@@ -56,10 +56,5 @@ extension LengthOperationsExtension on Length {
   ///
   /// Throws a [MeasureDivisionByZeroError] when [speed] is zero and a
   /// [DurationOverflowError] when the time does not fit in a `Duration`.
-  Duration at(Speed speed) {
-    if (speed.isZero) {
-      throw MeasureDivisionByZeroError('$this');
-    }
-    return durationOfSeconds(baseValue / speed.baseValue);
-  }
+  Duration at(Speed speed) => timeAt(amount: baseValue, rate: speed.baseValue, measure: '$this');
 }

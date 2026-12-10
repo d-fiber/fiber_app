@@ -32,9 +32,11 @@ import 'dart:math' as math;
 import 'package:fiber_app/src/values/kit_common/arithmetic/allocation.dart';
 import 'package:fiber_app/src/values/kit_common/arithmetic/exact_decimal.dart';
 import 'package:fiber_app/src/values/kit_common/arithmetic/rounding_mode.dart';
+import 'package:fiber_app/src/values/kit_common/arithmetic/safe_integer.dart';
+import 'package:fiber_app/src/values/kit_common/comparison/ordered.dart';
+import 'package:fiber_app/src/values/money/amounts/money_text.dart';
 import 'package:fiber_app/src/values/money/currency/currency.g.dart';
 import 'package:fiber_app/src/values/money/errors/money_error.dart';
-import 'package:fiber_app/src/values/money/money/money_text.dart';
 import 'package:meta/meta.dart';
 
 /// An amount of money in one [Currency], counted in whole minor units: cents
@@ -60,7 +62,7 @@ import 'package:meta/meta.dart';
 /// Writing an amount for a screen belongs to `format`, through
 /// `Format.currency.format(money)`; [toString] is for debugging only.
 @immutable
-final class Money implements Comparable<Money> {
+final class Money with Ordered<Money> {
   /// How many minor units of [currency] the amount counts, negative for a
   /// debt or a refund: 1999 for 19.99 EUR.
   final int minorUnits;
@@ -68,10 +70,6 @@ final class Money implements Comparable<Money> {
   /// The currency of the amount, which sets how many minor units make one
   /// major unit.
   final Currency currency;
-
-  /// The largest count of minor units, 2^52, whose sum with another as
-  /// large stays exact in an `int`, on the VM and on the web.
-  static const int _exactLimit = 4503599627370496;
 
   /// A hundred, what a percentage is divided by.
   static final BigInt _hundred = BigInt.from(100);
@@ -141,7 +139,7 @@ final class Money implements Comparable<Money> {
         throw CurrencyMismatchError(left: currency, right: amount.currency);
       }
       final units = amount.minorUnits;
-      if (bigTotal == null && _isExact(total) && _isExact(units)) {
+      if (bigTotal == null && isSafeInteger(total) && isSafeInteger(units)) {
         total += units;
       } else {
         bigTotal = (bigTotal ?? BigInt.from(total)) + BigInt.from(units);
@@ -200,10 +198,9 @@ final class Money implements Comparable<Money> {
   /// Throws a [CurrencyMismatchError] otherwise.
   Money operator +(Money other) {
     _checkCurrency(other);
-    if (_isExact(minorUnits) && _isExact(other.minorUnits)) {
-      return Money.minor(minorUnits: minorUnits + other.minorUnits, currency: currency);
-    }
-    return Money._ofBig(units: _big + other._big, currency: currency);
+    return _areSafe(other)
+        ? Money.minor(minorUnits: minorUnits + other.minorUnits, currency: currency)
+        : Money._ofBig(units: _big + other._big, currency: currency);
   }
 
   /// This amount less [other], which must be in the same currency.
@@ -211,17 +208,16 @@ final class Money implements Comparable<Money> {
   /// Throws a [CurrencyMismatchError] otherwise.
   Money operator -(Money other) {
     _checkCurrency(other);
-    if (_isExact(minorUnits) && _isExact(other.minorUnits)) {
-      return Money.minor(minorUnits: minorUnits - other.minorUnits, currency: currency);
-    }
-    return Money._ofBig(units: _big - other._big, currency: currency);
+    return _areSafe(other)
+        ? Money.minor(minorUnits: minorUnits - other.minorUnits, currency: currency)
+        : Money._ofBig(units: _big - other._big, currency: currency);
   }
 
   /// The opposite amount: a price becomes a refund.
   ///
   /// Throws a [MoneyOverflowError] for the smallest `int`, whose opposite
   /// does not fit in one.
-  Money operator -() => _isExact(minorUnits)
+  Money operator -() => isSafeInteger(minorUnits)
       ? Money.minor(minorUnits: -minorUnits, currency: currency)
       : Money._ofBig(units: -_big, currency: currency);
 
@@ -233,26 +229,6 @@ final class Money implements Comparable<Money> {
   /// [divide] to choose the rounding, and [split] or [allocate] to share an
   /// amount without losing a minor unit.
   Money operator /(num divisor) => divide(divisor: divisor);
-
-  /// Whether this amount is less than [other], in the same currency.
-  ///
-  /// Throws a [CurrencyMismatchError] otherwise.
-  bool operator <(Money other) => compareTo(other) < 0;
-
-  /// Whether this amount is at most [other], in the same currency.
-  ///
-  /// Throws a [CurrencyMismatchError] otherwise.
-  bool operator <=(Money other) => compareTo(other) <= 0;
-
-  /// Whether this amount is more than [other], in the same currency.
-  ///
-  /// Throws a [CurrencyMismatchError] otherwise.
-  bool operator >(Money other) => compareTo(other) > 0;
-
-  /// Whether this amount is at least [other], in the same currency.
-  ///
-  /// Throws a [CurrencyMismatchError] otherwise.
-  bool operator >=(Money other) => compareTo(other) >= 0;
 
   /// This amount times [factor], computed exactly and brought to whole
   /// minor units by [rounding].
@@ -339,16 +315,6 @@ final class Money implements Comparable<Money> {
     return allocate(List<int>.filled(parts, 1));
   }
 
-  /// The smaller of this amount and [other], in the same currency.
-  ///
-  /// Throws a [CurrencyMismatchError] otherwise.
-  Money min(Money other) => this <= other ? this : other;
-
-  /// The larger of this amount and [other], in the same currency.
-  ///
-  /// Throws a [CurrencyMismatchError] otherwise.
-  Money max(Money other) => this >= other ? this : other;
-
   /// A negative number when this amount is less than [other], zero when
   /// they are equal, a positive number otherwise.
   ///
@@ -374,8 +340,8 @@ final class Money implements Comparable<Money> {
   @override
   String toString() => moneyText(minorUnits: minorUnits, currency: currency);
 
-  /// Whether [units] lies within [_exactLimit] of zero.
-  static bool _isExact(int units) => units >= -_exactLimit && units <= _exactLimit;
+  /// Whether this amount and [other] add up or subtract exactly as `int`s.
+  bool _areSafe(Money other) => isSafeInteger(minorUnits) && isSafeInteger(other.minorUnits);
 
   /// The minor units of this amount, for the computations that may leave
   /// the range of an `int`.

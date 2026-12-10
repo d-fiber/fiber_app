@@ -28,6 +28,7 @@
 // in legal action.
 
 import 'package:fiber_app/src/values/kit_common/arithmetic/rounding_mode.dart';
+import 'package:fiber_app/src/values/kit_common/comparison/ordered.dart';
 import 'package:fiber_app/src/values/measure/errors/measure_error.dart';
 import 'package:fiber_app/src/values/measure/numbers/finite_value.dart';
 import 'package:fiber_app/src/values/measure/numbers/number_text.dart';
@@ -59,7 +60,7 @@ import 'package:meta/meta.dart';
 /// leg.ratio(Length.meters(250));                            // 7.0
 /// ```
 @immutable
-abstract base class Quantity<Q extends Quantity<Q, U>, U extends ScaledUnit> implements Comparable<Q> {
+abstract base class Quantity<Q extends Quantity<Q, U>, U extends ScaledUnit> with Ordered<Q> {
   /// The number of [unit]s the measure holds, exactly as it was given or
   /// computed.
   final double value;
@@ -129,18 +130,6 @@ abstract base class Quantity<Q extends Quantity<Q, U>, U extends ScaledUnit> imp
     return _make(value / divisor);
   }
 
-  /// Whether this measure is less than [other].
-  bool operator <(Q other) => compareTo(other) < 0;
-
-  /// Whether this measure is at most [other].
-  bool operator <=(Q other) => compareTo(other) <= 0;
-
-  /// Whether this measure is more than [other].
-  bool operator >(Q other) => compareTo(other) > 0;
-
-  /// Whether this measure is at least [other].
-  bool operator >=(Q other) => compareTo(other) >= 0;
-
   /// How many times [other] fits in this measure:
   /// `Length.kilometers(1).ratio(Length.meters(250))` is 4.
   ///
@@ -155,12 +144,6 @@ abstract base class Quantity<Q extends Quantity<Q, U>, U extends ScaledUnit> imp
 
   /// The measure without its sign.
   Q abs() => isNegative ? -this : _self;
-
-  /// The smaller of this measure and [other].
-  Q min(Q other) => this <= other ? _self : other;
-
-  /// The larger of this measure and [other].
-  Q max(Q other) => this >= other ? _self : other;
 
   /// [lower] when this measure is below it, [upper] when it is above it,
   /// and this measure otherwise; [upper] wins when [lower] is above it.

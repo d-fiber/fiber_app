@@ -28,7 +28,7 @@
 // in legal action.
 
 import 'package:fiber_app/fiber_app.dart';
-import 'package:fiber_app/src/media/assets/csv/csv_rows.dart';
+import 'package:fiber_app/src/media/assets/reading/csv_rows.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

@@ -27,9 +27,8 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/media/assets/bytes/asset_bytes.dart';
-import 'package:fiber_parity/parity.dart';
-import 'package:flutter/services.dart';
+import 'package:fiber_app/src/media/assets/asset_at_path.dart';
+import 'package:fiber_app/src/media/assets/reading/asset_bytes.dart';
 
 /// A sound of the app: a `.mp3`, `.wav`, `.m4a`, `.aac`, `.ogg` or `.flac`
 /// file of `Assets`.
@@ -43,19 +42,7 @@ import 'package:flutter/services.dart';
 /// player.play(AssetSource(Assets.sounds.ding.path));
 /// player.play(BytesSource(await Assets.sounds.ding.bytes()));
 /// ```
-final class GenAssetAudio with Parity {
-  /// The sound, from the root of the app (`assets/sounds/ding.mp3`).
-  final String path;
-
-  /// The sound at [path].
-  const GenAssetAudio(this.path);
-
-  /// Loads the bytes of this sound from [bundle], the bundle of the app
-  /// when not given, as a test may give its own.
-  ///
-  /// Throws a `FlutterError` when the bundle does not hold the file.
-  Future<Uint8List> bytes({AssetBundle? bundle}) => loadAssetBytes(path: path, bundle: bundle);
-
-  @override
-  void props(ParityProps props) => props.value('path', path);
+final class GenAssetAudio extends AssetAtPath with AssetBytes {
+  /// The sound at [path], such as `assets/sounds/ding.mp3`.
+  const GenAssetAudio(super.path);
 }

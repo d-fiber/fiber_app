@@ -28,6 +28,8 @@
 // in legal action.
 
 import 'package:fiber_app/src/values/kit_common/arithmetic/rounding_mode.dart';
+import 'package:fiber_app/src/values/kit_common/arithmetic/safe_integer.dart';
+import 'package:fiber_app/src/values/kit_common/comparison/ordered.dart';
 import 'package:fiber_app/src/values/measure/errors/measure_error.dart';
 import 'package:fiber_app/src/values/measure/numbers/finite_value.dart';
 import 'package:fiber_app/src/values/measure/numbers/shares.dart';
@@ -53,7 +55,7 @@ import 'package:meta/meta.dart';
 /// DataSize.bytes(10).split(3);                      // 4 B, 3 B, 3 B
 /// ```
 @immutable
-final class DataSize implements Comparable<DataSize> {
+final class DataSize with Ordered<DataSize> {
   /// No byte at all.
   static const DataSize zero = DataSize.bytes(0);
 
@@ -66,10 +68,6 @@ final class DataSize implements Comparable<DataSize> {
   /// How many bytes the size counts, negative for a size taken away.
   final int bytes;
 
-  /// The largest count of bytes, 2^52, whose sum with another as large stays
-  /// exact in an `int`, on the VM and on the web.
-  static const int _exactLimit = 4503599627370496;
-
   /// [bytes] bytes.
   const DataSize.bytes(this.bytes);
 
@@ -77,12 +75,8 @@ final class DataSize implements Comparable<DataSize> {
   ///
   /// Throws a [NonFiniteMeasureError] when [value] is `NaN` or infinite and
   /// a [DataSizeOverflowError] when the bytes do not fit in an `int`.
-  factory DataSize.of({required num value, required DataSizeUnit unit, RoundingMode rounding = .halfEven}) {
-    final factor = BigInt.from(unit.bytes);
-    if (value is int) return DataSize._ofBig(BigInt.from(value) * factor);
-    final decimal = finiteDecimal(value);
-    return DataSize._ofBig(rounding.divide(numerator: decimal.unscaled * factor, denominator: decimal.denominator));
-  }
+  factory DataSize.of({required num value, required DataSizeUnit unit, RoundingMode rounding = .halfEven}) =>
+      DataSize._ofBig(_bytesOf(value: value, unit: unit, rounding: rounding));
 
   /// [value] kilobytes of 1000 bytes.
   factory DataSize.kilobytes(num value) => DataSize.of(value: value, unit: .kilobyte);
@@ -144,7 +138,7 @@ final class DataSize implements Comparable<DataSize> {
   /// The size written [text], as [DataSize.parse] reads it, or `null` when
   /// [text] holds none or one too large for an `int`.
   static DataSize? tryParse(String text) => switch (_reader.read(text)) {
-    ParsedMeasure(:final value, :final unit) => _tryOf(value: value, unit: unit),
+    ParsedMeasure(:final value, :final unit) => _fitting(_bytesOf(value: value, unit: unit, rounding: .halfEven)),
     ParseFailure() => null,
   };
 
@@ -164,23 +158,15 @@ final class DataSize implements Comparable<DataSize> {
   /// This size plus [other].
   ///
   /// Throws a [DataSizeOverflowError] when the sum does not fit in an `int`.
-  DataSize operator +(DataSize other) {
-    if (_isExact(bytes) && _isExact(other.bytes)) {
-      return DataSize.bytes(bytes + other.bytes);
-    }
-    return DataSize._ofBig(_big + other._big);
-  }
+  DataSize operator +(DataSize other) =>
+      _areSafe(other) ? DataSize.bytes(bytes + other.bytes) : DataSize._ofBig(_big + other._big);
 
   /// This size less [other].
   ///
   /// Throws a [DataSizeOverflowError] when the difference does not fit in an
   /// `int`.
-  DataSize operator -(DataSize other) {
-    if (_isExact(bytes) && _isExact(other.bytes)) {
-      return DataSize.bytes(bytes - other.bytes);
-    }
-    return DataSize._ofBig(_big - other._big);
-  }
+  DataSize operator -(DataSize other) =>
+      _areSafe(other) ? DataSize.bytes(bytes - other.bytes) : DataSize._ofBig(_big - other._big);
 
   /// The opposite size.
   DataSize operator -() => DataSize._ofBig(-_big);
@@ -193,18 +179,6 @@ final class DataSize implements Comparable<DataSize> {
   /// [divide] to choose the rounding, and [split] or [allocate] to share a
   /// size without losing a byte.
   DataSize operator /(num divisor) => divide(divisor: divisor);
-
-  /// Whether this size is less than [other].
-  bool operator <(DataSize other) => bytes < other.bytes;
-
-  /// Whether this size is at most [other].
-  bool operator <=(DataSize other) => bytes <= other.bytes;
-
-  /// Whether this size is more than [other].
-  bool operator >(DataSize other) => bytes > other.bytes;
-
-  /// Whether this size is at least [other].
-  bool operator >=(DataSize other) => bytes >= other.bytes;
 
   /// This size times [factor], computed exactly and brought to a whole byte
   /// by [rounding].
@@ -242,12 +216,6 @@ final class DataSize implements Comparable<DataSize> {
 
   /// The size without its sign.
   DataSize abs() => isNegative ? -this : this;
-
-  /// The smaller of this size and [other].
-  DataSize min(DataSize other) => this <= other ? this : other;
-
-  /// The larger of this size and [other].
-  DataSize max(DataSize other) => this >= other ? this : other;
 
   /// [lower] when this size is below it, [upper] when it is above it, and
   /// this size otherwise; [upper] wins when [lower] is above it.
@@ -300,19 +268,22 @@ final class DataSize implements Comparable<DataSize> {
   @override
   String toString() => '$bytes B';
 
-  /// Whether [bytes] lies within [_exactLimit] of zero.
-  static bool _isExact(int bytes) => bytes >= -_exactLimit && bytes <= _exactLimit;
+  /// Whether this size and [other] add up or subtract exactly as `int`s.
+  bool _areSafe(DataSize other) => isSafeInteger(bytes) && isSafeInteger(other.bytes);
 
   /// The bytes, for the computations that may leave the range of an `int`.
   BigInt get _big => BigInt.from(bytes);
 
-  /// [value] of [unit], or `null` when it does not fit in an `int`.
-  static DataSize? _tryOf({required double value, required DataSizeUnit unit}) {
+  /// The bytes of [value] of [unit], brought to a whole byte by [rounding].
+  ///
+  /// Throws a [NonFiniteMeasureError] when [value] is `NaN` or infinite.
+  static BigInt _bytesOf({required num value, required DataSizeUnit unit, required RoundingMode rounding}) {
+    final factor = BigInt.from(unit.bytes);
+    if (value is int) return BigInt.from(value) * factor;
     final decimal = finiteDecimal(value);
-    final bytes = RoundingMode.halfEven.divide(
-      numerator: decimal.unscaled * BigInt.from(unit.bytes),
-      denominator: decimal.denominator,
-    );
-    return bytes.isValidInt ? DataSize.bytes(bytes.toInt()) : null;
+    return rounding.divide(numerator: decimal.unscaled * factor, denominator: decimal.denominator);
   }
+
+  /// A size of [bytes] bytes, or `null` when they do not fit in an `int`.
+  static DataSize? _fitting(BigInt bytes) => bytes.isValidInt ? DataSize.bytes(bytes.toInt()) : null;
 }

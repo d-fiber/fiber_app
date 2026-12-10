@@ -48,5 +48,5 @@ extension SpeedOperationsExtension on Speed {
   ///
   /// Throws a [MeasureDivisionByZeroError] when [duration] is zero.
   Acceleration per(Duration duration) =>
-      Acceleration.metersPerSecondSquared(baseValue / divisorSecondsOf(duration: duration, measure: '$this'));
+      Acceleration.metersPerSecondSquared(perSecond(amount: baseValue, duration: duration, measure: '$this'));
 }

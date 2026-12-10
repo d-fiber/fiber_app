@@ -34,7 +34,6 @@ import 'package:meta/meta.dart';
 
 /// Throws an [InvalidDigitsError] unless [digits] is between 0 and
 /// [InvalidDigitsError.maxDigits].
-
 @internal
 void checkDigits(int digits) {
   if (digits < 0 || digits > InvalidDigitsError.maxDigits) {

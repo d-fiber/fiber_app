@@ -27,7 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_parity/parity.dart';
+import 'package:fiber_app/src/media/assets/asset_at_path.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
@@ -43,12 +43,9 @@ import 'package:flutter_svg/flutter_svg.dart';
 ///
 /// [precache] loads it before the screen that shows it. [path] still gives
 /// the path, for an API that takes one.
-final class GenAssetSvg with Parity {
-  /// The image, from the root of the app (`assets/icons/cart.svg`).
-  final String path;
-
-  /// The SVG image at [path].
-  const GenAssetSvg(this.path);
+final class GenAssetSvg extends AssetAtPath {
+  /// The SVG image at [path], such as `assets/icons/cart.svg`.
+  const GenAssetSvg(super.path);
 
   /// The widget that draws this image.
   ///
@@ -107,7 +104,4 @@ final class GenAssetSvg with Parity {
   /// ```
   Future<void> precache(BuildContext context, {AssetBundle? bundle}) =>
       SvgAssetLoader(path, assetBundle: bundle).loadBytes(context);
-
-  @override
-  void props(ParityProps props) => props.value('path', path);
 }

@@ -27,15 +27,14 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/media/assets/bytes/asset_bytes.dart';
-import 'package:fiber_parity/parity.dart';
-import 'package:flutter/services.dart';
+import 'package:fiber_app/src/media/assets/asset_at_path.dart';
+import 'package:fiber_app/src/media/assets/reading/asset_bytes.dart';
 
 /// A file of the app that no other typed asset reads, such as a video, a
 /// PDF or a model for a machine learning library: its getter loads its
 /// bytes.
 ///
-/// The bytes come as a [Uint8List], the type the packages that take a
+/// The bytes come as a `Uint8List`, the type the packages that take a
 /// file in memory expect (a PDF viewer, a video player, `Image.memory`):
 ///
 /// ```dart
@@ -44,19 +43,7 @@ import 'package:flutter/services.dart';
 /// ```
 ///
 /// [path] still gives the path, for an API that takes one.
-final class GenAssetBinary with Parity {
-  /// The file, from the root of the app (`assets/docs/terms.pdf`).
-  final String path;
-
-  /// The file at [path].
-  const GenAssetBinary(this.path);
-
-  /// Loads the bytes of this file from [bundle], the bundle of the app
-  /// when not given, as a test may give its own.
-  ///
-  /// Throws a `FlutterError` when the bundle does not hold the file.
-  Future<Uint8List> bytes({AssetBundle? bundle}) => loadAssetBytes(path: path, bundle: bundle);
-
-  @override
-  void props(ParityProps props) => props.value('path', path);
+final class GenAssetBinary extends AssetAtPath with AssetBytes {
+  /// The file at [path], such as `assets/docs/terms.pdf`.
+  const GenAssetBinary(super.path);
 }

@@ -55,10 +55,23 @@ extension NumberFormatWritingExtension on NumberFormat {
   String affixed({required String core, required bool isNegative}) =>
       isNegative ? '$negativePrefix$core$negativeSuffix' : '$positivePrefix$core$positiveSuffix';
 
+  /// [whole] written by this format without its sign, prefix and suffix,
+  /// its [digits] decimals replaced by [fraction], so that an exact amount
+  /// keeps every decimal a `double` would lose: `1 234,50` for 1234 and 50
+  /// in French.
+  String withFraction({required int whole, required int fraction, required int digits}) {
+    final text = format(whole);
+    final isNegative = whole < 0;
+    final prefix = isNegative ? negativePrefix : positivePrefix;
+    final suffix = isNegative ? negativeSuffix : positiveSuffix;
+    final core = text.substring(prefix.length, text.length - suffix.length);
+    if (digits == 0) return core;
+    return core.substring(0, core.length - digits) + symbols.localize(fraction.toString().padLeft(digits, '0'));
+  }
+
   /// The magnitude of [value] in scientific notation with the digits, the
   /// decimal separator and the exponent symbol of this format, such as
   /// `1,5E25` in French; the sign is left to the caller.
-
   String scientific(num value) {
     final digits = BigInt.from(value.abs()).toString();
     var exponent = digits.length - 1;

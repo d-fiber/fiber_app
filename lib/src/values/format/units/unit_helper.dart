@@ -158,17 +158,19 @@ final class UnitHelper {
   /// ```
   String distance({required Length length, UnitSystem? system, FormatStyle style = .short, int digits = 1}) {
     checkDigits(digits);
-    final chosen = system ?? UnitQuantity.length.systemOf(language.region);
-    if (chosen == .imperial) {
+    if (_systemOf(quantity: .length, system: system) == .imperial) {
       final miles = length.inUnit(.mile);
       return miles.abs() < _shortestMiles
           ? format(value: length.inUnit(.foot), unit: .foot, style: style)
           : format(value: miles, unit: .mile, style: style, digits: digits);
     }
-    final meters = length.inUnit(.meter);
-    return roundedMagnitude(value: meters, digits: 0) < _metersPerKilometer
-        ? format(value: meters, unit: .meter, style: style)
-        : format(value: length.inUnit(.kilometer), unit: .kilometer, style: style, digits: digits);
+    return _climb(
+      rungs: [
+        UnitRung(unit: .meter, value: length.inUnit(.meter), digits: 0, next: _metersPerKilometer),
+        UnitRung(unit: .kilometer, value: length.inUnit(.kilometer), digits: digits),
+      ],
+      style: style,
+    );
   }
 
   /// [mass] in grams under a kilogram and in kilograms past it, or in
@@ -185,17 +187,17 @@ final class UnitHelper {
   /// ```
   String weight({required Mass mass, UnitSystem? system, FormatStyle style = .short, int digits = 1}) {
     checkDigits(digits);
-    final chosen = system ?? UnitQuantity.mass.systemOf(language.region);
-    if (chosen == .imperial) {
-      final ounces = mass.inUnit(.ounce);
-      return roundedMagnitude(value: ounces, digits: digits) < _ouncesPerPound
-          ? format(value: ounces, unit: .ounce, style: style, digits: digits)
-          : format(value: mass.inUnit(.pound), unit: .pound, style: style, digits: digits);
-    }
-    final grams = mass.inUnit(.gram);
-    return roundedMagnitude(value: grams, digits: 0) < _gramsPerKilogram
-        ? format(value: grams, unit: .gram, style: style)
-        : format(value: mass.inUnit(.kilogram), unit: .kilogram, style: style, digits: digits);
+    final rungs = switch (_systemOf(quantity: .mass, system: system)) {
+      .metric => [
+        UnitRung(unit: .gram, value: mass.inUnit(.gram), digits: 0, next: _gramsPerKilogram),
+        UnitRung(unit: .kilogram, value: mass.inUnit(.kilogram), digits: digits),
+      ],
+      .imperial => [
+        UnitRung(unit: .ounce, value: mass.inUnit(.ounce), digits: digits, next: _ouncesPerPound),
+        UnitRung(unit: .pound, value: mass.inUnit(.pound), digits: digits),
+      ],
+    };
+    return _climb(rungs: rungs, style: style);
   }
 
   /// [temperature] written in [scale]: `21 °C`, or `70 °F` once converted.
@@ -227,7 +229,7 @@ final class UnitHelper {
   /// Format.unit.speed(speed: Speed.kilometersPerHour(50)); // 50 km/h in French
   /// ```
   String speed({required Speed speed, UnitSystem? system, FormatStyle style = .short, int digits = 0}) =>
-      switch (system ?? UnitQuantity.speed.systemOf(language.region)) {
+      switch (_systemOf(quantity: .speed, system: system)) {
         .metric => format(
           value: speed.inUnit(.kilometerPerHour),
           unit: .kilometerPerHour,
@@ -255,34 +257,27 @@ final class UnitHelper {
   /// ```
   String volume({required Volume volume, UnitSystem? system, FormatStyle style = .short, int digits = 1}) {
     checkDigits(digits);
-    final chosen = system ?? UnitQuantity.volume.systemOf(language.region);
-    if (chosen == .imperial) {
-      final isImperialGallon = imperialGallonRegions.contains(language.region);
-      return _climb(
-        rungs: [
-          UnitRung(
-            unit: isImperialGallon ? .fluidOunceImperial : .fluidOunce,
-            value: volume.inUnit(isImperialGallon ? .fluidOunceImperial : .fluidOunceUs),
-            digits: digits,
-            next: isImperialGallon ? _fluidOuncesPerImperialGallon : _fluidOuncesPerUsGallon,
-          ),
-          UnitRung(
-            unit: isImperialGallon ? .gallonImperial : .gallon,
-            value: volume.inUnit(isImperialGallon ? .gallonImperial : .gallonUs),
-            digits: digits,
-          ),
-        ],
-        style: style,
-      );
-    }
-    return _climb(
-      rungs: [
+    final rungs = switch (_systemOf(quantity: .volume, system: system)) {
+      .metric => [
         UnitRung(unit: .milliliter, value: volume.inUnit(.milliliter), digits: 0, next: _millilitersPerLiter),
         UnitRung(unit: .liter, value: volume.inUnit(.liter), digits: digits, next: _litersPerCubicMeter),
         UnitRung(unit: .cubicMeter, value: volume.inUnit(.cubicMeter), digits: digits),
       ],
-      style: style,
-    );
+      .imperial when imperialGallonRegions.contains(language.region) => [
+        UnitRung(
+          unit: .fluidOunceImperial,
+          value: volume.inUnit(.fluidOunceImperial),
+          digits: digits,
+          next: _fluidOuncesPerImperialGallon,
+        ),
+        UnitRung(unit: .gallonImperial, value: volume.inUnit(.gallonImperial), digits: digits),
+      ],
+      .imperial => [
+        UnitRung(unit: .fluidOunce, value: volume.inUnit(.fluidOunceUs), digits: digits, next: _fluidOuncesPerUsGallon),
+        UnitRung(unit: .gallon, value: volume.inUnit(.gallonUs), digits: digits),
+      ],
+    };
+    return _climb(rungs: rungs, style: style);
   }
 
   /// [area] in square meters under a hectare, in hectares under a square
@@ -302,26 +297,25 @@ final class UnitHelper {
   /// ```
   String area({required Area area, UnitSystem? system, FormatStyle style = .short, int digits = 1}) {
     checkDigits(digits);
-    final chosen = system ?? UnitQuantity.area.systemOf(language.region);
-    if (chosen == .imperial) {
-      return _climb(
-        rungs: [
-          UnitRung(unit: .squareFoot, value: area.inUnit(.squareFoot), digits: 0, next: _squareFeetPerAcre),
-          UnitRung(unit: .acre, value: area.inUnit(.acre), digits: digits, next: _acresPerSquareMile),
-          UnitRung(unit: .squareMile, value: area.inUnit(.squareMile), digits: digits),
-        ],
-        style: style,
-      );
-    }
-    return _climb(
-      rungs: [
+    final rungs = switch (_systemOf(quantity: .area, system: system)) {
+      .metric => [
         UnitRung(unit: .squareMeter, value: area.inUnit(.squareMeter), digits: 0, next: _squareMetersPerHectare),
         UnitRung(unit: .hectare, value: area.inUnit(.hectare), digits: digits, next: _hectaresPerSquareKilometer),
         UnitRung(unit: .squareKilometer, value: area.inUnit(.squareKilometer), digits: digits),
       ],
-      style: style,
-    );
+      .imperial => [
+        UnitRung(unit: .squareFoot, value: area.inUnit(.squareFoot), digits: 0, next: _squareFeetPerAcre),
+        UnitRung(unit: .acre, value: area.inUnit(.acre), digits: digits, next: _acresPerSquareMile),
+        UnitRung(unit: .squareMile, value: area.inUnit(.squareMile), digits: digits),
+      ],
+    };
+    return _climb(rungs: rungs, style: style);
   }
+
+  /// [system], or the system the region of the language writes [quantity]
+  /// in when a call names none.
+  UnitSystem _systemOf({required UnitQuantity quantity, required UnitSystem? system}) =>
+      system ?? quantity.systemOf(language.region);
 
   /// [rungs], a ladder of units from the smallest, written on the first
   /// rung that holds the measure, in [style].

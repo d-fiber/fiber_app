@@ -27,7 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_parity/parity.dart';
+import 'package:fiber_app/src/media/assets/asset_at_path.dart';
 import 'package:flutter/widgets.dart';
 
 /// An image of the app: a `.png`, `.jpg`, `.jpeg`, `.webp`, `.gif`, `.bmp`
@@ -45,12 +45,9 @@ import 'package:flutter/widgets.dart';
 /// such as a `DecorationImage` or a `CircleAvatar`, and [precache] loads it
 /// before the screen that shows it. [path] still gives the path, for an API
 /// that takes one.
-final class GenAssetImage with Parity {
-  /// The image, from the root of the app (`assets/images/logo.png`).
-  final String path;
-
-  /// The image at [path].
-  const GenAssetImage(this.path);
+final class GenAssetImage extends AssetAtPath {
+  /// The image at [path], such as `assets/images/logo.png`.
+  const GenAssetImage(super.path);
 
   /// The image as an `ImageProvider`, for a widget that takes one.
   ///
@@ -126,7 +123,4 @@ final class GenAssetImage with Parity {
   /// await Assets.images.onboarding.precache(context);
   /// ```
   Future<void> precache(BuildContext context) => precacheImage(provider, context);
-
-  @override
-  void props(ParityProps props) => props.value('path', path);
 }

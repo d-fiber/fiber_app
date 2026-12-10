@@ -88,25 +88,17 @@ final class DurationHelper {
     final data = language.cldr;
     final numbers = language.decimalFormat;
     final isNegative = duration.inSeconds < 0;
-    final counts = [
-      _UnitCount(unit: .day, count: duration.inDays.abs()),
-      _UnitCount(unit: .hour, count: duration.inHours.remainder(Duration.hoursPerDay).abs()),
-      _UnitCount(unit: .minute, count: duration.inMinutes.remainder(Duration.minutesPerHour).abs()),
-      _UnitCount(unit: .second, count: duration.inSeconds.remainder(Duration.secondsPerMinute).abs()),
-    ];
     final parts = <String>[];
-    for (final _UnitCount(:unit, :count) in counts) {
-      if (count > 0 && parts.length < maxUnits) {
-        final isSigned = parts.isEmpty && isNegative;
-        parts.add(
-          data.plural(
-            forms: data.units.of(unit).of(style),
-            number: numbers.format(isSigned ? -count : count),
-            symbols: numbers.symbols,
-            needsNumber: isSigned,
-          ),
-        );
-      }
+    for (final _UnitCount(:unit, :count) in _UnitCount.largestOf(duration: duration, maxUnits: maxUnits)) {
+      final isSigned = parts.isEmpty && isNegative;
+      parts.add(
+        data.plural(
+          forms: data.units.of(unit).of(style),
+          number: numbers.format(isSigned ? -count : count),
+          symbols: numbers.symbols,
+          needsNumber: isSigned,
+        ),
+      );
     }
     if (parts.isEmpty) {
       return data.plural(forms: data.units.second.of(style), number: numbers.format(0), symbols: numbers.symbols);
@@ -138,4 +130,13 @@ final class _UnitCount {
   final int count;
 
   const _UnitCount({required this.unit, required this.count});
+
+  /// The [maxUnits] largest units of [duration] that are not zero, among
+  /// its days, hours, minutes and seconds, each counted without its sign.
+  static Iterable<_UnitCount> largestOf({required Duration duration, required int maxUnits}) => [
+    _UnitCount(unit: .day, count: duration.inDays.abs()),
+    _UnitCount(unit: .hour, count: duration.inHours.remainder(Duration.hoursPerDay).abs()),
+    _UnitCount(unit: .minute, count: duration.inMinutes.remainder(Duration.minutesPerHour).abs()),
+    _UnitCount(unit: .second, count: duration.inSeconds.remainder(Duration.secondsPerMinute).abs()),
+  ].where((part) => part.count > 0).take(maxUnits);
 }

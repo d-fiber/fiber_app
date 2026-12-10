@@ -28,6 +28,7 @@
 // in legal action.
 
 import 'package:fiber_app/src/values/kit_common/arithmetic/rounding_mode.dart';
+import 'package:fiber_app/src/values/kit_common/comparison/ordered.dart';
 import 'package:fiber_app/src/values/measure/errors/measure_error.dart';
 import 'package:fiber_app/src/values/measure/numbers/finite_value.dart';
 import 'package:fiber_app/src/values/measure/numbers/number_text.dart';
@@ -61,7 +62,7 @@ import 'package:meta/meta.dart';
 /// Temperature.parse('21.4 °C').roundTo(step: TemperatureDelta.celsius(0.5)); // 21.5 °C
 /// ```
 @immutable
-final class Temperature implements Comparable<Temperature> {
+final class Temperature with Ordered<Temperature> {
   /// Absolute zero, 0 K, the lowest temperature there is.
   static const Temperature absoluteZero = Temperature._(value: 0, unit: .kelvin);
 
@@ -154,18 +155,6 @@ final class Temperature implements Comparable<Temperature> {
   Temperature operator -(TemperatureDelta delta) =>
       Temperature._checked(value: finiteValue(value - delta.inUnit(unit)), unit: unit);
 
-  /// Whether this temperature is colder than [other].
-  bool operator <(Temperature other) => compareTo(other) < 0;
-
-  /// Whether this temperature is at most [other].
-  bool operator <=(Temperature other) => compareTo(other) <= 0;
-
-  /// Whether this temperature is warmer than [other].
-  bool operator >(Temperature other) => compareTo(other) > 0;
-
-  /// Whether this temperature is at least [other].
-  bool operator >=(Temperature other) => compareTo(other) >= 0;
-
   /// How much warmer this temperature is than [other], negative when it is
   /// colder, in degrees of the scale of this temperature.
   ///
@@ -173,12 +162,6 @@ final class Temperature implements Comparable<Temperature> {
   /// Temperature.celsius(21).difference(Temperature.celsius(18)); // 3 °C
   /// ```
   TemperatureDelta difference(Temperature other) => TemperatureDelta.of(value: value - other.inUnit(unit), unit: unit);
-
-  /// The colder of this temperature and [other].
-  Temperature min(Temperature other) => this <= other ? this : other;
-
-  /// The warmer of this temperature and [other].
-  Temperature max(Temperature other) => this >= other ? this : other;
 
   /// [lower] when this temperature is below it, [upper] when it is above
   /// it, and this temperature otherwise; [upper] wins when [lower] is above

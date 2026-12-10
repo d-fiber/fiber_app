@@ -27,6 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'package:fiber_app/src/media/assets/asset_at_path.dart';
 import 'package:fiber_app/src/media/assets/errors/gen_asset_exception.dart';
 import 'package:fiber_parity/parity.dart';
 
@@ -44,14 +45,8 @@ import 'package:fiber_parity/parity.dart';
 ///   GenAssetText(:final text) => '${text.length} characters',
 /// };
 /// ```
-sealed class GenAssetContent with Parity {
-  /// The asset it was read from (`assets/data/products.json`).
-  final String path;
-
-  const GenAssetContent(this.path);
-
-  @override
-  void props(ParityProps props) => props.value('path', path);
+sealed class GenAssetContent extends AssetAtPath {
+  const GenAssetContent(super.path);
 }
 
 /// The decoded value of a JSON file: a `Map<String, Object?>`, a

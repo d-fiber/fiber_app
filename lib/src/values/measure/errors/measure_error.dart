@@ -27,6 +27,8 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'package:fiber_app/src/values/kit_common/errors/kit_error.dart';
+
 /// A mistake in a computation on a measure, thrown instead of a wrong
 /// figure.
 ///
@@ -42,15 +44,7 @@
 ///   showError('Unknown unit ${error.unitText}');
 /// }
 /// ```
-sealed class MeasureError extends Error {
-  MeasureError();
-
-  /// What went wrong, in English, for a log or a debugger.
-  String get message;
-
-  @override
-  String toString() => message;
-}
+sealed class MeasureError extends KitError {}
 
 /// A measure would hold `NaN` or an infinity: a value given as such, a text
 /// such as `1e400 m`, or a result too large for a `double`.

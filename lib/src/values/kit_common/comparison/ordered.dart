@@ -27,32 +27,34 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'dart:convert';
+import 'package:meta/meta.dart';
 
-import 'package:fiber_app/src/media/assets/errors/gen_asset_exception.dart';
-import 'package:flutter/services.dart';
-
-/// The byte order mark some editors write at the start of a file.
-const String _byteOrderMark = '\uFEFF';
-
-/// The text of the asset at [path], loaded from [bundle], the bundle of
-/// the app when not given, without the byte order mark an editor may have
-/// written first.
+/// The comparisons of a value ordered by [compareTo]: the four operators,
+/// [min] and [max].
 ///
-/// Throws a `FlutterError` when the bundle does not hold the asset.
-Future<String> loadAssetText({required String path, AssetBundle? bundle}) async {
-  final text = await (bundle ?? rootBundle).loadString(path);
-  return text.startsWith(_byteOrderMark) ? text.substring(1) : text;
-}
+/// `Money`, `DataSize`, `Temperature` and every `Quantity` mix it in, so
+/// they compare alike. Each comparison throws what [compareTo] throws, such
+/// as a `CurrencyMismatchError` for two amounts in different currencies.
+@internal
+mixin Ordered<T extends Ordered<T>> implements Comparable<T> {
+  /// Whether this value is less than [other].
+  bool operator <(T other) => compareTo(other) < 0;
 
-/// The JSON [text] of the asset at [path], decoded.
-///
-/// Throws a [GenAssetException] that names the line at fault when [text]
-/// is not valid JSON.
-Object? decodeAssetJson({required String path, required String text}) {
-  try {
-    return jsonDecode(text);
-  } on FormatException catch (cause) {
-    throw GenAssetException.invalidJson(path: path, cause: cause);
-  }
+  /// Whether this value is at most [other].
+  bool operator <=(T other) => compareTo(other) <= 0;
+
+  /// Whether this value is more than [other].
+  bool operator >(T other) => compareTo(other) > 0;
+
+  /// Whether this value is at least [other].
+  bool operator >=(T other) => compareTo(other) >= 0;
+
+  /// The smaller of this value and [other], this one when they are equal.
+  T min(T other) => this <= other ? _self : other;
+
+  /// The larger of this value and [other], this one when they are equal.
+  T max(T other) => this >= other ? _self : other;
+
+  /// This value, typed as the class that mixes [Ordered] in.
+  T get _self => this as T;
 }

@@ -27,11 +27,12 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/media/assets/csv/csv_rows.dart';
+import 'package:fiber_app/src/media/assets/asset_at_path.dart';
+import 'package:fiber_app/src/media/assets/data/gen_asset_content.dart';
+import 'package:fiber_app/src/media/assets/data/gen_asset_csv_delimiter.dart';
 import 'package:fiber_app/src/media/assets/errors/gen_asset_exception.dart';
-import 'package:fiber_app/src/media/assets/file/asset_text.dart';
-import 'package:fiber_app/src/media/assets/file/gen_asset_content.dart';
-import 'package:fiber_app/src/media/assets/file/gen_asset_csv_delimiter.dart';
+import 'package:fiber_app/src/media/assets/reading/asset_text.dart';
+import 'package:fiber_app/src/media/assets/reading/csv_rows.dart';
 import 'package:fiber_parity/parity.dart';
 import 'package:flutter/services.dart';
 
@@ -50,11 +51,8 @@ import 'package:flutter/services.dart';
 /// ```
 ///
 /// [path] still gives the path, for an API that takes one.
-sealed class GenAssetFile<C extends GenAssetContent> with Parity {
-  /// The file, from the root of the app (`assets/data/products.json`).
-  final String path;
-
-  const GenAssetFile(this.path);
+sealed class GenAssetFile<C extends GenAssetContent> extends AssetAtPath {
+  const GenAssetFile(super.path);
 
   /// Loads the file from [bundle], the bundle of the app when not given,
   /// and decodes it.
@@ -72,9 +70,6 @@ sealed class GenAssetFile<C extends GenAssetContent> with Parity {
 
   /// The content of this file, whose text is [text].
   C _contentOf(String text);
-
-  @override
-  void props(ParityProps props) => props.value('path', path);
 }
 
 /// A `.json` file, whose `get()` gives its decoded value.
@@ -84,7 +79,7 @@ sealed class GenAssetFile<C extends GenAssetContent> with Parity {
 /// final isDark = settings.map['dark'] == true;
 /// ```
 final class GenAssetJsonFile extends GenAssetFile<GenAssetJson> {
-  /// The JSON file at [path].
+  /// The JSON file at [path], such as `assets/data/products.json`.
   const GenAssetJsonFile(super.path);
 
   @override

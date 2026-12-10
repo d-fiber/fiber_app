@@ -34,14 +34,33 @@ import 'package:meta/meta.dart';
 @internal
 double secondsOf(Duration duration) => duration.inMicroseconds / Duration.microsecondsPerSecond;
 
-/// The seconds a derived operation divides by: those of [duration], or a
-/// [MeasureDivisionByZeroError] for [measure] when [duration] is zero.
+/// How much of [amount], a measure in its base unit, each second of
+/// [duration] takes: a length per second is a speed, an energy per second a
+/// power.
+///
+/// Throws a [MeasureDivisionByZeroError] for [measure], the measure as its
+/// `toString` writes it, when [duration] is zero.
 @internal
-double divisorSecondsOf({required Duration duration, required String measure}) {
+double perSecond({required double amount, required Duration duration, required String measure}) {
   if (duration == Duration.zero) {
     throw MeasureDivisionByZeroError(measure);
   }
-  return secondsOf(duration);
+  return amount / secondsOf(duration);
+}
+
+/// How long [amount], a measure in its base unit, takes at [rate], its
+/// amount per second, to the nearest microsecond: a length at a speed, an
+/// energy at a power.
+///
+/// Throws a [MeasureDivisionByZeroError] for [measure], the measure as its
+/// `toString` writes it, when [rate] is zero, and a [DurationOverflowError]
+/// when the time does not fit in a `Duration`.
+@internal
+Duration timeAt({required double amount, required double rate, required String measure}) {
+  if (rate == 0) {
+    throw MeasureDivisionByZeroError(measure);
+  }
+  return durationOfSeconds(amount / rate);
 }
 
 /// [seconds] as a `Duration`, rounded to the nearest microsecond.

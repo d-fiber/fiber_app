@@ -27,7 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_parity/parity.dart';
+import 'package:fiber_app/src/media/assets/asset_at_path.dart';
 import 'package:flutter/widgets.dart';
 import 'package:lottie/lottie.dart';
 
@@ -46,13 +46,9 @@ import 'package:lottie/lottie.dart';
 /// It plays in a loop by default. To drive it, give an `AnimationController`
 /// as [lottie]'s `controller`, and set its duration from `onLoaded`.
 /// [path] still gives the path, for an API that takes one.
-final class GenAssetLottie with Parity {
-  /// The animation, from the root of the app
-  /// (`assets/animations/confetti.json`).
-  final String path;
-
-  /// The animation at [path].
-  const GenAssetLottie(this.path);
+final class GenAssetLottie extends AssetAtPath {
+  /// The animation at [path], such as `assets/animations/confetti.json`.
+  const GenAssetLottie(super.path);
 
   /// The widget that plays this animation.
   ///
@@ -99,7 +95,4 @@ final class GenAssetLottie with Parity {
     errorBuilder: errorBuilder,
     bundle: bundle,
   );
-
-  @override
-  void props(ParityProps props) => props.value('path', path);
 }

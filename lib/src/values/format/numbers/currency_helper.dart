@@ -27,14 +27,15 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'dart:math' as math;
+
 import 'package:fiber_app/src/values/format/errors/format_error.dart';
 import 'package:fiber_app/src/values/format/language/format_language.dart';
 import 'package:fiber_app/src/values/format/numbers/decimal_digits.dart';
-import 'package:fiber_app/src/values/format/numbers/localized_digits.dart';
 import 'package:fiber_app/src/values/format/numbers/number_format_writing.dart';
 import 'package:fiber_app/src/values/format/numbers/number_limits.dart';
+import 'package:fiber_app/src/values/money/amounts/money.dart';
 import 'package:fiber_app/src/values/money/currency/currency.g.dart';
-import 'package:fiber_app/src/values/money/money/money.dart';
 import 'package:intl/intl.dart';
 import 'package:meta/meta.dart';
 
@@ -134,22 +135,15 @@ final class CurrencyHelper {
     final currency = money.currency;
     final shown = digits ?? currency.digits;
     checkDigits(shown);
+    final kept = math.min(shown, currency.digits);
+    final units = _minorUnitsAt(money: money, digits: kept);
+    final scale = tenToThe(kept);
     final formatter = _formatter(currency: currency, digits: shown);
-    final dropped = currency.digits - shown;
-    final units = dropped > 0 ? money.divide(divisor: tenToThe(dropped)).minorUnits : money.minorUnits;
-    final unitDigits = dropped > 0 ? shown : currency.digits;
-    final scale = tenToThe(unitDigits);
-    final whole = units ~/ scale;
-    final fraction = units.remainder(scale).abs() * tenToThe(shown - unitDigits);
-    final text = formatter.format(whole);
-    final isWrittenNegative = whole < 0;
-    final prefix = isWrittenNegative ? formatter.negativePrefix : formatter.positivePrefix;
-    final suffix = isWrittenNegative ? formatter.negativeSuffix : formatter.positiveSuffix;
-    var core = text.substring(prefix.length, text.length - suffix.length);
-    if (shown > 0) {
-      core =
-          core.substring(0, core.length - shown) + formatter.symbols.localize(fraction.toString().padLeft(shown, '0'));
-    }
+    final core = formatter.withFraction(
+      whole: units ~/ scale,
+      fraction: units.remainder(scale).abs() * tenToThe(shown - kept),
+      digits: shown,
+    );
     return formatter.affixed(core: core, isNegative: units < 0);
   }
 
@@ -183,12 +177,19 @@ final class CurrencyHelper {
   /// 4217 code (`KWD`, `BHD`, `CAD`), except for the currency of the region
   /// of the language, which keeps the symbol its users know: `$` for the
   /// dollar in American English, `kr` for the krona in Swedish.
-
   String symbol([Currency? currency]) {
     final chosen = currency ?? this.currency;
     final shared = _englishSymbols[chosen] ?? chosen.code;
     if (!_sharedSymbols.contains(shared) || chosen == regional) return shared;
     return chosen.code;
+  }
+
+  /// The minor units of [money] once rounded half to even to [digits]
+  /// decimals, no more than its currency has: 1234 cents are 123 at one
+  /// decimal.
+  static int _minorUnitsAt({required Money money, required int digits}) {
+    final dropped = money.currency.digits - digits;
+    return dropped > 0 ? money.divide(divisor: tenToThe(dropped)).minorUnits : money.minorUnits;
   }
 
   /// The currency format of [currency] with [digits] decimals in the

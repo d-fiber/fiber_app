@@ -27,10 +27,10 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'package:fiber_app/src/media/assets/asset_at_path.dart';
+import 'package:fiber_app/src/media/assets/data/gen_asset_content.dart';
 import 'package:fiber_app/src/media/assets/errors/gen_asset_exception.dart';
-import 'package:fiber_app/src/media/assets/file/asset_text.dart';
-import 'package:fiber_app/src/media/assets/file/gen_asset_content.dart';
-import 'package:fiber_parity/parity.dart';
+import 'package:fiber_app/src/media/assets/reading/asset_text.dart';
 import 'package:flutter/services.dart';
 
 /// A JSON file of the app read into one of its models, whose `get()`
@@ -57,16 +57,10 @@ import 'package:flutter/services.dart';
 /// The model is a `@Json` model, or any class whose `fromJson` takes an
 /// `Object?`. A file holding an array gives a [GenAssetModelListFile]
 /// instead.
-final class GenAssetModelFile<M> with Parity {
-  /// The file, from the root of the app (`assets/data/shop.json`).
-  final String path;
-
-  /// The `fromJson` of the model.
-  final M Function(Object? json) _decode;
-
-  /// The JSON file at [path], read by `decode`, the `fromJson` of the
-  /// model.
-  const GenAssetModelFile(this.path, {required this._decode});
+final class GenAssetModelFile<M> extends _JsonModelFile<M> {
+  /// The JSON file at [path], such as `assets/data/shop.json`, read by
+  /// `decode`, the `fromJson` of the model.
+  const GenAssetModelFile(super.path, {required super.decode});
 
   /// Loads the file from [bundle], the bundle of the app when not given,
   /// and reads it into its model.
@@ -75,20 +69,9 @@ final class GenAssetModelFile<M> with Parity {
   /// does not fit the model: its message names the key at fault, such as
   /// `assets/data/shop.json does not fit its model at products[2].price:
   /// expected a whole number, found "free" (String).`
-  Future<M> get({AssetBundle? bundle}) async {
-    final json = decodeAssetJson(
-      path: path,
-      text: await loadAssetText(path: path, bundle: bundle),
-    );
-    try {
-      return _decode(json);
-    } on Exception catch (cause, stackTrace) {
-      Error.throwWithStackTrace(GenAssetException.jsonModelMismatch(path: path, cause: cause), stackTrace);
-    }
-  }
-
-  @override
-  void props(ParityProps props) => props.value('path', path);
+  Future<M> get({AssetBundle? bundle}) async => _modelOf(
+    json: await loadAssetJson(path: path, bundle: bundle),
+  );
 }
 
 /// A JSON file of the app holding an array, each item read into one of its
@@ -100,16 +83,10 @@ final class GenAssetModelFile<M> with Parity {
 ///
 /// It is what [GenAssetModelFile] gives for a file whose content is an
 /// array, as the generator saw it.
-final class GenAssetModelListFile<M> with Parity {
-  /// The file, from the root of the app (`assets/data/products.json`).
-  final String path;
-
-  /// The `fromJson` of the model of each item.
-  final M Function(Object? json) _decode;
-
-  /// The JSON file at [path], each item read by `decode`, the `fromJson`
-  /// of the model.
-  const GenAssetModelListFile(this.path, {required this._decode});
+final class GenAssetModelListFile<M> extends _JsonModelFile<M> {
+  /// The JSON file at [path], such as `assets/data/products.json`, each
+  /// item read by `decode`, the `fromJson` of the model.
+  const GenAssetModelListFile(super.path, {required super.decode});
 
   /// Loads the file from [bundle], the bundle of the app when not given,
   /// and reads each item into its model, in the order of the file.
@@ -121,18 +98,30 @@ final class GenAssetModelListFile<M> with Parity {
   Future<List<M>> get({AssetBundle? bundle}) async {
     final items = GenAssetJson(
       path,
-      value: decodeAssetJson(
-        path: path,
-        text: await loadAssetText(path: path, bundle: bundle),
-      ),
+      value: await loadAssetJson(path: path, bundle: bundle),
     ).list;
     return List.unmodifiable([
-      for (var index = 0; index < items.length; index++) _itemAt(index: index, json: items[index]),
+      for (var index = 0; index < items.length; index++) _modelOf(json: items[index], index: index),
     ]);
   }
+}
 
-  /// The model of the item at [index], whose JSON is [json].
-  M _itemAt({required int index, required Object? json}) {
+/// A JSON file of the app read into models by the `fromJson` of their
+/// class, which names the file and the key at fault when the JSON does not
+/// fit.
+abstract base class _JsonModelFile<M> extends AssetAtPath {
+  /// The `fromJson` of the model.
+  final M Function(Object? json) _decode;
+
+  /// The JSON file at [path], read by `decode`.
+  const _JsonModelFile(super.path, {required this._decode});
+
+  /// The model of [json], the item at [index] of an array when it is
+  /// given, else the whole file.
+  ///
+  /// Throws a [GenAssetException] that names the key at fault when
+  /// `fromJson` refuses [json] with an exception.
+  M _modelOf({required Object? json, int? index}) {
     try {
       return _decode(json);
     } on Exception catch (cause, stackTrace) {
@@ -142,7 +131,4 @@ final class GenAssetModelListFile<M> with Parity {
       );
     }
   }
-
-  @override
-  void props(ParityProps props) => props.value('path', path);
 }

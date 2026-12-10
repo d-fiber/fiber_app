@@ -27,8 +27,9 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'package:fiber_app/src/values/kit_common/errors/kit_error.dart';
+import 'package:fiber_app/src/values/money/amounts/money_text.dart';
 import 'package:fiber_app/src/values/money/currency/currency.g.dart';
-import 'package:fiber_app/src/values/money/money/money_text.dart';
 
 /// A mistake in a computation on `Money`, thrown instead of a wrong amount.
 ///
@@ -44,15 +45,7 @@ import 'package:fiber_app/src/values/money/money/money_text.dart';
 ///   showError(error.text);
 /// }
 /// ```
-sealed class MoneyError extends Error {
-  MoneyError();
-
-  /// What went wrong, in English, for a log or a debugger.
-  String get message;
-
-  @override
-  String toString() => message;
-}
+sealed class MoneyError extends KitError {}
 
 /// Two amounts in different currencies were added, subtracted or compared.
 ///

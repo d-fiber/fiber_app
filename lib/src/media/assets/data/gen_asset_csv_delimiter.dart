@@ -55,23 +55,32 @@ enum GenAssetCsvDelimiter {
   /// The delimiter the first line of [text] uses most, out of quotes, or
   /// [comma] when it uses none.
   static GenAssetCsvDelimiter of(String text) {
-    final counts = <GenAssetCsvDelimiter, int>{for (final delimiter in values) delimiter: 0};
-    var isQuoted = false;
-    for (var index = 0; index < text.length; index++) {
-      final character = text[index];
-      if (character == '"') isQuoted = !isQuoted;
-      if (!isQuoted && (character == '\n' || character == '\r')) break;
-      if (isQuoted) continue;
-      for (final delimiter in values) {
-        if (delimiter.character == character) {
-          counts[delimiter] = (counts[delimiter] ?? 0) + 1;
-        }
+    final line = _unquotedFirstLine(text);
+    var best = comma;
+    var bestCount = 0;
+    for (final delimiter in values) {
+      final count = delimiter.character.allMatches(line).length;
+      if (count > bestCount) {
+        best = delimiter;
+        bestCount = count;
       }
     }
-    var best = comma;
-    for (final delimiter in values) {
-      if ((counts[delimiter] ?? 0) > (counts[best] ?? 0)) best = delimiter;
-    }
     return best;
+  }
+
+  /// The characters of the first line of [text] that stand out of quotes,
+  /// the only ones that may separate two cells.
+  static String _unquotedFirstLine(String text) {
+    final line = StringBuffer();
+    var isQuoted = false;
+    for (final character in text.split('')) {
+      if (character == '"') {
+        isQuoted = !isQuoted;
+      } else if (!isQuoted) {
+        if (character == '\n' || character == '\r') break;
+        line.write(character);
+      }
+    }
+    return line.toString();
   }
 }

@@ -27,38 +27,15 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'dart:ui';
+import 'package:meta/meta.dart';
 
-import 'package:fiber_parity/parity.dart';
-
-/// A fragment shader of the app: a `.frag` file of `Assets`, which loads
-/// its program.
+/// Whether [value] lies within 2^52 of zero, so that its sum with another
+/// such value stays exact in an `int`, on the VM and on the web alike.
 ///
-/// Flutter compiles a shader at build time only when `pubspec.yaml`
-/// declares it under `flutter: shaders:`, which `dart run fiber_app:assets`
-/// does. The getter then gives the program, ready to paint with:
-///
-/// ```dart
-/// final program = await Assets.shaders.ripple.program();
-/// final shader = program.fragmentShader()..setFloat(0, time);
-/// canvas.drawRect(rect, Paint()..shader = shader);
-/// ```
-final class GenAssetShader with Parity {
-  /// The shader, from the root of the app (`assets/shaders/ripple.frag`).
-  final String path;
+/// `Money` and `DataSize` add their whole counts as `int`s while both sides
+/// pass it, and through a `BigInt` otherwise, so a sum never wraps around.
+@internal
+bool isSafeInteger(int value) => value >= -_safeLimit && value <= _safeLimit;
 
-  /// The shader at [path].
-  const GenAssetShader(this.path);
-
-  /// Loads the compiled program of this shader.
-  ///
-  /// Load it once, before the first frame that paints with it, and keep
-  /// it: each [FragmentProgram.fragmentShader] it gives is cheap.
-  ///
-  /// Throws an `Exception` when the build did not compile the shader, as
-  /// when it is missing from `flutter: shaders:`.
-  Future<FragmentProgram> program() => FragmentProgram.fromAsset(path);
-
-  @override
-  void props(ParityProps props) => props.value('path', path);
-}
+/// 2^52, the largest magnitude [isSafeInteger] accepts.
+const int _safeLimit = 4503599627370496;

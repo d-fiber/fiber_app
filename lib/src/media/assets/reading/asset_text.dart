@@ -27,15 +27,43 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'dart:convert';
+
+import 'package:fiber_app/src/media/assets/errors/gen_asset_exception.dart';
 import 'package:flutter/services.dart';
 
-/// The bytes of the asset at [path], loaded from [bundle], the bundle of
-/// the app when not given.
-///
-/// The list is a view on the bytes the bundle loaded, without a copy.
+/// The byte order mark some editors write at the start of a file.
+const String _byteOrderMark = '\uFEFF';
+
+/// The text of the asset at [path], loaded from [bundle], the bundle of
+/// the app when not given, without the byte order mark an editor may have
+/// written first.
 ///
 /// Throws a `FlutterError` when the bundle does not hold the asset.
-Future<Uint8List> loadAssetBytes({required String path, AssetBundle? bundle}) async {
-  final data = await (bundle ?? rootBundle).load(path);
-  return data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes);
+Future<String> loadAssetText({required String path, AssetBundle? bundle}) async {
+  final text = await (bundle ?? rootBundle).loadString(path);
+  return text.startsWith(_byteOrderMark) ? text.substring(1) : text;
+}
+
+/// The JSON of the asset at [path], loaded from [bundle] as
+/// [loadAssetText] loads it, then decoded.
+///
+/// Throws a [GenAssetException] that names the line at fault when the
+/// text is not valid JSON, and a `FlutterError` when the bundle does not
+/// hold the asset.
+Future<Object?> loadAssetJson({required String path, AssetBundle? bundle}) async => decodeAssetJson(
+  path: path,
+  text: await loadAssetText(path: path, bundle: bundle),
+);
+
+/// The JSON [text] of the asset at [path], decoded.
+///
+/// Throws a [GenAssetException] that names the line at fault when [text]
+/// is not valid JSON.
+Object? decodeAssetJson({required String path, required String text}) {
+  try {
+    return jsonDecode(text);
+  } on FormatException catch (cause) {
+    throw GenAssetException.invalidJson(path: path, cause: cause);
+  }
 }

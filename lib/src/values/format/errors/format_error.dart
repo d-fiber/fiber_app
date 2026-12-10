@@ -27,6 +27,8 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'package:fiber_app/src/values/kit_common/errors/kit_error.dart';
+
 /// A mistake in how the app calls `format`, thrown at once instead of a
 /// text that would look right in one language and wrong in another.
 ///
@@ -38,16 +40,7 @@
 ///   throwsA(isA<InvalidDigitsError>()),
 /// );
 /// ```
-sealed class FormatError extends Error {
-  FormatError();
-
-  /// What went wrong and how to fix it, in English, for a log or a
-  /// debugger.
-  String get message;
-
-  @override
-  String toString() => message;
-}
+sealed class FormatError extends KitError {}
 
 /// A count of decimals outside 0 to [maxDigits] was asked.
 ///
