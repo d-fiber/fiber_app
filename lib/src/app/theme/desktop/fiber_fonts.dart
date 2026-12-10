@@ -33,8 +33,13 @@ import 'package:fiber_app/src/app/theme/fonts/family_fonts.dart';
 /// The styles of text of the app, each a [ThemeFont] written for macOS,
 /// Windows and Linux, or once for the three.
 ///
-/// Fiber asks for the `family` and `body1` only, which it reads itself.
-/// Every other style is the app's own getter in
+/// A text that names no style, such as a `Text` with no style or the
+/// text of a field, shows in the `family`, at the body size of the
+/// system as its guidelines give it: 13/16 on macOS, 14/20 on Windows and
+/// 11 points on Linux.
+///
+/// Fiber asks for the `family` only, which it reads itself. Every style
+/// is the app's own getter, with no `@override`, in
 /// `lib/src/common/theme/fonts.dart`, which `fiber create` fills with a
 /// scale denser than on a phone, as a computer is read closer and with a
 /// mouse: from `caption1`, 10 points, to `display`, 30, with a body of 13,
@@ -49,7 +54,6 @@ import 'package:fiber_app/src/app/theme/fonts/family_fonts.dart';
 ///   @override
 ///   ThemeFontFamily get family => FontFamily.system;
 ///
-///   @override
 ///   TextStyle get body1 => const ThemeFont.all(Font(size: 13, height: 16 / 13)).style;
 ///
 ///   TextStyle get title1Strong => const ThemeFont.all(Font(size: 22, weight: FontWeight.w700)).style;

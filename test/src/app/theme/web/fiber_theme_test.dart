@@ -59,6 +59,8 @@ final class _Fonts extends StandardFonts {
 
   @override
   ThemeFontFamily get family => const GenAssetFont('Inter');
+
+  TextStyle get lead => const ThemeFont.all(Font(size: 18)).style;
 }
 
 final class _Spacing extends TestSpacing {
@@ -134,26 +136,28 @@ void main() {
       expect(banner, const Color(0xFF78350F));
       expect(_Theme.spacing.column, 320);
       expect(_Theme.layout.page, const EdgeInsets.symmetric(horizontal: 24));
-      expect(_Theme.fonts.body1.fontFamily, 'Inter');
+      expect(_Theme.fonts.lead.fontFamily, 'Inter');
     });
   });
 
   group('FiberFonts', () {
-    test('the standard theme gives the body fiber create writes', () {
+    test('writes a text with no style in the medium size of a browser, in the family and the main text color', () {
       // Act
-      final body = const StandardFonts().body1;
+      final styles = <TextStyle>[for (final platform in FiberPlatform.values) _defaultStyleOn(platform)];
 
       // Assert
-      expect(body.fontSize, 16);
-      expect(body.fontFamily, isNull);
+      expect(styles.map((style) => style.fontSize), everyElement(16));
+      expect(styles.map((style) => style.height), everyElement(24 / 16));
+      expect(styles.map((style) => style.fontFamily), everyElement('Inter'));
+      expect(styles.map((style) => style.color), everyElement(const Color(0xFF1C1D27)));
     });
 
     test('gives one style in every browser', () {
       // Act
-      final sizes = <double?>[for (final platform in FiberPlatform.values) _bodySizeOn(platform)];
+      final sizes = <double?>[for (final platform in FiberPlatform.values) _leadSizeOn(platform)];
 
       // Assert
-      expect(sizes, <double>[16, 16, 16, 16, 16]);
+      expect(sizes, <double>[18, 18, 18, 18, 18]);
     });
 
     test('writes a style in the family of the theme shown, unless it names its own', () {
@@ -200,12 +204,44 @@ void main() {
       expect(const _Interaction().hovered, const Color(0x14000000));
       expect(const _Interaction().hasPointer, isTrue);
     });
+
+    test(
+      'gives transparent colors and the scroll bars of the system under the browser to an app that writes no value',
+      () {
+        // Arrange
+        _show(isDark: false, platform: FiberPlatform.android);
+        const interaction = _EmptyInteraction();
+
+        // Act
+        final thicknesses = <double>[for (final platform in FiberPlatform.values) _scrollbarOn(platform)];
+
+        // Assert
+        expect(thicknesses, <double>[4, 4, 7, 8, 8]);
+        expect(interaction.pressed, const Color(0x00000000));
+        expect(interaction.hovered, const Color(0x00000000));
+        expect(interaction.focused, const Color(0x00000000));
+      },
+    );
   });
 }
 
-double? _bodySizeOn(FiberPlatform platform) {
+final class _EmptyInteraction extends FiberInteraction {
+  const _EmptyInteraction();
+}
+
+TextStyle _defaultStyleOn(FiberPlatform platform) {
   _show(isDark: false, platform: platform);
-  return _Theme.fonts.body1.fontSize;
+  return const _Theme().textStyle;
+}
+
+double? _leadSizeOn(FiberPlatform platform) {
+  _show(isDark: false, platform: platform);
+  return _Theme.fonts.lead.fontSize;
+}
+
+double _scrollbarOn(FiberPlatform platform) {
+  _show(isDark: false, platform: platform);
+  return const _EmptyInteraction().scrollbarThickness;
 }
 
 double _targetOn(FiberPlatform platform) {

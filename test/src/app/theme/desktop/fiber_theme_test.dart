@@ -168,13 +168,32 @@ void main() {
   });
 
   group('FiberFonts', () {
-    test('the standard theme gives the body fiber create writes', () {
+    test('writes a text with no style in the body of each computer, in the family and the main text color', () {
       // Act
-      final body = const StandardFonts().body1;
+      final styles = <TextStyle>[
+        for (final platform in <FiberPlatform>[FiberPlatform.macos, FiberPlatform.windows, FiberPlatform.linux])
+          _defaultStyleOn(platform),
+      ];
 
       // Assert
-      expect(body.fontSize, 13);
-      expect(body.fontFamily, isNull);
+      expect(<double?>[for (final style in styles) style.fontSize], <double>[13, 14, 44 / 3]);
+      expect(<double?>[for (final style in styles) style.height], <double?>[16 / 13, 20 / 14, null]);
+      expect(<double?>[for (final style in styles) style.letterSpacing], <double>[0, 0, 0]);
+      expect(styles.map((style) => style.fontFamily), everyElement(isNull));
+      expect(styles.map((style) => style.color), everyElement(const Color(0xFF1C1D27)));
+    });
+
+    test('writes a text with no style in the family of the theme', () {
+      // Arrange
+      _show(isDark: true, platform: FiberPlatform.macos);
+      ShownTheme.current.theme = const _InterTheme();
+
+      // Act
+      final style = const _InterTheme().textStyle;
+
+      // Assert
+      expect(style.fontFamily, 'Inter');
+      expect(style.color, const Color(0xFFF1F2F4));
     });
 
     test('gives the same style on every computer', () {
@@ -208,6 +227,24 @@ void main() {
       expect(const _StandardInteraction().scrollbarThickness, 8);
     });
 
+    test('gives transparent colors and the scroll bars of each computer to an app that writes no value', () {
+      // Arrange
+      _show(isDark: false, platform: FiberPlatform.windows);
+      const interaction = _EmptyInteraction();
+
+      // Act
+      final thicknesses = <double>[
+        for (final platform in <FiberPlatform>[FiberPlatform.macos, FiberPlatform.windows, FiberPlatform.linux])
+          _scrollbarOn(platform),
+      ];
+
+      // Assert
+      expect(thicknesses, <double>[7, 8, 8]);
+      expect(interaction.pressed, const Color(0x00000000));
+      expect(interaction.hovered, const Color(0x00000000));
+      expect(interaction.focused, const Color(0x00000000));
+    });
+
     test('fades the color of the brand over a pressed, hovered or focused control', () {
       // Arrange
       _show(isDark: true, platform: FiberPlatform.linux);
@@ -221,6 +258,41 @@ void main() {
       expect(interaction.focused, _brand.withOpacity(0.12).dark);
     });
   });
+}
+
+final class _EmptyInteraction extends FiberInteraction {
+  const _EmptyInteraction();
+}
+
+final class _InterFonts extends StandardFonts {
+  const _InterFonts();
+
+  @override
+  ThemeFontFamily get family => const GenAssetFont('Inter');
+}
+
+final class _InterTheme extends FiberTheme {
+  const _InterTheme()
+    : super(
+        colors: const _Colors(),
+        fonts: const _InterFonts(),
+        interaction: const _EmptyInteraction(),
+        spacing: const TestSpacing(),
+        radii: const TestRadii(),
+        durations: const StandardDurations(),
+        layout: const TestLayout(),
+        transitions: const TestTransitions(),
+      );
+}
+
+TextStyle _defaultStyleOn(FiberPlatform platform) {
+  _show(isDark: false, platform: platform);
+  return const _Theme().textStyle;
+}
+
+double _scrollbarOn(FiberPlatform platform) {
+  _show(isDark: false, platform: platform);
+  return const _EmptyInteraction().scrollbarThickness;
 }
 
 double? _titleSizeOn(FiberPlatform platform) {

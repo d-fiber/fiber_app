@@ -28,15 +28,12 @@
 // in legal action.
 
 import 'package:fiber_app/src/app/theme/desktop/fiber_fonts.dart';
-import 'package:fiber_app/src/app/theme/desktop/theme_font.dart';
-import 'package:fiber_app/src/app/theme/fonts/font.dart';
 import 'package:fiber_app/src/app/theme/fonts/font_family.dart';
 import 'package:fiber_app/src/app/theme/fonts/theme_font_family.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/painting.dart';
 
-/// The fonts of a desktop app that gives no theme: the scale `fiber create`
-/// writes for a new app, in the font of the system.
+/// The fonts of a desktop app that gives no theme: the font of the system,
+/// in which every text that names no style shows.
 @internal
 base class StandardFonts extends FiberFonts {
   /// The fonts of the standard desktop theme.
@@ -44,7 +41,4 @@ base class StandardFonts extends FiberFonts {
 
   @override
   ThemeFontFamily get family => FontFamily.system;
-
-  @override
-  TextStyle get body1 => const ThemeFont.all(Font(size: 13, height: 16 / 13)).style;
 }

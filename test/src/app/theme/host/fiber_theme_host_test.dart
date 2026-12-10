@@ -269,7 +269,7 @@ void main() {
     // Assert
     expect(_shownAccent(tester), _accent.light);
     expect(_Theme.colors.isDark, isFalse);
-    expect(_Theme.fonts.body1.fontFamily, 'Inter');
+    expect(const _Theme().textStyle.fontFamily, 'Inter');
   });
 
   testWidgets('starts in the dark colors on a dark system', (tester) async {
@@ -293,7 +293,8 @@ void main() {
     final style = DefaultTextStyle.of(tester.element(find.text('home'))).style;
     expect(background.color, _page.light);
     expect(style.color, _ink.light);
-    expect(style.fontSize, 18);
+    expect(style.fontSize, 14);
+    expect(style.fontFamily, 'Inter');
   });
 
   testWidgets('builds a constant widget again in the new mode once, under the old screen, and keeps its state', (
@@ -495,7 +496,7 @@ void main() {
     await _pump(tester);
 
     // Assert
-    expect(_Theme.fonts.body1.fontSize, 18);
+    expect(const _Theme().textStyle.fontSize, 17);
     expect(_Theme.interaction.minTarget, 44);
   }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
 

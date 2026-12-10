@@ -94,7 +94,7 @@ void main() {
     addTearDown(ShownTheme.current.reset);
 
     // Act
-    final body = _Theme.fonts.body1;
+    final body = const _Theme().textStyle;
 
     // Assert
     expect(body.fontFamily, 'Poppins');

@@ -167,7 +167,7 @@ void main() {
       expect(_Theme.interaction.swipeThreshold, 64);
       expect(_Theme.interaction.minTarget, 44);
       expect(_Theme.durations.splash, const Duration(milliseconds: 1200));
-      expect(_Theme.fonts.body1.fontFamily, 'Inter');
+      expect(_Theme.fonts.price.fontFamily, 'Inter');
       expect(_Theme.fonts.price.fontSize, 20);
     });
 
@@ -230,17 +230,17 @@ void main() {
       _show(isDark: false, platform: FiberPlatform.android);
 
       // Act
-      final body = _Theme.fonts.body1;
+      final price = _Theme.fonts.price;
 
       // Assert
-      expect(body.fontFamily, 'Inter');
-      expect(body.fontSize, 18);
-      expect(body.fontWeight, FontWeight.w500);
+      expect(price.fontFamily, 'Inter');
+      expect(price.fontSize, 20);
+      expect(price.fontWeight, FontWeight.w700);
     });
 
     test('leaves the family to the system with FontFamily.system', () {
       // Act
-      final body = const StandardFonts().body1;
+      final body = const ThemeFont.all(Font(size: 18)).style;
 
       // Assert
       expect(body.fontFamily, isNull);
@@ -265,15 +265,35 @@ void main() {
       expect(display.fontSize, 40);
     });
 
-    test('the standard theme gives the body fiber create writes', () {
+    test('writes a text with no style in the body of iOS, in the family and the main text color', () {
+      // Arrange
+      _show(isDark: true, platform: FiberPlatform.ios);
+
       // Act
-      final body = const StandardFonts().body1;
+      final style = const _Theme().textStyle;
 
       // Assert
-      expect(body.fontSize, 18);
-      expect(body.fontWeight, FontWeight.w500);
-      expect(body.height, 24 / 18);
-      expect(body.letterSpacing, -0.5);
+      expect(style.fontFamily, 'Inter');
+      expect(style.color, const Color(0xFFF1F2F4));
+      expect(style.fontSize, 17);
+      expect(style.height, 22 / 17);
+      expect(style.letterSpacing, -0.43);
+      expect(style.fontWeight, FontWeight.w400);
+    });
+
+    test('writes a text with no style in the bodyMedium of Material on Android', () {
+      // Arrange
+      _show(isDark: false, platform: FiberPlatform.android);
+
+      // Act
+      final style = const _Theme().textStyle;
+
+      // Assert
+      expect(style.fontFamily, 'Inter');
+      expect(style.color, const Color(0xFF1C1D27));
+      expect(style.fontSize, 14);
+      expect(style.height, 20 / 14);
+      expect(style.letterSpacing, 0.25);
     });
 
     test('gives the same style on every system', () {
@@ -375,6 +395,20 @@ void main() {
       expect(const _StandardInteraction().scrollbarThickness, 4);
     });
 
+    test('gives transparent colors and the scroll bars of a phone to an app that writes no value', () {
+      // Arrange
+      _show(isDark: false, platform: FiberPlatform.ios);
+
+      // Act
+      const interaction = _EmptyInteraction();
+
+      // Assert
+      expect(interaction.pressed, const Color(0x00000000));
+      expect(interaction.hovered, const Color(0x00000000));
+      expect(interaction.focused, const Color(0x00000000));
+      expect(interaction.scrollbarThickness, 4);
+    });
+
     test('fades the color of the brand over a pressed control, and keeps a color of its own', () {
       // Arrange
       _show(isDark: true, platform: FiberPlatform.android);
@@ -418,6 +452,10 @@ final class _LoraTheme extends FiberTheme {
         layout: const TestLayout(),
         transitions: const TestTransitions(),
       );
+}
+
+final class _EmptyInteraction extends FiberInteraction {
+  const _EmptyInteraction();
 }
 
 final class _FocusedInteraction extends _StandardInteraction {

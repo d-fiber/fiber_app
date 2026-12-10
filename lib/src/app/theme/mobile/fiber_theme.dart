@@ -27,6 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'package:fiber_app/src/app/platform/fiber_platform_family.dart';
 import 'package:fiber_app/src/app/theme/colors/standard_colors.dart';
 import 'package:fiber_app/src/app/theme/family_theme.dart';
 import 'package:fiber_app/src/app/theme/layout/standard_layout.dart';
@@ -110,7 +111,7 @@ abstract base class FiberTheme extends FamilyTheme<FiberFonts, FiberInteraction>
     required super.durations,
     required super.layout,
     required super.transitions,
-  });
+  }) : super(FiberPlatformFamily.mobile);
 }
 
 final class _StandardTheme extends FiberTheme {

@@ -34,18 +34,19 @@ import 'package:fiber_app/src/app/theme/interaction/family_interaction.dart';
 /// colors laid over them when they are pressed, hovered or focused, and the
 /// thickness of the scroll bars.
 ///
-/// Every value the app chooses is an abstract getter: the app writes all
-/// of them in `lib/src/common/theme/interaction.dart`, which `fiber create`
-/// fills with the color of the brand faded. The app changes a value there,
-/// and adds its own as new getters. Fiber gives the smallest size of a
-/// control itself, 40, between a computer and a phone, since a page opens
-/// on both:
+/// Fiber asks for no value: each one has a default, colors that lay
+/// nothing and the scroll bars of the system, which the app replaces with
+/// a plain getter of its own, with no `@override`, in
+/// `lib/src/common/theme/interaction.dart`. `fiber create` writes there
+/// the color of the brand faded and the thickness of the scroll bars. The
+/// app changes a value there, and adds its own as new getters. Fiber gives
+/// the smallest size of a control itself, 40, between a computer and a
+/// phone, since a page opens on both:
 ///
 /// ```dart
 /// final class Interaction extends FiberInteraction {
 ///   const Interaction();
 ///
-///   @override
 ///   Color get pressed => brandAt(0.2);
 ///
 ///   // scrollbarThickness, hovered, focused.

@@ -33,8 +33,12 @@ import 'package:fiber_app/src/app/theme/web/theme_font.dart';
 /// The styles of text of the app, each a [ThemeFont] written once for
 /// every browser.
 ///
-/// Fiber asks for the `family` and `body1` only, which it reads itself.
-/// Every other style is the app's own getter in
+/// A text that names no style, such as a `Text` with no style or the
+/// text of a field, shows in the `family`, at the body size every
+/// browser gives a page: 16/24.
+///
+/// Fiber asks for the `family` only, which it reads itself. Every style
+/// is the app's own getter, with no `@override`, in
 /// `lib/src/common/theme/fonts.dart`, which `fiber create` fills with a
 /// scale from `caption2`, 10 pixels, to `display`, with a strong and a
 /// stronger weight for the regular texts. The app changes, renames, adds
@@ -48,7 +52,6 @@ import 'package:fiber_app/src/app/theme/web/theme_font.dart';
 ///   @override
 ///   ThemeFontFamily get family => FontFamily.inter;
 ///
-///   @override
 ///   TextStyle get body1 => const ThemeFont.all(Font(size: 16, height: 24 / 16)).style;
 ///
 ///   TextStyle get subtitle1 => const ThemeFont.all(Font(size: 20, weight: FontWeight.w600)).style;

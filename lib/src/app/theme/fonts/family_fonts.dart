@@ -30,12 +30,11 @@
 import 'package:fiber_app/src/app/theme/fonts/theme_font_family.dart';
 import 'package:flutter/painting.dart';
 
-/// The fonts every family of devices has: the [family] of the theme and
-/// [body1], the style `FiberApp` gives every text that names none.
+/// The fonts every family of devices has: the [family] of the theme.
 ///
-/// Each theme library names its fonts `FiberFonts`. Fiber asks for these
-/// two values only, as it reads them itself: every other style is the
-/// app's own getter, such as `title1` or `caption2`, which the app names,
+/// Each theme library names its fonts `FiberFonts`. Fiber asks for the
+/// family only, as it reads it itself: every style is the app's own
+/// getter, such as `body1`, `title1` or `caption2`, which the app names,
 /// changes, adds or removes as it likes. Each style is a getter that gives
 /// the [TextStyle] of a constant `ThemeFont`, with no color, and becomes a
 /// constructor of the `Text` of the app, `Text.title1`, at the next build:
@@ -43,14 +42,15 @@ import 'package:flutter/painting.dart';
 /// ```dart
 /// TextStyle get price => const ThemeFont.all(Font(size: 20, weight: FontWeight.w700)).style;
 /// ```
+///
+/// A text that names no style, such as a `Text` with no style or the text
+/// of a field, is written in the body text of the system the app runs on,
+/// as its guidelines give it, in this family.
 abstract base class FamilyFonts {
   /// The fonts of a family of devices.
   const FamilyFonts();
 
-  /// The font of every style that names no family of its own.
+  /// The font of every style that names no family of its own, and of every
+  /// text that names no style.
   ThemeFontFamily get family;
-
-  /// The text of most paragraphs, items and fields, which `FiberApp` gives
-  /// every text that names no style.
-  TextStyle get body1;
 }

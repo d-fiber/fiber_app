@@ -27,9 +27,11 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'package:fiber_app/src/app/platform/fiber_platform_family.dart';
 import 'package:fiber_app/src/app/theme/change/theme_change_animation.dart';
 import 'package:fiber_app/src/app/theme/colors/fiber_colors.dart';
 import 'package:fiber_app/src/app/theme/fiber_app_theme.dart';
+import 'package:fiber_app/src/app/theme/fonts/default_font.dart';
 import 'package:fiber_app/src/app/theme/fonts/family_fonts.dart';
 import 'package:fiber_app/src/app/theme/fonts/theme_font_family.dart';
 import 'package:fiber_app/src/app/theme/interaction/family_interaction.dart';
@@ -37,6 +39,7 @@ import 'package:fiber_app/src/app/theme/layout/fiber_layout.dart';
 import 'package:fiber_app/src/app/theme/scales/fiber_durations.dart';
 import 'package:fiber_app/src/app/theme/scales/fiber_radii.dart';
 import 'package:fiber_app/src/app/theme/scales/fiber_spacing.dart';
+import 'package:fiber_app/src/app/theme/shown_theme.dart';
 import 'package:fiber_app/src/app/theme/transitions/fiber_transitions.dart';
 import 'package:flutter/painting.dart';
 
@@ -56,7 +59,12 @@ import 'package:flutter/painting.dart';
 /// [F] is the fonts of the family and [I] its interaction, so that a
 /// mobile app only gives the fonts and the interaction of the mobile theme
 /// library.
+///
+/// Every text that names no style is written in the body text of the
+/// system the app runs on, as its guidelines give it, in the `family` of
+/// the fonts and the `text.primary` color: the app names no style for it.
 abstract base class FamilyTheme<F extends FamilyFonts, I extends FamilyInteraction> extends FiberAppTheme {
+  final FiberPlatformFamily _family;
   final FiberColors _colors;
   final F _fonts;
   final I _interaction;
@@ -76,8 +84,10 @@ abstract base class FamilyTheme<F extends FamilyFonts, I extends FamilyInteracti
 
   /// The theme of an app, from its `colors`, its `fonts`, its
   /// `interaction`, its `spacing`, its `radii`, its `durations`, its
-  /// `layout` and its `transitions`.
-  const FamilyTheme({
+  /// `layout` and its `transitions`, for an app of a family of devices,
+  /// whose guidelines give the body text.
+  const FamilyTheme(
+    this._family, {
     required this._colors,
     required this._fonts,
     required this._interaction,
@@ -92,7 +102,8 @@ abstract base class FamilyTheme<F extends FamilyFonts, I extends FamilyInteracti
   ThemeChangeAnimation get themeChangeAnimation => _transitions.themeChange;
 
   @override
-  TextStyle get textStyle => _fonts.body1.copyWith(color: _colors.text.primary);
+  TextStyle get textStyle =>
+      DefaultFont.of(_family, platform: ShownTheme.current.platform).copyWith(color: _colors.text.primary);
 
   @override
   ThemeFontFamily get fontFamily => _fonts.family;

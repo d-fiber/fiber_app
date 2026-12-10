@@ -38,11 +38,13 @@ import 'package:flutter/painting.dart';
 /// thickness of the scroll bars.
 ///
 /// Each theme library names it `FiberInteraction`, since a finger, a mouse
-/// and a page do not ask for the same. The app writes the colors, often the
-/// color of the brand faded with [brandAt], and the thickness of the scroll
-/// bars. Fiber works out [minTarget] and [hasPointer] from the system the
-/// app runs on: they follow the guidelines of each system, and the app
-/// never writes them.
+/// and a page do not ask for the same. Fiber asks for no value: the colors
+/// are transparent and the scroll bars follow the guidelines of the system
+/// the app runs on until the app writes its own, as plain getters with no
+/// `@override`, often the color of the brand faded with [brandAt]. Fiber
+/// works out [minTarget] and [hasPointer] from the system the app runs on:
+/// they follow the guidelines of each system, and the app never writes
+/// them.
 abstract base class FamilyInteraction {
   final FiberPlatformFamily _family;
 
@@ -53,7 +55,23 @@ abstract base class FamilyInteraction {
   /// The thickness of a scroll bar, in logical pixels: `FiberApp` draws the
   /// scroll bars of the lists of a computer at it, and gives it to the
   /// `Scrollbar` of Material.
-  double get scrollbarThickness;
+  ///
+  /// Unless the app writes its own, it is the thumb of the scroll bars of
+  /// the system the app runs on, a browser following the system under it:
+  ///
+  /// - Android and iOS: 4, the `scrollbarSize` of an Android view, 4 dp,
+  ///   near the 3 points of the scroll indicator of iOS.
+  /// - macOS: 7, the thumb of the overlay scroller of AppKit at rest, which
+  ///   grows to 11 under the mouse.
+  /// - Windows: 8, the `ScrollBarVerticalThumbMinWidth` of the scroll bar of
+  ///   WinUI, which grows to its `ScrollBarSize` of 12 under the mouse.
+  /// - Linux: 8, the slider of the scroll bars of libadwaita, the GTK theme
+  ///   of GNOME, under the mouse.
+  double get scrollbarThickness => switch (platform) {
+    FiberPlatform.android || FiberPlatform.ios => 4,
+    FiberPlatform.macos => 7,
+    FiberPlatform.windows || FiberPlatform.linux => 8,
+  };
 
   /// The smallest side of a control the user taps or clicks, in logical
   /// pixels, as the system the app runs on asks for it: 48 on Android, 44
@@ -67,18 +85,22 @@ abstract base class FamilyInteraction {
   bool get hasPointer => _family.hasPointer;
 
   /// The color laid over a control while it is pressed, which `FiberApp`
-  /// gives the widgets of Material as their highlight and their splash.
-  Color get pressed;
+  /// gives the widgets of Material as their highlight and their splash:
+  /// none unless the app writes its own.
+  Color get pressed => const Color(0x00000000);
 
   /// The color laid over a control while the mouse is over it, which
-  /// `FiberApp` gives the widgets of Material as their hover color.
-  Color get hovered;
+  /// `FiberApp` gives the widgets of Material as their hover color: none
+  /// unless the app writes its own.
+  Color get hovered => const Color(0x00000000);
 
   /// The color laid over a control that has the focus of the keyboard,
-  /// which `FiberApp` gives the widgets of Material as their focus color.
-  Color get focused;
+  /// which `FiberApp` gives the widgets of Material as their focus color:
+  /// none unless the app writes its own.
+  Color get focused => const Color(0x00000000);
 
-  /// The system `FiberApp` adapts to, which gives [minTarget].
+  /// The system `FiberApp` adapts to, which gives [minTarget] and
+  /// [scrollbarThickness].
   @protected
   FiberPlatform get platform => ShownTheme.current.platform;
 
@@ -86,7 +108,6 @@ abstract base class FamilyInteraction {
   /// [opacity] times its own opacity, in the mode on screen:
   ///
   /// ```dart
-  /// @override
   /// Color get pressed => brandAt(0.16);
   /// ```
   @protected
