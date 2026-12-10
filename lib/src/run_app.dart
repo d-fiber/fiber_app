@@ -45,7 +45,7 @@ import 'package:flutter/widgets.dart' show WidgetsFlutterBinding;
 /// Future<void> main() async {
 ///   await FiberServices.initialize();
 ///   NetworkImageCache.configure(ttl: const Duration(days: 7));
-///   await runApp(app());
+///   await runApp(FiberApp(router: router(), title: () => S.common.name, theme: const Theme(), strings: S.delegate));
 /// }
 /// ```
 ///

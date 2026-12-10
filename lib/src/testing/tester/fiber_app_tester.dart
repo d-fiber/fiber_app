@@ -54,7 +54,7 @@ extension FiberAppTesterExtension on WidgetTester {
   ///     dispose: () async => tester.runAsync(FiberServices.dispose),
   ///   ),
   /// );
-  /// await tester.pumpFiberApp(app());
+  /// await tester.pumpFiberApp(FiberApp(router: router(), title: () => S.common.name, strings: S.delegate));
   /// await tester.pumpAndSettle();
   /// ```
   Future<void> pumpFiberApp(FiberApp app) async {
