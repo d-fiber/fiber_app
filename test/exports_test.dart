@@ -457,4 +457,41 @@ void main() {
     expect(leg.meters, 2500);
     expect(types, hasLength(15));
   });
+
+  test('the names a change of mode is drawn with come from fiber_app.dart, '
+      'not from the theme libraries', () {
+    // Arrange
+    const names = [
+      'Align',
+      'Alignment',
+      'ClipOval',
+      'ClipPath',
+      'ClipRect',
+      'Curve',
+      'Curves',
+      'CustomClipper',
+      'Offset',
+      'Opacity',
+      'Path',
+      'Rect',
+      'Size',
+      'Transform',
+    ];
+    final surface = File('lib/src/flutter/flutter_surface.dart').readAsStringSync();
+    final themes = [
+      for (final path in ['lib/theme/mobile.dart', 'lib/theme/desktop.dart', 'lib/theme/web.dart'])
+        File(path).readAsLinesSync(),
+      File('lib/src/app/theme/theme_parts.dart').readAsLinesSync(),
+    ];
+
+    // Act
+    final shown = RegExp(r'\b(\w+),').allMatches(surface).map((match) => match[1]!).toSet();
+    final flutterExports = [
+      for (final lines in themes) ...lines.where((line) => line.startsWith("export 'package:flutter")),
+    ];
+
+    // Assert
+    expect(shown, containsAll(names));
+    expect(flutterExports, isEmpty);
+  });
 }

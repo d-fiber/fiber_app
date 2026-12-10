@@ -95,6 +95,8 @@ final class WitnessView extends StatelessWidget {
     this.onPressed = _nothing,
   });
 
+  static const Curve _curve = Curves.easeInOut;
+
   static void _nothing() {}
 
   @override
@@ -124,11 +126,9 @@ final class WitnessView extends StatelessWidget {
           ),
           const Padding(
             padding: EdgeInsetsDirectional.only(start: 8),
-            child: ClipRRect(
-              borderRadius: BorderRadius.all(Radius.circular(8)),
-              child: SizedBox(width: 8, height: 8),
-            ),
+            child: ClipRRect(borderRadius: BorderRadius.all(Radius.circular(8)), child: SizedBox(width: 8, height: 8)),
           ),
+          _WitnessWipe(progress: _curve.transform(0.5)),
           const FiberGap(8, axis: Axis.horizontal),
           const FiberText('Total', style: TextStyle(fontSize: 12)),
           const FiberSeparator(color: Color(0xFF999999)),
@@ -170,4 +170,46 @@ final class WitnessView extends StatelessWidget {
       floatingActionButton: FloatingActionButton(onPressed: onPressed, child: const Icon(Icons.add)),
     );
   }
+}
+
+/// What still shows of a screen at [progress] of a change of mode, drawn
+/// with the names a `ThemeChangeAnimation.custom` uses.
+final class _WitnessWipe extends StatelessWidget {
+  final double progress;
+
+  const _WitnessWipe({required this.progress});
+
+  @override
+  Widget build(BuildContext context) {
+    return Align(
+      alignment: Alignment.bottomCenter,
+      child: ClipRect(
+        child: Align(
+          alignment: Alignment.bottomCenter,
+          heightFactor: 1 - progress,
+          child: Opacity(
+            opacity: 1 - progress,
+            child: Transform.translate(
+              offset: Offset(0, -8 * progress),
+              child: const ClipPath(
+                clipper: _WitnessClipper(),
+                child: ClipOval(child: SizedBox(width: 8, height: 8)),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// A clip of the left half of its box.
+final class _WitnessClipper extends CustomClipper<Path> {
+  const _WitnessClipper();
+
+  @override
+  Path getClip(Size size) => Path()..addRect(Rect.fromLTWH(0, 0, size.width / 2, size.height));
+
+  @override
+  bool shouldReclip(_WitnessClipper oldClipper) => false;
 }

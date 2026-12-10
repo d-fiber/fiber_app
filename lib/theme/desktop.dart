@@ -58,9 +58,9 @@
 /// }
 /// ```
 ///
-/// It also shows the few names of Flutter that a
-/// `ThemeChangeAnimation.custom` draws the change of mode with, such as
-/// `ClipRect`, `Align`, `Transform` and `Curves`.
+/// The names of Flutter that a `ThemeChangeAnimation.custom` draws the
+/// change of mode with, such as `ClipRect`, `Align`, `Transform` and
+/// `Curves`, come from `fiber_app.dart`, with the rest of Flutter.
 library;
 
 export 'package:fiber_app/src/app/theme/desktop/fiber_fonts.dart';

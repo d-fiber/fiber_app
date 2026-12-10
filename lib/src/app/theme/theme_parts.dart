@@ -30,9 +30,9 @@
 /// The part of the theme every family of devices shares, which each theme
 /// library exports next to its own `FiberTheme`, `FiberFonts` and
 /// `FiberInteraction`: the colors, the fonts and their families, the
-/// scales, the layout, the transitions and the change of mode, and the few
-/// names of Flutter that a `ThemeChangeAnimation.custom` draws the change
-/// with.
+/// scales, the layout, the transitions and the change of mode. The names of
+/// Flutter that a `ThemeChangeAnimation.custom` draws the change with, such
+/// as `ClipRect`, `Align` and `Curves`, come from `fiber_app.dart`.
 library;
 
 export 'package:fiber_app/src/app/theme/change/theme_change_animation.dart';
@@ -50,19 +50,3 @@ export 'package:fiber_app/src/app/theme/scales/fiber_durations.dart';
 export 'package:fiber_app/src/app/theme/scales/fiber_radii.dart';
 export 'package:fiber_app/src/app/theme/scales/fiber_spacing.dart';
 export 'package:fiber_app/src/app/theme/transitions/fiber_transitions.dart';
-export 'package:flutter/widgets.dart'
-    show
-        Align,
-        Alignment,
-        ClipOval,
-        ClipPath,
-        ClipRect,
-        Curve,
-        Curves,
-        CustomClipper,
-        Offset,
-        Opacity,
-        Path,
-        Rect,
-        Size,
-        Transform;
