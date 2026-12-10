@@ -65,10 +65,6 @@ import 'package:fiber_app/src/app/theme/web/standard_fonts.dart';
 /// FiberApp(router: router(), title: () => S.app.title, theme: const Theme());
 /// ```
 ///
-/// `fiber_app.dart` shows the `Theme` and the `Colors` of Material too: a
-/// file that reads the theme of the app hides them,
-/// `import 'package:fiber_app/fiber_app.dart' hide Colors, Theme;`.
-///
 /// `FiberApp` adapts it alone: it follows the light or dark mode of the
 /// system and gives the fonts and the sizes of the browser the app runs
 /// in. A screen reads it in its `build`, and `FiberApp` builds every widget

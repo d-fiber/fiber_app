@@ -39,7 +39,7 @@
 /// `theme_of_project_family` reads.
 ///
 /// ```dart
-/// import 'package:fiber_app/fiber_app.dart' hide Colors, Theme;
+/// import 'package:fiber_app/fiber_app.dart';
 /// import 'package:fiber_app/theme/web.dart';
 ///
 /// final class Fonts extends FiberFonts {

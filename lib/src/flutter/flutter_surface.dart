@@ -51,7 +51,6 @@ export 'package:fiber_app/src/run_app.dart' show runApp;
 export 'package:flutter/foundation.dart' show listEquals;
 export 'package:flutter/material.dart'
     show
-        // The app and its widgets.
         BuildContext,
         MaterialApp,
         State,
@@ -60,7 +59,6 @@ export 'package:flutter/material.dart'
         ValueKey,
         VoidCallback,
         Widget,
-        // The layout.
         Center,
         Column,
         EdgeInsets,
@@ -69,37 +67,26 @@ export 'package:flutter/material.dart'
         MainAxisSize,
         Padding,
         SizedBox,
-        // The texts, the images and the icons.
         BoxFit,
         Icon,
         Icons,
         Image,
         Text,
         TextStyle,
-        // The theme.
-        Colors,
-        Theme,
         ThemeData,
-        // The screens of Material.
         AppBar,
         Scaffold,
-        // The lists.
         CheckboxListTile,
         ListTile,
         ListTileControlAffinity,
         SwitchListTile,
-        // The buttons.
         FilledButton,
         FloatingActionButton,
         IconButton,
-        // The fields.
         InputDecoration,
         TextField,
         TextInputType,
-        // The controllers, created in the state of a provider, which
-        // disposes of them.
         FocusNode,
         ScrollController,
         TextEditingController;
-export 'package:flutter_localizations/flutter_localizations.dart'
-    show GlobalMaterialLocalizations;
+export 'package:flutter_localizations/flutter_localizations.dart' show GlobalMaterialLocalizations;

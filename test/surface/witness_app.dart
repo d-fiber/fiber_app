@@ -55,7 +55,7 @@ final class _WitnessAppState extends State<WitnessApp> {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      theme: ThemeData(colorSchemeSeed: Colors.indigo),
+      theme: ThemeData(),
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
       home: WitnessView(title: _title, focus: _focus, scroll: _scroll),
     );
@@ -112,10 +112,7 @@ final class WitnessView extends StatelessWidget {
           ),
           Padding(
             padding: const EdgeInsets.all(8),
-            child: Text(
-              listEquals(<int>[1], <int>[1]) ? 'Same' : 'Different',
-              style: Theme.of(context).textTheme.headlineMedium,
-            ),
+            child: Text(listEquals(<int>[1], <int>[1]) ? 'Same' : 'Different', style: const TextStyle(fontSize: 28)),
           ),
           const Text('Total', style: TextStyle(fontSize: 12)),
           const TextField(
