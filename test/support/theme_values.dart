@@ -169,31 +169,31 @@ base class TestSpacing extends FiberSpacing {
   const TestSpacing();
 
   @override
-  double get size0 => 0;
+  double get none => 0;
 
   @override
-  double get size4 => 4;
+  double get tiny => 4;
 
   @override
-  double get size8 => 8;
+  double get extraSmall => 8;
 
   @override
-  double get size12 => 12;
+  double get small => 12;
 
   @override
-  double get size16 => 16;
+  double get medium => 16;
 
   @override
-  double get size24 => 24;
+  double get large => 24;
 
   @override
-  double get size32 => 32;
+  double get extraLarge => 32;
 
   @override
-  double get size40 => 40;
+  double get huge => 40;
 
   @override
-  double get size64 => 64;
+  double get massive => 64;
 
   @override
   double get padding => 10;

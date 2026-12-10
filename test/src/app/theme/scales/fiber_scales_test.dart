@@ -36,7 +36,7 @@ final class _Durations extends StandardDurations {
   const _Durations();
 
   @override
-  Duration get d250 => const Duration(milliseconds: 220);
+  Duration get fast => const Duration(milliseconds: 220);
 
   Duration get splash => const Duration(milliseconds: 1200);
 }
@@ -75,14 +75,14 @@ void main() {
     expect(
       [
         for (final duration in <Duration>[
-          durations.d50,
-          durations.d100,
-          durations.d200,
-          durations.d250,
-          durations.d300,
-          durations.d500,
-          durations.d1000,
-          durations.d1500,
+          durations.instant,
+          durations.fastest,
+          durations.faster,
+          durations.fast,
+          durations.normal,
+          durations.slow,
+          durations.slower,
+          durations.slowest,
         ])
           duration.inMilliseconds,
       ],
@@ -107,7 +107,7 @@ void main() {
 
     // Assert
     expect(durations.splash, const Duration(milliseconds: 1200));
-    expect(durations.d250, const Duration(milliseconds: 220));
+    expect(durations.fast, const Duration(milliseconds: 220));
     expect(spacing.gutter, 12);
     expect(spacing.pagePadding, 20);
     expect(radii.avatar, 20);

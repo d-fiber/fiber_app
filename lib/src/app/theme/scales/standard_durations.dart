@@ -38,29 +38,29 @@ base class StandardDurations extends FiberDurations {
   const StandardDurations();
 
   @override
-  Duration get d50 => const Duration(milliseconds: 50);
+  Duration get instant => const Duration(milliseconds: 50);
 
   @override
-  Duration get d100 => const Duration(milliseconds: 100);
+  Duration get fastest => const Duration(milliseconds: 100);
 
   @override
-  Duration get d200 => const Duration(milliseconds: 200);
+  Duration get faster => const Duration(milliseconds: 200);
 
   @override
-  Duration get d250 => const Duration(milliseconds: 250);
+  Duration get fast => const Duration(milliseconds: 250);
 
   @override
-  Duration get d300 => const Duration(milliseconds: 300);
+  Duration get normal => const Duration(milliseconds: 300);
 
   @override
-  Duration get d500 => const Duration(milliseconds: 500);
+  Duration get slow => const Duration(milliseconds: 500);
 
   @override
-  Duration get d1000 => const Duration(milliseconds: 1000);
+  Duration get slower => const Duration(milliseconds: 1000);
 
   @override
-  Duration get d1500 => const Duration(milliseconds: 1500);
+  Duration get slowest => const Duration(milliseconds: 1500);
 
   @override
-  Duration get themeChange => d300;
+  Duration get themeChange => normal;
 }

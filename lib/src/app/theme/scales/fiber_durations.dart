@@ -27,9 +27,13 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-/// The durations of the animations of a theme, each named after its length
-/// in milliseconds, from [d50] to [d1500], and [themeChange], the time the
-/// app takes to move from the light mode to the dark mode.
+/// The durations of the animations of a theme, from [instant] to [slowest],
+/// and [themeChange], the time the app takes to move from the light mode to
+/// the dark mode.
+///
+/// The steps are named after their place in the scale, not after their
+/// length: an app that wants a [fast] of 220 milliseconds changes the value
+/// and keeps the name, and every call site still reads right.
 ///
 /// Every duration is an abstract getter: the app writes all of them in
 /// `lib/src/common/theme/durations.dart`, which `fiber create` fills with
@@ -41,9 +45,9 @@
 ///   const Durations();
 ///
 ///   @override
-///   Duration get d50 => const Duration(milliseconds: 50);
+///   Duration get instant => const Duration(milliseconds: 50);
 ///
-///   // d100, d200, d250, d300, d500, d1000, d1500, themeChange.
+///   // fastest, faster, fast, normal, slow, slower, slowest, themeChange.
 ///
 ///   Duration get splash => const Duration(milliseconds: 1200);
 /// }
@@ -52,36 +56,36 @@
 /// A screen animates with them, so that the app keeps one pace:
 ///
 /// ```dart
-/// AnimatedOpacity(opacity: opacity, duration: Theme.durations.d250, child: child);
+/// AnimatedOpacity(opacity: opacity, duration: Theme.durations.fast, child: child);
 /// ```
 abstract base class FiberDurations {
   /// The durations of a theme.
   const FiberDurations();
 
   /// A change too small to animate but too abrupt to snap.
-  Duration get d50;
+  Duration get instant;
 
   /// A small and frequent change, such as a pressed state.
-  Duration get d100;
+  Duration get fastest;
 
   /// A change confined to one element.
-  Duration get d200;
+  Duration get faster;
 
   /// Most changes.
-  Duration get d250;
+  Duration get fast;
 
-  /// A change that moves across more of the screen than [d250].
-  Duration get d300;
+  /// A change that moves across more of the screen than [fast].
+  Duration get normal;
 
   /// A change that brings content in or out of view, such as a sheet or a
   /// dialog.
-  Duration get d500;
+  Duration get slow;
 
   /// A looping animation, such as the shimmer of a placeholder.
-  Duration get d1000;
+  Duration get slower;
 
   /// An animation meant to be noticed rather than to feel instant.
-  Duration get d1500;
+  Duration get slowest;
 
   /// The time the screen in the old mode takes to leave when the system
   /// switches between the light and the dark mode. [Duration.zero]
