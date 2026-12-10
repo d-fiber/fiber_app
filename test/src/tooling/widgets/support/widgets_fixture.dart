@@ -182,6 +182,8 @@ final class Theme extends FiberTheme {
   static const Spacing spacing = Spacing();
   static const Radii radii = Radii();
   static const Durations durations = Durations();
+  static const Layout layout = Layout();
+  static const Transitions transitions = Transitions();
 
   const Theme()
     : super(
@@ -191,10 +193,9 @@ final class Theme extends FiberTheme {
         spacing: spacing,
         radii: radii,
         durations: durations,
+        layout: layout,
+        transitions: transitions,
       );
-
-  @override
-  ThemeChangeAnimation get themeChangeAnimation => const ThemeChangeAnimation.fade();
 }
 
 final class Colors extends FiberColors {
@@ -269,9 +270,21 @@ final class Radii extends FiberRadii {
 
 final class Durations extends FiberDurations {
   const Durations();
+}
+
+final class Layout extends FiberLayout {
+  const Layout();
+
+  EdgeInsets get page => const EdgeInsets.all(16);
+
+  EdgeInsets get content => const EdgeInsets.all(10);
+}
+
+final class Transitions extends FiberTransitions {
+  const Transitions();
 
   @override
-  Duration get themeChange => const Duration(milliseconds: 300);
+  ThemeChangeAnimation get themeChange => const ThemeChangeAnimation.fade(duration: Duration(milliseconds: 300));
 }
 ''';
 

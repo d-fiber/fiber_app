@@ -33,23 +33,25 @@ import 'package:fiber_app/src/app/theme/fiber_app_theme.dart';
 import 'package:fiber_app/src/app/theme/fonts/family_fonts.dart';
 import 'package:fiber_app/src/app/theme/fonts/theme_font_family.dart';
 import 'package:fiber_app/src/app/theme/interaction/family_interaction.dart';
+import 'package:fiber_app/src/app/theme/layout/fiber_layout.dart';
 import 'package:fiber_app/src/app/theme/scales/fiber_durations.dart';
 import 'package:fiber_app/src/app/theme/scales/fiber_radii.dart';
 import 'package:fiber_app/src/app/theme/scales/fiber_spacing.dart';
+import 'package:fiber_app/src/app/theme/transitions/fiber_transitions.dart';
 import 'package:flutter/painting.dart';
 
-/// The look of an app made for one family of devices, from its six parts:
-/// its colors, its fonts, its interaction, its spaces, its radii and its
-/// durations.
+/// The look of an app made for one family of devices, from its eight
+/// parts: its colors, its fonts, its interaction, its spaces, its radii,
+/// its durations, its layout and its transitions.
 ///
 /// Each theme library names it `FiberTheme`. The app declares every part
 /// of its theme as a constant of its `Theme`, which the screens read, and
 /// gives every one of them to this constructor the same way, so that the
 /// theme `FiberApp` holds is the whole theme of the app. `FiberApp` reads
 /// the parts it draws with: the background and the body text, the colors
-/// and the scroll bars of the interaction, and the pace of the change of
-/// mode. It draws nothing with the spaces and the radii, which only the
-/// screens read.
+/// and the scroll bars of the interaction, and the change of mode of the
+/// transitions. It draws nothing with the spaces, the radii, the durations
+/// and the layout, which only the screens read.
 ///
 /// [F] is the fonts of the family and [I] its interaction, so that a
 /// mobile app only gives the fonts and the interaction of the mobile theme
@@ -64,10 +66,17 @@ abstract base class FamilyTheme<F extends FamilyFonts, I extends FamilyInteracti
   // Held so that the theme holds every part, given the same way as the others; FiberApp draws nothing with it.
   // ignore: unused_field
   final FiberRadii _radii;
+  // Held so that the theme holds every part, given the same way as the others; FiberApp draws nothing with it.
+  // ignore: unused_field
   final FiberDurations _durations;
+  // Held so that the theme holds every part, given the same way as the others; FiberApp draws nothing with it.
+  // ignore: unused_field
+  final FiberLayout _layout;
+  final FiberTransitions _transitions;
 
   /// The theme of an app, from its `colors`, its `fonts`, its
-  /// `interaction`, its `spacing`, its `radii` and its `durations`.
+  /// `interaction`, its `spacing`, its `radii`, its `durations`, its
+  /// `layout` and its `transitions`.
   const FamilyTheme({
     required this._colors,
     required this._fonts,
@@ -75,21 +84,12 @@ abstract base class FamilyTheme<F extends FamilyFonts, I extends FamilyInteracti
     required this._spacing,
     required this._radii,
     required this._durations,
+    required this._layout,
+    required this._transitions,
   });
 
   @override
-  Duration get themeChange => _durations.themeChange;
-
-  /// How the app moves from the light mode to the dark mode, or back, when
-  /// the system switches, such as a circle that grows from the last touch.
-  /// The app writes it in its `Theme`, next to its parts:
-  ///
-  /// ```dart
-  /// @override
-  /// ThemeChangeAnimation get themeChangeAnimation => const ThemeChangeAnimation.circle();
-  /// ```
-  @override
-  ThemeChangeAnimation get themeChangeAnimation;
+  ThemeChangeAnimation get themeChangeAnimation => _transitions.themeChange;
 
   @override
   TextStyle get textStyle => _fonts.body1.copyWith(color: _colors.text.primary);

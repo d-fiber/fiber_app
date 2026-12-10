@@ -40,17 +40,19 @@ typedef ThemeChangeBuilder = Widget Function(ThemeChangeFrame frame);
 ///
 /// `FiberApp` takes a picture of the screen in the old mode, shows the new
 /// mode beneath it at once, then takes the picture away as this says, in
-/// the `themeChange` of the durations of the theme. Nothing moves when the
-/// system asks for less motion or when `themeChange` is zero, whatever the
-/// animation. The app picks it in its `Theme`: a growing circle, a fade,
-/// or a change it draws itself.
+/// its [duration]. Nothing moves when the system asks for less motion or
+/// when [duration] is zero, whatever the animation. The app picks it as the
+/// `themeChange` of its `Transitions`, in
+/// `lib/src/common/theme/transitions.dart`: a growing circle, a fade, or a
+/// change it draws itself, each with its duration, written out so that the
+/// pace of the change is read where the change is picked.
 ///
 /// ```dart
-/// final class Theme extends FiberTheme {
-///   // The six parts, given to `super`.
+/// final class Transitions extends FiberTransitions {
+///   const Transitions();
 ///
 ///   @override
-///   ThemeChangeAnimation get themeChangeAnimation => const ThemeChangeAnimation.fade();
+///   ThemeChangeAnimation get themeChange => const ThemeChangeAnimation.fade(duration: Duration(milliseconds: 400));
 /// }
 /// ```
 final class ThemeChangeAnimation {
@@ -60,18 +62,23 @@ final class ThemeChangeAnimation {
   /// How the progress given to [builder] speeds up and slows down.
   final Curve curve;
 
-  /// A circle of the new mode grows from the last place the user touched,
-  /// or from the middle of the screen, until it covers the whole screen.
-  const ThemeChangeAnimation.circle() : this.custom(builder: _circle);
+  /// The time the screen in the old mode takes to leave. [Duration.zero]
+  /// switches at once.
+  final Duration duration;
 
-  /// The old mode fades out over the new one.
-  const ThemeChangeAnimation.fade() : this.custom(builder: _fade);
+  /// A circle of the new mode grows from the last place the user touched,
+  /// or from the middle of the screen, until it covers the whole screen,
+  /// in [duration].
+  const ThemeChangeAnimation.circle({required Duration duration}) : this.custom(builder: _circle, duration: duration);
+
+  /// The old mode fades out over the new one, in [duration].
+  const ThemeChangeAnimation.fade({required Duration duration}) : this.custom(builder: _fade, duration: duration);
 
   /// A change the app draws itself.
   ///
-  /// On each frame, [builder] gets the progress of the change, from 0 to 1
-  /// along [curve], the place it starts from, the size of the screen and
-  /// the old screen, and returns what still shows of the old screen over
+  /// On each frame of [duration], [builder] gets the progress of the
+  /// change, from 0 to 1 along [curve], the place it starts from, the size
+  /// of the screen and the old screen, and returns what still shows of the old screen over
   /// the new one: all of it at 0, nothing at 1, when it leaves. The widget
   /// fills the screen and lets the touches through to the new one. A
   /// static function keeps the animation constant, such as a wipe that
@@ -79,7 +86,8 @@ final class ThemeChangeAnimation {
   ///
   /// ```dart
   /// @override
-  /// ThemeChangeAnimation get themeChangeAnimation => const ThemeChangeAnimation.custom(builder: _wipe);
+  /// ThemeChangeAnimation get themeChange =>
+  ///     const ThemeChangeAnimation.custom(builder: _wipe, duration: Duration(milliseconds: 400));
   ///
   /// static Widget _wipe(ThemeChangeFrame frame) {
   ///   return Align(
@@ -90,7 +98,7 @@ final class ThemeChangeAnimation {
   ///   );
   /// }
   /// ```
-  const ThemeChangeAnimation.custom({required this.builder, this.curve = Curves.easeInOut});
+  const ThemeChangeAnimation.custom({required this.builder, required this.duration, this.curve = Curves.easeInOut});
 
   static Widget _circle(ThemeChangeFrame frame) => ClipPath(
     clipper: OutsideCircleClipper(center: frame.origin, progress: frame.progress),

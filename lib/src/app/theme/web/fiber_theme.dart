@@ -27,21 +27,22 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/app/theme/change/theme_change_animation.dart';
 import 'package:fiber_app/src/app/theme/colors/standard_colors.dart';
 import 'package:fiber_app/src/app/theme/family_theme.dart';
+import 'package:fiber_app/src/app/theme/layout/standard_layout.dart';
 import 'package:fiber_app/src/app/theme/scales/standard_durations.dart';
 import 'package:fiber_app/src/app/theme/scales/standard_radii.dart';
 import 'package:fiber_app/src/app/theme/scales/standard_spacing.dart';
+import 'package:fiber_app/src/app/theme/transitions/standard_transitions.dart';
 import 'package:fiber_app/src/app/theme/web/fiber_fonts.dart';
 import 'package:fiber_app/src/app/theme/web/fiber_interaction.dart';
 import 'package:fiber_app/src/app/theme/web/standard_fonts.dart';
 import 'package:fiber_app/src/app/theme/web/standard_interaction.dart';
 
-/// The look of the app, for Chromium, Firefox and Safari: its colors in
-/// the light and the dark mode, its fonts, how its controls answer a
-/// mouse, a keyboard or a finger, its spaces, the radii of its corners and
-/// the pace of its animations.
+/// The look of the app, for Chromium, Firefox and Safari: its colors in the
+/// light and the dark mode, its fonts, how its controls answer a mouse, a
+/// keyboard or a finger, its spaces, the radii of its corners and the pace of
+/// its animations, the layout of its screens and its transitions.
 ///
 /// `fiber create` writes it in `lib/src/common/theme/`, one file for each
 /// part, each the app's own class with every base value written out, so
@@ -52,8 +53,9 @@ import 'package:fiber_app/src/app/theme/web/standard_interaction.dart';
 /// way, so that `FiberApp` holds the whole theme of the app: `FiberApp`
 /// paints the background and the body text with the colors and the fonts,
 /// draws the scroll bars and gives the widgets of Material the colors of
-/// the interaction, and plays the change of mode in the durations. The
-/// spaces and the radii are only read by the screens.
+/// the interaction, and plays the change of mode of the transitions. The
+/// spaces, the radii, the durations and the layout are only read by the
+/// screens.
 ///
 /// ```dart
 /// final class Theme extends FiberTheme {
@@ -63,6 +65,8 @@ import 'package:fiber_app/src/app/theme/web/standard_interaction.dart';
 ///   static const Spacing spacing = Spacing();
 ///   static const Radii radii = Radii();
 ///   static const Durations durations = Durations();
+///   static const Layout layout = Layout();
+///   static const Transitions transitions = Transitions();
 ///
 ///   const Theme()
 ///     : super(
@@ -72,10 +76,9 @@ import 'package:fiber_app/src/app/theme/web/standard_interaction.dart';
 ///         spacing: spacing,
 ///         radii: radii,
 ///         durations: durations,
+///         layout: layout,
+///         transitions: transitions,
 ///       );
-///
-///   @override
-///   ThemeChangeAnimation get themeChangeAnimation => const ThemeChangeAnimation.circle();
 /// }
 ///
 /// FiberApp(router: router(), title: () => S.app.title, theme: const Theme());
@@ -95,8 +98,9 @@ abstract base class FiberTheme extends FamilyTheme<FiberFonts, FiberInteraction>
   /// the system.
   static const FiberTheme standard = _StandardTheme();
 
-  /// The theme of the app, from its six parts: its [colors], its [fonts],
-  /// its [interaction], its [spacing], its [radii] and its [durations].
+  /// The theme of the app, from its eight parts: its [colors], its
+  /// [fonts], its [interaction], its [spacing], its [radii], its
+  /// [durations], its [layout] and its [transitions].
   const FiberTheme({
     required super.colors,
     required super.fonts,
@@ -104,6 +108,8 @@ abstract base class FiberTheme extends FamilyTheme<FiberFonts, FiberInteraction>
     required super.spacing,
     required super.radii,
     required super.durations,
+    required super.layout,
+    required super.transitions,
   });
 }
 
@@ -116,8 +122,7 @@ final class _StandardTheme extends FiberTheme {
         spacing: const StandardSpacing(),
         radii: const StandardRadii(),
         durations: const StandardDurations(),
+        layout: const StandardLayout(),
+        transitions: const StandardTransitions(),
       );
-
-  @override
-  ThemeChangeAnimation get themeChangeAnimation => const ThemeChangeAnimation.circle();
 }

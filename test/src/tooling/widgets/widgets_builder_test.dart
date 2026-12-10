@@ -168,6 +168,23 @@ LinkText.title1('Help', onTap: () {}, isEnabled: false, color: Color(0xFF000000)
     }
   });
 
+  test('the paddings of the layout give no Gap and no Separator', () async {
+    // Act
+    final outcome = await fixture.build(
+      scenario: 'layout',
+      theme: mobileTheme(fonts: _fonts, spacing: _spacing),
+    );
+
+    // Assert
+    expect(outcome.compileErrors, isEmpty);
+    expect(outcome.theme?.spaces.map((space) => space.name), isNot(contains('page')));
+    for (final path in <String>['layout/gap.g.dart', 'layout/separator.g.dart']) {
+      expect(outcome.code(path), isNot(contains('Theme.layout')), reason: path);
+      expect(outcome.code(path), isNot(contains('.page(')), reason: path);
+      expect(outcome.code(path), isNot(contains('.content(')), reason: path);
+    }
+  });
+
   test('a style removed from the fonts loses its constructor', () async {
     // Act
     final outcome = await fixture.build(

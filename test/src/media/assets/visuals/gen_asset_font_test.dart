@@ -29,10 +29,12 @@
 
 import 'package:fiber_app/fiber_app.dart';
 import 'package:fiber_app/src/app/theme/colors/standard_colors.dart';
+import 'package:fiber_app/src/app/theme/layout/standard_layout.dart';
 import 'package:fiber_app/src/app/theme/scales/standard_durations.dart';
 import 'package:fiber_app/src/app/theme/scales/standard_radii.dart';
 import 'package:fiber_app/src/app/theme/scales/standard_spacing.dart';
 import 'package:fiber_app/src/app/theme/shown_theme.dart';
+import 'package:fiber_app/src/app/theme/transitions/standard_transitions.dart';
 import 'package:fiber_app/src/app/theme/web/standard_fonts.dart';
 import 'package:fiber_app/src/app/theme/web/standard_interaction.dart';
 import 'package:fiber_app/theme/web.dart';
@@ -56,10 +58,9 @@ final class _Theme extends FiberTheme {
         spacing: const StandardSpacing(),
         radii: const StandardRadii(),
         durations: const StandardDurations(),
+        layout: const StandardLayout(),
+        transitions: const StandardTransitions(),
       );
-
-  @override
-  ThemeChangeAnimation get themeChangeAnimation => const ThemeChangeAnimation.fade();
 }
 
 void main() {

@@ -61,9 +61,9 @@ import 'package:flutter/widgets.dart';
 /// change, and checks it again when the app comes back to the screen, in
 /// case the change was missed while it was hidden. The change plays over a
 /// picture of the screen in the old mode: the new mode is built once, below
-/// the picture, which then leaves as the `themeChangeAnimation` of the
-/// theme says, in its `themeChange`. It switches at once when that takes no
-/// time or when the system asks for less motion.
+/// the picture, which then leaves as the `themeChange` of the transitions
+/// of the theme says, in its duration. It switches at once when that takes
+/// no time or when the system asks for less motion.
 ///
 /// `FiberApp` puts it below the localizations, where it can read the
 /// language and the wish for less motion. It paints the background of the
@@ -96,7 +96,9 @@ final class _FiberThemeHostState extends State<FiberThemeHost>
 
   /// The screen in the old mode, over the new one while the change plays.
   ui.Image? _picture;
-  ThemeChangeAnimation _animation = const ThemeChangeAnimation.circle();
+
+  /// How [_picture] leaves, set with it.
+  ThemeChangeAnimation? _animation;
 
   /// Where the change grows from, in the coordinates of the screen.
   Offset _origin = Offset.zero;
@@ -150,15 +152,16 @@ final class _FiberThemeHostState extends State<FiberThemeHost>
   Widget build(BuildContext context) {
     final theme = widget.theme;
     final picture = _picture;
+    final animation = _animation;
     return Theme(
       data: _material ??= materialThemeOf(theme, isDark: ShownTheme.current.isDark),
       child: Stack(
         fit: StackFit.passthrough,
         children: <Widget>[
           RepaintBoundary(key: _screenKey, child: _page(theme)),
-          if (picture != null)
+          if (picture != null && animation != null)
             Positioned.fill(
-              child: ThemeChangeOverlay(picture: picture, animation: _animation, leaving: _leaving, origin: _origin),
+              child: ThemeChangeOverlay(picture: picture, animation: animation, leaving: _leaving, origin: _origin),
             ),
         ],
       ),
@@ -184,7 +187,7 @@ final class _FiberThemeHostState extends State<FiberThemeHost>
     if (!mounted) return;
     final isDark = _isSystemDark();
     if (isDark == (_pendingDark ?? ShownTheme.current.isDark)) return;
-    if (widget.theme.themeChange == Duration.zero || MediaQuery.disableAnimationsOf(context)) {
+    if (widget.theme.themeChangeAnimation.duration == Duration.zero || MediaQuery.disableAnimationsOf(context)) {
       _pendingDark = null;
       _show(isDark: isDark);
       return;
@@ -207,10 +210,11 @@ final class _FiberThemeHostState extends State<FiberThemeHost>
     if (screen is! RenderRepaintBoundary || !screen.hasSize) return _show(isDark: isDark);
     _picture?.dispose();
     _picture = screen.toImageSync(pixelRatio: View.of(context).devicePixelRatio);
-    _animation = widget.theme.themeChangeAnimation;
+    final animation = widget.theme.themeChangeAnimation;
+    _animation = animation;
     _origin = screen.globalToLocal(_lastTouch.position ?? screen.localToGlobal(screen.size.center(Offset.zero)));
     _show(isDark: isDark);
-    _leaving.duration = widget.theme.themeChange;
+    _leaving.duration = animation.duration;
     unawaited(_leaving.forward(from: 0));
   }
 

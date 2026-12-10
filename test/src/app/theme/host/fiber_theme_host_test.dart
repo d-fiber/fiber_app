@@ -99,13 +99,6 @@ final class _Fonts extends StandardFonts {
   ThemeFontFamily get family => const GenAssetFont('Inter');
 }
 
-final class _InstantDurations extends StandardDurations {
-  const _InstantDurations();
-
-  @override
-  Duration get themeChange => Duration.zero;
-}
-
 final class _Interaction extends FiberInteraction {
   const _Interaction();
 
@@ -135,10 +128,9 @@ final class _Theme extends FiberTheme {
         spacing: const TestSpacing(),
         radii: const TestRadii(),
         durations: const StandardDurations(),
+        layout: const TestLayout(),
+        transitions: const TestTransitions(),
       );
-
-  @override
-  ThemeChangeAnimation get themeChangeAnimation => const ThemeChangeAnimation.circle();
 }
 
 final class _FadingTheme extends FiberTheme {
@@ -150,10 +142,11 @@ final class _FadingTheme extends FiberTheme {
         spacing: const TestSpacing(),
         radii: const TestRadii(),
         durations: const StandardDurations(),
+        layout: const TestLayout(),
+        transitions: const TestTransitions(
+          themeChange: ThemeChangeAnimation.fade(duration: Duration(milliseconds: 300)),
+        ),
       );
-
-  @override
-  ThemeChangeAnimation get themeChangeAnimation => const ThemeChangeAnimation.fade();
 }
 
 final class _CustomTheme extends FiberTheme {
@@ -165,11 +158,15 @@ final class _CustomTheme extends FiberTheme {
         spacing: const TestSpacing(),
         radii: const TestRadii(),
         durations: const StandardDurations(),
+        layout: const TestLayout(),
+        transitions: const TestTransitions(
+          themeChange: ThemeChangeAnimation.custom(
+            builder: _recordFrame,
+            curve: Curves.linear,
+            duration: Duration(milliseconds: 300),
+          ),
+        ),
       );
-
-  @override
-  ThemeChangeAnimation get themeChangeAnimation =>
-      const ThemeChangeAnimation.custom(builder: _recordFrame, curve: Curves.linear);
 }
 
 /// The frames the custom animation of [_CustomTheme] drew.
@@ -180,6 +177,20 @@ Widget _recordFrame(ThemeChangeFrame frame) {
   return Opacity(opacity: 1 - frame.progress, child: frame.previousScreen);
 }
 
+final class _SlowTheme extends FiberTheme {
+  const _SlowTheme()
+    : super(
+        colors: _Theme.colors,
+        fonts: _Theme.fonts,
+        interaction: _Theme.interaction,
+        spacing: const TestSpacing(),
+        radii: const TestRadii(),
+        durations: const StandardDurations(),
+        layout: const TestLayout(),
+        transitions: const TestTransitions(themeChange: ThemeChangeAnimation.fade(duration: Duration(seconds: 1))),
+      );
+}
+
 final class _InstantTheme extends FiberTheme {
   const _InstantTheme()
     : super(
@@ -188,11 +199,10 @@ final class _InstantTheme extends FiberTheme {
         interaction: _Theme.interaction,
         spacing: const TestSpacing(),
         radii: const TestRadii(),
-        durations: const _InstantDurations(),
+        durations: const StandardDurations(),
+        layout: const TestLayout(),
+        transitions: const TestTransitions(themeChange: ThemeChangeAnimation.circle(duration: Duration.zero)),
       );
-
-  @override
-  ThemeChangeAnimation get themeChangeAnimation => const ThemeChangeAnimation.circle();
 }
 
 /// The accent the page last read, on each of its builds.
@@ -332,6 +342,23 @@ void main() {
     expect(hasOldScreen, isTrue);
     expect(opacity, inExclusiveRange(0, 1));
     expect(_shownAccent(tester), _accent.dark);
+    expect(_oldScreen, findsNothing);
+  });
+
+  testWidgets('plays the change in the duration of the animation of the theme', (tester) async {
+    // Arrange
+    await _pump(tester, theme: const _SlowTheme());
+
+    // Act
+    _darkSystem(tester);
+    await tester.pump();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 600));
+    final isLeavingLate = _oldScreen.evaluate().isNotEmpty;
+    await tester.pump(const Duration(milliseconds: 500));
+
+    // Assert
+    expect(isLeavingLate, isTrue);
     expect(_oldScreen, findsNothing);
   });
 

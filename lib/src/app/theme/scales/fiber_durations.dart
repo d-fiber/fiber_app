@@ -27,24 +27,20 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-/// The durations of the animations of a theme, and [themeChange], the time
-/// the app takes to move from the light mode to the dark mode.
+/// The durations of the animations of a theme.
 ///
-/// Fiber asks for [themeChange] only, which it plays itself. Every other
-/// duration is the app's own getter in
-/// `lib/src/common/theme/durations.dart`, which `fiber create` fills with
-/// a scale from `instant` to `slowest`, named after the place of each step,
-/// not after its length. The app changes, renames, adds or removes a
-/// duration there:
+/// Fiber reads no duration itself, so it asks for none: the change of mode
+/// carries its own, in the transitions of the theme. Every duration is the
+/// app's own getter in `lib/src/common/theme/durations.dart`, which
+/// `fiber create` fills with a scale from `instant` to `slowest`, named
+/// after the place of each step, not after its length. The app changes,
+/// renames, adds or removes a duration there:
 ///
 /// ```dart
 /// final class Durations extends FiberDurations {
 ///   const Durations();
 ///
 ///   Duration get fast => const Duration(milliseconds: 250);
-///
-///   @override
-///   Duration get themeChange => const Duration(milliseconds: 300);
 /// }
 ///
 /// AnimatedOpacity(opacity: opacity, duration: Theme.durations.fast, child: child);
@@ -52,9 +48,4 @@
 abstract base class FiberDurations {
   /// The durations of a theme.
   const FiberDurations();
-
-  /// The time the screen in the old mode takes to leave when the system
-  /// switches between the light and the dark mode. [Duration.zero]
-  /// switches at once.
-  Duration get themeChange;
 }

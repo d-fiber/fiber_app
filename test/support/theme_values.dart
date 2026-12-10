@@ -27,13 +27,16 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'package:fiber_app/src/app/theme/change/theme_change_animation.dart';
 import 'package:fiber_app/src/app/theme/colors/fiber_action_colors.dart';
 import 'package:fiber_app/src/app/theme/colors/fiber_background_colors.dart';
 import 'package:fiber_app/src/app/theme/colors/fiber_colors.dart';
 import 'package:fiber_app/src/app/theme/colors/fiber_text_colors.dart';
 import 'package:fiber_app/src/app/theme/colors/theme_color.dart';
+import 'package:fiber_app/src/app/theme/layout/fiber_layout.dart';
 import 'package:fiber_app/src/app/theme/scales/fiber_radii.dart';
 import 'package:fiber_app/src/app/theme/scales/fiber_spacing.dart';
+import 'package:fiber_app/src/app/theme/transitions/fiber_transitions.dart';
 import 'package:flutter/painting.dart';
 
 /// The colors Fiber asks a theme for, written out as `fiber create` writes
@@ -86,4 +89,21 @@ base class TestRadii extends FiberRadii {
   const TestRadii();
 
   double get medium => 8;
+}
+
+/// The layout of a theme, which Fiber reads none of: a padding of the
+/// app's own.
+base class TestLayout extends FiberLayout {
+  const TestLayout();
+
+  EdgeInsets get page => const EdgeInsets.all(16);
+}
+
+/// The transitions of a theme: the change of mode Fiber plays, a circle of
+/// 300 milliseconds unless given.
+base class TestTransitions extends FiberTransitions {
+  @override
+  final ThemeChangeAnimation themeChange;
+
+  const TestTransitions({this.themeChange = const ThemeChangeAnimation.circle(duration: Duration(milliseconds: 300))});
 }

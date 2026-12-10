@@ -64,9 +64,14 @@ final class _Fonts extends StandardFonts {
 final class _Spacing extends TestSpacing {
   const _Spacing();
 
-  double get pagePadding => 24;
-
   double get column => 320;
+}
+
+final class _Layout extends TestLayout {
+  const _Layout();
+
+  @override
+  EdgeInsets get page => const EdgeInsets.symmetric(horizontal: 24);
 }
 
 final class _Interaction extends FiberInteraction {
@@ -90,6 +95,7 @@ final class _Theme extends FiberTheme {
   static const _Fonts fonts = _Fonts();
   static const _Spacing spacing = _Spacing();
   static const _Interaction interaction = _Interaction();
+  static const _Layout layout = _Layout();
 
   const _Theme()
     : super(
@@ -99,10 +105,11 @@ final class _Theme extends FiberTheme {
         spacing: spacing,
         radii: const TestRadii(),
         durations: const StandardDurations(),
+        layout: layout,
+        transitions: const TestTransitions(
+          themeChange: ThemeChangeAnimation.fade(duration: Duration(milliseconds: 300)),
+        ),
       );
-
-  @override
-  ThemeChangeAnimation get themeChangeAnimation => const ThemeChangeAnimation.fade();
 }
 
 /// Shows [_Theme] in the dark mode when [isDark], on [platform], as `FiberApp` would.
@@ -126,7 +133,7 @@ void main() {
       // Assert
       expect(banner, const Color(0xFF78350F));
       expect(_Theme.spacing.column, 320);
-      expect(_Theme.spacing.pagePadding, 24);
+      expect(_Theme.layout.page, const EdgeInsets.symmetric(horizontal: 24));
       expect(_Theme.fonts.body1.fontFamily, 'Inter');
     });
   });

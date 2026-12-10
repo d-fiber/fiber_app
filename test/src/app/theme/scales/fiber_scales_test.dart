@@ -27,7 +27,10 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'package:fiber_app/src/app/theme/layout/fiber_layout.dart';
 import 'package:fiber_app/src/app/theme/scales/standard_durations.dart';
+import 'package:fiber_app/src/app/theme/transitions/standard_transitions.dart';
+import 'package:flutter/painting.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../../../support/theme_values.dart';
@@ -40,19 +43,18 @@ final class _Durations extends StandardDurations {
   Duration get splash => const Duration(milliseconds: 1200);
 }
 
-final class _InstantDurations extends StandardDurations {
-  const _InstantDurations();
-
-  @override
-  Duration get themeChange => Duration.zero;
-}
-
 final class _Spacing extends TestSpacing {
   const _Spacing();
 
-  double get pagePadding => 20;
-
   double get gutter => 12;
+}
+
+final class _Layout extends FiberLayout {
+  const _Layout();
+
+  EdgeInsets get page => const EdgeInsets.all(20);
+
+  EdgeInsets get content => const EdgeInsets.symmetric(horizontal: 10);
 }
 
 final class _Radii extends TestRadii {
@@ -67,18 +69,10 @@ final class _Radii extends TestRadii {
 void main() {
   test('the standard theme changes mode in 300 milliseconds', () {
     // Act
-    const durations = StandardDurations();
+    const transitions = StandardTransitions();
 
     // Assert
-    expect(durations.themeChange, const Duration(milliseconds: 300));
-  });
-
-  test('keeps a change of mode the app overrides, even none', () {
-    // Act
-    const durations = _InstantDurations();
-
-    // Assert
-    expect(durations.themeChange, Duration.zero);
+    expect(transitions.themeChange.duration, const Duration(milliseconds: 300));
   });
 
   test('reads the values an app adds next to those it changes', () {
@@ -86,13 +80,15 @@ void main() {
     const durations = _Durations();
     const spacing = _Spacing();
     const radii = _Radii();
+    const layout = _Layout();
 
     // Assert
     expect(durations.splash, const Duration(milliseconds: 1200));
     expect(durations.fast, const Duration(milliseconds: 220));
     expect(spacing.gutter, 12);
-    expect(spacing.pagePadding, 20);
     expect(radii.avatar, 20);
     expect(radii.medium, 12);
+    expect(layout.page, const EdgeInsets.all(20));
+    expect(layout.content, const EdgeInsets.symmetric(horizontal: 10));
   });
 }

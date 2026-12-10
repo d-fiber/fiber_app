@@ -36,7 +36,4 @@ import 'package:flutter/foundation.dart';
 base class StandardDurations extends FiberDurations {
   /// The durations of the standard theme.
   const StandardDurations();
-
-  @override
-  Duration get themeChange => const Duration(milliseconds: 300);
 }

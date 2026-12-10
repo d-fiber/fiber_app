@@ -115,10 +115,9 @@ final class _Theme extends FiberTheme {
         spacing: const TestSpacing(),
         radii: const TestRadii(),
         durations: durations,
+        layout: const TestLayout(),
+        transitions: const TestTransitions(),
       );
-
-  @override
-  ThemeChangeAnimation get themeChangeAnimation => const ThemeChangeAnimation.circle();
 }
 
 /// Shows [_Theme] in the dark mode when [isDark], on [platform], as `FiberApp` would.
@@ -416,10 +415,9 @@ final class _LoraTheme extends FiberTheme {
         spacing: const TestSpacing(),
         radii: const TestRadii(),
         durations: const _Durations(),
+        layout: const TestLayout(),
+        transitions: const TestTransitions(),
       );
-
-  @override
-  ThemeChangeAnimation get themeChangeAnimation => const ThemeChangeAnimation.circle();
 }
 
 final class _FocusedInteraction extends _StandardInteraction {

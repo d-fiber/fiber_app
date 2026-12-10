@@ -75,9 +75,9 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 /// It follows the device by itself, with nothing to wire in `main`:
 ///
 /// - the light or dark mode of the system, in [theme]: the screen in the
-///   old mode leaves as the theme says, a circle that grows from the last
-///   touch by default, in the `themeChange` of its durations, or at once
-///   when the system asks for less motion;
+///   old mode leaves as the `themeChange` of the transitions of the theme
+///   says, such as a circle that grows from the last touch, in its
+///   duration, or at once when the system asks for less motion;
 /// - the language of the device, among the languages of [strings], or
 ///   the first of them when the device speaks none;
 /// - on a phone, the [orientation] of the screens.

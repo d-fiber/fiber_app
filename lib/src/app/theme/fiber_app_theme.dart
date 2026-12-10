@@ -49,11 +49,7 @@ abstract base class FiberAppTheme {
   @internal
   const FiberAppTheme();
 
-  /// The time the app takes to move from one mode to the other.
-  @internal
-  Duration get themeChange;
-
-  /// How the app moves from one mode to the other.
+  /// How the app moves from one mode to the other, and in how long.
   @internal
   ThemeChangeAnimation get themeChangeAnimation;
 
