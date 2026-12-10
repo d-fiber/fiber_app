@@ -27,10 +27,10 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/tooling/strings/clean/clean_mode.dart';
 import 'package:fiber_app/src/tooling/strings/options/command_line_exception.dart';
 import 'package:fiber_app/src/tooling/strings/options/string_option.dart';
 import 'package:fiber_app/src/tooling/strings/options/string_options.dart';
+import 'package:fiber_app_lints/assets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../../../strings/support/refusals.dart';

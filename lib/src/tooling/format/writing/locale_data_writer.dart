@@ -32,8 +32,8 @@ import 'package:fiber_app/src/tooling/format/source/list_pattern_parts.dart';
 import 'package:fiber_app/src/tooling/format/source/plural_patterns.dart';
 import 'package:fiber_app/src/tooling/format/source/relative_field.dart';
 import 'package:fiber_app/src/tooling/format/writing/constant_kind.dart';
-import 'package:fiber_app/src/tooling/format/writing/dart_literal.dart';
 import 'package:fiber_app/src/tooling/format/writing/shared_constants.dart';
+import 'package:fiber_app/src/tooling/shared/code/dart_string_literal.dart';
 import 'package:fiber_app/src/values/format/cldr/plural_category.dart';
 import 'package:fiber_app/src/values/format/format_style.dart';
 import 'package:fiber_app/src/values/format/time/time_unit.dart';
@@ -110,7 +110,7 @@ final class LocaleDataWriter {
     final past = _pluralForms(field.past);
     final phrases = StringBuffer();
     for (final MapEntry(key: offset, value: phrase) in field.phrases.entries) {
-      phrases.write(', ${offset.name}: ${dartLiteral(phrase)}');
+      phrases.write(', ${offset.name}: ${DartStringLiteral.visible.of(phrase)}');
     }
     return constants.intern(kind: .relativeUnit, expression: 'RelativeUnit(future: $future, past: $past$phrases)');
   }
@@ -119,10 +119,10 @@ final class LocaleDataWriter {
   String _listPattern(ListPatternParts pattern) => constants.intern(
     kind: .listPattern,
     expression:
-        'ListPattern(two: ${dartLiteral(pattern.two)}, '
-        'start: ${dartLiteral(pattern.start)}, '
-        'middle: ${dartLiteral(pattern.middle)}, '
-        'end: ${dartLiteral(pattern.end)})',
+        'ListPattern(two: ${DartStringLiteral.visible.of(pattern.two)}, '
+        'start: ${DartStringLiteral.visible.of(pattern.start)}, '
+        'middle: ${DartStringLiteral.visible.of(pattern.middle)}, '
+        'end: ${DartStringLiteral.visible.of(pattern.end)})',
   );
 
   /// The `PluralForms` of [patterns], leaving out a category equal to the
@@ -130,11 +130,11 @@ final class LocaleDataWriter {
   String _pluralForms(PluralPatterns patterns) {
     final byCategory = patterns.byCategory;
     final other = byCategory[PluralCategory.other];
-    final arguments = ['other: ${dartLiteral(other ?? '{0}')}'];
+    final arguments = ['other: ${DartStringLiteral.visible.of(other ?? '{0}')}'];
     for (final category in PluralCategory.values) {
       final value = byCategory[category];
       if (category == .other || value == null || value == other) continue;
-      arguments.add('${category.name}: ${dartLiteral(value)}');
+      arguments.add('${category.name}: ${DartStringLiteral.visible.of(value)}');
     }
     return constants.intern(kind: .pluralForms, expression: 'PluralForms(${arguments.join(', ')})');
   }

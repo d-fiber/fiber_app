@@ -27,11 +27,11 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/tooling/format/cldr_data_exception.dart';
+import 'package:fiber_app/src/tooling/format/errors/cldr_data_exception.dart';
 import 'package:fiber_app/src/tooling/format/source/cldr_unit_key.dart';
 import 'package:fiber_app/src/tooling/format/writing/region_preference.dart';
-import 'package:fiber_app/src/tooling/kit_common/generated_header.dart';
-import 'package:fiber_app/src/tooling/kit_common/json_values.dart';
+import 'package:fiber_app/src/tooling/shared/cldr/json_values.dart';
+import 'package:fiber_app/src/tooling/shared/code/generated_header.dart';
 import 'package:fiber_app/src/values/format/units/measure_unit.dart';
 import 'package:meta/meta.dart';
 

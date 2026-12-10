@@ -27,14 +27,15 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'package:fiber_app/src/tooling/assets/clean/asset_cleanup.dart';
 import 'package:fiber_app/src/tooling/assets/clean/files_to_delete.dart';
-import 'package:fiber_app/src/tooling/assets/command/asset_cleanup.dart';
 import 'package:fiber_app/src/tooling/assets/command/assets_command.dart';
-import 'package:fiber_app/src/tooling/assets/command/command_console.dart';
-import 'package:fiber_app/src/tooling/assets/command/command_name.dart';
 import 'package:fiber_app/src/tooling/assets/input/assets_input.dart';
 import 'package:fiber_app/src/tooling/assets/input/command_access.dart';
 import 'package:fiber_app/src/tooling/assets/usage/unused_scan.dart';
+import 'package:fiber_app/src/tooling/shared/command/change_approval.dart';
+import 'package:fiber_app/src/tooling/shared/command/command_name.dart';
+import 'package:fiber_app/src/tooling/shared/console/command_console.dart';
 import 'package:fiber_app_lints/assets.dart';
 
 /// The `clean` command: deletes the assets the code of an app never uses,
@@ -83,8 +84,8 @@ final class CleanAssetsCommand extends AssetsCommand {
       ],
     );
     if (files.isEmpty) return CommandExit.success;
-    _listFiles(files: files, console: console);
-    if (!_isDeletionAllowed(mode: input.options.cleanMode, console: console)) {
+    console.writeList(title: '${files.length} files to delete:', items: files);
+    if (!ChangeApproval.deletion.isGranted(mode: input.options.cleanMode, console: console)) {
       return CommandExit.success;
     }
     return AssetCleanup(input: input, console: console).deleteAll(files);
@@ -95,35 +96,11 @@ final class CleanAssetsCommand extends AssetsCommand {
   /// the app.
   void _reportKept({required List<AssetFile> kept, required CommandConsole console}) {
     if (kept.isEmpty) return;
-    console.out.writeln(
-      '${kept.length} unused assets kept, as they are under a symbolic '
-      'link to a folder:',
+    console.writeList(
+      title:
+          '${kept.length} unused assets kept, as they are under a symbolic '
+          'link to a folder:',
+      items: [for (final file in kept) file.path],
     );
-    for (final file in kept) {
-      console.out.writeln('  ${file.path}');
-    }
-  }
-
-  /// Lists on [console] the [files] to delete.
-  void _listFiles({required List<AssetPath> files, required CommandConsole console}) {
-    console.out.writeln('${files.length} files to delete:');
-    for (final file in files) {
-      console.out.writeln('  $file');
-    }
-  }
-
-  /// Whether [mode] lets the command delete, asking [console] when it is
-  /// [CleanMode.ask], and saying so on [console] when it does not.
-  bool _isDeletionAllowed({required CleanMode mode, required CommandConsole console}) {
-    switch (mode) {
-      case CleanMode.dryRun:
-        console.out.writeln('Dry run: nothing deleted.');
-        return false;
-      case CleanMode.ask when !console.confirm('Delete them?'):
-        console.out.writeln('Nothing deleted.');
-        return false;
-      case CleanMode.ask || CleanMode.confirmed:
-        return true;
-    }
   }
 }

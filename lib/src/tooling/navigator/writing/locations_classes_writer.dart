@@ -29,6 +29,7 @@
 
 import 'package:fiber_app/src/tooling/navigator/model/view_declaration.dart';
 import 'package:fiber_app/src/tooling/navigator/model/view_folder.dart';
+import 'package:fiber_app/src/tooling/navigator/writing/folder_classes_writer.dart';
 import 'package:fiber_app/src/tooling/navigator/writing/location_code.dart';
 import 'package:fiber_app/src/tooling/navigator/writing/signature_code.dart';
 
@@ -43,36 +44,12 @@ import 'package:fiber_app/src/tooling/navigator/writing/signature_code.dart';
 /// ```dart
 /// LocationsClassesWriter(buffer).write(root);
 /// ```
-final class LocationsClassesWriter {
-  /// Where the code goes.
-  final StringBuffer buffer;
-
+final class LocationsClassesWriter extends FolderClassesWriter {
   /// A writer into [buffer].
-  const LocationsClassesWriter(this.buffer);
+  const LocationsClassesWriter(super.buffer);
 
-  /// Writes the class of [folder], then those of the folders under it.
-  void write(ViewFolder folder) {
-    _writeHeader(folder);
-    if (folder.mainView case final view?) {
-      _writeLocationMethod(view: view, folder: folder, name: 'call');
-    }
-    for (final subfolder in folder.subfolders) {
-      buffer
-        ..writeln('  /// The folder ${subfolder.displayPath}.')
-        ..writeln('  ${_subfolderMember(subfolder: subfolder, parent: folder)}')
-        ..writeln();
-    }
-    for (final view in folder.otherViews) {
-      _writeLocationMethod(view: view, folder: folder, name: view.name);
-    }
-    buffer
-      ..writeln('}')
-      ..writeln();
-    folder.subfolders.forEach(write);
-  }
-
-  /// Writes the start of the class of [folder], up to its first member.
-  void _writeHeader(ViewFolder folder) {
+  @override
+  void writeStart(ViewFolder folder) {
     final className = _classNameOf(folder);
     switch (folder) {
       case RootViewFolder():
@@ -89,19 +66,10 @@ final class LocationsClassesWriter {
     }
   }
 
-  /// The member of the class of [parent] that gives [subfolder].
-  String _subfolderMember({required NestedViewFolder subfolder, required ViewFolder parent}) {
-    final type = _classNameOf(subfolder);
-    final name = subfolder.memberName;
-    return switch (parent) {
-      RootViewFolder() => 'static const $type $name = $type._();',
-      NestedViewFolder() => '$type get $name => const $type._();',
-    };
-  }
-
   /// Writes the method [name] of the class of [folder] that gives the
   /// location of [view]: static at the root.
-  void _writeLocationMethod({required ViewDeclaration view, required ViewFolder folder, required String name}) {
+  @override
+  void writeViewMethod({required ViewDeclaration view, required ViewFolder folder, required String name}) {
     final modifier = folder is RootViewFolder ? 'static ' : '';
     buffer
       ..writeln('  /// The location of [${view.className}] (`${view.path}`).')
@@ -109,6 +77,22 @@ final class LocationsClassesWriter {
         '  ${modifier}String $name(${signatureCode(view)}) => '
         '${locationCode(view)};',
       )
+      ..writeln();
+  }
+
+  /// Writes the member of the class of [parent] that gives [subfolder]: a
+  /// constant at the root, a getter elsewhere.
+  @override
+  void writeSubfolderMember({required NestedViewFolder subfolder, required ViewFolder parent}) {
+    final type = _classNameOf(subfolder);
+    final name = subfolder.memberName;
+    final member = switch (parent) {
+      RootViewFolder() => 'static const $type $name = $type._();',
+      NestedViewFolder() => '$type get $name => const $type._();',
+    };
+    buffer
+      ..writeln('  /// The folder ${subfolder.displayPath}.')
+      ..writeln('  $member')
       ..writeln();
   }
 

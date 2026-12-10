@@ -29,7 +29,7 @@
 
 import 'package:analyzer/dart/element/element.dart';
 import 'package:fiber_app/src/tooling/navigator/checking/view_class_check.dart';
-import 'package:fiber_app/src/tooling/navigator/checking/view_refusal.dart';
+import 'package:fiber_app/src/tooling/navigator/errors/view_refusal.dart';
 import 'package:fiber_app/src/tooling/navigator/model/view_declaration.dart';
 import 'package:fiber_app/src/tooling/navigator/reading/navigator_view_annotation.dart';
 import 'package:fiber_app/src/tooling/navigator/reading/parameter_reader.dart';

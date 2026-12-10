@@ -27,7 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/tooling/navigator/checking/routes_refusal.dart';
+import 'package:fiber_app/src/tooling/navigator/errors/routes_refusal.dart';
 import 'package:fiber_app/src/tooling/navigator/model/view_folder.dart';
 
 /// Checks that no two folders under [root] write classes of the same name.

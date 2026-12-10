@@ -31,9 +31,19 @@
 /// it (`generate`, `clean`), which needs more care.
 enum CommandAccess {
   /// The command only reads: it runs without a `pubspec.yaml`.
-  readOnly,
+  readOnly(needsPubspec: false, guardsOutput: false),
 
   /// The command writes: it needs a `pubspec.yaml`, and an output it may
   /// write over.
-  writes,
+  writes(needsPubspec: true, guardsOutput: true);
+
+  /// Whether the command cannot run without a `pubspec.yaml`, which it
+  /// edits.
+  final bool needsPubspec;
+
+  /// Whether the command refuses an output that holds code assets did not
+  /// write, which it would write over.
+  final bool guardsOutput;
+
+  const CommandAccess({required this.needsPubspec, required this.guardsOutput});
 }

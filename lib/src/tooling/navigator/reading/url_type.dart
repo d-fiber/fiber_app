@@ -32,7 +32,7 @@ import 'package:analyzer/dart/element/nullability_suffix.dart';
 import 'package:analyzer/dart/element/type.dart';
 
 import 'package:fiber_app/src/tooling/navigator/checking/extension_type_check.dart';
-import 'package:fiber_app/src/tooling/navigator/checking/parameter_refusal.dart';
+import 'package:fiber_app/src/tooling/navigator/errors/parameter_refusal.dart';
 import 'package:fiber_app/src/tooling/navigator/model/url_value_kind.dart';
 
 /// The type of a parameter of a view, seen as what it puts in the URL.

@@ -30,7 +30,7 @@
 import 'package:analyzer/dart/element/element.dart';
 import 'package:analyzer/dart/element/nullability_suffix.dart';
 
-import 'package:fiber_app/src/tooling/navigator/checking/parameter_refusal.dart';
+import 'package:fiber_app/src/tooling/navigator/errors/parameter_refusal.dart';
 
 /// Checks that the route can build [extensionType], the type of
 /// [parameter] of the view [view], from the value of the URL, and read the

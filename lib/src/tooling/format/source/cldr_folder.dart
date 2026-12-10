@@ -31,7 +31,7 @@ import 'package:fiber_app/src/tooling/format/source/cldr_unit_key.dart';
 import 'package:fiber_app/src/tooling/format/source/list_pattern_parts.dart';
 import 'package:fiber_app/src/tooling/format/source/plural_patterns.dart';
 import 'package:fiber_app/src/tooling/format/source/relative_field.dart';
-import 'package:fiber_app/src/tooling/kit_common/json_values.dart';
+import 'package:fiber_app/src/tooling/shared/cldr/json_values.dart';
 import 'package:fiber_app/src/values/format/format_style.dart';
 import 'package:fiber_app/src/values/format/time/time_unit.dart';
 import 'package:fiber_app/src/values/format/units/measure_unit.dart';

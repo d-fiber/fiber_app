@@ -27,7 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/tooling/strings/generate/generate_strings_command.dart';
+import 'package:fiber_app/src/tooling/strings/command/generate_strings_command.dart';
 
 /// Writes the strings of a CSV file as Dart getters, so the app reads each
 /// translated text by name.

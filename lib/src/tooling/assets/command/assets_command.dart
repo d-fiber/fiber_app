@@ -29,11 +29,13 @@
 
 import 'dart:io';
 
-import 'package:fiber_app/src/tooling/assets/command/command_console.dart';
-import 'package:fiber_app/src/tooling/assets/command/command_name.dart';
 import 'package:fiber_app/src/tooling/assets/input/assets_input.dart';
+import 'package:fiber_app/src/tooling/assets/input/assets_input_reader.dart';
 import 'package:fiber_app/src/tooling/assets/input/command_access.dart';
+import 'package:fiber_app/src/tooling/shared/command/tool_command.dart';
+import 'package:fiber_app/src/tooling/shared/console/command_console.dart';
 import 'package:fiber_app_lints/assets.dart';
+import 'package:meta/meta.dart';
 
 /// A command of assets: `generate`, `unused` or `clean`.
 ///
@@ -53,12 +55,9 @@ import 'package:fiber_app_lints/assets.dart';
 ///   console: CommandConsole(out: out, err: err, confirm: (_) => false),
 /// );
 /// ```
-abstract base class AssetsCommand {
-  /// The name the usage line shows (`fiber_app:assets`, `fiber_app:assets`).
-  final CommandName name;
-
+abstract base class AssetsCommand extends ToolCommand {
   /// Creates the command, run by [name].
-  const AssetsCommand(this.name);
+  const AssetsCommand(super.name);
 
   /// The options the command takes, as its usage line shows them after
   /// its name: `[--root <folder>] [--output <file.dart>]`.
@@ -69,6 +68,7 @@ abstract base class AssetsCommand {
 
   /// Runs the command in the current folder with the options of
   /// [arguments], on the terminal, and sets [exitCode] to how it ended.
+  @override
   Future<void> run(List<String> arguments) async {
     final exit = await execute(arguments: arguments, project: '.', console: CommandConsole.terminal());
     exitCode = exit.code;
@@ -89,7 +89,7 @@ abstract base class AssetsCommand {
     } on FormatException catch (error) {
       console.err
         ..writeln(error.message)
-        ..writeln('Usage: dart run $name $optionsUsage');
+        ..writeln(usageWith(optionsUsage));
       return CommandExit.usage;
     } on AssetsException catch (error) {
       console.err.writeln(error.message);
@@ -101,5 +101,6 @@ abstract base class AssetsCommand {
   /// what it does to [console], and returns how it ended.
   ///
   /// Throws an [AssetsException] when it has to stop.
+  @protected
   Future<CommandExit> perform({required AssetsInput input, required CommandConsole console});
 }

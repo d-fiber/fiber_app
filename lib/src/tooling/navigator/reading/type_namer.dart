@@ -30,7 +30,7 @@
 import 'package:analyzer/dart/element/element.dart';
 import 'package:analyzer/dart/element/type.dart';
 
-import 'package:fiber_app/src/tooling/navigator/checking/parameter_refusal.dart';
+import 'package:fiber_app/src/tooling/navigator/errors/parameter_refusal.dart';
 import 'package:fiber_app/src/tooling/navigator/model/dart_code.dart';
 
 /// Names the types of a parameter of a view in the generated code, each

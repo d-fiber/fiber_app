@@ -29,7 +29,7 @@
 
 import 'package:fiber_app/src/tooling/format/source/plural_patterns.dart';
 import 'package:fiber_app/src/tooling/format/source/relative_offset.dart';
-import 'package:fiber_app/src/tooling/kit_common/json_values.dart';
+import 'package:fiber_app/src/tooling/shared/cldr/json_values.dart';
 import 'package:meta/meta.dart';
 
 /// One date field of CLDR: the counted forms and the words of a relative

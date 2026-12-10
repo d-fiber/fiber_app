@@ -28,11 +28,11 @@
 // in legal action.
 
 import 'package:fiber_app/src/tooling/assets/command/assets_command.dart';
-import 'package:fiber_app/src/tooling/assets/command/command_console.dart';
-import 'package:fiber_app/src/tooling/assets/command/command_name.dart';
 import 'package:fiber_app/src/tooling/assets/input/assets_input.dart';
 import 'package:fiber_app/src/tooling/assets/input/command_access.dart';
 import 'package:fiber_app/src/tooling/assets/usage/unused_scan.dart';
+import 'package:fiber_app/src/tooling/shared/command/command_name.dart';
+import 'package:fiber_app/src/tooling/shared/console/command_console.dart';
 import 'package:fiber_app_lints/assets.dart';
 
 /// The `unused` command: lists the assets the code of an app never uses.
@@ -58,10 +58,7 @@ final class UnusedAssetsCommand extends AssetsCommand {
       console.out.writeln('Every asset is used.');
       return CommandExit.success;
     }
-    console.out.writeln('${unused.length} unused assets:');
-    for (final file in unused) {
-      console.out.writeln('  ${file.path}');
-    }
+    console.writeList(title: '${unused.length} unused assets:', items: [for (final file in unused) file.path]);
     return input.options.failsOnUnused ? CommandExit.unusedFound : CommandExit.success;
   }
 }

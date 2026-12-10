@@ -32,8 +32,9 @@ import 'package:analyzer/dart/element/element.dart';
 import 'package:analyzer/dart/element/type.dart';
 import 'package:fiber_app/src/tooling/navigator/model/dart_code.dart';
 import 'package:fiber_app/src/tooling/navigator/model/url_value_kind.dart';
-import 'package:fiber_app/src/tooling/navigator/reading/dart_literals.dart';
+import 'package:fiber_app/src/tooling/navigator/reading/double_literal.dart';
 import 'package:fiber_app/src/tooling/navigator/reading/url_type.dart';
+import 'package:fiber_app/src/tooling/shared/code/dart_string_literal.dart';
 
 /// The default value of [parameter], of the type [type], as code: written
 /// from the value of its constant, wrapped in [wrapper] when its type is
@@ -62,7 +63,7 @@ DartCode? defaultValueOf({
 /// The constant [value] of [type] as code, `null` when no literal writes
 /// it.
 DartCode? _literalOf({required DartObject value, required UrlType type}) => switch (type.kind) {
-  UrlValueKind.string => DartCode(stringLiteral(value.toStringValue() ?? '')),
+  UrlValueKind.string => DartCode(DartStringLiteral.source.of(value.toStringValue() ?? '')),
   UrlValueKind.integer => DartCode('${value.toIntValue()}'),
   UrlValueKind.decimal => DartCode(doubleLiteral(value.toDoubleValue() ?? 0)),
   UrlValueKind.number => switch (value.toIntValue()) {

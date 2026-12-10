@@ -27,7 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/tooling/format/cldr_data_exception.dart';
+import 'package:fiber_app/src/tooling/format/errors/cldr_data_exception.dart';
 import 'package:fiber_app/src/tooling/format/writing/plural_rule_compiler.dart';
 import 'package:flutter_test/flutter_test.dart';
 

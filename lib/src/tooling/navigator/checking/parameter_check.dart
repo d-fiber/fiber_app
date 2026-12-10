@@ -29,7 +29,7 @@
 
 import 'package:analyzer/dart/element/element.dart';
 import 'package:analyzer/dart/element/type.dart';
-import 'package:fiber_app/src/tooling/navigator/checking/parameter_refusal.dart';
+import 'package:fiber_app/src/tooling/navigator/errors/parameter_refusal.dart';
 import 'package:fiber_app/src/tooling/navigator/writing/location_code.dart';
 
 /// Checks that the route can pass [parameter] of the view [view]: named,

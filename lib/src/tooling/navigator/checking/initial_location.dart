@@ -27,7 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/tooling/navigator/checking/routes_refusal.dart';
+import 'package:fiber_app/src/tooling/navigator/errors/routes_refusal.dart';
 import 'package:fiber_app/src/tooling/navigator/model/view_declaration.dart';
 
 /// The location the app starts on: the path of the initial view of

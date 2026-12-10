@@ -29,7 +29,7 @@
 
 import 'package:analyzer/dart/constant/value.dart';
 import 'package:analyzer/dart/element/element.dart';
-import 'package:fiber_app/src/tooling/navigator/checking/view_refusal.dart';
+import 'package:fiber_app/src/tooling/navigator/errors/view_refusal.dart';
 import 'package:fiber_app/src/tooling/navigator/model/dart_code.dart';
 import 'package:source_gen/source_gen.dart';
 

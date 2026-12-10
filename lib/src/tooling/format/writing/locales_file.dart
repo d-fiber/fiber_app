@@ -32,7 +32,7 @@ import 'package:fiber_app/src/tooling/format/source/cldr_folder.dart';
 import 'package:fiber_app/src/tooling/format/writing/locale_data_writer.dart';
 import 'package:fiber_app/src/tooling/format/writing/plural_rule_compiler.dart';
 import 'package:fiber_app/src/tooling/format/writing/shared_constants.dart';
-import 'package:fiber_app/src/tooling/kit_common/generated_header.dart';
+import 'package:fiber_app/src/tooling/shared/code/generated_header.dart';
 import 'package:meta/meta.dart';
 
 /// The content of `cldr_locales.g.dart`: one `CldrLocaleData` for each

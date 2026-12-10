@@ -27,8 +27,8 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/tooling/assets/generation/assets_source.dart';
 import 'package:fiber_app/src/tooling/assets/input/runtime_import.dart';
+import 'package:fiber_app/src/tooling/assets/writing/assets_source.dart';
 import 'package:fiber_app_lints/assets.dart';
 import 'package:flutter_test/flutter_test.dart';
 

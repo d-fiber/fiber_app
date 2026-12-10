@@ -30,7 +30,7 @@
 import 'dart:io';
 
 import 'package:fiber_app/src/tooling/assets/input/assets_input.dart';
-import 'package:fiber_app/src/tooling/assets/io/dart_files.dart';
+import 'package:fiber_app/src/tooling/shared/files/dart_files.dart';
 import 'package:fiber_app_lints/assets.dart';
 import 'package:path/path.dart' as p;
 

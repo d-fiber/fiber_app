@@ -28,7 +28,8 @@
 // in legal action.
 
 import 'package:analyzer/dart/element/element.dart';
-import 'package:fiber_app/src/tooling/navigator/checking/view_refusal.dart';
+import 'package:fiber_app/src/tooling/navigator/errors/view_class_problem.dart';
+import 'package:fiber_app/src/tooling/navigator/errors/view_refusal.dart';
 import 'package:fiber_app/src/tooling/navigator/naming/identifier_problem.dart';
 import 'package:fiber_app/src/tooling/navigator/naming/name_cases.dart';
 import 'package:source_gen/source_gen.dart';

@@ -29,6 +29,7 @@
 
 import 'package:fiber_app/src/tooling/navigator/model/view_declaration.dart';
 import 'package:fiber_app/src/tooling/navigator/model/view_folder.dart';
+import 'package:fiber_app/src/tooling/navigator/writing/folder_classes_writer.dart';
 import 'package:fiber_app/src/tooling/navigator/writing/location_code.dart';
 import 'package:fiber_app/src/tooling/navigator/writing/router_members_template.dart';
 import 'package:fiber_app/src/tooling/navigator/writing/signature_code.dart';
@@ -42,16 +43,13 @@ import 'package:fiber_app/src/tooling/navigator/writing/signature_code.dart';
 /// ```dart
 /// NavigatorClassesWriter(buffer).write(root);
 /// ```
-final class NavigatorClassesWriter {
-  /// Where the code goes.
-  final StringBuffer buffer;
-
+final class NavigatorClassesWriter extends FolderClassesWriter {
   /// A writer into [buffer].
-  const NavigatorClassesWriter(this.buffer);
+  const NavigatorClassesWriter(super.buffer);
 
-  /// Writes the class of [folder], then those of the folders under it.
-  void write(ViewFolder folder) {
-    final className = 'AppNavigator${folder.classSuffix}';
+  @override
+  void writeStart(ViewFolder folder) {
+    final className = _classNameOf(folder);
     buffer
       ..writeln('/// The screens of ${folder.description}.')
       ..writeln('final class $className {')
@@ -62,28 +60,12 @@ final class NavigatorClassesWriter {
     if (folder is RootViewFolder) {
       buffer.writeln(routerMembersTemplate);
     }
-    if (folder.mainView case final view?) {
-      _writeOpenMethod(view: view, name: 'call');
-    }
-    for (final subfolder in folder.subfolders) {
-      final subclass = 'AppNavigator${subfolder.classSuffix}';
-      buffer
-        ..writeln('  /// The screens of the folder ${subfolder.name}.')
-        ..writeln('  $subclass get ${subfolder.memberName} => $subclass._(_nav);')
-        ..writeln();
-    }
-    for (final view in folder.otherViews) {
-      _writeOpenMethod(view: view, name: view.name);
-    }
-    buffer
-      ..writeln('}')
-      ..writeln();
-    folder.subfolders.forEach(write);
   }
 
   /// Writes the method [name] that opens [view] and completes with the
   /// result it is closed with.
-  void _writeOpenMethod({required ViewDeclaration view, required String name}) => buffer
+  @override
+  void writeViewMethod({required ViewDeclaration view, required ViewFolder folder, required String name}) => buffer
     ..writeln('  /// Opens [${view.className}] (`${view.path}`), and completes')
     ..writeln('  /// with the result it is closed with.')
     ..writeln(
@@ -91,4 +73,16 @@ final class NavigatorClassesWriter {
       '_nav.open<T>(${locationCode(view)});',
     )
     ..writeln();
+
+  @override
+  void writeSubfolderMember({required NestedViewFolder subfolder, required ViewFolder parent}) {
+    final subclass = _classNameOf(subfolder);
+    buffer
+      ..writeln('  /// The screens of the folder ${subfolder.name}.')
+      ..writeln('  $subclass get ${subfolder.memberName} => $subclass._(_nav);')
+      ..writeln();
+  }
+
+  /// The name of the class of [folder]: `AppNavigatorShop`.
+  static String _classNameOf(ViewFolder folder) => 'AppNavigator${folder.classSuffix}';
 }

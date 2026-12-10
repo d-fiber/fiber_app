@@ -27,9 +27,9 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/tooling/strings/clean/clean_mode.dart';
 import 'package:fiber_app/src/tooling/strings/options/command_line_exception.dart';
 import 'package:fiber_app/src/tooling/strings/options/string_option.dart';
+import 'package:fiber_app_lints/assets.dart';
 
 /// The command line of a command of `strings`: the CSV file, then the
 /// options.

@@ -28,15 +28,15 @@
 // in legal action.
 
 import 'package:fiber_app/src/tooling/assets/command/assets_command.dart';
-import 'package:fiber_app/src/tooling/assets/command/command_console.dart';
-import 'package:fiber_app/src/tooling/assets/command/command_name.dart';
-import 'package:fiber_app/src/tooling/assets/generation/assets_source.dart';
 import 'package:fiber_app/src/tooling/assets/input/assets_input.dart';
 import 'package:fiber_app/src/tooling/assets/input/command_access.dart';
-import 'package:fiber_app/src/tooling/assets/io/project_file_writer.dart';
 import 'package:fiber_app/src/tooling/assets/pubspec/asset_declaration.dart';
 import 'package:fiber_app/src/tooling/assets/pubspec/font_declaration.dart';
 import 'package:fiber_app/src/tooling/assets/pubspec/shader_declaration.dart';
+import 'package:fiber_app/src/tooling/assets/writing/assets_source.dart';
+import 'package:fiber_app/src/tooling/assets/writing/project_file_writer.dart';
+import 'package:fiber_app/src/tooling/shared/command/command_name.dart';
+import 'package:fiber_app/src/tooling/shared/console/command_console.dart';
 import 'package:fiber_app_lints/assets.dart';
 
 /// The `generate` command: writes the accessors of the assets folder of an
@@ -118,15 +118,13 @@ final class GenerateAssetsCommand extends AssetsCommand {
       path: 'pubspec.yaml',
       text: declareShaders(yaml: withFonts, shaders: shaders),
     );
-    console.out.writeln('Added to pubspec.yaml:');
-    for (final entry in entries) {
-      console.out.writeln('  - $entry');
-    }
-    for (final font in fonts) {
-      console.out.writeln('  - ${font.path} (font ${font.face})');
-    }
-    for (final shader in shaders) {
-      console.out.writeln('  - $shader (shader)');
-    }
+    console.writeList(
+      title: 'Added to pubspec.yaml:',
+      items: [
+        for (final entry in entries) '- $entry',
+        for (final font in fonts) '- ${font.path} (font ${font.face})',
+        for (final shader in shaders) '- $shader (shader)',
+      ],
+    );
   }
 }
