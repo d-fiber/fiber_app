@@ -29,8 +29,11 @@
 
 import 'package:flutter/painting.dart';
 
-/// The colors of the texts. `FiberApp` writes every text in [primary]
-/// unless told otherwise.
+/// The colors of the texts.
+///
+/// Fiber asks for [primary] only: `FiberApp` and the `Text` of the app
+/// write every text in it unless told otherwise. The other colors are the
+/// app's own getters:
 ///
 /// ```dart
 /// final class TextColors extends FiberTextColors {
@@ -39,7 +42,7 @@ import 'package:flutter/painting.dart';
 ///   @override
 ///   Color get primary => const ThemeColor(light: Color(0xFF1C1D27), dark: Color(0xFFF1F2F4)).color;
 ///
-///   // secondary, tertiary, placeholder.
+///   Color get secondary => const ThemeColor(light: Color(0xFF797979), dark: Color(0xB3F1F2F4)).color;
 /// }
 /// ```
 abstract base class FiberTextColors {
@@ -48,13 +51,4 @@ abstract base class FiberTextColors {
 
   /// The color of the main texts, a title or a paragraph.
   Color get primary;
-
-  /// The color of a text that goes with a main one, such as a subtitle.
-  Color get secondary;
-
-  /// The color of the least important texts, such as a disabled label.
-  Color get tertiary;
-
-  /// The color of the hint of an empty field.
-  Color get placeholder;
 }

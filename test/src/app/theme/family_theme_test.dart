@@ -33,7 +33,7 @@ import 'package:fiber_app/src/app/theme/mobile/fiber_theme.dart' as mobile;
 import 'package:fiber_app/src/app/theme/web/fiber_theme.dart' as web;
 import 'package:fiber_app/testing.dart';
 import 'package:flutter/foundation.dart' show TargetPlatform;
-import 'package:flutter/material.dart' show Theme, ThemeData;
+import 'package:flutter/material.dart' show Text, Theme, ThemeData;
 import 'package:flutter/widgets.dart' show BuildContext, Builder, ScrollBehavior, ScrollConfiguration, WidgetState;
 
 /// What the pages below `FiberApp` read of the theme: the theme of

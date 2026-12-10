@@ -34,7 +34,7 @@ import 'package:fiber_app/src/app/theme/shown_theme.dart';
 import 'package:fiber_app/testing.dart';
 import 'package:fiber_app/theme/desktop.dart';
 import 'package:flutter/foundation.dart' show TargetPlatform;
-import 'package:flutter/widgets.dart' show Builder, DefaultTextStyle;
+import 'package:flutter/widgets.dart' show Builder, DefaultTextStyle, Text;
 
 import '../../../../support/theme_values.dart';
 
@@ -62,8 +62,7 @@ final class _Fonts extends StandardFonts {
   @override
   ThemeFontFamily get family => FontFamily.system;
 
-  @override
-  TextStyle get title1 => styleOf(const ThemeFont(size: 22, weight: FontWeight.w700));
+  TextStyle get title1Strong => styleOf(const ThemeFont(size: 22, weight: FontWeight.w700));
 }
 
 base class _StandardInteraction extends FiberInteraction {
@@ -168,34 +167,13 @@ void main() {
   });
 
   group('FiberFonts', () {
-    test('fiber create writes the scale from caption 1 to display', () {
-      // Arrange
-      _show(isDark: false, platform: FiberPlatform.macos);
-      const fonts = _Fonts();
-
+    test('the standard theme gives the body fiber create writes', () {
       // Act
-      final scale = <TextStyle>[
-        fonts.caption1,
-        fonts.caption1Strong,
-        fonts.body1,
-        fonts.body1Strong,
-        fonts.subtitle2,
-        fonts.subtitle1,
-        fonts.title3,
-        fonts.title3Strong,
-        fonts.title2,
-        fonts.title2Strong,
-        fonts.title1Strong,
-        fonts.largeTitle,
-        fonts.display,
-      ];
+      final body = const StandardFonts().body1;
 
       // Assert
-      expect([for (final style in scale) style.fontSize], <double>[10, 10, 13, 13, 11, 13, 15, 15, 17, 17, 22, 26, 30]);
-      expect(
-        [for (final style in scale) style.fontWeight?.value],
-        <int>[400, 600, 400, 600, 400, 700, 400, 600, 400, 700, 700, 400, 700],
-      );
+      expect(body.fontSize, 13);
+      expect(body.fontFamily, isNull);
     });
 
     test('gives the same style on every computer', () {
@@ -238,7 +216,7 @@ void main() {
 
 double? _titleSizeOn(FiberPlatform platform) {
   _show(isDark: false, platform: platform);
-  return _Theme.fonts.title1.fontSize;
+  return _Theme.fonts.title1Strong.fontSize;
 }
 
 double _targetOn(FiberPlatform platform) {

@@ -29,20 +29,18 @@
 
 import 'package:fiber_app/src/app/theme/fonts/family_fonts.dart';
 import 'package:fiber_app/src/app/theme/fonts/theme_font.dart';
-import 'package:flutter/painting.dart';
 
 /// The styles of text of the app, each a [ThemeFont] written once for
 /// every computer.
 ///
-/// The `family` and every style are abstract getters: the app writes all
-/// of them in `lib/src/common/theme/fonts.dart`, which `fiber create`
-/// fills with a scale denser than on a phone, as a computer is
-/// read closer and with a mouse: from `caption1`, 10 points, to `display`,
-/// 30, with a body of 13, and a regular and a strong weight for each
-/// title. The family is `FontFamily.system`, a font of Google Fonts such
-/// as `FontFamily.inter`, or a font the app ships in `assets/fonts/`, such
-/// as `Assets.fonts.poppins`. The app changes a style there, and adds its
-/// own as new getters:
+/// Fiber asks for the `family` and `body1` only, which it reads itself.
+/// Every other style is the app's own getter in
+/// `lib/src/common/theme/fonts.dart`, which `fiber create` fills with a
+/// scale denser than on a phone, as a computer is read closer and with a
+/// mouse: from `caption1`, 10 points, to `display`, 30, with a body of 13,
+/// and a regular and a strong weight for each title. The app changes,
+/// renames, adds or removes a style there, and its `Text` follows at the
+/// next build, one constructor per style:
 ///
 /// ```dart
 /// final class Fonts extends FiberFonts {
@@ -54,28 +52,12 @@ import 'package:flutter/painting.dart';
 ///   @override
 ///   TextStyle get body1 => styleOf(const ThemeFont(size: 13, height: 16 / 13));
 ///
-///   // display, largeTitle, title1 to title3 and their strong weight, subtitle1, subtitle2, body1Strong,
-///   // caption1, caption1Strong.
+///   TextStyle get title1Strong => styleOf(const ThemeFont(size: 22, weight: FontWeight.w700));
 /// }
 ///
-/// Text(S.settings.title, style: Theme.fonts.title1Strong);
+/// Text.title1Strong(S.settings.title);
 /// ```
 abstract base class FiberFonts extends FamilyFonts {
   /// The styles of the app.
   const FiberFonts();
-
-  /// `title1`, heavier.
-  TextStyle get title1Strong;
-
-  /// `title2`, heavier.
-  TextStyle get title2Strong;
-
-  /// `title3`, heavier.
-  TextStyle get title3Strong;
-
-  /// The title of a group, one step above [subtitle2].
-  TextStyle get subtitle1;
-
-  /// The title of a small group, such as a list or a form.
-  TextStyle get subtitle2;
 }

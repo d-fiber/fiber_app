@@ -29,19 +29,17 @@
 
 import 'package:fiber_app/src/app/theme/fonts/family_fonts.dart';
 import 'package:fiber_app/src/app/theme/fonts/theme_font.dart';
-import 'package:flutter/painting.dart';
 
 /// The styles of text of the app, each a [ThemeFont] written once for
 /// every browser.
 ///
-/// The `family` and every style are abstract getters: the app writes all
-/// of them in `lib/src/common/theme/fonts.dart`, which `fiber create`
-/// fills with a value for each, from [caption2], 10 pixels, to `display`,
-/// with a strong and a stronger weight for the regular texts. The family
-/// is `FontFamily.system`, a font of Google Fonts such as
-/// `FontFamily.inter`, or a font the app ships in `assets/fonts/`, such as
-/// `Assets.fonts.poppins`. The app changes a style there, and adds its own
-/// as new getters:
+/// Fiber asks for the `family` and `body1` only, which it reads itself.
+/// Every other style is the app's own getter in
+/// `lib/src/common/theme/fonts.dart`, which `fiber create` fills with a
+/// scale from `caption2`, 10 pixels, to `display`, with a strong and a
+/// stronger weight for the regular texts. The app changes, renames, adds
+/// or removes a style there, and its `Text` follows at the next build, one
+/// constructor per style:
 ///
 /// ```dart
 /// final class Fonts extends FiberFonts {
@@ -53,34 +51,12 @@ import 'package:flutter/painting.dart';
 ///   @override
 ///   TextStyle get body1 => styleOf(const ThemeFont(size: 16, height: 24 / 16));
 ///
-///   // display, largeTitle, title1 to title3, subtitle1, subtitle2, body1, caption1 and caption2, each with
-///   // its heavier weights.
+///   TextStyle get subtitle1 => styleOf(const ThemeFont(size: 20, weight: FontWeight.w600));
 /// }
 ///
-/// Text(S.home.title, style: Theme.fonts.subtitle1);
+/// Text.subtitle1(S.home.title);
 /// ```
 abstract base class FiberFonts extends FamilyFonts {
   /// The styles of the app.
   const FiberFonts();
-
-  /// The title of a group, one step above [subtitle2].
-  TextStyle get subtitle1;
-
-  /// The title of a small group, such as a list or a form.
-  TextStyle get subtitle2;
-
-  /// [subtitle2], heavier.
-  TextStyle get subtitle2Stronger;
-
-  /// `body1`, heavier than `body1Strong`.
-  TextStyle get body1Stronger;
-
-  /// `caption1`, heavier than `caption1Strong`.
-  TextStyle get caption1Stronger;
-
-  /// The smallest text, such as a date, a badge or a legal mention.
-  TextStyle get caption2;
-
-  /// [caption2], heavier.
-  TextStyle get caption2Strong;
 }

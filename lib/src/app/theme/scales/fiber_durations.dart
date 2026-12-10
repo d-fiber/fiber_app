@@ -27,65 +27,31 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-/// The durations of the animations of a theme, from [instant] to [slowest],
-/// and [themeChange], the time the app takes to move from the light mode to
-/// the dark mode.
+/// The durations of the animations of a theme, and [themeChange], the time
+/// the app takes to move from the light mode to the dark mode.
 ///
-/// The steps are named after their place in the scale, not after their
-/// length: an app that wants a [fast] of 220 milliseconds changes the value
-/// and keeps the name, and every call site still reads right.
-///
-/// Every duration is an abstract getter: the app writes all of them in
+/// Fiber asks for [themeChange] only, which it plays itself. Every other
+/// duration is the app's own getter in
 /// `lib/src/common/theme/durations.dart`, which `fiber create` fills with
-/// a value for each, so that the pace of the app reads in one file. The
-/// app changes a value there, and adds its own as new getters:
+/// a scale from `instant` to `slowest`, named after the place of each step,
+/// not after its length. The app changes, renames, adds or removes a
+/// duration there:
 ///
 /// ```dart
 /// final class Durations extends FiberDurations {
 ///   const Durations();
 ///
+///   Duration get fast => const Duration(milliseconds: 250);
+///
 ///   @override
-///   Duration get instant => const Duration(milliseconds: 50);
-///
-///   // fastest, faster, fast, normal, slow, slower, slowest, themeChange.
-///
-///   Duration get splash => const Duration(milliseconds: 1200);
+///   Duration get themeChange => const Duration(milliseconds: 300);
 /// }
-/// ```
 ///
-/// A screen animates with them, so that the app keeps one pace:
-///
-/// ```dart
 /// AnimatedOpacity(opacity: opacity, duration: Theme.durations.fast, child: child);
 /// ```
 abstract base class FiberDurations {
   /// The durations of a theme.
   const FiberDurations();
-
-  /// A change too small to animate but too abrupt to snap.
-  Duration get instant;
-
-  /// A small and frequent change, such as a pressed state.
-  Duration get fastest;
-
-  /// A change confined to one element.
-  Duration get faster;
-
-  /// Most changes.
-  Duration get fast;
-
-  /// A change that moves across more of the screen than [fast].
-  Duration get normal;
-
-  /// A change that brings content in or out of view, such as a sheet or a
-  /// dialog.
-  Duration get slow;
-
-  /// A looping animation, such as the shimmer of a placeholder.
-  Duration get slower;
-
-  /// An animation meant to be noticed rather than to feel instant.
-  Duration get slowest;
 
   /// The time the screen in the old mode takes to leave when the system
   /// switches between the light and the dark mode. [Duration.zero]

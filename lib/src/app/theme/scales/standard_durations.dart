@@ -38,29 +38,5 @@ base class StandardDurations extends FiberDurations {
   const StandardDurations();
 
   @override
-  Duration get instant => const Duration(milliseconds: 50);
-
-  @override
-  Duration get fastest => const Duration(milliseconds: 100);
-
-  @override
-  Duration get faster => const Duration(milliseconds: 200);
-
-  @override
-  Duration get fast => const Duration(milliseconds: 250);
-
-  @override
-  Duration get normal => const Duration(milliseconds: 300);
-
-  @override
-  Duration get slow => const Duration(milliseconds: 500);
-
-  @override
-  Duration get slower => const Duration(milliseconds: 1000);
-
-  @override
-  Duration get slowest => const Duration(milliseconds: 1500);
-
-  @override
-  Duration get themeChange => normal;
+  Duration get themeChange => const Duration(milliseconds: 300);
 }

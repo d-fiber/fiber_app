@@ -1,0 +1,93 @@
+// Copyright (C) 2026 Fiber
+//
+// All rights reserved. This script, including its code and logic, is the
+// exclusive property of Fiber. Redistribution, reproduction,
+// or modification of any part of this script is strictly prohibited
+// without prior written permission from Fiber.
+//
+// Conditions of use:
+// - The code may not be copied, duplicated, or used, in whole or in part,
+//   for any purpose without explicit authorization.
+// - Redistribution of this code, with or without modification, is not
+//   permitted unless expressly agreed upon by Fiber.
+// - The name "Fiber" and any associated branding, logos, or
+//   trademarks may not be used to endorse or promote derived products
+//   or services without prior written approval.
+//
+// Disclaimer:
+// THIS SCRIPT AND ITS CODE ARE PROVIDED "AS IS" WITHOUT WARRANTY OF ANY KIND,
+// EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY,
+// FITNESS FOR A PARTICULAR PURPOSE, OR NON-INFRINGEMENT. IN NO EVENT SHALL
+// Fiber BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+// EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING BUT NOT LIMITED TO LOSS OF USE,
+// DATA, PROFITS, OR BUSINESS INTERRUPTION) ARISING OUT OF OR RELATED TO THE USE
+// OR INABILITY TO USE THIS SCRIPT, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+//
+// Unauthorized copying or reproduction of this script, in whole or in part,
+// is a violation of applicable intellectual property laws and will result
+// in legal action.
+
+import 'package:fiber_app/src/tooling/widgets/model/theme_value.dart';
+
+/// What the widgets of the app are generated from: the names of its theme,
+/// read in `lib/src/common/theme/theme.dart`.
+///
+/// Each code, such as [textColor], is an expression the generated file
+/// writes as is, such as `Theme.colors.text.primary`.
+///
+/// ```dart
+/// final theme = WidgetsTheme(
+///   library: Uri.parse('package:app/src/common/theme/theme.dart'),
+///   themeClass: 'Theme',
+///   fontsCode: 'Theme.fonts',
+///   fonts: [ThemeValue(name: 'title1', docs: [])],
+///   spacingCode: 'Theme.spacing',
+///   spaces: [ThemeValue(name: 'small', docs: [])],
+///   textColor: 'Theme.colors.text.primary',
+///   readMoreColor: 'Theme.colors.action.link',
+///   separatorColor: 'Theme.colors.outline.separator',
+/// );
+/// ```
+final class WidgetsTheme {
+  /// The library that declares [themeClass].
+  final Uri library;
+
+  /// The name of the theme class of the app, such as `Theme`.
+  final String themeClass;
+
+  /// The code that reads the fonts, such as `Theme.fonts`.
+  final String fontsCode;
+
+  /// Every style of text of the fonts, one `Text` constructor each.
+  final List<ThemeValue> fonts;
+
+  /// The code that reads the spaces, such as `Theme.spacing`.
+  final String spacingCode;
+
+  /// Every space of the spacing, one `Gap` and one `Separator`
+  /// constructor each.
+  final List<ThemeValue> spaces;
+
+  /// The code of the color of a text that gives none.
+  final String textColor;
+
+  /// The code of the color of the button that opens a long text.
+  final String readMoreColor;
+
+  /// The code of the color of a separator that gives none, `null` when the
+  /// theme has none: each `Separator` then asks for its color.
+  final String? separatorColor;
+
+  /// The names of a theme.
+  const WidgetsTheme({
+    required this.library,
+    required this.themeClass,
+    required this.fontsCode,
+    required this.fonts,
+    required this.spacingCode,
+    required this.spaces,
+    required this.textColor,
+    required this.readMoreColor,
+    required this.separatorColor,
+  });
+}

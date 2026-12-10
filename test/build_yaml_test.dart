@@ -45,8 +45,8 @@ void main() {
     final own = _builders('build.yaml');
 
     // Assert
-    expect(own.keys, unorderedEquals(['log', 'env', 'views', 'routes']));
-    for (final name in ['views', 'routes']) {
+    expect(own.keys, unorderedEquals(['log', 'env', 'views', 'routes', 'widgets']));
+    for (final name in ['views', 'routes', 'widgets']) {
       final builder = own[name] as YamlMap;
       final factories = builder['builder_factories'] as YamlList;
       expect(builder['import'], 'package:fiber_app/builder.dart');
@@ -69,6 +69,20 @@ void main() {
     expect(routes['build_to'], 'source');
     expect(routes['build_extensions'], {
       r'$lib$': ['gen/app/routes.g.dart'],
+    });
+  });
+
+  test('the widgets are written into the app from its theme', () {
+    // Arrange
+    final own = _builders('build.yaml');
+
+    // Act
+    final widgets = own['widgets'] as YamlMap;
+
+    // Assert
+    expect(widgets['build_to'], 'source');
+    expect(widgets['build_extensions'], {
+      r'$lib$': ['gen/app/widgets.g.dart'],
     });
   });
 

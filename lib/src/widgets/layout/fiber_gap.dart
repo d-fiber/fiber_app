@@ -27,30 +27,36 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:flutter/painting.dart';
+import 'package:flutter/widgets.dart';
 
-/// The colors of the shadows.
+/// An empty space of [extent] logical pixels between two widgets of a
+/// column, or of a row with [axis] set to [Axis.horizontal].
+///
+/// It has no size of its own: the app builds its `Gap` on it, one
+/// constructor per space of its `Spacing`, generated into
+/// `lib/gen/app/widgets.g.dart` by `dart run fiber_app:build`, so that a
+/// screen writes `Gap.small()` and the spaces stay those of the theme:
 ///
 /// ```dart
-/// final class ShadowColors extends FiberShadowColors {
-///   const ShadowColors();
-///
-///   @override
-///   Color get primary => const ThemeColor(light: Color(0x32000000), dark: Color(0x32000000)).color;
-///
-///   @override
-///   Color get secondary => const ThemeColor(light: Color(0x1A000000), dark: Color(0x00000000)).color;
-/// }
+/// Column(children: [title, const Gap.small(), subtitle]);
+/// Row(children: [icon, const Gap.tiny(axis: Axis.horizontal), label]);
 /// ```
-abstract base class FiberShadowColors {
-  /// The colors of the shadows.
-  const FiberShadowColors();
+///
+/// It only takes room along [axis], so that a gap never widens the column
+/// or the row it spaces.
+final class FiberGap extends StatelessWidget {
+  /// The length of the space, in logical pixels.
+  final double extent;
 
-  /// The color of a marked shadow, under an element that floats.
-  Color get primary;
+  /// The direction the space runs along: down a column by default.
+  final Axis axis;
 
-  /// The color of a light shadow, under a card that rests on its
-  /// background, often transparent in the dark mode, where a shadow hardly
-  /// shows.
-  Color get secondary;
+  /// A space of [extent] along [axis].
+  const FiberGap(this.extent, {super.key, this.axis = Axis.vertical});
+
+  @override
+  Widget build(BuildContext context) => switch (axis) {
+    Axis.vertical => SizedBox(height: extent),
+    Axis.horizontal => SizedBox(width: extent),
+  };
 }

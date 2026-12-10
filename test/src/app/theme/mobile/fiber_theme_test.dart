@@ -34,7 +34,7 @@ import 'package:fiber_app/src/app/theme/shown_theme.dart';
 import 'package:fiber_app/testing.dart';
 import 'package:fiber_app/theme/mobile.dart';
 import 'package:flutter/foundation.dart' show TargetPlatform;
-import 'package:flutter/widgets.dart' show Brightness, Builder, DefaultTextStyle;
+import 'package:flutter/widgets.dart' show Brightness, Builder, DefaultTextStyle, Text;
 
 import '../../../../support/theme_values.dart';
 
@@ -236,11 +236,11 @@ void main() {
 
     test('leaves the family to the system with FontFamily.system', () {
       // Act
-      final title = const StandardFonts().title1;
+      final body = const StandardFonts().body1;
 
       // Assert
-      expect(title.fontFamily, isNull);
-      expect(title.fontSize, 28);
+      expect(body.fontFamily, isNull);
+      expect(body.fontSize, 18);
     });
 
     testWidgets('writes the styles in a font of Google Fonts', (tester) async {
@@ -261,36 +261,15 @@ void main() {
       expect(display.fontSize, 40);
     });
 
-    test('fiber create writes the scale from caption 2 to display', () {
-      // Arrange
-      _show(isDark: false, platform: FiberPlatform.ios);
-      const fonts = StandardFonts();
-
+    test('the standard theme gives the body fiber create writes', () {
       // Act
-      final scale = <TextStyle>[
-        fonts.caption2,
-        fonts.caption2Strong,
-        fonts.caption1,
-        fonts.caption1Strong,
-        fonts.body2,
-        fonts.body2Strong,
-        fonts.body1,
-        fonts.body1Strong,
-        fonts.title3,
-        fonts.title2,
-        fonts.title1,
-        fonts.largeTitle,
-        fonts.display,
-      ];
+      final body = const StandardFonts().body1;
 
       // Assert
-      expect([for (final style in scale) style.fontSize], <double>[11, 11, 13, 13, 16, 16, 18, 18, 21, 24, 28, 34, 48]);
-      expect(
-        [for (final style in scale) style.fontWeight?.value],
-        <int>[500, 600, 500, 600, 500, 700, 500, 700, 700, 700, 700, 700, 800],
-      );
-      expect(fonts.largeTitle.height, 40 / 34);
-      expect(fonts.title1.letterSpacing, -1.75);
+      expect(body.fontSize, 18);
+      expect(body.fontWeight, FontWeight.w500);
+      expect(body.height, 24 / 18);
+      expect(body.letterSpacing, -0.5);
     });
 
     test('gives the same style on every system', () {
@@ -361,7 +340,6 @@ final class _LoraDisplayFonts extends StandardFonts {
   @override
   ThemeFontFamily get family => const GenAssetFont('Inter');
 
-  @override
   TextStyle get display => styleOf(const ThemeFont(size: 40, weight: FontWeight.w800, family: GenAssetFont('Lora')));
 }
 

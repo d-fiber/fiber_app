@@ -29,20 +29,19 @@
 
 import 'package:fiber_app/src/app/theme/fonts/family_fonts.dart';
 import 'package:fiber_app/src/app/theme/fonts/theme_font.dart';
-import 'package:flutter/painting.dart';
 
 /// The styles of text of the app, each a [ThemeFont] written once for
 /// every phone and tablet.
 ///
-/// The `family` and every style are abstract getters: the app writes all
-/// of them in `lib/src/common/theme/fonts.dart`, which `fiber create`
-/// fills with a value for each, from `display` down to [caption2], so that
-/// the whole scale of the app reads in one file. The family is
-/// `FontFamily.system`, a font of Google Fonts such as `FontFamily.inter`,
-/// or a font the app ships in `assets/fonts/`, such as
-/// `Assets.fonts.poppins`. Each style is the `styleOf` a constant
-/// [ThemeFont]. The app changes a style there, and adds its own as new
-/// getters:
+/// Fiber asks for the `family` and `body1` only, which it reads itself.
+/// Every other style is the app's own getter in
+/// `lib/src/common/theme/fonts.dart`, which `fiber create` fills with the
+/// scale of a phone, from `display` down to `caption2`, so that the whole
+/// scale reads in one file. The family is `FontFamily.system`, a font of
+/// Google Fonts such as `FontFamily.inter`, or a font the app ships in
+/// `assets/fonts/`, such as `Assets.fonts.poppins`. The app changes,
+/// renames, adds or removes a style there, and its `Text` follows at the
+/// next build, one constructor per style:
 ///
 /// ```dart
 /// final class Fonts extends FiberFonts {
@@ -54,34 +53,15 @@ import 'package:flutter/painting.dart';
 ///   @override
 ///   TextStyle get body1 => styleOf(const ThemeFont(size: 17, height: 22 / 17));
 ///
-///   // display, largeTitle, title1 to title3, body1Strong, body2, body2Strong, caption1 and caption2, each with
-///   // its strong weight.
+///   TextStyle get title1 => styleOf(const ThemeFont(size: 28, weight: FontWeight.w700, height: 33 / 28));
 ///
 ///   TextStyle get price => styleOf(const ThemeFont(size: 20, weight: FontWeight.w700));
 /// }
-/// ```
 ///
-/// A screen reads them through the `Theme` of the app, each as a
-/// [TextStyle]:
-///
-/// ```dart
-/// Text('Tasks', style: Theme.fonts.title1);
-/// Text('3 left', style: Theme.fonts.caption2.copyWith(color: Theme.colors.text.secondary));
+/// Text.title1(S.home.title);
+/// Text.price(provider.state.priceText);
 /// ```
 abstract base class FiberFonts extends FamilyFonts {
   /// The styles of the app.
   const FiberFonts();
-
-  /// A secondary paragraph, one step below `body1`, such as the detail of an
-  /// item.
-  TextStyle get body2;
-
-  /// [body2], heavier.
-  TextStyle get body2Strong;
-
-  /// The smallest text, such as a date, a badge or a legal mention.
-  TextStyle get caption2;
-
-  /// [caption2], heavier.
-  TextStyle get caption2Strong;
 }

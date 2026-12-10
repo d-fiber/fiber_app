@@ -36,37 +36,4 @@ import 'package:flutter/foundation.dart';
 base class StandardSpacing extends FiberSpacing {
   /// The spaces of the standard theme.
   const StandardSpacing();
-
-  @override
-  double get none => 0;
-
-  @override
-  double get tiny => 4;
-
-  @override
-  double get extraSmall => 8;
-
-  @override
-  double get small => 12;
-
-  @override
-  double get medium => 16;
-
-  @override
-  double get large => 24;
-
-  @override
-  double get extraLarge => 32;
-
-  @override
-  double get huge => 40;
-
-  @override
-  double get massive => 64;
-
-  @override
-  double get padding => 10;
-
-  @override
-  double get pagePadding => 16;
 }

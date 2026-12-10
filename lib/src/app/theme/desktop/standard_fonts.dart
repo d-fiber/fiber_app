@@ -45,44 +45,5 @@ base class StandardFonts extends FiberFonts {
   ThemeFontFamily get family => FontFamily.system;
 
   @override
-  TextStyle get display => styleOf(const ThemeFont(size: 30, weight: FontWeight.w700, height: 40 / 30));
-
-  @override
-  TextStyle get largeTitle => styleOf(const ThemeFont(size: 26, height: 32 / 26));
-
-  @override
-  TextStyle get title1 => styleOf(const ThemeFont(size: 22, height: 26 / 22));
-
-  @override
-  TextStyle get title1Strong => styleOf(const ThemeFont(size: 22, weight: FontWeight.w700, height: 26 / 22));
-
-  @override
-  TextStyle get title2 => styleOf(const ThemeFont(size: 17, height: 22 / 17));
-
-  @override
-  TextStyle get title2Strong => styleOf(const ThemeFont(size: 17, weight: FontWeight.w700, height: 22 / 17));
-
-  @override
-  TextStyle get title3 => styleOf(const ThemeFont(size: 15, height: 20 / 15));
-
-  @override
-  TextStyle get title3Strong => styleOf(const ThemeFont(size: 15, weight: FontWeight.w600, height: 20 / 15));
-
-  @override
-  TextStyle get subtitle1 => styleOf(const ThemeFont(size: 13, weight: FontWeight.w700, height: 16 / 13));
-
-  @override
-  TextStyle get subtitle2 => styleOf(const ThemeFont(size: 11, height: 14 / 11));
-
-  @override
   TextStyle get body1 => styleOf(const ThemeFont(size: 13, height: 16 / 13));
-
-  @override
-  TextStyle get body1Strong => styleOf(const ThemeFont(size: 13, weight: FontWeight.w600, height: 16 / 13));
-
-  @override
-  TextStyle get caption1 => styleOf(const ThemeFont(size: 10, height: 13 / 10));
-
-  @override
-  TextStyle get caption1Strong => styleOf(const ThemeFont(size: 10, weight: FontWeight.w600, height: 13 / 10));
 }

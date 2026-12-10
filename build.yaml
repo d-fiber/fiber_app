@@ -31,6 +31,12 @@ builders:
     required_inputs: [".view.json"]
     auto_apply: dependents
     build_to: source
+  widgets:
+    import: "package:fiber_app/builder.dart"
+    builder_factories: ["widgetsBuilder"]
+    build_extensions: {"$lib$": ["gen/app/widgets.g.dart"]}
+    auto_apply: dependents
+    build_to: source
 
 targets:
   $default:

@@ -73,6 +73,10 @@ void main() {
     final literal = DartStringLiteral.source.of(text);
 
     // Assert
-    expect(literal, r"'a\nb\r\u{7}" "\u00A0'");
+    expect(
+      literal,
+      r"'a\nb\r\u{7}"
+      "\u00A0'",
+    );
   });
 }

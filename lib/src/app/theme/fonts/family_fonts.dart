@@ -32,49 +32,25 @@ import 'package:fiber_app/src/app/theme/fonts/theme_font_family.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 
-/// The styles of text every family of devices has, as the screens read
-/// them: [display], [largeTitle], [title1], [title2], [title3], [body1],
-/// [body1Strong], [caption1] and [caption1Strong].
+/// The fonts every family of devices has: the [family] of the theme and
+/// [body1], the style `FiberApp` gives every text that names none.
 ///
-/// Each theme library names its fonts `FiberFonts`, with the scale made for
-/// its devices and the styles of its own, such as `body2` on mobile or
-/// `subtitle1` on desktop and the web. Each style is a getter that gives
-/// a [TextStyle], the same on every system, with no color: the text
-/// takes the one `FiberApp` gives every text, the main text color of the
-/// theme, unless the style is given another.
+/// Each theme library names its fonts `FiberFonts`. Fiber asks for these
+/// two values only, as it reads them itself: every other style is the
+/// app's own getter, such as `title1` or `caption2`, which the app names,
+/// changes, adds or removes as it likes. Each style is a getter that gives
+/// a [TextStyle], the same on every system, with no color, and becomes a
+/// constructor of the `Text` of the app, `Text.title1`, at the next build.
 abstract base class FamilyFonts {
-  /// The styles of a family of devices.
+  /// The fonts of a family of devices.
   const FamilyFonts();
 
   /// The font of every style that names no family of its own.
   ThemeFontFamily get family;
 
-  /// The largest text of a screen, such as a total.
-  TextStyle get display;
-
-  /// The title of a screen.
-  TextStyle get largeTitle;
-
-  /// The title of a part of a screen, one step above [title2].
-  TextStyle get title1;
-
-  /// The title of a section, one step above [title3].
-  TextStyle get title2;
-
-  /// The title of a subsection or of a card.
-  TextStyle get title3;
-
-  /// The text of most paragraphs, items and fields.
+  /// The text of most paragraphs, items and fields, which `FiberApp` gives
+  /// every text that names no style.
   TextStyle get body1;
-
-  /// [body1], heavier, such as the title of an item.
-  TextStyle get body1Strong;
-
-  /// A short text beside or under another one, such as the label of a field.
-  TextStyle get caption1;
-
-  /// [caption1], heavier.
-  TextStyle get caption1Strong;
 
   /// [font] as a [TextStyle], in [family] unless it names its own.
   ///

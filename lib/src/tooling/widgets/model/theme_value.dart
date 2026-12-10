@@ -27,35 +27,21 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:flutter/painting.dart';
-
-/// The colors of the states a screen reports: an error, a success, a
-/// warning and a piece of information.
+/// A value of a part of the theme of the app, as a generated widget names
+/// it: a style of `Fonts` becomes `Text.title1`, a space of `Spacing`
+/// becomes `Gap.small`.
 ///
 /// ```dart
-/// final class FeedbackColors extends FiberFeedbackColors {
-///   const FeedbackColors();
-///
-///   @override
-///   Color get error => const ThemeColor(light: Color(0xFFE34F45), dark: Color(0xFFE34F45)).color;
-///
-///   // success, warning, info.
-/// }
+/// const ThemeValue(name: 'small', docs: ['A step between [extraSmall] and [medium].']);
 /// ```
-abstract base class FiberFeedbackColors {
-  /// The colors of the states.
-  const FiberFeedbackColors();
+final class ThemeValue {
+  /// The name of the getter, and of the constructor written for it.
+  final String name;
 
-  /// The color of a failure, such as the message of a field the user got
-  /// wrong.
-  Color get error;
+  /// The lines of its documentation, without their `///`, empty when
+  /// neither the app nor Fiber documents it.
+  final List<String> docs;
 
-  /// The color of a success, such as a banner that confirms a payment.
-  Color get success;
-
-  /// The color of what needs attention without being a failure.
-  Color get warning;
-
-  /// The color of a neutral piece of information.
-  Color get info;
+  /// The getter [name], documented by [docs].
+  const ThemeValue({required this.name, required this.docs});
 }

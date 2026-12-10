@@ -1,0 +1,185 @@
+// Copyright (C) 2026 Fiber
+//
+// All rights reserved. This script, including its code and logic, is the
+// exclusive property of Fiber. Redistribution, reproduction,
+// or modification of any part of this script is strictly prohibited
+// without prior written permission from Fiber.
+//
+// Conditions of use:
+// - The code may not be copied, duplicated, or used, in whole or in part,
+//   for any purpose without explicit authorization.
+// - Redistribution of this code, with or without modification, is not
+//   permitted unless expressly agreed upon by Fiber.
+// - The name "Fiber" and any associated branding, logos, or
+//   trademarks may not be used to endorse or promote derived products
+//   or services without prior written approval.
+//
+// Disclaimer:
+// THIS SCRIPT AND ITS CODE ARE PROVIDED "AS IS" WITHOUT WARRANTY OF ANY KIND,
+// EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY,
+// FITNESS FOR A PARTICULAR PURPOSE, OR NON-INFRINGEMENT. IN NO EVENT SHALL
+// Fiber BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+// EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING BUT NOT LIMITED TO LOSS OF USE,
+// DATA, PROFITS, OR BUSINESS INTERRUPTION) ARISING OUT OF OR RELATED TO THE USE
+// OR INABILITY TO USE THIS SCRIPT, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+//
+// Unauthorized copying or reproduction of this script, in whole or in part,
+// is a violation of applicable intellectual property laws and will result
+// in legal action.
+
+import 'package:analyzer/dart/element/element.dart';
+import 'package:analyzer/dart/element/type.dart';
+import 'package:fiber_app/src/tooling/widgets/model/theme_value.dart';
+import 'package:fiber_app/src/tooling/widgets/model/widgets_theme.dart';
+import 'package:source_gen/source_gen.dart';
+
+/// Reads the theme class of an app, the `Theme` of
+/// `lib/src/common/theme/theme.dart`, into the [WidgetsTheme] its widgets
+/// are generated from.
+///
+/// The parts are found by their type, not by their name: the static field
+/// whose class extends `FiberFonts` gives the styles of `Text`, the one
+/// that extends `FiberSpacing` the spaces of `Gap` and `Separator`, the
+/// one that extends `FiberColors` their colors. Every public getter of a
+/// part counts, those of the app and those it inherits from Fiber, each
+/// with the first documentation found from the app up to Fiber.
+///
+/// ```dart
+/// final theme = readWidgetsTheme(await buildStep.resolver.libraryFor(themeId));
+/// ```
+WidgetsTheme? readWidgetsTheme(LibraryElement library) {
+  final theme = _themeClassOf(library);
+  final themeName = theme?.name;
+  if (theme == null || themeName == null) return null;
+  final fonts = _partOf(theme: theme, checker: _fonts);
+  final spacing = _partOf(theme: theme, checker: _spacing);
+  final colors = _partOf(theme: theme, checker: _colors);
+  if (fonts == null || spacing == null || colors == null) return null;
+  final colorsCode = '$themeName.${colors.name}';
+  String? colorAt(List<String> path) => _colorCode(type: colors.type, code: colorsCode, path: path, library: library);
+  final textColor = colorAt(const <String>['text', 'primary']);
+  final brandColor = colorAt(const <String>['action', 'primary']);
+  if (textColor == null || brandColor == null) return null;
+  return WidgetsTheme(
+    library: library.uri,
+    themeClass: themeName,
+    fontsCode: '$themeName.${fonts.name}',
+    fonts: _valuesOf(type: fonts.type, isWanted: _isTextStyle),
+    spacingCode: '$themeName.${spacing.name}',
+    spaces: _valuesOf(type: spacing.type, isWanted: (type) => type.isDartCoreDouble),
+    textColor: textColor,
+    readMoreColor: colorAt(const <String>['action', 'link']) ?? brandColor,
+    separatorColor: colorAt(const <String>['outline', 'separator']),
+  );
+}
+
+/// The base of every theme class, found by name: it imports Flutter,
+/// which the builder, running outside of an app, cannot load.
+const TypeChecker _theme = TypeChecker.typeNamedLiterally('FiberAppTheme', inPackage: 'fiber_app');
+const TypeChecker _fonts = TypeChecker.typeNamedLiterally('FamilyFonts', inPackage: 'fiber_app');
+const TypeChecker _spacing = TypeChecker.typeNamedLiterally('FiberSpacing', inPackage: 'fiber_app');
+const TypeChecker _colors = TypeChecker.typeNamedLiterally('FiberColors', inPackage: 'fiber_app');
+
+/// A part of the theme: the static field [name] of the theme class, of
+/// [type].
+final class _Part {
+  final String name;
+  final InterfaceType type;
+
+  const _Part({required this.name, required this.type});
+}
+
+/// The class of [library] that extends a theme of Fiber, `null` when it
+/// declares none.
+ClassElement? _themeClassOf(LibraryElement library) {
+  for (final element in library.classes) {
+    if (_theme.isAssignableFrom(element) && !element.isAbstract) return element;
+  }
+  return null;
+}
+
+/// The static field of [theme] whose type [checker] accepts.
+_Part? _partOf({required ClassElement theme, required TypeChecker checker}) {
+  for (final field in theme.fields) {
+    final type = field.type;
+    final name = field.name;
+    if (field.isStatic && name != null && type is InterfaceType && checker.isAssignableFromType(type)) {
+      return _Part(name: name, type: type);
+    }
+  }
+  return null;
+}
+
+/// The code of the color [path] leads to from [type], read as [code], or
+/// `null` when a getter of the path is missing or is no color.
+String? _colorCode({
+  required InterfaceType type,
+  required String code,
+  required List<String> path,
+  required LibraryElement library,
+}) {
+  var current = type;
+  for (final name in path) {
+    final getter = current.element.lookUpGetter(name: name, library: library);
+    final returned = getter?.returnType;
+    if (getter == null || getter.isStatic || returned is! InterfaceType) return null;
+    current = returned;
+  }
+  return _isColor(current) ? <String>[code, ...path].join('.') : null;
+}
+
+/// The public getters of [type] and of the classes it extends whose type
+/// [isWanted] accepts, those of [type] first, in the order they are
+/// written.
+List<ThemeValue> _valuesOf({required InterfaceType type, required bool Function(DartType type) isWanted}) {
+  final names = <String>[];
+  for (InterfaceElement? element = type.element; element != null; element = element.supertype?.element) {
+    for (final getter in element.getters) {
+      final name = getter.name;
+      if (name == null || getter.isStatic || getter.isPrivate || names.contains(name)) continue;
+      if (_isHidden(getter) || !isWanted(getter.returnType)) continue;
+      names.add(name);
+    }
+  }
+  return <ThemeValue>[
+    for (final name in names)
+      ThemeValue(
+        name: name,
+        docs: _docsOf(type: type, name: name),
+      ),
+  ];
+}
+
+/// Whether [getter] is kept from the app, such as an `@internal` value
+/// that only Fiber reads.
+bool _isHidden(GetterElement getter) {
+  final metadata = getter.metadata;
+  return metadata.hasInternal || metadata.hasProtected || metadata.hasVisibleForTesting;
+}
+
+/// The lines of the first documentation of [name] from [type] up to the
+/// classes it extends.
+List<String> _docsOf({required InterfaceType type, required String name}) {
+  for (InterfaceElement? element = type.element; element != null; element = element.supertype?.element) {
+    final comment = element.getGetter(name)?.documentationComment ?? element.getField(name)?.documentationComment;
+    if (comment != null) return _linesOf(comment);
+  }
+  return const <String>[];
+}
+
+/// The lines of the doc comment [comment], without their `///`.
+List<String> _linesOf(String comment) => <String>[
+  for (final line in comment.split('\n'))
+    switch (line.trim()) {
+      final trimmed when trimmed.startsWith('/// ') => trimmed.substring(4),
+      final trimmed when trimmed.startsWith('///') => trimmed.substring(3),
+      final trimmed => trimmed,
+    },
+];
+
+bool _isTextStyle(DartType type) => _isNamed(type: type, name: 'TextStyle', library: 'package:flutter/');
+
+bool _isColor(DartType type) => _isNamed(type: type, name: 'Color', library: 'dart:ui');
+
+bool _isNamed({required DartType type, required String name, required String library}) =>
+    type is InterfaceType && type.element.name == name && '${type.element.library.uri}'.startsWith(library);

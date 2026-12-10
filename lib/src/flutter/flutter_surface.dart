@@ -35,6 +35,11 @@
 /// need is added below, in its group; a name that leaves breaks the apps
 /// that used it, so it leaves with a new version of Fiber.
 ///
+/// The `Text` of Flutter is not among them: the app writes its texts with
+/// its own `Text`, generated into `lib/gen/app/widgets.g.dart` from the
+/// styles of its theme, such as `Text.title1(S.home.title)`, so that the
+/// two names never meet in a screen.
+///
 /// ```dart
 /// import 'package:fiber_app/fiber_app.dart';
 ///
@@ -42,7 +47,7 @@
 ///   const HelloView({super.key});
 ///
 ///   @override
-///   Widget build(BuildContext context) => const Center(child: Text('Hello'));
+///   Widget build(BuildContext context) => const Center(child: Icon(Icons.check));
 /// }
 /// ```
 library;
@@ -64,6 +69,7 @@ export 'package:flutter/material.dart'
         EdgeInsets,
         Expanded,
         ListView,
+        Axis,
         MainAxisSize,
         Padding,
         SizedBox,
@@ -71,7 +77,9 @@ export 'package:flutter/material.dart'
         Icon,
         Icons,
         Image,
-        Text,
+        TextAlign,
+        TextDecoration,
+        TextOverflow,
         TextStyle,
         ThemeData,
         AppBar,

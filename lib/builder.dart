@@ -27,17 +27,19 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-/// The code generation of `navigator`: it writes `lib/gen/app/routes.g.dart`
-/// from the `@NavigatorView` screens each time the app runs
-/// `dart run fiber_app:build`.
+/// The code generation of the app: each time the app runs
+/// `dart run fiber_app:build`, it writes `lib/gen/app/routes.g.dart` from
+/// the `@NavigatorView` screens, and `lib/gen/app/widgets.g.dart` from the
+/// theme of `lib/src/common/theme/`.
 ///
 /// An app never imports this library: `build.yaml` names its builders,
-/// `fiber_app|views` and `fiber_app|routes`.
+/// `fiber_app|views`, `fiber_app|routes` and `fiber_app|widgets`.
 library;
 
 import 'package:build/build.dart';
 import 'package:fiber_app/src/tooling/navigator/builders/routes_builder.dart';
 import 'package:fiber_app/src/tooling/navigator/builders/view_collector.dart';
+import 'package:fiber_app/src/tooling/widgets/builders/widgets_builder.dart';
 
 /// Reads the `@NavigatorView` classes of each library. The `root` option
 /// sets the folder the routes start from (`lib` by default).
@@ -45,3 +47,7 @@ Builder viewCollector(BuilderOptions options) => ViewCollector(options.config['r
 
 /// Writes `lib/gen/app/routes.g.dart` from every view.
 Builder routesBuilder(BuilderOptions options) => RoutesBuilder();
+
+/// Writes `lib/gen/app/widgets.g.dart`, the `Text`, `Gap` and `Separator`
+/// of the app, one constructor per name of its theme.
+Builder widgetsBuilder(BuilderOptions options) => WidgetsBuilder();

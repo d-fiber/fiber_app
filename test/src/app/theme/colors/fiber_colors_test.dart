@@ -83,23 +83,13 @@ final class _ChangedColors extends _Colors {
 
   @override
   _ChangedTextColors get text => const _ChangedTextColors();
-
-  @override
-  FiberNavigationColors get navigation => const _ChangedNavigationColors();
 }
 
 final class _ChangedTextColors extends _TextColors {
   const _ChangedTextColors();
 
   @override
-  Color get secondary => const Color(0xFF64748B);
-}
-
-final class _ChangedNavigationColors extends TestNavigationColors {
-  const _ChangedNavigationColors();
-
-  @override
-  Color get topBar => const Color(0xFF123456);
+  Color get muted => const Color(0xFF64748B);
 }
 
 void _showDark(bool isDark) {
@@ -107,33 +97,9 @@ void _showDark(bool isDark) {
   addTearDown(ShownTheme.current.reset);
 }
 
-/// Each color of [colors] as `light/dark`, in the order the families list
-/// them.
+/// Each color Fiber asks [colors] for as `light/dark`.
 List<String> _pairs(FiberColors colors) {
-  List<Color> all() => <Color>[
-    colors.action.primary,
-    colors.action.onPrimary,
-    colors.action.link,
-    colors.background.primary,
-    colors.background.secondary,
-    colors.text.primary,
-    colors.text.secondary,
-    colors.text.tertiary,
-    colors.text.placeholder,
-    colors.feedback.error,
-    colors.feedback.success,
-    colors.feedback.warning,
-    colors.feedback.info,
-    colors.outline.border,
-    colors.outline.separator,
-    colors.shadow.primary,
-    colors.shadow.secondary,
-    colors.surface.section,
-    colors.surface.fill,
-    colors.surface.inactive,
-    colors.navigation.topBar,
-    colors.navigation.bottomBar,
-  ];
+  List<Color> all() => <Color>[colors.action.primary, colors.background.primary, colors.text.primary];
   _showDark(false);
   final lights = all();
   _showDark(true);
@@ -158,60 +124,21 @@ void main() {
     expect(colors.text.primary, _ink.dark);
   });
 
-  test('the standard theme gives the 22 colors fiber create writes, in both modes', () {
+  test('the standard theme gives the colors Fiber reads, as fiber create writes them, in both modes', () {
     // Act
     final pairs = _pairs(const StandardColors());
 
     // Assert
-    expect(pairs, <String>[
-      'fffa062b/fffa062b',
-      'ffffffff/ffffffff',
-      'ff1680d1/ff1680d1',
-      'fff2f1f6/ff0b0b0c',
-      'fffcfafc/ff252525',
-      'ff1c1d27/fff1f2f4',
-      'ff797979/b3f1f2f4',
-      'ffcdccce/ff5a5960',
-      'ff8b8b90/ff7d7d80',
-      'ffe34f45/ffe34f45',
-      'ff34c175/ff34c175',
-      'fffd7f2b/fffd7f2b',
-      'ff007aff/ff5ac8fa',
-      'ffdcdede/ff333333',
-      '6696969c/ff2b303b',
-      '32000000/32000000',
-      '1a000000/0',
-      'ffffffff/ff1c1c1e',
-      '1e767680/3d767680',
-      'ffbbbcc1/ffbbbcc1',
-      'fffcfafc/ff252525',
-      'fffcfafc/ff252525',
-    ]);
+    expect(pairs, <String>['fffa062b/fffa062b', 'fff2f1f6/ff0b0b0c', 'ff1c1d27/fff1f2f4']);
   });
 
-  test('the standard theme derives the highlight from the color of the brand', () {
-    // Arrange
-    _showDark(true);
-
-    // Act
-    final highlight = const StandardColors().action.highlight;
-
-    // Assert
-    expect(highlight, const Color(0xFFFA062B).withAlpha(125));
-  });
-
-  test('keeps a color the app changes, and the values of the others', () {
-    // Arrange
-    _showDark(true);
-
+  test('keeps a color of its own the app changes in a family', () {
     // Act
     const colors = _ChangedColors();
 
     // Assert
-    expect(colors.text.secondary, const Color(0xFF64748B));
-    expect(colors.text.tertiary, const Color(0xFF5A5960));
-    expect(colors.navigation.topBar, const Color(0xFF123456));
-    expect(colors.navigation.bottomBar, const Color(0xFF252525));
+    expect(colors.text.muted, const Color(0xFF64748B));
+    expect(colors.text.primary, _ink.light);
   });
 
   test('reads a color the app adds, to the theme or to a family, in the mode shown', () {

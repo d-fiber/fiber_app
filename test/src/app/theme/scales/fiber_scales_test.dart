@@ -35,7 +35,6 @@ import '../../../../support/theme_values.dart';
 final class _Durations extends StandardDurations {
   const _Durations();
 
-  @override
   Duration get fast => const Duration(milliseconds: 220);
 
   Duration get splash => const Duration(milliseconds: 1200);
@@ -51,7 +50,6 @@ final class _InstantDurations extends StandardDurations {
 final class _Spacing extends TestSpacing {
   const _Spacing();
 
-  @override
   double get pagePadding => 20;
 
   double get gutter => 12;
@@ -67,27 +65,11 @@ final class _Radii extends TestRadii {
 }
 
 void main() {
-  test('the standard theme names each duration after its length, with the change of mode at 300 milliseconds', () {
+  test('the standard theme changes mode in 300 milliseconds', () {
     // Act
     const durations = StandardDurations();
 
     // Assert
-    expect(
-      [
-        for (final duration in <Duration>[
-          durations.instant,
-          durations.fastest,
-          durations.faster,
-          durations.fast,
-          durations.normal,
-          durations.slow,
-          durations.slower,
-          durations.slowest,
-        ])
-          duration.inMilliseconds,
-      ],
-      <int>[50, 100, 200, 250, 300, 500, 1000, 1500],
-    );
     expect(durations.themeChange, const Duration(milliseconds: 300));
   });
 

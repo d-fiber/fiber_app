@@ -64,7 +64,6 @@ final class _Fonts extends StandardFonts {
 final class _Spacing extends TestSpacing {
   const _Spacing();
 
-  @override
   double get pagePadding => 24;
 
   double get column => 320;
@@ -128,42 +127,18 @@ void main() {
       expect(banner, const Color(0xFF78350F));
       expect(_Theme.spacing.column, 320);
       expect(_Theme.spacing.pagePadding, 24);
-      expect(_Theme.fonts.subtitle1.fontFamily, 'Inter');
+      expect(_Theme.fonts.body1.fontFamily, 'Inter');
     });
   });
 
   group('FiberFonts', () {
-    test('follows its scale from caption 2 to display', () {
-      // Arrange
-      const fonts = _Fonts();
-
+    test('the standard theme gives the body fiber create writes', () {
       // Act
-      final scale = <TextStyle>[
-        fonts.caption2,
-        fonts.caption2Strong,
-        fonts.caption1,
-        fonts.caption1Strong,
-        fonts.caption1Stronger,
-        fonts.body1,
-        fonts.body1Strong,
-        fonts.body1Stronger,
-        fonts.subtitle2,
-        fonts.subtitle2Stronger,
-        fonts.subtitle1,
-        fonts.title3,
-        fonts.title2,
-        fonts.title1,
-        fonts.largeTitle,
-        fonts.display,
-      ];
+      final body = const StandardFonts().body1;
 
       // Assert
-      expect(
-        [for (final style in scale) style.fontSize],
-        <double>[10, 10, 12, 12, 12, 16, 14, 14, 16, 16, 20, 24, 28, 32, 40, 56],
-      );
-      expect(fonts.display.height, 64 / 56);
-      expect(fonts.body1Stronger.fontWeight, FontWeight.w700);
+      expect(body.fontSize, 16);
+      expect(body.fontFamily, isNull);
     });
 
     test('gives one style in every browser', () {

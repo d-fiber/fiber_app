@@ -31,6 +31,9 @@ import 'package:flutter/painting.dart';
 
 /// The colors behind the screens and their sections.
 ///
+/// Fiber asks for [primary] only, which `FiberApp` paints behind every
+/// page. The other backgrounds are the app's own getters:
+///
 /// ```dart
 /// final class BackgroundColors extends FiberBackgroundColors {
 ///   const BackgroundColors();
@@ -38,7 +41,6 @@ import 'package:flutter/painting.dart';
 ///   @override
 ///   Color get primary => const ThemeColor(light: Color(0xFFF2F1F6), dark: Color(0xFF0B0B0C)).color;
 ///
-///   @override
 ///   Color get secondary => const ThemeColor(light: Color(0xFFFCFAFC), dark: Color(0xFF252525)).color;
 /// }
 /// ```
@@ -49,7 +51,4 @@ abstract base class FiberBackgroundColors {
   /// The color behind a whole screen, which `FiberApp` paints behind every
   /// page.
   Color get primary;
-
-  /// The color behind a section raised above [primary], such as a sheet.
-  Color get secondary;
 }

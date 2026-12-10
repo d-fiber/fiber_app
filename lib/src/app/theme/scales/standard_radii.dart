@@ -36,16 +36,4 @@ import 'package:flutter/foundation.dart';
 base class StandardRadii extends FiberRadii {
   /// The radii of the standard theme.
   const StandardRadii();
-
-  @override
-  double get small => 4;
-
-  @override
-  double get medium => 8;
-
-  @override
-  double get large => 16;
-
-  @override
-  double get full => 999;
 }

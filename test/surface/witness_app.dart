@@ -34,7 +34,7 @@ import 'package:fiber_app/fiber_app.dart';
 /// a screen uses it.
 ///
 /// It compiles only while the surface holds what such an app needs, such
-/// as the `TextStyle` a `Text` takes: a name removed from the surface, or a
+/// as the `TextStyle` a `FiberText` takes: a name removed from the surface, or a
 /// widget added without the types it asks for, breaks this file first.
 final class WitnessApp extends StatefulWidget {
   /// The app, on its one screen.
@@ -72,6 +72,8 @@ final class _WitnessAppState extends State<WitnessApp> {
 
 /// The screen of [WitnessApp]: a list, its fields and its buttons.
 final class WitnessView extends StatelessWidget {
+  static const TextStyle _style = TextStyle(fontSize: 16);
+
   /// What each button of the screen does.
   final VoidCallback onPressed;
 
@@ -99,7 +101,7 @@ final class WitnessView extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Witness'),
+        title: const FiberText('Witness', style: _style),
         actions: [IconButton(onPressed: onPressed, icon: const Icon(Icons.settings))],
       ),
       body: Column(
@@ -112,9 +114,17 @@ final class WitnessView extends StatelessWidget {
           ),
           Padding(
             padding: const EdgeInsets.all(8),
-            child: Text(listEquals(<int>[1], <int>[1]) ? 'Same' : 'Different', style: const TextStyle(fontSize: 28)),
+            child: FiberText(
+              listEquals(<int>[1], <int>[1]) ? 'Same' : 'Different',
+              style: const TextStyle(fontSize: 28),
+              textAlign: TextAlign.center,
+              overflow: TextOverflow.ellipsis,
+              decoration: TextDecoration.underline,
+            ),
           ),
-          const Text('Total', style: TextStyle(fontSize: 12)),
+          const FiberGap(8, axis: Axis.horizontal),
+          const FiberText('Total', style: TextStyle(fontSize: 12)),
+          const FiberSeparator(color: Color(0xFF999999)),
           const TextField(
             keyboardType: TextInputType.number,
             decoration: InputDecoration(labelText: 'Cost'),
@@ -124,16 +134,26 @@ final class WitnessView extends StatelessWidget {
             child: ListView(
               controller: scroll,
               children: [
-                const ListTile(key: ValueKey<int>(1), title: Text('Tile')),
+                const ListTile(
+                  key: ValueKey<int>(1),
+                  title: FiberText('Tile', style: _style),
+                ),
                 CheckboxListTile(
                   value: true,
                   onChanged: (value) {},
                   controlAffinity: ListTileControlAffinity.leading,
-                  title: const Text('Done'),
+                  title: const FiberText('Done', style: _style),
                 ),
-                SwitchListTile(value: false, onChanged: (value) {}, title: const Text('Sync')),
+                SwitchListTile(
+                  value: false,
+                  onChanged: (value) {},
+                  title: const FiberText('Sync', style: _style),
+                ),
                 Center(
-                  child: FilledButton(onPressed: onPressed, child: const Text('Save')),
+                  child: FilledButton(
+                    onPressed: onPressed,
+                    child: const FiberText('Save', style: _style),
+                  ),
                 ),
               ],
             ),

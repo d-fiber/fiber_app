@@ -30,70 +30,27 @@
 /// The spaces of a theme, in logical pixels: around a screen, between two
 /// items, inside a card.
 ///
-/// The steps of the scale are named after their place in it, from [none] to
-/// [massive], not after their value: an app that wants a [medium] of 20
-/// changes the value and keeps the name, and every call site still reads
-/// right. Two spaces are named after their role: [padding], inside an
-/// element, and [pagePadding], around the content of a screen. Every
-/// space is an abstract getter: the app writes all of them in
-/// `lib/src/common/theme/spacing.dart`, which `fiber create` fills with a
-/// value for each, so that the app changes its rhythm in one file. The app
-/// changes a value there, and adds its own as new getters:
+/// Fiber reads no space itself, so it asks for none: every space is the
+/// app's own `double` getter in `lib/src/common/theme/spacing.dart`, which
+/// `fiber create` fills with a scale named after the place of each step,
+/// from `none` to `massive`, not after its value, so that an app that
+/// wants a `medium` of 20 changes the value and keeps the name. The app
+/// changes, renames, adds or removes a space there, and its `Gap` and its
+/// `Separator` follow at the next build, one constructor per space:
 ///
 /// ```dart
 /// final class Spacing extends FiberSpacing {
 ///   const Spacing();
 ///
-///   @override
-///   double get none => 0;
+///   double get small => 12;
 ///
-///   // tiny to massive, padding, pagePadding.
-///
-///   double get gutter => 12;
+///   double get card => 20;
 /// }
-/// ```
 ///
-/// A screen spaces its content with them:
-///
-/// ```dart
-/// Padding(padding: EdgeInsets.all(Theme.spacing.pagePadding), child: list);
-/// SizedBox(height: Theme.spacing.extraSmall);
+/// Column(children: [title, const Gap.small(), subtitle]);
+/// Padding(padding: EdgeInsets.all(Theme.spacing.card), child: content);
 /// ```
 abstract base class FiberSpacing {
   /// The spaces of a theme.
   const FiberSpacing();
-
-  /// No space.
-  double get none;
-
-  /// The space between a title and its subtitle.
-  double get tiny;
-
-  /// The space between two related elements.
-  double get extraSmall;
-
-  /// A step between [extraSmall] and [medium].
-  double get small;
-
-  /// The space between two items.
-  double get medium;
-
-  /// The space between two groups of items.
-  double get large;
-
-  /// The space between two sections.
-  double get extraLarge;
-
-  /// A step between [extraLarge] and [massive].
-  double get huge;
-
-  /// The space that sets a block apart, such as above an empty state.
-  double get massive;
-
-  /// The space inside an element, such as a card.
-  double get padding;
-
-  /// The space between the edges of the screen and its content, wider than
-  /// [padding].
-  double get pagePadding;
 }

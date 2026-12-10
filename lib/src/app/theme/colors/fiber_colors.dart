@@ -29,25 +29,21 @@
 
 import 'package:fiber_app/src/app/theme/colors/fiber_action_colors.dart';
 import 'package:fiber_app/src/app/theme/colors/fiber_background_colors.dart';
-import 'package:fiber_app/src/app/theme/colors/fiber_feedback_colors.dart';
-import 'package:fiber_app/src/app/theme/colors/fiber_navigation_colors.dart';
-import 'package:fiber_app/src/app/theme/colors/fiber_outline_colors.dart';
-import 'package:fiber_app/src/app/theme/colors/fiber_shadow_colors.dart';
-import 'package:fiber_app/src/app/theme/colors/fiber_surface_colors.dart';
 import 'package:fiber_app/src/app/theme/colors/fiber_text_colors.dart';
 import 'package:fiber_app/src/app/theme/shown_theme.dart';
 import 'package:flutter/widgets.dart';
 
-/// The colors of a theme, in eight families, each read by its role rather
-/// than by its value: `Theme.colors.text.primary`, not "dark grey".
+/// The colors of a theme, in families, each read by its role rather than
+/// by its value: `Theme.colors.text.primary`, not "dark grey".
 ///
-/// Every family, and every color of a family, is an abstract getter: the
-/// app writes all of them, so that every base color of the app sits in
-/// one file, `lib/src/common/theme/colors.dart`, which `fiber create`
-/// fills with a value for each. The app changes a value there, and adds a
-/// color of its own as a new getter, to the theme or to a family. A family
-/// typed with the app's own class, such as `ActionColors get action`,
-/// gives the colors the app adds to it as typed as the others:
+/// Fiber asks for the three families it reads itself, each with its
+/// `primary` color: [action], the brand, [background], behind every page,
+/// and [text], the color of every text. Every other family and every other
+/// color is the app's own getter in `lib/src/common/theme/colors.dart`,
+/// which `fiber create` fills with a full set: the app renames, adds or
+/// removes them as it likes. A family typed with the app's own class, such
+/// as `ActionColors get action`, gives the colors the app adds to it as
+/// typed as the others:
 ///
 /// ```dart
 /// final class Colors extends FiberColors {
@@ -56,7 +52,9 @@ import 'package:flutter/widgets.dart';
 ///   @override
 ///   ActionColors get action => const ActionColors();
 ///
-///   // background, text, feedback, outline, shadow, surface, navigation.
+///   // background and text.
+///
+///   OutlineColors get outline => const OutlineColors();
 ///
 ///   Color get accent => const ThemeColor(light: Color(0xFF7C3AED), dark: Color(0xFFA78BFA)).color;
 /// }
@@ -66,7 +64,7 @@ import 'package:flutter/widgets.dart';
 /// `BuildContext`, in the mode on screen:
 ///
 /// ```dart
-/// Text('Saved', style: TextStyle(color: Theme.colors.feedback.success));
+/// Text.body1(S.cart.saved, color: Theme.colors.feedback.success);
 /// Icon(Icons.star, color: Theme.colors.accent);
 /// ```
 abstract base class FiberColors {
@@ -81,22 +79,6 @@ abstract base class FiberColors {
 
   /// The colors of the texts.
   FiberTextColors get text;
-
-  /// The colors of the states: an error, a success, a warning, a piece of
-  /// information.
-  FiberFeedbackColors get feedback;
-
-  /// The colors of the borders and the lines between two items.
-  FiberOutlineColors get outline;
-
-  /// The colors of the shadows.
-  FiberShadowColors get shadow;
-
-  /// The colors of the cards and of the filled controls.
-  FiberSurfaceColors get surface;
-
-  /// The colors of the top bar and of the bottom bar.
-  FiberNavigationColors get navigation;
 
   /// Whether the dark colors show.
   bool get isDark => ShownTheme.current.isDark;

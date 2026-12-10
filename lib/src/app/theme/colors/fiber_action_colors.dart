@@ -32,6 +32,11 @@ import 'package:flutter/painting.dart';
 /// The colors of what the user acts on: a filled button, a link, a selected
 /// item.
 ///
+/// Fiber asks for [primary] only, the color of the brand, from which it
+/// fades the colors of a pressed, hovered or focused control. The other
+/// colors of the family are the app's own getters, which it names, adds or
+/// removes as it likes:
+///
 /// ```dart
 /// final class ActionColors extends FiberActionColors {
 ///   const ActionColors();
@@ -39,14 +44,7 @@ import 'package:flutter/painting.dart';
 ///   @override
 ///   Color get primary => const ThemeColor(light: Color(0xFFFA062B), dark: Color(0xFFFA062B)).color;
 ///
-///   @override
-///   Color get onPrimary => const ThemeColor(light: Color(0xFFFFFFFF), dark: Color(0xFFFFFFFF)).color;
-///
-///   @override
 ///   Color get link => const ThemeColor(light: Color(0xFF1680D1), dark: Color(0xFF1680D1)).color;
-///
-///   @override
-///   Color get highlight => primary.withAlpha(125);
 /// }
 /// ```
 abstract base class FiberActionColors {
@@ -56,20 +54,4 @@ abstract base class FiberActionColors {
   /// The color of the main action of a screen, such as the background of a
   /// filled button: the color of the brand.
   Color get primary;
-
-  /// The color of what sits on [primary], such as the label of a filled
-  /// button.
-  Color get onPrimary;
-
-  /// The color of a text the user taps, such as a link.
-  Color get link;
-
-  /// The color behind a pressed or a selected item, often [primary] at an
-  /// alpha of 125 out of 255, so that it follows the brand:
-  ///
-  /// ```dart
-  /// @override
-  /// Color get highlight => primary.withAlpha(125);
-  /// ```
-  Color get highlight;
 }
