@@ -106,7 +106,12 @@ final class _Theme extends FiberTheme {
         interaction: interaction,
         spacing: spacing,
         radii: const TestRadii(),
+        borders: const TestBorders(),
+        shadows: const TestShadows(),
+        opacities: const TestOpacities(),
+        sizes: const TestSizes(),
         durations: const StandardDurations(),
+        easings: const TestEasings(),
         layout: layout,
         transitions: const TestTransitions(
           themeChange: ThemeChangeAnimation.fade(duration: Duration(milliseconds: 300)),

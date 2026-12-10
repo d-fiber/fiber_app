@@ -30,22 +30,28 @@
 import 'package:fiber_app/src/app/platform/fiber_platform_family.dart';
 import 'package:fiber_app/src/app/theme/change/theme_change_animation.dart';
 import 'package:fiber_app/src/app/theme/colors/fiber_colors.dart';
+import 'package:fiber_app/src/app/theme/easings/fiber_easings.dart';
 import 'package:fiber_app/src/app/theme/fiber_app_theme.dart';
 import 'package:fiber_app/src/app/theme/fonts/default_font.dart';
 import 'package:fiber_app/src/app/theme/fonts/family_fonts.dart';
 import 'package:fiber_app/src/app/theme/fonts/theme_font_family.dart';
 import 'package:fiber_app/src/app/theme/interaction/family_interaction.dart';
 import 'package:fiber_app/src/app/theme/layout/fiber_layout.dart';
+import 'package:fiber_app/src/app/theme/opacities/fiber_opacities.dart';
+import 'package:fiber_app/src/app/theme/scales/fiber_borders.dart';
 import 'package:fiber_app/src/app/theme/scales/fiber_durations.dart';
 import 'package:fiber_app/src/app/theme/scales/fiber_radii.dart';
 import 'package:fiber_app/src/app/theme/scales/fiber_spacing.dart';
+import 'package:fiber_app/src/app/theme/shadows/fiber_shadows.dart';
 import 'package:fiber_app/src/app/theme/shown_theme.dart';
+import 'package:fiber_app/src/app/theme/sizes/fiber_sizes.dart';
 import 'package:fiber_app/src/app/theme/transitions/fiber_transitions.dart';
 import 'package:flutter/painting.dart';
 
-/// The look of an app made for one family of devices, from its eight
+/// The look of an app made for one family of devices, from its thirteen
 /// parts: its colors, its fonts, its interaction, its spaces, its radii,
-/// its durations, its layout and its transitions.
+/// its borders, its shadows, its opacities, its sizes, its durations, its
+/// easings, its layout and its transitions.
 ///
 /// Each theme library names it `FiberTheme`. The app declares every part
 /// of its theme as a constant of its `Theme`, which the screens read, and
@@ -53,8 +59,8 @@ import 'package:flutter/painting.dart';
 /// theme `FiberApp` holds is the whole theme of the app. `FiberApp` reads
 /// the parts it draws with: the background and the body text, the colors
 /// and the scroll bars of the interaction, and the change of mode of the
-/// transitions. It draws nothing with the spaces, the radii, the durations
-/// and the layout, which only the screens read.
+/// transitions. It draws nothing with the other parts, which only the
+/// screens read.
 ///
 /// [F] is the fonts of the family and [I] its interaction, so that a
 /// mobile app only gives the fonts and the interaction of the mobile theme
@@ -76,16 +82,32 @@ abstract base class FamilyTheme<F extends FamilyFonts, I extends FamilyInteracti
   final FiberRadii _radii;
   // Held so that the theme holds every part, given the same way as the others; FiberApp draws nothing with it.
   // ignore: unused_field
+  final FiberBorders _borders;
+  // Held so that the theme holds every part, given the same way as the others; FiberApp draws nothing with it.
+  // ignore: unused_field
+  final FiberShadows _shadows;
+  // Held so that the theme holds every part, given the same way as the others; FiberApp draws nothing with it.
+  // ignore: unused_field
+  final FiberOpacities _opacities;
+  // Held so that the theme holds every part, given the same way as the others; FiberApp draws nothing with it.
+  // ignore: unused_field
+  final FiberSizes _sizes;
+  // Held so that the theme holds every part, given the same way as the others; FiberApp draws nothing with it.
+  // ignore: unused_field
   final FiberDurations _durations;
+  // Held so that the theme holds every part, given the same way as the others; FiberApp draws nothing with it.
+  // ignore: unused_field
+  final FiberEasings _easings;
   // Held so that the theme holds every part, given the same way as the others; FiberApp draws nothing with it.
   // ignore: unused_field
   final FiberLayout _layout;
   final FiberTransitions _transitions;
 
   /// The theme of an app, from its `colors`, its `fonts`, its
-  /// `interaction`, its `spacing`, its `radii`, its `durations`, its
-  /// `layout` and its `transitions`, for an app of a family of devices,
-  /// whose guidelines give the body text.
+  /// `interaction`, its `spacing`, its `radii`, its `borders`, its
+  /// `shadows`, its `opacities`, its `sizes`, its `durations`, its
+  /// `easings`, its `layout` and its `transitions`, for an app of a family
+  /// of devices, whose guidelines give the body text.
   const FamilyTheme(
     this._family, {
     required this._colors,
@@ -93,7 +115,12 @@ abstract base class FamilyTheme<F extends FamilyFonts, I extends FamilyInteracti
     required this._interaction,
     required this._spacing,
     required this._radii,
+    required this._borders,
+    required this._shadows,
+    required this._opacities,
+    required this._sizes,
     required this._durations,
+    required this._easings,
     required this._layout,
     required this._transitions,
   });

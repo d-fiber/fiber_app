@@ -170,9 +170,15 @@ final class WidgetsFixture {
 }
 
 /// A theme library of the mobile family: its [colors] (the families of
-/// `Colors`), its [fonts] and its [spacing] (the getters of `Fonts` and
-/// `Spacing`).
-String mobileTheme({required String fonts, required String spacing, String colors = defaultColors}) =>
+/// `Colors`), its [fonts], its [spacing], its [borders] and its [sizes]
+/// (the getters of `Fonts`, `Spacing`, `Borders` and `Sizes`).
+String mobileTheme({
+  required String fonts,
+  required String spacing,
+  String colors = defaultColors,
+  String borders = defaultBorders,
+  String sizes = defaultSizes,
+}) =>
     '''
 import 'package:fiber_app/fiber_app.dart';
 import 'package:fiber_app/theme/mobile.dart';
@@ -183,7 +189,12 @@ final class Theme extends FiberTheme {
   static const Interaction interaction = Interaction();
   static const Spacing spacing = Spacing();
   static const Radii radii = Radii();
+  static const Borders borders = Borders();
+  static const Shadows shadows = Shadows();
+  static const Opacities opacities = Opacities();
+  static const Sizes sizes = Sizes();
   static const Durations durations = Durations();
+  static const Easings easings = Easings();
   static const Layout layout = Layout();
   static const Transitions transitions = Transitions();
 
@@ -194,7 +205,12 @@ final class Theme extends FiberTheme {
         interaction: interaction,
         spacing: spacing,
         radii: radii,
+        borders: borders,
+        shadows: shadows,
+        opacities: opacities,
+        sizes: sizes,
         durations: durations,
+        easings: easings,
         layout: layout,
         transitions: transitions,
       );
@@ -270,8 +286,38 @@ final class Radii extends FiberRadii {
   const Radii();
 }
 
+final class Borders extends FiberBorders {
+  const Borders();
+
+  $borders
+}
+
+final class Shadows extends FiberShadows {
+  const Shadows();
+}
+
+final class Opacities extends FiberOpacities {
+  const Opacities();
+}
+
+final class Sizes extends FiberSizes {
+  const Sizes();
+
+  $sizes
+}
+
+final class IconSizes extends FiberIconSizes {
+  const IconSizes();
+
+  double get large => 32;
+}
+
 final class Durations extends FiberDurations {
   const Durations();
+}
+
+final class Easings extends FiberEasings {
+  const Easings();
 }
 
 final class Layout extends FiberLayout {
@@ -294,6 +340,18 @@ final class Transitions extends FiberTransitions {
 /// [family], such as `desktop`.
 String familyTheme({required String family, required String fonts, required String spacing}) =>
     mobileTheme(fonts: fonts, spacing: spacing).replaceFirst('theme/mobile.dart', 'theme/$family.dart');
+
+/// The widths of `Borders` of [mobileTheme]: a thin and a thick one.
+const String defaultBorders = '''
+  double get thin => 1;
+
+  double get thick => 2;
+''';
+
+/// The groups of `Sizes` of [mobileTheme]: the sizes of the icons.
+const String defaultSizes = '''
+  IconSizes get icon => const IconSizes();
+''';
 
 /// The families of `Colors` of [mobileTheme]: action with a link, and an
 /// outline with a separator.

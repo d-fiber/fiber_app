@@ -494,4 +494,32 @@ void main() {
     expect(shown, containsAll(names));
     expect(flutterExports, isEmpty);
   });
+
+  test('the names the shadows, the borders and the easings are drawn with come from fiber_app.dart, '
+      'and each family gives the bases of their parts', () {
+    // Arrange
+    const names = ['Border', 'BorderSide', 'BoxDecoration', 'BoxShadow', 'Cubic', 'DecoratedBox'];
+    const bases = ['FiberBorders', 'FiberShadows', 'FiberOpacities', 'FiberSizes', 'FiberEasings'];
+    final surface = File('lib/src/flutter/flutter_surface.dart').readAsStringSync();
+    final parts = File('lib/src/app/theme/theme_parts.dart').readAsStringSync();
+    final families = [
+      for (final family in ['mobile', 'desktop', 'web']) File('lib/theme/$family.dart').readAsStringSync(),
+    ];
+
+    // Act
+    final shown = RegExp(r'\b(\w+),').allMatches(surface).map((match) => match[1]!).toList();
+    final exported = [
+      for (final base in bases)
+        if (parts.contains('/${_fileOf(base)}.dart')) base,
+    ];
+
+    // Assert
+    expect(shown, containsAll(names));
+    expect(exported, bases);
+    expect(families, everyElement(contains('/fiber_icon_sizes.dart')));
+  });
 }
+
+/// The file of the class [name], such as `fiber_borders` for `FiberBorders`.
+String _fileOf(String name) =>
+    name.replaceAllMapped(RegExp('[A-Z]'), (match) => '_${match[0]!.toLowerCase()}').substring(1);

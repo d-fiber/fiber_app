@@ -33,10 +33,16 @@ import 'package:fiber_app/src/app/theme/colors/fiber_background_colors.dart';
 import 'package:fiber_app/src/app/theme/colors/fiber_colors.dart';
 import 'package:fiber_app/src/app/theme/colors/fiber_text_colors.dart';
 import 'package:fiber_app/src/app/theme/colors/theme_color.dart';
+import 'package:fiber_app/src/app/theme/easings/fiber_easings.dart';
 import 'package:fiber_app/src/app/theme/layout/fiber_layout.dart';
+import 'package:fiber_app/src/app/theme/opacities/fiber_opacities.dart';
+import 'package:fiber_app/src/app/theme/scales/fiber_borders.dart';
 import 'package:fiber_app/src/app/theme/scales/fiber_radii.dart';
 import 'package:fiber_app/src/app/theme/scales/fiber_spacing.dart';
+import 'package:fiber_app/src/app/theme/shadows/fiber_shadows.dart';
+import 'package:fiber_app/src/app/theme/sizes/fiber_sizes.dart';
 import 'package:fiber_app/src/app/theme/transitions/fiber_transitions.dart';
+import 'package:flutter/animation.dart';
 import 'package:flutter/painting.dart';
 
 /// The colors Fiber asks a theme for, written out as `fiber create` writes
@@ -89,6 +95,53 @@ base class TestRadii extends FiberRadii {
   const TestRadii();
 
   double get medium => 8;
+}
+
+/// The widths of the borders of a theme, which Fiber reads none of: a
+/// width of the app's own.
+base class TestBorders extends FiberBorders {
+  const TestBorders();
+
+  double get thin => 1;
+}
+
+/// The shadows of a theme, which Fiber reads none of: a shadow of the
+/// app's own.
+base class TestShadows extends FiberShadows {
+  const TestShadows();
+
+  List<BoxShadow> get card => const <BoxShadow>[BoxShadow(color: Color(0x1F000000), blurRadius: 3)];
+}
+
+/// The opacities of a theme, which Fiber reads none of: an opacity of the
+/// app's own.
+base class TestOpacities extends FiberOpacities {
+  const TestOpacities();
+
+  double get disabled => 0.38;
+}
+
+/// The sizes of a theme, which Fiber reads none of: a group of sizes of
+/// the app's own.
+base class TestSizes extends FiberSizes {
+  const TestSizes();
+
+  TestControlSizes get control => const TestControlSizes();
+}
+
+/// The sizes of the controls of [TestSizes].
+base class TestControlSizes {
+  const TestControlSizes();
+
+  double get medium => 48;
+}
+
+/// The easings of a theme, which Fiber reads none of: an easing of the
+/// app's own.
+base class TestEasings extends FiberEasings {
+  const TestEasings();
+
+  Curve get standard => const Cubic(0.2, 0, 0, 1);
 }
 
 /// The layout of a theme, which Fiber reads none of: a padding of the

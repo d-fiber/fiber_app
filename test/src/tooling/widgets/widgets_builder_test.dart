@@ -278,7 +278,8 @@ final class BrandColors extends FiberActionColors {
     expect([for (final icon in outcome.theme!.icons) icon.name], hasLength(mobile.FiberIcons.values.length));
     final icon = outcome.code('icon/icon.g.dart');
     expect(icon, contains("import 'package:fiber_app/theme/mobile.dart' show FiberIcons;"));
-    expect(icon, contains('static const double defaultSize = 24;'));
+    expect(icon, contains('size: size ?? Theme.sizes.icon.standard,'));
+    expect(outcome.theme!.iconSize, 'Theme.sizes.icon.standard');
     expect(icon, contains(': _icon = FiberIcons.heartFill;'));
     expect(icon, contains('/// android `favorite`, ios `heart_fill`.'));
     expect(icon, contains('color: color ?? Theme.colors.text.primary,'));
@@ -334,6 +335,35 @@ final class BrandColors extends FiberActionColors {
     expect(outcome.compileErrors, isEmpty);
     expect(outcome.theme!.icons, hasLength(web.FiberIcons.values.length));
     expect(outcome.code('icon/icon.g.dart'), isNot(contains('Icon.heartFill(')));
+  });
+
+  test('a separator draws its line in the thinnest width of the borders unless given', () async {
+    // Act
+    final outcome = await fixture.build(
+      scenario: 'separator_borders',
+      theme: mobileTheme(fonts: _fonts, spacing: _spacing),
+      usage: 'const Separator.small(), const Separator.large(thickness: 2),',
+    );
+
+    // Assert
+    expect(outcome.compileErrors, isEmpty);
+    expect(outcome.theme!.separatorThickness, 'Theme.borders.thin');
+    expect(outcome.code('layout/separator.g.dart'), contains('thickness: thickness ?? Theme.borders.thin,'));
+  });
+
+  test('a theme without borders nor icon sizes keeps a line of 1 and icons of 24', () async {
+    // Act
+    final outcome = await fixture.build(
+      scenario: 'no_borders',
+      theme: mobileTheme(fonts: _fonts, spacing: _spacing, borders: '', sizes: ''),
+      usage: 'const Separator.small(), const Icon.add(size: 16),',
+    );
+
+    // Assert
+    expect(outcome.compileErrors, isEmpty);
+    expect(outcome.theme!.separatorThickness, isNull);
+    expect(outcome.theme!.iconSize, isNull);
+    expect(outcome.code('icon/icon.g.dart'), contains('static const double defaultSize = 24;'));
   });
 
   test('a library without a theme class writes nothing', () async {

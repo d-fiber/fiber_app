@@ -61,7 +61,8 @@
 /// with a Cupertino glyph for macOS, a Fluent glyph for Windows and a Yaru
 /// glyph for Linux, and a scale measured for each; an icon one of the
 /// three cannot draw is not there. The generated `Icon` has one
-/// constructor per icon, such as `Icon.heartFill()`.
+/// constructor per icon, such as `Icon.heartFill()`, drawn at the `standard`
+/// size of `FiberIconSizes`, 16, unless the screen gives a size.
 ///
 /// The names of Flutter that a `ThemeChangeAnimation.custom` draws the
 /// change of mode with, such as `ClipRect`, `Align`, `Transform` and
@@ -69,6 +70,7 @@
 library;
 
 export 'package:fiber_app/src/app/theme/desktop/fiber_fonts.dart';
+export 'package:fiber_app/src/app/theme/desktop/fiber_icon_sizes.dart';
 export 'package:fiber_app/src/app/theme/desktop/fiber_icons.g.dart';
 export 'package:fiber_app/src/app/theme/desktop/fiber_interaction.dart';
 export 'package:fiber_app/src/app/theme/desktop/fiber_theme.dart';

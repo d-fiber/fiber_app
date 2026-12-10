@@ -33,17 +33,24 @@ import 'package:fiber_app/src/app/theme/desktop/fiber_fonts.dart';
 import 'package:fiber_app/src/app/theme/desktop/fiber_interaction.dart';
 import 'package:fiber_app/src/app/theme/desktop/standard_fonts.dart';
 import 'package:fiber_app/src/app/theme/desktop/standard_interaction.dart';
+import 'package:fiber_app/src/app/theme/easings/standard_easings.dart';
 import 'package:fiber_app/src/app/theme/family_theme.dart';
 import 'package:fiber_app/src/app/theme/layout/standard_layout.dart';
+import 'package:fiber_app/src/app/theme/opacities/standard_opacities.dart';
+import 'package:fiber_app/src/app/theme/scales/standard_borders.dart';
 import 'package:fiber_app/src/app/theme/scales/standard_durations.dart';
 import 'package:fiber_app/src/app/theme/scales/standard_radii.dart';
 import 'package:fiber_app/src/app/theme/scales/standard_spacing.dart';
+import 'package:fiber_app/src/app/theme/shadows/standard_shadows.dart';
+import 'package:fiber_app/src/app/theme/sizes/standard_sizes.dart';
 import 'package:fiber_app/src/app/theme/transitions/standard_transitions.dart';
 
 /// The look of the app, for macOS, Windows and Linux computers: its colors in
 /// the light and the dark mode, its fonts, how its controls answer a mouse and
-/// a keyboard, its spaces, the radii of its corners and the pace of its
-/// animations, the layout of its screens and its transitions.
+/// a keyboard, its spaces, the radii of its corners, the widths of its
+/// borders, its shadows, its opacities, the sizes of its components, the pace
+/// and the easings of its animations, the layout of its screens and its
+/// transitions.
 ///
 /// `fiber create` writes it in `lib/src/common/theme/`, one file for each
 /// part, each the app's own class with every base value written out, so
@@ -54,9 +61,9 @@ import 'package:fiber_app/src/app/theme/transitions/standard_transitions.dart';
 /// way, so that `FiberApp` holds the whole theme of the app: `FiberApp`
 /// paints the background and the body text with the colors and the fonts,
 /// draws the scroll bars and gives the widgets of Material the colors of
-/// the interaction, and plays the change of mode of the transitions. The
-/// spaces, the radii, the durations and the layout are only read by the
-/// screens.
+/// the interaction, and plays the change of mode of the transitions. Every
+/// other part is only read by the screens, and the size of the icons by the
+/// generated `Icon`.
 ///
 /// ```dart
 /// final class Theme extends FiberTheme {
@@ -65,7 +72,12 @@ import 'package:fiber_app/src/app/theme/transitions/standard_transitions.dart';
 ///   static const Interaction interaction = Interaction();
 ///   static const Spacing spacing = Spacing();
 ///   static const Radii radii = Radii();
+///   static const Borders borders = Borders();
+///   static const Shadows shadows = Shadows();
+///   static const Opacities opacities = Opacities();
+///   static const Sizes sizes = Sizes();
 ///   static const Durations durations = Durations();
+///   static const Easings easings = Easings();
 ///   static const Layout layout = Layout();
 ///   static const Transitions transitions = Transitions();
 ///
@@ -76,7 +88,12 @@ import 'package:fiber_app/src/app/theme/transitions/standard_transitions.dart';
 ///         interaction: interaction,
 ///         spacing: spacing,
 ///         radii: radii,
+///         borders: borders,
+///         shadows: shadows,
+///         opacities: opacities,
+///         sizes: sizes,
 ///         durations: durations,
+///         easings: easings,
 ///         layout: layout,
 ///         transitions: transitions,
 ///       );
@@ -99,16 +116,22 @@ abstract base class FiberTheme extends FamilyTheme<FiberFonts, FiberInteraction>
   /// the system.
   static const FiberTheme standard = _StandardTheme();
 
-  /// The theme of the app, from its eight parts: its [colors], its
+  /// The theme of the app, from its thirteen parts: its [colors], its
   /// [fonts], its [interaction], its [spacing], its [radii], its
-  /// [durations], its [layout] and its [transitions].
+  /// [borders], its [shadows], its [opacities], its [sizes], its
+  /// [durations], its [easings], its [layout] and its [transitions].
   const FiberTheme({
     required super.colors,
     required super.fonts,
     required super.interaction,
     required super.spacing,
     required super.radii,
+    required super.borders,
+    required super.shadows,
+    required super.opacities,
+    required super.sizes,
     required super.durations,
+    required super.easings,
     required super.layout,
     required super.transitions,
   }) : super(FiberPlatformFamily.desktop);
@@ -122,7 +145,12 @@ final class _StandardTheme extends FiberTheme {
         interaction: const StandardInteraction(),
         spacing: const StandardSpacing(),
         radii: const StandardRadii(),
+        borders: const StandardBorders(),
+        shadows: const StandardShadows(),
+        opacities: const StandardOpacities(),
+        sizes: const StandardSizes(),
         durations: const StandardDurations(),
+        easings: const StandardEasings(),
         layout: const StandardLayout(),
         transitions: const StandardTransitions(),
       );

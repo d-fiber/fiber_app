@@ -40,6 +40,8 @@ import 'package:fiber_app/src/app/theme/web/standard_interaction.dart';
 import 'package:fiber_app/theme/web.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../../../support/theme_values.dart';
+
 final class _Fonts extends StandardFonts {
   const _Fonts();
 
@@ -57,7 +59,12 @@ final class _Theme extends FiberTheme {
         interaction: const StandardInteraction(),
         spacing: const StandardSpacing(),
         radii: const StandardRadii(),
+        borders: const TestBorders(),
+        shadows: const TestShadows(),
+        opacities: const TestOpacities(),
+        sizes: const TestSizes(),
         durations: const StandardDurations(),
+        easings: const TestEasings(),
         layout: const StandardLayout(),
         transitions: const StandardTransitions(),
       );

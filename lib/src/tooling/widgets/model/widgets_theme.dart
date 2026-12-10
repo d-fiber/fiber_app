@@ -46,8 +46,10 @@ import 'package:fiber_app/src/tooling/widgets/model/theme_value.dart';
 ///   textColor: 'Theme.colors.text.primary',
 ///   linkColor: 'Theme.colors.action.link',
 ///   separatorColor: 'Theme.colors.outline.separator',
+///   separatorThickness: 'Theme.borders.thin',
 ///   iconsLibrary: Uri.parse('package:fiber_app/theme/mobile.dart'),
 ///   icons: [ThemeValue(name: 'add', docs: [])],
+///   iconSize: 'Theme.sizes.icon.standard',
 /// );
 /// ```
 final class WidgetsTheme {
@@ -81,6 +83,11 @@ final class WidgetsTheme {
   /// theme has none: each `Separator` then asks for its color.
   final String? separatorColor;
 
+  /// The code of the thickness of a separator that gives none, the first
+  /// width of the borders, the thinnest; `null` when the theme has no
+  /// borders: each `Separator` then draws a line of 1.
+  final String? separatorThickness;
+
   /// The theme library of the family of the app, such as
   /// `package:fiber_app/theme/mobile.dart`, which gives its `FiberIcons`;
   /// `null` when the theme imports none.
@@ -89,6 +96,12 @@ final class WidgetsTheme {
   /// Every icon of the `FiberIcons` of [iconsLibrary], one `Icon`
   /// constructor each.
   final List<ThemeValue> icons;
+
+  /// The code of the size of an icon that gives none, the `standard` of
+  /// the group of icon sizes of the theme, which follows the system the
+  /// app runs on; `null` when the theme has none: each `Icon` then draws
+  /// at 24.
+  final String? iconSize;
 
   /// The names of a theme.
   const WidgetsTheme({
@@ -101,7 +114,9 @@ final class WidgetsTheme {
     required this.textColor,
     required this.linkColor,
     required this.separatorColor,
+    required this.separatorThickness,
     required this.iconsLibrary,
     required this.icons,
+    required this.iconSize,
   });
 }

@@ -204,9 +204,14 @@ String _spaceFunctions(WidgetsTheme theme) => [
 ].join('\n');
 
 String _icon(WidgetsTheme theme) {
+  final iconSize = theme.iconSize;
   final library = StringBuffer()
     ..writeln('/// An icon of the family of the app, one constructor for each, drawn with')
-    ..writeln('/// the glyph of the system it runs on, [defaultSize] logical pixels wide, in')
+    ..writeln(
+      iconSize == null
+          ? '/// the glyph of the system it runs on, [defaultSize] logical pixels wide, in'
+          : '/// the glyph of the system it runs on, `$iconSize` logical pixels wide, in',
+    )
     ..writeln('/// `${theme.textColor}` unless [size] and [color] say otherwise:')
     ..writeln('///')
     ..writeln('/// ```dart')
@@ -226,15 +231,27 @@ String _icon(WidgetsTheme theme) {
       '/// Icon.${theme.icons.first.name}(animation: IconAnimation.pop(duration: Theme.durations.normal), animateOn: count);',
     )
     ..writeln('/// ```')
-    ..writeln('final class Icon extends StatelessWidget {')
-    ..writeln('  /// The size of an icon that gives none, the size Material and iOS draw')
-    ..writeln('  /// their icons at.')
-    ..writeln('  static const double defaultSize = 24;')
-    ..writeln()
+    ..writeln('final class Icon extends StatelessWidget {');
+  if (iconSize == null) {
+    library
+      ..writeln('  /// The size of an icon that gives none, the size Material and iOS draw')
+      ..writeln('  /// their icons at.')
+      ..writeln('  static const double defaultSize = 24;')
+      ..writeln();
+  }
+  library
     ..writeln('  final FamilyIcon _icon;')
     ..writeln()
-    ..writeln('  /// The side of the square of the icon, in logical pixels.')
-    ..writeln('  final double size;')
+    ..writeln(
+      iconSize == null
+          ? '  /// The side of the square of the icon, in logical pixels.'
+          : '  /// The side of the square of the icon, in logical pixels, `$iconSize`,',
+    );
+  if (iconSize != null) {
+    library.writeln('  /// the size the system the app runs on draws its icons at, when null.');
+  }
+  library
+    ..writeln('  final double${iconSize == null ? '' : '?'} size;')
     ..writeln()
     ..writeln('  /// The color of the icon, `${theme.textColor}` when null.')
     ..writeln('  final Color? color;')
@@ -259,7 +276,7 @@ String _icon(WidgetsTheme theme) {
       ..write(_docs(value: icon, last: 'The icon `FiberIcons.${icon.name}`.'))
       ..writeln('  const Icon.${icon.name}({')
       ..writeln('    super.key,')
-      ..writeln('    this.size = defaultSize,')
+      ..writeln(iconSize == null ? '    this.size = defaultSize,' : '    this.size,')
       ..writeln('    this.color,')
       ..writeln('    this.semanticLabel,')
       ..writeln('    this.useScale = true,')
@@ -272,7 +289,7 @@ String _icon(WidgetsTheme theme) {
     ..writeln('  @override')
     ..writeln('  Widget build(BuildContext context) => FiberIcon(')
     ..writeln('    _icon,')
-    ..writeln('    size: size,')
+    ..writeln(iconSize == null ? '    size: size,' : '    size: size ?? $iconSize,')
     ..writeln('    color: color ?? ${theme.textColor},')
     ..writeln('    semanticLabel: semanticLabel,')
     ..writeln('    useScale: useScale,')
@@ -534,6 +551,7 @@ String _gap(WidgetsTheme theme) {
 String _separator(WidgetsTheme theme) {
   final example = theme.spaces.first.name;
   final color = theme.separatorColor;
+  final thickness = theme.separatorThickness;
   final colorDoc = color == null ? 'The color of the line.' : 'The color of the line, `$color` when null.';
   final library = StringBuffer()
     ..writeln('/// A thin line with a space of `${theme.spacingCode}` on each side, one')
@@ -554,8 +572,12 @@ String _separator(WidgetsTheme theme) {
     ..writeln('  /// $colorDoc')
     ..writeln('  final Color${color == null ? '' : '?'} color;')
     ..writeln()
-    ..writeln('  /// The thickness of the line, in logical pixels.')
-    ..writeln('  final double thickness;')
+    ..writeln(
+      thickness == null
+          ? '  /// The thickness of the line, in logical pixels.'
+          : '  /// The thickness of the line, in logical pixels, `$thickness` when null.',
+    )
+    ..writeln('  final double${thickness == null ? '' : '?'} thickness;')
     ..writeln()
     ..writeln('  /// The space left empty before the start of the line.')
     ..writeln('  final double indent;')
@@ -572,7 +594,7 @@ String _separator(WidgetsTheme theme) {
       ..writeln('  const Separator.${space.name}({')
       ..writeln('    super.key,')
       ..writeln('    ${color == null ? 'required ' : ''}this.color,')
-      ..writeln('    this.thickness = 1,')
+      ..writeln(thickness == null ? '    this.thickness = 1,' : '    this.thickness,')
       ..writeln('    this.indent = 0,')
       ..writeln('    this.endIndent = 0,')
       ..writeln('    this.axis = Axis.vertical,')
@@ -583,7 +605,7 @@ String _separator(WidgetsTheme theme) {
     ..writeln('  @override')
     ..writeln('  Widget build(BuildContext context) => FiberSeparator(')
     ..writeln('    color: ${color == null ? 'color' : 'color ?? $color'},')
-    ..writeln('    thickness: thickness,')
+    ..writeln(thickness == null ? '    thickness: thickness,' : '    thickness: thickness ?? $thickness,')
     ..writeln('    space: _space(),')
     ..writeln('    indent: indent,')
     ..writeln('    endIndent: endIndent,')

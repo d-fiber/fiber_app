@@ -40,8 +40,10 @@ import 'package:source_gen/source_gen.dart';
 /// The parts are found by their type, not by their name: the static field
 /// whose class extends `FiberFonts` gives the styles of `Text`, the one
 /// that extends `FiberSpacing` the spaces of `Gap` and `Separator`, the
-/// one that extends `FiberColors` their colors. Every public getter of a
-/// part counts, those of the app and those it inherits from Fiber, each
+/// one that extends `FiberColors` their colors, the first width of the one
+/// that extends `FiberBorders` the thickness of `Separator`, and the
+/// `standard` of the group of the one that extends `FiberSizes` the size of
+/// `Icon`. Every public getter of a part counts, those of the app and those it inherits from Fiber, each
 /// with the first documentation found from the app up to Fiber.
 ///
 /// The icons come from the theme library of the family the theme imports,
@@ -75,8 +77,10 @@ WidgetsTheme? readWidgetsTheme(LibraryElement library) {
     textColor: textColor,
     linkColor: colorAt(const <String>['action', 'link']) ?? brandColor,
     separatorColor: colorAt(const <String>['outline', 'separator']),
+    separatorThickness: _thinnestBorderOf(theme: theme, themeName: themeName),
     iconsLibrary: family?.uri,
     icons: family == null ? const <ThemeValue>[] : _iconsOf(family),
+    iconSize: _iconSizeOf(theme: theme, themeName: themeName, library: library),
   );
 }
 
@@ -122,6 +126,39 @@ const TypeChecker _theme = TypeChecker.typeNamedLiterally('FiberAppTheme', inPac
 const TypeChecker _fonts = TypeChecker.typeNamedLiterally('FamilyFonts', inPackage: 'fiber_app');
 const TypeChecker _spacing = TypeChecker.typeNamedLiterally('FiberSpacing', inPackage: 'fiber_app');
 const TypeChecker _colors = TypeChecker.typeNamedLiterally('FiberColors', inPackage: 'fiber_app');
+const TypeChecker _borders = TypeChecker.typeNamedLiterally('FiberBorders', inPackage: 'fiber_app');
+const TypeChecker _sizes = TypeChecker.typeNamedLiterally('FiberSizes', inPackage: 'fiber_app');
+const TypeChecker _iconSizes = TypeChecker.typeNamedLiterally('FamilyIconSizes', inPackage: 'fiber_app');
+
+/// The code of the first width of the borders of [theme], the thinnest,
+/// such as `Theme.borders.thin`, or `null` when the theme has no borders
+/// or they give no width.
+String? _thinnestBorderOf({required ClassElement theme, required String themeName}) {
+  final borders = _partOf(theme: theme, checker: _borders);
+  if (borders == null) return null;
+  final widths = _valuesOf(type: borders.type, isWanted: (type) => type.isDartCoreDouble);
+  return widths.isEmpty ? null : '$themeName.${borders.name}.${widths.first.name}';
+}
+
+/// The code of the `standard` size of the group of icon sizes of [theme],
+/// such as `Theme.sizes.icon.standard`, or `null` when its sizes give no
+/// group that extends `FiberIconSizes`.
+String? _iconSizeOf({required ClassElement theme, required String themeName, required LibraryElement library}) {
+  final sizes = _partOf(theme: theme, checker: _sizes);
+  if (sizes == null) return null;
+  for (InterfaceElement? element = sizes.type.element; element != null; element = element.supertype?.element) {
+    for (final getter in element.getters) {
+      final returned = getter.returnType;
+      final name = getter.name;
+      if (getter.isStatic || name == null || returned is! InterfaceType) continue;
+      if (!_iconSizes.isAssignableFromType(returned)) continue;
+      final standard = returned.element.lookUpGetter(name: 'standard', library: library);
+      if (standard == null || !standard.returnType.isDartCoreDouble) continue;
+      return '$themeName.${sizes.name}.$name.standard';
+    }
+  }
+  return null;
+}
 
 /// A part of the theme: the static field [name] of the theme class, of
 /// [type].

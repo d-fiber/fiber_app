@@ -58,7 +58,8 @@
 /// It also gives `FiberIcons`, the icons the app draws, each a `ThemeIcon`
 /// with one Lucide glyph for every browser, and a scale measured for it;
 /// Lucide draws no filled icon, so there is none. The generated `Icon` has
-/// one constructor per icon, such as `Icon.heart()`.
+/// one constructor per icon, such as `Icon.heart()`, drawn at the `standard`
+/// size of `FiberIconSizes`, 24, unless the screen gives a size.
 ///
 /// The names of Flutter that a `ThemeChangeAnimation.custom` draws the
 /// change of mode with, such as `ClipRect`, `Align`, `Transform` and
@@ -67,6 +68,7 @@ library;
 
 export 'package:fiber_app/src/app/theme/theme_parts.dart';
 export 'package:fiber_app/src/app/theme/web/fiber_fonts.dart';
+export 'package:fiber_app/src/app/theme/web/fiber_icon_sizes.dart';
 export 'package:fiber_app/src/app/theme/web/fiber_icons.g.dart';
 export 'package:fiber_app/src/app/theme/web/fiber_interaction.dart';
 export 'package:fiber_app/src/app/theme/web/fiber_theme.dart';

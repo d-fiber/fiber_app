@@ -61,7 +61,9 @@
 /// It also gives `FiberIcons`, the icons the app draws, each a `ThemeIcon`
 /// with a Material glyph for Android and a Cupertino glyph for iOS, and a
 /// scale measured for each; the generated `Icon` has one constructor per
-/// icon, such as `Icon.heartFill()`.
+/// icon, such as `Icon.heartFill()`, drawn at the `standard` size of
+/// `FiberIconSizes`, 24 on Android and 22 on iOS, unless the screen gives a
+/// size.
 ///
 /// The names of Flutter that a `ThemeChangeAnimation.custom` draws the
 /// change of mode with, such as `ClipRect`, `Align`, `Transform` and
@@ -69,6 +71,7 @@
 library;
 
 export 'package:fiber_app/src/app/theme/mobile/fiber_fonts.dart';
+export 'package:fiber_app/src/app/theme/mobile/fiber_icon_sizes.dart';
 export 'package:fiber_app/src/app/theme/mobile/fiber_icons.g.dart';
 export 'package:fiber_app/src/app/theme/mobile/fiber_interaction.dart';
 export 'package:fiber_app/src/app/theme/mobile/fiber_theme.dart';
