@@ -33,7 +33,7 @@ import 'package:fiber_app/src/tooling/strings/errors/command_exit.dart';
 import 'package:fiber_app/src/tooling/strings/options/command_line_exception.dart';
 import 'package:fiber_app_lints/strings.dart';
 
-/// Why a command of `strings` stops before doing its work, with what it
+/// Why a command of `strings` stops before the end of its work, with what it
 /// tells the user and the exit code a script reads.
 ///
 /// Throw it from any step of a command: the command prints it and sets the
@@ -44,7 +44,8 @@ sealed class CommandFailure implements Exception {
   /// The exit code of the process.
   CommandExit get exit;
 
-  /// The lines written on stderr, which say what is wrong and how to fix it.
+  /// The lines written on stderr, which say what is wrong and how to fix it,
+  /// none when the command already said it on stdout.
   List<String> get lines;
 
   /// Writes [lines] on stderr and sets the exit code to [exit].
@@ -153,4 +154,44 @@ final class MissingLibFolder extends CommandFailure {
 
   @override
   List<String> get lines => ['No lib folder in $folder: $_advice'];
+}
+
+/// The failure of writing a file the command changes: the CSV file, the
+/// generated file, or a Dart file whose getters it renames.
+///
+/// The files written before it stay written, and the CSV file is the last
+/// one a command writes, so running the command again once the file is
+/// writable finishes the work.
+///
+/// ```text
+/// Cannot write lib/gen/app/strings.g.dart (Permission denied): make it writable, then run again.
+/// ```
+final class UnwritableFile extends CommandFailure {
+  /// The file, as the command reaches it.
+  final String path;
+
+  /// What the file system answered (`Permission denied`).
+  final String reason;
+
+  /// The failure of writing the file at [path], for [reason].
+  const UnwritableFile({required this.path, required this.reason});
+
+  @override
+  CommandExit get exit => CommandExit.cannotWrite;
+
+  @override
+  List<String> get lines => ['Cannot write $path ($reason): make it writable, then run again.'];
+}
+
+/// The end of `unused --fail` when the code never reaches some strings,
+/// already listed on stdout, so a CI step fails.
+final class UnusedStringsFound extends CommandFailure {
+  /// The failure of `unused --fail` that found unused strings.
+  const UnusedStringsFound();
+
+  @override
+  CommandExit get exit => CommandExit.unusedFound;
+
+  @override
+  List<String> get lines => const [];
 }

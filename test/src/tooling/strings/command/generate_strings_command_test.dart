@@ -180,4 +180,37 @@ void main() {
       ),
     );
   });
+
+  test('a read-only generated file exits with 73 and a message, no stack trace', () async {
+    // Arrange
+    final package = packageWith({'assets/strings.csv': _csv, 'lib/gen/app/strings.g.dart': ''});
+    Process.runSync('chmod', ['444', p.join(package, 'lib/gen/app/strings.g.dart')]);
+
+    // Act
+    final result = await runScript(script: 'strings', arguments: ['assets/strings.csv'], package: package);
+
+    // Assert
+    expect(result.exitCode, 73);
+    expect(result.stdout, isEmpty);
+    expect(
+      result.stderr,
+      'Cannot write lib/gen/app/strings.g.dart (Permission denied): make it writable, then run again.\n',
+    );
+    expect(File(p.join(package, 'lib/gen/app/strings.g.dart')).readAsStringSync(), isEmpty);
+  }, skip: Platform.isWindows ? 'chmod is not available' : false);
+
+  test('an output that is a folder exits with 73 and a message', () async {
+    // Arrange
+    final package = packageWith({'assets/strings.csv': _csv});
+    Directory(p.join(package, 'lib/gen/app/strings.g.dart')).createSync(recursive: true);
+
+    // Act
+    final result = await runScript(script: 'strings', arguments: ['assets/strings.csv'], package: package);
+
+    // Assert
+    expect(result.exitCode, 73);
+    expect(result.stderr, startsWith('Cannot write lib/gen/app/strings.g.dart ('));
+    expect(result.stderr, endsWith('): make it writable, then run again.\n'));
+    expect(result.stderr, isNot(contains('Unhandled exception')));
+  });
 }

@@ -50,7 +50,11 @@ enum CommandExit {
 
   /// The CSV file cannot be read, or `unused` and `clean` run from a folder
   /// without `lib`.
-  noInput(66);
+  noInput(66),
+
+  /// The CSV file, the generated file or a Dart file of the package cannot
+  /// be written: it or its folder is read-only, or it is a folder.
+  cannotWrite(73);
 
   /// The exit code of the process.
   final int code;

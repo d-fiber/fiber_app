@@ -29,6 +29,7 @@
 
 import 'dart:io';
 
+import 'package:fiber_app/src/tooling/strings/code/package_file_writer.dart';
 import 'package:fiber_app/src/tooling/strings/code/package_format.dart';
 import 'package:fiber_app/src/tooling/strings/csv/csv_decoding.dart';
 import 'package:fiber_app/src/tooling/strings/errors/command_failure.dart';
@@ -100,15 +101,20 @@ final class StringsCsv {
   StringsCsv withText(String text) => StringsCsv._(path: path, text: text, table: StringTable.parse(text));
 
   /// Writes [text] to the file at [path].
-  Future<void> save() => File(path).writeAsString(text);
+  ///
+  /// Throws an [UnwritableFile] when the file cannot be written.
+  Future<void> save() => writePackageFile(path: path, text: text);
 
   /// Writes the getters of [table] to the Dart file at [output], creating
   /// its folder when needed. Its `Language` implements `TaggedLanguage`
   /// when the package of [output] depends on `fiber_app`.
+  ///
+  /// Throws an [UnwritableFile] when the file cannot be written.
   Future<void> writeGeneratedFile(String output) async {
-    final file = File(output);
     final format = await formatLibraryFor(output);
-    await file.parent.create(recursive: true);
-    await file.writeAsString(writeStrings(table: table, csvPath: path, format: format));
+    await writePackageFile(
+      path: output,
+      text: writeStrings(table: table, csvPath: path, format: format),
+    );
   }
 }

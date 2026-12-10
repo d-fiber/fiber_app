@@ -27,21 +27,19 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'dart:io';
-
 import 'package:fiber_app/src/tooling/shared/command/command_name.dart';
 import 'package:fiber_app/src/tooling/shared/console/command_console.dart';
 import 'package:fiber_app/src/tooling/strings/code/unused_strings.dart';
 import 'package:fiber_app/src/tooling/strings/command/csv_command.dart';
-import 'package:fiber_app/src/tooling/strings/errors/command_exit.dart';
+import 'package:fiber_app/src/tooling/strings/errors/command_failure.dart';
 import 'package:fiber_app/src/tooling/strings/options/string_option.dart';
 import 'package:fiber_app/src/tooling/strings/options/string_options.dart';
 
 /// The `unused` command: lists the strings of the CSV file that the code of
 /// the package in the current folder never reaches.
 ///
-/// With `--fail`, finding one exits with [CommandExit.unusedFound], for a
-/// CI step. `dart run fiber_app:strings_unused` runs it.
+/// With `--fail`, finding one ends with [UnusedStringsFound], exit code 1,
+/// for a CI step. `dart run fiber_app:strings_unused` runs it.
 ///
 /// ```sh
 /// dart run fiber_app:strings_unused assets/strings.csv --include-test --fail
@@ -63,8 +61,6 @@ final class UnusedStringsCommand extends CsvCommand {
       return;
     }
     console.writeList(title: '${unused.length} unused strings:', items: unused.chains);
-    if (options.failOnUnused) {
-      exitCode = CommandExit.unusedFound.code;
-    }
+    if (options.failOnUnused) throw const UnusedStringsFound();
   }
 }

@@ -56,6 +56,7 @@ void main() {
     // Assert
     expect(result.exitCode, 1);
     expect(result.stdout, '1 unused strings:\n  S.common.cancel\n');
+    expect(result.stderr, isEmpty);
   });
 
   test('without --fail, finding unused strings is not a failure', () async {

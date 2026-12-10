@@ -27,17 +27,18 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'dart:io';
-
 import 'package:fiber_app/src/tooling/shared/command/change_approval.dart';
 import 'package:fiber_app/src/tooling/shared/command/command_name.dart';
 import 'package:fiber_app/src/tooling/shared/console/command_console.dart';
 import 'package:fiber_app/src/tooling/shared/files/dart_files.dart';
+import 'package:fiber_app/src/tooling/strings/code/package_file_writer.dart';
 import 'package:fiber_app/src/tooling/strings/command/csv_command.dart';
 import 'package:fiber_app/src/tooling/strings/csv/strings_csv.dart';
+import 'package:fiber_app/src/tooling/strings/errors/command_failure.dart';
 import 'package:fiber_app/src/tooling/strings/options/string_option.dart';
 import 'package:fiber_app/src/tooling/strings/options/string_options.dart';
 import 'package:fiber_app_lints/strings.dart';
+import 'package:path/path.dart' as p;
 
 /// Moves every text written on more than one row of the CSV file to one
 /// row of the group `common`, renames the chains `S.<group>.<id>` of
@@ -52,6 +53,11 @@ import 'package:fiber_app_lints/strings.dart';
 ///
 /// A string of a group that some code reads whole, as `final texts =
 /// S.tasks;`, stays where it is: moving it would break that code.
+///
+/// The generated file and the Dart files are written before the CSV file,
+/// so a file that cannot be written stops it with an [UnwritableFile]
+/// while the CSV file still holds the repeated texts: running it again once
+/// the file is writable finishes the work.
 final class CommonStringsCommand extends CsvCommand {
   /// The command, named [name] in its usage line.
   const CommonStringsCommand([super.name = const CommandName('fiber_app:strings_common')]);
@@ -87,9 +93,9 @@ final class CommonStringsCommand extends CsvCommand {
     if (!ChangeApproval.move.isGranted(mode: options.cleanMode, console: console)) return;
     final moved = CommonStrings.of(csv: csv.text, repeated: repeated);
     final written = csv.withText(moved.csv);
-    await written.save();
-    final renamedFiles = await _renameChains(files: files, renames: moved.renames);
     await written.writeGeneratedFile(options.output);
+    final renamedFiles = await _renameChains(files: files, renames: moved.renames);
+    await written.save();
     console.out.writeln(
       'Moved ${repeated.length} texts to common, renamed them in '
       '$renamedFiles files, wrote ${options.output}',
@@ -127,7 +133,7 @@ final class CommonStringsCommand extends CsvCommand {
     for (final MapEntry(key: path, value: source) in files.entries) {
       final renamed = StringChains.of(source).renamed(renames);
       if (renamed != source) {
-        await File(path).writeAsString(renamed);
+        await writePackageFile(path: path, text: renamed);
         renamedFiles++;
       }
     }
@@ -137,10 +143,10 @@ final class CommonStringsCommand extends CsvCommand {
   /// The chains of the rows of [string], separated by commas.
   static String _chainsOf(RepeatedString string) => string.keys.map((key) => key.chain).join(', ');
 
-  /// The text of every Dart file of `lib/` and `test/`, by path, the
-  /// generated file of the strings left out.
+  /// The text of every Dart file of `lib/` and `test/`, by path from the
+  /// package (`lib/main.dart`), the generated file of the strings left out.
   static Future<Map<String, String>> _dartFiles({required String generated}) async => {
     for (final file in dartFilesOf(project: '.', folders: const ['lib', 'test'], generated: generated))
-      file.path: await file.readAsString(),
+      p.normalize(file.path): await file.readAsString(),
   };
 }

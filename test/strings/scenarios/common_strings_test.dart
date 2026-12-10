@@ -97,4 +97,19 @@ void main() {
     expect(result.stdout, contains('nothing to move'));
     expect(File(p.join(app, _csvPath)).readAsStringSync(), _csv);
   });
+
+  test('a read-only Dart file exits with 73 and the CSV file keeps its rows', () async {
+    // Arrange
+    const view = 'lib/src/features/settings/settings_view.dart';
+    final app = packageWith(<String, String>{_csvPath: _csv, view: 'final title = S.settings.title;\n'});
+    Process.runSync('chmod', <String>['444', p.join(app, view)]);
+
+    // Act
+    final result = await runScript(script: 'strings_common', arguments: <String>[_csvPath, '--yes'], package: app);
+
+    // Assert
+    expect(result.exitCode, 73);
+    expect(result.stderr, 'Cannot write $view (Permission denied): make it writable, then run again.\n');
+    expect(File(p.join(app, _csvPath)).readAsStringSync(), _csv);
+  }, skip: Platform.isWindows ? 'chmod is not available' : false);
 }

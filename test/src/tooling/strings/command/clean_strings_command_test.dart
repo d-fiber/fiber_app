@@ -68,4 +68,51 @@ void main() {
     );
     expect(File(p.join(package, 'lib/gen/app/strings.g.dart')).readAsStringSync(), isNot(contains('cancel')));
   });
+
+  test('a read-only CSV file exits with 73 and keeps its rows', () async {
+    // Arrange
+    final package = packageWith({'assets/strings.csv': _csv, 'lib/main.dart': 'final label = S.common.next;\n'});
+    Process.runSync('chmod', ['444', p.join(package, 'assets/strings.csv')]);
+
+    // Act
+    final result = await runScript(
+      script: 'strings_clean',
+      arguments: ['assets/strings.csv', '--yes'],
+      package: package,
+    );
+
+    // Assert
+    expect(result.exitCode, 73);
+    expect(result.stderr, 'Cannot write assets/strings.csv (Permission denied): make it writable, then run again.\n');
+    expect(result.stdout, isNot(contains('Removed')));
+    expect(File(p.join(package, 'assets/strings.csv')).readAsStringSync(), _csv);
+  }, skip: Platform.isWindows ? 'chmod is not available' : false);
+
+  test('a read-only generated file exits with 73, and a run once it is writable cleans', () async {
+    // Arrange
+    final package = packageWith({
+      'assets/strings.csv': _csv,
+      'lib/main.dart': 'final label = S.common.next;\n',
+      'lib/gen/app/strings.g.dart': '',
+    });
+    final generated = p.join(package, 'lib/gen/app/strings.g.dart');
+    Process.runSync('chmod', ['444', generated]);
+    final arguments = ['assets/strings.csv', '--yes'];
+
+    // Act
+    final refused = await runScript(script: 'strings_clean', arguments: arguments, package: package);
+    final csvAfterRefusal = File(p.join(package, 'assets/strings.csv')).readAsStringSync();
+    Process.runSync('chmod', ['644', generated]);
+    final again = await runScript(script: 'strings_clean', arguments: arguments, package: package);
+
+    // Assert
+    expect(refused.exitCode, 73);
+    expect(refused.stderr, contains('Cannot write lib/gen/app/strings.g.dart (Permission denied)'));
+    expect(csvAfterRefusal, _csv);
+    expect(again.exitCode, 0, reason: '${again.stderr}');
+    expect(
+      File(p.join(package, 'assets/strings.csv')).readAsStringSync(),
+      'group;id;en;fr\ncommon;next;Next;Suivant\n',
+    );
+  }, skip: Platform.isWindows ? 'chmod is not available' : false);
 }

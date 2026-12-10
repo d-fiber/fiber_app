@@ -32,6 +32,7 @@ import 'package:fiber_app/src/tooling/shared/command/command_name.dart';
 import 'package:fiber_app/src/tooling/shared/console/command_console.dart';
 import 'package:fiber_app/src/tooling/strings/code/unused_strings.dart';
 import 'package:fiber_app/src/tooling/strings/command/csv_command.dart';
+import 'package:fiber_app/src/tooling/strings/errors/command_failure.dart';
 import 'package:fiber_app/src/tooling/strings/options/string_option.dart';
 import 'package:fiber_app/src/tooling/strings/options/string_options.dart';
 
@@ -41,6 +42,11 @@ import 'package:fiber_app/src/tooling/strings/options/string_options.dart';
 ///
 /// It asks on the terminal first, unless `--yes` is given; `--dry-run`
 /// only lists the rows, even with `--yes` (see `CleanMode`).
+///
+/// The generated file is written before the CSV file, so a file that
+/// cannot be written stops it with an [UnwritableFile] while the CSV file
+/// still holds the rows: running it again once the file is writable
+/// finishes the work.
 /// `dart run fiber_app:strings_clean` runs it.
 ///
 /// ```sh
@@ -71,8 +77,8 @@ final class CleanStringsCommand extends CsvCommand {
     console.writeList(title: '${unused.length} rows to remove from ${unused.csv.path}:', items: unused.chains);
     if (!ChangeApproval.removal.isGranted(mode: options.cleanMode, console: console)) return;
     final cleaned = unused.csv.withoutStrings(unused.keys);
-    await cleaned.save();
     await cleaned.writeGeneratedFile(options.output);
+    await cleaned.save();
     console.out.writeln('Removed ${unused.length} rows, wrote ${options.output}');
   }
 }
