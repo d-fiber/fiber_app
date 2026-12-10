@@ -61,7 +61,7 @@ abstract base class FamilyTheme<F extends FamilyFonts> extends FiberAppTheme {
   ///
   /// ```dart
   /// @override
-  /// ThemeChangeAnimation get themeChangeAnimation => ThemeChangeAnimation.circle;
+  /// ThemeChangeAnimation get themeChangeAnimation => const ThemeChangeAnimation.circle();
   /// ```
   @override
   ThemeChangeAnimation get themeChangeAnimation;

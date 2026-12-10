@@ -36,7 +36,19 @@ import 'package:fiber_app/theme/mobile.dart';
 import 'package:flutter/foundation.dart' show TargetPlatform;
 import 'package:flutter/material.dart' show Theme;
 import 'package:flutter/widgets.dart'
-    show AppLifecycleState, Brightness, ColoredBox, DefaultTextStyle, IgnorePointer, Positioned, State, StatefulWidget;
+    show
+        AppLifecycleState,
+        Brightness,
+        ClipPath,
+        ColoredBox,
+        Curves,
+        DefaultTextStyle,
+        IgnorePointer,
+        Opacity,
+        Positioned,
+        RawImage,
+        State,
+        StatefulWidget;
 
 import '../../../../support/theme_values.dart';
 
@@ -119,21 +131,37 @@ final class _Theme extends FiberTheme {
   const _Theme() : super(colors: colors, fonts: fonts, durations: const StandardDurations());
 
   @override
-  ThemeChangeAnimation get themeChangeAnimation => ThemeChangeAnimation.circle;
+  ThemeChangeAnimation get themeChangeAnimation => const ThemeChangeAnimation.circle();
 }
 
 final class _FadingTheme extends FiberTheme {
   const _FadingTheme() : super(colors: _Theme.colors, fonts: _Theme.fonts, durations: const StandardDurations());
 
   @override
-  ThemeChangeAnimation get themeChangeAnimation => ThemeChangeAnimation.fade;
+  ThemeChangeAnimation get themeChangeAnimation => const ThemeChangeAnimation.fade();
+}
+
+final class _CustomTheme extends FiberTheme {
+  const _CustomTheme() : super(colors: _Theme.colors, fonts: _Theme.fonts, durations: const StandardDurations());
+
+  @override
+  ThemeChangeAnimation get themeChangeAnimation =>
+      const ThemeChangeAnimation.custom(builder: _recordFrame, curve: Curves.linear);
+}
+
+/// The frames the custom animation of [_CustomTheme] drew.
+final List<ThemeChangeFrame> _frames = <ThemeChangeFrame>[];
+
+Widget _recordFrame(ThemeChangeFrame frame) {
+  _frames.add(frame);
+  return Opacity(opacity: 1 - frame.progress, child: frame.previousScreen);
 }
 
 final class _InstantTheme extends FiberTheme {
   const _InstantTheme() : super(colors: _Theme.colors, fonts: _Theme.fonts, durations: const _InstantDurations());
 
   @override
-  ThemeChangeAnimation get themeChangeAnimation => ThemeChangeAnimation.circle;
+  ThemeChangeAnimation get themeChangeAnimation => const ThemeChangeAnimation.circle();
 }
 
 /// The accent the page last read, on each of its builds.
@@ -176,6 +204,7 @@ AppRouter _router() {
 
 Future<void> _pump(WidgetTester tester, {FiberTheme theme = const _Theme()}) async {
   _accents.clear();
+  _frames.clear();
   _states.clear();
   await tester.pumpFiberApp(FiberApp(router: _router(), title: () => 'Home', theme: theme));
   await tester.pumpAndSettle();
@@ -240,11 +269,13 @@ void main() {
     await tester.pump();
     final duringChange = _shownAccent(tester);
     final hasOldScreen = _oldScreen.evaluate().isNotEmpty;
+    final isCircle = find.descendant(of: _oldScreen, matching: find.byType(ClipPath)).evaluate().isNotEmpty;
     await tester.pumpAndSettle();
 
     // Assert
     expect(duringChange, _accent.dark);
     expect(hasOldScreen, isTrue);
+    expect(isCircle, isTrue);
     expect(_oldScreen, findsNothing);
     expect(_accents.sublist(builds), <Color>[_accent.dark]);
     expect(_states, <State<_Page>>[state]);
@@ -262,12 +293,71 @@ void main() {
     await tester.pump();
     await tester.pump();
     final hasOldScreen = _oldScreen.evaluate().isNotEmpty;
+    await tester.pump(const Duration(milliseconds: 150));
+    final opacity = tester.widget<Opacity>(find.descendant(of: _oldScreen, matching: find.byType(Opacity))).opacity;
     await tester.pumpAndSettle();
 
     // Assert
     expect(hasOldScreen, isTrue);
+    expect(opacity, inExclusiveRange(0, 1));
     expect(_shownAccent(tester), _accent.dark);
     expect(_oldScreen, findsNothing);
+  });
+
+  testWidgets('draws the old screen with the custom animation of the theme, as the change goes on', (tester) async {
+    // Arrange
+    await _pump(tester, theme: const _CustomTheme());
+
+    // Act
+    _darkSystem(tester);
+    await tester.pump();
+    await tester.pump();
+    final size = tester.getSize(_oldScreen);
+    await tester.pumpAndSettle();
+
+    // Assert
+    final progresses = _frames.map((frame) => frame.progress).toList();
+    expect(progresses.first, 0);
+    expect(progresses.length, greaterThan(2));
+    for (var i = 1; i < progresses.length; i++) {
+      expect(progresses[i], greaterThanOrEqualTo(progresses[i - 1]));
+    }
+    expect(_frames.every((frame) => frame.size == size), isTrue);
+    expect(_frames.every((frame) => frame.origin == size.center(Offset.zero)), isTrue);
+    expect(_frames.every((frame) => frame.previousScreen is RawImage), isTrue);
+    expect((_frames.first.previousScreen as RawImage).image, isNotNull);
+    expect(_oldScreen, findsNothing);
+    expect(_shownAccent(tester), _accent.dark);
+  });
+
+  testWidgets('starts the custom animation from the last touch', (tester) async {
+    // Arrange
+    await _pump(tester, theme: const _CustomTheme());
+    await tester.tapAt(const Offset(40, 60));
+
+    // Act
+    _darkSystem(tester);
+    await tester.pump();
+    await tester.pump();
+
+    // Assert
+    expect(_frames.first.origin, const Offset(40, 60));
+    await tester.pumpAndSettle();
+  });
+
+  testWidgets('skips the custom animation when the system asks for less motion', (tester) async {
+    // Arrange
+    tester.platformDispatcher.accessibilityFeaturesTestValue = const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+    await _pump(tester, theme: const _CustomTheme());
+
+    // Act
+    _darkSystem(tester);
+    await tester.pumpAndSettle();
+
+    // Assert
+    expect(_frames, isEmpty);
+    expect(_shownAccent(tester), _accent.dark);
   });
 
   testWidgets('goes back to the light mode when the system does', (tester) async {

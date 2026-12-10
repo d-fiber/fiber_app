@@ -94,7 +94,7 @@ final class _Theme extends FiberTheme {
   const _Theme() : super(colors: colors, fonts: fonts, durations: const StandardDurations());
 
   @override
-  ThemeChangeAnimation get themeChangeAnimation => ThemeChangeAnimation.fade;
+  ThemeChangeAnimation get themeChangeAnimation => const ThemeChangeAnimation.fade();
 }
 
 /// Shows [_Theme] in the dark mode when [isDark], on [platform], as `FiberApp` would.

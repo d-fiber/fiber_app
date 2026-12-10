@@ -28,13 +28,13 @@
 // in legal action.
 
 import 'dart:async';
-import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:fiber_app/src/app/platform/fiber_platform_scope.dart';
 import 'package:fiber_app/src/app/theme/fiber_app_theme.dart';
 import 'package:fiber_app/src/app/theme/shown_theme.dart';
 import 'package:fiber_app/src/app/theme/theme_change_animation.dart';
+import 'package:fiber_app/src/app/theme/theme_change_frame.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart' show Theme, ThemeData;
@@ -87,11 +87,10 @@ final class _FiberThemeHostState extends State<FiberThemeHost>
 
   /// How far the picture of the old mode has left the screen, from 0 to 1.
   late final AnimationController _leaving = AnimationController(vsync: this)..addStatusListener(_onLeavingStatus);
-  late final Animation<double> _progress = CurvedAnimation(parent: _leaving, curve: Curves.easeInOut);
 
   /// The screen in the old mode, over the new one while the change plays.
   ui.Image? _picture;
-  ThemeChangeAnimation _animation = ThemeChangeAnimation.circle;
+  ThemeChangeAnimation _animation = const ThemeChangeAnimation.circle();
 
   /// Where the circle grows from, in the coordinates of the screen.
   Offset _origin = Offset.zero;
@@ -173,13 +172,27 @@ final class _FiberThemeHostState extends State<FiberThemeHost>
           if (picture != null)
             Positioned.fill(
               child: IgnorePointer(
-                child: CustomPaint(
-                  painter: _OldModePainter(
-                    picture: picture,
-                    animation: _animation,
-                    origin: _origin,
-                    progress: _progress,
-                  ),
+                child: LayoutBuilder(
+                  builder: (context, constraints) {
+                    final size = constraints.biggest;
+                    final previousScreen = RawImage(
+                      image: picture,
+                      width: size.width,
+                      height: size.height,
+                      fit: BoxFit.fill,
+                    );
+                    return AnimatedBuilder(
+                      animation: _leaving,
+                      builder: (context, _) => _animation.builder(
+                        ThemeChangeFrame(
+                          progress: _animation.curve.transform(_leaving.value),
+                          origin: _origin,
+                          size: size,
+                          previousScreen: previousScreen,
+                        ),
+                      ),
+                    );
+                  },
                 ),
               ),
             ),
@@ -256,54 +269,4 @@ final class _FiberThemeHostState extends State<FiberThemeHost>
 
     mark(context as Element);
   }
-}
-
-/// Paints [picture], the screen in the old mode, as it leaves while
-/// [progress] goes from 0 to 1: outside a circle around [origin] that grows
-/// to the farthest corner, or fading out.
-final class _OldModePainter extends CustomPainter {
-  final ui.Image picture;
-  final ThemeChangeAnimation animation;
-  final Offset origin;
-  final Animation<double> progress;
-
-  _OldModePainter({required this.picture, required this.animation, required this.origin, required this.progress})
-    : super(repaint: progress);
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final screen = Offset.zero & size;
-    final source = Offset.zero & Size(picture.width.toDouble(), picture.height.toDouble());
-    final paint = Paint()..filterQuality = FilterQuality.medium;
-    switch (animation) {
-      case ThemeChangeAnimation.circle:
-        final radius = _farthestCornerOf(size) * progress.value;
-        canvas
-          ..save()
-          ..clipPath(
-            Path()
-              ..fillType = PathFillType.evenOdd
-              ..addRect(screen)
-              ..addOval(Rect.fromCircle(center: origin, radius: radius)),
-          )
-          ..drawImageRect(picture, source, screen, paint)
-          ..restore();
-      case ThemeChangeAnimation.fade:
-        paint.color = Color.fromRGBO(0, 0, 0, 1 - progress.value);
-        canvas.drawImageRect(picture, source, screen, paint);
-    }
-  }
-
-  /// The distance from [origin] to the corner of the screen farthest from
-  /// it, the radius at which the circle covers the whole screen.
-  double _farthestCornerOf(Size size) => <Offset>[
-    Offset.zero,
-    Offset(size.width, 0),
-    Offset(0, size.height),
-    Offset(size.width, size.height),
-  ].map((corner) => (corner - origin).distance).reduce(math.max);
-
-  @override
-  bool shouldRepaint(_OldModePainter oldDelegate) =>
-      oldDelegate.picture != picture || oldDelegate.animation != animation || oldDelegate.origin != origin;
 }

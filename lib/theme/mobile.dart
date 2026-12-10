@@ -56,6 +56,10 @@
 ///   // Every other style of the scale.
 /// }
 /// ```
+///
+/// It also shows the few names of Flutter that a
+/// `ThemeChangeAnimation.custom` draws the change of mode with, such as
+/// `ClipRect`, `Align`, `Transform` and `Curves`.
 library;
 
 export 'package:fiber_app/src/app/theme/colors/fiber_colors.dart';
@@ -70,3 +74,20 @@ export 'package:fiber_app/src/app/theme/scales/fiber_durations.dart';
 export 'package:fiber_app/src/app/theme/scales/fiber_radii.dart';
 export 'package:fiber_app/src/app/theme/scales/fiber_spacing.dart';
 export 'package:fiber_app/src/app/theme/theme_change_animation.dart';
+export 'package:fiber_app/src/app/theme/theme_change_frame.dart';
+export 'package:flutter/widgets.dart'
+    show
+        Align,
+        Alignment,
+        ClipOval,
+        ClipPath,
+        ClipRect,
+        Curve,
+        Curves,
+        CustomClipper,
+        Offset,
+        Opacity,
+        Path,
+        Rect,
+        Size,
+        Transform;

@@ -59,7 +59,7 @@ import 'package:fiber_app/src/app/theme/web/standard_fonts.dart';
 ///   const Theme() : super(colors: colors, fonts: fonts, durations: durations);
 ///
 ///   @override
-///   ThemeChangeAnimation get themeChangeAnimation => ThemeChangeAnimation.circle;
+///   ThemeChangeAnimation get themeChangeAnimation => const ThemeChangeAnimation.circle();
 /// }
 ///
 /// FiberApp(router: router(), title: () => S.app.title, theme: const Theme());
@@ -89,5 +89,5 @@ final class _StandardTheme extends FiberTheme {
     : super(colors: const StandardColors(), fonts: const StandardFonts(), durations: const StandardDurations());
 
   @override
-  ThemeChangeAnimation get themeChangeAnimation => ThemeChangeAnimation.circle;
+  ThemeChangeAnimation get themeChangeAnimation => const ThemeChangeAnimation.circle();
 }
