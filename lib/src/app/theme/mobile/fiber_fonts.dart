@@ -28,10 +28,10 @@
 // in legal action.
 
 import 'package:fiber_app/src/app/theme/fonts/family_fonts.dart';
-import 'package:fiber_app/src/app/theme/fonts/theme_font.dart';
+import 'package:fiber_app/src/app/theme/mobile/theme_font.dart';
 
-/// The styles of text of the app, each a [ThemeFont] written once for
-/// every phone and tablet.
+/// The styles of text of the app, each a [ThemeFont] written for Android
+/// and iOS, or once for both.
 ///
 /// Fiber asks for the `family` and `body1` only, which it reads itself.
 /// Every other style is the app's own getter in
@@ -51,11 +51,14 @@ import 'package:fiber_app/src/app/theme/fonts/theme_font.dart';
 ///   ThemeFontFamily get family => FontFamily.inter;
 ///
 ///   @override
-///   TextStyle get body1 => styleOf(const ThemeFont(size: 17, height: 22 / 17));
+///   TextStyle get body1 => const ThemeFont.all(Font(size: 17, height: 22 / 17)).style;
 ///
-///   TextStyle get title1 => styleOf(const ThemeFont(size: 28, weight: FontWeight.w700, height: 33 / 28));
+///   TextStyle get title1 => const ThemeFont(
+///     android: Font(size: 28, weight: FontWeight.w700, height: 33 / 28),
+///     ios: Font(size: 28, weight: FontWeight.w700, height: 34 / 28, letterSpacing: 0.36),
+///   ).style;
 ///
-///   TextStyle get price => styleOf(const ThemeFont(size: 20, weight: FontWeight.w700));
+///   TextStyle get price => const ThemeFont.all(Font(size: 20, weight: FontWeight.w700)).style;
 /// }
 ///
 /// Text.title1(S.home.title);

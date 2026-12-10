@@ -28,7 +28,13 @@
 // in legal action.
 
 import 'package:fiber_app/fiber_app.dart';
+import 'package:fiber_app/src/app/theme/colors/standard_colors.dart';
+import 'package:fiber_app/src/app/theme/scales/standard_durations.dart';
+import 'package:fiber_app/src/app/theme/scales/standard_radii.dart';
+import 'package:fiber_app/src/app/theme/scales/standard_spacing.dart';
+import 'package:fiber_app/src/app/theme/shown_theme.dart';
 import 'package:fiber_app/src/app/theme/web/standard_fonts.dart';
+import 'package:fiber_app/src/app/theme/web/standard_interaction.dart';
 import 'package:fiber_app/theme/web.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -37,6 +43,23 @@ final class _Fonts extends StandardFonts {
 
   @override
   ThemeFontFamily get family => const GenAssetFont('Poppins');
+}
+
+final class _Theme extends FiberTheme {
+  static const _Fonts fonts = _Fonts();
+
+  const _Theme()
+    : super(
+        colors: const StandardColors(),
+        fonts: fonts,
+        interaction: const StandardInteraction(),
+        spacing: const StandardSpacing(),
+        radii: const StandardRadii(),
+        durations: const StandardDurations(),
+      );
+
+  @override
+  ThemeChangeAnimation get themeChangeAnimation => const ThemeChangeAnimation.fade();
 }
 
 void main() {
@@ -66,10 +89,11 @@ void main() {
 
   test('is the font family of a theme', () {
     // Arrange
-    const fonts = _Fonts();
+    ShownTheme.current.theme = const _Theme();
+    addTearDown(ShownTheme.current.reset);
 
     // Act
-    final body = fonts.body1;
+    final body = _Theme.fonts.body1;
 
     // Assert
     expect(body.fontFamily, 'Poppins');

@@ -30,8 +30,9 @@
 /// The theme of a web app, for Chromium, Firefox and Safari.
 ///
 /// An app made for browsers imports this library in the files of its
-/// theme, `lib/src/common/theme/`, and no other theme library: its fonts
-/// are written once for every browser. The names are the same in every
+/// theme, `lib/src/common/theme/`, and no other theme library: its
+/// `ThemeFont.all` takes one `Font` for every browser. The names are the
+/// same in every
 /// theme library, `FiberTheme`, `FiberColors`, `FiberFonts`, `ThemeFont`,
 /// `FiberInteraction` and the others, so a screen reads `Theme` the same
 /// way whatever the devices. `fiber create --family web` writes the import,
@@ -49,7 +50,7 @@
 ///   ThemeFontFamily get family => FontFamily.inter;
 ///
 ///   @override
-///   TextStyle get body1 => styleOf(const ThemeFont(size: 16, height: 24 / 16));
+///   TextStyle get body1 => const ThemeFont.all(Font(size: 16, height: 24 / 16)).style;
 ///
 ///   // Every other style of the scale.
 /// }
@@ -64,3 +65,4 @@ export 'package:fiber_app/src/app/theme/theme_parts.dart';
 export 'package:fiber_app/src/app/theme/web/fiber_fonts.dart';
 export 'package:fiber_app/src/app/theme/web/fiber_interaction.dart';
 export 'package:fiber_app/src/app/theme/web/fiber_theme.dart';
+export 'package:fiber_app/src/app/theme/web/theme_font.dart';

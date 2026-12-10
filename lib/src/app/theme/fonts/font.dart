@@ -29,25 +29,24 @@
 
 import 'package:fiber_app/src/app/theme/fonts/font_weights.dart';
 import 'package:fiber_app/src/app/theme/fonts/theme_font_family.dart';
+import 'package:fiber_app/src/app/theme/shown_theme.dart';
 import 'package:fiber_parity/parity.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 
-/// A style of text of the theme: its size, its weight, the height of its
-/// lines and the space between its letters, written once for every system
-/// the app runs on.
+/// A style of text: its size, its weight, the height of its lines and the
+/// space between its letters.
 ///
-/// Only [size] is required. The family is the one of the theme unless
-/// [family] is given, for a title in another font for instance. The app
-/// writes no style per system: a font such as `FontFamily.inter` draws the
-/// same letters everywhere, and `FontFamily.system` already takes the font
-/// each system draws its own texts with.
+/// A `Font` only describes letters: the `ThemeFont` of the theme library
+/// of the app says on which system each `Font` shows. Only [size] is
+/// required. The family is the one of the theme unless [family] is given,
+/// for a title in another font for instance.
 ///
 /// ```dart
-/// const ThemeFont(size: 28, weight: FontWeight.w700, height: 34 / 28);
-/// const ThemeFont(size: 17, height: 22 / 17, family: FontFamily.lora);
+/// const Font(size: 28, weight: FontWeight.w700, height: 34 / 28);
+/// const Font(size: 17, height: 22 / 17, family: FontFamily.lora);
 /// ```
-final class ThemeFont with Parity {
+final class Font with Parity {
   /// The size of the letters, in logical pixels.
   final double size;
 
@@ -66,27 +65,17 @@ final class ThemeFont with Parity {
   final ThemeFontFamily? family;
 
   /// A style of text of [size] pixels.
-  const ThemeFont({
-    required this.size,
-    this.weight = FontWeight.w400,
-    this.height,
-    this.letterSpacing = 0,
-    this.family,
-  });
+  const Font({required this.size, this.weight = FontWeight.w400, this.height, this.letterSpacing = 0, this.family});
 
   /// This style, two weights heavier: regular becomes semi-bold, medium
   /// becomes bold.
-  ThemeFont get strong => ThemeFont(
-    size: size,
-    weight: strongerWeight(weight),
-    height: height,
-    letterSpacing: letterSpacing,
-    family: family,
-  );
+  Font get strong =>
+      Font(size: size, weight: strongerWeight(weight), height: height, letterSpacing: letterSpacing, family: family);
 
-  /// The text style of this font, in its family or else in [fallback].
+  /// The text style of this font, in its own family or else in the family
+  /// of the theme `FiberApp` shows.
   @internal
-  TextStyle styleIn(ThemeFontFamily fallback) => (family ?? fallback).styled(
+  TextStyle get shownStyle => (family ?? ShownTheme.current.fontFamily).styled(
     TextStyle(fontSize: size, fontWeight: weight, height: height, letterSpacing: letterSpacing),
   );
 

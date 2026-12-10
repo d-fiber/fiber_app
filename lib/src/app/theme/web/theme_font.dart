@@ -27,45 +27,36 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app_lints/src/rules/theme/theme_font_style_of.dart';
-import 'package:test_reflective_loader/test_reflective_loader.dart';
+import 'package:fiber_app/src/app/theme/fonts/font.dart';
+import 'package:fiber_parity/parity.dart';
+import 'package:flutter/painting.dart';
 
-import '../../../support/theme_rule_test_base.dart';
+/// A style of text of the theme of a web app, written once for every
+/// browser.
+///
+/// A theme declares each of its styles as a getter that gives the [style]
+/// of a constant [ThemeFont]: the screen reads a plain [TextStyle], in the
+/// family of the theme unless the [Font] names its own. A page reads the
+/// same in every browser, so a style holds one [Font]:
+///
+/// ```dart
+/// TextStyle get body1 => const ThemeFont.all(Font(size: 16, height: 24 / 16)).style;
+/// ```
+final class ThemeFont with Parity {
+  /// The style in every browser.
+  final Font font;
 
-void main() {
-  defineReflectiveSuite(() {
-    defineReflectiveTests(ThemeFontStyleOfTest);
-  });
-}
+  /// A style that is [font] in every browser.
+  const ThemeFont.all(this.font);
 
-/// `fonts.dart` with the style of `title1` written as [style].
-String _title1As(String style) => (themeFiles['fonts.dart'] ?? '').replaceFirst(
-  'TextStyle get title1 => styleOf(const ThemeFont(size: 28, weight: FontWeight.w700));',
-  'TextStyle get title1 => $style;',
-);
+  /// This style, in the family of the theme `FiberApp` shows unless [font]
+  /// names its own.
+  ///
+  /// Read it in the `build` of a widget, or in a getter the widget reads
+  /// there, so that it follows the theme when `FiberApp` builds the widget
+  /// again.
+  TextStyle get style => font.shownStyle;
 
-@reflectiveTest
-final class ThemeFontStyleOfTest extends ThemeRuleTest {
   @override
-  void setUp() {
-    rule = ThemeFontStyleOf();
-    super.setUp();
-  }
-
-  Future<void> test_theTheme() => assertThemeIsClean();
-
-  Future<void> test_aTextStyle() => assertInFile(
-    file: themeFile('fonts.dart'),
-    code: _title1As("const TextStyle(fontSize: 28, fontFamily: 'Inter')"),
-    at: <String>["=> ^const TextStyle(fontSize: 28, fontFamily: 'Inter')^;"],
-  );
-
-  Future<void> test_aFamilyWrittenAsAString() => assertInFile(
-    file: themeFile('fonts.dart'),
-    code: _title1As("body1.copyWith(fontFamily: 'Inter')"),
-    at: <String>["copyWith(^fontFamily: 'Inter'^)"],
-  );
-
-  Future<void> test_aStyleDerivedFromAnotherOne() =>
-      assertInFile(file: themeFile('fonts.dart'), code: _title1As('body1.copyWith(fontSize: 28)'));
+  void props(ParityProps props) => props..value('font', font);
 }

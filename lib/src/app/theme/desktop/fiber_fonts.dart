@@ -27,11 +27,11 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'package:fiber_app/src/app/theme/desktop/theme_font.dart';
 import 'package:fiber_app/src/app/theme/fonts/family_fonts.dart';
-import 'package:fiber_app/src/app/theme/fonts/theme_font.dart';
 
-/// The styles of text of the app, each a [ThemeFont] written once for
-/// every computer.
+/// The styles of text of the app, each a [ThemeFont] written for macOS,
+/// Windows and Linux, or once for the three.
 ///
 /// Fiber asks for the `family` and `body1` only, which it reads itself.
 /// Every other style is the app's own getter in
@@ -50,9 +50,9 @@ import 'package:fiber_app/src/app/theme/fonts/theme_font.dart';
 ///   ThemeFontFamily get family => FontFamily.system;
 ///
 ///   @override
-///   TextStyle get body1 => styleOf(const ThemeFont(size: 13, height: 16 / 13));
+///   TextStyle get body1 => const ThemeFont.all(Font(size: 13, height: 16 / 13)).style;
 ///
-///   TextStyle get title1Strong => styleOf(const ThemeFont(size: 22, weight: FontWeight.w700));
+///   TextStyle get title1Strong => const ThemeFont.all(Font(size: 22, weight: FontWeight.w700)).style;
 /// }
 ///
 /// Text.title1Strong(S.settings.title);

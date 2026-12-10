@@ -32,8 +32,10 @@
 ///
 /// An app made for phones imports this library in the files of its theme,
 /// `lib/src/common/theme/`, and no other theme library: it only sees the
-/// scale of text and the sizes made for a finger, which Fiber fits to
-/// Android or iOS as the app runs on one. The names are the same in every
+/// sizes made for a finger, which Fiber fits to Android or iOS as the app
+/// runs on one, and a `ThemeFont` that takes a `Font` for `android` and
+/// one for `ios`, or one for both with `ThemeFont.all`, and never one for
+/// a computer. The names are the same in every
 /// theme library, `FiberTheme`, `FiberColors`, `FiberFonts`, `ThemeFont`,
 /// `FiberInteraction` and the others, so a screen reads `Theme` the same
 /// way whatever the devices. `fiber create --family mobile` writes the import,
@@ -51,7 +53,7 @@
 ///   ThemeFontFamily get family => FontFamily.inter;
 ///
 ///   @override
-///   TextStyle get body1 => styleOf(const ThemeFont(size: 17, height: 22 / 17));
+///   TextStyle get body1 => const ThemeFont.all(Font(size: 17, height: 22 / 17)).style;
 ///
 ///   // Every other style of the scale.
 /// }
@@ -65,4 +67,5 @@ library;
 export 'package:fiber_app/src/app/theme/mobile/fiber_fonts.dart';
 export 'package:fiber_app/src/app/theme/mobile/fiber_interaction.dart';
 export 'package:fiber_app/src/app/theme/mobile/fiber_theme.dart';
+export 'package:fiber_app/src/app/theme/mobile/theme_font.dart';
 export 'package:fiber_app/src/app/theme/theme_parts.dart';

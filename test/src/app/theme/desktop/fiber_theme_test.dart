@@ -62,7 +62,9 @@ final class _Fonts extends StandardFonts {
   @override
   ThemeFontFamily get family => FontFamily.system;
 
-  TextStyle get title1Strong => styleOf(const ThemeFont(size: 22, weight: FontWeight.w700));
+  TextStyle get title1Strong => const ThemeFont.all(Font(size: 22, weight: FontWeight.w700)).style;
+
+  TextStyle get body2 => const ThemeFont(macos: Font(size: 13), windows: Font(size: 14), linux: Font(size: 15)).style;
 }
 
 base class _StandardInteraction extends FiberInteraction {
@@ -186,6 +188,14 @@ void main() {
       // Assert
       expect(sizes, <double>[22, 22, 22]);
     });
+
+    test('gives the font of each computer, and the one of the closest computer elsewhere', () {
+      // Act
+      final sizes = <double?>[for (final platform in FiberPlatform.values) _bodySizeOn(platform)];
+
+      // Assert
+      expect(sizes, <double>[14, 13, 13, 14, 15]);
+    });
   });
 
   group('FiberInteraction', () {
@@ -217,6 +227,11 @@ void main() {
 double? _titleSizeOn(FiberPlatform platform) {
   _show(isDark: false, platform: platform);
   return _Theme.fonts.title1Strong.fontSize;
+}
+
+double? _bodySizeOn(FiberPlatform platform) {
+  _show(isDark: false, platform: platform);
+  return _Theme.fonts.body2.fontSize;
 }
 
 double _targetOn(FiberPlatform platform) {

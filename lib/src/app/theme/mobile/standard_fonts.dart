@@ -27,10 +27,11 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'package:fiber_app/src/app/theme/fonts/font.dart';
 import 'package:fiber_app/src/app/theme/fonts/font_family.dart';
-import 'package:fiber_app/src/app/theme/fonts/theme_font.dart';
 import 'package:fiber_app/src/app/theme/fonts/theme_font_family.dart';
 import 'package:fiber_app/src/app/theme/mobile/fiber_fonts.dart';
+import 'package:fiber_app/src/app/theme/mobile/theme_font.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 
@@ -46,5 +47,5 @@ base class StandardFonts extends FiberFonts {
 
   @override
   TextStyle get body1 =>
-      styleOf(const ThemeFont(size: 18, weight: FontWeight.w500, height: 24 / 18, letterSpacing: -0.5));
+      const ThemeFont.all(Font(size: 18, weight: FontWeight.w500, height: 24 / 18, letterSpacing: -0.5)).style;
 }

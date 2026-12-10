@@ -29,6 +29,8 @@
 
 import 'package:fiber_app/src/app/platform/fiber_platform.dart';
 import 'package:fiber_app/src/app/theme/fiber_app_theme.dart';
+import 'package:fiber_app/src/app/theme/fonts/font_family.dart';
+import 'package:fiber_app/src/app/theme/fonts/theme_font_family.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 
@@ -62,6 +64,10 @@ final class ShownTheme {
   /// The color of the brand of the theme on screen, the red of the
   /// standard theme outside a `FiberApp`.
   Color get brand => theme?.brand ?? const Color(0xFFFA062B);
+
+  /// The family of the fonts of the theme on screen, the font of the
+  /// system outside a `FiberApp`.
+  ThemeFontFamily get fontFamily => theme?.fontFamily ?? FontFamily.system;
 
   /// Forgets the app, when its `FiberApp` leaves the screen.
   void reset() {

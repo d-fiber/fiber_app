@@ -149,9 +149,31 @@ void main() {
       expect(sizes, <double>[16, 16, 16, 16, 16]);
     });
 
+    test('writes a style in the family of the theme shown, unless it names its own', () {
+      // Arrange
+      _show(isDark: false, platform: FiberPlatform.windows);
+
+      // Act
+      final body = const ThemeFont.all(Font(size: 14)).style;
+      final title = const ThemeFont.all(Font(size: 32, family: GenAssetFont('Lora'))).style;
+
+      // Assert
+      expect(body.fontFamily, 'Inter');
+      expect(body.fontSize, 14);
+      expect(title.fontFamily, 'Lora');
+    });
+
+    test('writes a style in the font of the system outside a FiberApp', () {
+      // Act
+      final body = const ThemeFont.all(Font(size: 14)).style;
+
+      // Assert
+      expect(body.fontFamily, isNull);
+    });
+
     test('a strong font stops at the heaviest weight', () {
       // Arrange
-      const font = ThemeFont(size: 12, weight: FontWeight.w800);
+      const font = Font(size: 12, weight: FontWeight.w800);
 
       // Act
       final strong = font.strong;

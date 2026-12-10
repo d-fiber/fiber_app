@@ -28,6 +28,7 @@
 // in legal action.
 
 import 'package:fiber_app/src/app/theme/change/theme_change_animation.dart';
+import 'package:fiber_app/src/app/theme/fonts/theme_font_family.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 
@@ -60,6 +61,10 @@ abstract base class FiberAppTheme {
   /// text color.
   @internal
   TextStyle get textStyle;
+
+  /// The family of every style of text that names none of its own.
+  @internal
+  ThemeFontFamily get fontFamily;
 
   /// The color `FiberApp` paints behind every page.
   @internal

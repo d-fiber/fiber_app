@@ -27,9 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/app/theme/fonts/theme_font.dart';
 import 'package:fiber_app/src/app/theme/fonts/theme_font_family.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 
 /// The fonts every family of devices has: the [family] of the theme and
@@ -39,8 +37,12 @@ import 'package:flutter/painting.dart';
 /// two values only, as it reads them itself: every other style is the
 /// app's own getter, such as `title1` or `caption2`, which the app names,
 /// changes, adds or removes as it likes. Each style is a getter that gives
-/// a [TextStyle], the same on every system, with no color, and becomes a
-/// constructor of the `Text` of the app, `Text.title1`, at the next build.
+/// the [TextStyle] of a constant `ThemeFont`, with no color, and becomes a
+/// constructor of the `Text` of the app, `Text.title1`, at the next build:
+///
+/// ```dart
+/// TextStyle get price => const ThemeFont.all(Font(size: 20, weight: FontWeight.w700)).style;
+/// ```
 abstract base class FamilyFonts {
   /// The fonts of a family of devices.
   const FamilyFonts();
@@ -51,14 +53,4 @@ abstract base class FamilyFonts {
   /// The text of most paragraphs, items and fields, which `FiberApp` gives
   /// every text that names no style.
   TextStyle get body1;
-
-  /// [font] as a [TextStyle], in [family] unless it names its own.
-  ///
-  /// A style the theme overrides or adds gives its font to it:
-  ///
-  /// ```dart
-  /// TextStyle get price => styleOf(const ThemeFont(size: 20, weight: FontWeight.w700));
-  /// ```
-  @protected
-  TextStyle styleOf(ThemeFont font) => font.styleIn(family);
 }

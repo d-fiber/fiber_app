@@ -31,6 +31,7 @@ import 'package:fiber_app/src/app/theme/change/theme_change_animation.dart';
 import 'package:fiber_app/src/app/theme/colors/fiber_colors.dart';
 import 'package:fiber_app/src/app/theme/fiber_app_theme.dart';
 import 'package:fiber_app/src/app/theme/fonts/family_fonts.dart';
+import 'package:fiber_app/src/app/theme/fonts/theme_font_family.dart';
 import 'package:fiber_app/src/app/theme/interaction/family_interaction.dart';
 import 'package:fiber_app/src/app/theme/scales/fiber_durations.dart';
 import 'package:fiber_app/src/app/theme/scales/fiber_radii.dart';
@@ -92,6 +93,9 @@ abstract base class FamilyTheme<F extends FamilyFonts, I extends FamilyInteracti
 
   @override
   TextStyle get textStyle => _fonts.body1.copyWith(color: _colors.text.primary);
+
+  @override
+  ThemeFontFamily get fontFamily => _fonts.family;
 
   @override
   Color get pageColor => _colors.background.primary;

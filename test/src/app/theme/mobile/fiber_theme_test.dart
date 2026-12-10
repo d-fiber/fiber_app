@@ -33,7 +33,7 @@ import 'package:fiber_app/src/app/theme/scales/standard_durations.dart';
 import 'package:fiber_app/src/app/theme/shown_theme.dart';
 import 'package:fiber_app/testing.dart';
 import 'package:fiber_app/theme/mobile.dart';
-import 'package:flutter/foundation.dart' show TargetPlatform;
+import 'package:flutter/foundation.dart' show TargetPlatform, debugDefaultTargetPlatformOverride;
 import 'package:flutter/widgets.dart' show Brightness, Builder, DefaultTextStyle, Text;
 
 import '../../../../support/theme_values.dart';
@@ -65,7 +65,12 @@ final class _Fonts extends StandardFonts {
   @override
   ThemeFontFamily get family => const GenAssetFont('Inter');
 
-  TextStyle get price => styleOf(const ThemeFont(size: 20, weight: FontWeight.w700));
+  TextStyle get price => const ThemeFont.all(Font(size: 20, weight: FontWeight.w700)).style;
+
+  TextStyle get title1 => const ThemeFont(
+    android: Font(size: 28, weight: FontWeight.w700, height: 33 / 28),
+    ios: Font(size: 34, weight: FontWeight.w700, height: 41 / 34),
+  ).style;
 }
 
 base class _StandardInteraction extends FiberInteraction {
@@ -245,7 +250,7 @@ void main() {
 
     testWidgets('writes the styles in a font of Google Fonts', (tester) async {
       // Act
-      final body = const _InterFonts().body1;
+      final body = const ThemeFont.all(Font(size: 18, weight: FontWeight.w500, family: FontFamily.inter)).style;
 
       // Assert
       expect(body.fontFamily, 'Inter_500');
@@ -282,9 +287,67 @@ void main() {
       expect(sizes, everyElement(20));
     });
 
+    test('gives the Android font on Android and the iOS font on Apple systems', () {
+      // Act
+      final sizes = <double?>[
+        for (final platform in FiberPlatform.values) _sizeOn(platform: platform, read: () => _Theme.fonts.title1),
+      ];
+
+      // Assert
+      expect(sizes, <double>[28, 34, 34, 28, 28]);
+    });
+
+    test('follows the system the app runs on outside a FiberApp', () {
+      // Arrange
+      debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+      addTearDown(() => debugDefaultTargetPlatformOverride = null);
+
+      // Act
+      final title = _Theme.fonts.title1;
+
+      // Assert
+      expect(title.fontSize, 34);
+      expect(title.height, 41 / 34);
+      expect(title.fontFamily, isNull);
+    });
+
+    testWidgets('FiberApp shows the font of the system it runs on', (tester) async {
+      // Arrange
+      double? size;
+
+      // Act
+      await tester.pumpFiberApp(
+        FiberApp(
+          router: _router(read: (_) => size = _Theme.fonts.title1.fontSize),
+          title: () => 'Home',
+          theme: const _Theme(),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // Assert
+      expect(size, debugDefaultTargetPlatformOverride == TargetPlatform.iOS ? 34 : 28);
+    }, variant: const TargetPlatformVariant(<TargetPlatform>{TargetPlatform.android, TargetPlatform.iOS}));
+
+    testWidgets('FiberApp writes the styles again in the family of a new theme', (tester) async {
+      // Arrange
+      final families = <String?>[];
+      final router = _router(read: (_) => families.add(_Theme.fonts.price.fontFamily));
+      await tester.pumpFiberApp(FiberApp(router: router, title: () => 'Home', theme: const _Theme()));
+      await tester.pumpAndSettle();
+
+      // Act
+      await tester.pumpWidget(FiberApp(router: router, title: () => 'Home', theme: const _LoraTheme()));
+      await tester.pumpAndSettle();
+
+      // Assert
+      expect(families.first, 'Inter');
+      expect(families.last, 'Lora');
+    });
+
     test('a strong font is two weights heavier', () {
       // Arrange
-      const font = ThemeFont(size: 12, weight: FontWeight.w500);
+      const font = Font(size: 12, weight: FontWeight.w500);
 
       // Act
       final strong = font.strong;
@@ -327,20 +390,36 @@ void main() {
   });
 }
 
-final class _InterFonts extends StandardFonts {
-  const _InterFonts();
-
-  @override
-  ThemeFontFamily get family => FontFamily.inter;
-}
-
 final class _LoraDisplayFonts extends StandardFonts {
   const _LoraDisplayFonts();
 
   @override
   ThemeFontFamily get family => const GenAssetFont('Inter');
 
-  TextStyle get display => styleOf(const ThemeFont(size: 40, weight: FontWeight.w800, family: GenAssetFont('Lora')));
+  TextStyle get display =>
+      const ThemeFont.all(Font(size: 40, weight: FontWeight.w800, family: GenAssetFont('Lora'))).style;
+}
+
+final class _LoraFonts extends StandardFonts {
+  const _LoraFonts();
+
+  @override
+  ThemeFontFamily get family => const GenAssetFont('Lora');
+}
+
+final class _LoraTheme extends FiberTheme {
+  const _LoraTheme()
+    : super(
+        colors: const _Colors(),
+        fonts: const _LoraFonts(),
+        interaction: const _Interaction(),
+        spacing: const TestSpacing(),
+        radii: const TestRadii(),
+        durations: const _Durations(),
+      );
+
+  @override
+  ThemeChangeAnimation get themeChangeAnimation => const ThemeChangeAnimation.circle();
 }
 
 final class _FocusedInteraction extends _StandardInteraction {

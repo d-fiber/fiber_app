@@ -28,7 +28,7 @@
 // in legal action.
 
 import 'package:fiber_app/src/app/theme/fonts/family_fonts.dart';
-import 'package:fiber_app/src/app/theme/fonts/theme_font.dart';
+import 'package:fiber_app/src/app/theme/web/theme_font.dart';
 
 /// The styles of text of the app, each a [ThemeFont] written once for
 /// every browser.
@@ -49,9 +49,9 @@ import 'package:fiber_app/src/app/theme/fonts/theme_font.dart';
 ///   ThemeFontFamily get family => FontFamily.inter;
 ///
 ///   @override
-///   TextStyle get body1 => styleOf(const ThemeFont(size: 16, height: 24 / 16));
+///   TextStyle get body1 => const ThemeFont.all(Font(size: 16, height: 24 / 16)).style;
 ///
-///   TextStyle get subtitle1 => styleOf(const ThemeFont(size: 20, weight: FontWeight.w600));
+///   TextStyle get subtitle1 => const ThemeFont.all(Font(size: 20, weight: FontWeight.w600)).style;
 /// }
 ///
 /// Text.subtitle1(S.home.title);
