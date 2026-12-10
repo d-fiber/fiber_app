@@ -32,7 +32,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 
 /// The theme `FiberApp` takes: the `FiberTheme` of the theme library of the
-/// app, such as the `AppTheme` of `lib/src/common/theme/theme.dart`.
+/// app, such as the `Theme` of `lib/src/common/theme/theme.dart`.
 ///
 /// An app never extends it. It extends the `FiberTheme` of the library of
 /// its family, `package:fiber_app/theme/mobile.dart`,
@@ -41,7 +41,7 @@ import 'package:flutter/painting.dart';
 /// that it only sees the fonts and the sizes of its own devices:
 ///
 /// ```dart
-/// FiberApp(router: router(), title: () => S.app.title, theme: const AppTheme());
+/// FiberApp(router: router(), title: () => S.app.title, theme: const Theme());
 /// ```
 abstract base class FiberAppTheme {
   /// A theme, for the `FiberTheme` of each theme library.

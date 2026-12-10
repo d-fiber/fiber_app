@@ -29,43 +29,43 @@
 
 /// The radii of the corners of a theme, in logical pixels.
 ///
-/// Every radius is a getter with a default. A screen rounds its cards and
-/// its buttons with them, so that the app changes its shapes in one place:
+/// Every radius is an abstract getter: the app writes all of them in
+/// `lib/src/common/theme/radii.dart`, which `fiber create` fills with a
+/// value for each, so that the app changes its shapes in one file. The app
+/// changes a value there, and adds its own as new getters:
 ///
 /// ```dart
-/// BorderRadius.circular(AppTheme.radii.medium);
-/// ```
-///
-/// An app writes its own in `lib/src/common/theme/radii.dart`: it
-/// overrides the radii it changes and adds its own as new getters:
-///
-/// ```dart
-/// final class AppRadii extends ThemeRadii {
-///   const AppRadii();
+/// final class Radii extends FiberRadii {
+///   const Radii();
 ///
 ///   @override
-///   double get medium => 12;
+///   double get small => 4;
+///
+///   // medium, large, full.
 ///
 ///   double get avatar => 20;
 /// }
-///
-/// AppTheme.radii.avatar;
 /// ```
-base class ThemeRadii {
-  /// The radii of a theme, each with its default.
-  const ThemeRadii();
+///
+/// A screen rounds its cards and its buttons with them:
+///
+/// ```dart
+/// BorderRadius.circular(Theme.radii.medium);
+/// ```
+abstract base class FiberRadii {
+  /// The radii of a theme.
+  const FiberRadii();
 
-  /// The corners of a small element, such as a badge or a check box, 4
-  /// unless overridden.
-  double get small => 4;
+  /// The corners of a small element, such as a badge or a check box.
+  double get small;
 
-  /// The corners of a button or a field, 8 unless overridden.
-  double get medium => 8;
+  /// The corners of a button or a field.
+  double get medium;
 
-  /// The corners of a card or a sheet, 16 unless overridden.
-  double get large => 16;
+  /// The corners of a card or a sheet.
+  double get large;
 
   /// The corners of an element as round as its height allows, such as a
-  /// chip, 999 unless overridden.
-  double get full => 999;
+  /// chip: a radius larger than any height.
+  double get full;
 }

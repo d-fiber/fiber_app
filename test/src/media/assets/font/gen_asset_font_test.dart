@@ -28,10 +28,11 @@
 // in legal action.
 
 import 'package:fiber_app/fiber_app.dart';
+import 'package:fiber_app/src/app/theme/web/standard_fonts.dart';
 import 'package:fiber_app/theme/web.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-final class _Fonts extends ThemeFonts {
+final class _Fonts extends StandardFonts {
   const _Fonts();
 
   @override
@@ -72,6 +73,6 @@ void main() {
 
     // Assert
     expect(body.fontFamily, 'Poppins');
-    expect(body.fontSize, 14);
+    expect(body.fontSize, 16);
   });
 }

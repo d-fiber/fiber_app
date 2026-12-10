@@ -39,7 +39,7 @@ import 'package:flutter/widgets.dart';
 /// when its language changes.
 ///
 /// ```dart
-/// FiberApp(router: router(), title: () => S.app.title, theme: const AppTheme(), strings: S.delegate);
+/// FiberApp(router: router(), title: () => S.app.title, theme: const Theme(), strings: S.delegate);
 /// ```
 ///
 /// The strings tool writes the delegate: an app never extends it by hand,

@@ -33,38 +33,40 @@
 /// An app made for phones imports this library in the files of its theme,
 /// `lib/src/common/theme/`, and no other theme library: it only sees the
 /// fonts and the sizes of Android and iOS. The names are the same in every
-/// theme library, `FiberTheme`, `ThemeFonts`, `ThemeFont` and
-/// `ThemeInteraction`, so a screen reads `AppTheme` the same way
-/// whatever the devices. `fiber create --family mobile` writes the import,
+/// theme library, `FiberTheme`, `FiberColors`, `FiberFonts`, `ThemeFont`,
+/// `FiberInteraction` and the others, so a screen reads `Theme` the same
+/// way whatever the devices. `fiber create --family mobile` writes the import,
 /// and records the family in the `pubspec.yaml` of the app, which the lint
 /// `theme_of_project_family` reads.
 ///
 /// ```dart
-/// import 'package:fiber_app/fiber_app.dart';
+/// import 'package:fiber_app/fiber_app.dart' hide Colors, Theme;
 /// import 'package:fiber_app/theme/mobile.dart';
 ///
-/// final class AppFonts extends ThemeFonts {
-///   const AppFonts();
+/// final class Fonts extends FiberFonts {
+///   const Fonts();
 ///
 ///   @override
 ///   ThemeFontFamily get family => FontFamily.inter;
 ///
 ///   @override
 ///   TextStyle get body1 => styleOf(const ThemeFont(size: 17, height: 22 / 17, android: FontOverride(size: 16)));
+///
+///   // Every other style of the scale.
 /// }
 /// ```
 library;
 
+export 'package:fiber_app/src/app/theme/colors/fiber_colors.dart';
 export 'package:fiber_app/src/app/theme/colors/theme_color.dart';
-export 'package:fiber_app/src/app/theme/colors/theme_colors.dart';
 export 'package:fiber_app/src/app/theme/fonts/font_family.dart';
 export 'package:fiber_app/src/app/theme/fonts/font_override.dart';
 export 'package:fiber_app/src/app/theme/fonts/theme_font_family.dart';
+export 'package:fiber_app/src/app/theme/mobile/fiber_fonts.dart';
+export 'package:fiber_app/src/app/theme/mobile/fiber_interaction.dart';
 export 'package:fiber_app/src/app/theme/mobile/fiber_theme.dart';
 export 'package:fiber_app/src/app/theme/mobile/theme_font.dart';
-export 'package:fiber_app/src/app/theme/mobile/theme_fonts.dart';
-export 'package:fiber_app/src/app/theme/mobile/theme_interaction.dart';
-export 'package:fiber_app/src/app/theme/scales/theme_durations.dart';
-export 'package:fiber_app/src/app/theme/scales/theme_radii.dart';
-export 'package:fiber_app/src/app/theme/scales/theme_spacing.dart';
+export 'package:fiber_app/src/app/theme/scales/fiber_durations.dart';
+export 'package:fiber_app/src/app/theme/scales/fiber_radii.dart';
+export 'package:fiber_app/src/app/theme/scales/fiber_spacing.dart';
 export 'package:fiber_app/src/app/theme/theme_change_animation.dart';

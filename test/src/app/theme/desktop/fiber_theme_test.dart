@@ -28,51 +28,35 @@
 // in legal action.
 
 import 'package:fiber_app/fiber_app.dart';
+import 'package:fiber_app/src/app/theme/desktop/standard_fonts.dart';
+import 'package:fiber_app/src/app/theme/scales/standard_durations.dart';
 import 'package:fiber_app/src/app/theme/shown_theme.dart';
 import 'package:fiber_app/testing.dart';
 import 'package:fiber_app/theme/desktop.dart';
 import 'package:flutter/foundation.dart' show TargetPlatform;
 import 'package:flutter/widgets.dart' show Builder, DefaultTextStyle;
 
+import '../../../../support/theme_values.dart';
+
 const ThemeColor _brand = ThemeColor(light: Color(0xFF4F46E5), dark: Color(0xFF818CF8));
 
-final class _Colors extends ThemeColors {
+final class _Colors extends TestColors {
   const _Colors();
 
   @override
-  ActionColors get action => const _ActionColors();
-
-  @override
-  BackgroundColors get background => const _BackgroundColors();
-
-  @override
-  TextColors get text => const _TextColors();
+  FiberActionColors get action => const _ActionColors();
 
   Color get sidebar => const ThemeColor(light: Color(0xFFF1F5F9), dark: Color(0xFF111827)).color;
 }
 
-final class _ActionColors extends ActionColors {
+final class _ActionColors extends TestActionColors {
   const _ActionColors();
 
   @override
   Color get primary => _brand.color;
 }
 
-final class _BackgroundColors extends BackgroundColors {
-  const _BackgroundColors();
-
-  @override
-  Color get primary => const Color(0xFFFFFFFF);
-}
-
-final class _TextColors extends TextColors {
-  const _TextColors();
-
-  @override
-  Color get primary => const Color(0xFF000000);
-}
-
-final class _Fonts extends ThemeFonts {
+final class _Fonts extends StandardFonts {
   const _Fonts();
 
   @override
@@ -84,7 +68,29 @@ final class _Fonts extends ThemeFonts {
   );
 }
 
-final class _Interaction extends ThemeInteraction {
+base class _StandardInteraction extends FiberInteraction {
+  const _StandardInteraction();
+
+  @override
+  double get macosTarget => 28;
+
+  @override
+  double get target => 32;
+
+  @override
+  double get scrollbarThickness => 8;
+
+  @override
+  Color get pressed => brandAt(0.16);
+
+  @override
+  Color get hovered => brandAt(0.08);
+
+  @override
+  Color get focused => brandAt(0.12);
+}
+
+final class _Interaction extends _StandardInteraction {
   const _Interaction();
 
   double get dragThreshold => 4;
@@ -95,7 +101,10 @@ final class _Theme extends FiberTheme {
   static const _Fonts fonts = _Fonts();
   static const _Interaction interaction = _Interaction();
 
-  const _Theme() : super(colors: colors, fonts: fonts);
+  const _Theme() : super(colors: colors, fonts: fonts, durations: const StandardDurations());
+
+  @override
+  ThemeChangeAnimation get themeChangeAnimation => ThemeChangeAnimation.circle;
 }
 
 /// Shows [_Theme] in the dark mode when [isDark], on [platform], as `FiberApp` would.
@@ -120,7 +129,7 @@ void main() {
       expect(sidebar, const Color(0xFF111827));
       expect(_Theme.interaction.dragThreshold, 4);
       expect(_Theme.interaction.minTarget, 32);
-      expect(_Theme.fonts.title1Strong.fontWeight, FontWeight.w700);
+      expect(_Theme.fonts.title1Strong.fontWeight, FontWeight.w600);
     });
 
     testWidgets('FiberApp shows the standard desktop theme when it is given none on a computer', (tester) async {
@@ -137,8 +146,8 @@ void main() {
             build: (_) => Builder(
               builder: (context) {
                 style = DefaultTextStyle.of(context).style;
-                target = const ThemeInteraction().minTarget;
-                pressed = const ThemeInteraction().pressed;
+                target = const _StandardInteraction().minTarget;
+                pressed = const _StandardInteraction().pressed;
                 return const Text('home');
               },
             ),
@@ -158,10 +167,10 @@ void main() {
     }, variant: TargetPlatformVariant.only(TargetPlatform.macOS));
   });
 
-  group('ThemeFonts', () {
+  group('FiberFonts', () {
     test('follows the scale of macOS from caption 1 to display', () {
       // Arrange
-      _show(isDark: false, platform: FiberPlatform.windows);
+      _show(isDark: false, platform: FiberPlatform.macos);
       const fonts = _Fonts();
 
       // Act
@@ -201,7 +210,7 @@ void main() {
     });
   });
 
-  group('ThemeInteraction', () {
+  group('FiberInteraction', () {
     test('a control is 28 pixels on macOS and 32 elsewhere, and answers the pointer', () {
       // Act
       final targets = <double>[
@@ -210,8 +219,8 @@ void main() {
 
       // Assert
       expect(targets, <double>[28, 32]);
-      expect(const ThemeInteraction().hasPointer, isTrue);
-      expect(const ThemeInteraction().scrollbarThickness, 8);
+      expect(const _StandardInteraction().hasPointer, isTrue);
+      expect(const _StandardInteraction().scrollbarThickness, 8);
     });
 
     test('fades the color of the brand over a pressed, hovered or focused control', () {
@@ -219,7 +228,7 @@ void main() {
       _show(isDark: true, platform: FiberPlatform.linux);
 
       // Act
-      const interaction = ThemeInteraction();
+      const interaction = _StandardInteraction();
 
       // Assert
       expect(interaction.pressed, _brand.withOpacity(0.16).dark);
@@ -236,5 +245,5 @@ double? _titleSizeOn(FiberPlatform platform) {
 
 double _targetOn(FiberPlatform platform) {
   _show(isDark: false, platform: platform);
-  return const ThemeInteraction().minTarget;
+  return const _StandardInteraction().minTarget;
 }

@@ -41,7 +41,7 @@ import 'package:flutter/painting.dart';
 /// ```dart
 /// Color get accent => const ThemeColor(light: Color(0xFF7C3AED), dark: Color(0xFFA78BFA)).color;
 ///
-/// Icon(Icons.star, color: AppTheme.colors.accent);
+/// Icon(Icons.star, color: Theme.colors.accent);
 /// ```
 final class ThemeColor with Parity {
   /// The color in the light mode.

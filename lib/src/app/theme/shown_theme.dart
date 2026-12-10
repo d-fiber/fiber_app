@@ -36,7 +36,7 @@ import 'package:flutter/painting.dart';
 /// adapts to and its theme.
 ///
 /// The values of a theme are read without a `BuildContext`, such as
-/// `AppTheme.colors.text.primary`, so they read the mode and the system
+/// `Theme.colors.text.primary`, so they read the mode and the system
 /// here. `FiberApp` writes them, and builds every widget again when they
 /// change. Outside a `FiberApp`, the theme shows in the light mode, on the
 /// system the app runs on.

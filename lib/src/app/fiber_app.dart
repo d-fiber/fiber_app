@@ -62,7 +62,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 /// }
 ///
 /// FiberApp app() {
-///   return FiberApp(router: router(), title: () => S.common.tasks, theme: const AppTheme(), strings: S.delegate);
+///   return FiberApp(router: router(), title: () => S.common.tasks, theme: const Theme(), strings: S.delegate);
 /// }
 /// ```
 ///
@@ -90,7 +90,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 /// and main text color for every text, and gives the fonts and the sizes
 /// of the system the app runs on, within the family of the theme. A widget
 /// reads the theme and the strings with no `BuildContext`, such as
-/// `AppTheme.colors.accent` and `S.common.tasks`: when the mode, the system
+/// `Theme.colors.accent` and `S.common.tasks`: when the mode, the system
 /// or the language changes, `FiberApp` builds every widget below it again,
 /// each keeping its state, so that each reads the new values.
 ///
@@ -134,7 +134,7 @@ final class FiberApp extends StatefulWidget {
   /// when the strings have it, else their first one.
   final FiberStringsDelegate<Object?>? strings;
 
-  /// The look of the app, such as the `AppTheme` of
+  /// The look of the app, such as the `Theme` of
   /// `lib/src/common/theme/theme.dart`, or the standard theme of the family
   /// the app runs in when none is given.
   final FiberAppTheme? theme;
@@ -146,7 +146,7 @@ final class FiberApp extends StatefulWidget {
   /// that shows the network is down.
   ///
   /// It is built again when the mode or the language changes, so it reads
-  /// the theme and the strings: `AppTheme.colors.feedback.error`.
+  /// the theme and the strings: `Theme.colors.feedback.error`.
   final TransitionBuilder? builder;
 
   /// The app whose pages come from [router], named by [title].

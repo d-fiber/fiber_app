@@ -37,7 +37,7 @@ import 'package:flutter/painting.dart';
 /// them: [display], [largeTitle], [title1], [title2], [title3], [body1],
 /// [body1Strong], [caption1] and [caption1Strong].
 ///
-/// Each theme library names its fonts `ThemeFonts`, with the scale made for
+/// Each theme library names its fonts `FiberFonts`, with the scale made for
 /// its devices and the styles of its own, such as `body2` on mobile or
 /// `subtitle1` on desktop and the web. Each style is a getter that gives
 /// the [TextStyle] of the system the app runs on, with no color: the text

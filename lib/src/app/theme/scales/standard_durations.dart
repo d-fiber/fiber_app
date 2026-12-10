@@ -27,69 +27,40 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-/// The durations of the animations of a theme, each named after its length
-/// in milliseconds, from [d50] to [d1500].
-///
-/// Every duration is a getter with a default, and [themeChange], the time
-/// the app takes to move from the light mode to the dark mode, is [d300]
-/// unless overridden. A screen animates with them, so that the app keeps
-/// one pace:
-///
-/// ```dart
-/// AnimatedOpacity(opacity: opacity, duration: AppTheme.durations.d250, child: child);
-/// ```
-///
-/// An app writes its own in `lib/src/common/theme/durations.dart`: it
-/// overrides the durations it changes and adds its own as new getters:
-///
-/// ```dart
-/// final class AppDurations extends ThemeDurations {
-///   const AppDurations();
-///
-///   @override
-///   Duration get themeChange => const Duration(milliseconds: 500);
-///
-///   Duration get splash => const Duration(milliseconds: 1200);
-/// }
-///
-/// AppTheme.durations.splash;
-/// ```
-base class ThemeDurations {
-  /// The durations of a theme, each with its default.
-  const ThemeDurations();
+import 'package:fiber_app/src/app/theme/scales/fiber_durations.dart';
+import 'package:flutter/foundation.dart';
 
-  /// A change too small to animate but too abrupt to snap, 50 milliseconds
-  /// unless overridden.
+/// The durations of an app that gives no theme, the same values
+/// `fiber create` writes for a new app.
+@internal
+base class StandardDurations extends FiberDurations {
+  /// The durations of the standard theme.
+  const StandardDurations();
+
+  @override
   Duration get d50 => const Duration(milliseconds: 50);
 
-  /// A small and frequent change, such as a pressed state, 100
-  /// milliseconds unless overridden.
+  @override
   Duration get d100 => const Duration(milliseconds: 100);
 
-  /// A change confined to one element, 200 milliseconds unless overridden.
+  @override
   Duration get d200 => const Duration(milliseconds: 200);
 
-  /// Most changes, 250 milliseconds unless overridden.
+  @override
   Duration get d250 => const Duration(milliseconds: 250);
 
-  /// A change that moves across more of the screen than [d250], 300
-  /// milliseconds unless overridden.
+  @override
   Duration get d300 => const Duration(milliseconds: 300);
 
-  /// A change that brings content in or out of view, such as a sheet or a
-  /// dialog, 500 milliseconds unless overridden.
+  @override
   Duration get d500 => const Duration(milliseconds: 500);
 
-  /// A looping animation, such as the shimmer of a placeholder, 1 second
-  /// unless overridden.
+  @override
   Duration get d1000 => const Duration(milliseconds: 1000);
 
-  /// An animation meant to be noticed rather than to feel instant, 1.5
-  /// seconds unless overridden.
+  @override
   Duration get d1500 => const Duration(milliseconds: 1500);
 
-  /// The time the screen in the old mode takes to leave when the system
-  /// switches between the light and the dark mode, [d300] unless
-  /// overridden. [Duration.zero] switches at once.
+  @override
   Duration get themeChange => d300;
 }

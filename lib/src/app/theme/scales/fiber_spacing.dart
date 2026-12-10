@@ -30,68 +30,68 @@
 /// The spaces of a theme, in logical pixels: around a screen, between two
 /// items, inside a card.
 ///
-/// Every space is a getter with a default. The steps of the scale are
-/// named after their size, from [size0] to [size64], and two spaces are
-/// named after their role: [padding], inside an element, and
-/// [pagePadding], around the content of a screen. A screen spaces its
-/// content with them, so that the app changes its rhythm in one place:
+/// The steps of the scale are named after their size, from [size0] to
+/// [size64], and two spaces are named after their role: [padding], inside
+/// an element, and [pagePadding], around the content of a screen. Every
+/// space is an abstract getter: the app writes all of them in
+/// `lib/src/common/theme/spacing.dart`, which `fiber create` fills with a
+/// value for each, so that the app changes its rhythm in one file. The app
+/// changes a value there, and adds its own as new getters:
 ///
 /// ```dart
-/// Padding(padding: EdgeInsets.all(AppTheme.spacing.pagePadding), child: list);
-/// SizedBox(height: AppTheme.spacing.size8);
-/// ```
-///
-/// An app writes its own in `lib/src/common/theme/spacing.dart`: it
-/// overrides the spaces it changes and adds its own as new getters:
-///
-/// ```dart
-/// final class AppSpacing extends ThemeSpacing {
-///   const AppSpacing();
+/// final class Spacing extends FiberSpacing {
+///   const Spacing();
 ///
 ///   @override
-///   double get pagePadding => 20;
+///   double get size0 => 0;
+///
+///   // size4 to size64, padding, pagePadding.
 ///
 ///   double get gutter => 12;
 /// }
-///
-/// AppTheme.spacing.gutter;
 /// ```
-base class ThemeSpacing {
-  /// The spaces of a theme, each with its default.
-  const ThemeSpacing();
+///
+/// A screen spaces its content with them:
+///
+/// ```dart
+/// Padding(padding: EdgeInsets.all(Theme.spacing.pagePadding), child: list);
+/// SizedBox(height: Theme.spacing.size8);
+/// ```
+abstract base class FiberSpacing {
+  /// The spaces of a theme.
+  const FiberSpacing();
 
   /// No space.
-  double get size0 => 0;
+  double get size0;
 
-  /// The space between a title and its subtitle, 4 unless overridden.
-  double get size4 => 4;
+  /// The space between a title and its subtitle.
+  double get size4;
 
-  /// The space between two related elements, 8 unless overridden.
-  double get size8 => 8;
+  /// The space between two related elements.
+  double get size8;
 
-  /// 12 unless overridden.
-  double get size12 => 12;
+  /// A step between [size8] and [size16].
+  double get size12;
 
-  /// The space between two items, 16 unless overridden.
-  double get size16 => 16;
+  /// The space between two items.
+  double get size16;
 
-  /// The space between two groups of items, 24 unless overridden.
-  double get size24 => 24;
+  /// The space between two groups of items.
+  double get size24;
 
-  /// The space between two sections, 32 unless overridden.
-  double get size32 => 32;
+  /// The space between two sections.
+  double get size32;
 
-  /// 40 unless overridden.
-  double get size40 => 40;
+  /// A step between [size32] and [size64].
+  double get size40;
 
-  /// The space that sets a block apart, such as above an empty state, 64
-  /// unless overridden.
-  double get size64 => 64;
+  /// The space that sets a block apart, such as above an empty state.
+  double get size64;
 
-  /// The space inside an element, such as a card, 10 unless overridden.
-  double get padding => 10;
+  /// The space inside an element, such as a card.
+  double get padding;
 
   /// The space between the edges of the screen and its content, wider than
-  /// [padding], 16 unless overridden.
-  double get pagePadding => 16;
+  /// [padding].
+  double get pagePadding;
 }

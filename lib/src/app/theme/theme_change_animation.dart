@@ -33,12 +33,12 @@
 /// `FiberApp` takes a picture of the screen in the old mode, shows the new
 /// mode beneath it at once, then takes the picture away as this says, in
 /// the `themeChange` of the durations of the theme. Nothing moves when the
-/// system asks for less motion. The app picks it in its `AppTheme`, a
+/// system asks for less motion. The app picks it in its `Theme`, a
 /// growing circle unless overridden:
 ///
 /// ```dart
-/// final class AppTheme extends FiberTheme {
-///   const AppTheme() : super(colors: colors, fonts: fonts, durations: durations);
+/// final class Theme extends FiberTheme {
+///   const Theme() : super(colors: colors, fonts: fonts, durations: durations);
 ///
 ///   @override
 ///   ThemeChangeAnimation get themeChangeAnimation => ThemeChangeAnimation.fade;

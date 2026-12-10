@@ -36,11 +36,10 @@ import 'package:flutter/painting.dart';
 /// colors laid over them when they are pressed, hovered or focused, and the
 /// thickness of the scroll bars.
 ///
-/// Each theme library names it `ThemeInteraction`, with the sizes of its
+/// Each theme library names it `FiberInteraction`, with the sizes of its
 /// family, since a finger, a mouse and a page do not ask for the same. The
-/// colors are the color of the brand, the `primary` of the action colors,
-/// faded, unless overridden: 16% when pressed, 8% when hovered and 12% when
-/// focused.
+/// app writes every value, the colors included, often the color of the
+/// brand faded with [brandAt].
 abstract base class FamilyInteraction {
   /// The interaction of a family of devices.
   const FamilyInteraction();
@@ -57,20 +56,28 @@ abstract base class FamilyInteraction {
   bool get hasPointer;
 
   /// The color laid over a control while it is pressed.
-  Color get pressed => _brandAt(0.16);
+  Color get pressed;
 
   /// The color laid over a control while the mouse is over it.
-  Color get hovered => _brandAt(0.08);
+  Color get hovered;
 
   /// The color laid over a control that has the focus of the keyboard.
-  Color get focused => _brandAt(0.12);
+  Color get focused;
 
   /// The system `FiberApp` adapts to, which gives the smallest size of a
   /// control.
   @protected
   FiberPlatform get platform => ShownTheme.current.platform;
 
-  static Color _brandAt(double opacity) {
+  /// The color of the brand, the `primary` of the action colors, at
+  /// [opacity] times its own opacity, in the mode on screen:
+  ///
+  /// ```dart
+  /// @override
+  /// Color get pressed => brandAt(0.16);
+  /// ```
+  @protected
+  Color brandAt(double opacity) {
     final brand = ShownTheme.current.brand;
     return brand.withValues(alpha: brand.a * opacity);
   }

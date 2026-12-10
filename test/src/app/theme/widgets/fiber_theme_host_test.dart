@@ -28,6 +28,8 @@
 // in legal action.
 
 import 'package:fiber_app/fiber_app.dart';
+import 'package:fiber_app/src/app/theme/mobile/standard_fonts.dart';
+import 'package:fiber_app/src/app/theme/scales/standard_durations.dart';
 import 'package:fiber_app/src/app/theme/shown_theme.dart';
 import 'package:fiber_app/testing.dart';
 import 'package:fiber_app/theme/mobile.dart';
@@ -35,71 +37,98 @@ import 'package:flutter/foundation.dart' show TargetPlatform;
 import 'package:flutter/widgets.dart'
     show AppLifecycleState, Brightness, ColoredBox, DefaultTextStyle, IgnorePointer, Positioned, State, StatefulWidget;
 
+import '../../../../support/theme_values.dart';
+
 const ThemeColor _brand = ThemeColor(light: Color(0xFF4F46E5), dark: Color(0xFF818CF8));
 const ThemeColor _page = ThemeColor(light: Color(0xFFF8FAFC), dark: Color(0xFF0B1120));
 const ThemeColor _ink = ThemeColor(light: Color(0xFF0F172A), dark: Color(0xFFF1F5F9));
 const ThemeColor _accent = ThemeColor(light: Color(0xFF7C3AED), dark: Color(0xFFA78BFA));
 
-final class _Colors extends ThemeColors {
+final class _Colors extends TestColors {
   const _Colors();
 
   @override
-  ActionColors get action => const _ActionColors();
+  FiberActionColors get action => const _ActionColors();
 
   @override
-  BackgroundColors get background => const _BackgroundColors();
+  FiberBackgroundColors get background => const _BackgroundColors();
 
   @override
-  TextColors get text => const _TextColors();
+  FiberTextColors get text => const _TextColors();
 
   Color get accent => _accent.color;
 }
 
-final class _ActionColors extends ActionColors {
+final class _ActionColors extends TestActionColors {
   const _ActionColors();
 
   @override
   Color get primary => _brand.color;
 }
 
-final class _BackgroundColors extends BackgroundColors {
+final class _BackgroundColors extends TestBackgroundColors {
   const _BackgroundColors();
 
   @override
   Color get primary => _page.color;
 }
 
-final class _TextColors extends TextColors {
+final class _TextColors extends TestTextColors {
   const _TextColors();
 
   @override
   Color get primary => _ink.color;
 }
 
-final class _Fonts extends ThemeFonts {
+final class _Fonts extends StandardFonts {
   const _Fonts();
 
   @override
   ThemeFontFamily get family => const GenAssetFont('Inter');
 }
 
-final class _InstantDurations extends ThemeDurations {
+final class _InstantDurations extends StandardDurations {
   const _InstantDurations();
 
   @override
   Duration get themeChange => Duration.zero;
 }
 
+final class _Interaction extends FiberInteraction {
+  const _Interaction();
+
+  @override
+  double get androidTarget => 48;
+
+  @override
+  double get iosTarget => 44;
+
+  @override
+  double get scrollbarThickness => 4;
+
+  @override
+  Color get pressed => brandAt(0.16);
+
+  @override
+  Color get hovered => brandAt(0.08);
+
+  @override
+  Color get focused => brandAt(0.12);
+}
+
 final class _Theme extends FiberTheme {
   static const _Colors colors = _Colors();
   static const _Fonts fonts = _Fonts();
-  static const ThemeInteraction interaction = ThemeInteraction();
+  static const _Interaction interaction = _Interaction();
 
-  const _Theme() : super(colors: colors, fonts: fonts);
+  const _Theme() : super(colors: colors, fonts: fonts, durations: const StandardDurations());
+
+  @override
+  ThemeChangeAnimation get themeChangeAnimation => ThemeChangeAnimation.circle;
 }
 
 final class _FadingTheme extends FiberTheme {
-  const _FadingTheme() : super(colors: _Theme.colors, fonts: _Theme.fonts);
+  const _FadingTheme() : super(colors: _Theme.colors, fonts: _Theme.fonts, durations: const StandardDurations());
 
   @override
   ThemeChangeAnimation get themeChangeAnimation => ThemeChangeAnimation.fade;
@@ -107,6 +136,9 @@ final class _FadingTheme extends FiberTheme {
 
 final class _InstantTheme extends FiberTheme {
   const _InstantTheme() : super(colors: _Theme.colors, fonts: _Theme.fonts, durations: const _InstantDurations());
+
+  @override
+  ThemeChangeAnimation get themeChangeAnimation => ThemeChangeAnimation.circle;
 }
 
 /// The accent the page last read, on each of its builds.
@@ -196,7 +228,7 @@ void main() {
     final style = DefaultTextStyle.of(tester.element(find.text('home'))).style;
     expect(background.color, _page.light);
     expect(style.color, _ink.light);
-    expect(style.fontSize, 17);
+    expect(style.fontSize, 18);
   });
 
   testWidgets('builds a constant widget again in the new mode once, under the old screen, and keeps its state', (
@@ -320,7 +352,7 @@ void main() {
     await _pump(tester);
 
     // Assert
-    expect(_Theme.fonts.body1.fontSize, 17);
+    expect(_Theme.fonts.body1.fontSize, 18);
     expect(_Theme.interaction.minTarget, 44);
   }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
 

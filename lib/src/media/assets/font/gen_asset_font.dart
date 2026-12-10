@@ -49,7 +49,7 @@ import 'package:meta/meta.dart';
 /// It is also the font family of a theme:
 ///
 /// ```dart
-/// ThemeFonts(family: Assets.fonts.poppins);
+/// ThemeFontFamily get family => Assets.fonts.poppins;
 /// ```
 final class GenAssetFont with Parity implements ThemeFontFamily {
   /// The family, as `pubspec.yaml` declares it (`Poppins`).

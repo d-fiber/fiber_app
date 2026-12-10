@@ -27,10 +27,12 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/theme/mobile.dart';
+import 'package:fiber_app/src/app/theme/scales/standard_durations.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-final class _Durations extends ThemeDurations {
+import '../../../../support/theme_values.dart';
+
+final class _Durations extends StandardDurations {
   const _Durations();
 
   @override
@@ -39,14 +41,14 @@ final class _Durations extends ThemeDurations {
   Duration get splash => const Duration(milliseconds: 1200);
 }
 
-final class _InstantDurations extends ThemeDurations {
+final class _InstantDurations extends StandardDurations {
   const _InstantDurations();
 
   @override
   Duration get themeChange => Duration.zero;
 }
 
-final class _Spacing extends ThemeSpacing {
+final class _Spacing extends TestSpacing {
   const _Spacing();
 
   @override
@@ -55,7 +57,7 @@ final class _Spacing extends ThemeSpacing {
   double get gutter => 12;
 }
 
-final class _Radii extends ThemeRadii {
+final class _Radii extends TestRadii {
   const _Radii();
 
   @override
@@ -65,9 +67,9 @@ final class _Radii extends ThemeRadii {
 }
 
 void main() {
-  test('names each duration after its length, with the change of mode at 300 milliseconds', () {
+  test('the standard theme names each duration after its length, with the change of mode at 300 milliseconds', () {
     // Act
-    const durations = ThemeDurations();
+    const durations = StandardDurations();
 
     // Assert
     expect(
@@ -95,37 +97,6 @@ void main() {
 
     // Assert
     expect(durations.themeChange, Duration.zero);
-  });
-
-  test('gives every space its default, from size0 to size64 and the paddings', () {
-    // Act
-    const spacing = ThemeSpacing();
-
-    // Assert
-    expect(
-      <double>[
-        spacing.size0,
-        spacing.size4,
-        spacing.size8,
-        spacing.size12,
-        spacing.size16,
-        spacing.size24,
-        spacing.size32,
-        spacing.size40,
-        spacing.size64,
-        spacing.padding,
-        spacing.pagePadding,
-      ],
-      <double>[0, 4, 8, 12, 16, 24, 32, 40, 64, 10, 16],
-    );
-  });
-
-  test('gives every radius its default', () {
-    // Act
-    const radii = ThemeRadii();
-
-    // Assert
-    expect(<double>[radii.small, radii.medium, radii.large, radii.full], <double>[4, 8, 16, 999]);
   });
 
   test('reads the values an app adds next to those it changes', () {

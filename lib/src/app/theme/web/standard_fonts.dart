@@ -27,40 +27,25 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/app/theme/fonts/family_fonts.dart';
+import 'package:fiber_app/src/app/theme/fonts/font_family.dart';
+import 'package:fiber_app/src/app/theme/fonts/theme_font_family.dart';
+import 'package:fiber_app/src/app/theme/web/fiber_fonts.dart';
 import 'package:fiber_app/src/app/theme/web/theme_font.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 
-/// The styles of text of the app, each a [ThemeFont] written once for
-/// every browser.
-///
-/// Only `family` is required, an abstract getter the app must override:
-/// `FontFamily.system`, a font of Google Fonts such as `FontFamily.inter`,
-/// or a font the app ships in `assets/fonts/`, such as
-/// `Assets.fonts.poppins`. Every style is a getter with a default, from
-/// [caption2], 10 pixels, to `display`, 68, with a body of 14, and the
-/// regular texts have a strong and a stronger weight. The app overrides a
-/// style to change it, and adds its own as new getters:
-///
-/// ```dart
-/// final class AppFonts extends ThemeFonts {
-///   const AppFonts();
-///
-///   @override
-///   ThemeFontFamily get family => FontFamily.inter;
-///
-///   @override
-///   TextStyle get body1 => styleOf(const ThemeFont(size: 16, height: 24 / 16));
-/// }
-///
-/// Text(S.home.title, style: AppTheme.fonts.subtitle1);
-/// ```
-abstract base class ThemeFonts extends FamilyFonts {
-  /// The styles of the app: every style has a default.
-  const ThemeFonts();
+/// The fonts of a web app that gives no theme: the scale `fiber create`
+/// writes for a new app, in the font of the system.
+@internal
+base class StandardFonts extends FiberFonts {
+  /// The fonts of the standard web theme.
+  const StandardFonts();
 
   @override
-  TextStyle get display => styleOf(const ThemeFont(size: 68, weight: FontWeight.w600, height: 92 / 68));
+  ThemeFontFamily get family => FontFamily.system;
+
+  @override
+  TextStyle get display => styleOf(const ThemeFont(size: 56, weight: FontWeight.w700, height: 64 / 56));
 
   @override
   TextStyle get largeTitle => styleOf(const ThemeFont(size: 40, weight: FontWeight.w600, height: 52 / 40));
@@ -74,22 +59,22 @@ abstract base class ThemeFonts extends FamilyFonts {
   @override
   TextStyle get title3 => styleOf(const ThemeFont(size: 24, weight: FontWeight.w600, height: 32 / 24));
 
-  /// The title of a group, one step above [subtitle2].
+  @override
   TextStyle get subtitle1 => styleOf(const ThemeFont(size: 20, weight: FontWeight.w600, height: 26 / 20));
 
-  /// The title of a small group, such as a list or a form.
+  @override
   TextStyle get subtitle2 => styleOf(const ThemeFont(size: 16, weight: FontWeight.w600, height: 22 / 16));
 
-  /// [subtitle2], bold.
+  @override
   TextStyle get subtitle2Stronger => styleOf(const ThemeFont(size: 16, weight: FontWeight.w700, height: 22 / 16));
 
   @override
-  TextStyle get body1 => styleOf(const ThemeFont(size: 14, height: 20 / 14));
+  TextStyle get body1 => styleOf(const ThemeFont(size: 16, height: 24 / 16));
 
   @override
   TextStyle get body1Strong => styleOf(const ThemeFont(size: 14, weight: FontWeight.w600, height: 20 / 14));
 
-  /// `body1`, bold.
+  @override
   TextStyle get body1Stronger => styleOf(const ThemeFont(size: 14, weight: FontWeight.w700, height: 20 / 14));
 
   @override
@@ -98,12 +83,12 @@ abstract base class ThemeFonts extends FamilyFonts {
   @override
   TextStyle get caption1Strong => styleOf(const ThemeFont(size: 12, weight: FontWeight.w600, height: 16 / 12));
 
-  /// `caption1`, bold.
+  @override
   TextStyle get caption1Stronger => styleOf(const ThemeFont(size: 12, weight: FontWeight.w700, height: 16 / 12));
 
-  /// The smallest text, such as a date, a badge or a legal mention.
+  @override
   TextStyle get caption2 => styleOf(const ThemeFont(size: 10, height: 14 / 10));
 
-  /// [caption2], semi-bold.
+  @override
   TextStyle get caption2Strong => styleOf(const ThemeFont(size: 10, weight: FontWeight.w600, height: 14 / 10));
 }

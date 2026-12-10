@@ -49,7 +49,7 @@ import 'package:meta/meta.dart';
 /// `Assets.fonts.poppins`.
 ///
 /// ```dart
-/// ThemeFonts(family: FontFamily.inter);
+/// ThemeFontFamily get family => FontFamily.inter;
 /// ```
 enum FontFamily implements ThemeFontFamily {
   /// The font of the system the app runs on.

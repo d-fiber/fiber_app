@@ -28,56 +28,40 @@
 // in legal action.
 
 import 'package:fiber_app/fiber_app.dart';
+import 'package:fiber_app/src/app/theme/scales/standard_durations.dart';
 import 'package:fiber_app/src/app/theme/shown_theme.dart';
+import 'package:fiber_app/src/app/theme/web/standard_fonts.dart';
 import 'package:fiber_app/theme/web.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../../../support/theme_values.dart';
+
 const ThemeColor _brand = ThemeColor(light: Color(0xFF4F46E5), dark: Color(0xFF818CF8));
 
-final class _Colors extends ThemeColors {
+final class _Colors extends TestColors {
   const _Colors();
 
   @override
-  ActionColors get action => const _ActionColors();
-
-  @override
-  BackgroundColors get background => const _BackgroundColors();
-
-  @override
-  TextColors get text => const _TextColors();
+  FiberActionColors get action => const _ActionColors();
 
   Color get banner => const ThemeColor(light: Color(0xFFFEF3C7), dark: Color(0xFF78350F)).color;
 }
 
-final class _ActionColors extends ActionColors {
+final class _ActionColors extends TestActionColors {
   const _ActionColors();
 
   @override
   Color get primary => _brand.color;
 }
 
-final class _BackgroundColors extends BackgroundColors {
-  const _BackgroundColors();
-
-  @override
-  Color get primary => const Color(0xFFFFFFFF);
-}
-
-final class _TextColors extends TextColors {
-  const _TextColors();
-
-  @override
-  Color get primary => const Color(0xFF000000);
-}
-
-final class _Fonts extends ThemeFonts {
+final class _Fonts extends StandardFonts {
   const _Fonts();
 
   @override
   ThemeFontFamily get family => const GenAssetFont('Inter');
 }
 
-final class _Spacing extends ThemeSpacing {
+final class _Spacing extends TestSpacing {
   const _Spacing();
 
   @override
@@ -86,8 +70,20 @@ final class _Spacing extends ThemeSpacing {
   double get column => 320;
 }
 
-final class _Interaction extends ThemeInteraction {
+final class _Interaction extends FiberInteraction {
   const _Interaction();
+
+  @override
+  double get target => 40;
+
+  @override
+  double get scrollbarThickness => 8;
+
+  @override
+  Color get pressed => brandAt(0.16);
+
+  @override
+  Color get focused => brandAt(0.12);
 
   @override
   Color get hovered => const Color(0x14000000);
@@ -98,7 +94,10 @@ final class _Theme extends FiberTheme {
   static const _Fonts fonts = _Fonts();
   static const _Spacing spacing = _Spacing();
 
-  const _Theme() : super(colors: colors, fonts: fonts);
+  const _Theme() : super(colors: colors, fonts: fonts, durations: const StandardDurations());
+
+  @override
+  ThemeChangeAnimation get themeChangeAnimation => ThemeChangeAnimation.fade;
 }
 
 /// Shows [_Theme] in the dark mode when [isDark], on [platform], as `FiberApp` would.
@@ -127,7 +126,7 @@ void main() {
     });
   });
 
-  group('ThemeFonts', () {
+  group('FiberFonts', () {
     test('follows its scale from caption 2 to display', () {
       // Arrange
       const fonts = _Fonts();
@@ -155,9 +154,9 @@ void main() {
       // Assert
       expect(
         [for (final style in scale) style.fontSize],
-        <double>[10, 10, 12, 12, 12, 14, 14, 14, 16, 16, 20, 24, 28, 32, 40, 68],
+        <double>[10, 10, 12, 12, 12, 16, 14, 14, 16, 16, 20, 24, 28, 32, 40, 56],
       );
-      expect(fonts.display.height, 92 / 68);
+      expect(fonts.display.height, 64 / 56);
       expect(fonts.body1Stronger.fontWeight, FontWeight.w700);
     });
 
@@ -166,7 +165,7 @@ void main() {
       final sizes = <double?>[for (final platform in FiberPlatform.values) _bodySizeOn(platform)];
 
       // Assert
-      expect(sizes, <double>[14, 14, 14, 14, 14]);
+      expect(sizes, <double>[16, 16, 16, 16, 16]);
     });
 
     test('a strong font stops at the heaviest weight', () {
@@ -181,7 +180,7 @@ void main() {
     });
   });
 
-  group('ThemeInteraction', () {
+  group('FiberInteraction', () {
     test('a control is 40 pixels in every browser, and keeps a color the app overrides', () {
       // Act
       final targets = <double>[for (final platform in FiberPlatform.values) _targetOn(platform)];

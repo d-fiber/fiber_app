@@ -47,7 +47,7 @@ import 'package:flutter/widgets.dart';
 /// changes.
 ///
 /// The screens read the theme and the strings with no `BuildContext`, such
-/// as `AppTheme.colors.text.primary` and `S.common.tasks`, so nothing tells
+/// as `Theme.colors.text.primary` and `S.common.tasks`, so nothing tells
 /// Flutter that they depend on them. Each time the mode, the system or the
 /// language changes, this widget writes the new mode where the theme reads
 /// it, then marks every widget below it to be built again, as a hot reload

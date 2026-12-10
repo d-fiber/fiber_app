@@ -30,43 +30,42 @@
 import 'package:fiber_app/src/app/theme/interaction/family_interaction.dart';
 
 /// How the controls of the app answer a mouse and a keyboard: their
-/// smallest size, the colors laid over them when they are pressed, hovered
-/// or focused, and the thickness of the scroll bars.
+/// smallest size on macOS and on Windows and Linux, the colors laid over
+/// them when they are pressed, hovered or focused, and the thickness of
+/// the scroll bars.
 ///
-/// Every value is a getter with a default: a control is at least 28 pixels
-/// on macOS and 32 on Windows and Linux, denser than on a phone, and the
-/// scroll bars are 8 pixels thick. The colors are the color of the brand,
-/// faded: 16% when pressed, 8% when hovered and 12% when focused.
-///
-/// An app writes its own in `lib/src/common/theme/interaction.dart`: it
-/// overrides the values it changes and adds its own as new getters:
+/// Every value is an abstract getter: the app writes all of them in
+/// `lib/src/common/theme/interaction.dart`, which `fiber create` fills
+/// with sizes denser than on a phone, 28 on macOS and 32 on Windows and
+/// Linux, and the color of the brand faded. The app changes a value there,
+/// and adds its own as new getters:
 ///
 /// ```dart
-/// final class AppInteraction extends ThemeInteraction {
-///   const AppInteraction();
+/// final class Interaction extends FiberInteraction {
+///   const Interaction();
 ///
 ///   @override
 ///   Color get hovered => const ThemeColor(light: Color(0x0F000000), dark: Color(0x14FFFFFF)).color;
 ///
+///   // macosTarget, target, scrollbarThickness, pressed, focused.
+///
 ///   double get dragThreshold => 4;
 /// }
 ///
-/// ColoredBox(color: AppTheme.interaction.hovered, child: row);
+/// ColoredBox(color: Theme.interaction.hovered, child: row);
 /// ```
-base class ThemeInteraction extends FamilyInteraction {
-  /// The interaction of the app, each value with its default.
-  const ThemeInteraction();
+abstract base class FiberInteraction extends FamilyInteraction {
+  /// The interaction of the app.
+  const FiberInteraction();
 
-  /// The smallest side of a control on macOS, 28 unless overridden.
-  double get macosTarget => 28;
+  /// The smallest side of a control on macOS.
+  double get macosTarget;
 
-  /// The smallest side of a control on Windows and Linux, 32 unless
-  /// overridden.
-  double get target => 32;
+  /// The smallest side of a control on Windows and Linux.
+  double get target;
 
-  @override
-  double get scrollbarThickness => 8;
-
+  /// The smallest side of a control on the system the app runs on:
+  /// [macosTarget] on macOS, [target] elsewhere.
   @override
   double get minTarget => platform.isApple ? macosTarget : target;
 

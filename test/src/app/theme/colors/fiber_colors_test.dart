@@ -28,23 +28,26 @@
 // in legal action.
 
 import 'package:fiber_app/fiber_app.dart';
+import 'package:fiber_app/src/app/theme/colors/standard_colors.dart';
 import 'package:fiber_app/src/app/theme/shown_theme.dart';
 import 'package:fiber_app/theme/mobile.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import '../../../../support/theme_values.dart';
 
 const ThemeColor _brand = ThemeColor(light: Color(0xFF4F46E5), dark: Color(0xFF818CF8));
 const ThemeColor _page = ThemeColor(light: Color(0xFFF8FAFC), dark: Color(0xFF0B1120));
 const ThemeColor _ink = ThemeColor(light: Color(0xFF0F172A), dark: Color(0xFFF1F5F9));
 const ThemeColor _accent = ThemeColor(light: Color(0xFF7C3AED), dark: Color(0xFFA78BFA));
 
-final class _Colors extends ThemeColors {
+base class _Colors extends TestColors {
   const _Colors();
 
   @override
-  ActionColors get action => const _ActionColors();
+  FiberActionColors get action => const _ActionColors();
 
   @override
-  BackgroundColors get background => const _BackgroundColors();
+  FiberBackgroundColors get background => const _BackgroundColors();
 
   @override
   _TextColors get text => const _TextColors();
@@ -52,21 +55,21 @@ final class _Colors extends ThemeColors {
   Color get accent => _accent.color;
 }
 
-final class _ActionColors extends ActionColors {
+final class _ActionColors extends TestActionColors {
   const _ActionColors();
 
   @override
   Color get primary => _brand.color;
 }
 
-final class _BackgroundColors extends BackgroundColors {
+final class _BackgroundColors extends TestBackgroundColors {
   const _BackgroundColors();
 
   @override
   Color get primary => _page.color;
 }
 
-final class _TextColors extends TextColors {
+base class _TextColors extends TestTextColors {
   const _TextColors();
 
   @override
@@ -82,7 +85,7 @@ final class _ChangedColors extends _Colors {
   _ChangedTextColors get text => const _ChangedTextColors();
 
   @override
-  NavigationColors get navigation => const _ChangedNavigationColors();
+  FiberNavigationColors get navigation => const _ChangedNavigationColors();
 }
 
 final class _ChangedTextColors extends _TextColors {
@@ -92,7 +95,7 @@ final class _ChangedTextColors extends _TextColors {
   Color get secondary => const Color(0xFF64748B);
 }
 
-final class _ChangedNavigationColors extends NavigationColors {
+final class _ChangedNavigationColors extends TestNavigationColors {
   const _ChangedNavigationColors();
 
   @override
@@ -104,13 +107,16 @@ void _showDark(bool isDark) {
   addTearDown(ShownTheme.current.reset);
 }
 
-/// Each default color of [colors] as `light/dark`, in the order the
-/// families list them.
-List<String> _pairs(ThemeColors colors) {
+/// Each color of [colors] as `light/dark`, in the order the families list
+/// them.
+List<String> _pairs(FiberColors colors) {
   List<Color> all() => <Color>[
+    colors.action.primary,
     colors.action.onPrimary,
     colors.action.link,
+    colors.background.primary,
     colors.background.secondary,
+    colors.text.primary,
     colors.text.secondary,
     colors.text.tertiary,
     colors.text.placeholder,
@@ -152,15 +158,18 @@ void main() {
     expect(colors.text.primary, _ink.dark);
   });
 
-  test('gives every other color its default in both modes', () {
+  test('the standard theme gives the 22 colors fiber create writes, in both modes', () {
     // Act
-    final pairs = _pairs(const _Colors());
+    final pairs = _pairs(const StandardColors());
 
     // Assert
     expect(pairs, <String>[
+      'fffa062b/fffa062b',
       'ffffffff/ffffffff',
       'ff1680d1/ff1680d1',
+      'fff2f1f6/ff0b0b0c',
       'fffcfafc/ff252525',
+      'ff1c1d27/fff1f2f4',
       'ff797979/b3f1f2f4',
       'ffcdccce/ff5a5960',
       'ff8b8b90/ff7d7d80',
@@ -180,18 +189,18 @@ void main() {
     ]);
   });
 
-  test('derives the highlight from the color of the brand', () {
+  test('the standard theme derives the highlight from the color of the brand', () {
     // Arrange
     _showDark(true);
 
     // Act
-    final highlight = const _Colors().action.highlight;
+    final highlight = const StandardColors().action.highlight;
 
     // Assert
-    expect(highlight, _brand.dark.withAlpha(125));
+    expect(highlight, const Color(0xFFFA062B).withAlpha(125));
   });
 
-  test('keeps a color the app overrides, and the defaults of the others', () {
+  test('keeps a color the app changes, and the values of the others', () {
     // Arrange
     _showDark(true);
 

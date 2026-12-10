@@ -27,10 +27,10 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/app/theme/colors/theme_colors.dart';
+import 'package:fiber_app/src/app/theme/colors/fiber_colors.dart';
 import 'package:fiber_app/src/app/theme/fiber_app_theme.dart';
 import 'package:fiber_app/src/app/theme/fonts/family_fonts.dart';
-import 'package:fiber_app/src/app/theme/scales/theme_durations.dart';
+import 'package:fiber_app/src/app/theme/scales/fiber_durations.dart';
 import 'package:fiber_app/src/app/theme/theme_change_animation.dart';
 import 'package:flutter/painting.dart';
 
@@ -38,15 +38,15 @@ import 'package:flutter/painting.dart';
 /// it: its colors, its fonts and the pace of its animations.
 ///
 /// Each theme library names it `FiberTheme`. The app declares every part
-/// of its theme as a constant of its `AppTheme`, which the screens read,
+/// of its theme as a constant of its `Theme`, which the screens read,
 /// and gives `FiberApp` the parts it reads too.
 ///
 /// [F] is the fonts of the family, so that a mobile app only gives the
 /// fonts of the mobile theme library.
 abstract base class FamilyTheme<F extends FamilyFonts> extends FiberAppTheme {
-  final ThemeColors _colors;
+  final FiberColors _colors;
   final F _fonts;
-  final ThemeDurations _durations;
+  final FiberDurations _durations;
 
   /// The theme of an app, from its `colors`, its `fonts` and its
   /// `durations`.
@@ -56,10 +56,15 @@ abstract base class FamilyTheme<F extends FamilyFonts> extends FiberAppTheme {
   Duration get themeChange => _durations.themeChange;
 
   /// How the app moves from the light mode to the dark mode, or back, when
-  /// the system switches: a circle that grows from the last touch unless
-  /// overridden.
+  /// the system switches, such as a circle that grows from the last touch.
+  /// The app writes it in its `Theme`, next to its parts:
+  ///
+  /// ```dart
+  /// @override
+  /// ThemeChangeAnimation get themeChangeAnimation => ThemeChangeAnimation.circle;
+  /// ```
   @override
-  ThemeChangeAnimation get themeChangeAnimation => ThemeChangeAnimation.circle;
+  ThemeChangeAnimation get themeChangeAnimation;
 
   @override
   TextStyle get textStyle => _fonts.body1.copyWith(color: _colors.text.primary);

@@ -29,43 +29,49 @@
 
 import 'package:fiber_app/src/app/theme/interaction/family_interaction.dart';
 
-/// How the controls of the app answer a mouse, a keyboard or a finger:
-/// their smallest size, the colors laid over them when they are pressed,
+/// How the controls of the app answer a finger: their smallest size on
+/// Android and on iOS, the colors laid over them when they are pressed,
 /// hovered or focused, and the thickness of the scroll bars.
 ///
-/// Every value is a getter with a default: a control is at least 40
-/// pixels, between a computer and a phone since a page opens on both, and
-/// the scroll bars are 8 pixels thick. The colors are the color of the
-/// brand, faded: 16% when pressed, 8% when hovered and 12% when focused.
-///
-/// An app writes its own in `lib/src/common/theme/interaction.dart`: it
-/// overrides the values it changes and adds its own as new getters:
+/// Every value is an abstract getter: the app writes all of them in
+/// `lib/src/common/theme/interaction.dart`, which `fiber create` fills
+/// with the sizes each system asks for, 48 on Android and 44 on iOS, and
+/// the color of the brand faded. A finger does not hover, so the hovered
+/// color only shows with the pointer of a tablet. The app changes a value
+/// there, and adds its own as new getters:
 ///
 /// ```dart
-/// final class AppInteraction extends ThemeInteraction {
-///   const AppInteraction();
+/// final class Interaction extends FiberInteraction {
+///   const Interaction();
 ///
 ///   @override
-///   double get target => 44;
+///   double get androidTarget => 48;
 ///
-///   double get dragThreshold => 4;
+///   @override
+///   Color get pressed => brandAt(0.16);
+///
+///   // iosTarget, scrollbarThickness, hovered, focused.
+///
+///   double get swipeThreshold => 64;
 /// }
 ///
-/// SizedBox.square(dimension: AppTheme.interaction.minTarget, child: icon);
+/// SizedBox.square(dimension: Theme.interaction.minTarget, child: icon);
 /// ```
-base class ThemeInteraction extends FamilyInteraction {
-  /// The interaction of the app, each value with its default.
-  const ThemeInteraction();
+abstract base class FiberInteraction extends FamilyInteraction {
+  /// The interaction of the app.
+  const FiberInteraction();
 
-  /// The smallest side of a control, 40 unless overridden.
-  double get target => 40;
+  /// The smallest side of a control on Android.
+  double get androidTarget;
+
+  /// The smallest side of a control on iOS.
+  double get iosTarget;
+
+  /// The smallest side of a control on the system the app runs on:
+  /// [iosTarget] on iOS, [androidTarget] on Android.
+  @override
+  double get minTarget => platform.isApple ? iosTarget : androidTarget;
 
   @override
-  double get scrollbarThickness => 8;
-
-  @override
-  double get minTarget => target;
-
-  @override
-  bool get hasPointer => true;
+  bool get hasPointer => false;
 }

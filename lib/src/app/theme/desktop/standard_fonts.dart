@@ -27,38 +27,23 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'package:fiber_app/src/app/theme/desktop/fiber_fonts.dart';
 import 'package:fiber_app/src/app/theme/desktop/theme_font.dart';
-import 'package:fiber_app/src/app/theme/fonts/family_fonts.dart';
+import 'package:fiber_app/src/app/theme/fonts/font_family.dart';
+import 'package:fiber_app/src/app/theme/fonts/font_override.dart';
+import 'package:fiber_app/src/app/theme/fonts/theme_font_family.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 
-/// The styles of text of the app, each a [ThemeFont] that may change on
-/// macOS, on Windows or on Linux.
-///
-/// Only `family` is required, an abstract getter the app must override:
-/// `FontFamily.system`, a font of Google Fonts such as `FontFamily.inter`,
-/// or a font the app ships in `assets/fonts/`, such as
-/// `Assets.fonts.poppins`. Every style is a getter with a default, which
-/// follows the scale of macOS, denser than on a phone, as a computer is
-/// read closer and with a mouse: from `caption1`, 10 points, to `display`,
-/// 30, with a body of 13. Each title has a regular and a strong weight. The
-/// app overrides a style to change it, and adds its own as new getters:
-///
-/// ```dart
-/// final class AppFonts extends ThemeFonts {
-///   const AppFonts();
-///
-///   @override
-///   ThemeFontFamily get family => FontFamily.system;
-///
-///   @override
-///   TextStyle get body1 => styleOf(const ThemeFont(size: 13, height: 16 / 13, windows: FontOverride(size: 14)));
-/// }
-///
-/// Text(S.settings.title, style: AppTheme.fonts.title1Strong);
-/// ```
-abstract base class ThemeFonts extends FamilyFonts {
-  /// The styles of the app: every style has a default.
-  const ThemeFonts();
+/// The fonts of a desktop app that gives no theme: the scale `fiber create`
+/// writes for a new app, in the font of the system.
+@internal
+base class StandardFonts extends FiberFonts {
+  /// The fonts of the standard desktop theme.
+  const StandardFonts();
+
+  @override
+  ThemeFontFamily get family => FontFamily.system;
 
   @override
   TextStyle get display => styleOf(const ThemeFont(size: 30, weight: FontWeight.w700, height: 40 / 30));
@@ -69,29 +54,44 @@ abstract base class ThemeFonts extends FamilyFonts {
   @override
   TextStyle get title1 => styleOf(const ThemeFont(size: 22, height: 26 / 22));
 
-  /// `title1`, bold.
-  TextStyle get title1Strong => styleOf(const ThemeFont(size: 22, weight: FontWeight.w700, height: 26 / 22));
+  @override
+  TextStyle get title1Strong => styleOf(
+    const ThemeFont(
+      size: 22,
+      weight: FontWeight.w700,
+      height: 26 / 22,
+      windows: FontOverride(size: 24, weight: FontWeight.w600, height: 32 / 24),
+      linux: FontOverride(height: 28 / 22),
+    ),
+  );
 
   @override
   TextStyle get title2 => styleOf(const ThemeFont(size: 17, height: 22 / 17));
 
-  /// `title2`, bold.
+  @override
   TextStyle get title2Strong => styleOf(const ThemeFont(size: 17, weight: FontWeight.w700, height: 22 / 17));
 
   @override
   TextStyle get title3 => styleOf(const ThemeFont(size: 15, height: 20 / 15));
 
-  /// `title3`, semi-bold.
+  @override
   TextStyle get title3Strong => styleOf(const ThemeFont(size: 15, weight: FontWeight.w600, height: 20 / 15));
 
-  /// The title of a group, one step above [subtitle2].
+  @override
   TextStyle get subtitle1 => styleOf(const ThemeFont(size: 13, weight: FontWeight.w700, height: 16 / 13));
 
-  /// The title of a small group, such as a list or a form.
+  @override
   TextStyle get subtitle2 => styleOf(const ThemeFont(size: 11, height: 14 / 11));
 
   @override
-  TextStyle get body1 => styleOf(const ThemeFont(size: 13, height: 16 / 13));
+  TextStyle get body1 => styleOf(
+    const ThemeFont(
+      size: 13,
+      height: 16 / 13,
+      windows: FontOverride(size: 14, height: 20 / 14),
+      linux: FontOverride(size: 14, height: 20 / 14),
+    ),
+  );
 
   @override
   TextStyle get body1Strong => styleOf(const ThemeFont(size: 13, weight: FontWeight.w600, height: 16 / 13));
