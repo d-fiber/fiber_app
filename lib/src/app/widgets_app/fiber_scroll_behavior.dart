@@ -43,14 +43,17 @@ import 'package:flutter/widgets.dart';
 ///   trackpad;
 /// - Android, Windows and Linux stop at the edges, and Android stretches the
 ///   content when it is pulled past them;
-/// - macOS, Windows and Linux show a scrollbar on vertical lists, the phones
-///   none;
+/// - macOS, Windows and Linux show a scrollbar on their lists, at the
+///   [scrollbarThickness] of the theme, the phones none;
 /// - touch, a stylus and a trackpad drag a list, a mouse does not, it uses
 ///   its wheel.
 ///
+/// `FiberApp` gives the pages one at the `scrollbarThickness` of the
+/// interaction of its theme.
+///
 /// ```dart
 /// ScrollConfiguration(
-///   behavior: const FiberScrollBehavior(FiberPlatform.ios),
+///   behavior: const FiberScrollBehavior(FiberPlatform.macos, scrollbarThickness: 8),
 ///   child: ListView(children: rows),
 /// );
 /// ```
@@ -58,11 +61,21 @@ final class FiberScrollBehavior extends ScrollBehavior {
   /// The system whose lists this behavior copies.
   final FiberPlatform platform;
 
-  /// Lists that scroll like the lists of [platform].
-  const FiberScrollBehavior(this.platform);
+  /// The thickness of the scrollbars of a computer, in logical pixels, or
+  /// null for the one Flutter gives.
+  final double? scrollbarThickness;
+
+  /// Lists that scroll like the lists of [platform], with scrollbars of
+  /// [scrollbarThickness] on a computer.
+  const FiberScrollBehavior(this.platform, {this.scrollbarThickness});
 
   @override
   TargetPlatform getPlatform(BuildContext context) => platform.target;
+
+  @override
+  Widget buildScrollbar(BuildContext context, Widget child, ScrollableDetails details) => platform.isDesktop
+      ? RawScrollbar(controller: details.controller, thickness: scrollbarThickness, child: child)
+      : child;
 
   @override
   Widget buildOverscrollIndicator(BuildContext context, Widget child, ScrollableDetails details) => switch (platform) {
@@ -75,5 +88,6 @@ final class FiberScrollBehavior extends ScrollBehavior {
   };
 
   @override
-  bool shouldNotify(FiberScrollBehavior oldDelegate) => platform != oldDelegate.platform;
+  bool shouldNotify(FiberScrollBehavior oldDelegate) =>
+      platform != oldDelegate.platform || scrollbarThickness != oldDelegate.scrollbarThickness;
 }

@@ -61,32 +61,7 @@
 /// `ClipRect`, `Align`, `Transform` and `Curves`.
 library;
 
-export 'package:fiber_app/src/app/theme/colors/fiber_colors.dart';
-export 'package:fiber_app/src/app/theme/colors/theme_color.dart';
 export 'package:fiber_app/src/app/theme/desktop/fiber_fonts.dart';
 export 'package:fiber_app/src/app/theme/desktop/fiber_interaction.dart';
 export 'package:fiber_app/src/app/theme/desktop/fiber_theme.dart';
-export 'package:fiber_app/src/app/theme/fonts/font_family.dart';
-export 'package:fiber_app/src/app/theme/fonts/theme_font.dart';
-export 'package:fiber_app/src/app/theme/fonts/theme_font_family.dart';
-export 'package:fiber_app/src/app/theme/scales/fiber_durations.dart';
-export 'package:fiber_app/src/app/theme/scales/fiber_radii.dart';
-export 'package:fiber_app/src/app/theme/scales/fiber_spacing.dart';
-export 'package:fiber_app/src/app/theme/theme_change_animation.dart';
-export 'package:fiber_app/src/app/theme/theme_change_frame.dart';
-export 'package:flutter/widgets.dart'
-    show
-        Align,
-        Alignment,
-        ClipOval,
-        ClipPath,
-        ClipRect,
-        Curve,
-        Curves,
-        CustomClipper,
-        Offset,
-        Opacity,
-        Path,
-        Rect,
-        Size,
-        Transform;
+export 'package:fiber_app/src/app/theme/theme_parts.dart';

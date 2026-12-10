@@ -27,17 +27,15 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'package:fiber_app/src/app/localization/fiber_localization.dart';
 import 'package:fiber_app/src/app/platform/fiber_platform.dart';
 import 'package:fiber_app/src/app/platform/fiber_platform_scope.dart';
-import 'package:fiber_app/src/app/shortcuts/actions/exit_app_action.dart';
-import 'package:fiber_app/src/app/shortcuts/actions/navigate_back_action.dart';
+import 'package:fiber_app/src/app/platform/follows_system.dart';
+import 'package:fiber_app/src/app/shortcuts/app_actions.dart';
 import 'package:fiber_app/src/app/shortcuts/app_shortcuts.dart';
-import 'package:fiber_app/src/app/shortcuts/intents/exit_app_intent.dart';
-import 'package:fiber_app/src/app/shortcuts/intents/navigate_back_intent.dart';
-import 'package:fiber_app/src/app/widgets_app/fiber_localization.dart';
 import 'package:fiber_app/src/app/widgets_app/fiber_scroll_behavior.dart';
+import 'package:fiber_app/src/app/widgets_app/platform_heroes.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart' show MaterialRectArcTween;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
@@ -124,49 +122,40 @@ final class FiberWidgetsApp extends StatefulWidget {
   State<FiberWidgetsApp> createState() => _FiberWidgetsAppState();
 }
 
-final class _FiberWidgetsAppState extends State<FiberWidgetsApp> with WidgetsBindingObserver {
+final class _FiberWidgetsAppState extends State<FiberWidgetsApp>
+    with WidgetsBindingObserver, FollowsSystem<FiberWidgetsApp> {
   FiberPlatform _platform = FiberPlatform.current;
-  late HeroController _heroController = _heroControllerOf(_platform);
+  late HeroController _heroController = heroControllerOf(_platform);
 
   /// The languages of the device, its favorite first, as last read.
   List<Locale> _deviceLocales = WidgetsBinding.instance.platformDispatcher.locales;
 
   @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addObserver(this);
-  }
+  void didChangeLocales(List<Locale>? locales) => _showLocales(locales ?? const <Locale>[]);
 
   @override
-  void didChangeLocales(List<Locale>? locales) => _followDevice(locales ?? const <Locale>[]);
-
-  @override
-  void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed) _followDevice(WidgetsBinding.instance.platformDispatcher.locales);
-  }
+  void followSystem() => _showLocales(WidgetsBinding.instance.platformDispatcher.locales);
 
   @override
   void didUpdateWidget(FiberWidgetsApp oldWidget) {
     super.didUpdateWidget(oldWidget);
     final platform = FiberPlatform.current;
-    if (platform != _platform) {
-      _heroController.dispose();
-      _platform = platform;
-      _heroController = _heroControllerOf(platform);
-    }
+    if (platform == _platform) return;
+    _heroController.dispose();
+    _platform = platform;
+    _heroController = heroControllerOf(platform);
   }
 
   @override
   void dispose() {
-    WidgetsBinding.instance.removeObserver(this);
     _heroController.dispose();
     super.dispose();
   }
 
-  /// Shows the language of the device again when it changed: when the
-  /// system says so, and when the app comes back, in case the change was
-  /// missed while it was hidden.
-  void _followDevice(List<Locale> locales) {
+  /// Shows the languages of the device when they changed: when the system
+  /// says so, and when the app comes back, in case the change was missed
+  /// while it was hidden.
+  void _showLocales(List<Locale> locales) {
     if (listEquals(locales, _deviceLocales)) return;
     setState(() => _deviceLocales = locales);
   }
@@ -176,37 +165,29 @@ final class _FiberWidgetsAppState extends State<FiberWidgetsApp> with WidgetsBin
     platform: _platform,
     child: ScrollConfiguration(
       behavior: FiberScrollBehavior(_platform),
-      child: HeroControllerScope(
-        controller: _heroController,
-        child: WidgetsApp.router(
-          key: GlobalObjectKey(this),
-          routerConfig: widget.routerConfig,
-          onGenerateTitle: (_) => widget.title(),
-          color: FiberWidgetsApp._color,
-          locale: widget.localization.resolve(_deviceLocales),
-          supportedLocales: widget.localization.supportedLocales,
-          localizationsDelegates: <LocalizationsDelegate<Object?>>[
-            ...widget.localization.delegates,
-            GlobalWidgetsLocalizations.delegate,
-          ],
-          builder: widget.builder,
-          debugShowCheckedModeBanner: false,
-          shortcuts: appShortcutsOf(platform: _platform, isWeb: kIsWeb),
-          actions: <Type, Action<Intent>>{
-            ...WidgetsApp.defaultActions,
-            ScrollIntent: Action<ScrollIntent>.overridable(context: context, defaultAction: ScrollAction()),
-            NavigateBackIntent: NavigateBackAction(),
-            ExitAppIntent: ExitAppAction(),
-          },
-        ),
-      ),
+      child: HeroControllerScope(controller: _heroController, child: _router(context)),
     ),
   );
 
-  static HeroController _heroControllerOf(FiberPlatform platform) => switch (platform) {
-    FiberPlatform.android => HeroController(
-      createRectTween: (begin, end) => MaterialRectArcTween(begin: begin, end: end),
-    ),
-    FiberPlatform.ios || FiberPlatform.macos || FiberPlatform.windows || FiberPlatform.linux => HeroController(),
-  };
+  /// The app of Flutter that shows the pages of the router, in the
+  /// language of the device and with the keys of [_platform].
+  Widget _router(BuildContext context) {
+    final localization = widget.localization;
+    return WidgetsApp.router(
+      key: GlobalObjectKey(this),
+      routerConfig: widget.routerConfig,
+      onGenerateTitle: (_) => widget.title(),
+      color: FiberWidgetsApp._color,
+      locale: localization.resolve(_deviceLocales),
+      supportedLocales: localization.supportedLocales,
+      localizationsDelegates: <LocalizationsDelegate<Object?>>[
+        ...localization.delegates,
+        GlobalWidgetsLocalizations.delegate,
+      ],
+      builder: widget.builder,
+      debugShowCheckedModeBanner: false,
+      shortcuts: appShortcutsOf(platform: _platform, isWeb: kIsWeb),
+      actions: appActionsOf(context),
+    );
+  }
 }

@@ -30,13 +30,13 @@
 import 'dart:async';
 
 import 'package:fiber_analytika_app/analytika_app.dart';
+import 'package:fiber_app/src/app/localization/fiber_localization.dart';
+import 'package:fiber_app/src/app/localization/fiber_strings_delegate.dart';
 import 'package:fiber_app/src/app/platform/fiber_orientation.dart';
 import 'package:fiber_app/src/app/platform/fiber_platform_family.dart';
 import 'package:fiber_app/src/app/theme/fiber_app_theme.dart';
+import 'package:fiber_app/src/app/theme/host/fiber_theme_host.dart';
 import 'package:fiber_app/src/app/theme/standard_theme.dart';
-import 'package:fiber_app/src/app/theme/widgets/fiber_theme_host.dart';
-import 'package:fiber_app/src/app/widgets_app/fiber_localization.dart';
-import 'package:fiber_app/src/app/widgets_app/fiber_strings_delegate.dart';
 import 'package:fiber_app/src/app/widgets_app/fiber_widgets_app.dart';
 import 'package:fiber_app/src/navigation/router/app_router.dart';
 import 'package:flutter/services.dart';
@@ -87,8 +87,9 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 /// - on a phone, the [orientation] of the screens.
 ///
 /// It shows [theme] behind every page: its background, and its body style
-/// and main text color for every text, and gives the fonts and the sizes
-/// of the system the app runs on, within the family of the theme. A widget
+/// and main text color for every text, and its scroll bars on a computer,
+/// and gives the fonts and the sizes of the system the app runs on, within
+/// the family of the theme. A widget
 /// reads the theme and the strings with no `BuildContext`, such as
 /// `Theme.colors.accent` and `S.common.tasks`: when the mode, the system
 /// or the language changes, `FiberApp` builds every widget below it again,
@@ -97,7 +98,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 /// `FiberWidgetsApp` brings no design of Material, but the widgets of
 /// Material and Cupertino work below it: `FiberApp` gives them their texts
 /// in every language Flutter knows, and a theme of Material made from the
-/// colors of [theme], which follows the mode.
+/// colors and the interaction of [theme], which follows the mode.
 final class FiberApp extends StatefulWidget {
   /// The router of the app, which gives the pages, such as the one the
   /// generated `router()` creates.

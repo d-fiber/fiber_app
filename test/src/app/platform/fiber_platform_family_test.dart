@@ -56,6 +56,22 @@ void main() {
     expect(FiberPlatformFamily.web.platforms, FiberPlatform.values);
   });
 
+  test('each family gives the smallest control its systems ask for, and says whether it points', () {
+    // Act
+    final targets = [
+      for (final family in FiberPlatformFamily.values)
+        [for (final platform in FiberPlatform.values) family.minTargetOn(platform)],
+    ];
+
+    // Assert
+    expect(targets, [
+      [48, 44, 44, 48, 48],
+      [32, 28, 28, 32, 32],
+      [40, 40, 40, 40, 40],
+    ]);
+    expect([for (final family in FiberPlatformFamily.values) family.hasPointer], [false, true, true]);
+  });
+
   testWidgets('outside a browser, the family follows the system', (tester) async {
     // Act
     final family = FiberPlatformFamily.current;

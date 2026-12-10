@@ -27,30 +27,54 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'package:fiber_app/src/app/theme/change/theme_change_animation.dart';
 import 'package:fiber_app/src/app/theme/colors/fiber_colors.dart';
 import 'package:fiber_app/src/app/theme/fiber_app_theme.dart';
 import 'package:fiber_app/src/app/theme/fonts/family_fonts.dart';
+import 'package:fiber_app/src/app/theme/interaction/family_interaction.dart';
 import 'package:fiber_app/src/app/theme/scales/fiber_durations.dart';
-import 'package:fiber_app/src/app/theme/theme_change_animation.dart';
+import 'package:fiber_app/src/app/theme/scales/fiber_radii.dart';
+import 'package:fiber_app/src/app/theme/scales/fiber_spacing.dart';
 import 'package:flutter/painting.dart';
 
-/// The look of an app made for one family of devices, as `FiberApp` reads
-/// it: its colors, its fonts and the pace of its animations.
+/// The look of an app made for one family of devices, from its six parts:
+/// its colors, its fonts, its interaction, its spaces, its radii and its
+/// durations.
 ///
 /// Each theme library names it `FiberTheme`. The app declares every part
-/// of its theme as a constant of its `Theme`, which the screens read,
-/// and gives `FiberApp` the parts it reads too.
+/// of its theme as a constant of its `Theme`, which the screens read, and
+/// gives every one of them to this constructor the same way, so that the
+/// theme `FiberApp` holds is the whole theme of the app. `FiberApp` reads
+/// the parts it draws with: the background and the body text, the colors
+/// and the scroll bars of the interaction, and the pace of the change of
+/// mode. It draws nothing with the spaces and the radii, which only the
+/// screens read.
 ///
-/// [F] is the fonts of the family, so that a mobile app only gives the
-/// fonts of the mobile theme library.
-abstract base class FamilyTheme<F extends FamilyFonts> extends FiberAppTheme {
+/// [F] is the fonts of the family and [I] its interaction, so that a
+/// mobile app only gives the fonts and the interaction of the mobile theme
+/// library.
+abstract base class FamilyTheme<F extends FamilyFonts, I extends FamilyInteraction> extends FiberAppTheme {
   final FiberColors _colors;
   final F _fonts;
+  final I _interaction;
+  // Held so that the theme holds every part, given the same way as the others; FiberApp draws nothing with it.
+  // ignore: unused_field
+  final FiberSpacing _spacing;
+  // Held so that the theme holds every part, given the same way as the others; FiberApp draws nothing with it.
+  // ignore: unused_field
+  final FiberRadii _radii;
   final FiberDurations _durations;
 
-  /// The theme of an app, from its `colors`, its `fonts` and its
-  /// `durations`.
-  const FamilyTheme({required this._colors, required this._fonts, required this._durations});
+  /// The theme of an app, from its `colors`, its `fonts`, its
+  /// `interaction`, its `spacing`, its `radii` and its `durations`.
+  const FamilyTheme({
+    required this._colors,
+    required this._fonts,
+    required this._interaction,
+    required this._spacing,
+    required this._radii,
+    required this._durations,
+  });
 
   @override
   Duration get themeChange => _durations.themeChange;
@@ -74,4 +98,16 @@ abstract base class FamilyTheme<F extends FamilyFonts> extends FiberAppTheme {
 
   @override
   Color get brand => _colors.action.primary;
+
+  @override
+  double get scrollbarThickness => _interaction.scrollbarThickness;
+
+  @override
+  Color get pressedColor => _interaction.pressed;
+
+  @override
+  Color get hoveredColor => _interaction.hovered;
+
+  @override
+  Color get focusedColor => _interaction.focused;
 }

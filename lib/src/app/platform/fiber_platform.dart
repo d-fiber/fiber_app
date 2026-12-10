@@ -49,25 +49,33 @@ import 'package:flutter/foundation.dart';
 /// ```
 enum FiberPlatform {
   /// Android phones and tablets.
-  android(TargetPlatform.android),
+  android(TargetPlatform.android, isDesktop: false, isApple: false),
 
   /// iPhones and iPads.
-  ios(TargetPlatform.iOS),
+  ios(TargetPlatform.iOS, isDesktop: false, isApple: true),
 
   /// Macs.
-  macos(TargetPlatform.macOS),
+  macos(TargetPlatform.macOS, isDesktop: true, isApple: true),
 
   /// PCs running Windows.
-  windows(TargetPlatform.windows),
+  windows(TargetPlatform.windows, isDesktop: true, isApple: false),
 
   /// PCs running Linux, GNOME and KDE alike.
-  linux(TargetPlatform.linux);
+  linux(TargetPlatform.linux, isDesktop: true, isApple: false);
 
   /// The platform Flutter names for this system, the one its own widgets
   /// adapt to.
   final TargetPlatform target;
 
-  const FiberPlatform(this.target);
+  /// Whether the system is a computer driven by a mouse or a trackpad and a
+  /// keyboard: [macos], [windows] and [linux].
+  final bool isDesktop;
+
+  /// Whether the system is one of Apple, whose shortcuts use ⌘ rather than
+  /// Ctrl: [ios] and [macos].
+  final bool isApple;
+
+  const FiberPlatform(this.target, {required this.isDesktop, required this.isApple});
 
   /// The system the app runs on, or the one of the visitor in a browser.
   ///
@@ -88,19 +96,5 @@ enum FiberPlatform {
     TargetPlatform.macOS => macos,
     TargetPlatform.windows => windows,
     TargetPlatform.linux => linux,
-  };
-
-  /// Whether the system is a computer driven by a mouse or a trackpad and a
-  /// keyboard: [macos], [windows] and [linux].
-  bool get isDesktop => switch (this) {
-    android || ios => false,
-    macos || windows || linux => true,
-  };
-
-  /// Whether the system is one of Apple, whose shortcuts use ⌘ rather than
-  /// Ctrl: [ios] and [macos].
-  bool get isApple => switch (this) {
-    ios || macos => true,
-    android || windows || linux => false,
   };
 }

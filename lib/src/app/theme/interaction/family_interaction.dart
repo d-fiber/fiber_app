@@ -28,6 +28,7 @@
 // in legal action.
 
 import 'package:fiber_app/src/app/platform/fiber_platform.dart';
+import 'package:fiber_app/src/app/platform/fiber_platform_family.dart';
 import 'package:fiber_app/src/app/theme/shown_theme.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
@@ -43,28 +44,38 @@ import 'package:flutter/painting.dart';
 /// app runs on: they follow the guidelines of each system, and the app
 /// never writes them.
 abstract base class FamilyInteraction {
-  /// The interaction of a family of devices.
-  const FamilyInteraction();
+  final FiberPlatformFamily _family;
 
-  /// The thickness of a scroll bar, in logical pixels.
+  /// The interaction of a family of devices, whose guidelines give
+  /// [minTarget] and [hasPointer].
+  const FamilyInteraction(this._family);
+
+  /// The thickness of a scroll bar, in logical pixels: `FiberApp` draws the
+  /// scroll bars of the lists of a computer at it, and gives it to the
+  /// `Scrollbar` of Material.
   double get scrollbarThickness;
 
   /// The smallest side of a control the user taps or clicks, in logical
   /// pixels, as the system the app runs on asks for it: 48 on Android, 44
   /// on iOS, 28 on macOS, 32 on Windows and Linux, and 40 in a browser.
-  double get minTarget;
+  @nonVirtual
+  double get minTarget => _family.minTargetOn(platform);
 
   /// Whether the user points with a mouse, which hovers over the controls
-  /// before clicking them: on a computer and in a browser.
-  bool get hasPointer;
+  /// before clicking them: on a computer and in a browser, not on a phone.
+  @nonVirtual
+  bool get hasPointer => _family.hasPointer;
 
-  /// The color laid over a control while it is pressed.
+  /// The color laid over a control while it is pressed, which `FiberApp`
+  /// gives the widgets of Material as their highlight and their splash.
   Color get pressed;
 
-  /// The color laid over a control while the mouse is over it.
+  /// The color laid over a control while the mouse is over it, which
+  /// `FiberApp` gives the widgets of Material as their hover color.
   Color get hovered;
 
-  /// The color laid over a control that has the focus of the keyboard.
+  /// The color laid over a control that has the focus of the keyboard,
+  /// which `FiberApp` gives the widgets of Material as their focus color.
   Color get focused;
 
   /// The system `FiberApp` adapts to, which gives [minTarget].

@@ -27,9 +27,8 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'dart:math' as math;
-
-import 'package:fiber_app/src/app/theme/theme_change_frame.dart';
+import 'package:fiber_app/src/app/theme/change/outside_circle_clipper.dart';
+import 'package:fiber_app/src/app/theme/change/theme_change_frame.dart';
 import 'package:flutter/widgets.dart';
 
 /// Draws what still shows of the old screen at one frame of the change of
@@ -48,7 +47,7 @@ typedef ThemeChangeBuilder = Widget Function(ThemeChangeFrame frame);
 ///
 /// ```dart
 /// final class Theme extends FiberTheme {
-///   const Theme() : super(colors: colors, fonts: fonts, durations: durations);
+///   // The six parts, given to `super`.
 ///
 ///   @override
 ///   ThemeChangeAnimation get themeChangeAnimation => const ThemeChangeAnimation.fade();
@@ -94,35 +93,9 @@ final class ThemeChangeAnimation {
   const ThemeChangeAnimation.custom({required this.builder, this.curve = Curves.easeInOut});
 
   static Widget _circle(ThemeChangeFrame frame) => ClipPath(
-    clipper: _OutsideCircle(center: frame.origin, progress: frame.progress),
+    clipper: OutsideCircleClipper(center: frame.origin, progress: frame.progress),
     child: frame.previousScreen,
   );
 
   static Widget _fade(ThemeChangeFrame frame) => Opacity(opacity: 1 - frame.progress, child: frame.previousScreen);
-}
-
-/// Keeps what lies outside a circle around [center], which grows with
-/// [progress] until it reaches the farthest corner.
-final class _OutsideCircle extends CustomClipper<Path> {
-  final Offset center;
-  final double progress;
-
-  const _OutsideCircle({required this.center, required this.progress});
-
-  @override
-  Path getClip(Size size) {
-    final farthestCorner = <Offset>[
-      Offset.zero,
-      Offset(size.width, 0),
-      Offset(0, size.height),
-      Offset(size.width, size.height),
-    ].map((corner) => (corner - center).distance).reduce(math.max);
-    return Path()
-      ..fillType = PathFillType.evenOdd
-      ..addRect(Offset.zero & size)
-      ..addOval(Rect.fromCircle(center: center, radius: farthestCorner * progress));
-  }
-
-  @override
-  bool shouldReclip(_OutsideCircle oldClipper) => oldClipper.center != center || oldClipper.progress != progress;
 }

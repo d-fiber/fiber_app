@@ -47,18 +47,46 @@ import 'package:flutter/foundation.dart';
 /// ```
 enum FiberPlatformFamily {
   /// Android and iOS phones and tablets, driven by touch.
-  mobile(<FiberPlatform>[FiberPlatform.android, FiberPlatform.ios]),
+  mobile(
+    <FiberPlatform>[FiberPlatform.android, FiberPlatform.ios],
+    hasPointer: false,
+    appleMinTarget: 44,
+    otherMinTarget: 48,
+  ),
 
   /// macOS, Windows and Linux computers, driven by a mouse and a keyboard.
-  desktop(<FiberPlatform>[FiberPlatform.macos, FiberPlatform.windows, FiberPlatform.linux]),
+  desktop(
+    <FiberPlatform>[FiberPlatform.macos, FiberPlatform.windows, FiberPlatform.linux],
+    hasPointer: true,
+    appleMinTarget: 28,
+    otherMinTarget: 32,
+  ),
 
   /// Chromium, Firefox and Safari browsers, on any of the systems.
-  web(FiberPlatform.values);
+  web(FiberPlatform.values, hasPointer: true, appleMinTarget: 40, otherMinTarget: 40);
 
   /// The systems of this family.
   final List<FiberPlatform> platforms;
 
-  const FiberPlatformFamily(this.platforms);
+  /// Whether the user of this family points with a mouse, which hovers over
+  /// the controls before clicking them: a computer, and a page, mostly used
+  /// with a mouse.
+  @internal
+  final bool hasPointer;
+
+  /// The smallest side of a control on a system of Apple, as its
+  /// guidelines give it.
+  final double _appleMinTarget;
+
+  /// The smallest side of a control on the other systems.
+  final double _otherMinTarget;
+
+  const FiberPlatformFamily(
+    this.platforms, {
+    required this.hasPointer,
+    required this._appleMinTarget,
+    required this._otherMinTarget,
+  });
 
   /// The family the app runs in: [web] in a browser, else the family of
   /// [FiberPlatform.current].
@@ -66,4 +94,11 @@ enum FiberPlatformFamily {
 
   /// The family of an app that runs outside a browser on [platform].
   static FiberPlatformFamily of(FiberPlatform platform) => platform.isDesktop ? desktop : mobile;
+
+  /// The smallest side of a control the user taps or clicks on [platform],
+  /// in logical pixels, as the guidelines of the system ask: 44 on iOS and
+  /// 48 on Android, 28 on macOS and 32 on Windows and Linux, and 40 in
+  /// every browser, large enough for a finger and dense enough for a mouse.
+  @internal
+  double minTargetOn(FiberPlatform platform) => platform.isApple ? _appleMinTarget : _otherMinTarget;
 }

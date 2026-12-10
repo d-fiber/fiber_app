@@ -29,6 +29,7 @@
 
 import 'package:fiber_analytika_app/analytika_app.dart';
 import 'package:fiber_app/src/navigation/router/app_router.dart';
+import 'package:fiber_app/src/navigation/router/navigator_observer_registry.dart';
 import 'package:fiber_app/src/values/format/format.dart';
 import 'package:fiber_app/src/values/money/currency/currency.g.dart';
 import 'package:fiber_log/log.dart' show LogNavigatorObserver;
@@ -45,6 +46,13 @@ import 'package:flutter/widgets.dart';
 // The app starts once, from main, so its members are static.
 // ignore: avoid_classes_with_only_static_members
 abstract final class AppStartup {
+  /// The observers that report every screen to the logs and the
+  /// analytics, added by [start] and removed by [dispose].
+  static final List<NavigatorObserverFactory> _screenObservers = <NavigatorObserverFactory>[
+    LogNavigatorObserver.new,
+    AnalytikaNavigatorObserver.new,
+  ];
+
   static Future<void>? _starting;
   static bool _isStarted = false;
 
@@ -74,8 +82,9 @@ abstract final class AppStartup {
   /// Undoes [start]: stops `AnalytikaApp`, removes the observers of the
   /// logs and the analytics from `AppRouter.defaultObservers`, disposes
   /// `NetworkImageCache`, and gives the cache its default options again,
-  /// so that a test that configured it leaves nothing to the next one. The language of `Format` and the locale of
-  /// `Currency` stay. Does nothing before [start].
+  /// so that a test that configured it leaves nothing to the next one.
+  /// The language of `Format` and the locale of `Currency` stay. Does
+  /// nothing before [start].
   static Future<void> dispose() async {
     final starting = _starting;
     if (starting == null) return;
@@ -89,9 +98,7 @@ abstract final class AppStartup {
     }
     _isStarted = false;
     AnalytikaApp.stop();
-    AppRouter.defaultObservers
-      ..remove(LogNavigatorObserver.new)
-      ..remove(AnalytikaNavigatorObserver.new);
+    _screenObservers.forEach(AppRouter.defaultObservers.remove);
     await NetworkImageCache.dispose();
     NetworkImageCache.configure();
   }
@@ -99,9 +106,7 @@ abstract final class AppStartup {
   static Future<void> _start() async {
     NetworkImageCache.initialize();
     _followDeviceLocale(WidgetsFlutterBinding.ensureInitialized());
-    AppRouter.defaultObservers
-      ..add(LogNavigatorObserver.new)
-      ..add(AnalytikaNavigatorObserver.new);
+    _screenObservers.forEach(AppRouter.defaultObservers.add);
     AnalytikaApp.start();
     _isStarted = true;
   }

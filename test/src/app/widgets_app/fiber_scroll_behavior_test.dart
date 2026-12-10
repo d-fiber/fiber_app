@@ -32,12 +32,12 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-Future<BuildContext> _listIn(WidgetTester tester, FiberPlatform platform) async {
+Future<BuildContext> _listIn(WidgetTester tester, FiberPlatform platform, {double? scrollbarThickness}) async {
   await tester.pumpWidget(
     Directionality(
       textDirection: TextDirection.ltr,
       child: ScrollConfiguration(
-        behavior: FiberScrollBehavior(platform),
+        behavior: FiberScrollBehavior(platform, scrollbarThickness: scrollbarThickness),
         child: ListView(
           children: <Widget>[for (var row = 0; row < 50; row++) SizedBox(height: 40, child: Text('$row'))],
         ),
@@ -142,6 +142,28 @@ void main() {
         expect(find.byType(RawScrollbar), platform.isDesktop ? findsOneWidget : findsNothing);
       });
     }
+
+    testWidgets('draws the scrollbar of a computer at its thickness', (tester) async {
+      // Arrange
+      const thickness = 12.0;
+
+      // Act
+      await _listIn(tester, FiberPlatform.linux, scrollbarThickness: thickness);
+
+      // Assert
+      expect(tester.widget<RawScrollbar>(find.byType(RawScrollbar)).thickness, thickness);
+    });
+
+    test('tells the lists when the thickness of the scrollbars changes', () {
+      // Arrange
+      const before = FiberScrollBehavior(FiberPlatform.macos, scrollbarThickness: 6);
+
+      // Act
+      final changes = const FiberScrollBehavior(FiberPlatform.macos, scrollbarThickness: 8).shouldNotify(before);
+
+      // Assert
+      expect(changes, isTrue);
+    });
 
     test('drags with touch, a stylus and a trackpad, not a mouse', () {
       // Arrange

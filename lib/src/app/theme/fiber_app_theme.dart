@@ -27,7 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/app/theme/theme_change_animation.dart';
+import 'package:fiber_app/src/app/theme/change/theme_change_animation.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 
@@ -69,4 +69,20 @@ abstract base class FiberAppTheme {
   /// a pressed, hovered or focused control.
   @internal
   Color get brand;
+
+  /// The thickness of the scroll bars `FiberApp` draws.
+  @internal
+  double get scrollbarThickness;
+
+  /// The color laid over a pressed widget of Material.
+  @internal
+  Color get pressedColor;
+
+  /// The color laid over a widget of Material under the mouse.
+  @internal
+  Color get hoveredColor;
+
+  /// The color laid over a widget of Material that has the focus.
+  @internal
+  Color get focusedColor;
 }

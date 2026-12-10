@@ -28,6 +28,7 @@
 // in legal action.
 
 import 'package:fiber_app/fiber_app.dart';
+import 'package:fiber_app/src/app/theme/change/theme_change_overlay.dart';
 import 'package:fiber_app/src/app/theme/mobile/standard_fonts.dart';
 import 'package:fiber_app/src/app/theme/scales/standard_durations.dart';
 import 'package:fiber_app/src/app/theme/shown_theme.dart';
@@ -43,9 +44,7 @@ import 'package:flutter/widgets.dart'
         ColoredBox,
         Curves,
         DefaultTextStyle,
-        IgnorePointer,
         Opacity,
-        Positioned,
         RawImage,
         State,
         StatefulWidget;
@@ -128,21 +127,45 @@ final class _Theme extends FiberTheme {
   static const _Fonts fonts = _Fonts();
   static const _Interaction interaction = _Interaction();
 
-  const _Theme() : super(colors: colors, fonts: fonts, durations: const StandardDurations());
+  const _Theme()
+    : super(
+        colors: colors,
+        fonts: fonts,
+        interaction: interaction,
+        spacing: const TestSpacing(),
+        radii: const TestRadii(),
+        durations: const StandardDurations(),
+      );
 
   @override
   ThemeChangeAnimation get themeChangeAnimation => const ThemeChangeAnimation.circle();
 }
 
 final class _FadingTheme extends FiberTheme {
-  const _FadingTheme() : super(colors: _Theme.colors, fonts: _Theme.fonts, durations: const StandardDurations());
+  const _FadingTheme()
+    : super(
+        colors: _Theme.colors,
+        fonts: _Theme.fonts,
+        interaction: _Theme.interaction,
+        spacing: const TestSpacing(),
+        radii: const TestRadii(),
+        durations: const StandardDurations(),
+      );
 
   @override
   ThemeChangeAnimation get themeChangeAnimation => const ThemeChangeAnimation.fade();
 }
 
 final class _CustomTheme extends FiberTheme {
-  const _CustomTheme() : super(colors: _Theme.colors, fonts: _Theme.fonts, durations: const StandardDurations());
+  const _CustomTheme()
+    : super(
+        colors: _Theme.colors,
+        fonts: _Theme.fonts,
+        interaction: _Theme.interaction,
+        spacing: const TestSpacing(),
+        radii: const TestRadii(),
+        durations: const StandardDurations(),
+      );
 
   @override
   ThemeChangeAnimation get themeChangeAnimation =>
@@ -158,7 +181,15 @@ Widget _recordFrame(ThemeChangeFrame frame) {
 }
 
 final class _InstantTheme extends FiberTheme {
-  const _InstantTheme() : super(colors: _Theme.colors, fonts: _Theme.fonts, durations: const _InstantDurations());
+  const _InstantTheme()
+    : super(
+        colors: _Theme.colors,
+        fonts: _Theme.fonts,
+        interaction: _Theme.interaction,
+        spacing: const TestSpacing(),
+        radii: const TestRadii(),
+        durations: const _InstantDurations(),
+      );
 
   @override
   ThemeChangeAnimation get themeChangeAnimation => const ThemeChangeAnimation.circle();
@@ -216,7 +247,7 @@ void _darkSystem(WidgetTester tester) {
 }
 
 /// The picture of the screen in the old mode, while it leaves.
-final Finder _oldScreen = find.byWidgetPredicate((widget) => widget is Positioned && widget.child is IgnorePointer);
+final Finder _oldScreen = find.byType(ThemeChangeOverlay);
 
 Color? _shownAccent(WidgetTester tester) => tester.widget<Text>(find.text('home')).style?.color;
 

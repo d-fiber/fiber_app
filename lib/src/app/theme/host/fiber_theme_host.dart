@@ -31,12 +31,16 @@ import 'dart:async';
 import 'dart:ui' as ui;
 
 import 'package:fiber_app/src/app/platform/fiber_platform_scope.dart';
+import 'package:fiber_app/src/app/platform/follows_system.dart';
+import 'package:fiber_app/src/app/theme/change/theme_change_animation.dart';
+import 'package:fiber_app/src/app/theme/change/theme_change_overlay.dart';
 import 'package:fiber_app/src/app/theme/fiber_app_theme.dart';
+import 'package:fiber_app/src/app/theme/host/last_touch.dart';
+import 'package:fiber_app/src/app/theme/host/material_theme.dart';
+import 'package:fiber_app/src/app/theme/host/rebuild_tree.dart';
 import 'package:fiber_app/src/app/theme/shown_theme.dart';
-import 'package:fiber_app/src/app/theme/theme_change_animation.dart';
-import 'package:fiber_app/src/app/theme/theme_change_frame.dart';
+import 'package:fiber_app/src/app/widgets_app/fiber_scroll_behavior.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart' show Theme, ThemeData;
 import 'package:flutter/rendering.dart';
 import 'package:flutter/scheduler.dart';
@@ -64,8 +68,9 @@ import 'package:flutter/widgets.dart';
 /// `FiberApp` puts it below the localizations, where it can read the
 /// language and the wish for less motion. It paints the background of the
 /// theme behind [child], writes its texts in the body style and the main
-/// text color of the theme, and gives the widgets of Material a theme made
-/// from its colors.
+/// text color of the theme, draws the scroll bars of a computer at the
+/// thickness of its interaction, and gives the widgets of Material a theme
+/// made from its colors and its interaction.
 @internal
 final class FiberThemeHost extends StatefulWidget {
   /// The theme shown.
@@ -82,8 +87,9 @@ final class FiberThemeHost extends StatefulWidget {
 }
 
 final class _FiberThemeHostState extends State<FiberThemeHost>
-    with SingleTickerProviderStateMixin, WidgetsBindingObserver {
+    with SingleTickerProviderStateMixin, WidgetsBindingObserver, FollowsSystem<FiberThemeHost> {
   final GlobalKey _screenKey = GlobalKey();
+  final LastTouch _lastTouch = LastTouch();
 
   /// How far the picture of the old mode has left the screen, from 0 to 1.
   late final AnimationController _leaving = AnimationController(vsync: this)..addStatusListener(_onLeavingStatus);
@@ -92,11 +98,8 @@ final class _FiberThemeHostState extends State<FiberThemeHost>
   ui.Image? _picture;
   ThemeChangeAnimation _animation = const ThemeChangeAnimation.circle();
 
-  /// Where the circle grows from, in the coordinates of the screen.
+  /// Where the change grows from, in the coordinates of the screen.
   Offset _origin = Offset.zero;
-
-  /// Where the user last touched the screen, in global coordinates.
-  Offset? _lastTouch;
 
   /// The mode waiting for the picture of the old one, null when none is.
   bool? _pendingDark;
@@ -109,8 +112,7 @@ final class _FiberThemeHostState extends State<FiberThemeHost>
     ShownTheme.current
       ..theme = widget.theme
       ..isDark = _isSystemDark();
-    WidgetsBinding.instance.addObserver(this);
-    GestureBinding.instance.pointerRouter.addGlobalRoute(_onPointer);
+    _lastTouch.start();
   }
 
   @override
@@ -133,17 +135,11 @@ final class _FiberThemeHostState extends State<FiberThemeHost>
   }
 
   @override
-  void didChangePlatformBrightness() => _followSystem();
-
-  @override
-  void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed) _followSystem();
-  }
+  void didChangePlatformBrightness() => followSystem();
 
   @override
   void dispose() {
-    WidgetsBinding.instance.removeObserver(this);
-    GestureBinding.instance.pointerRouter.removeGlobalRoute(_onPointer);
+    _lastTouch.stop();
     _leaving.dispose();
     _picture?.dispose();
     if (identical(ShownTheme.current.theme, widget.theme)) ShownTheme.current.reset();
@@ -152,64 +148,39 @@ final class _FiberThemeHostState extends State<FiberThemeHost>
 
   @override
   Widget build(BuildContext context) {
+    final theme = widget.theme;
     final picture = _picture;
     return Theme(
-      data: _material ??= ThemeData(
-        colorSchemeSeed: widget.theme.brand,
-        brightness: ShownTheme.current.isDark ? Brightness.dark : Brightness.light,
-        scaffoldBackgroundColor: widget.theme.pageColor,
-      ),
+      data: _material ??= materialThemeOf(theme, isDark: ShownTheme.current.isDark),
       child: Stack(
         fit: StackFit.passthrough,
         children: <Widget>[
-          RepaintBoundary(
-            key: _screenKey,
-            child: DefaultTextStyle(
-              style: widget.theme.textStyle,
-              child: ColoredBox(color: widget.theme.pageColor, child: widget.child),
-            ),
-          ),
+          RepaintBoundary(key: _screenKey, child: _page(theme)),
           if (picture != null)
             Positioned.fill(
-              child: IgnorePointer(
-                child: LayoutBuilder(
-                  builder: (context, constraints) {
-                    final size = constraints.biggest;
-                    final previousScreen = RawImage(
-                      image: picture,
-                      width: size.width,
-                      height: size.height,
-                      fit: BoxFit.fill,
-                    );
-                    return AnimatedBuilder(
-                      animation: _leaving,
-                      builder: (context, _) => _animation.builder(
-                        ThemeChangeFrame(
-                          progress: _animation.curve.transform(_leaving.value),
-                          origin: _origin,
-                          size: size,
-                          previousScreen: previousScreen,
-                        ),
-                      ),
-                    );
-                  },
-                ),
-              ),
+              child: ThemeChangeOverlay(picture: picture, animation: _animation, leaving: _leaving, origin: _origin),
             ),
         ],
       ),
     );
   }
 
-  bool _isSystemDark() => WidgetsBinding.instance.platformDispatcher.platformBrightness == Brightness.dark;
+  /// The pages on the background of [theme], in its body text, with the
+  /// scroll bars of its interaction.
+  Widget _page(FiberAppTheme theme) => ScrollConfiguration(
+    behavior: FiberScrollBehavior(FiberPlatformScope.of(context), scrollbarThickness: theme.scrollbarThickness),
+    child: DefaultTextStyle(
+      style: theme.textStyle,
+      child: ColoredBox(color: theme.pageColor, child: widget.child),
+    ),
+  );
 
-  void _onPointer(PointerEvent event) {
-    if (event is PointerDownEvent) _lastTouch = event.position;
-  }
+  bool _isSystemDark() => WidgetsBinding.instance.platformDispatcher.platformBrightness == Brightness.dark;
 
   /// Moves to the mode of the system, with an animation unless the change
   /// takes no time or the system asks for less motion.
-  void _followSystem() {
+  @override
+  void followSystem() {
     if (!mounted) return;
     final isDark = _isSystemDark();
     if (isDark == (_pendingDark ?? ShownTheme.current.isDark)) return;
@@ -234,11 +205,10 @@ final class _FiberThemeHostState extends State<FiberThemeHost>
     if (!mounted || isDark == null || isDark == ShownTheme.current.isDark) return;
     final screen = _screenKey.currentContext?.findRenderObject();
     if (screen is! RenderRepaintBoundary || !screen.hasSize) return _show(isDark: isDark);
-    final picture = screen.toImageSync(pixelRatio: View.of(context).devicePixelRatio);
     _picture?.dispose();
-    _picture = picture;
+    _picture = screen.toImageSync(pixelRatio: View.of(context).devicePixelRatio);
     _animation = widget.theme.themeChangeAnimation;
-    _origin = screen.globalToLocal(_lastTouch ?? screen.localToGlobal(screen.size.center(Offset.zero)));
+    _origin = screen.globalToLocal(_lastTouch.position ?? screen.localToGlobal(screen.size.center(Offset.zero)));
     _show(isDark: isDark);
     _leaving.duration = widget.theme.themeChange;
     unawaited(_leaving.forward(from: 0));
@@ -257,16 +227,10 @@ final class _FiberThemeHostState extends State<FiberThemeHost>
     _rebuildAll();
   }
 
-  /// Marks this widget and every widget below it to be built again on the
-  /// next frame, each keeping its state.
+  /// Builds the theme of Material again, then every widget below, each
+  /// keeping its state.
   void _rebuildAll() {
     _material = null;
-    void mark(Element element) {
-      element
-        ..markNeedsBuild()
-        ..visitChildren(mark);
-    }
-
-    mark(context as Element);
+    rebuildTree(context as Element);
   }
 }

@@ -27,8 +27,8 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'package:fiber_app/src/app/platform/fiber_platform_family.dart';
 import 'package:fiber_app/src/app/theme/interaction/family_interaction.dart';
-import 'package:flutter/foundation.dart';
 
 /// How the controls of the app answer a finger: the colors laid over them
 /// when they are pressed, hovered or focused, and the thickness of the
@@ -58,16 +58,5 @@ import 'package:flutter/foundation.dart';
 /// ```
 abstract base class FiberInteraction extends FamilyInteraction {
   /// The interaction of the app.
-  const FiberInteraction();
-
-  /// 44 on iOS, iPhones and iPads, and 48 on Android, the sizes their
-  /// guidelines give a control a finger taps.
-  @nonVirtual
-  @override
-  double get minTarget => platform.isApple ? 44 : 48;
-
-  /// False: a finger does not hover over a control.
-  @nonVirtual
-  @override
-  bool get hasPointer => false;
+  const FiberInteraction() : super(FiberPlatformFamily.mobile);
 }

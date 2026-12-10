@@ -102,7 +102,15 @@ final class _Theme extends FiberTheme {
   static const _Interaction interaction = _Interaction();
   static const _Durations durations = _Durations();
 
-  const _Theme() : super(colors: colors, fonts: fonts, durations: durations);
+  const _Theme()
+    : super(
+        colors: colors,
+        fonts: fonts,
+        interaction: interaction,
+        spacing: const TestSpacing(),
+        radii: const TestRadii(),
+        durations: durations,
+      );
 
   @override
   ThemeChangeAnimation get themeChangeAnimation => const ThemeChangeAnimation.circle();

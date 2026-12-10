@@ -27,12 +27,16 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'package:fiber_app/src/app/theme/change/theme_change_animation.dart';
 import 'package:fiber_app/src/app/theme/colors/standard_colors.dart';
 import 'package:fiber_app/src/app/theme/family_theme.dart';
 import 'package:fiber_app/src/app/theme/scales/standard_durations.dart';
-import 'package:fiber_app/src/app/theme/theme_change_animation.dart';
+import 'package:fiber_app/src/app/theme/scales/standard_radii.dart';
+import 'package:fiber_app/src/app/theme/scales/standard_spacing.dart';
 import 'package:fiber_app/src/app/theme/web/fiber_fonts.dart';
+import 'package:fiber_app/src/app/theme/web/fiber_interaction.dart';
 import 'package:fiber_app/src/app/theme/web/standard_fonts.dart';
+import 'package:fiber_app/src/app/theme/web/standard_interaction.dart';
 
 /// The look of the app, for Chromium, Firefox and Safari: its colors in
 /// the light and the dark mode, its fonts, how its controls answer a
@@ -44,8 +48,12 @@ import 'package:fiber_app/src/app/theme/web/standard_fonts.dart';
 /// that the app changes the values it wants and adds those it needs.
 /// `theme.dart` declares `Theme`, which holds every part as a constant, so
 /// that any code reads the theme with no `BuildContext`, typed with the
-/// classes of the app. It gives `FiberApp` the parts `FiberApp` reads: the
-/// colors, the fonts and the durations.
+/// classes of the app. It gives every part to this constructor the same
+/// way, so that `FiberApp` holds the whole theme of the app: `FiberApp`
+/// paints the background and the body text with the colors and the fonts,
+/// draws the scroll bars and gives the widgets of Material the colors of
+/// the interaction, and plays the change of mode in the durations. The
+/// spaces and the radii are only read by the screens.
 ///
 /// ```dart
 /// final class Theme extends FiberTheme {
@@ -56,7 +64,15 @@ import 'package:fiber_app/src/app/theme/web/standard_fonts.dart';
 ///   static const Radii radii = Radii();
 ///   static const Durations durations = Durations();
 ///
-///   const Theme() : super(colors: colors, fonts: fonts, durations: durations);
+///   const Theme()
+///     : super(
+///         colors: colors,
+///         fonts: fonts,
+///         interaction: interaction,
+///         spacing: spacing,
+///         radii: radii,
+///         durations: durations,
+///       );
 ///
 ///   @override
 ///   ThemeChangeAnimation get themeChangeAnimation => const ThemeChangeAnimation.circle();
@@ -73,20 +89,34 @@ import 'package:fiber_app/src/app/theme/web/standard_fonts.dart';
 /// ```dart
 /// Text(S.home.title, style: Theme.fonts.title1.copyWith(color: Theme.colors.accent));
 /// ```
-abstract base class FiberTheme extends FamilyTheme<FiberFonts> {
+abstract base class FiberTheme extends FamilyTheme<FiberFonts, FiberInteraction> {
   /// The theme of an app that gives none: the values `fiber create` writes
   /// for a new app, a red brand on a light grey background, in the font of
   /// the system.
   static const FiberTheme standard = _StandardTheme();
 
-  /// The theme of the app, from the parts `FiberApp` reads: its [colors],
-  /// its [fonts] and its [durations].
-  const FiberTheme({required super.colors, required super.fonts, required super.durations});
+  /// The theme of the app, from its six parts: its [colors], its [fonts],
+  /// its [interaction], its [spacing], its [radii] and its [durations].
+  const FiberTheme({
+    required super.colors,
+    required super.fonts,
+    required super.interaction,
+    required super.spacing,
+    required super.radii,
+    required super.durations,
+  });
 }
 
 final class _StandardTheme extends FiberTheme {
   const _StandardTheme()
-    : super(colors: const StandardColors(), fonts: const StandardFonts(), durations: const StandardDurations());
+    : super(
+        colors: const StandardColors(),
+        fonts: const StandardFonts(),
+        interaction: const StandardInteraction(),
+        spacing: const StandardSpacing(),
+        radii: const StandardRadii(),
+        durations: const StandardDurations(),
+      );
 
   @override
   ThemeChangeAnimation get themeChangeAnimation => const ThemeChangeAnimation.circle();

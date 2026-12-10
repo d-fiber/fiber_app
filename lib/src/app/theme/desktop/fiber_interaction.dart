@@ -27,8 +27,8 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'package:fiber_app/src/app/platform/fiber_platform_family.dart';
 import 'package:fiber_app/src/app/theme/interaction/family_interaction.dart';
-import 'package:flutter/foundation.dart';
 
 /// How the controls of the app answer a mouse and a keyboard: the colors
 /// laid over them when they are pressed, hovered or focused, and the
@@ -57,16 +57,5 @@ import 'package:flutter/foundation.dart';
 /// ```
 abstract base class FiberInteraction extends FamilyInteraction {
   /// The interaction of the app.
-  const FiberInteraction();
-
-  /// 28 on macOS and 32 on Windows and Linux, the sizes their guidelines
-  /// give a control a mouse clicks.
-  @nonVirtual
-  @override
-  double get minTarget => platform.isApple ? 28 : 32;
-
-  /// True: a mouse hovers over a control before it clicks it.
-  @nonVirtual
-  @override
-  bool get hasPointer => true;
+  const FiberInteraction() : super(FiberPlatformFamily.desktop);
 }
