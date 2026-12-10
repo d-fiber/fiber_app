@@ -34,6 +34,7 @@ import 'package:analyzer/dart/analysis/analysis_context.dart';
 import 'package:analyzer/dart/analysis/analysis_context_collection.dart';
 import 'package:analyzer/dart/analysis/results.dart';
 import 'package:analyzer/diagnostic/diagnostic.dart';
+import 'package:fiber_app/src/tooling/widgets/model/widgets_file.dart';
 import 'package:fiber_app/src/tooling/widgets/model/widgets_theme.dart';
 import 'package:fiber_app/src/tooling/widgets/reading/widgets_theme_reader.dart';
 import 'package:fiber_app/src/tooling/widgets/writing/widgets_library_writer.dart';
@@ -44,17 +45,30 @@ final class WidgetsOutcome {
   /// The names read from the theme, `null` when it has none.
   final WidgetsTheme? theme;
 
-  /// The generated `widgets.g.dart`, `null` when there is no theme.
-  final String? code;
+  /// The generated files of `lib/gen/widgets/`, empty when there is no
+  /// theme.
+  final List<WidgetsFile> files;
 
-  /// The compile errors of the generated file and of the usage file.
+  /// The compile errors of the generated files and of the usage file.
   final List<String> compileErrors;
 
   /// The outcome of a scenario.
-  const WidgetsOutcome({required this.theme, required this.code, required this.compileErrors});
+  const WidgetsOutcome({required this.theme, required this.files, required this.compileErrors});
+
+  /// The paths of [files], in the order they are written.
+  List<String> get paths => [for (final file in files) file.path];
+
+  /// The source of the file at [path], `null` when it is not written.
+  String? code(String path) {
+    for (final file in files) {
+      if (file.path == path) return file.code;
+    }
+    return null;
+  }
 
   @override
-  String toString() => 'compile errors: ${compileErrors.join('\n')}\n$code';
+  String toString() =>
+      'compile errors: ${compileErrors.join('\n')}\n${[for (final file in files) '// ${file.path}\n${file.code}'].join('\n')}';
 }
 
 /// A package `app` on disk, resolved by the analyzer with the real
@@ -97,17 +111,18 @@ final class WidgetsFixture {
   void dispose() => Directory(_root).deleteSync(recursive: true);
 
   /// Writes [theme] as `lib/<scenario>/theme.dart`, reads it, writes
-  /// `lib/<scenario>/widgets.g.dart`, and checks it with [usage], a body
-  /// that uses the generated widgets.
+  /// the files of `lib/gen/widgets/` into `lib/<scenario>/`, in their
+  /// tree, and checks them with [usage], a body that uses the generated
+  /// widgets through the barrel `widgets.g.dart`.
   Future<WidgetsOutcome> build({required String scenario, required String theme, String? usage}) async {
     final themePath = _write(relative: 'lib/$scenario/theme.dart', content: theme);
     await _context.applyPendingFileChanges();
     final result = await _context.currentSession.getResolvedLibrary(themePath);
     if (result is! ResolvedLibraryResult) throw StateError('$result');
     final read = readWidgetsTheme(result.element);
-    if (read == null) return const WidgetsOutcome(theme: null, code: null, compileErrors: []);
-    final code = writeWidgets(read);
-    final generated = _write(relative: 'lib/$scenario/widgets.g.dart', content: code);
+    if (read == null) return const WidgetsOutcome(theme: null, files: [], compileErrors: []);
+    final files = writeWidgets(read);
+    final generated = [for (final file in files) _write(relative: 'lib/$scenario/${file.path}', content: file.code)];
     final usagePath = usage == null
         ? null
         : _write(
@@ -124,8 +139,11 @@ final class WidgetsFixture {
     await _context.applyPendingFileChanges();
     return WidgetsOutcome(
       theme: read,
-      code: code,
-      compileErrors: [...await _errorsOf(generated), if (usagePath != null) ...await _errorsOf(usagePath)],
+      files: files,
+      compileErrors: [
+        for (final path in generated) ...await _errorsOf(path),
+        if (usagePath != null) ...await _errorsOf(usagePath),
+      ],
     );
   }
 

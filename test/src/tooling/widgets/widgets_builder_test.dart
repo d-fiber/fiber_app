@@ -27,6 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'package:fiber_app/src/tooling/widgets/writing/widgets_library_writer.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/widgets_fixture.dart';
@@ -62,11 +63,13 @@ void main() {
     // Assert
     expect(outcome.compileErrors, isEmpty);
     expect([for (final font in outcome.theme!.fonts) font.name], <String>['body1', 'title1']);
-    expect(outcome.code, contains('const Text.title1('));
-    expect(outcome.code, contains('/// The title of a part of a screen.'));
-    expect(outcome.code, contains('TextStyle _fontTitle1() => Theme.fonts.title1;'));
-    expect(outcome.code, contains('color: color ?? Theme.colors.text.primary,'));
-    expect(outcome.code, contains('readMoreColor: readMoreColor ?? Theme.colors.action.link,'));
+    final text = outcome.code('text/text.g.dart');
+    expect(text, contains('const Text.title1('));
+    expect(text, contains('/// The title of a part of a screen.'));
+    expect(text, contains('TextStyle _fontTitle1() => Theme.fonts.title1;'));
+    expect(text, contains('color: color ?? Theme.colors.text.primary,'));
+    expect(text, contains('readMoreColor: readMoreColor ?? Theme.colors.action.link,'));
+    expect(text, isNot(contains('class RichText')));
   });
 
   test('writes one RichText and one LinkText constructor per style, links in the link color', () async {
@@ -86,15 +89,60 @@ LinkText.title1('Help', onTap: () {}, isEnabled: false, color: Color(0xFF000000)
 
     // Assert
     expect(outcome.compileErrors, isEmpty);
-    expect(outcome.code, contains('const RichText.title1({'));
-    expect(outcome.code, contains('const LinkText.body1('));
-    expect(outcome.code, contains('color: color ?? Theme.colors.text.primary,'));
-    expect(outcome.code, contains('linkColor: linkColor ?? Theme.colors.action.link,'));
-    expect(outcome.code, contains('color: color ?? Theme.colors.action.link,'));
-    expect('TextStyle _fontTitle1()'.allMatches(outcome.code!), hasLength(1));
+    final richText = outcome.code('text/rich_text.g.dart');
+    final linkText = outcome.code('text/link_text.g.dart');
+    expect(richText, contains('const RichText.title1({'));
+    expect(linkText, contains('const LinkText.body1('));
+    expect(richText, contains('color: color ?? Theme.colors.text.primary,'));
+    expect(richText, contains('linkColor: linkColor ?? Theme.colors.action.link,'));
+    expect(linkText, contains('color: color ?? Theme.colors.action.link,'));
+    expect('TextStyle _fontTitle1()'.allMatches(richText!), hasLength(1));
+    expect('TextStyle _fontTitle1()'.allMatches(linkText!), hasLength(1));
   });
 
-  test('a space added to the spacing gets its Gap and its Separator', () async {
+  test('writes one file per widget in the tree of the Fiber widgets, and a barrel that exports them', () async {
+    // Act
+    final outcome = await fixture.build(
+      scenario: 'tree',
+      theme: mobileTheme(fonts: _fonts, spacing: _spacing),
+      usage: "const Text.body1('Body'), const Gap.small(), const Separator.large(),",
+    );
+
+    // Assert
+    expect(outcome.compileErrors, isEmpty);
+    expect(outcome.paths, <String>[
+      'widgets.g.dart',
+      'layout/gap.g.dart',
+      'layout/separator.g.dart',
+      'text/link_text.g.dart',
+      'text/rich_text.g.dart',
+      'text/text.g.dart',
+    ]);
+    expect(outcome.paths, unorderedEquals(widgetsFilePaths));
+    expect(
+      outcome.code('widgets.g.dart'),
+      contains(
+        "export 'layout/gap.g.dart';\n"
+        "export 'layout/separator.g.dart';\n"
+        "export 'text/link_text.g.dart';\n"
+        "export 'text/rich_text.g.dart';\n"
+        "export 'text/text.g.dart';\n",
+      ),
+    );
+    for (final file in outcome.files) {
+      expect(file.code, startsWith('// GENERATED CODE - DO NOT MODIFY BY HAND\n'));
+      expect(RegExp('^final class ', multiLine: true).allMatches(file.code).length, lessThan(2), reason: file.path);
+      expect(file.code, isNot(matches(RegExp('^(?:TextStyle|double) [^_]', multiLine: true))), reason: file.path);
+    }
+  });
+
+  test('a space added to the spacing gets its Gap and its Separator, and leaves the texts as they were', () async {
+    // Arrange
+    final before = await fixture.build(
+      scenario: 'before_space',
+      theme: mobileTheme(fonts: _fonts, spacing: _spacing),
+    );
+
     // Act
     final outcome = await fixture.build(
       scenario: 'added_space',
@@ -104,9 +152,20 @@ LinkText.title1('Help', onTap: () {}, isEnabled: false, color: Color(0xFF000000)
 
     // Assert
     expect(outcome.compileErrors, isEmpty);
-    expect(outcome.code, contains('const Gap.card('));
-    expect(outcome.code, contains('double _spaceCard() => Theme.spacing.card;'));
-    expect(outcome.code, contains('color ?? Theme.colors.outline.separator'));
+    expect(outcome.code('layout/gap.g.dart'), contains('const Gap.card('));
+    expect(outcome.code('layout/gap.g.dart'), contains('double _spaceCard() => Theme.spacing.card;'));
+    expect(outcome.code('layout/separator.g.dart'), contains('double _spaceCard() => Theme.spacing.card;'));
+    expect(outcome.code('layout/separator.g.dart'), contains('color ?? Theme.colors.outline.separator'));
+    expect(outcome.code('layout/gap.g.dart'), isNot(before.code('layout/gap.g.dart')));
+    expect(outcome.code('layout/separator.g.dart'), isNot(before.code('layout/separator.g.dart')));
+    for (final path in <String>[
+      'widgets.g.dart',
+      'text/text.g.dart',
+      'text/rich_text.g.dart',
+      'text/link_text.g.dart',
+    ]) {
+      expect(outcome.code(path)!.replaceAll('added_space', 'before_space'), before.code(path), reason: path);
+    }
   });
 
   test('a style removed from the fonts loses its constructor', () async {
@@ -121,7 +180,9 @@ LinkText.title1('Help', onTap: () {}, isEnabled: false, color: Color(0xFF000000)
     );
 
     // Assert
-    expect(outcome.code, isNot(contains('Text.title1')));
+    for (final path in <String>['text/text.g.dart', 'text/rich_text.g.dart', 'text/link_text.g.dart']) {
+      expect(outcome.code(path), isNot(contains('.title1')), reason: path);
+    }
     expect(outcome.compileErrors, isNotEmpty);
   });
 
@@ -156,9 +217,9 @@ final class BrandColors extends FiberActionColors {
     // Assert
     expect(outcome.compileErrors, isEmpty);
     expect(outcome.theme!.linkColor, 'Theme.colors.action.primary');
-    expect(outcome.code, contains('color: color ?? Theme.colors.action.primary,'));
+    expect(outcome.code('text/link_text.g.dart'), contains('color: color ?? Theme.colors.action.primary,'));
     expect(outcome.theme!.separatorColor, isNull);
-    expect(outcome.code, contains('required this.color,'));
+    expect(outcome.code('layout/separator.g.dart'), contains('required this.color,'));
   });
 
   test('a spacing without values writes the texts alone', () async {
@@ -171,8 +232,13 @@ final class BrandColors extends FiberActionColors {
 
     // Assert
     expect(outcome.compileErrors, isEmpty);
-    expect(outcome.code, isNot(contains('class Gap')));
-    expect(outcome.code, isNot(contains('class Separator')));
+    expect(outcome.paths, <String>[
+      'widgets.g.dart',
+      'text/link_text.g.dart',
+      'text/rich_text.g.dart',
+      'text/text.g.dart',
+    ]);
+    expect(outcome.code('widgets.g.dart'), isNot(contains('layout/')));
   });
 
   test('a library without a theme class writes nothing', () async {
@@ -181,6 +247,6 @@ final class BrandColors extends FiberActionColors {
 
     // Assert
     expect(outcome.theme, isNull);
-    expect(outcome.code, isNull);
+    expect(outcome.files, isEmpty);
   });
 }

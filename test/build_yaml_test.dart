@@ -29,6 +29,7 @@
 
 import 'dart:io';
 
+import 'package:fiber_app/src/tooling/widgets/builders/widgets_builder.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:yaml/yaml.dart';
 
@@ -72,7 +73,7 @@ void main() {
     });
   });
 
-  test('the widgets are written into the app from its theme', () {
+  test('the widgets are written into lib/gen/widgets, as the builder declares them', () {
     // Arrange
     final own = _builders('build.yaml');
 
@@ -81,9 +82,8 @@ void main() {
 
     // Assert
     expect(widgets['build_to'], 'source');
-    expect(widgets['build_extensions'], {
-      r'$lib$': ['gen/app/widgets.g.dart'],
-    });
+    expect(widgets['build_extensions'], WidgetsBuilder().buildExtensions);
+    expect((widgets['build_extensions'] as YamlMap)[r'$lib$'], contains('gen/widgets/text/text.g.dart'));
   });
 
   test('the collector runs before the routes of this package', () {

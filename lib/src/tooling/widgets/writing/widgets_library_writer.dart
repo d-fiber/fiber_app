@@ -30,72 +30,163 @@
 import 'package:fiber_app/src/tooling/shared/code/dart_source_formatter.dart';
 import 'package:fiber_app/src/tooling/shared/code/generated_header.dart';
 import 'package:fiber_app/src/tooling/widgets/model/theme_value.dart';
+import 'package:fiber_app/src/tooling/widgets/model/widgets_file.dart';
 import 'package:fiber_app/src/tooling/widgets/model/widgets_theme.dart';
 
-/// The source of `lib/gen/app/widgets.g.dart` for [theme], formatted.
+/// The paths in `lib/gen/widgets/` of every file [writeWidgets] may write,
+/// the barrel `widgets.g.dart` first: the outputs the builder declares.
 ///
-/// The file holds `Text`, `RichText` and `LinkText`, one constructor per
-/// style of the fonts, and, when the spacing has values, `Gap` and
-/// `Separator`, one constructor per space. Each constructor is constant:
-/// it keeps the function that reads its value, and the widget reads the
-/// theme as it builds, so that a change of mode or of value shows at once.
+/// They follow the tree of `fiber_app/lib/src/widgets/`, each named after
+/// the widget it holds without the `fiber_` of the primitive it builds on.
+const List<String> widgetsFilePaths = <String>[
+  _barrelPath,
+  _gapPath,
+  _separatorPath,
+  _linkTextPath,
+  _richTextPath,
+  _textPath,
+];
+
+const String _barrelPath = 'widgets.g.dart';
+const String _gapPath = 'layout/gap.g.dart';
+const String _separatorPath = 'layout/separator.g.dart';
+const String _linkTextPath = 'text/link_text.g.dart';
+const String _richTextPath = 'text/rich_text.g.dart';
+const String _textPath = 'text/text.g.dart';
+
+/// The files of `lib/gen/widgets/` for [theme], formatted, empty when the
+/// theme has neither a style nor a space.
+///
+/// `text/text.g.dart`, `text/rich_text.g.dart` and `text/link_text.g.dart`
+/// hold `Text`, `RichText` and `LinkText`, one constructor per style of
+/// the fonts, and are written when the fonts have a style;
+/// `layout/gap.g.dart` and `layout/separator.g.dart` hold `Gap` and
+/// `Separator`, one constructor per space, and are written when the
+/// spacing has a value. The barrel `widgets.g.dart` exports the files
+/// written, so that a screen imports one line.
+///
+/// Each constructor is constant: it keeps the function that reads its
+/// value, and the widget reads the theme as it builds, so that a change of
+/// mode or of value shows at once. Each file declares its own functions,
+/// private to it, so that the app sees no name but its widgets.
 ///
 /// ```dart
-/// writeWidgets(theme); // final class Text extends StatelessWidget { const Text.title1(...) ... }
+/// writeWidgets(theme); // [WidgetsFile(path: 'widgets.g.dart', ...), WidgetsFile(path: 'layout/gap.g.dart', ...), ...]
 /// ```
-String writeWidgets(WidgetsTheme theme) {
-  final hasText = theme.fonts.isNotEmpty;
-  final hasSpaces = theme.spaces.isNotEmpty;
-  final fiber = <String>[
-    if (hasSpaces) 'FiberGap',
-    if (hasText) ...<String>['FiberLinkText', 'FiberReadMore', 'FiberRichText', 'FiberRichTextItem'],
-    if (hasSpaces) 'FiberSeparator',
-    if (hasText) 'FiberText',
+List<WidgetsFile> writeWidgets(WidgetsTheme theme) {
+  final fonts = theme.fonts.isEmpty ? '' : _fontFunctions(theme);
+  final spaces = theme.spaces.isEmpty ? '' : _spaceFunctions(theme);
+  final widgets = <WidgetsFile>[
+    if (theme.spaces.isNotEmpty) ...<WidgetsFile>[
+      _file(
+        path: _gapPath,
+        theme: theme,
+        fiber: const <String>['FiberGap'],
+        flutter: const <String>['Axis', 'BuildContext', 'StatelessWidget', 'Widget'],
+        body: '${_gap(theme)}\n$spaces',
+      ),
+      _file(
+        path: _separatorPath,
+        theme: theme,
+        fiber: const <String>['FiberSeparator'],
+        flutter: const <String>['Axis', 'BuildContext', 'Color', 'StatelessWidget', 'Widget'],
+        body: '${_separator(theme)}\n$spaces',
+      ),
+    ],
+    if (theme.fonts.isNotEmpty) ...<WidgetsFile>[
+      _file(
+        path: _linkTextPath,
+        theme: theme,
+        fiber: const <String>['FiberLinkText'],
+        flutter: const <String>[
+          'BuildContext',
+          'Color',
+          'StatelessWidget',
+          'TextAlign',
+          'TextDecoration',
+          'TextStyle',
+          'VoidCallback',
+          'Widget',
+        ],
+        body: '${_linkText(theme)}\n$fonts',
+      ),
+      _file(
+        path: _richTextPath,
+        theme: theme,
+        fiber: const <String>['FiberRichText', 'FiberRichTextItem'],
+        flutter: const <String>['BuildContext', 'Color', 'StatelessWidget', 'TextAlign', 'TextStyle', 'Widget'],
+        body: '${_richText(theme)}\n$fonts',
+      ),
+      _file(
+        path: _textPath,
+        theme: theme,
+        fiber: const <String>['FiberReadMore', 'FiberText'],
+        flutter: const <String>[
+          'BuildContext',
+          'Color',
+          'StatelessWidget',
+          'TextAlign',
+          'TextDecoration',
+          'TextOverflow',
+          'TextStyle',
+          'Widget',
+        ],
+        body: '${_text(theme)}\n$fonts',
+      ),
+    ],
   ];
-  final flutter = <String>[
-    if (hasSpaces) 'Axis',
-    'BuildContext',
-    'Color',
-    'StatelessWidget',
-    if (hasText) ...<String>['TextAlign', 'TextDecoration', 'TextOverflow', 'TextStyle', 'VoidCallback'],
-    'Widget',
-  ];
+  if (widgets.isEmpty) return widgets;
+  return <WidgetsFile>[_barrel(widgets), ...widgets];
+}
+
+/// The first lines of every file of `lib/gen/widgets/`.
+const String _header =
+    '$generatedCodeWarning\n'
+    '// Generated by fiber_app from the theme of lib/src/common/theme/: run\n'
+    '// dart run fiber_app:build again after a change.\n'
+    '\n'
+    '// ignore_for_file: type=lint\n';
+
+/// The barrel that exports [widgets], in the order of their paths.
+WidgetsFile _barrel(List<WidgetsFile> widgets) {
+  final exports = [for (final widget in widgets) "export '${widget.path}';"];
+  return WidgetsFile(path: _barrelPath, code: formatDartSource('$_header\n${exports.join('\n')}\n'));
+}
+
+/// The file at [path]: its imports of [fiber], [flutter] and the theme,
+/// then [body].
+WidgetsFile _file({
+  required String path,
+  required WidgetsTheme theme,
+  required List<String> fiber,
+  required List<String> flutter,
+  required String body,
+}) {
   final library = StringBuffer()
-    ..writeln(generatedCodeWarning)
-    ..writeln('// Generated by fiber_app from the theme of lib/src/common/theme/: run')
-    ..writeln('// dart run fiber_app:build again after a change.')
-    ..writeln()
-    ..writeln('// ignore_for_file: type=lint')
-    ..writeln()
+    ..writeln(_header)
     ..writeln("import 'package:fiber_app/fiber_app.dart' show ${fiber.join(', ')};")
     ..writeln("import 'package:flutter/widgets.dart' show ${flutter.join(', ')};")
     ..writeln()
     ..writeln("import '${theme.library}' show ${theme.themeClass};")
-    ..writeln();
-  if (hasText) {
-    _writeText(library: library, theme: theme);
-    _writeRichText(library: library, theme: theme);
-    _writeLinkText(library: library, theme: theme);
-    for (final font in theme.fonts) {
-      library
-        ..writeln('TextStyle ${_functionOf(prefix: '_font', value: font)}() => ${theme.fontsCode}.${font.name};')
-        ..writeln();
-    }
-  }
-  if (hasSpaces) {
-    _writeGap(library: library, theme: theme);
-    _writeSeparator(library: library, theme: theme);
-    for (final space in theme.spaces) {
-      library
-        ..writeln()
-        ..writeln('double ${_functionOf(prefix: '_space', value: space)}() => ${theme.spacingCode}.${space.name};');
-    }
-  }
-  return formatDartSource(library.toString());
+    ..writeln()
+    ..write(body);
+  return WidgetsFile(path: path, code: formatDartSource(library.toString()));
 }
 
-void _writeText({required StringBuffer library, required WidgetsTheme theme}) {
-  library
+/// The private functions that read each style of the fonts.
+String _fontFunctions(WidgetsTheme theme) => [
+  for (final font in theme.fonts)
+    'TextStyle ${_functionOf(prefix: '_font', value: font)}() => ${theme.fontsCode}.${font.name};\n',
+].join('\n');
+
+/// The private functions that read each space of the spacing.
+String _spaceFunctions(WidgetsTheme theme) => [
+  for (final space in theme.spaces)
+    'double ${_functionOf(prefix: '_space', value: space)}() => ${theme.spacingCode}.${space.name};\n',
+].join('\n');
+
+String _text(WidgetsTheme theme) {
+  final library = StringBuffer()
     ..writeln('/// A text in a style of `${theme.fontsCode}`, one constructor for each, in')
     ..writeln('/// `${theme.textColor}` unless [color] says otherwise:')
     ..writeln('///')
@@ -168,12 +259,13 @@ void _writeText({required StringBuffer library, required WidgetsTheme theme}) {
     ..writeln('  );')
     ..writeln('}')
     ..writeln();
+  return library.toString();
 }
 
-void _writeRichText({required StringBuffer library, required WidgetsTheme theme}) {
+String _richText(WidgetsTheme theme) {
   final strong = theme.fonts.where((font) => font.name.endsWith('Strong')).toList();
   final other = strong.isEmpty ? theme.fonts.last : strong.first;
-  library
+  final library = StringBuffer()
     ..writeln('/// A line of text made of [items], each with its own style, color, icon or')
     ..writeln('/// action, in a style of `${theme.fontsCode}`, one constructor for each. A piece')
     ..writeln('/// is in `${theme.textColor}`, and a piece with an action in')
@@ -234,10 +326,11 @@ void _writeRichText({required StringBuffer library, required WidgetsTheme theme}
     ..writeln('  );')
     ..writeln('}')
     ..writeln();
+  return library.toString();
 }
 
-void _writeLinkText({required StringBuffer library, required WidgetsTheme theme}) {
-  library
+String _linkText(WidgetsTheme theme) {
+  final library = StringBuffer()
     ..writeln('/// A text that runs [onTap] on a tap, in a style of `${theme.fontsCode}`, one')
     ..writeln('/// constructor for each, in `${theme.linkColor}` unless [color] says otherwise:')
     ..writeln('///')
@@ -302,11 +395,12 @@ void _writeLinkText({required StringBuffer library, required WidgetsTheme theme}
     ..writeln('  );')
     ..writeln('}')
     ..writeln();
+  return library.toString();
 }
 
-void _writeGap({required StringBuffer library, required WidgetsTheme theme}) {
+String _gap(WidgetsTheme theme) {
   final example = theme.spaces.first.name;
-  library
+  final library = StringBuffer()
     ..writeln('/// An empty space of `${theme.spacingCode}`, one constructor per space, down')
     ..writeln('/// a column, or along a row with [axis] set to [Axis.horizontal]:')
     ..writeln('///')
@@ -336,13 +430,14 @@ void _writeGap({required StringBuffer library, required WidgetsTheme theme}) {
     ..writeln('  Widget build(BuildContext context) => FiberGap(_extent(), axis: axis);')
     ..writeln('}')
     ..writeln();
+  return library.toString();
 }
 
-void _writeSeparator({required StringBuffer library, required WidgetsTheme theme}) {
+String _separator(WidgetsTheme theme) {
   final example = theme.spaces.first.name;
   final color = theme.separatorColor;
   final colorDoc = color == null ? 'The color of the line.' : 'The color of the line, `$color` when null.';
-  library
+  final library = StringBuffer()
     ..writeln('/// A thin line with a space of `${theme.spacingCode}` on each side, one')
     ..writeln('/// constructor per space, to split a column into parts, or a row with')
     ..writeln('/// [axis] set to [Axis.horizontal]:')
@@ -397,6 +492,7 @@ void _writeSeparator({required StringBuffer library, required WidgetsTheme theme
     ..writeln('    axis: axis,')
     ..writeln('  );')
     ..writeln('}');
+  return library.toString();
 }
 
 /// The doc comment of the constructor of [value]: its own documentation,

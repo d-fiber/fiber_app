@@ -34,8 +34,8 @@ import 'package:flutter/widgets.dart';
 ///
 /// It has no look of its own: the app builds its `Separator` on it, one
 /// constructor per space of its `Spacing`, generated into
-/// `lib/gen/app/widgets.g.dart` by `dart run fiber_app:build`, in the
-/// separator color of its theme:
+/// `lib/gen/widgets/layout/separator.g.dart` by `dart run fiber_app:build`,
+/// in the separator color of its theme:
 ///
 /// ```dart
 /// Column(children: [identityFields, const Separator.large(), passwordFields]);

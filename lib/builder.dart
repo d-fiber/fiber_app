@@ -29,8 +29,10 @@
 
 /// The code generation of the app: each time the app runs
 /// `dart run fiber_app:build`, it writes `lib/gen/app/routes.g.dart` from
-/// the `@NavigatorView` screens, and `lib/gen/app/widgets.g.dart` from the
-/// theme of `lib/src/common/theme/`.
+/// the `@NavigatorView` screens, and `lib/gen/widgets/` from the theme of
+/// `lib/src/common/theme/`: one file per widget, in the tree of the
+/// widgets of `fiber_app`, and the barrel `widgets.g.dart` a screen
+/// imports.
 ///
 /// An app never imports this library: `build.yaml` names its builders,
 /// `fiber_app|views`, `fiber_app|routes` and `fiber_app|widgets`.
@@ -48,6 +50,8 @@ Builder viewCollector(BuilderOptions options) => ViewCollector(options.config['r
 /// Writes `lib/gen/app/routes.g.dart` from every view.
 Builder routesBuilder(BuilderOptions options) => RoutesBuilder();
 
-/// Writes `lib/gen/app/widgets.g.dart`, the `Text`, `Gap` and `Separator`
-/// of the app, one constructor per name of its theme.
+/// Writes `lib/gen/widgets/`, the `Text`, `RichText` and `LinkText` of the
+/// app in `text/`, its `Gap` and `Separator` in `layout/`, one constructor
+/// per name of its theme, and the barrel `widgets.g.dart` that exports
+/// them.
 Builder widgetsBuilder(BuilderOptions options) => WidgetsBuilder();

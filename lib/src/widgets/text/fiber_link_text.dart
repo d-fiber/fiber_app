@@ -39,8 +39,8 @@ import 'package:flutter/widgets.dart';
 ///
 /// It has no look of its own: the app builds its `LinkText` on it, one
 /// constructor per style of its `Fonts`, generated into
-/// `lib/gen/app/widgets.g.dart` by `dart run fiber_app:build`, so that a
-/// screen writes:
+/// `lib/gen/widgets/text/link_text.g.dart` by `dart run fiber_app:build`,
+/// so that a screen writes:
 ///
 /// ```dart
 /// LinkText.body2(S.login.forgotPassword, onTap: () => context.navigator.forgotPassword());

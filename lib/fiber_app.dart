@@ -47,8 +47,10 @@
 /// also declares the builders of the routes, `fiber_app|views` and
 /// `fiber_app|routes`, and of the widgets, `fiber_app|widgets`, so that an
 /// app that depends on it gets `lib/gen/app/routes.g.dart` and
-/// `lib/gen/app/widgets.g.dart`, its `Text`, `RichText`, `LinkText`, `Gap`
-/// and `Separator` named after its theme, with nothing to set up, and
+/// `lib/gen/widgets/`, its `Text`, `RichText`, `LinkText`, `Gap` and
+/// `Separator` named after its theme, one file each in the tree of the
+/// widgets above and one barrel, `lib/gen/widgets/widgets.g.dart`, to
+/// import them, with nothing to set up, and
 /// those of the log messages and of the `@Env` classes.
 ///
 /// Once `main` started the services, then the `FiberApp` below, a

@@ -109,8 +109,8 @@ final class FiberRichTextItem {
 ///
 /// It has no look of its own: the app builds its `RichText` on it, one
 /// constructor per style of its `Fonts`, generated into
-/// `lib/gen/app/widgets.g.dart` by `dart run fiber_app:build`, so that a
-/// screen writes:
+/// `lib/gen/widgets/text/rich_text.g.dart` by `dart run fiber_app:build`,
+/// so that a screen writes:
 ///
 /// ```dart
 /// RichText.caption1(

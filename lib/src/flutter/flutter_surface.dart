@@ -36,7 +36,7 @@
 /// that used it, so it leaves with a new version of Fiber.
 ///
 /// The `Text` of Flutter is not among them: the app writes its texts with
-/// its own `Text`, generated into `lib/gen/app/widgets.g.dart` from the
+/// its own `Text`, generated into `lib/gen/widgets/text/text.g.dart` from the
 /// styles of its theme, such as `Text.title1(S.home.title)`, so that the
 /// two names never meet in a screen.
 ///
