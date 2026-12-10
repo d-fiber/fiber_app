@@ -70,56 +70,66 @@ final class ModelRunChecks<T extends ChangeNotifier> {
   /// Throws the first problem seen [where]: an unhandled error, a notify
   /// after dispose, a useless notify or a broken invariant.
   Future<void> check({required T notifier, required String where}) async {
-    if (settings.checkUnhandledErrors && errors.isNotEmpty) {
-      throw ModelRunFailure(reason: 'unhandled error $where', details: errors.join('\n'));
-    }
-    if (settings.checkNotifyAfterDispose && warnings.isNotEmpty) {
-      throw ModelRunFailure(reason: 'notifyListeners() after dispose $where', details: warnings.join('\n'));
-    }
-    final uselessOrigins = _uselessNotifies?.origins ?? const [];
-    if (uselessOrigins.isNotEmpty) {
-      throw ModelRunFailure(
-        reason:
-            'useless notifyListeners() $where (uselessNotifySnapshot did not '
-            'change)',
-        details: uselessOrigins.map((origin) => 'from $origin').join('\n'),
-      );
-    }
+    final problem =
+        unhandledErrors('unhandled error $where') ??
+        _notifiesAfterDispose('notifyListeners() after dispose $where') ??
+        _uselessNotifiesSeen(where);
+    if (problem != null) throw problem;
     await _checkInvariants(notifier: notifier, where: where);
   }
 
   /// The first problem seen once the notifier is disposed and the pending
   /// work flushed: a notify after dispose, an unhandled error, one of
   /// [pendingTimers], or a leak; `null` when there is none.
-  ModelRunFailure? problemAfterDispose(List<String> pendingTimers) {
-    if (settings.checkNotifyAfterDispose && warnings.isNotEmpty) {
-      return ModelRunFailure(reason: 'notifyListeners() after dispose', details: warnings.join('\n'));
-    }
-    if (settings.checkUnhandledErrors && errors.isNotEmpty) {
-      return ModelRunFailure(reason: 'unhandled error after the last step', details: errors.join('\n'));
-    }
-    if (pendingTimers.isNotEmpty) {
-      return ModelRunFailure(
-        reason:
-            '${pendingTimers.length} timer(s) still active after dispose (a '
-            'periodic timer or a subscription not cancelled)',
-        details: pendingTimers.join('\n'),
-      );
-    }
-    if (settings.checkLeaks) {
-      final leaks = describeLeaks(notifiers: created, requireDisposed: true);
-      if (leaks.isNotEmpty) {
-        return ModelRunFailure(reason: 'leak after dispose (checkLeaks)', details: leaks.join('\n'));
-      }
-    }
-    return null;
-  }
+  ModelRunFailure? problemAfterDispose(List<String> pendingTimers) =>
+      _notifiesAfterDispose('notifyListeners() after dispose') ??
+      unhandledErrors('unhandled error after the last step') ??
+      _timersStillPending(pendingTimers) ??
+      _leaksSeen();
 
   /// The unhandled errors as a failure for [reason], or `null` when there
   /// are none or they are not checked.
   ModelRunFailure? unhandledErrors(String reason) {
     if (!settings.checkUnhandledErrors || errors.isEmpty) return null;
     return ModelRunFailure(reason: reason, details: errors.join('\n'));
+  }
+
+  /// The notifies after dispose as a failure for [reason], or `null` when
+  /// there are none or they are not checked.
+  ModelRunFailure? _notifiesAfterDispose(String reason) {
+    if (!settings.checkNotifyAfterDispose || warnings.isEmpty) return null;
+    return ModelRunFailure(reason: reason, details: warnings.join('\n'));
+  }
+
+  /// The useless notifies seen [where], or `null` when there are none or
+  /// they are not checked.
+  ModelRunFailure? _uselessNotifiesSeen(String where) {
+    final origins = _uselessNotifies?.origins ?? const [];
+    if (origins.isEmpty) return null;
+    return ModelRunFailure(
+      reason: 'useless notifyListeners() $where (uselessNotifySnapshot did not change)',
+      details: origins.map((origin) => 'from $origin').join('\n'),
+    );
+  }
+
+  /// The [pendingTimers] as a failure, or `null` when there are none.
+  ModelRunFailure? _timersStillPending(List<String> pendingTimers) {
+    if (pendingTimers.isEmpty) return null;
+    return ModelRunFailure(
+      reason:
+          '${pendingTimers.length} timer(s) still active after dispose (a '
+          'periodic timer or a subscription not cancelled)',
+      details: pendingTimers.join('\n'),
+    );
+  }
+
+  /// The notifiers created by the run and leaking, as a failure, or `null`
+  /// when there are none or leaks are not checked.
+  ModelRunFailure? _leaksSeen() {
+    if (!settings.checkLeaks) return null;
+    final leaks = describeLeaks(notifiers: created, requireDisposed: true);
+    if (leaks.isEmpty) return null;
+    return ModelRunFailure(reason: 'leak after dispose (checkLeaks)', details: leaks.join('\n'));
   }
 
   Future<void> _checkInvariants({required T notifier, required String where}) async {
@@ -130,7 +140,7 @@ final class ModelRunChecks<T extends ChangeNotifier> {
       } on TestFailure catch (failure) {
         throw ModelRunFailure(reason: 'invariant #${i + 1} failed $where', details: failure.message);
       } on Object catch (error, stack) {
-        throw ModelRunFailure(reason: 'invariant #${i + 1} threw $where', details: '$error\n$stack');
+        throw ModelRunFailure.thrown(reason: 'invariant #${i + 1} threw $where', error: error, stack: stack);
       }
     }
   }

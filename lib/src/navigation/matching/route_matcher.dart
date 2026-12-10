@@ -55,8 +55,10 @@ final class RouteMatcher {
 
   /// The state of [uri]: its view and path parameters when a route
   /// matches.
-  RouteState stateOf(Uri uri) => switch (match(uri)) {
-    final match? => match.stateOf(uri),
-    null => RouteState(uri: uri, pathParameters: const {}),
-  };
+  RouteState stateOf(Uri uri) => match(uri)?.stateOf(uri) ?? unmatchedState(uri);
 }
+
+/// The state of [uri] when no route opens it: no view, no pattern, no path
+/// parameter.
+@internal
+RouteState unmatchedState(Uri uri) => RouteState(uri: uri, pathParameters: const {});

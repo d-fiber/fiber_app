@@ -58,7 +58,6 @@ library;
 export 'package:fiber_app/src/testing/budget/budget.dart' show Budget;
 export 'package:fiber_app/src/testing/budget/budget_report.dart' show BudgetReport;
 export 'package:fiber_app/src/testing/budget/expect_budget.dart' show expectBudget;
-export 'package:fiber_app/src/testing/fiber_app_tester.dart';
 export 'package:fiber_app/src/testing/model_test/find_notifier_model_failure.dart' show findNotifierModelFailure;
 export 'package:fiber_app/src/testing/model_test/model_random.dart' show ModelRandom;
 export 'package:fiber_app/src/testing/model_test/model_test_failure.dart' show ModelTestFailure;
@@ -77,5 +76,6 @@ export 'package:fiber_app/src/testing/rebuilds/profile/rebuild_step.dart' show R
 export 'package:fiber_app/src/testing/rebuilds/rebuild_recording.dart' show defaultMaxFrames;
 export 'package:fiber_app/src/testing/stats/expect_no_useless_notifies.dart' show expectNoUselessNotifies;
 export 'package:fiber_app/src/testing/stats/reset_provider_stats.dart' show resetProviderStats;
+export 'package:fiber_app/src/testing/tester/fiber_app_tester.dart';
 export 'package:fiber_network_media_app/testing.dart';
 export 'package:flutter_test/flutter_test.dart';

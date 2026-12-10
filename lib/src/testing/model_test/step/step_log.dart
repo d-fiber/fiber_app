@@ -27,6 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'package:fiber_app/src/testing/common/failure_text.dart';
 import 'package:flutter/foundation.dart';
 
 /// What a step of a model test run did, printed in the failing sequence.
@@ -68,6 +69,6 @@ final class PlayedStepLog extends StepLog {
   String describe() => [
     action,
     if (draws.isNotEmpty) '[${draws.join(', ')}]',
-    if (elapsed case final elapsed? when elapsed > Duration.zero) '+${elapsed.inMilliseconds}ms',
+    if (elapsed case final elapsed? when elapsed > Duration.zero) '+${formatMilliseconds(elapsed)}',
   ].join(' ');
 }

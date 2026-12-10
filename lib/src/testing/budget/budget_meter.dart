@@ -69,6 +69,21 @@ final class BudgetMeter {
   /// builder when it is `null`.
   BudgetMeter([this.label]);
 
+  /// Runs [action] between the [start] and the [stop] of a new meter keying
+  /// the builds with [label], and returns the meter with what it counted.
+  static Future<BudgetMeter> record({
+    required Future<void> Function() action,
+    String Function(RebuildExplanation explanation)? label,
+  }) async {
+    final meter = BudgetMeter(label)..start();
+    try {
+      await action();
+    } finally {
+      meter.stop();
+    }
+    return meter;
+  }
+
   /// The builds of `ProviderBuilder`s counted so far.
   int get builds => explanations.length;
 

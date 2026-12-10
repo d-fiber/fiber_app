@@ -28,6 +28,7 @@
 // in legal action.
 
 import 'package:fiber_app/src/navigation/pages/entry_page.dart';
+import 'package:fiber_app/src/navigation/platform/navigator_observers.dart';
 import 'package:fiber_app/src/navigation/router/navigator_observer_registry.dart';
 import 'package:fiber_app/src/navigation/stack/route_stack.dart';
 import 'package:flutter/foundation.dart';
@@ -39,21 +40,28 @@ import 'package:flutter/widgets.dart';
 final class AppRouterDelegate extends RouterDelegate<RouteStack>
     with ChangeNotifier, PopNavigatorRouterDelegateMixin<RouteStack> {
   final Widget Function(Widget navigator) _scope;
-  final NavigatorObserverRegistry _defaults;
-  final List<NavigatorObserver> _observers;
-  final Map<NavigatorObserverFactory, NavigatorObserver> _created = {};
-  List<NavigatorObserver> _navigatorObservers = const [];
+  final NavigatorObservers _observers;
   RouteStack _stack = RouteStack.empty;
   @override
   final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 
   /// The delegate whose navigator reports to an observer of each factory
-  /// of `defaults`, then to `observers`, and is wrapped in `scope`, which
+  /// of [defaults], then to [observers], and is wrapped in `scope`, which
   /// gives the router to the screens.
-  AppRouterDelegate({required this._scope, required this._defaults, required this._observers});
+  AppRouterDelegate({
+    required this._scope,
+    required NavigatorObserverRegistry defaults,
+    required List<NavigatorObserver> observers,
+  }) : _observers = NavigatorObservers(defaults: defaults, own: observers);
 
   @override
   RouteStack get currentConfiguration => _stack;
+
+  /// Whether something can be closed: a screen under the top one, or a
+  /// dialog or a sheet above the screens.
+  bool get canPop => _stack.entries.length > 1 || (_navigator?.canPop() ?? false);
+
+  NavigatorState? get _navigator => navigatorKey.currentState;
 
   @override
   Future<void> setNewRoutePath(RouteStack configuration) {
@@ -74,7 +82,7 @@ final class AppRouterDelegate extends RouterDelegate<RouteStack>
     return _scope(
       Navigator(
         key: navigatorKey,
-        observers: _observersNow(),
+        observers: _observers.current(),
         pages: [
           for (var index = 0; index < entries.length; index++)
             EntryPage(entry: entries[index], isCovered: index < entries.length - 1),
@@ -84,17 +92,20 @@ final class AppRouterDelegate extends RouterDelegate<RouteStack>
     );
   }
 
-  /// Closes the screen on top, giving [result] to whoever opened it. Does
-  /// nothing on the first screen, which the navigator cannot lose.
-  ///
-  /// A screen opened in the same frame, not shown yet, is the one closed.
-  void removeTop(Object? result) {
-    final entries = _stack.entries;
-    if (entries.length < 2) return;
-    final top = entries.last..complete(result);
-    _stack = _stack.without(top);
-    notifyListeners();
+  /// Closes what is on top, giving [result] to whoever opened it: a dialog
+  /// or a sheet shown above the screens first, else the screen on top
+  /// ([_removeTop]).
+  void pop(Object? result) {
+    final navigator = _navigator;
+    if (navigator != null && _hasRouteAboveScreens(navigator)) {
+      navigator.pop(result);
+      return;
+    }
+    _removeTop(result);
   }
+
+  /// Closes the dialogs and sheets shown above the screens.
+  void closeRoutesAboveScreens() => _navigator?.popUntil((route) => route.settings is EntryPage);
 
   /// Closes every screen above the first [count] ones, each completed with
   /// `null`. At least the first screen stays.
@@ -109,21 +120,16 @@ final class AppRouterDelegate extends RouterDelegate<RouteStack>
     notifyListeners();
   }
 
-  /// The observers of the navigator: one per factory of the defaults as
-  /// they are now, then the own observers.
+  /// Closes the screen on top, giving [result] to whoever opened it. Does
+  /// nothing on the first screen, which the navigator cannot lose.
   ///
-  /// An observer made for a factory is kept for as long as the factory
-  /// stays, so that a rebuild never makes a second one, and the list
-  /// stays the same object while nothing changed, so that the navigator
-  /// keeps its observers attached.
-  List<NavigatorObserver> _observersNow() {
-    final factories = _defaults.factories;
-    _created.removeWhere((factory, _) => !factories.contains(factory));
-    final observers = [for (final factory in factories) _created[factory] ??= factory(), ..._observers];
-    if (!listEquals(observers, _navigatorObservers)) {
-      _navigatorObservers = observers;
-    }
-    return _navigatorObservers;
+  /// A screen opened in the same frame, not shown yet, is the one closed.
+  void _removeTop(Object? result) {
+    final entries = _stack.entries;
+    if (entries.length < 2) return;
+    final top = entries.last..complete(result);
+    _stack = _stack.without(top);
+    notifyListeners();
   }
 
   void _onDidRemovePage(Page<Object?> page) {
@@ -133,5 +139,16 @@ final class AppRouterDelegate extends RouterDelegate<RouteStack>
       _stack = _stack.without(entry);
       notifyListeners();
     }
+  }
+
+  /// Whether a route that is not a screen of the stack, such as a dialog,
+  /// is on top of [navigator].
+  static bool _hasRouteAboveScreens(NavigatorState navigator) {
+    Route<Object?>? top;
+    navigator.popUntil((route) {
+      top = route;
+      return true;
+    });
+    return top != null && top?.settings is! EntryPage;
   }
 }

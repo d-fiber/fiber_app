@@ -29,17 +29,40 @@
 
 import 'package:flutter/foundation.dart';
 
-/// The start of the failure message of a check of the kit, such as
-/// `expectBudget failed (reason):` followed by one indented line per error.
+/// [segment], one segment of a path, decoded; `null` when its escapes are
+/// broken (`%E0`, which is not UTF-8), so that such a URL shows the not
+/// found screen instead of failing.
 @internal
-StringBuffer describeFailedCheck({required String check, required List<String> errors, required String? reason}) {
-  final buffer = StringBuffer('$check failed');
-  if (reason != null) {
-    buffer.write(' ($reason)');
+String? decodeSegmentOrNull(String segment) => _decodedOrNull(text: segment, decode: Uri.decodeComponent);
+
+/// The parameters of [query] whose escapes are sound, the others left out.
+/// When a key is repeated, the last value wins.
+///
+/// ```dart
+/// decodableQueryParameters('tab=2&q=%E0'); // {tab: 2}
+/// ```
+@internal
+Map<String, String> decodableQueryParameters(String query) => {
+  for (final pair in query.split('&'))
+    if (_decodedPair(pair) case final decoded?) decoded.key: decoded.value,
+};
+
+/// The key and value of [pair] (`tab=2`), `null` when either has a broken
+/// escape.
+MapEntry<String, String>? _decodedPair(String pair) {
+  final equals = pair.indexOf('=');
+  final key = _decodedOrNull(text: equals < 0 ? pair : pair.substring(0, equals), decode: Uri.decodeQueryComponent);
+  final value = _decodedOrNull(text: equals < 0 ? '' : pair.substring(equals + 1), decode: Uri.decodeQueryComponent);
+  if (key == null || value == null) return null;
+  return MapEntry(key, value);
+}
+
+/// [text] read back by [decode], `null` when [decode] finds a broken
+/// escape.
+String? _decodedOrNull({required String text, required String Function(String text) decode}) {
+  try {
+    return decode(text);
+  } on FormatException {
+    return null;
   }
-  buffer.writeln(':');
-  for (final error in errors) {
-    buffer.writeln('  $error');
-  }
-  return buffer;
 }

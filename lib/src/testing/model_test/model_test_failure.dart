@@ -27,6 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'package:fiber_app/src/testing/common/failure_text.dart';
 import 'package:fiber_app/src/testing/model_test/run/model_run_failure.dart';
 import 'package:fiber_app/src/testing/model_test/step/step_log.dart';
 import 'package:flutter/foundation.dart';
@@ -110,7 +111,7 @@ final class ModelTestFailure {
   String describe() {
     final buffer = StringBuffer('notifierModelTest failed: $reason\n');
     if (details.isNotEmpty) {
-      buffer.writeln(_indent(text: details.trimRight(), indent: '  '));
+      buffer.writeln(indentLines(lines: details.trimRight().split('\n'), indent: '  '));
     }
     buffer.writeln(_describeSequence());
     if (_log.isEmpty) {
@@ -139,6 +140,3 @@ final class ModelTestFailure {
         '($replays replays${shrinkExhausted ? ', stopped at maxShrinks' : ''}):';
   }
 }
-
-String _indent({required String text, required String indent}) =>
-    text.split('\n').map((line) => '$indent$line').join('\n');

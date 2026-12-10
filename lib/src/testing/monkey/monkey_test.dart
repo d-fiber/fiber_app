@@ -27,8 +27,8 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'dart:math' as math;
-
+import 'package:fiber_app/src/testing/common/failure_text.dart';
+import 'package:fiber_app/src/testing/common/random_seed.dart';
 import 'package:fiber_app/src/testing/monkey/monkey.dart';
 import 'package:fiber_app/src/testing/monkey/monkey_observer.dart';
 import 'package:fiber_app/src/testing/monkey/monkey_report.dart';
@@ -93,7 +93,7 @@ Future<MonkeyReport> monkeyTest({
   bool unmountAtEnd = true,
   bool printLog = false,
 }) async {
-  final actualSeed = seed ?? math.Random().nextInt(1 << 32);
+  final actualSeed = seed ?? newRandomSeed();
   final monkey = Monkey(
     tester: tester,
     seed: actualSeed,
@@ -115,7 +115,7 @@ Future<MonkeyReport> monkeyTest({
   if (printLog) {
     debugPrint(
       'monkeyTest (seed $actualSeed):\n'
-      '${monkey.log.map((action) => '  $action').join('\n')}',
+      '${indentLines(lines: monkey.log, indent: '  ')}',
     );
   }
   return MonkeyReport(seed: actualSeed, log: List.unmodifiable(monkey.log));

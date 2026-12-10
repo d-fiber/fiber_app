@@ -27,8 +27,11 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'dart:async';
+
 import 'package:fiber_app/src/state/debug/explain/rebuild_explanation.dart' show RebuildExplanation;
 import 'package:fiber_app/src/testing/budget/budget_meter.dart';
+import 'package:fiber_app/src/testing/common/frame_pumping.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -36,31 +39,25 @@ import 'package:flutter_test/flutter_test.dart';
 /// action, enough for builders that rebuild one after the other.
 const int defaultMaxFrames = 10;
 
-/// Runs [action] and returns a meter holding the builds it caused.
+/// Runs [action], then pumps frames until the screen is idle, at most
+/// [maxFrames], unless [pump] is `false`; returns a meter holding the
+/// builds it caused.
 ///
-/// [label] keys the builds, as in [BudgetMeter.label].
+/// Timers and animations do not advance. [label] keys the builds, as in
+/// [BudgetMeter.label].
 @internal
 Future<BudgetMeter> recordRebuilds({
-  required Future<void> Function() action,
+  required WidgetTester tester,
+  required FutureOr<void> Function() action,
+  required bool pump,
+  required int maxFrames,
   String Function(RebuildExplanation explanation)? label,
-}) async {
-  final meter = BudgetMeter(label)..start();
-  try {
+}) => BudgetMeter.record(
+  label: label,
+  action: () async {
     await action();
-  } finally {
-    meter.stop();
-  }
-  return meter;
-}
-
-/// Pumps frames without advancing the clock until none is scheduled, at
-/// most [maxFrames].
-///
-/// One `pump()` would miss a builder that rebuilds in the next frame.
-@internal
-Future<void> pumpUntilIdle({required WidgetTester tester, required int maxFrames}) async {
-  for (var i = 0; i < maxFrames; i++) {
-    await tester.pump();
-    if (!tester.binding.hasScheduledFrame) return;
-  }
-}
+    if (pump) {
+      await pumpUntilIdle(tester: tester, maxFrames: maxFrames);
+    }
+  },
+);

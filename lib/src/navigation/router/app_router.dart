@@ -33,7 +33,6 @@ import 'package:fiber_app/src/navigation/intents/navigation_intent.dart';
 import 'package:fiber_app/src/navigation/locations/route_folder.dart';
 import 'package:fiber_app/src/navigation/locations/route_state.dart';
 import 'package:fiber_app/src/navigation/matching/route_matcher.dart';
-import 'package:fiber_app/src/navigation/pages/entry_page.dart';
 import 'package:fiber_app/src/navigation/platform/app_route_information_provider.dart';
 import 'package:fiber_app/src/navigation/platform/app_route_parser.dart';
 import 'package:fiber_app/src/navigation/platform/app_router_delegate.dart';
@@ -41,6 +40,7 @@ import 'package:fiber_app/src/navigation/resolution/route_redirector.dart';
 import 'package:fiber_app/src/navigation/resolution/route_resolver.dart';
 import 'package:fiber_app/src/navigation/router/app_router_error.dart';
 import 'package:fiber_app/src/navigation/router/navigator_observer_registry.dart';
+import 'package:fiber_app/src/navigation/router/route_changes_observer.dart';
 import 'package:fiber_app/src/navigation/routes/view_route.dart';
 import 'package:fiber_app/src/navigation/stack/route_stack.dart';
 import 'package:fiber_app/src/navigation/transitions/navigator_transition.dart';
@@ -147,9 +147,7 @@ final class AppRouter implements RouterConfig<RouteStack> {
   /// ```dart
   /// if (appRouter.canPop.value) appRouter.pop();
   /// ```
-  late final Observable<bool> canPop = _follow<bool>(
-    read: () => _stack.entries.length > 1 || (_navigator?.canPop() ?? false),
-  );
+  late final Observable<bool> canPop = _follow<bool>(read: () => _delegate.canPop);
 
   /// Whether a single screen is open, so that the back button leaves the
   /// app. A dialog shown above it does not count: see [canPop].
@@ -196,7 +194,7 @@ final class AppRouter implements RouterConfig<RouteStack> {
     _delegate = AppRouterDelegate(
       scope: (navigator) => _AppRouterScope(router: this, child: navigator),
       defaults: defaultObservers,
-      observers: [...observers, _RouteChangesObserver(_announceChange)],
+      observers: [...observers, RouteChangesObserver(_announceChange)],
     )..addListener(_announceChange);
     _parser = AppRouteParser(
       resolver: RouteResolver(matcher: matcher, transition: transition, notFound: notFound),
@@ -228,8 +226,6 @@ final class AppRouter implements RouterConfig<RouteStack> {
   RouterDelegate<RouteStack> get routerDelegate => _delegate;
 
   RouteStack get _stack => _delegate.currentConfiguration;
-
-  NavigatorState? get _navigator => _delegate.navigatorKey.currentState;
 
   /// Whether a listener still follows one of the observables of this
   /// router, for the tests that check that a cancelled listener lets go.
@@ -289,12 +285,7 @@ final class AppRouter implements RouterConfig<RouteStack> {
   /// screen pushed in the same frame, not shown yet, is the one closed.
   void pop<T extends Object?>([T? result]) {
     _checkNotDisposed();
-    final navigator = _navigator;
-    if (navigator != null && _hasRouteAboveScreens(navigator)) {
-      navigator.pop(result);
-      return;
-    }
-    _delegate.removeTop(result);
+    _delegate.pop(result);
   }
 
   /// Closes the screens on top of the last [V] of the stack, and any dialog
@@ -352,17 +343,6 @@ final class AppRouter implements RouterConfig<RouteStack> {
     }
   }
 
-  /// Whether a route that is not a screen of the stack, such as a dialog,
-  /// is on top of [navigator].
-  static bool _hasRouteAboveScreens(NavigatorState navigator) {
-    Route<Object?>? top;
-    navigator.popUntil((route) {
-      top = route;
-      return true;
-    });
-    return top != null && top?.settings is! EntryPage;
-  }
-
   /// Whether [previous] and [next] hold the same entries, in the same
   /// order. Each entry has a state of its own, so comparing the states by
   /// identity tells two screens at the same location apart.
@@ -377,7 +357,7 @@ final class AppRouter implements RouterConfig<RouteStack> {
   /// Closes the dialogs and sheets shown above the screens.
   void _closeRoutesAboveScreens() {
     _checkNotDisposed();
-    _navigator?.popUntil((route) => route.settings is EntryPage);
+    _delegate.closeRoutesAboveScreens();
   }
 
   /// Runs the redirect again on the current screen, when `refresh`
@@ -400,24 +380,4 @@ final class _AppRouterScope extends InheritedWidget {
 
   @override
   bool updateShouldNotify(_AppRouterScope oldWidget) => router != oldWidget.router;
-}
-
-/// Tells the router about the routes that are not screens of the stack,
-/// such as a dialog, which change [AppRouter.canPop].
-final class _RouteChangesObserver extends NavigatorObserver {
-  final VoidCallback _onChange;
-
-  _RouteChangesObserver(this._onChange);
-
-  @override
-  void didPush(Route<Object?> route, Route<Object?>? previousRoute) => _onChange();
-
-  @override
-  void didPop(Route<Object?> route, Route<Object?>? previousRoute) => _onChange();
-
-  @override
-  void didRemove(Route<Object?> route, Route<Object?>? previousRoute) => _onChange();
-
-  @override
-  void didReplace({Route<Object?>? newRoute, Route<Object?>? oldRoute}) => _onChange();
 }

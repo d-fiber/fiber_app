@@ -30,10 +30,12 @@
 import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:fiber_app/src/testing/common/failure_text.dart';
 import 'package:fiber_app/src/testing/monkey/action/monkey_action_context.dart';
 import 'package:fiber_app/src/testing/monkey/monkey_weights.dart';
 import 'package:fiber_app/src/testing/monkey/target/monkey_targets.dart';
 import 'package:fiber_app/src/testing/monkey/target/target_description.dart';
+import 'package:fiber_app/src/testing/monkey/target/target_position.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -63,62 +65,74 @@ sealed class MonkeyAction {
   /// Whether [targets] holds something this kind can act on.
   bool hasTargetIn(MonkeyTargets targets);
 
+  /// Whether the monkey may pick this kind: [weights] gives it a weight
+  /// and [targets] something to act on.
+  bool isPossible({required MonkeyTargets targets, required MonkeyWeights weights}) =>
+      hasTargetIn(targets) && weightIn(weights) > 0;
+
   /// Performs this action on one of [targets] and logs it in [context]
   /// after [prefix] (the step number).
   Future<void> perform({required MonkeyActionContext context, required MonkeyTargets targets, required String prefix});
 }
 
+/// A press at the center of a hit-testable gesture detector: the
+/// subclasses choose the gesture.
+@internal
+sealed class PressAction extends MonkeyAction {
+  const PressAction();
+
+  /// The gesture as the log names it, e.g. `long press`.
+  String get gesture;
+
+  @override
+  bool hasTargetIn(MonkeyTargets targets) => targets.tappable.isNotEmpty;
+
+  @override
+  Future<void> perform({
+    required MonkeyActionContext context,
+    required MonkeyTargets targets,
+    required String prefix,
+  }) async {
+    final target = context.pick(targets.tappable);
+    final center = centerOf(target);
+    context.log.add('$prefix $gesture ${describeTarget(target)} at ${describePoint(center)}');
+    await press(tester: context.tester, position: center);
+  }
+
+  /// Presses [position] with [tester].
+  Future<void> press({required WidgetTester tester, required Offset position});
+}
+
 /// A tap at the center of a hit-testable gesture detector.
 @internal
-final class TapAction extends MonkeyAction {
+final class TapAction extends PressAction {
   /// The tap action.
   const TapAction();
+
+  @override
+  String get gesture => 'tap';
 
   @override
   int weightIn(MonkeyWeights weights) => weights.tap;
 
   @override
-  bool hasTargetIn(MonkeyTargets targets) => targets.tappable.isNotEmpty;
-
-  @override
-  Future<void> perform({
-    required MonkeyActionContext context,
-    required MonkeyTargets targets,
-    required String prefix,
-  }) async {
-    final target = context.pick(targets.tappable);
-    final center = centerOf(target);
-    context.log.add('$prefix tap ${describeTarget(target)} at ${describePoint(center)}');
-    await context.tester.tapAt(center);
-  }
+  Future<void> press({required WidgetTester tester, required Offset position}) => tester.tapAt(position);
 }
 
 /// A long press at the center of a hit-testable gesture detector.
 @internal
-final class LongPressAction extends MonkeyAction {
+final class LongPressAction extends PressAction {
   /// The long press action.
   const LongPressAction();
+
+  @override
+  String get gesture => 'long press';
 
   @override
   int weightIn(MonkeyWeights weights) => weights.longPress;
 
   @override
-  bool hasTargetIn(MonkeyTargets targets) => targets.tappable.isNotEmpty;
-
-  @override
-  Future<void> perform({
-    required MonkeyActionContext context,
-    required MonkeyTargets targets,
-    required String prefix,
-  }) async {
-    final target = context.pick(targets.tappable);
-    final center = centerOf(target);
-    context.log.add(
-      '$prefix long press ${describeTarget(target)} at '
-      '${describePoint(center)}',
-    );
-    await context.tester.longPressAt(center);
-  }
+  Future<void> press({required WidgetTester tester, required Offset position}) => tester.longPressAt(position);
 }
 
 /// A drag of a hit-testable `Scrollable` along its axis, by up to 400
@@ -176,8 +190,7 @@ final class EnterTextAction extends MonkeyAction {
     required String prefix,
   }) async {
     final target = context.pick(targets.editable);
-    final texts = context.texts;
-    final text = texts[context.random.nextInt(texts.length)];
+    final text = context.pick(context.texts);
     final isDone = context.random.nextInt(3) == 0;
     context.log.add(
       "$prefix enter '$text' in ${describeTarget(target)}"
@@ -243,7 +256,7 @@ final class PumpAction extends MonkeyAction {
       const Duration(seconds: 1),
       maxPump,
     ].where((duration) => duration <= maxPump).toList();
-    final duration = durations[context.random.nextInt(durations.length)];
+    final duration = context.pick(durations);
     context.log.add('$prefix pump ${formatMilliseconds(duration)}');
     await context.tester.pump(duration);
   }

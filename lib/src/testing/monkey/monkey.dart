@@ -30,13 +30,14 @@
 import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:fiber_app/src/testing/common/failure_text.dart';
+import 'package:fiber_app/src/testing/common/weighted_choice.dart';
 import 'package:fiber_app/src/testing/monkey/action/monkey_action.dart';
 import 'package:fiber_app/src/testing/monkey/action/monkey_action_context.dart';
 import 'package:fiber_app/src/testing/monkey/monkey_observer.dart';
 import 'package:fiber_app/src/testing/monkey/monkey_weights.dart';
 import 'package:fiber_app/src/testing/monkey/target/monkey_target_filter.dart';
 import 'package:fiber_app/src/testing/monkey/target/monkey_targets.dart';
-import 'package:fiber_app/src/testing/weighted_choice.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -152,7 +153,7 @@ final class Monkey {
     random: _random,
     choices: [
       for (final action in MonkeyAction.all)
-        if (action.hasTargetIn(targets) && action.weightIn(weights) > 0) action,
+        if (action.isPossible(targets: targets, weights: weights)) action,
     ],
     weightOf: (action) => action.weightIn(weights),
   );

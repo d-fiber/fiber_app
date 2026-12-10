@@ -30,7 +30,8 @@
 import 'dart:async';
 
 import 'package:fiber_app/src/testing/budget/budget_meter.dart';
-import 'package:fiber_app/src/testing/failed_check.dart';
+import 'package:fiber_app/src/testing/common/failure_text.dart';
+import 'package:fiber_app/src/testing/rebuilds/rebuild_expectation.dart';
 import 'package:fiber_app/src/testing/rebuilds/rebuild_recording.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -69,57 +70,13 @@ Future<Map<String, int>> expectRebuilds({
   int maxFrames = defaultMaxFrames,
   String? reason,
 }) async {
-  final recording = await recordRebuilds(
-    action: () async {
-      await action();
-      if (pump) {
-        await pumpUntilIdle(tester: tester, maxFrames: maxFrames);
-      }
-    },
-  );
-  final expectation = _RebuildExpectation(exactly: exactly, others: others, max: max);
+  final recording = await recordRebuilds(tester: tester, action: action, pump: pump, maxFrames: maxFrames);
+  final expectation = RebuildExpectation(exactly: exactly, others: others, max: max);
   final errors = expectation.errorsIn(recording);
   if (errors.isNotEmpty) {
     fail(_describeFailure(errors: errors, recording: recording, reason: reason));
   }
   return recording.counts;
-}
-
-/// The checks asked from [expectRebuilds], all optional.
-final class _RebuildExpectation {
-  final Map<String, int>? exactly;
-  final int? others;
-  final int? max;
-
-  const _RebuildExpectation({this.exactly, this.others, this.max});
-
-  /// One line per check that [recording] does not pass.
-  List<String> errorsIn(BudgetMeter recording) => [
-    ..._exactlyErrors(recording.counts),
-    if (_othersError(recording.counts) case final error?) error,
-    if (max case final max? when recording.builds > max)
-      'total: expected at most $max build(s), got ${recording.builds}',
-  ];
-
-  List<String> _exactlyErrors(Map<String, int> counts) => [
-    for (final MapEntry(key: label, value: expected) in (exactly ?? const {}).entries)
-      if ((counts[label] ?? 0) != expected) _describeExactlyError(label: label, expected: expected, counts: counts),
-  ];
-
-  String? _othersError(Map<String, int> counts) {
-    final expected = others;
-    if (expected == null) return null;
-    final exactly = this.exactly;
-    final actual = counts.entries
-        .where((entry) => exactly == null || !exactly.containsKey(entry.key))
-        .fold(0, (sum, entry) => sum + entry.value);
-    return actual == expected ? null : 'others: expected $expected build(s), got $actual';
-  }
-}
-
-String _describeExactlyError({required String label, required int expected, required Map<String, int> counts}) {
-  final hint = counts.containsKey(label) || expected == 0 ? '' : ' (no builder labelled "$label" built)';
-  return '$label: expected $expected build(s), got ${counts[label] ?? 0}$hint';
 }
 
 String _describeFailure({required List<String> errors, required BudgetMeter recording, required String? reason}) {

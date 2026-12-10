@@ -29,6 +29,7 @@
 
 import 'package:fiber_app/src/state/debug/provider_debug.dart' show ProviderDebug;
 import 'package:fiber_app/src/state/notifier/provider_notifier.dart' show ProviderNotifier;
+import 'package:fiber_app/src/testing/common/failure_text.dart';
 import 'package:fiber_app/src/testing/lifecycle/notifier_leaks.dart';
 import 'package:fiber_app/src/testing/lifecycle/run_listeners.dart';
 import 'package:fiber_app/src/testing/stats/tracking_session.dart';
@@ -111,7 +112,7 @@ final class MonkeyObserver {
   String? _describeLeaks(bool requireDisposed) {
     final leaks = describeLeaks(notifiers: _created, requireDisposed: requireDisposed);
     if (leaks.isEmpty) return null;
-    return 'Leaks (checkLeaks):\n${leaks.map((leak) => '  $leak').join('\n')}';
+    return 'Leaks (checkLeaks):\n${indentLines(lines: leaks, indent: '  ')}';
   }
 
   String? _describeUselessNotifies() {
@@ -119,8 +120,8 @@ final class MonkeyObserver {
     if (stats.uselessNotifies <= _uselessNotifiesBefore) return null;
     final sites = [
       for (final notifier in stats.notifiers)
-        for (final site in notifier.uselessSites) '  ${notifier.label}: x${site.count} from ${site.origin}',
+        for (final site in notifier.uselessSites) '${notifier.label}: x${site.count} from ${site.origin}',
     ];
-    return 'Useless notifyListeners():\n${sites.join('\n')}';
+    return 'Useless notifyListeners():\n${indentLines(lines: sites, indent: '  ')}';
   }
 }

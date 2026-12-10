@@ -41,4 +41,8 @@ final class ModelRunFailure implements Exception {
 
   /// A failure for [reason], with [details] such as an error and its stack.
   const ModelRunFailure({required this.reason, this.details});
+
+  /// A failure for [reason] made by [error], thrown with [stack].
+  ModelRunFailure.thrown({required String reason, required Object error, required StackTrace stack})
+    : this(reason: reason, details: '$error\n$stack');
 }

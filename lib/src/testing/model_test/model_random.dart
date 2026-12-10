@@ -29,6 +29,9 @@
 
 import 'dart:math' as math;
 
+import 'package:fiber_app/src/testing/common/failure_text.dart';
+import 'package:fiber_app/src/testing/common/random_seed.dart';
+
 /// The random arguments of a `NotifierAction`, the same on every run with
 /// the same seed.
 ///
@@ -53,7 +56,7 @@ final class ModelRandom {
   /// An int between [min] and [max], both included.
   int integer({int min = 0, int max = 100}) {
     assert(min <= max, 'integer: min ($min) > max ($max)');
-    return _log(call: 'integer($min..$max)', value: min + _random.nextInt(math.min(max - min + 1, 1 << 32)));
+    return _log(call: 'integer($min..$max)', value: min + _random.nextInt(math.min(max - min + 1, seedBound)));
   }
 
   /// An index in a list of [length] elements: `0 <= index < length`.
@@ -106,7 +109,7 @@ final class ModelRandom {
 
 String _show(Object? value) => switch (value) {
   final String text => "'$text'",
-  final Duration duration => '${duration.inMilliseconds}ms',
+  final Duration duration => formatMilliseconds(duration),
   _ => _shorten('$value'),
 };
 

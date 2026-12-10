@@ -28,6 +28,7 @@
 // in legal action.
 
 import 'package:fiber_app/src/testing/budget/budget_meter.dart';
+import 'package:fiber_app/src/testing/common/failure_text.dart';
 import 'package:flutter/foundation.dart';
 
 /// The rebuilds of one step of a rebuild profile, as saved in the
@@ -108,7 +109,3 @@ final class StepProfile {
     'rebuilds': {for (final key in rebuilds.keys.toList()..sort()) key: rebuilds[key]},
   };
 }
-
-/// [word] followed by an `s` unless [count] is 1, e.g. `builds` for 0.
-@internal
-String plural({required String word, required int count}) => count == 1 ? word : '${word}s';

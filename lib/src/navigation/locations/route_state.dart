@@ -28,6 +28,7 @@
 // in legal action.
 
 import 'package:fiber_app/src/navigation/locations/route_folder.dart';
+import 'package:fiber_app/src/navigation/locations/url_decoding.dart';
 import 'package:fiber_app/src/navigation/matching/route_pattern.dart';
 import 'package:flutter/foundation.dart';
 
@@ -77,7 +78,7 @@ final class RouteState {
     try {
       return uri.queryParameters[name];
     } on FormatException {
-      return _tolerantQuery[name];
+      return decodableQueryParameters(uri.query)[name];
     }
   }
 
@@ -94,28 +95,9 @@ final class RouteState {
       return uri.queryParameters;
     } on FormatException {
       return {
-        for (final MapEntry(:key, :value) in _tolerantQuery.entries)
+        for (final MapEntry(:key, :value) in decodableQueryParameters(uri.query).entries)
           if (key.isNotEmpty) key: value,
       };
-    }
-  }
-
-  /// The query parameters whose escapes are sound, the others left out.
-  Map<String, String> get _tolerantQuery => {
-    for (final pair in uri.query.split('&'))
-      if (_decodedPair(pair) case final decoded?) decoded.key: decoded.value,
-  };
-
-  /// The key and value of [pair] (`tab=2`), `null` when either has a broken
-  /// escape.
-  static MapEntry<String, String>? _decodedPair(String pair) {
-    final equals = pair.indexOf('=');
-    final key = equals < 0 ? pair : pair.substring(0, equals);
-    final value = equals < 0 ? '' : pair.substring(equals + 1);
-    try {
-      return MapEntry(Uri.decodeQueryComponent(key), Uri.decodeQueryComponent(value));
-    } on FormatException {
-      return null;
     }
   }
 

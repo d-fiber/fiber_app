@@ -32,7 +32,8 @@ import 'dart:async';
 import 'package:fiber_app/src/testing/budget/budget.dart';
 import 'package:fiber_app/src/testing/budget/budget_meter.dart';
 import 'package:fiber_app/src/testing/budget/budget_report.dart';
-import 'package:fiber_app/src/testing/failed_check.dart';
+import 'package:fiber_app/src/testing/common/failure_text.dart';
+import 'package:fiber_app/src/testing/common/frame_pumping.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Runs [action] and fails if it cost more than the given caps (see
@@ -77,16 +78,15 @@ Future<BudgetReport> expectBudget({
     maxWidgetBuilds: maxWidgetBuilds,
     maxNotifies: maxNotifies,
   );
-  final meter = BudgetMeter()..start();
   var isSettled = true;
-  try {
-    await action();
-    if (pump) {
-      isSettled = await _pumpUntilSettled(tester: tester, frameInterval: frameInterval, frameLimit: frameLimit);
-    }
-  } finally {
-    meter.stop();
-  }
+  final meter = await BudgetMeter.record(
+    action: () async {
+      await action();
+      if (pump) {
+        isSettled = await pumpUntilSettled(tester: tester, frameInterval: frameInterval, frameLimit: frameLimit);
+      }
+    },
+  );
   final report = meter.report();
   final errors = [if (!isSettled) '$_unsettled: $frameLimit frames', ...budget.violations(report)];
   if (errors.isNotEmpty) {
@@ -98,21 +98,6 @@ Future<BudgetReport> expectBudget({
 const _unsettled =
     'frames were still scheduled after the frame limit (an endless '
     'animation?)';
-
-/// Whether no frame was scheduled any more before [frameLimit] frames.
-Future<bool> _pumpUntilSettled({
-  required WidgetTester tester,
-  required Duration frameInterval,
-  required int frameLimit,
-}) async {
-  var frames = 0;
-  while (tester.binding.hasScheduledFrame) {
-    if (frames >= frameLimit) return false;
-    await tester.pump(frameInterval);
-    frames++;
-  }
-  return true;
-}
 
 String _describeOverBudget({required List<String> errors, required BudgetMeter meter, required String? reason}) {
   final buffer = describeFailedCheck(check: 'expectBudget', errors: errors, reason: reason);

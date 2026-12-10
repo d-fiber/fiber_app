@@ -27,15 +27,13 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'dart:convert';
-
-import 'package:fiber_app/src/state/debug/explain/rebuild_explanation.dart' show RebuildExplanation;
 import 'package:fiber_app/src/testing/rebuilds/profile/profile_diff.dart';
 import 'package:fiber_app/src/testing/rebuilds/profile/profile_files_web.dart'
     if (dart.library.io) 'package:fiber_app/src/testing/rebuilds/profile/profile_files.dart';
+import 'package:fiber_app/src/testing/rebuilds/profile/profile_json.dart';
 import 'package:fiber_app/src/testing/rebuilds/profile/rebuild_step.dart';
+import 'package:fiber_app/src/testing/rebuilds/profile/recorded_steps.dart';
 import 'package:fiber_app/src/testing/rebuilds/profile/step_profile.dart';
-import 'package:fiber_app/src/testing/rebuilds/rebuild_recording.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Runs [steps] and compares the rebuilds of each step with the file
@@ -94,12 +92,12 @@ Future<void> expectRebuildProfile({
       'expectRebuilds.',
     );
   }
-  final recorded = await _RecordedSteps.record(tester: tester, steps: steps);
+  final recorded = await RecordedSteps.record(tester: tester, steps: steps);
   final path = '${resolveProfileDirectory(directory)}/$name.rebuilds.json';
   if (autoUpdateGoldenFiles) {
     writeProfile(
       path: path,
-      content: _encodeProfile(name: name, profiles: recorded.profiles),
+      content: encodeProfile(name: name, profiles: recorded.profiles),
     );
     recorded.expectWithinBudget(name);
     return;
@@ -117,62 +115,6 @@ Future<void> expectRebuildProfile({
   recorded.expectWithinBudget(name);
 }
 
-/// The profile of each step, and the lines of the steps over budget.
-final class _RecordedSteps {
-  final List<StepProfile> profiles = [];
-  final List<String> overBudget = [];
-
-  _RecordedSteps._();
-
-  static Future<_RecordedSteps> record({required WidgetTester tester, required List<RebuildStep> steps}) async {
-    final recorded = _RecordedSteps._();
-    for (final step in steps) {
-      await recorded._recordStep(tester: tester, step: step);
-    }
-    return recorded;
-  }
-
-  void expectWithinBudget(String name) {
-    if (overBudget.isNotEmpty) {
-      fail('Rebuild profile "$name": budget exceeded:\n${overBudget.join('\n')}');
-    }
-  }
-
-  Future<void> _recordStep({required WidgetTester tester, required RebuildStep step}) async {
-    final recording = await recordRebuilds(
-      label: _profileLabel,
-      action: () async {
-        await step.action(tester);
-        if (step.pump) {
-          await pumpUntilIdle(tester: tester, maxFrames: defaultMaxFrames);
-        }
-      },
-    );
-    profiles.add(StepProfile.fromRecording(name: step.name, recording: recording));
-    final budget = step.budget;
-    final violations = budget?.violations(recording.report()) ?? const [];
-    if (violations.isNotEmpty) {
-      overBudget
-        ..add('  ${step.name} is over budget ($budget):')
-        ..addAll(violations.map((violation) => '    $violation'))
-        ..add('    builds:')
-        ..add(recording.describeBuilds('      ').trimRight());
-    }
-  }
-}
-
-final _lineAndColumn = RegExp(r':\d+:\d+$');
-
-String _profileLabel(RebuildExplanation explanation) => explanation.label.replaceFirst(_lineAndColumn, '');
-
-String _encodeProfile({required String name, required List<StepProfile> profiles}) {
-  final json = const JsonEncoder.withIndent('  ').convert({
-    'name': name,
-    'steps': [for (final profile in profiles) profile.toJson()],
-  });
-  return '$json\n';
-}
-
 /// The steps saved at [path]; fails the test when the file is missing or
 /// unreadable, showing the [actual] profile in the first case.
 List<StepProfile> _readProfile({required String name, required String path, required List<StepProfile> actual}) {
@@ -185,10 +127,7 @@ List<StepProfile> _readProfile({required String name, required String path, requ
     );
   }
   try {
-    return switch (jsonDecode(content)) {
-      {'steps': final List<Object?> steps} => [for (final step in steps) StepProfile.fromJson(step)],
-      final other => throw FormatException('No "steps" list in $other'),
-    };
+    return decodeProfile(content);
   } on FormatException catch (error) {
     fail(
       'Unreadable rebuild profile $path: $error\n'

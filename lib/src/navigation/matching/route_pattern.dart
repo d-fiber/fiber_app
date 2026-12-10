@@ -27,6 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'package:fiber_app/src/navigation/locations/url_decoding.dart';
 import 'package:fiber_parity/parity.dart';
 import 'package:flutter/foundation.dart';
 
@@ -76,20 +77,11 @@ final class RoutePattern with Parity {
     if (match == null) return null;
     final parameters = <String, String>{};
     for (final name in _parameters) {
-      final value = _decoded(match.namedGroup(name) ?? '');
+      final value = decodeSegmentOrNull(match.namedGroup(name) ?? '');
       if (value == null) return null;
       parameters[name] = value;
     }
     return parameters;
-  }
-
-  /// [segment] decoded, `null` when its escapes are broken.
-  static String? _decoded(String segment) {
-    try {
-      return Uri.decodeComponent(segment);
-    } on FormatException {
-      return null;
-    }
   }
 
   @override

@@ -29,7 +29,6 @@
 
 import 'dart:async';
 
-import 'package:fiber_app/src/navigation/locations/route_state.dart';
 import 'package:fiber_app/src/navigation/matching/route_matcher.dart';
 import 'package:fiber_app/src/navigation/routes/not_found_view.dart';
 import 'package:fiber_app/src/navigation/routes/view_route.dart';
@@ -58,24 +57,42 @@ final class RouteResolver {
     required Uri uri,
     required NavigatorTransition? transition,
     required Completer<Object?>? completer,
+  }) =>
+      _matchedEntry(uri: uri, transition: transition, completer: completer) ??
+      _notFoundEntry(uri: uri, transition: transition, completer: completer);
+
+  /// The screen of the route [uri] matches, `null` when none does or when
+  /// its route cannot read the parameters of [uri].
+  RouteEntry? _matchedEntry({
+    required Uri uri,
+    required NavigatorTransition? transition,
+    required Completer<Object?>? completer,
   }) {
-    if (_matcher.match(uri) case final match?) {
-      final route = match.route;
-      final state = match.stateOf(uri);
-      if (route.build(state) case final child?) {
-        return RouteEntry(
-          state: state,
-          child: child,
-          transition: transition ?? route.transition ?? _transition,
-          gesturePop: route.gesturePop,
-          completer: completer,
-        );
-      }
-    }
-    final missing = RouteState(uri: uri, pathParameters: const {});
+    final match = _matcher.match(uri);
+    if (match == null) return null;
+    final route = match.route;
+    final state = match.stateOf(uri);
+    final child = route.build(state);
+    if (child == null) return null;
     return RouteEntry(
-      state: missing,
-      child: _notFound?.call(missing) ?? NotFoundView(state: missing),
+      state: state,
+      child: child,
+      transition: transition ?? route.transition ?? _transition,
+      gesturePop: route.gesturePop,
+      completer: completer,
+    );
+  }
+
+  /// The not found screen of [uri]: the one of the app, else [NotFoundView].
+  RouteEntry _notFoundEntry({
+    required Uri uri,
+    required NavigatorTransition? transition,
+    required Completer<Object?>? completer,
+  }) {
+    final state = unmatchedState(uri);
+    return RouteEntry(
+      state: state,
+      child: _notFound?.call(state) ?? NotFoundView(state: state),
       transition: transition ?? _transition,
       completer: completer,
     );

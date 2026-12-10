@@ -29,9 +29,10 @@
 
 import 'dart:math' as math;
 
+import 'package:fiber_app/src/testing/common/random_seed.dart';
+import 'package:fiber_app/src/testing/common/weighted_choice.dart';
 import 'package:fiber_app/src/testing/model_test/step/model_step.dart';
 import 'package:fiber_app/src/testing/model_test/step/step_player.dart';
-import 'package:fiber_app/src/testing/weighted_choice.dart';
 import 'package:flutter/foundation.dart';
 
 /// Where the steps of a model test run come from: drawn at random, or
@@ -68,7 +69,7 @@ final class GeneratedSteps<T extends ChangeNotifier> extends StepSource<T> {
     final enabled = run.enabledActions(notifier);
     if (enabled.isEmpty) return false;
     final action = pickWeighted(random: random, choices: enabled, weightOf: (action) => action.weight);
-    final step = ModelStep<T>(action: action, seed: random.nextInt(1 << 32));
+    final step = ModelStep<T>(action: action, seed: nextSeed(random));
     await run.playAction(notifier: notifier, action: action, step: step);
     return true;
   }

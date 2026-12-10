@@ -30,6 +30,7 @@
 import 'dart:math' as math;
 
 import 'package:fiber_app/src/state/notifier/provider_notifier.dart' show ProviderNotifier;
+import 'package:fiber_app/src/testing/common/failure_text.dart';
 import 'package:fiber_app/src/testing/lifecycle/disposed_notifier.dart';
 import 'package:fiber_app/src/testing/model_test/model_random.dart';
 import 'package:fiber_app/src/testing/model_test/notifier_action.dart';
@@ -80,7 +81,7 @@ final class ModelRun<T extends ChangeNotifier> implements StepPlayer<T> {
       await _playSteps();
     } on Object catch (error, stack) {
       outcome.recordFailure(
-        failure: ModelRunFailure(reason: 'unexpected error', details: '$error\n$stack'),
+        failure: ModelRunFailure.thrown(reason: 'unexpected error', error: error, stack: stack),
       );
     }
   }
@@ -130,7 +131,7 @@ final class ModelRun<T extends ChangeNotifier> implements StepPlayer<T> {
     try {
       await action.run(notifier, random);
     } on Object catch (error, stack) {
-      throw ModelRunFailure(reason: 'step $number (${action.name}) threw', details: '$error\n$stack');
+      throw ModelRunFailure.thrown(reason: 'step $number (${action.name}) threw', error: error, stack: stack);
     } finally {
       stepLog.draws = random.draws;
     }
@@ -140,7 +141,7 @@ final class ModelRun<T extends ChangeNotifier> implements StepPlayer<T> {
       stepLog.elapsed = elapse;
       if (elapse > Duration.zero) {
         await Future<void>.delayed(elapse);
-        await checks.check(notifier: notifier, where: '$where, ${elapse.inMilliseconds}ms later');
+        await checks.check(notifier: notifier, where: '$where, ${formatMilliseconds(elapse)} later');
       }
     }
   }
@@ -151,7 +152,7 @@ final class ModelRun<T extends ChangeNotifier> implements StepPlayer<T> {
       notifier = settings.build();
     } on Object catch (error, stack) {
       outcome.recordFailure(
-        failure: ModelRunFailure(reason: 'build threw', details: '$error\n$stack'),
+        failure: ModelRunFailure.thrown(reason: 'build threw', error: error, stack: stack),
         at: -1,
       );
       return;
@@ -194,7 +195,7 @@ final class ModelRun<T extends ChangeNotifier> implements StepPlayer<T> {
       _isDisposedByRun = true;
     } on Object catch (error, stack) {
       outcome.recordFailure(
-        failure: ModelRunFailure(reason: 'dispose threw', details: '$error\n$stack'),
+        failure: ModelRunFailure.thrown(reason: 'dispose threw', error: error, stack: stack),
         at: outcome.steps.length,
       );
     }

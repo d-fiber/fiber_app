@@ -29,9 +29,7 @@
 
 import 'dart:math' as math;
 
-import 'package:fiber_app/src/testing/monkey/target/target_description.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// What a `MonkeyAction` acts with: the tester, the generator of the run,
@@ -62,25 +60,6 @@ final class MonkeyActionContext {
     required this.log,
   });
 
-  /// One of [targets], which must not be empty, drawn from [random].
-  Element pick(List<Element> targets) => targets[random.nextInt(targets.length)];
+  /// One of [choices], which must not be empty, drawn from [random].
+  E pick<E>(List<E> choices) => choices[random.nextInt(choices.length)];
 }
-
-/// [duration] in milliseconds, e.g. `300ms`.
-@internal
-String formatMilliseconds(Duration duration) => '${duration.inMilliseconds}ms';
-
-/// The global position of the center of [element]; throws a [StateError]
-/// when it has no `RenderBox`.
-@internal
-Offset centerOf(Element element) {
-  final box = element.renderObject;
-  if (box is! RenderBox) {
-    throw StateError('${describeTarget(element)} has no RenderBox');
-  }
-  return box.localToGlobal(box.size.center(Offset.zero));
-}
-
-/// [offset] as the monkey log shows it, e.g. `(400.0, 300.0)`.
-@internal
-String describePoint(Offset offset) => '(${offset.dx.toStringAsFixed(1)}, ${offset.dy.toStringAsFixed(1)})';
