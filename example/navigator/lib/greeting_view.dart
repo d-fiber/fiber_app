@@ -28,6 +28,7 @@
 // in legal action.
 
 import 'package:fiber_app/fiber_app.dart';
+import 'package:flutter/widgets.dart' show Text;
 
 @NavigatorView(name: 'greeting')
 final class GreetingView extends StatelessWidget {

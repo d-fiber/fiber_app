@@ -28,6 +28,7 @@
 // in legal action.
 
 import 'package:fiber_app/fiber_app.dart';
+import 'package:flutter/widgets.dart' show Text;
 import 'package:navigator_example/shade.dart';
 
 @NavigatorView(name: 'color', transition: NavigatorTransition.fade)
