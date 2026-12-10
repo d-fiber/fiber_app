@@ -67,6 +67,8 @@ executables:
   strings_unused: strings_unused
   strings_clean: strings_clean
   strings_common: strings_common
+  theme_unused: theme_unused
+  theme_clean: theme_clean
   build: build
   fix: fix
   watch: watch

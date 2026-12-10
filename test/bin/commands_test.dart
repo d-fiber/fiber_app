@@ -170,4 +170,28 @@ void main() {
       expect(result.stdout, contains('Usage: build_runner $script '));
     });
   }
+
+  test('theme_unused reads an app whose theme every file reads', () async {
+    // Arrange
+    final app = appWith({'lib/main.dart': 'void main() {}\n', 'pubspec.yaml': 'name: shop\n'});
+
+    // Act
+    final result = await runBin(script: 'theme_unused', arguments: ['--fail'], app: app);
+
+    // Assert
+    expect(result.exitCode, 0);
+    expect(result.stdout, contains('Every value of the theme is read.'));
+  });
+
+  test('theme_clean refuses a flag it does not know', () async {
+    // Arrange
+    final app = appWith({'lib/main.dart': 'void main() {}\n', 'pubspec.yaml': 'name: shop\n'});
+
+    // Act
+    final result = await runBin(script: 'theme_clean', arguments: ['--fail'], app: app);
+
+    // Assert
+    expect(result.exitCode, 64);
+    expect(result.stderr, contains('Usage: dart run fiber_app:theme_clean [--include-test] [--dry-run] [--yes]'));
+  });
 }

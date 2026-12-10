@@ -122,6 +122,13 @@ final class WitnessView extends StatelessWidget {
               decoration: TextDecoration.underline,
             ),
           ),
+          const Padding(
+            padding: EdgeInsetsDirectional.only(start: 8),
+            child: ClipRRect(
+              borderRadius: BorderRadius.all(Radius.circular(8)),
+              child: SizedBox(width: 8, height: 8),
+            ),
+          ),
           const FiberGap(8, axis: Axis.horizontal),
           const FiberText('Total', style: TextStyle(fontSize: 12)),
           const FiberSeparator(color: Color(0xFF999999)),
