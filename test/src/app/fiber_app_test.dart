@@ -159,6 +159,50 @@ Future<void> _run(WidgetTester tester, FiberApp app) async {
   await tester.pump();
 }
 
+/// What a step of the start throws in the tests of a failed start.
+final class _StartFailure implements Exception {
+  const _StartFailure();
+}
+
+/// What a stop throws in the test of an error while undoing.
+final class _StopFailure implements Exception {
+  const _StopFailure();
+}
+
+/// Inserts [step] in the steps of the start [at] an index, until the end
+/// of the test.
+void _insertStep(AppStartupStep step, {required int at}) {
+  AppStartup.steps.insert(at, step);
+  addTearDown(() => AppStartup.steps.remove(step));
+}
+
+/// A step whose start throws [_StartFailure], with [stackTrace] when given.
+AppStartupStep _failingStep({StackTrace? stackTrace}) => AppStartupStep(
+  name: 'a step that fails',
+  start: () => Error.throwWithStackTrace(const _StartFailure(), stackTrace ?? StackTrace.current),
+  stop: () async {},
+);
+
+/// A step that adds [name] to [stopped] when it is undone.
+AppStartupStep _recordingStep(String name, List<String> stopped) =>
+    AppStartupStep(name: name, start: () {}, stop: () async => stopped.add(name));
+
+/// Runs [_app] as `main` does with a start that fails, and gives the
+/// error the future of `runApp` failed with.
+Future<Object?> _runFailing(WidgetTester tester) async {
+  addTearDown(() => tester.runAsync(AppStartup.dispose));
+  Object? error;
+  await tester.runAsync(() async {
+    try {
+      await runApp(_app());
+    } on Object catch (thrown) {
+      error = thrown;
+    }
+  });
+  await tester.pump();
+  return error;
+}
+
 /// The orientations the app asks the system for, recorded until the end
 /// of the test.
 List<Object?> _orientationCalls(WidgetTester tester) {
@@ -397,6 +441,111 @@ void main() {
       // Assert
       expect(AnalytikaApp.isRunning.value, isFalse);
       expect(NetworkImageCache.isInitialized.value, isFalse);
+    });
+  });
+
+  group('runApp, when a step of the start fails', () {
+    testWidgets('undoes every step that ran', (tester) async {
+      // Arrange
+      _insertStep(_failingStep(), at: AppStartup.steps.length);
+
+      // Act
+      final error = await _runFailing(tester);
+
+      // Assert
+      expect(error, isA<_StartFailure>());
+      expect(AnalytikaApp.isRunning.value, isFalse);
+      expect(AppRouter.defaultObservers.factories, isEmpty);
+      expect(NetworkImageCache.isInitialized.value, isFalse);
+      expect(find.text(_home), findsNothing);
+    });
+
+    testWidgets('undoes the steps the last one first', (tester) async {
+      // Arrange
+      final stopped = <String>[];
+      _insertStep(_recordingStep('first', stopped), at: 0);
+      _insertStep(_recordingStep('last', stopped), at: AppStartup.steps.length);
+      _insertStep(_failingStep(), at: AppStartup.steps.length);
+
+      // Act
+      await _runFailing(tester);
+
+      // Assert
+      expect(stopped, <String>['last', 'first']);
+    });
+
+    testWidgets('keeps the stack trace of the error', (tester) async {
+      // Arrange
+      final stackTrace = StackTrace.current;
+      _insertStep(_failingStep(stackTrace: stackTrace), at: AppStartup.steps.length);
+      StackTrace? thrownStackTrace;
+
+      // Act
+      await tester.runAsync(() async {
+        try {
+          await runApp(_app());
+        } on _StartFailure catch (_, stack) {
+          thrownStackTrace = stack;
+        }
+      });
+
+      // Assert
+      expect(thrownStackTrace.toString(), stackTrace.toString());
+    });
+
+    testWidgets('undoes nothing and rethrows when the first step fails', (tester) async {
+      // Arrange
+      final stopped = <String>[];
+      _insertStep(_failingStep(), at: 0);
+      _insertStep(_recordingStep('later', stopped), at: AppStartup.steps.length);
+
+      // Act
+      final error = await _runFailing(tester);
+
+      // Assert
+      expect(error, isA<_StartFailure>());
+      expect(stopped, isEmpty);
+      expect(AnalytikaApp.isRunning.value, isFalse);
+      expect(AppRouter.defaultObservers.factories, isEmpty);
+      expect(NetworkImageCache.isInitialized.value, isFalse);
+    });
+
+    testWidgets('reports an error while undoing and still rethrows the error of the step', (tester) async {
+      // Arrange
+      _insertStep(
+        AppStartupStep(name: 'a step that cannot stop', start: () {}, stop: () async => throw const _StopFailure()),
+        at: AppStartup.steps.length,
+      );
+      _insertStep(_failingStep(), at: AppStartup.steps.length);
+
+      // Act
+      final error = await _runFailing(tester);
+
+      // Assert
+      expect(error, isA<_StartFailure>());
+      expect(tester.takeException(), isA<_StopFailure>());
+      expect(AnalytikaApp.isRunning.value, isFalse);
+      expect(AppRouter.defaultObservers.factories, isEmpty);
+      expect(NetworkImageCache.isInitialized.value, isFalse);
+    });
+
+    testWidgets('lets a later runApp start cleanly', (tester) async {
+      // Arrange
+      final failing = _failingStep();
+      _insertStep(failing, at: AppStartup.steps.length);
+      await _runFailing(tester);
+      AppStartup.steps.remove(failing);
+
+      // Act
+      await _run(tester, _app());
+
+      // Assert
+      expect(AnalytikaApp.isRunning.value, isTrue);
+      expect(NetworkImageCache.isInitialized.value, isTrue);
+      expect(AppRouter.defaultObservers.factories, hasLength(2));
+      final navigator = tester.widget<Navigator>(find.byType(Navigator));
+      expect(navigator.observers.whereType<LogNavigatorObserver>(), hasLength(1));
+      expect(find.text(_home), findsOneWidget);
     });
   });
 

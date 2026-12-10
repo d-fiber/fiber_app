@@ -67,9 +67,15 @@ import 'package:flutter/widgets.dart' show WidgetsFlutterBinding;
 /// itself, the same file the services open later.
 ///
 /// `main` returns the future, so that an error of the start reaches the
-/// error handlers of the platform, and the console in a debug build: the
-/// app is not shown, and the parts of the app side already started are
-/// stopped again.
+/// error handlers of the platform, and the console in a debug build. The
+/// app is then not shown, and what the start had done is undone, the last
+/// part first: `AnalytikaApp` stops, the observers leave
+/// `AppRouter.defaultObservers`, and the cache of the images is disposed,
+/// keeping the options of `configure`. The language of `Format` and the
+/// locale of `Currency` stay. The future fails with the error of the
+/// start itself; an error while undoing goes to `FlutterError.reportError`
+/// instead, and does not hide it. A later `runApp` starts over from a clean
+/// state.
 ///
 /// A test does not call it: `tester.pumpFiberApp` of `testing.dart` starts
 /// the app side on services the test started itself.
