@@ -69,6 +69,31 @@ void main() {
     expect(outcome.code, contains('readMoreColor: readMoreColor ?? Theme.colors.action.link,'));
   });
 
+  test('writes one RichText and one LinkText constructor per style, links in the link color', () async {
+    // Act
+    final outcome = await fixture.build(
+      scenario: 'rich_and_link',
+      theme: mobileTheme(fonts: _fonts, spacing: _spacing),
+      usage: '''
+const RichText.body1(
+  items: [FiberRichTextItem('By signing up you accept the'), FiberRichTextItem('terms', style: TextStyle())],
+),
+RichText.title1(items: [FiberRichTextItem('Next', icon: Icons.check, onTap: () {})], linkColor: Color(0xFF000000)),
+LinkText.body1('Forgot password?', onTap: () {}),
+LinkText.title1('Help', onTap: () {}, isEnabled: false, color: Color(0xFF000000)),
+''',
+    );
+
+    // Assert
+    expect(outcome.compileErrors, isEmpty);
+    expect(outcome.code, contains('const RichText.title1({'));
+    expect(outcome.code, contains('const LinkText.body1('));
+    expect(outcome.code, contains('color: color ?? Theme.colors.text.primary,'));
+    expect(outcome.code, contains('linkColor: linkColor ?? Theme.colors.action.link,'));
+    expect(outcome.code, contains('color: color ?? Theme.colors.action.link,'));
+    expect('TextStyle _fontTitle1()'.allMatches(outcome.code!), hasLength(1));
+  });
+
   test('a space added to the spacing gets its Gap and its Separator', () async {
     // Act
     final outcome = await fixture.build(
@@ -125,17 +150,18 @@ final class BrandColors extends FiberActionColors {
   Color get primary => const Color(0xFFFA062B);
 ''',
       ),
-      usage: 'const Separator.small(color: Color(0xFF000000)),',
+      usage: "const Separator.small(color: Color(0xFF000000)), LinkText.body1('Help', onTap: () {}),",
     );
 
     // Assert
     expect(outcome.compileErrors, isEmpty);
-    expect(outcome.theme!.readMoreColor, 'Theme.colors.action.primary');
+    expect(outcome.theme!.linkColor, 'Theme.colors.action.primary');
+    expect(outcome.code, contains('color: color ?? Theme.colors.action.primary,'));
     expect(outcome.theme!.separatorColor, isNull);
     expect(outcome.code, contains('required this.color,'));
   });
 
-  test('a spacing without values writes Text alone', () async {
+  test('a spacing without values writes the texts alone', () async {
     // Act
     final outcome = await fixture.build(
       scenario: 'no_space',

@@ -44,7 +44,7 @@ import 'package:fiber_app/src/tooling/widgets/model/theme_value.dart';
 ///   spacingCode: 'Theme.spacing',
 ///   spaces: [ThemeValue(name: 'small', docs: [])],
 ///   textColor: 'Theme.colors.text.primary',
-///   readMoreColor: 'Theme.colors.action.link',
+///   linkColor: 'Theme.colors.action.link',
 ///   separatorColor: 'Theme.colors.outline.separator',
 /// );
 /// ```
@@ -71,8 +71,9 @@ final class WidgetsTheme {
   /// The code of the color of a text that gives none.
   final String textColor;
 
-  /// The code of the color of the button that opens a long text.
-  final String readMoreColor;
+  /// The code of the color of a link, of a piece of a rich text with an
+  /// action, and of the button that opens a long text.
+  final String linkColor;
 
   /// The code of the color of a separator that gives none, `null` when the
   /// theme has none: each `Separator` then asks for its color.
@@ -87,7 +88,7 @@ final class WidgetsTheme {
     required this.spacingCode,
     required this.spaces,
     required this.textColor,
-    required this.readMoreColor,
+    required this.linkColor,
     required this.separatorColor,
   });
 }

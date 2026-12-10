@@ -34,11 +34,11 @@ import 'package:fiber_app/src/tooling/widgets/model/widgets_theme.dart';
 
 /// The source of `lib/gen/app/widgets.g.dart` for [theme], formatted.
 ///
-/// The file holds `Text`, one constructor per style of the fonts, and,
-/// when the spacing has values, `Gap` and `Separator`, one constructor per
-/// space. Each constructor is constant: it keeps the function that reads
-/// its value, and the widget reads the theme as it builds, so that a
-/// change of mode or of value shows at once.
+/// The file holds `Text`, `RichText` and `LinkText`, one constructor per
+/// style of the fonts, and, when the spacing has values, `Gap` and
+/// `Separator`, one constructor per space. Each constructor is constant:
+/// it keeps the function that reads its value, and the widget reads the
+/// theme as it builds, so that a change of mode or of value shows at once.
 ///
 /// ```dart
 /// writeWidgets(theme); // final class Text extends StatelessWidget { const Text.title1(...) ... }
@@ -48,7 +48,7 @@ String writeWidgets(WidgetsTheme theme) {
   final hasSpaces = theme.spaces.isNotEmpty;
   final fiber = <String>[
     if (hasSpaces) 'FiberGap',
-    if (hasText) 'FiberReadMore',
+    if (hasText) ...<String>['FiberLinkText', 'FiberReadMore', 'FiberRichText', 'FiberRichTextItem'],
     if (hasSpaces) 'FiberSeparator',
     if (hasText) 'FiberText',
   ];
@@ -57,7 +57,7 @@ String writeWidgets(WidgetsTheme theme) {
     'BuildContext',
     'Color',
     'StatelessWidget',
-    if (hasText) ...<String>['TextAlign', 'TextDecoration', 'TextOverflow', 'TextStyle'],
+    if (hasText) ...<String>['TextAlign', 'TextDecoration', 'TextOverflow', 'TextStyle', 'VoidCallback'],
     'Widget',
   ];
   final library = StringBuffer()
@@ -72,7 +72,16 @@ String writeWidgets(WidgetsTheme theme) {
     ..writeln()
     ..writeln("import '${theme.library}' show ${theme.themeClass};")
     ..writeln();
-  if (hasText) _writeText(library: library, theme: theme);
+  if (hasText) {
+    _writeText(library: library, theme: theme);
+    _writeRichText(library: library, theme: theme);
+    _writeLinkText(library: library, theme: theme);
+    for (final font in theme.fonts) {
+      library
+        ..writeln('TextStyle ${_functionOf(prefix: '_font', value: font)}() => ${theme.fontsCode}.${font.name};')
+        ..writeln();
+    }
+  }
   if (hasSpaces) {
     _writeGap(library: library, theme: theme);
     _writeSeparator(library: library, theme: theme);
@@ -123,7 +132,7 @@ void _writeText({required StringBuffer library, required WidgetsTheme theme}) {
     ..writeln('  /// How a long text opens on a tap, instead of being cut.')
     ..writeln('  final FiberReadMore? readMore;')
     ..writeln()
-    ..writeln('  /// The color of the button of [readMore], `${theme.readMoreColor}` when null.')
+    ..writeln('  /// The color of the button of [readMore], `${theme.linkColor}` when null.')
     ..writeln('  final Color? readMoreColor;');
   for (final font in theme.fonts) {
     library
@@ -155,15 +164,144 @@ void _writeText({required StringBuffer library, required WidgetsTheme theme}) {
     ..writeln('    decoration: decoration,')
     ..writeln('    maxLength: maxLength,')
     ..writeln('    readMore: readMore,')
-    ..writeln('    readMoreColor: readMoreColor ?? ${theme.readMoreColor},')
+    ..writeln('    readMoreColor: readMoreColor ?? ${theme.linkColor},')
     ..writeln('  );')
-    ..writeln('}');
+    ..writeln('}')
+    ..writeln();
+}
+
+void _writeRichText({required StringBuffer library, required WidgetsTheme theme}) {
+  final strong = theme.fonts.where((font) => font.name.endsWith('Strong')).toList();
+  final other = strong.isEmpty ? theme.fonts.last : strong.first;
+  library
+    ..writeln('/// A line of text made of [items], each with its own style, color, icon or')
+    ..writeln('/// action, in a style of `${theme.fontsCode}`, one constructor for each. A piece')
+    ..writeln('/// is in `${theme.textColor}`, and a piece with an action in')
+    ..writeln('/// `${theme.linkColor}`, unless [color], [linkColor] or the piece says')
+    ..writeln('/// otherwise; a piece takes another style of the fonts with its `style`:')
+    ..writeln('///')
+    ..writeln('/// ```dart')
+    ..writeln('/// RichText.${theme.fonts.first.name}(')
+    ..writeln('///   items: [')
+    ..writeln('///     FiberRichTextItem(S.signUp.accept),')
+    ..writeln('///     FiberRichTextItem(S.signUp.terms, style: ${theme.fontsCode}.${other.name}, onTap: openTerms),')
+    ..writeln('///   ],')
+    ..writeln('/// );')
+    ..writeln('/// ```')
+    ..writeln('///')
+    ..writeln('/// A style added to the fonts of the theme gets its constructor at the next')
+    ..writeln('/// build, and a style removed loses it.')
+    ..writeln('final class RichText extends StatelessWidget {')
+    ..writeln('  /// The pieces of the line, in order; two are joined by a space.')
+    ..writeln('  final List<FiberRichTextItem> items;')
+    ..writeln()
+    ..writeln('  final TextStyle Function() _style;')
+    ..writeln()
+    ..writeln('  /// The color of a piece with no action, `${theme.textColor}` when null.')
+    ..writeln('  final Color? color;')
+    ..writeln()
+    ..writeln('  /// The color of a piece with an action, `${theme.linkColor}` when null.')
+    ..writeln('  final Color? linkColor;')
+    ..writeln()
+    ..writeln('  /// How the lines align, the start of the line when null.')
+    ..writeln('  final TextAlign? textAlign;')
+    ..writeln()
+    ..writeln('  /// The space between the icon of a piece and its text.')
+    ..writeln('  final double iconSpacing;');
   for (final font in theme.fonts) {
     library
       ..writeln()
-      ..writeln('TextStyle ${_functionOf(prefix: '_font', value: font)}() => ${theme.fontsCode}.${font.name};');
+      ..write(_docs(value: font, last: 'A line in `${theme.fontsCode}.${font.name}`.'))
+      ..writeln('  const RichText.${font.name}({')
+      ..writeln('    required this.items,')
+      ..writeln('    super.key,')
+      ..writeln('    this.color,')
+      ..writeln('    this.linkColor,')
+      ..writeln('    this.textAlign,')
+      ..writeln('    this.iconSpacing = 12,')
+      ..writeln('  }) : _style = ${_functionOf(prefix: '_font', value: font)};');
   }
-  library.writeln();
+  library
+    ..writeln()
+    ..writeln('  @override')
+    ..writeln('  Widget build(BuildContext context) => FiberRichText(')
+    ..writeln('    items: items,')
+    ..writeln('    style: _style(),')
+    ..writeln('    color: color ?? ${theme.textColor},')
+    ..writeln('    linkColor: linkColor ?? ${theme.linkColor},')
+    ..writeln('    textAlign: textAlign,')
+    ..writeln('    iconSpacing: iconSpacing,')
+    ..writeln('  );')
+    ..writeln('}')
+    ..writeln();
+}
+
+void _writeLinkText({required StringBuffer library, required WidgetsTheme theme}) {
+  library
+    ..writeln('/// A text that runs [onTap] on a tap, in a style of `${theme.fontsCode}`, one')
+    ..writeln('/// constructor for each, in `${theme.linkColor}` unless [color] says otherwise:')
+    ..writeln('///')
+    ..writeln('/// ```dart')
+    ..writeln(
+      '/// LinkText.${theme.fonts.first.name}(S.login.forgotPassword, onTap: () => context.navigator.forgotPassword());',
+    )
+    ..writeln('/// ```')
+    ..writeln('///')
+    ..writeln('/// A style added to the fonts of the theme gets its constructor at the next')
+    ..writeln('/// build, and a style removed loses it.')
+    ..writeln('final class LinkText extends StatelessWidget {')
+    ..writeln('  /// The text of the link.')
+    ..writeln('  final String data;')
+    ..writeln()
+    ..writeln('  final TextStyle Function() _style;')
+    ..writeln()
+    ..writeln('  /// Called on a tap.')
+    ..writeln('  final VoidCallback onTap;')
+    ..writeln()
+    ..writeln('  /// The color of the link, `${theme.linkColor}` when null.')
+    ..writeln('  final Color? color;')
+    ..writeln()
+    ..writeln('  /// Whether a tap runs [onTap]; a disabled link is drawn at half opacity.')
+    ..writeln('  final bool isEnabled;')
+    ..writeln()
+    ..writeln('  /// How the lines align, the start of the line when null.')
+    ..writeln('  final TextAlign? textAlign;')
+    ..writeln()
+    ..writeln('  /// A line drawn with the text, such as an underline.')
+    ..writeln('  final TextDecoration? decoration;')
+    ..writeln()
+    ..writeln('  /// Whether a tap makes the device vibrate briefly.')
+    ..writeln('  final bool hapticFeedback;');
+  for (final font in theme.fonts) {
+    library
+      ..writeln()
+      ..write(_docs(value: font, last: 'A link in `${theme.fontsCode}.${font.name}`.'))
+      ..writeln('  const LinkText.${font.name}(')
+      ..writeln('    this.data, {')
+      ..writeln('    required this.onTap,')
+      ..writeln('    super.key,')
+      ..writeln('    this.color,')
+      ..writeln('    this.isEnabled = true,')
+      ..writeln('    this.textAlign,')
+      ..writeln('    this.decoration,')
+      ..writeln('    this.hapticFeedback = true,')
+      ..writeln('  }) : _style = ${_functionOf(prefix: '_font', value: font)};');
+  }
+  library
+    ..writeln()
+    ..writeln('  @override')
+    ..writeln('  Widget build(BuildContext context) => FiberLinkText(')
+    ..writeln('    data,')
+    ..writeln('    style: _style(),')
+    ..writeln('    onTap: onTap,')
+    ..writeln('    color: color ?? ${theme.linkColor},')
+    ..writeln('    isEnabled: isEnabled,')
+    ..writeln('    textAlign: textAlign,')
+    ..writeln('    decoration: decoration,')
+    ..writeln('    hapticFeedback: hapticFeedback,')
+    ..writeln('  );')
+    ..writeln('}')
+    ..writeln();
 }
 
 void _writeGap({required StringBuffer library, required WidgetsTheme theme}) {

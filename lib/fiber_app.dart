@@ -42,13 +42,14 @@
 /// of URLs, kept with their blurhash), and the typed assets of
 /// `lib/gen/app/assets.g.dart` (`GenAssetImage`, `GenAssetSvg` and the files
 /// whose `get()` decodes them), and the widgets with no look of their own,
-/// `FiberText`, `FiberGap` and `FiberSeparator`, which take their style
-/// from outside. This package also declares the builders of the routes,
-/// `fiber_app|views` and `fiber_app|routes`, and of the widgets,
-/// `fiber_app|widgets`, so that an app that depends on it gets
-/// `lib/gen/app/routes.g.dart` and `lib/gen/app/widgets.g.dart`, its
-/// `Text`, `Gap` and `Separator` named after its theme, with nothing to
-/// set up, and those of the log messages and of the `@Env` classes.
+/// `FiberText`, `FiberRichText`, `FiberLinkText`, `FiberGap` and
+/// `FiberSeparator`, which take their style from outside. This package
+/// also declares the builders of the routes, `fiber_app|views` and
+/// `fiber_app|routes`, and of the widgets, `fiber_app|widgets`, so that an
+/// app that depends on it gets `lib/gen/app/routes.g.dart` and
+/// `lib/gen/app/widgets.g.dart`, its `Text`, `RichText`, `LinkText`, `Gap`
+/// and `Separator` named after its theme, with nothing to set up, and
+/// those of the log messages and of the `@Env` classes.
 ///
 /// Once `main` started the services, then the `FiberApp` below, a
 /// provider logs the messages of its `@LogMessages` groups with its `log`
@@ -214,7 +215,9 @@ export 'package:fiber_app/src/values/money/errors/money_division_by_zero_dividen
 export 'package:fiber_app/src/values/money/errors/money_error.dart';
 export 'package:fiber_app/src/widgets/layout/fiber_gap.dart';
 export 'package:fiber_app/src/widgets/layout/fiber_separator.dart';
+export 'package:fiber_app/src/widgets/text/fiber_link_text.dart';
 export 'package:fiber_app/src/widgets/text/fiber_read_more.dart';
+export 'package:fiber_app/src/widgets/text/fiber_rich_text.dart';
 export 'package:fiber_app/src/widgets/text/fiber_text.dart';
 export 'package:fiber_env/env.dart';
 export 'package:fiber_log/write.dart'

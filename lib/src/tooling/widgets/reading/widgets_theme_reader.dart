@@ -68,7 +68,7 @@ WidgetsTheme? readWidgetsTheme(LibraryElement library) {
     spacingCode: '$themeName.${spacing.name}',
     spaces: _valuesOf(type: spacing.type, isWanted: (type) => type.isDartCoreDouble),
     textColor: textColor,
-    readMoreColor: colorAt(const <String>['action', 'link']) ?? brandColor,
+    linkColor: colorAt(const <String>['action', 'link']) ?? brandColor,
     separatorColor: colorAt(const <String>['outline', 'separator']),
   );
 }
