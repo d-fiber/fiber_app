@@ -87,7 +87,7 @@ List<WidgetsFile> writeWidgets(WidgetsTheme theme) {
       _file(
         path: _iconPath,
         theme: theme,
-        fiber: const <String>['FamilyIcon', 'FiberIcon'],
+        fiber: const <String>['FamilyIcon', 'FiberIcon', 'IconAnimation'],
         flutter: const <String>['BuildContext', 'Color', 'StatelessWidget', 'Widget'],
         family: iconsLibrary,
         body: _icon(theme),
@@ -217,6 +217,15 @@ String _icon(WidgetsTheme theme) {
     ..writeln('/// square alike whatever the font it comes from. The icons are those of')
     ..writeln('/// `FiberIcons`: an icon that a system of the family cannot draw is not')
     ..writeln('/// there.')
+    ..writeln('///')
+    ..writeln('/// With an [animation], the icon moves each time [animateOn] changes, a')
+    ..writeln('/// value of the state of the view model, and never on its first build:')
+    ..writeln('///')
+    ..writeln('/// ```dart')
+    ..writeln(
+      '/// Icon.${theme.icons.first.name}(animation: IconAnimation.pop(duration: Theme.durations.normal), animateOn: count);',
+    )
+    ..writeln('/// ```')
     ..writeln('final class Icon extends StatelessWidget {')
     ..writeln('  /// The size of an icon that gives none, the size Material and iOS draw')
     ..writeln('  /// their icons at.')
@@ -236,7 +245,14 @@ String _icon(WidgetsTheme theme) {
     ..writeln()
     ..writeln('  /// Whether the glyph grows by its measured scale; when false, it is drawn')
     ..writeln('  /// as its font draws it.')
-    ..writeln('  final bool useScale;');
+    ..writeln('  final bool useScale;')
+    ..writeln()
+    ..writeln('  /// How the icon moves when [animateOn] changes; it stays still when null.')
+    ..writeln('  final IconAnimation? animation;')
+    ..writeln()
+    ..writeln('  /// The value that plays [animation] each time it changes, such as')
+    ..writeln('  /// `isLiked` or a count.')
+    ..writeln('  final Object? animateOn;');
   for (final icon in theme.icons) {
     library
       ..writeln()
@@ -247,6 +263,8 @@ String _icon(WidgetsTheme theme) {
       ..writeln('    this.color,')
       ..writeln('    this.semanticLabel,')
       ..writeln('    this.useScale = true,')
+      ..writeln('    this.animation,')
+      ..writeln('    this.animateOn,')
       ..writeln('  }) : _icon = FiberIcons.${icon.name};');
   }
   library
@@ -258,6 +276,8 @@ String _icon(WidgetsTheme theme) {
     ..writeln('    color: color ?? ${theme.textColor},')
     ..writeln('    semanticLabel: semanticLabel,')
     ..writeln('    useScale: useScale,')
+    ..writeln('    animation: animation,')
+    ..writeln('    animateOn: animateOn,')
     ..writeln('  );')
     ..writeln('}');
   return library.toString();

@@ -220,6 +220,7 @@ export 'package:fiber_app/src/values/money/errors/money_division_by_zero_dividen
 export 'package:fiber_app/src/values/money/errors/money_error.dart';
 export 'package:fiber_app/src/widgets/icon/family_icon.dart';
 export 'package:fiber_app/src/widgets/icon/fiber_icon.dart';
+export 'package:fiber_app/src/widgets/icon/icon_animation.dart';
 export 'package:fiber_app/src/widgets/icon/icon_glyph.dart';
 export 'package:fiber_app/src/widgets/layout/fiber_gap.dart';
 export 'package:fiber_app/src/widgets/layout/fiber_separator.dart';

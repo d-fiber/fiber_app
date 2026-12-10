@@ -27,7 +27,11 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'dart:math' as math;
+
 import 'package:fiber_app/src/widgets/icon/family_icon.dart';
+import 'package:fiber_app/src/widgets/icon/icon_animation.dart';
+import 'package:fiber_app/src/widgets/icon/icon_particles_painter.dart';
 import 'package:flutter/widgets.dart';
 
 /// An icon drawn with the glyph of the system the app runs on, at a size
@@ -47,7 +51,26 @@ import 'package:flutter/widgets.dart';
 /// [size] square and every icon reads at one size; it may then draw past
 /// its box, which stays [size] wide. With [useScale] off, the glyph is
 /// drawn as its font draws it, to line it up with a text of the same size.
-final class FiberIcon extends StatelessWidget {
+///
+/// With an [animation], the icon moves each time [animateOn] changes from
+/// one build to the next, and never on its first build:
+///
+/// ```dart
+/// FiberIcon(
+///   FiberIcons.heartFill,
+///   size: 24,
+///   color: Theme.colors.action.primary,
+///   animation: IconAnimation.pop(duration: Theme.durations.normal),
+///   animateOn: post.likes,
+/// );
+/// ```
+///
+/// The icon owns what plays the animation and lets it go when it leaves the
+/// screen, so a screen has nothing to dispose of. The animation keeps the
+/// box of the icon: a pop or a burst draws past it and moves nothing
+/// around. When the system asks for less motion, the icon shows its final
+/// state at once, and a repeating pulse does not play.
+final class FiberIcon extends StatefulWidget {
   /// The icon to draw.
   final FamilyIcon icon;
 
@@ -64,6 +87,14 @@ final class FiberIcon extends StatelessWidget {
   /// Whether the glyph grows by its scale, on by default.
   final bool useScale;
 
+  /// How the icon moves when [animateOn] changes, or null for an icon that
+  /// stays still.
+  final IconAnimation? animation;
+
+  /// The value that plays [animation] each time it changes, compared with
+  /// `==` to the one of the build before, such as `isLiked` or a count.
+  final Object? animateOn;
+
   /// [icon], [size] wide, in [color].
   const FiberIcon(
     this.icon, {
@@ -72,14 +103,173 @@ final class FiberIcon extends StatelessWidget {
     super.key,
     this.semanticLabel,
     this.useScale = true,
+    this.animation,
+    this.animateOn,
   });
 
   @override
+  State<FiberIcon> createState() => _FiberIconState();
+}
+
+/// The state of a [FiberIcon], which plays its animation.
+final class _FiberIconState extends State<FiberIcon> with SingleTickerProviderStateMixin {
+  /// The scale of a pop over its play: up to 125 %, down to 95 %, back to
+  /// the size of the icon.
+  static final Animatable<double> _pop = TweenSequence<double>(<TweenSequenceItem<double>>[
+    TweenSequenceItem<double>(
+      tween: Tween<double>(begin: 1, end: 1.25).chain(CurveTween(curve: Curves.easeOut)),
+      weight: 35,
+    ),
+    TweenSequenceItem<double>(
+      tween: Tween<double>(begin: 1.25, end: 0.95).chain(CurveTween(curve: Curves.easeInOut)),
+      weight: 30,
+    ),
+    TweenSequenceItem<double>(
+      tween: Tween<double>(begin: 0.95, end: 1).chain(CurveTween(curve: Curves.easeOut)),
+      weight: 35,
+    ),
+  ]);
+
+  /// The depth of the turn of a flip, so that the near edge grows as it
+  /// comes to the eye.
+  static const double _perspective = 0.0015;
+
+  /// What plays the animation, created with the first one.
+  AnimationController? _controller;
+
+  /// The icon of the build before the one that started a flip, which turns
+  /// away in the first half of the turn.
+  FiberIcon? _leaving;
+
+  /// Whether an animation plays, so that the icon draws its frames.
+  bool _isPlaying = false;
+
+  /// Whether a pulse plays again and again.
+  bool _isRepeating = false;
+
+  /// Whether the system asks for less motion.
+  bool _isMotionReduced = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _isMotionReduced = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+    _follow();
+  }
+
+  @override
+  void didUpdateWidget(FiberIcon oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    final animation = widget.animation;
+    final isChanged = widget.animateOn != oldWidget.animateOn;
+    if (animation != null && !animation.isRepeating && isChanged && !_isMotionReduced) {
+      _play(animation, leaving: oldWidget);
+    }
+    _follow();
+  }
+
+  @override
+  void dispose() {
+    _controller?.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final glyph = icon.glyph;
+    final animation = widget.animation;
+    final controller = _controller;
+    if (!_isPlaying || animation == null || controller == null) return _glyphOf(widget);
+    return AnimatedBuilder(
+      animation: controller,
+      builder: (context, _) => _frame(animation, progress: controller.value),
+    );
+  }
+
+  /// Plays [animation] once from its start, [leaving] the icon a flip turns
+  /// away from.
+  void _play(IconAnimation animation, {required FiberIcon leaving}) {
+    _leaving = leaving;
+    _isRepeating = false;
+    _isPlaying = true;
+    _controllerFor(animation).forward(from: 0);
+  }
+
+  /// Starts a repeating pulse, stops it once the icon has none, and stops
+  /// any animation when the icon has none or the system asks for less
+  /// motion.
+  void _follow() {
+    final animation = widget.animation;
+    if (animation == null || _isMotionReduced) {
+      _rest();
+    } else if (animation.isRepeating && !_isRepeating) {
+      _leaving = null;
+      _isRepeating = true;
+      _isPlaying = true;
+      _controllerFor(animation).repeat();
+    } else if (!animation.isRepeating && _isRepeating) {
+      _rest();
+    }
+  }
+
+  /// Stops the animation, the icon at rest.
+  void _rest() {
+    _controller?.stop();
+    _leaving = null;
+    _isRepeating = false;
+    _isPlaying = false;
+  }
+
+  /// The controller of the icon, created the first time, set to the
+  /// duration of [animation].
+  AnimationController _controllerFor(IconAnimation animation) {
+    final controller = _controller ??= AnimationController(vsync: this)..addStatusListener(_onStatus);
+    return controller..duration = animation.duration;
+  }
+
+  /// Puts the icon back at rest once a single play has ended.
+  void _onStatus(AnimationStatus status) {
+    if (status != AnimationStatus.completed || _isRepeating) return;
+    setState(() {
+      _leaving = null;
+      _isPlaying = false;
+    });
+  }
+
+  /// The icon at [progress] of [animation], from 0 to 1.
+  Widget _frame(IconAnimation animation, {required double progress}) {
+    switch (animation.motion) {
+      case IconMotion.pop:
+        return Transform.scale(scale: _pop.transform(progress), child: _glyphOf(widget));
+      case IconMotion.pulse:
+        final wave = math.sin(math.pi * progress);
+        return Opacity(
+          opacity: 1 - 0.4 * wave,
+          child: Transform.scale(scale: 1 + 0.15 * wave, child: _glyphOf(widget)),
+        );
+      case IconMotion.flip:
+        final turn = Curves.easeInOut.transform(progress);
+        final isLeaving = turn < 0.5;
+        return Transform(
+          alignment: Alignment.center,
+          transform: Matrix4.identity()
+            ..setEntry(3, 2, _perspective)
+            ..rotateY(math.pi * (isLeaving ? turn : turn - 1)),
+          child: _glyphOf(isLeaving ? _leaving ?? widget : widget),
+        );
+      case IconMotion.particles:
+        return CustomPaint(
+          painter: IconParticlesPainter(progress: progress, color: animation.color ?? widget.color),
+          child: _glyphOf(widget),
+        );
+    }
+  }
+
+  /// The glyph of [icon], grown by its scale.
+  static Widget _glyphOf(FiberIcon icon) {
+    final glyph = icon.icon.glyph;
     return Transform.scale(
-      scale: useScale ? glyph.scale : 1,
-      child: Icon(glyph.data, size: size, color: color, semanticLabel: semanticLabel),
+      scale: icon.useScale ? glyph.scale : 1,
+      child: Icon(glyph.data, size: icon.size, color: icon.color, semanticLabel: icon.semanticLabel),
     );
   }
 }

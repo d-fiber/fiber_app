@@ -284,6 +284,27 @@ final class BrandColors extends FiberActionColors {
     expect(icon, contains('color: color ?? Theme.colors.text.primary,'));
   });
 
+  test('gives every Icon constructor an animation and the value that plays it', () async {
+    // Act
+    final outcome = await fixture.build(
+      scenario: 'icon_animation',
+      theme: mobileTheme(fonts: _fonts, spacing: _spacing),
+      usage:
+          'Icon.heartFill(animation: IconAnimation.particles(duration: Duration(milliseconds: 500)), '
+          'animateOn: true), '
+          'Icon.add(animation: IconAnimation.pulse(duration: Duration(seconds: 1), isRepeating: true)),',
+    );
+
+    // Assert
+    expect(outcome.compileErrors, isEmpty);
+    final icon = outcome.code('icon/icon.g.dart');
+    expect(icon, contains("import 'package:fiber_app/fiber_app.dart' show FamilyIcon, FiberIcon, IconAnimation;"));
+    expect(icon, contains('final IconAnimation? animation;'));
+    expect(icon, contains('final Object? animateOn;'));
+    expect(icon, contains('    this.animation,\n    this.animateOn,\n  }) : _icon = FiberIcons.heartFill;'));
+    expect(icon, contains('    animation: animation,\n    animateOn: animateOn,\n  );'));
+  });
+
   test('a desktop theme gets the icons every computer draws', () async {
     // Act
     final outcome = await fixture.build(
