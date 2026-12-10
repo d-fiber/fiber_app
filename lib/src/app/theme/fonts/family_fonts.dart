@@ -27,9 +27,8 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/app/theme/fonts/family_font.dart';
+import 'package:fiber_app/src/app/theme/fonts/theme_font.dart';
 import 'package:fiber_app/src/app/theme/fonts/theme_font_family.dart';
-import 'package:fiber_app/src/app/theme/shown_theme.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 
@@ -40,7 +39,7 @@ import 'package:flutter/painting.dart';
 /// Each theme library names its fonts `FiberFonts`, with the scale made for
 /// its devices and the styles of its own, such as `body2` on mobile or
 /// `subtitle1` on desktop and the web. Each style is a getter that gives
-/// the [TextStyle] of the system the app runs on, with no color: the text
+/// a [TextStyle], the same on every system, with no color: the text
 /// takes the one `FiberApp` gives every text, the main text color of the
 /// theme, unless the style is given another.
 abstract base class FamilyFonts {
@@ -77,8 +76,7 @@ abstract base class FamilyFonts {
   /// [caption1], heavier.
   TextStyle get caption1Strong;
 
-  /// [font] as shown on the system `FiberApp` adapts to, in [family] unless
-  /// it names its own.
+  /// [font] as a [TextStyle], in [family] unless it names its own.
   ///
   /// A style the theme overrides or adds gives its font to it:
   ///
@@ -86,5 +84,5 @@ abstract base class FamilyFonts {
   /// TextStyle get price => styleOf(const ThemeFont(size: 20, weight: FontWeight.w700));
   /// ```
   @protected
-  TextStyle styleOf(FamilyFont font) => font.styleOn(platform: ShownTheme.current.platform, fallback: family);
+  TextStyle styleOf(ThemeFont font) => font.styleIn(family);
 }

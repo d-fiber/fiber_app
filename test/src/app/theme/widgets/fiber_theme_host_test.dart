@@ -98,12 +98,6 @@ final class _Interaction extends FiberInteraction {
   const _Interaction();
 
   @override
-  double get androidTarget => 48;
-
-  @override
-  double get iosTarget => 44;
-
-  @override
   double get scrollbarThickness => 4;
 
   @override

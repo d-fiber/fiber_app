@@ -65,17 +65,11 @@ final class _Fonts extends StandardFonts {
   @override
   ThemeFontFamily get family => const GenAssetFont('Inter');
 
-  TextStyle get price => styleOf(const ThemeFont(size: 20, weight: FontWeight.w700, android: FontOverride(size: 19)));
+  TextStyle get price => styleOf(const ThemeFont(size: 20, weight: FontWeight.w700));
 }
 
 base class _StandardInteraction extends FiberInteraction {
   const _StandardInteraction();
-
-  @override
-  double get androidTarget => 48;
-
-  @override
-  double get iosTarget => 44;
 
   @override
   double get scrollbarThickness => 4;
@@ -92,9 +86,6 @@ base class _StandardInteraction extends FiberInteraction {
 
 final class _Interaction extends _StandardInteraction {
   const _Interaction();
-
-  @override
-  double get iosTarget => 46;
 
   double get swipeThreshold => 64;
 }
@@ -162,7 +153,7 @@ void main() {
       expect(colors.action.primary, _brand.dark);
       expect(colors.action.danger, const Color(0xFFFCA5A5));
       expect(_Theme.interaction.swipeThreshold, 64);
-      expect(_Theme.interaction.minTarget, 46);
+      expect(_Theme.interaction.minTarget, 44);
       expect(_Theme.durations.splash, const Duration(milliseconds: 1200));
       expect(_Theme.fonts.body1.fontFamily, 'Inter');
       expect(_Theme.fonts.price.fontSize, 20);
@@ -217,7 +208,7 @@ void main() {
 
       // Assert
       expect(target, 48);
-      expect(price, 19);
+      expect(price, 20);
     }, variant: TargetPlatformVariant.only(TargetPlatform.android));
   });
 
@@ -294,43 +285,43 @@ void main() {
       expect(fonts.title1.letterSpacing, -1.75);
     });
 
-    test('changes a style on Android only, and keeps the rest of it', () {
+    test('gives the same style on every system', () {
       // Act
       final sizes = <double?>[
         for (final platform in FiberPlatform.values) _sizeOn(platform: platform, read: () => _Theme.fonts.price),
       ];
 
       // Assert
-      expect(sizes, <double>[19, 20, 20, 19, 19]);
+      expect(sizes, everyElement(20));
     });
 
-    test('a strong font is two weights heavier on both systems', () {
+    test('a strong font is two weights heavier', () {
       // Arrange
-      const font = ThemeFont(
-        size: 12,
-        weight: FontWeight.w800,
-        ios: FontOverride(weight: FontWeight.w500),
-      );
+      const font = ThemeFont(size: 12, weight: FontWeight.w500);
 
       // Act
       final strong = font.strong;
 
       // Assert
-      expect(strong.weight, FontWeight.w900);
-      expect(strong.ios?.weight, FontWeight.w700);
+      expect(strong.weight, FontWeight.w700);
       expect(strong.size, 12);
     });
   });
 
   group('FiberInteraction', () {
-    test('a control is 48 pixels on Android and 44 on iOS, with no pointer', () {
+    test('works out a control of 48 pixels on Android and 44 on Apple systems, with no pointer', () {
       // Act
-      final targets = <double>[
-        for (final platform in <FiberPlatform>[FiberPlatform.android, FiberPlatform.ios]) _targetOn(platform: platform),
-      ];
+      final targets = <double>[for (final platform in FiberPlatform.values) _targetOn(platform: platform)];
 
       // Assert
-      expect(targets, <double>[48, 44]);
+      expect(FiberPlatform.values, <FiberPlatform>[
+        FiberPlatform.android,
+        FiberPlatform.ios,
+        FiberPlatform.macos,
+        FiberPlatform.windows,
+        FiberPlatform.linux,
+      ]);
+      expect(targets, <double>[48, 44, 44, 48, 48]);
       expect(const _StandardInteraction().hasPointer, isFalse);
       expect(const _StandardInteraction().scrollbarThickness, 4);
     });

@@ -74,9 +74,6 @@ final class _Interaction extends FiberInteraction {
   const _Interaction();
 
   @override
-  double get target => 40;
-
-  @override
   double get scrollbarThickness => 8;
 
   @override
@@ -181,7 +178,7 @@ void main() {
   });
 
   group('FiberInteraction', () {
-    test('a control is 40 pixels in every browser, and keeps a color the app overrides', () {
+    test('works out a control of 40 pixels in every browser, and keeps a color the app overrides', () {
       // Act
       final targets = <double>[for (final platform in FiberPlatform.values) _targetOn(platform)];
 

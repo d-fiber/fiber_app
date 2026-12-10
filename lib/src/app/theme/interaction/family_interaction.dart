@@ -36,10 +36,12 @@ import 'package:flutter/painting.dart';
 /// colors laid over them when they are pressed, hovered or focused, and the
 /// thickness of the scroll bars.
 ///
-/// Each theme library names it `FiberInteraction`, with the sizes of its
-/// family, since a finger, a mouse and a page do not ask for the same. The
-/// app writes every value, the colors included, often the color of the
-/// brand faded with [brandAt].
+/// Each theme library names it `FiberInteraction`, since a finger, a mouse
+/// and a page do not ask for the same. The app writes the colors, often the
+/// color of the brand faded with [brandAt], and the thickness of the scroll
+/// bars. Fiber works out [minTarget] and [hasPointer] from the system the
+/// app runs on: they follow the guidelines of each system, and the app
+/// never writes them.
 abstract base class FamilyInteraction {
   /// The interaction of a family of devices.
   const FamilyInteraction();
@@ -48,7 +50,8 @@ abstract base class FamilyInteraction {
   double get scrollbarThickness;
 
   /// The smallest side of a control the user taps or clicks, in logical
-  /// pixels, on the system the app runs on.
+  /// pixels, as the system the app runs on asks for it: 48 on Android, 44
+  /// on iOS, 28 on macOS, 32 on Windows and Linux, and 40 in a browser.
   double get minTarget;
 
   /// Whether the user points with a mouse, which hovers over the controls
@@ -64,8 +67,7 @@ abstract base class FamilyInteraction {
   /// The color laid over a control that has the focus of the keyboard.
   Color get focused;
 
-  /// The system `FiberApp` adapts to, which gives the smallest size of a
-  /// control.
+  /// The system `FiberApp` adapts to, which gives [minTarget].
   @protected
   FiberPlatform get platform => ShownTheme.current.platform;
 

@@ -32,7 +32,8 @@
 ///
 /// An app made for phones imports this library in the files of its theme,
 /// `lib/src/common/theme/`, and no other theme library: it only sees the
-/// fonts and the sizes of Android and iOS. The names are the same in every
+/// scale of text and the sizes made for a finger, which Fiber fits to
+/// Android or iOS as the app runs on one. The names are the same in every
 /// theme library, `FiberTheme`, `FiberColors`, `FiberFonts`, `ThemeFont`,
 /// `FiberInteraction` and the others, so a screen reads `Theme` the same
 /// way whatever the devices. `fiber create --family mobile` writes the import,
@@ -50,7 +51,7 @@
 ///   ThemeFontFamily get family => FontFamily.inter;
 ///
 ///   @override
-///   TextStyle get body1 => styleOf(const ThemeFont(size: 17, height: 22 / 17, android: FontOverride(size: 16)));
+///   TextStyle get body1 => styleOf(const ThemeFont(size: 17, height: 22 / 17));
 ///
 ///   // Every other style of the scale.
 /// }
@@ -60,12 +61,11 @@ library;
 export 'package:fiber_app/src/app/theme/colors/fiber_colors.dart';
 export 'package:fiber_app/src/app/theme/colors/theme_color.dart';
 export 'package:fiber_app/src/app/theme/fonts/font_family.dart';
-export 'package:fiber_app/src/app/theme/fonts/font_override.dart';
+export 'package:fiber_app/src/app/theme/fonts/theme_font.dart';
 export 'package:fiber_app/src/app/theme/fonts/theme_font_family.dart';
 export 'package:fiber_app/src/app/theme/mobile/fiber_fonts.dart';
 export 'package:fiber_app/src/app/theme/mobile/fiber_interaction.dart';
 export 'package:fiber_app/src/app/theme/mobile/fiber_theme.dart';
-export 'package:fiber_app/src/app/theme/mobile/theme_font.dart';
 export 'package:fiber_app/src/app/theme/scales/fiber_durations.dart';
 export 'package:fiber_app/src/app/theme/scales/fiber_radii.dart';
 export 'package:fiber_app/src/app/theme/scales/fiber_spacing.dart';

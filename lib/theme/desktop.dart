@@ -31,7 +31,8 @@
 ///
 /// An app made for computers imports this library in the files of its
 /// theme, `lib/src/common/theme/`, and no other theme library: it only sees
-/// the fonts and the sizes of macOS, Windows and Linux. The names are the
+/// the scale of text and the sizes made for a mouse, which Fiber fits to
+/// macOS, Windows or Linux as the app runs on one. The names are the
 /// same in every theme library, `FiberTheme`, `FiberColors`, `FiberFonts`,
 /// `ThemeFont`, `FiberInteraction` and the others, so a screen reads
 /// `Theme` the same way whatever the devices. `fiber create --family desktop` writes the import,
@@ -49,7 +50,7 @@
 ///   ThemeFontFamily get family => FontFamily.inter;
 ///
 ///   @override
-///   TextStyle get body1 => styleOf(const ThemeFont(size: 13, height: 16 / 13, windows: FontOverride(size: 14)));
+///   TextStyle get body1 => styleOf(const ThemeFont(size: 13, height: 16 / 13));
 ///
 ///   // Every other style of the scale.
 /// }
@@ -61,9 +62,8 @@ export 'package:fiber_app/src/app/theme/colors/theme_color.dart';
 export 'package:fiber_app/src/app/theme/desktop/fiber_fonts.dart';
 export 'package:fiber_app/src/app/theme/desktop/fiber_interaction.dart';
 export 'package:fiber_app/src/app/theme/desktop/fiber_theme.dart';
-export 'package:fiber_app/src/app/theme/desktop/theme_font.dart';
 export 'package:fiber_app/src/app/theme/fonts/font_family.dart';
-export 'package:fiber_app/src/app/theme/fonts/font_override.dart';
+export 'package:fiber_app/src/app/theme/fonts/theme_font.dart';
 export 'package:fiber_app/src/app/theme/fonts/theme_font_family.dart';
 export 'package:fiber_app/src/app/theme/scales/fiber_durations.dart';
 export 'package:fiber_app/src/app/theme/scales/fiber_radii.dart';

@@ -28,7 +28,7 @@
 // in legal action.
 
 import 'package:fiber_app/src/app/theme/fonts/family_fonts.dart';
-import 'package:fiber_app/src/app/theme/web/theme_font.dart';
+import 'package:fiber_app/src/app/theme/fonts/theme_font.dart';
 import 'package:flutter/painting.dart';
 
 /// The styles of text of the app, each a [ThemeFont] written once for

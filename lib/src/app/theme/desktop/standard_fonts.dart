@@ -28,9 +28,8 @@
 // in legal action.
 
 import 'package:fiber_app/src/app/theme/desktop/fiber_fonts.dart';
-import 'package:fiber_app/src/app/theme/desktop/theme_font.dart';
 import 'package:fiber_app/src/app/theme/fonts/font_family.dart';
-import 'package:fiber_app/src/app/theme/fonts/font_override.dart';
+import 'package:fiber_app/src/app/theme/fonts/theme_font.dart';
 import 'package:fiber_app/src/app/theme/fonts/theme_font_family.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
@@ -55,15 +54,7 @@ base class StandardFonts extends FiberFonts {
   TextStyle get title1 => styleOf(const ThemeFont(size: 22, height: 26 / 22));
 
   @override
-  TextStyle get title1Strong => styleOf(
-    const ThemeFont(
-      size: 22,
-      weight: FontWeight.w700,
-      height: 26 / 22,
-      windows: FontOverride(size: 24, weight: FontWeight.w600, height: 32 / 24),
-      linux: FontOverride(height: 28 / 22),
-    ),
-  );
+  TextStyle get title1Strong => styleOf(const ThemeFont(size: 22, weight: FontWeight.w700, height: 26 / 22));
 
   @override
   TextStyle get title2 => styleOf(const ThemeFont(size: 17, height: 22 / 17));
@@ -84,14 +75,7 @@ base class StandardFonts extends FiberFonts {
   TextStyle get subtitle2 => styleOf(const ThemeFont(size: 11, height: 14 / 11));
 
   @override
-  TextStyle get body1 => styleOf(
-    const ThemeFont(
-      size: 13,
-      height: 16 / 13,
-      windows: FontOverride(size: 14, height: 20 / 14),
-      linux: FontOverride(size: 14, height: 20 / 14),
-    ),
-  );
+  TextStyle get body1 => styleOf(const ThemeFont(size: 13, height: 16 / 13));
 
   @override
   TextStyle get body1Strong => styleOf(const ThemeFont(size: 13, weight: FontWeight.w600, height: 16 / 13));

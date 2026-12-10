@@ -28,29 +28,28 @@
 // in legal action.
 
 import 'package:fiber_app/src/app/theme/interaction/family_interaction.dart';
+import 'package:flutter/foundation.dart';
 
-/// How the controls of the app answer a finger: their smallest size on
-/// Android and on iOS, the colors laid over them when they are pressed,
-/// hovered or focused, and the thickness of the scroll bars.
+/// How the controls of the app answer a finger: the colors laid over them
+/// when they are pressed, hovered or focused, and the thickness of the
+/// scroll bars.
 ///
-/// Every value is an abstract getter: the app writes all of them in
-/// `lib/src/common/theme/interaction.dart`, which `fiber create` fills
-/// with the sizes each system asks for, 48 on Android and 44 on iOS, and
-/// the color of the brand faded. A finger does not hover, so the hovered
-/// color only shows with the pointer of a tablet. The app changes a value
-/// there, and adds its own as new getters:
+/// Every value the app chooses is an abstract getter: the app writes all
+/// of them in `lib/src/common/theme/interaction.dart`, which `fiber create`
+/// fills with the color of the brand faded. A finger does not hover, so the
+/// hovered color only shows with the pointer of a tablet. The app changes a
+/// value there, and adds its own as new getters. Fiber gives the smallest
+/// size of a control itself, as each system asks for it, 48 on Android and
+/// 44 on iOS:
 ///
 /// ```dart
 /// final class Interaction extends FiberInteraction {
 ///   const Interaction();
 ///
 ///   @override
-///   double get androidTarget => 48;
-///
-///   @override
 ///   Color get pressed => brandAt(0.16);
 ///
-///   // iosTarget, scrollbarThickness, hovered, focused.
+///   // scrollbarThickness, hovered, focused.
 ///
 ///   double get swipeThreshold => 64;
 /// }
@@ -61,17 +60,14 @@ abstract base class FiberInteraction extends FamilyInteraction {
   /// The interaction of the app.
   const FiberInteraction();
 
-  /// The smallest side of a control on Android.
-  double get androidTarget;
-
-  /// The smallest side of a control on iOS.
-  double get iosTarget;
-
-  /// The smallest side of a control on the system the app runs on:
-  /// [iosTarget] on iOS, [androidTarget] on Android.
+  /// 44 on iOS, iPhones and iPads, and 48 on Android, the sizes their
+  /// guidelines give a control a finger taps.
+  @nonVirtual
   @override
-  double get minTarget => platform.isApple ? iosTarget : androidTarget;
+  double get minTarget => platform.isApple ? 44 : 48;
 
+  /// False: a finger does not hover over a control.
+  @nonVirtual
   @override
   bool get hasPointer => false;
 }

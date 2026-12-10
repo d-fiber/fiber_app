@@ -27,16 +27,16 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/app/theme/desktop/theme_font.dart';
 import 'package:fiber_app/src/app/theme/fonts/family_fonts.dart';
+import 'package:fiber_app/src/app/theme/fonts/theme_font.dart';
 import 'package:flutter/painting.dart';
 
-/// The styles of text of the app, each a [ThemeFont] that may change on
-/// macOS, on Windows or on Linux.
+/// The styles of text of the app, each a [ThemeFont] written once for
+/// every computer.
 ///
 /// The `family` and every style are abstract getters: the app writes all
 /// of them in `lib/src/common/theme/fonts.dart`, which `fiber create`
-/// fills with the scale of macOS, denser than on a phone, as a computer is
+/// fills with a scale denser than on a phone, as a computer is
 /// read closer and with a mouse: from `caption1`, 10 points, to `display`,
 /// 30, with a body of 13, and a regular and a strong weight for each
 /// title. The family is `FontFamily.system`, a font of Google Fonts such
@@ -52,7 +52,7 @@ import 'package:flutter/painting.dart';
 ///   ThemeFontFamily get family => FontFamily.system;
 ///
 ///   @override
-///   TextStyle get body1 => styleOf(const ThemeFont(size: 13, height: 16 / 13, windows: FontOverride(size: 14)));
+///   TextStyle get body1 => styleOf(const ThemeFont(size: 13, height: 16 / 13));
 ///
 ///   // display, largeTitle, title1 to title3 and their strong weight, subtitle1, subtitle2, body1Strong,
 ///   // caption1, caption1Strong.

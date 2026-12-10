@@ -63,19 +63,11 @@ final class _Fonts extends StandardFonts {
   ThemeFontFamily get family => FontFamily.system;
 
   @override
-  TextStyle get title1 => styleOf(
-    const ThemeFont(size: 22, weight: FontWeight.w700, macos: FontOverride(size: 20), windows: FontOverride(size: 24)),
-  );
+  TextStyle get title1 => styleOf(const ThemeFont(size: 22, weight: FontWeight.w700));
 }
 
 base class _StandardInteraction extends FiberInteraction {
   const _StandardInteraction();
-
-  @override
-  double get macosTarget => 28;
-
-  @override
-  double get target => 32;
 
   @override
   double get scrollbarThickness => 8;
@@ -129,7 +121,7 @@ void main() {
       expect(sidebar, const Color(0xFF111827));
       expect(_Theme.interaction.dragThreshold, 4);
       expect(_Theme.interaction.minTarget, 32);
-      expect(_Theme.fonts.title1Strong.fontWeight, FontWeight.w600);
+      expect(_Theme.fonts.title1Strong.fontWeight, FontWeight.w700);
     });
 
     testWidgets('FiberApp shows the standard desktop theme when it is given none on a computer', (tester) async {
@@ -168,7 +160,7 @@ void main() {
   });
 
   group('FiberFonts', () {
-    test('follows the scale of macOS from caption 1 to display', () {
+    test('fiber create writes the scale from caption 1 to display', () {
       // Arrange
       _show(isDark: false, platform: FiberPlatform.macos);
       const fonts = _Fonts();
@@ -198,7 +190,7 @@ void main() {
       );
     });
 
-    test('changes a style on one computer only', () {
+    test('gives the same style on every computer', () {
       // Act
       final sizes = <double?>[
         for (final platform in <FiberPlatform>[FiberPlatform.macos, FiberPlatform.windows, FiberPlatform.linux])
@@ -206,19 +198,17 @@ void main() {
       ];
 
       // Assert
-      expect(sizes, <double>[20, 24, 22]);
+      expect(sizes, <double>[22, 22, 22]);
     });
   });
 
   group('FiberInteraction', () {
-    test('a control is 28 pixels on macOS and 32 elsewhere, and answers the pointer', () {
+    test('works out a control of 28 pixels on Apple systems and 32 elsewhere, and answers the pointer', () {
       // Act
-      final targets = <double>[
-        for (final platform in <FiberPlatform>[FiberPlatform.macos, FiberPlatform.linux]) _targetOn(platform),
-      ];
+      final targets = <double>[for (final platform in FiberPlatform.values) _targetOn(platform)];
 
       // Assert
-      expect(targets, <double>[28, 32]);
+      expect(targets, <double>[32, 28, 28, 32, 32]);
       expect(const _StandardInteraction().hasPointer, isTrue);
       expect(const _StandardInteraction().scrollbarThickness, 8);
     });

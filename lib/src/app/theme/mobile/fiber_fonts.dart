@@ -28,11 +28,11 @@
 // in legal action.
 
 import 'package:fiber_app/src/app/theme/fonts/family_fonts.dart';
-import 'package:fiber_app/src/app/theme/mobile/theme_font.dart';
+import 'package:fiber_app/src/app/theme/fonts/theme_font.dart';
 import 'package:flutter/painting.dart';
 
-/// The styles of text of the app, each a [ThemeFont] that may change on
-/// Android or on iOS.
+/// The styles of text of the app, each a [ThemeFont] written once for
+/// every phone and tablet.
 ///
 /// The `family` and every style are abstract getters: the app writes all
 /// of them in `lib/src/common/theme/fonts.dart`, which `fiber create`
@@ -52,7 +52,7 @@ import 'package:flutter/painting.dart';
 ///   ThemeFontFamily get family => FontFamily.inter;
 ///
 ///   @override
-///   TextStyle get body1 => styleOf(const ThemeFont(size: 17, height: 22 / 17, android: FontOverride(size: 16)));
+///   TextStyle get body1 => styleOf(const ThemeFont(size: 17, height: 22 / 17));
 ///
 ///   // display, largeTitle, title1 to title3, body1Strong, body2, body2Strong, caption1 and caption2, each with
 ///   // its strong weight.
@@ -61,8 +61,8 @@ import 'package:flutter/painting.dart';
 /// }
 /// ```
 ///
-/// A screen reads them through the `Theme` of the app, as the
-/// [TextStyle] of the system it runs on:
+/// A screen reads them through the `Theme` of the app, each as a
+/// [TextStyle]:
 ///
 /// ```dart
 /// Text('Tasks', style: Theme.fonts.title1);

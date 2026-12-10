@@ -28,17 +28,18 @@
 // in legal action.
 
 import 'package:fiber_app/src/app/theme/interaction/family_interaction.dart';
+import 'package:flutter/foundation.dart';
 
-/// How the controls of the app answer a mouse and a keyboard: their
-/// smallest size on macOS and on Windows and Linux, the colors laid over
-/// them when they are pressed, hovered or focused, and the thickness of
-/// the scroll bars.
+/// How the controls of the app answer a mouse and a keyboard: the colors
+/// laid over them when they are pressed, hovered or focused, and the
+/// thickness of the scroll bars.
 ///
-/// Every value is an abstract getter: the app writes all of them in
-/// `lib/src/common/theme/interaction.dart`, which `fiber create` fills
-/// with sizes denser than on a phone, 28 on macOS and 32 on Windows and
-/// Linux, and the color of the brand faded. The app changes a value there,
-/// and adds its own as new getters:
+/// Every value the app chooses is an abstract getter: the app writes all
+/// of them in `lib/src/common/theme/interaction.dart`, which `fiber create`
+/// fills with the color of the brand faded. The app changes a value there,
+/// and adds its own as new getters. Fiber gives the smallest size of a
+/// control itself, denser than on a phone as each system asks for it, 28 on
+/// macOS and 32 on Windows and Linux:
 ///
 /// ```dart
 /// final class Interaction extends FiberInteraction {
@@ -47,7 +48,7 @@ import 'package:fiber_app/src/app/theme/interaction/family_interaction.dart';
 ///   @override
 ///   Color get hovered => const ThemeColor(light: Color(0x0F000000), dark: Color(0x14FFFFFF)).color;
 ///
-///   // macosTarget, target, scrollbarThickness, pressed, focused.
+///   // scrollbarThickness, pressed, focused.
 ///
 ///   double get dragThreshold => 4;
 /// }
@@ -58,17 +59,14 @@ abstract base class FiberInteraction extends FamilyInteraction {
   /// The interaction of the app.
   const FiberInteraction();
 
-  /// The smallest side of a control on macOS.
-  double get macosTarget;
-
-  /// The smallest side of a control on Windows and Linux.
-  double get target;
-
-  /// The smallest side of a control on the system the app runs on:
-  /// [macosTarget] on macOS, [target] elsewhere.
+  /// 28 on macOS and 32 on Windows and Linux, the sizes their guidelines
+  /// give a control a mouse clicks.
+  @nonVirtual
   @override
-  double get minTarget => platform.isApple ? macosTarget : target;
+  double get minTarget => platform.isApple ? 28 : 32;
 
+  /// True: a mouse hovers over a control before it clicks it.
+  @nonVirtual
   @override
   bool get hasPointer => true;
 }
