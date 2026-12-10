@@ -30,8 +30,8 @@
 import 'package:fiber_app/src/state/debug/explain/rebuild_explanation.dart';
 import 'package:fiber_app/src/state/debug/explain/rebuild_reason.dart';
 import 'package:fiber_app/src/state/debug/hooks/debug_build.dart';
-import 'package:fiber_app/src/state/debug/registry/consumer_record.dart';
-import 'package:fiber_app/src/state/debug/registry/notifier_record.dart';
+import 'package:fiber_app/src/state/debug/records/consumer_record.dart';
+import 'package:fiber_app/src/state/debug/records/notifier_record.dart';
 import 'package:fiber_app/src/state/select/snapshot/snapshot_diff.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';

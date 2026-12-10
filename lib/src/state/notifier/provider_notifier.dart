@@ -27,9 +27,11 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'package:fiber_app/src/state/debug/support/debug_listeners.dart';
 import 'package:fiber_app/src/state/debug/trace/stack_frames.dart';
 import 'package:fiber_app/src/state/notifier/hooks/notifier_hook.dart';
 import 'package:fiber_app/src/state/notifier/lifecycle/notify_after_dispose_warning.dart';
+import 'package:fiber_app/src/state/notifier/lifecycle/report_lifecycle_error.dart';
 import 'package:fiber_app/src/state/notifier/resources/notifier_resources.dart';
 import 'package:fiber_app/src/state/notifier/resources/select_listener.dart';
 import 'package:fiber_app/src/state/select/versioned.dart';
@@ -299,18 +301,18 @@ abstract class ProviderNotifier<T> with ChangeNotifier {
 
 /// The listeners added by `debugAddNotifierLifecycleListener`.
 @internal
-final List<void Function(ProviderNotifier<Object?> notifier, bool created)> debugNotifierLifecycleListeners = [];
+final DebugListeners<void Function(ProviderNotifier<Object?> notifier, bool created)> debugNotifierLifecycleListeners =
+    DebugListeners();
 
 /// The listeners added by `debugAddNotifyAfterDisposeListener`.
 @internal
-final List<void Function(ProviderNotifier<Object?> notifier, String site)> debugNotifyAfterDisposeListeners = [];
+final DebugListeners<void Function(ProviderNotifier<Object?> notifier, String site)> debugNotifyAfterDisposeListeners =
+    DebugListeners();
 
 /// Tells the lifecycle listeners that [notifier] was created or disposed.
 @internal
 void debugReportNotifierLifecycle({required ProviderNotifier<Object?> notifier, required bool created}) {
-  for (final listener in List.of(debugNotifierLifecycleListeners)) {
-    listener(notifier, created);
-  }
+  debugNotifierLifecycleListeners.forEach((listener) => listener(notifier, created));
 }
 
 /// Tells the listeners, and warns once per calling line, that [notifier]
@@ -320,9 +322,7 @@ void debugReportNotifyAfterDispose({required ProviderNotifier<Object?> notifier,
   final isWarning = ProviderNotifier.debugWarnNotifyAfterDispose;
   if (!isWarning && debugNotifyAfterDisposeListeners.isEmpty) return;
   final site = debugNotifyCallSite(stackTrace);
-  for (final listener in List.of(debugNotifyAfterDisposeListeners)) {
-    listener(notifier, site);
-  }
+  debugNotifyAfterDisposeListeners.forEach((listener) => listener(notifier, site));
   if (isWarning) {
     debugWarnNotifyAfterDisposeOnce(notifierType: notifier.runtimeType, site: site);
   }
@@ -354,13 +354,10 @@ void runNotifierHook({
         notifier.hidden();
     }
   } on Object catch (error, stack) {
-    FlutterError.reportError(
-      FlutterErrorDetails(
-        exception: error,
-        stack: stack,
-        library: 'provider',
-        context: ErrorDescription('while calling ${hook.describe()} of ${notifier.runtimeType}'),
-      ),
+    reportLifecycleError(
+      exception: error,
+      stack: stack,
+      context: 'while calling ${hook.describe()} of ${notifier.runtimeType}',
     );
   }
 }

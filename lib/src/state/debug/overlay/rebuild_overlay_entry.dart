@@ -30,6 +30,7 @@
 import 'package:fiber_app/src/state/debug/explain/rebuild_explanation.dart';
 import 'package:fiber_app/src/state/debug/explain/rebuild_reason.dart';
 import 'package:fiber_app/src/state/debug/overlay/rebuild_overlay_kind.dart';
+import 'package:fiber_app/src/state/debug/overlay/rebuild_overlay_kind_text.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 
@@ -97,16 +98,11 @@ final class RebuildOverlayEntry {
 
   /// What tapping the badge prints: `[cart] 3 builds, 1.0/s, last: ...`.
   String describe() {
-    final what = switch (kind) {
-      RebuildOverlayKind.builder => '$count builds',
-      RebuildOverlayKind.opacity => '$count opacity updates',
-      RebuildOverlayKind.paint => '$count repaints',
-    };
     final last = switch (lastRebuild) {
       final last? => ', last: ${last.message}',
       null => '',
     };
-    return '[$label] $what, ${rate.toStringAsFixed(rate < 10 ? 1 : 0)}/s'
+    return '[$label] ${kind.describeCount(count)}, ${rate.toStringAsFixed(rate < 10 ? 1 : 0)}/s'
         '$last';
   }
 

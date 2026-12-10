@@ -27,33 +27,24 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'package:fiber_app/src/state/consumer/build_context_dirty.dart';
 import 'package:fiber_app/src/state/debug/explain/rebuild_explanation.dart';
 import 'package:fiber_app/src/state/debug/explain/rebuild_reason.dart';
-import 'package:fiber_app/src/state/debug/overlay/debug_overlay_target.dart';
-import 'package:fiber_app/src/state/debug/overlay/overlay_events.dart';
 import 'package:fiber_app/src/state/debug/overlay/rebuild_overlay_kind.dart';
-import 'package:fiber_app/src/state/debug/registry/notifier_record.dart';
-import 'package:fiber_app/src/state/debug/registry/tracked_consumer.dart';
+import 'package:fiber_app/src/state/debug/records/notifier_record.dart';
+import 'package:fiber_app/src/state/debug/records/tracked_consumer.dart';
+import 'package:fiber_app/src/state/debug/records/tracked_widget_record.dart';
 import 'package:fiber_app/src/state/debug/stats/consumer_stats.dart';
 import 'package:fiber_app/src/state/debug/stats/debug_consumer_id.dart';
 import 'package:fiber_app/src/state/debug/stats/debug_notifier_id.dart';
-import 'package:fiber_app/src/state/debug/trace/creation_location.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
 /// What the tracking knows of one `ProviderBuilder`.
 @internal
-final class ConsumerRecord with OverlayEvents implements DebugOverlayTarget, TrackedConsumer {
+final class ConsumerRecord extends TrackedWidgetRecord implements TrackedConsumer {
   @override
   final DebugConsumerId id;
-
-  /// The runtime type of the widget.
-  final String widgetType;
-
-  /// Where the widget was created, see [debugCreationLocation].
-  final String? location;
-  @override
-  State? state;
 
   /// The notifier it listens to, `null` while it is not tracked.
   NotifierRecord? notifier;
@@ -107,32 +98,22 @@ final class ConsumerRecord with OverlayEvents implements DebugOverlayTarget, Tra
   bool isCheckingOnBuild = false;
 
   /// The record number [id] of [state].
-  ConsumerRecord({required this.id, required State this.state})
-    : widgetType = state.widget.runtimeType.toString(),
-      location = debugCreationLocation(state.widget);
+  ConsumerRecord({required this.id, required State state}) : super(state);
 
   @override
   bool get isDirty {
     final state = this.state;
-    return state != null &&
-        state.mounted &&
-        switch (state.context) {
-          Element(:final dirty) => dirty,
-          _ => false,
-        };
+    return state != null && state.mounted && state.context.isMarkedDirty;
   }
 
   @override
   bool get willRebuild => isDirty && !isCheckingOnBuild;
 
   @override
-  String get label => debugLabel ?? (location == null ? widgetType : '$widgetType @ $location');
+  String get label => debugLabel ?? creationLabel;
 
   @override
   RebuildOverlayKind get kind => RebuildOverlayKind.builder;
-
-  @override
-  String get badgeText => '$count';
 
   @override
   Color get color => (lastRebuild?.reason ?? RebuildReason.firstBuild).color;

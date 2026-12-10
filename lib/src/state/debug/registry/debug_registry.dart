@@ -32,11 +32,11 @@ import 'package:fiber_app/src/state/debug/hooks/debug_build.dart';
 import 'package:fiber_app/src/state/debug/overlay/debug_overlay_changes.dart';
 import 'package:fiber_app/src/state/debug/overlay/debug_overlay_target.dart';
 import 'package:fiber_app/src/state/debug/overlay/rebuild_overlay_kind.dart';
-import 'package:fiber_app/src/state/debug/registry/consumer_record.dart';
-import 'package:fiber_app/src/state/debug/registry/notifier_record.dart';
-import 'package:fiber_app/src/state/debug/registry/pending_notify.dart';
+import 'package:fiber_app/src/state/debug/records/consumer_record.dart';
+import 'package:fiber_app/src/state/debug/records/notifier_record.dart';
+import 'package:fiber_app/src/state/debug/records/pending_notify.dart';
+import 'package:fiber_app/src/state/debug/records/render_record.dart';
 import 'package:fiber_app/src/state/debug/registry/rebuild_log.dart';
-import 'package:fiber_app/src/state/debug/registry/render_record.dart';
 import 'package:fiber_app/src/state/debug/registry/useless_notify_judge.dart';
 import 'package:fiber_app/src/state/debug/stats/debug_consumer_id.dart';
 import 'package:fiber_app/src/state/debug/stats/debug_notifier_id.dart';
@@ -284,39 +284,33 @@ final class DebugRegistry {
   }
 
   /// Forgets the oldest disposed builders beyond [_maxDisposed].
-  void _pruneDisposed() {
-    var extra = -_maxDisposed;
-    for (final consumer in _consumers) {
-      if (consumer.state == null) {
-        extra++;
-      }
-    }
-    if (extra <= 0) return;
-    _consumers.removeWhere((consumer) {
-      if (extra > 0 && consumer.state == null) {
-        extra--;
-        return true;
-      }
-      return false;
-    });
-  }
+  void _pruneDisposed() =>
+      _pruneOldest(records: _consumers, max: _maxDisposed, isPrunable: (consumer) => consumer.state == null);
 
   /// Forgets the oldest notifiers beyond [_maxUnusedNotifiers] that no
   /// builder follows and that have no notify left to judge.
-  void _pruneUnusedNotifiers() {
-    bool isUnused(NotifierRecord notifier) =>
-        notifier.consumers.isEmpty && notifier.pending.isEmpty && notifier.awaiting.isEmpty;
-    var extra = -_maxUnusedNotifiers;
-    for (final notifier in _notifiers) {
-      if (isUnused(notifier)) {
-        extra++;
-      }
-    }
+  void _pruneUnusedNotifiers() => _pruneOldest(
+    records: _notifiers,
+    max: _maxUnusedNotifiers,
+    isPrunable: (notifier) => notifier.consumers.isEmpty && notifier.pending.isEmpty && notifier.awaiting.isEmpty,
+    onPruned: (notifier) => notifier.unlist(),
+  );
+
+  /// Removes from [records] the oldest ones [isPrunable] accepts, so that
+  /// at most [max] of them are left, calling [onPruned] on each one
+  /// removed.
+  static void _pruneOldest<R>({
+    required List<R> records,
+    required int max,
+    required bool Function(R record) isPrunable,
+    void Function(R record)? onPruned,
+  }) {
+    var extra = records.where(isPrunable).length - max;
     if (extra <= 0) return;
-    _notifiers.removeWhere((notifier) {
-      if (extra > 0 && isUnused(notifier)) {
+    records.removeWhere((record) {
+      if (extra > 0 && isPrunable(record)) {
         extra--;
-        notifier.unlist();
+        onPruned?.call(record);
         return true;
       }
       return false;

@@ -32,6 +32,7 @@ import 'package:fiber_app/src/state/debug/hooks/debug_tracked_state.dart';
 import 'package:fiber_app/src/state/debug/overlay/debug_overlay_changes.dart';
 import 'package:fiber_app/src/state/debug/overlay/rebuild_overlay_kind.dart';
 import 'package:fiber_app/src/state/debug/registry/debug_registry.dart';
+import 'package:fiber_app/src/state/debug/support/visit_element_tree.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
@@ -83,21 +84,22 @@ void debugProviderConsumerDispose(State state) {
 @internal
 void debugAdoptMountedConsumers() {
   if (!kDebugMode || !debugRegistry.isEnabled) return;
-  void visit(Element element) {
-    if (element is StatefulElement) {
-      final state = element.state;
+  visitElementTree((element) {
+    if (element case StatefulElement(:final state)) {
       if (state case final DebugTrackedState tracked) {
-        switch (tracked.debugOverlayKind) {
-          case RebuildOverlayKind.builder:
-            debugRegistry.adoptConsumer(state: state, debugLabel: tracked.debugLabel, child: tracked.debugChild);
-          case RebuildOverlayKind.opacity || RebuildOverlayKind.paint:
-            debugRegistry.renderRecord(state: state, kind: tracked.debugOverlayKind);
-        }
+        _adopt(state: state, tracked: tracked);
       }
     }
-    element.visitChildren(visit);
-  }
-
-  WidgetsBinding.instance.rootElement?.visitChildren(visit);
+  });
   debugOverlayChanges.changed();
+}
+
+/// Tracks [state], a consumer built before the tracking was enabled.
+void _adopt({required State state, required DebugTrackedState tracked}) {
+  switch (tracked.debugOverlayKind) {
+    case RebuildOverlayKind.builder:
+      debugRegistry.adoptConsumer(state: state, debugLabel: tracked.debugLabel, child: tracked.debugChild);
+    case RebuildOverlayKind.opacity || RebuildOverlayKind.paint:
+      debugRegistry.renderRecord(state: state, kind: tracked.debugOverlayKind);
+  }
 }

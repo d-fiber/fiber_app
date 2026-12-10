@@ -115,14 +115,14 @@ final class NotifierHooks with WidgetsBindingObserver {
 
   void _firstFrameDone(Duration _) {
     if (_isActive) {
-      runNotifierHook(notifier: _notifier, context: _context, hook: const ReadyHook());
+      _run(const ReadyHook());
     }
   }
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (_isActive) {
-      runNotifierHook(notifier: _notifier, context: _context, hook: LifeCycleHook(state));
+      _run(LifeCycleHook(state));
     }
   }
 
@@ -136,10 +136,8 @@ final class NotifierHooks with WidgetsBindingObserver {
     final isVisible = route.isCurrent;
     if (isVisible == _isVisible || isVisible == isHidingPass) return;
     _isVisible = isVisible;
-    if (isVisible) {
-      runNotifierHook(notifier: _notifier, context: _context, hook: const VisibleHook());
-    } else {
-      runNotifierHook(notifier: _notifier, context: _context, hook: const HiddenHook());
-    }
+    _run(isVisible ? const VisibleHook() : const HiddenHook());
   }
+
+  void _run(NotifierHook hook) => runNotifierHook(notifier: _notifier, context: _context, hook: hook);
 }

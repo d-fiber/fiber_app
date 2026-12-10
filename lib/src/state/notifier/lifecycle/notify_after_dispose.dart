@@ -27,6 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'package:fiber_app/src/state/debug/support/debug_listeners.dart';
 import 'package:fiber_app/src/state/notifier/provider_notifier.dart';
 import 'package:flutter/foundation.dart';
 
@@ -42,9 +43,8 @@ typedef DebugNotifyAfterDisposeListener = void Function(ProviderNotifier<Object?
 /// function that removes it. Does nothing outside debug mode. Used by
 /// `package:fiber_app/testing.dart`.
 VoidCallback debugAddNotifyAfterDisposeListener(DebugNotifyAfterDisposeListener listener) {
-  if (!kDebugMode) return _doNothing;
-  debugNotifyAfterDisposeListeners.add(listener);
-  return () => debugRemoveNotifyAfterDisposeListener(listener);
+  if (!kDebugMode) return DebugListeners.doNothing;
+  return debugNotifyAfterDisposeListeners.add(listener);
 }
 
 /// Removes a listener added by [debugAddNotifyAfterDisposeListener].
@@ -52,5 +52,3 @@ void debugRemoveNotifyAfterDisposeListener(DebugNotifyAfterDisposeListener liste
   if (!kDebugMode) return;
   debugNotifyAfterDisposeListeners.remove(listener);
 }
-
-void _doNothing() {}

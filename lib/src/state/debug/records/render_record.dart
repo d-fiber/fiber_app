@@ -28,50 +28,32 @@
 // in legal action.
 
 import 'package:fiber_app/src/state/debug/explain/rebuild_explanation.dart';
-import 'package:fiber_app/src/state/debug/overlay/debug_overlay_target.dart';
-import 'package:fiber_app/src/state/debug/overlay/overlay_events.dart';
 import 'package:fiber_app/src/state/debug/overlay/rebuild_overlay_kind.dart';
 import 'package:fiber_app/src/state/debug/overlay/render_update_color.dart';
-import 'package:fiber_app/src/state/debug/trace/creation_location.dart';
+import 'package:fiber_app/src/state/debug/records/tracked_widget_record.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
 /// What the tracking knows of a `ProviderOpacity` or a `ProviderPaint`, for
 /// the rebuild overlay.
 @internal
-final class RenderRecord with OverlayEvents implements DebugOverlayTarget {
+final class RenderRecord extends TrackedWidgetRecord {
   @override
   final int id;
   @override
   final RebuildOverlayKind kind;
 
-  /// The runtime type of the widget.
-  final String widgetType;
-
-  /// Where the widget was created, see [debugCreationLocation].
-  final String? location;
-  @override
-  State? state;
-
   /// The render object updates since the tracking was enabled or reset.
   int updates = 0;
 
   /// The record number [id] of [state], whose widget is of [kind].
-  RenderRecord({required this.id, required State this.state, required this.kind})
-    : widgetType = state.widget.runtimeType.toString(),
-      location = debugCreationLocation(state.widget);
+  RenderRecord({required this.id, required State state, required this.kind}) : super(state);
 
   @override
   int get count => updates;
 
   @override
-  String get label => location == null ? widgetType : '$widgetType @ $location';
-
-  @override
-  String get badgeText => switch (kind) {
-    RebuildOverlayKind.opacity => 'o$count',
-    RebuildOverlayKind.builder || RebuildOverlayKind.paint => 'p$count',
-  };
+  String get label => creationLabel;
 
   @override
   Color get color => providerRenderUpdateColor;

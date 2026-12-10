@@ -27,27 +27,24 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'package:fiber_app/src/state/debug/support/debug_print_once.dart';
 import 'package:flutter/foundation.dart';
-
-/// The notifier types and calling lines already warned about.
-final Set<String> _warnedSites = {};
 
 /// Warns, once per notifier type and calling [site], that a notifier of
 /// type [notifierType] received a `notifyListeners()` after it was
 /// disposed.
 @internal
-void debugWarnNotifyAfterDisposeOnce({required Type notifierType, required String site}) {
-  if (!_warnedSites.add('$notifierType $site')) return;
-  debugPrint(
-    'provider: $notifierType.notifyListeners() was called '
-    'after dispose (ignored), from:\n'
-    '    $site\n'
-    'Something kept running after the page was closed. Either:\n'
-    '  - an async method completed after dispose (e.g. '
-    '`await fetch(); notifyListeners();`): check `if (disposed) return;` '
-    'after each await;\n'
-    '  - or a stream subscription, Timer or listener was not cancelled: '
-    'add .store(this) to the subscription, or cancel it in dispose() '
-    '(a subscription keeps this notifier in memory).',
-  );
-}
+void debugWarnNotifyAfterDisposeOnce({required Type notifierType, required String site}) => debugPrintOnce(
+  key: 'notify after dispose: $notifierType $site',
+  message: () =>
+      'provider: $notifierType.notifyListeners() was called '
+      'after dispose (ignored), from:\n'
+      '    $site\n'
+      'Something kept running after the page was closed. Either:\n'
+      '  - an async method completed after dispose (e.g. '
+      '`await fetch(); notifyListeners();`): check `if (disposed) return;` '
+      'after each await;\n'
+      '  - or a stream subscription, Timer or listener was not cancelled: '
+      'add .store(this) to the subscription, or cancel it in dispose() '
+      '(a subscription keeps this notifier in memory).',
+);

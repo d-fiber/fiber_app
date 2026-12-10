@@ -28,6 +28,7 @@
 // in legal action.
 
 import 'package:fiber_app/src/state/notifier/hooks/notifier_hooks.dart';
+import 'package:fiber_app/src/state/notifier/lifecycle/report_lifecycle_error.dart';
 import 'package:fiber_app/src/state/propagation/scope/notifier_source.dart';
 import 'package:fiber_app/src/state/propagation/scope/notifier_source_holder.dart';
 import 'package:fiber_app/src/state/scope/create.dart';
@@ -179,13 +180,10 @@ void _disposeReportingErrors(ChangeNotifier? notifier) {
   try {
     notifier.dispose();
   } on Object catch (error, stack) {
-    FlutterError.reportError(
-      FlutterErrorDetails(
-        exception: error,
-        stack: stack,
-        library: 'provider',
-        context: ErrorDescription('while disposing ${objectRuntimeType(notifier, 'ChangeNotifier')}'),
-      ),
+    reportLifecycleError(
+      exception: error,
+      stack: stack,
+      context: 'while disposing ${objectRuntimeType(notifier, 'ChangeNotifier')}',
     );
   }
 }

@@ -27,6 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'package:fiber_app/src/state/debug/support/visit_element_tree.dart';
 import 'package:fiber_app/src/state/propagation/scope/notifier_scope.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
@@ -65,55 +66,11 @@ List<DiagnosticsNode> _debugCauses<T extends ChangeNotifier>(BuildContext contex
       ),
     ];
   }
-  final ancestors = <Element>{};
-  context.visitAncestorElements((element) {
-    ancestors.add(element);
-    return true;
-  });
-  final causes = <DiagnosticsNode>[];
-  for (final scope in _scopesInTree()) {
-    final widget = scope.widget as NotifierScope<ChangeNotifier>;
-    final exposed = widget.debugNotifierType;
-    if (exposed == T) {
-      causes.add(
-        _isBelow(element: scope, context: context)
-            ? ErrorHint(
-                'A Provider<$T> is below this context: the BuildContext '
-                'used is the one of the widget that creates the Provider, '
-                'which is above it. Use the context given to the builder of '
-                'the Provider (builder: (context, provider, child) => ...), '
-                'or move the code into a widget below it.',
-              )
-            : ErrorHint(
-                'A Provider<$T> exists elsewhere in the tree, but not above '
-                'this context, most likely in another route: a Provider is '
-                'only visible to its subtree, and a pushed route is not '
-                'below the screen that pushed it. Move the Provider<$T> '
-                'above the Navigator (above MaterialApp), or give the '
-                'existing notifier to the new route with '
-                'Provider<$T>.value(value: ...).',
-              ),
-      );
-    } else if (ancestors.contains(scope)) {
-      if (widget.debugExposesSubtypeOf<T>()) {
-        causes.add(
-          ErrorHint(
-            'A Provider<$exposed> is above, and $exposed is a $T, but the '
-            'lookup is by exact type: ask for $exposed '
-            '(ProviderBuilder<$exposed>, context.read<$exposed>()).',
-          ),
-        );
-      } else if (widget.debugExposesSupertypeOf<T>()) {
-        causes.add(
-          ErrorHint(
-            'A Provider<$exposed> is above: its type argument is $exposed, '
-            'not $T, even if it creates a $T. Declare it as Provider<$T>, '
-            'or ask for $exposed.',
-          ),
-        );
-      }
-    }
-  }
+  final ancestors = _ancestorsOf(context);
+  final causes = [
+    for (final scope in _scopesInTree())
+      if (_hintFor<T>(scope: scope, context: context, ancestors: ancestors) case final hint?) hint,
+  ];
   if (causes.isNotEmpty) return causes;
   return [
     ErrorHint(
@@ -125,18 +82,77 @@ List<DiagnosticsNode> _debugCauses<T extends ChangeNotifier>(BuildContext contex
   ];
 }
 
+/// Why [scope] did not answer the lookup of `T` from [context], or `null`
+/// when it has nothing to do with it.
+///
+/// [ancestors] are the elements above [context].
+DiagnosticsNode? _hintFor<T extends ChangeNotifier>({
+  required Element scope,
+  required BuildContext context,
+  required List<Element> ancestors,
+}) {
+  final widget = scope.widget as NotifierScope<ChangeNotifier>;
+  final exposed = widget.debugNotifierType;
+  if (exposed == T) {
+    return _isBelow(element: scope, context: context) ? _belowHint<T>() : _elsewhereHint<T>();
+  }
+  if (!ancestors.contains(scope)) return null;
+  if (widget.debugExposesSubtypeOf<T>()) {
+    return ErrorHint(
+      'A Provider<$exposed> is above, and $exposed is a $T, but the '
+      'lookup is by exact type: ask for $exposed '
+      '(ProviderBuilder<$exposed>, context.read<$exposed>()).',
+    );
+  }
+  if (widget.debugExposesSupertypeOf<T>()) {
+    return ErrorHint(
+      'A Provider<$exposed> is above: its type argument is $exposed, '
+      'not $T, even if it creates a $T. Declare it as Provider<$T>, '
+      'or ask for $exposed.',
+    );
+  }
+  return null;
+}
+
+/// The hint of a `Provider<T>` created by the widget of the context used.
+ErrorHint _belowHint<T>() => ErrorHint(
+  'A Provider<$T> is below this context: the BuildContext '
+  'used is the one of the widget that creates the Provider, '
+  'which is above it. Use the context given to the builder of '
+  'the Provider (builder: (context, provider, child) => ...), '
+  'or move the code into a widget below it.',
+);
+
+/// The hint of a `Provider<T>` mounted out of the ancestors of the context
+/// used, most likely in another route.
+ErrorHint _elsewhereHint<T>() => ErrorHint(
+  'A Provider<$T> exists elsewhere in the tree, but not above '
+  'this context, most likely in another route: a Provider is '
+  'only visible to its subtree, and a pushed route is not '
+  'below the screen that pushed it. Move the Provider<$T> '
+  'above the Navigator (above MaterialApp), or give the '
+  'existing notifier to the new route with '
+  'Provider<$T>.value(value: ...).',
+);
+
+/// The elements above [context], nearest first.
+List<Element> _ancestorsOf(BuildContext context) {
+  final ancestors = <Element>[];
+  context.visitAncestorElements((element) {
+    ancestors.add(element);
+    return true;
+  });
+  return ancestors;
+}
+
 /// The mounted scopes of the whole tree.
 List<Element> _scopesInTree() {
   final scopes = <Element>[];
-  void visit(Element element) {
+  visitElementTree((element) {
     if (element.widget is NotifierScope) {
       scopes.add(element);
     }
-    // Not visitChildElements, which asserts during a build.
-    element.visitChildren(visit);
-  }
-
-  WidgetsBinding.instance.rootElement?.visitChildren(visit);
+  });
   return scopes;
 }
 

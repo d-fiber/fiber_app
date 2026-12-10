@@ -118,9 +118,7 @@ final class RenderRebuildOverlay extends RenderProxyBox {
     hosts.remove(this);
     debugOverlayChanges.removeListener(_onChanged);
     debugShowRebuildOverlay.removeListener(_onToggled);
-    _badges = const [];
-    _painted = const [];
-    _legend = null;
+    _forgetPaint();
     super.detach();
   }
 
@@ -169,9 +167,7 @@ final class RenderRebuildOverlay extends RenderProxyBox {
   void paint(PaintingContext context, Offset offset) {
     super.paint(context, offset);
     if (!isActive) {
-      _badges = const [];
-      _painted = const [];
-      _legend = null;
+      _forgetPaint();
       return;
     }
     final canvas = context.canvas;
@@ -199,6 +195,13 @@ final class RenderRebuildOverlay extends RenderProxyBox {
     if (isAnimating || !listEquals(_signature(targets), _painted)) {
       markNeedsPaint();
     }
+  }
+
+  /// Forgets what the last paint showed: nothing is painted any more.
+  void _forgetPaint() {
+    _badges = const [];
+    _painted = const [];
+    _legend = null;
   }
 
   /// Repaints after a tracked build or update.

@@ -27,14 +27,12 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'package:fiber_app/src/state/consumer/build_context_dirty.dart';
+import 'package:fiber_app/src/state/consumer/consumer_state.dart';
 import 'package:fiber_app/src/state/debug/hooks/consumer_debug_hooks.dart';
 import 'package:fiber_app/src/state/debug/hooks/debug_build.dart';
-import 'package:fiber_app/src/state/debug/hooks/debug_tracked_state.dart';
 import 'package:fiber_app/src/state/debug/overlay/rebuild_overlay_kind.dart';
 import 'package:fiber_app/src/state/debug/service/service_extensions.dart';
-import 'package:fiber_app/src/state/propagation/dispatch/dispatcher.dart';
-import 'package:fiber_app/src/state/propagation/dispatch/dispatcher_member.dart';
-import 'package:fiber_app/src/state/propagation/lookup/notifier_lookup.dart';
 import 'package:fiber_app/src/state/select/provider_selector.dart';
 import 'package:fiber_app/src/state/select/snapshot/snapshot.dart';
 import 'package:flutter/foundation.dart';
@@ -163,15 +161,7 @@ final class ProviderBuilder<T extends ChangeNotifier> extends StatefulWidget {
   State<ProviderBuilder<T>> createState() => _ProviderBuilderState<T>();
 }
 
-final class _ProviderBuilderState<T extends ChangeNotifier> extends State<ProviderBuilder<T>>
-    implements DispatcherMember, DebugTrackedState {
-  /// The notifier of the last build.
-  T? _notifier;
-  Dispatcher? _dispatcher;
-
-  /// The notify version the last build or evaluation saw.
-  int _seenVersion = -1;
-
+final class _ProviderBuilderState<T extends ChangeNotifier> extends ConsumerState<T, ProviderBuilder<T>> {
   /// A copy of the value selected by the last successful build.
   Object? _snapshot = changedSnapshot;
 
@@ -184,9 +174,9 @@ final class _ProviderBuilderState<T extends ChangeNotifier> extends State<Provid
 
   /// The nearest `ProviderBuilder` above, whatever its notifier.
   _ProviderBuilderState<ChangeNotifier>? _parentBuilder;
-  ValueListenable<TickerModeData>? _tickerMode;
 
-  bool get _isHidden => !widget.updateWhenHidden && _tickerMode?.value.enabled == false;
+  @override
+  bool get updateWhenHidden => widget.updateWhenHidden;
 
   @override
   RebuildOverlayKind get debugOverlayKind => RebuildOverlayKind.builder;
@@ -224,23 +214,25 @@ final class _ProviderBuilderState<T extends ChangeNotifier> extends State<Provid
   }
 
   @override
-  void activate() {
-    super.activate();
-    // Moved with a GlobalKey: maybe under another TickerMode or builder.
-    _locate();
+  void locate() {
+    super.locate();
+    // Moved with a GlobalKey: maybe under another builder.
+    _parentBuilder = context.findAncestorStateOfType<_ProviderBuilderState<ChangeNotifier>>();
   }
 
   @override
-  bool evaluate(int version) {
-    if (!mounted || _seenVersion == version) return false;
-    if (_isDirty(context)) return false;
-    if (_isHidden) return true;
-    final notifier = _notifier;
+  void didShow({required bool hasMissedNotifies}) {
+    if (kDebugMode && hasMissedNotifies) {
+      debugProviderConsumerShown(this);
+    }
+  }
+
+  @override
+  void evaluateChange({required T notifier, required int version}) {
     final select = widget.select;
-    if (notifier == null) return false;
     if (select == null) {
       setState(() {});
-      return false;
+      return;
     }
     if (_isAncestorDirty()) {
       _shouldCheckOnBuild = true;
@@ -248,42 +240,30 @@ final class _ProviderBuilderState<T extends ChangeNotifier> extends State<Provid
         debugProviderConsumerCheckOnBuild(this);
       }
       setState(() {});
-      return false;
+      return;
     }
     if (_isUnchanged(notifier: notifier, select: select)) {
-      _seenVersion = version;
-      if (kDebugMode) {
-        debugProviderConsumerSkip(this);
-      }
-      return false;
+      _skip(version);
+      return;
     }
     setState(() {});
-    return false;
   }
 
   @override
-  Widget build(BuildContext context) {
-    if (_tickerMode == null) {
-      _locate();
-    }
-    final notifier = lookUpNotifier<T>(context);
-    final version = _attach(notifier).version;
+  Widget buildWith({required T notifier, required int version}) {
     final select = widget.select;
     if (_shouldCheckOnBuild) {
       _shouldCheckOnBuild = false;
       final last = _lastChild;
       if (select != null && last != null && _isUnchanged(notifier: notifier, select: select)) {
-        _seenVersion = version;
-        if (kDebugMode) {
-          debugProviderConsumerSkip(this);
-        }
+        _skip(version);
         return last;
       }
     }
     final debugPreviousSnapshot = _snapshot;
     // If select or builder throws, the next notify rebuilds.
     _snapshot = changedSnapshot;
-    _seenVersion = -1;
+    seenVersion = -1;
     // Captured before select and builder: a notify they make is newer.
     final snapshot = select == null ? changedSnapshot : snapshotOf(select(notifier));
     if (kDebugMode) {
@@ -302,7 +282,7 @@ final class _ProviderBuilderState<T extends ChangeNotifier> extends State<Provid
     }
     final child = _callBuilder(notifier);
     _snapshot = snapshot;
-    _seenVersion = version;
+    seenVersion = version;
     _lastChild = child;
     return child;
   }
@@ -312,39 +292,16 @@ final class _ProviderBuilderState<T extends ChangeNotifier> extends State<Provid
     if (kDebugMode) {
       debugProviderConsumerDispose(this);
     }
-    _dispatcher?.remove(this);
-    _dispatcher = null;
-    _notifier = null;
-    _tickerMode?.removeListener(_onTickerModeChanged);
-    _tickerMode = null;
     super.dispose();
   }
 
-  void _locate() {
-    final tickerMode = TickerMode.getValuesNotifier(context);
-    if (!identical(tickerMode, _tickerMode)) {
-      _tickerMode?.removeListener(_onTickerModeChanged);
-      _tickerMode = tickerMode..addListener(_onTickerModeChanged);
+  /// Records that the notifies up to [version] left the selected value
+  /// unchanged.
+  void _skip(int version) {
+    seenVersion = version;
+    if (kDebugMode) {
+      debugProviderConsumerSkip(this);
     }
-    _parentBuilder = context.findAncestorStateOfType<_ProviderBuilderState<ChangeNotifier>>();
-  }
-
-  // TickerMode notifies while an ancestor builds, so setState is allowed.
-  void _onTickerModeChanged() {
-    final dispatcher = _dispatcher;
-    if (!mounted || _isHidden || dispatcher == null) return;
-    if (kDebugMode && _seenVersion != dispatcher.version) {
-      debugProviderConsumerShown(this);
-    }
-    evaluate(dispatcher.version);
-  }
-
-  Dispatcher _attach(T notifier) {
-    final current = _dispatcher;
-    if (current != null && identical(notifier, _notifier)) return current;
-    current?.remove(this);
-    _notifier = notifier;
-    return _dispatcher = Dispatcher.of(notifier)..add(this);
   }
 
   bool _isUnchanged({required T notifier, required ProviderSelector<T> select}) {
@@ -359,7 +316,7 @@ final class _ProviderBuilderState<T extends ChangeNotifier> extends State<Provid
   /// Whether a `ProviderBuilder` above is going to rebuild.
   bool _isAncestorDirty() {
     for (var ancestor = _parentBuilder; ancestor != null; ancestor = ancestor._parentBuilder) {
-      if (ancestor.mounted && _isDirty(ancestor.context)) return true;
+      if (ancestor.mounted && ancestor.context.isMarkedDirty) return true;
     }
     return false;
   }
@@ -369,9 +326,3 @@ final class _ProviderBuilderState<T extends ChangeNotifier> extends State<Provid
     ProviderBuilder(:final childBuilder!, :final child!) => childBuilder(notifier, child),
   };
 }
-
-/// Whether the element of [context] is marked to rebuild.
-bool _isDirty(BuildContext context) => switch (context) {
-  Element(:final dirty) => dirty,
-  _ => false,
-};

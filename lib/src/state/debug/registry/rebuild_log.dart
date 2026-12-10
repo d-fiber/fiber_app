@@ -31,6 +31,7 @@ import 'package:fiber_app/src/state/debug/control/debug_settings.dart';
 import 'package:fiber_app/src/state/debug/explain/rebuild_explanation.dart';
 import 'package:fiber_app/src/state/debug/explain/rebuild_reason.dart';
 import 'package:fiber_app/src/state/debug/service/debug_protocol.dart';
+import 'package:fiber_app/src/state/debug/support/debug_listeners.dart';
 import 'package:flutter/foundation.dart';
 
 /// The most recent rebuild explanations, and the ones who receive each new
@@ -46,7 +47,7 @@ final class RebuildLog {
 
   /// The functions called with each explanation, see
   /// `debugAddRebuildListener`.
-  final List<void Function(RebuildExplanation explanation)> listeners = [];
+  final DebugListeners<void Function(RebuildExplanation explanation)> listeners = DebugListeners();
 
   /// Keeps [explanation], gives it to the [listeners] and the DevTools
   /// event stream, and prints it when `ProviderDebug.explainRebuilds` asks
@@ -56,9 +57,7 @@ final class RebuildLog {
     if (entries.length > _maxEntries) {
       entries.removeRange(0, entries.length - _maxEntries);
     }
-    for (final listener in List.of(listeners)) {
-      listener(explanation);
-    }
+    listeners.forEach((listener) => listener(explanation));
     postProviderEvent(eventKind: providerRebuildEvent, eventData: explanation.toJson());
     if (debugExplainRebuilds && (explanation.reason != RebuildReason.firstBuild || debugExplainFirstBuilds)) {
       debugPrint('provider: $explanation');

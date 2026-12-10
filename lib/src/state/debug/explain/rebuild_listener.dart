@@ -29,6 +29,7 @@
 
 import 'package:fiber_app/src/state/debug/explain/rebuild_explanation.dart';
 import 'package:fiber_app/src/state/debug/registry/debug_registry.dart';
+import 'package:fiber_app/src/state/debug/support/debug_listeners.dart';
 import 'package:flutter/foundation.dart';
 
 /// Calls [listener] with the explanation of each tracked build, until the
@@ -45,7 +46,6 @@ import 'package:flutter/foundation.dart';
 /// addTearDown(remove);
 /// ```
 VoidCallback debugAddRebuildListener(void Function(RebuildExplanation explanation) listener) {
-  if (!kDebugMode) return () {};
-  debugRegistry.rebuildLog.listeners.add(listener);
-  return () => debugRegistry.rebuildLog.listeners.remove(listener);
+  if (!kDebugMode) return DebugListeners.doNothing;
+  return debugRegistry.rebuildLog.listeners.add(listener);
 }

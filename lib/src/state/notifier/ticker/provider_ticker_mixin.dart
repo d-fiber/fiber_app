@@ -27,6 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'package:fiber_app/src/state/notifier/lifecycle/report_lifecycle_error.dart';
 import 'package:fiber_app/src/state/notifier/provider_notifier.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/scheduler.dart';
@@ -89,15 +90,12 @@ mixin ProviderTickerMixin<T> on ProviderNotifier<T> implements TickerProvider {
     assert(() {
       final running = _tickers.where((ticker) => ticker.isActive);
       if (running.isNotEmpty) {
-        FlutterError.reportError(
-          FlutterErrorDetails(
-            exception: FlutterError(
-              '$runtimeType was disposed with ${running.length} running '
-              'ticker(s).\n'
-              'Dispose of its AnimationController, TabController or other '
-              'controller in dispose(), before super.dispose().',
-            ),
-            library: 'provider',
+        reportLifecycleError(
+          exception: FlutterError(
+            '$runtimeType was disposed with ${running.length} running '
+            'ticker(s).\n'
+            'Dispose of its AnimationController, TabController or other '
+            'controller in dispose(), before super.dispose().',
           ),
         );
       }

@@ -77,20 +77,13 @@ final class Provider<T extends ChangeNotifier> extends StatelessWidget {
   const Provider.value({super.key, required T this.value, required this.builder, this.child}) : create = null;
 
   @override
-  Widget build(BuildContext context) {
-    return switch (this) {
-      Provider<T>(:final value?) => ProviderStateNotifier<T>.value(
-        value: value,
-        builder: (context, child) => _ProviderScreen<T>(builder: builder, child: child),
-        child: child,
-      ),
-      Provider<T>(:final create!) => ProviderStateNotifier<T>(
-        create: create,
-        builder: (context, child) => _ProviderScreen<T>(builder: builder, child: child),
-        child: child,
-      ),
-    };
-  }
+  Widget build(BuildContext context) => switch (this) {
+    Provider<T>(:final value?) => ProviderStateNotifier<T>.value(value: value, builder: _screen, child: child),
+    Provider<T>(:final create!) => ProviderStateNotifier<T>(create: create, builder: _screen, child: child),
+  };
+
+  /// The screen below the scope of the notifier, built once.
+  Widget _screen(BuildContext context, Widget? child) => _ProviderScreen<T>(builder: builder, child: child);
 
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {

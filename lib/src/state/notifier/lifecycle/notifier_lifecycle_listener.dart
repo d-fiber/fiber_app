@@ -27,6 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'package:fiber_app/src/state/debug/support/debug_listeners.dart';
 import 'package:fiber_app/src/state/notifier/provider_notifier.dart';
 import 'package:flutter/foundation.dart';
 
@@ -42,9 +43,8 @@ typedef DebugNotifierLifecycleListener = void Function(ProviderNotifier<Object?>
 /// Returns the function that removes it. Does nothing outside debug mode.
 /// Used by `package:fiber_app/testing.dart`.
 VoidCallback debugAddNotifierLifecycleListener(DebugNotifierLifecycleListener listener) {
-  if (!kDebugMode) return _doNothing;
-  debugNotifierLifecycleListeners.add(listener);
-  return () => debugRemoveNotifierLifecycleListener(listener);
+  if (!kDebugMode) return DebugListeners.doNothing;
+  return debugNotifierLifecycleListeners.add(listener);
 }
 
 /// Removes a listener added by [debugAddNotifierLifecycleListener].
@@ -52,5 +52,3 @@ void debugRemoveNotifierLifecycleListener(DebugNotifierLifecycleListener listene
   if (!kDebugMode) return;
   debugNotifierLifecycleListeners.remove(listener);
 }
-
-void _doNothing() {}

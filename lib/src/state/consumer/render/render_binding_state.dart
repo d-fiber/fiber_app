@@ -27,11 +27,8 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/state/debug/hooks/debug_tracked_state.dart';
+import 'package:fiber_app/src/state/consumer/consumer_state.dart';
 import 'package:fiber_app/src/state/debug/hooks/render_debug_hooks.dart';
-import 'package:fiber_app/src/state/propagation/dispatch/dispatcher.dart';
-import 'package:fiber_app/src/state/propagation/dispatch/dispatcher_member.dart';
-import 'package:fiber_app/src/state/propagation/lookup/notifier_lookup.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
@@ -41,37 +38,10 @@ import 'package:flutter/widgets.dart';
 /// A change updates the render object directly, an opacity or a repaint,
 /// instead of calling `setState`.
 @internal
-abstract base class RenderBindingState<T extends ChangeNotifier, W extends StatefulWidget> extends State<W>
-    implements DispatcherMember, DebugTrackedState {
-  T? _notifier;
-  Dispatcher? _dispatcher;
-  int _seenVersion = -1;
-
+abstract base class RenderBindingState<T extends ChangeNotifier, W extends StatefulWidget> extends ConsumerState<T, W> {
   /// Whether the last build succeeded: an `ErrorWidget` is only replaced by
   /// a rebuild.
   bool _isBuilt = false;
-  ValueListenable<TickerModeData>? _tickerMode;
-
-  @override
-  String? get debugLabel => null;
-
-  @override
-  Widget? get debugChild => null;
-
-  /// The notify version the last build or evaluation read, -1 while a build
-  /// is in progress.
-  int get seenVersion => _seenVersion;
-
-  /// Whether this widget keeps following the notifier while hidden, see
-  /// `ProviderBuilder.updateWhenHidden`.
-  bool get updateWhenHidden;
-
-  bool get _isHidden => !updateWhenHidden && _tickerMode?.value.enabled == false;
-
-  bool get _isDirty => switch (context) {
-    Element(:final dirty) => dirty,
-    _ => false,
-  };
 
   /// Reads the value from [notifier] and, if it changed, updates the render
   /// object.
@@ -82,45 +52,28 @@ abstract base class RenderBindingState<T extends ChangeNotifier, W extends State
   Widget buildRender({required T notifier, required int version});
 
   @override
-  void activate() {
-    super.activate();
-    _locateTickerMode();
-  }
-
-  @override
-  bool evaluate(int version) {
-    if (!mounted || _seenVersion == version) return false;
-    if (_isDirty) return false;
-    if (_isHidden) return true;
-    final notifier = _notifier;
-    if (notifier == null) return false;
+  void evaluateChange({required T notifier, required int version}) {
     if (!_isBuilt) {
       setState(() {});
-      return false;
+      return;
     }
-    _seenVersion = version;
+    seenVersion = version;
     try {
       apply(notifier);
     } on Object {
       // Most likely removed by a rebuilding ancestor in this frame;
       // otherwise build() runs it again and reports the error.
-      _seenVersion = -1;
+      seenVersion = -1;
       setState(() {});
     }
-    return false;
   }
 
   @override
-  Widget build(BuildContext context) {
-    if (_tickerMode == null) {
-      _locateTickerMode();
-    }
-    final notifier = lookUpNotifier<T>(context);
-    final version = _attach(notifier).version;
-    _seenVersion = -1;
+  Widget buildWith({required T notifier, required int version}) {
+    seenVersion = -1;
     _isBuilt = false;
     final result = buildRender(notifier: notifier, version: version);
-    _seenVersion = version;
+    seenVersion = version;
     _isBuilt = true;
     return result;
   }
@@ -130,33 +83,6 @@ abstract base class RenderBindingState<T extends ChangeNotifier, W extends State
     if (kDebugMode) {
       debugProviderRenderDispose(this);
     }
-    _dispatcher?.remove(this);
-    _dispatcher = null;
-    _notifier = null;
-    _tickerMode?.removeListener(_onTickerModeChanged);
-    _tickerMode = null;
     super.dispose();
-  }
-
-  void _locateTickerMode() {
-    final tickerMode = TickerMode.getValuesNotifier(context);
-    if (!identical(tickerMode, _tickerMode)) {
-      _tickerMode?.removeListener(_onTickerModeChanged);
-      _tickerMode = tickerMode..addListener(_onTickerModeChanged);
-    }
-  }
-
-  void _onTickerModeChanged() {
-    final dispatcher = _dispatcher;
-    if (!mounted || _isHidden || dispatcher == null) return;
-    evaluate(dispatcher.version);
-  }
-
-  Dispatcher _attach(T notifier) {
-    final current = _dispatcher;
-    if (current != null && identical(notifier, _notifier)) return current;
-    current?.remove(this);
-    _notifier = notifier;
-    return _dispatcher = Dispatcher.of(notifier)..add(this);
   }
 }

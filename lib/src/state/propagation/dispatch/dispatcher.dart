@@ -30,6 +30,7 @@
 import 'dart:collection';
 
 import 'package:fiber_app/src/state/debug/hooks/dispatcher_debug_hooks.dart';
+import 'package:fiber_app/src/state/debug/support/debug_print_once.dart';
 import 'package:fiber_app/src/state/propagation/dispatch/dispatcher_member.dart';
 import 'package:fiber_app/src/state/propagation/flush/flush_scheduler.dart';
 import 'package:fiber_app/src/state/propagation/flush/flush_trigger.dart';
@@ -174,19 +175,18 @@ final class Dispatcher implements Flushable {
   }
 }
 
-final Set<String> _debugReentrantWarned = {};
-
 /// Warns once per notifier type that it notified while its selects were
 /// being evaluated.
 void _debugWarnReentrantNotify(ChangeNotifier notifier) {
   final type = objectRuntimeType(notifier, 'ChangeNotifier');
-  if (!_debugReentrantWarned.add(type)) return;
-  debugPrint(
-    'provider: $type.notifyListeners() was called while its '
-    'ProviderBuilder selects (or ProviderOpacity / ProviderPaint values) were '
-    'being evaluated, most likely from a select or a getter it calls. It is '
-    'evaluated again at the next frame; a select that notifies on every call '
-    'makes the app produce a frame forever. Keep select free of side '
-    'effects.',
+  debugPrintOnce(
+    key: 'reentrant notify: $type',
+    message: () =>
+        'provider: $type.notifyListeners() was called while its '
+        'ProviderBuilder selects (or ProviderOpacity / ProviderPaint values) were '
+        'being evaluated, most likely from a select or a getter it calls. It is '
+        'evaluated again at the next frame; a select that notifies on every call '
+        'makes the app produce a frame forever. Keep select free of side '
+        'effects.',
   );
 }
