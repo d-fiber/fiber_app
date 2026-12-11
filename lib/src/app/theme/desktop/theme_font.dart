@@ -45,12 +45,13 @@ import 'package:flutter/painting.dart';
 ///
 /// ```dart
 /// TextStyle get body1 => const ThemeFont(
-///   macos: Font(size: 13, height: 16 / 13),
-///   windows: Font(size: 14, height: 20 / 14),
-///   linux: Font(size: 14, height: 20 / 14),
+///   macos: Font(size: 13, weight: FontWeight.w400, height: 16 / 13, letterSpacing: 0),
+///   windows: Font(size: 14, weight: FontWeight.w400, height: 20 / 14, letterSpacing: 0),
+///   linux: Font(size: 14, weight: FontWeight.w400, height: 20 / 14, letterSpacing: 0),
 /// ).style;
 ///
-/// TextStyle get title1 => const ThemeFont.all(Font(size: 22, height: 26 / 22)).style;
+/// TextStyle get title1 =>
+///     const ThemeFont.all(Font(size: 22, weight: FontWeight.w400, height: 26 / 22, letterSpacing: 0)).style;
 /// ```
 final class ThemeFont with Parity {
   /// The style on Macs.

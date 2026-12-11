@@ -59,12 +59,12 @@ import 'package:flutter/painting.dart';
 /// ```
 @internal
 final class DefaultFont {
-  static const Font _ios = Font(size: 17, height: 22 / 17, letterSpacing: -0.43);
-  static const Font _android = Font(size: 14, height: 20 / 14, letterSpacing: 0.25);
-  static const Font _macos = Font(size: 13, height: 16 / 13);
-  static const Font _windows = Font(size: 14, height: 20 / 14);
-  static const Font _linux = Font(size: 44 / 3);
-  static const Font _web = Font(size: 16, height: 24 / 16);
+  static const Font _ios = Font(size: 17, weight: FontWeight.w400, height: 22 / 17, letterSpacing: -0.43);
+  static const Font _android = Font(size: 14, weight: FontWeight.w400, height: 20 / 14, letterSpacing: 0.25);
+  static const Font _macos = Font(size: 13, weight: FontWeight.w400, height: 16 / 13, letterSpacing: 0);
+  static const Font _windows = Font(size: 14, weight: FontWeight.w400, height: 20 / 14, letterSpacing: 0);
+  static const Font _linux = Font(size: 44 / 3, weight: FontWeight.w400, height: null, letterSpacing: 0);
+  static const Font _web = Font(size: 16, weight: FontWeight.w400, height: 24 / 16, letterSpacing: 0);
 
   const DefaultFont._();
 

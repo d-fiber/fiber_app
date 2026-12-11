@@ -51,7 +51,8 @@
 ///   @override
 ///   ThemeFontFamily get family => FontFamily.inter;
 ///
-///   TextStyle get body1 => const ThemeFont.all(Font(size: 13, height: 16 / 13)).style;
+///   TextStyle get body1 =>
+///       const ThemeFont.all(Font(size: 13, weight: FontWeight.w400, height: 16 / 13, letterSpacing: 0)).style;
 ///
 ///   // Every other style of the scale.
 /// }

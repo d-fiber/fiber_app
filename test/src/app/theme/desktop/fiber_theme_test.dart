@@ -62,9 +62,14 @@ final class _Fonts extends StandardFonts {
   @override
   ThemeFontFamily get family => FontFamily.system;
 
-  TextStyle get title1Strong => const ThemeFont.all(Font(size: 22, weight: FontWeight.w700)).style;
+  TextStyle get title1Strong =>
+      const ThemeFont.all(Font(size: 22, weight: FontWeight.w700, height: null, letterSpacing: 0)).style;
 
-  TextStyle get body2 => const ThemeFont(macos: Font(size: 13), windows: Font(size: 14), linux: Font(size: 15)).style;
+  TextStyle get body2 => const ThemeFont(
+    macos: Font(size: 13, weight: FontWeight.w400, height: null, letterSpacing: 0),
+    windows: Font(size: 14, weight: FontWeight.w400, height: null, letterSpacing: 0),
+    linux: Font(size: 15, weight: FontWeight.w400, height: null, letterSpacing: 0),
+  ).style;
 }
 
 base class _StandardInteraction extends FiberInteraction {

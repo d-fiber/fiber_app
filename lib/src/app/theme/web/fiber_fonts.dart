@@ -52,9 +52,11 @@ import 'package:fiber_app/src/app/theme/web/theme_font.dart';
 ///   @override
 ///   ThemeFontFamily get family => FontFamily.inter;
 ///
-///   TextStyle get body1 => const ThemeFont.all(Font(size: 16, height: 24 / 16)).style;
+///   TextStyle get body1 =>
+///       const ThemeFont.all(Font(size: 16, weight: FontWeight.w400, height: 24 / 16, letterSpacing: 0)).style;
 ///
-///   TextStyle get subtitle1 => const ThemeFont.all(Font(size: 20, weight: FontWeight.w600)).style;
+///   TextStyle get subtitle1 =>
+///       const ThemeFont.all(Font(size: 20, weight: FontWeight.w600, height: 26 / 20, letterSpacing: 0)).style;
 /// }
 ///
 /// Text.subtitle1(S.home.title);

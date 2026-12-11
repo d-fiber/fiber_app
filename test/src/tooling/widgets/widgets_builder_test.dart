@@ -37,10 +37,10 @@ import 'support/widgets_fixture.dart';
 
 const String _fonts = '''
   @override
-  TextStyle get body1 => const ThemeFont.all(Font(size: 18)).style;
+  TextStyle get body1 => const ThemeFont.all(Font(size: 18, weight: FontWeight.w400, height: null, letterSpacing: 0)).style;
 
   /// The title of a part of a screen.
-  TextStyle get title1 => const ThemeFont.all(Font(size: 28, weight: FontWeight.w700)).style;
+  TextStyle get title1 => const ThemeFont.all(Font(size: 28, weight: FontWeight.w700, height: null, letterSpacing: 0)).style;
 ''';
 
 const String _spacing = '''
@@ -202,7 +202,7 @@ LinkText.title1('Help', onTap: () {}, isEnabled: false, color: Color(0xFF000000)
     final outcome = await fixture.build(
       scenario: 'removed_font',
       theme: mobileTheme(
-        fonts: '  @override\n  TextStyle get body1 => const ThemeFont.all(Font(size: 18)).style;',
+        fonts: '  @override\n  TextStyle get body1 => const ThemeFont.all(Font(size: 18, weight: FontWeight.w400, height: null, letterSpacing: 0)).style;',
         spacing: _spacing,
       ),
       usage: "const Text.title1('Tasks'),",

@@ -40,7 +40,8 @@ import 'package:flutter/painting.dart';
 /// constructor of the `Text` of the app, `Text.title1`, at the next build:
 ///
 /// ```dart
-/// TextStyle get price => const ThemeFont.all(Font(size: 20, weight: FontWeight.w700)).style;
+/// TextStyle get price =>
+///     const ThemeFont.all(Font(size: 20, weight: FontWeight.w700, height: 24 / 20, letterSpacing: 0)).style;
 /// ```
 ///
 /// A text that names no style, such as a `Text` with no style or the text

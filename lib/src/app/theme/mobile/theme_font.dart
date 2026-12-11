@@ -43,11 +43,12 @@ import 'package:flutter/painting.dart';
 ///
 /// ```dart
 /// TextStyle get title1 => const ThemeFont(
-///   android: Font(size: 28, weight: FontWeight.w700, height: 33 / 28),
+///   android: Font(size: 28, weight: FontWeight.w700, height: 33 / 28, letterSpacing: 0),
 ///   ios: Font(size: 28, weight: FontWeight.w700, height: 34 / 28, letterSpacing: 0.36),
 /// ).style;
 ///
-/// TextStyle get body1 => const ThemeFont.all(Font(size: 17, height: 22 / 17)).style;
+/// TextStyle get body1 =>
+///     const ThemeFont.all(Font(size: 17, weight: FontWeight.w400, height: 22 / 17, letterSpacing: 0)).style;
 /// ```
 final class ThemeFont with Parity {
   /// The style on Android phones and tablets.

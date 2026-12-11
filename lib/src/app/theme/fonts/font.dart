@@ -38,34 +38,42 @@ import 'package:flutter/painting.dart';
 /// space between its letters.
 ///
 /// A `Font` only describes letters: the `ThemeFont` of the theme library
-/// of the app says on which system each `Font` shows. Only [size] is
-/// required. The family is the one of the theme unless [family] is given,
-/// for a title in another font for instance.
+/// of the app says on which system each `Font` shows. Every value is
+/// written, the regular weight and a letter spacing of 0 included, so a
+/// style reads whole where it is declared and its change shows in the
+/// diff; a [height] of `null` keeps the line height of the font. The family
+/// is the one of the theme unless [family] is given, for a title in another
+/// font for instance.
 ///
 /// ```dart
-/// const Font(size: 28, weight: FontWeight.w700, height: 34 / 28);
-/// const Font(size: 17, height: 22 / 17, family: FontFamily.lora);
+/// const Font(size: 28, weight: FontWeight.w700, height: 34 / 28, letterSpacing: 0);
+/// const Font(size: 17, weight: FontWeight.w400, height: 22 / 17, letterSpacing: 0, family: FontFamily.lora);
 /// ```
 final class Font with Parity {
   /// The size of the letters, in logical pixels.
   final double size;
 
-  /// The weight of the letters, regular unless given.
+  /// The weight of the letters, such as `FontWeight.w400` for regular.
   final FontWeight weight;
 
   /// The height of a line, as a multiple of [size], or the one of the font
   /// when null.
   final double? height;
 
-  /// The space added between two letters, in logical pixels, none unless
-  /// given.
+  /// The space added between two letters, in logical pixels, 0 for none.
   final double letterSpacing;
 
   /// The family of this style, or the one of the theme when null.
   final ThemeFontFamily? family;
 
-  /// A style of text of [size] pixels.
-  const Font({required this.size, this.weight = FontWeight.w400, this.height, this.letterSpacing = 0, this.family});
+  /// A style of text of [size] pixels, with all of its values.
+  const Font({
+    required this.size,
+    required this.weight,
+    required this.height,
+    required this.letterSpacing,
+    this.family,
+  });
 
   /// This style, two weights heavier: regular becomes semi-bold, medium
   /// becomes bold.

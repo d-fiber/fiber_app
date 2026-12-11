@@ -54,14 +54,16 @@ import 'package:fiber_app/src/app/theme/mobile/theme_font.dart';
 ///   @override
 ///   ThemeFontFamily get family => FontFamily.inter;
 ///
-///   TextStyle get body1 => const ThemeFont.all(Font(size: 17, height: 22 / 17)).style;
+///   TextStyle get body1 =>
+///       const ThemeFont.all(Font(size: 17, weight: FontWeight.w400, height: 22 / 17, letterSpacing: 0)).style;
 ///
 ///   TextStyle get title1 => const ThemeFont(
-///     android: Font(size: 28, weight: FontWeight.w700, height: 33 / 28),
+///     android: Font(size: 28, weight: FontWeight.w700, height: 33 / 28, letterSpacing: 0),
 ///     ios: Font(size: 28, weight: FontWeight.w700, height: 34 / 28, letterSpacing: 0.36),
 ///   ).style;
 ///
-///   TextStyle get price => const ThemeFont.all(Font(size: 20, weight: FontWeight.w700)).style;
+///   TextStyle get price =>
+///       const ThemeFont.all(Font(size: 20, weight: FontWeight.w700, height: 24 / 20, letterSpacing: 0)).style;
 /// }
 ///
 /// Text.title1(S.home.title);

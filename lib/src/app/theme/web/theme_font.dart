@@ -40,7 +40,8 @@ import 'package:flutter/painting.dart';
 /// same in every browser, so a style holds one [Font]:
 ///
 /// ```dart
-/// TextStyle get body1 => const ThemeFont.all(Font(size: 16, height: 24 / 16)).style;
+/// TextStyle get body1 =>
+///     const ThemeFont.all(Font(size: 16, weight: FontWeight.w400, height: 24 / 16, letterSpacing: 0)).style;
 /// ```
 final class ThemeFont with Parity {
   /// The style in every browser.

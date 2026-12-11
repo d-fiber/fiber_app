@@ -60,7 +60,8 @@ final class _Fonts extends StandardFonts {
   @override
   ThemeFontFamily get family => const GenAssetFont('Inter');
 
-  TextStyle get lead => const ThemeFont.all(Font(size: 18)).style;
+  TextStyle get lead =>
+      const ThemeFont.all(Font(size: 18, weight: FontWeight.w400, height: null, letterSpacing: 0)).style;
 }
 
 final class _Spacing extends TestSpacing {
@@ -170,8 +171,10 @@ void main() {
       _show(isDark: false, platform: FiberPlatform.windows);
 
       // Act
-      final body = const ThemeFont.all(Font(size: 14)).style;
-      final title = const ThemeFont.all(Font(size: 32, family: GenAssetFont('Lora'))).style;
+      final body = const ThemeFont.all(Font(size: 14, weight: FontWeight.w400, height: null, letterSpacing: 0)).style;
+      final title = const ThemeFont.all(
+        Font(size: 32, weight: FontWeight.w400, height: null, letterSpacing: 0, family: GenAssetFont('Lora')),
+      ).style;
 
       // Assert
       expect(body.fontFamily, 'Inter');
@@ -181,7 +184,7 @@ void main() {
 
     test('writes a style in the font of the system outside a FiberApp', () {
       // Act
-      final body = const ThemeFont.all(Font(size: 14)).style;
+      final body = const ThemeFont.all(Font(size: 14, weight: FontWeight.w400, height: null, letterSpacing: 0)).style;
 
       // Assert
       expect(body.fontFamily, isNull);
@@ -189,7 +192,7 @@ void main() {
 
     test('a strong font stops at the heaviest weight', () {
       // Arrange
-      const font = Font(size: 12, weight: FontWeight.w800);
+      const font = Font(size: 12, weight: FontWeight.w800, height: null, letterSpacing: 0);
 
       // Act
       final strong = font.strong;
