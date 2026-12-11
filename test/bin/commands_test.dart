@@ -142,6 +142,8 @@ void main() {
     'strings': [],
     'strings_unused': ['--unknown'],
     'strings_clean': ['--unknown'],
+    'code_unused': ['--dry-run'],
+    'code_clean': ['--fail'],
   };
   for (final MapEntry(key: script, value: arguments) in wrongCommandLines.entries) {
     test('a wrong command line of $script names fiber_app:$script', () async {

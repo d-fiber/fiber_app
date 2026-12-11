@@ -83,6 +83,8 @@ executables:
   strings_common: strings_common
   theme_unused: theme_unused
   theme_clean: theme_clean
+  code_unused: code_unused
+  code_clean: code_clean
   build: build
   fix: fix
   watch: watch
