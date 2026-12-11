@@ -170,14 +170,18 @@ final class WidgetsFixture {
 }
 
 /// A theme library of the mobile family: its [colors] (the families of
-/// `Colors`), its [fonts], its [spacing], its [borders] and its [sizes]
-/// (the getters of `Fonts`, `Spacing`, `Borders` and `Sizes`).
+/// `Colors`), its [fonts], its [spacing], its [borders], its [sizes], its
+/// [opacities], its [durations] and its [easings] (the getters of `Fonts`,
+/// `Spacing`, `Borders`, `Sizes`, `Opacities`, `Durations` and `Easings`).
 String mobileTheme({
   required String fonts,
   required String spacing,
   String colors = defaultColors,
   String borders = defaultBorders,
   String sizes = defaultSizes,
+  String opacities = '',
+  String durations = '',
+  String easings = '',
 }) =>
     '''
 import 'package:fiber_app/fiber_app.dart';
@@ -298,6 +302,8 @@ final class Shadows extends FiberShadows {
 
 final class Opacities extends FiberOpacities {
   const Opacities();
+
+  $opacities
 }
 
 final class Sizes extends FiberSizes {
@@ -314,10 +320,14 @@ final class IconSizes extends FiberIconSizes {
 
 final class Durations extends FiberDurations {
   const Durations();
+
+  $durations
 }
 
 final class Easings extends FiberEasings {
   const Easings();
+
+  $easings
 }
 
 final class Layout extends FiberLayout {
@@ -340,6 +350,21 @@ final class Transitions extends FiberTransitions {
 /// [family], such as `desktop`.
 String familyTheme({required String family, required String fonts, required String spacing}) =>
     mobileTheme(fonts: fonts, spacing: spacing).replaceFirst('theme/mobile.dart', 'theme/$family.dart');
+
+/// [theme], a theme library of [mobileTheme], with no static field for
+/// its interaction: `Theme` gives `FiberTheme` one of its own.
+String withoutInteractionField(String theme) => theme
+    .replaceFirst('  static const Interaction interaction = Interaction();\n', '')
+    .replaceFirst('interaction: interaction,', 'interaction: const Interaction(),');
+
+/// The `Opacities` of the standard theme: the fading of a disabled control.
+const String standardOpacities = '  double get disabled => 0.38;';
+
+/// The `Durations` of the standard theme that `Bounceable` reads.
+const String standardDurations = '  Duration get fastest => const Duration(milliseconds: 100);';
+
+/// The `Easings` of the standard theme that `Bounceable` reads.
+const String standardEasings = '  Curve get enter => const Cubic(0, 0, 0, 1);';
 
 /// The widths of `Borders` of [mobileTheme]: a thin and a thick one.
 const String defaultBorders = '''

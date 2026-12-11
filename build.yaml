@@ -34,7 +34,7 @@ builders:
   widgets:
     import: "package:fiber_app/builder.dart"
     builder_factories: ["widgetsBuilder"]
-    build_extensions: {"$lib$": ["gen/widgets/widgets.g.dart", "gen/widgets/icon/icon.g.dart", "gen/widgets/layout/gap.g.dart", "gen/widgets/layout/separator.g.dart", "gen/widgets/text/link_text.g.dart", "gen/widgets/text/rich_text.g.dart", "gen/widgets/text/text.g.dart"]}
+    build_extensions: {"$lib$": ["gen/widgets/widgets.g.dart", "gen/widgets/icon/icon.g.dart", "gen/widgets/interaction/bounceable.g.dart", "gen/widgets/interaction/pressable.g.dart", "gen/widgets/layout/gap.g.dart", "gen/widgets/layout/separator.g.dart", "gen/widgets/text/link_text.g.dart", "gen/widgets/text/rich_text.g.dart", "gen/widgets/text/text.g.dart"]}
     auto_apply: dependents
     build_to: source
 

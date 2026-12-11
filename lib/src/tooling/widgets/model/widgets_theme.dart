@@ -50,6 +50,10 @@ import 'package:fiber_app/src/tooling/widgets/model/theme_value.dart';
 ///   iconsLibrary: Uri.parse('package:fiber_app/theme/mobile.dart'),
 ///   icons: [ThemeValue(name: 'add', docs: [])],
 ///   iconSize: 'Theme.sizes.icon.standard',
+///   interactionCode: 'Theme.interaction',
+///   disabledOpacity: 'Theme.opacities.disabled',
+///   pressDuration: 'Theme.durations.fastest',
+///   pressEasing: 'Theme.easings.enter',
 /// );
 /// ```
 final class WidgetsTheme {
@@ -103,6 +107,27 @@ final class WidgetsTheme {
   /// at 24.
   final String? iconSize;
 
+  /// The code that reads the interaction, such as `Theme.interaction`,
+  /// whose colors `Pressable` lays over its child and whose smallest
+  /// target it keeps; `null` when the theme has none: `Pressable` then
+  /// lays no color.
+  final String? interactionCode;
+
+  /// The code of the opacity of a disabled `Pressable` and `Bounceable`,
+  /// such as `Theme.opacities.disabled`; `null` when the theme has none:
+  /// they then fade to half.
+  final String? disabledOpacity;
+
+  /// The code of the time a `Bounceable` takes to shrink, such as
+  /// `Theme.durations.fastest`; `null` when the theme has none: it then
+  /// takes 100 milliseconds.
+  final String? pressDuration;
+
+  /// The code of the curve a `Bounceable` shrinks along, such as
+  /// `Theme.easings.enter`; `null` when the theme has none: it then
+  /// decelerates.
+  final String? pressEasing;
+
   /// The names of a theme.
   const WidgetsTheme({
     required this.library,
@@ -118,5 +143,9 @@ final class WidgetsTheme {
     required this.iconsLibrary,
     required this.icons,
     required this.iconSize,
+    required this.interactionCode,
+    required this.disabledOpacity,
+    required this.pressDuration,
+    required this.pressEasing,
   });
 }

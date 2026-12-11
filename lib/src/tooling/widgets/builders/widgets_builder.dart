@@ -34,7 +34,10 @@ import 'package:fiber_app/src/tooling/widgets/writing/widgets_library_writer.dar
 /// The builder of the widgets of the app: reads its theme in
 /// `lib/src/common/theme/theme.dart` once and writes `lib/gen/widgets/`,
 /// in the tree of the widgets of `fiber_app`: `icon/icon.g.dart`, one
-/// constructor per icon of the family the theme imports, `text/text.g.dart`,
+/// constructor per icon of the family the theme imports,
+/// `interaction/pressable.g.dart` and `interaction/bounceable.g.dart`, the
+/// surfaces that answer a tap in its interaction and its pace,
+/// `text/text.g.dart`,
 /// `text/rich_text.g.dart` and `text/link_text.g.dart`, one constructor
 /// per style of the fonts, `layout/gap.g.dart` and
 /// `layout/separator.g.dart`, one constructor per space, and the barrel

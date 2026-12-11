@@ -43,13 +43,15 @@
 /// `lib/gen/app/assets.g.dart` (`GenAssetImage`, `GenAssetSvg` and the files
 /// whose `get()` decodes them), and the widgets with no look of their own,
 /// `FiberText`, `FiberRichText`, `FiberLinkText`, `FiberGap`,
-/// `FiberSeparator` and `FiberIcon`, which take their style from outside. This package
+/// `FiberSeparator`, `FiberIcon`, `FiberPressable` and `FiberBounceable`,
+/// which take their style from outside. This package
 /// also declares the builders of the routes, `fiber_app|views` and
 /// `fiber_app|routes`, and of the widgets, `fiber_app|widgets`, so that an
 /// app that depends on it gets `lib/gen/app/routes.g.dart` and
 /// `lib/gen/widgets/`, its `Text`, `RichText`, `LinkText`, `Gap` and
-/// `Separator` named after its theme and its `Icon`, one constructor per
-/// icon of its family, one file each in the tree of the
+/// `Separator` named after its theme, its `Icon`, one constructor per
+/// icon of its family, and its `Pressable` and `Bounceable`, in the
+/// interaction and the pace of its theme, one file each in the tree of the
 /// widgets above and one barrel, `lib/gen/widgets/widgets.g.dart`, to
 /// import them, with nothing to set up, and
 /// those of the log messages and of the `@Env` classes.
@@ -222,6 +224,8 @@ export 'package:fiber_app/src/widgets/icon/family_icon.dart';
 export 'package:fiber_app/src/widgets/icon/fiber_icon.dart';
 export 'package:fiber_app/src/widgets/icon/icon_animation.dart';
 export 'package:fiber_app/src/widgets/icon/icon_glyph.dart';
+export 'package:fiber_app/src/widgets/interaction/fiber_bounceable.dart';
+export 'package:fiber_app/src/widgets/interaction/fiber_pressable.dart';
 export 'package:fiber_app/src/widgets/layout/fiber_gap.dart';
 export 'package:fiber_app/src/widgets/layout/fiber_separator.dart';
 export 'package:fiber_app/src/widgets/text/fiber_link_text.dart';

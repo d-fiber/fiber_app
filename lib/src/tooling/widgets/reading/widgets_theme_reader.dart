@@ -44,7 +44,13 @@ import 'package:source_gen/source_gen.dart';
 /// that extends `FiberBorders` the thickness of `Separator`, and the
 /// `standard` of the group of the one that extends `FiberSizes` the size of
 /// `Icon`. Every public getter of a part counts, those of the app and those it inherits from Fiber, each
-/// with the first documentation found from the app up to Fiber.
+/// with the first documentation found from the app up to Fiber. The one
+/// that extends `FiberInteraction` gives the colors of `Pressable`, the
+/// `disabled` of the one that extends `FiberOpacities` the fading of a
+/// disabled `Pressable` and `Bounceable`, and the `fastest` of the one that
+/// extends `FiberDurations` and the `enter` of the one that extends
+/// `FiberEasings` the pace of `Bounceable`, each only when the theme has
+/// it.
 ///
 /// The icons come from the theme library of the family the theme imports,
 /// such as `package:fiber_app/theme/mobile.dart`: every constant of its
@@ -81,7 +87,54 @@ WidgetsTheme? readWidgetsTheme(LibraryElement library) {
     iconsLibrary: family?.uri,
     icons: family == null ? const <ThemeValue>[] : _iconsOf(family),
     iconSize: _iconSizeOf(theme: theme, themeName: themeName, library: library),
+    interactionCode: switch (_partOf(theme: theme, checker: _interaction)) {
+      final interaction? => '$themeName.${interaction.name}',
+      null => null,
+    },
+    disabledOpacity: _valueCode(
+      theme: theme,
+      themeName: themeName,
+      library: library,
+      checker: _opacities,
+      name: 'disabled',
+      isWanted: (type) => type.isDartCoreDouble,
+    ),
+    pressDuration: _valueCode(
+      theme: theme,
+      themeName: themeName,
+      library: library,
+      checker: _durations,
+      name: 'fastest',
+      isWanted: (type) => _isNamed(type: type, name: 'Duration', library: 'dart:core'),
+    ),
+    pressEasing: _valueCode(
+      theme: theme,
+      themeName: themeName,
+      library: library,
+      checker: _easings,
+      name: 'enter',
+      isWanted: (type) => _isNamed(type: type, name: 'Curve', library: 'package:flutter/'),
+    ),
   );
+}
+
+/// The code of the getter [name] of the part of the theme that [checker]
+/// accepts, such as `Theme.opacities.disabled`, or `null` when the theme
+/// has no such part, or the part no such getter of a type [isWanted]
+/// accepts.
+String? _valueCode({
+  required ClassElement theme,
+  required String themeName,
+  required LibraryElement library,
+  required TypeChecker checker,
+  required String name,
+  required bool Function(DartType type) isWanted,
+}) {
+  final part = _partOf(theme: theme, checker: checker);
+  if (part == null) return null;
+  final getter = part.type.element.lookUpGetter(name: name, library: library);
+  if (getter == null || getter.isStatic || _isHidden(getter) || !isWanted(getter.returnType)) return null;
+  return '$themeName.${part.name}.$name';
 }
 
 /// The libraries of Fiber that give the theme of a family.
@@ -129,6 +182,10 @@ const TypeChecker _colors = TypeChecker.typeNamedLiterally('FiberColors', inPack
 const TypeChecker _borders = TypeChecker.typeNamedLiterally('FiberBorders', inPackage: 'fiber_app');
 const TypeChecker _sizes = TypeChecker.typeNamedLiterally('FiberSizes', inPackage: 'fiber_app');
 const TypeChecker _iconSizes = TypeChecker.typeNamedLiterally('FamilyIconSizes', inPackage: 'fiber_app');
+const TypeChecker _interaction = TypeChecker.typeNamedLiterally('FamilyInteraction', inPackage: 'fiber_app');
+const TypeChecker _opacities = TypeChecker.typeNamedLiterally('FiberOpacities', inPackage: 'fiber_app');
+const TypeChecker _durations = TypeChecker.typeNamedLiterally('FiberDurations', inPackage: 'fiber_app');
+const TypeChecker _easings = TypeChecker.typeNamedLiterally('FiberEasings', inPackage: 'fiber_app');
 
 /// The code of the first width of the borders of [theme], the thinnest,
 /// such as `Theme.borders.thin`, or `null` when the theme has no borders

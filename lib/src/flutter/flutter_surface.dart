@@ -94,6 +94,8 @@ export 'package:flutter/material.dart'
         Curve,
         Cubic,
         Curves,
+        MouseCursor,
+        SystemMouseCursors,
         Expanded,
         ListView,
         Axis,

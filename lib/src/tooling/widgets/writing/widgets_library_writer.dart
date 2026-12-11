@@ -41,6 +41,8 @@ import 'package:fiber_app/src/tooling/widgets/model/widgets_theme.dart';
 const List<String> widgetsFilePaths = <String>[
   _barrelPath,
   _iconPath,
+  _bounceablePath,
+  _pressablePath,
   _gapPath,
   _separatorPath,
   _linkTextPath,
@@ -50,18 +52,22 @@ const List<String> widgetsFilePaths = <String>[
 
 const String _barrelPath = 'widgets.g.dart';
 const String _iconPath = 'icon/icon.g.dart';
+const String _bounceablePath = 'interaction/bounceable.g.dart';
+const String _pressablePath = 'interaction/pressable.g.dart';
 const String _gapPath = 'layout/gap.g.dart';
 const String _separatorPath = 'layout/separator.g.dart';
 const String _linkTextPath = 'text/link_text.g.dart';
 const String _richTextPath = 'text/rich_text.g.dart';
 const String _textPath = 'text/text.g.dart';
 
-/// The files of `lib/gen/widgets/` for [theme], formatted, empty when the
-/// theme has neither a style, a space nor an icon.
+/// The files of `lib/gen/widgets/` for [theme], formatted.
 ///
 /// `icon/icon.g.dart` holds `Icon`, one constructor per icon of the
 /// `FiberIcons` of the family of the app, and is written when the theme
 /// imports the theme library of a family;
+/// `interaction/bounceable.g.dart` and `interaction/pressable.g.dart` hold
+/// `Bounceable` and `Pressable`, in the interaction, the opacities, the
+/// durations and the easings the theme has, and are always written;
 /// `text/text.g.dart`, `text/rich_text.g.dart` and `text/link_text.g.dart`
 /// hold `Text`, `RichText` and `LinkText`, one constructor per style of
 /// the fonts, and are written when the fonts have a style;
@@ -92,6 +98,35 @@ List<WidgetsFile> writeWidgets(WidgetsTheme theme) {
         family: iconsLibrary,
         body: _icon(theme),
       ),
+    _file(
+      path: _bounceablePath,
+      theme: theme,
+      fiber: const <String>['FiberBounceable'],
+      flutter: <String>[
+        'BuildContext',
+        'Curve',
+        if (theme.pressEasing == null) 'Curves',
+        if (_hasPointer(theme)) ...const <String>['MouseCursor', 'StatelessWidget', 'SystemMouseCursors'] else
+          'StatelessWidget',
+        'VoidCallback',
+        'Widget',
+      ],
+      body: _bounceable(theme),
+    ),
+    _file(
+      path: _pressablePath,
+      theme: theme,
+      fiber: const <String>['FiberPressable'],
+      flutter: <String>[
+        'BuildContext',
+        'Color',
+        if (_hasPointer(theme)) ...const <String>['MouseCursor', 'StatelessWidget', 'SystemMouseCursors'] else
+          'StatelessWidget',
+        'VoidCallback',
+        'Widget',
+      ],
+      body: _pressable(theme),
+    ),
     if (theme.spaces.isNotEmpty) ...<WidgetsFile>[
       _file(
         path: _gapPath,
@@ -150,7 +185,6 @@ List<WidgetsFile> writeWidgets(WidgetsTheme theme) {
       ),
     ],
   ];
-  if (widgets.isEmpty) return widgets;
   return <WidgetsFile>[_barrel(widgets), ...widgets];
 }
 
@@ -169,7 +203,8 @@ WidgetsFile _barrel(List<WidgetsFile> widgets) {
 }
 
 /// The file at [path]: its imports of [fiber], [flutter], the `FiberIcons`
-/// of [family] when given, and the theme, then [body].
+/// of [family] when given, and the theme when the code of [body] reads it,
+/// then [body].
 WidgetsFile _file({
   required String path,
   required WidgetsTheme theme,
@@ -178,16 +213,22 @@ WidgetsFile _file({
   required String body,
   Uri? family,
 }) {
+  final readsTheme = body
+      .split('\n')
+      .any((line) => !line.trimLeft().startsWith('///') && line.contains('${theme.themeClass}.'));
   final library = StringBuffer()
     ..writeln(_header)
     ..writeln("import 'package:fiber_app/fiber_app.dart' show ${fiber.join(', ')};");
   if (family != null) library.writeln("import '$family' show FiberIcons;");
   library
     ..writeln("import 'package:flutter/widgets.dart' show ${flutter.join(', ')};")
-    ..writeln()
-    ..writeln("import '${theme.library}' show ${theme.themeClass};")
-    ..writeln()
-    ..write(body);
+    ..writeln();
+  if (readsTheme) {
+    library
+      ..writeln("import '${theme.library}' show ${theme.themeClass};")
+      ..writeln();
+  }
+  library.write(body);
   return WidgetsFile(path: path, code: formatDartSource(library.toString()));
 }
 
@@ -610,6 +651,255 @@ String _separator(WidgetsTheme theme) {
     ..writeln('    indent: indent,')
     ..writeln('    endIndent: endIndent,')
     ..writeln('    axis: axis,')
+    ..writeln('  );')
+    ..writeln('}');
+  return library.toString();
+}
+
+String _pressable(WidgetsTheme theme) {
+  final interaction = theme.interactionCode;
+  final disabled = theme.disabledOpacity;
+  final library = StringBuffer()
+    ..writeln('/// A surface that answers a tap, a double tap and a long press, such as a')
+    ..writeln('/// row of a list or a card:')
+    ..writeln('///')
+    ..writeln('/// ```dart')
+    ..writeln('/// Pressable(onTap: () => provider.open(task), radius: 12, child: TaskRow(task: task));')
+    ..writeln('/// ```')
+    ..writeln('///');
+  if (interaction == null) {
+    library.writeln('/// The theme has no interaction, so the surface lays no color over [child].');
+  } else {
+    library
+      ..writeln('/// It lays `$interaction.pressed` over [child] while it is pressed,')
+      ..writeln('/// `$interaction.hovered` while the mouse is over it and')
+      ..writeln('/// `$interaction.focused` while the keyboard is on it, and is never smaller')
+      ..writeln('/// than `$interaction.minTarget` on a side.');
+  }
+  library
+    ..writeln(
+      _hasPointer(theme)
+          ? '/// The mouse shows [cursor] over it, and [disabledCursor] once it is disabled;'
+          : '/// A tap makes the phone vibrate briefly;',
+    )
+    ..writeln('/// the keyboard runs [onTap] with Enter or Space, and a screen reader reads a')
+    ..writeln('/// button.')
+    ..writeln('final class Pressable extends StatelessWidget {')
+    ..writeln('  /// The content of the surface.')
+    ..writeln('  final Widget child;')
+    ..writeln()
+    ..writeln('  /// Called on a tap, and when the keyboard activates the surface.')
+    ..writeln('  final VoidCallback? onTap;')
+    ..writeln()
+    ..writeln('  /// Called on a double tap; a tap then waits for the time of a second one.')
+    ..writeln('  final VoidCallback? onDoubleTap;')
+    ..writeln()
+    ..writeln('  /// Called on a long press.')
+    ..writeln('  final VoidCallback? onLongPress;')
+    ..writeln()
+    ..writeln('  /// The color under [child], none when null.')
+    ..writeln('  final Color? color;')
+    ..writeln()
+    ..writeln('  /// The width of the surface, the width of [child] when null.')
+    ..writeln('  final double? width;')
+    ..writeln()
+    ..writeln('  /// The height of the surface, the height of [child] when null.')
+    ..writeln('  final double? height;')
+    ..writeln()
+    ..writeln('  /// The radius of the corners the surface and its colors are cut to.')
+    ..writeln('  final double radius;')
+    ..writeln()
+    ..writeln(
+      disabled == null
+          ? '  /// Whether the surface answers; a disabled one is drawn at half opacity.'
+          : '  /// Whether the surface answers; a disabled one is drawn at `$disabled`.',
+    )
+    ..writeln('  final bool isEnabled;')
+    ..writeln()
+    ..writeln('  /// Whether a tap makes a phone vibrate briefly.')
+    ..writeln('  final bool isHapticFeedbackOn;')
+    ..write(_cursorFields(theme))
+    ..writeln()
+    ..writeln('  /// A surface around [child] that answers the actions it is given.')
+    ..writeln('  const Pressable({')
+    ..writeln('    required this.child,')
+    ..writeln('    super.key,')
+    ..writeln('    this.onTap,')
+    ..writeln('    this.onDoubleTap,')
+    ..writeln('    this.onLongPress,')
+    ..writeln('    this.color,')
+    ..writeln('    this.width,')
+    ..writeln('    this.height,')
+    ..writeln('    this.radius = 0,')
+    ..writeln('    this.isEnabled = true,')
+    ..writeln('    this.isHapticFeedbackOn = true,')
+    ..write(_cursorDefaults(theme))
+    ..writeln('  });')
+    ..writeln()
+    ..writeln('  @override')
+    ..writeln('  Widget build(BuildContext context) => FiberPressable(')
+    ..writeln('    onTap: onTap,')
+    ..writeln('    onDoubleTap: onDoubleTap,')
+    ..writeln('    onLongPress: onLongPress,')
+    ..writeln('    color: color,');
+  if (interaction != null) {
+    library
+      ..writeln('    pressedColor: $interaction.pressed,')
+      ..writeln('    hoveredColor: $interaction.hovered,')
+      ..writeln('    focusedColor: $interaction.focused,')
+      ..writeln('    minSize: $interaction.minTarget,');
+  }
+  library
+    ..writeln('    width: width,')
+    ..writeln('    height: height,')
+    ..writeln('    radius: radius,')
+    ..writeln('    isEnabled: isEnabled,');
+  if (disabled != null) library.writeln('    disabledOpacity: $disabled,');
+  library
+    ..writeln('    isHapticFeedbackOn: isHapticFeedbackOn,')
+    ..write(_cursorArguments(theme))
+    ..writeln('    child: child,')
+    ..writeln('  );')
+    ..writeln('}');
+  return library.toString();
+}
+
+/// Whether the family of [theme] points with a mouse, a computer or a
+/// browser: its `Pressable` and `Bounceable` then take the cursors the
+/// mouse shows, which a phone has no use for.
+bool _hasPointer(WidgetsTheme theme) => switch ('${theme.iconsLibrary}') {
+  'package:fiber_app/theme/desktop.dart' || 'package:fiber_app/theme/web.dart' => true,
+  _ => false,
+};
+
+/// The fields of the cursors of a widget of [theme], none on a phone.
+String _cursorFields(WidgetsTheme theme) => _hasPointer(theme)
+    ? '\n'
+          '  /// The cursor the mouse shows over the widget.\n'
+          '  final MouseCursor cursor;\n'
+          '\n'
+          '  /// The cursor the mouse shows over the widget once it is disabled.\n'
+          '  final MouseCursor disabledCursor;\n'
+    : '';
+
+/// The defaults of the cursors of a widget of [theme], none on a phone.
+String _cursorDefaults(WidgetsTheme theme) => _hasPointer(theme)
+    ? '    this.cursor = SystemMouseCursors.click,\n'
+          '    this.disabledCursor = SystemMouseCursors.basic,\n'
+    : '';
+
+/// The cursors a widget of [theme] gives its primitive, none on a phone.
+String _cursorArguments(WidgetsTheme theme) => _hasPointer(theme)
+    ? '    cursor: cursor,\n'
+          '    disabledCursor: disabledCursor,\n'
+    : '';
+
+String _bounceable(WidgetsTheme theme) {
+  final duration = theme.pressDuration;
+  final easing = theme.pressEasing;
+  final disabled = theme.disabledOpacity;
+  final library = StringBuffer()
+    ..writeln('/// A child that shrinks while it is pressed and springs back when it is')
+    ..writeln('/// released, such as a card or a button:')
+    ..writeln('///')
+    ..writeln('/// ```dart')
+    ..writeln('/// Bounceable(onTap: () => provider.open(store), child: StoreCard(store: store));')
+    ..writeln('/// ```')
+    ..writeln('///')
+    ..writeln(
+      duration == null ? '/// It shrinks in 100 milliseconds each way' : '/// It shrinks in `$duration` each way',
+    )
+    ..writeln(
+      easing == null
+          ? '/// along a decelerating curve, unless [duration] and [curve] say otherwise.'
+          : '/// along `$easing`, unless [duration] and [curve] say otherwise.',
+    )
+    ..writeln(
+      _hasPointer(theme)
+          ? '/// The mouse shows [cursor] over it, and [disabledCursor] once it is disabled;'
+          : '/// A tap makes the phone vibrate briefly;',
+    )
+    ..writeln('/// the keyboard runs [onTap] with Enter or Space, and a screen reader reads a')
+    ..writeln('/// button. When the system asks for less motion, the child keeps its size.')
+    ..writeln('final class Bounceable extends StatelessWidget {')
+    ..writeln('  /// The widget that shrinks and springs back.')
+    ..writeln('  final Widget child;')
+    ..writeln()
+    ..writeln('  /// Called on a tap, and when the keyboard activates the child.')
+    ..writeln('  final VoidCallback? onTap;')
+    ..writeln()
+    ..writeln('  /// Called on a long press, before the child bounces.')
+    ..writeln('  final VoidCallback? onLongPress;')
+    ..writeln()
+    ..writeln('  /// Called when a press that may become a tap starts.')
+    ..writeln('  final VoidCallback? onTapDown;')
+    ..writeln()
+    ..writeln('  /// Called when the pointer that pressed the child is lifted on it.')
+    ..writeln('  final VoidCallback? onTapUp;')
+    ..writeln()
+    ..writeln('  /// Called when a press ends without a tap, such as when a scroll takes over.')
+    ..writeln('  final VoidCallback? onTapCancel;')
+    ..writeln()
+    ..writeln('  /// How long the child takes to shrink, and as long to spring back')
+    ..writeln(duration == null ? '  /// again.' : '  /// again, `$duration` when null.')
+    ..writeln('  final Duration${duration == null ? '' : '?'} duration;')
+    ..writeln()
+    ..writeln(
+      easing == null
+          ? '  /// How the child shrinks; it springs back along the same curve flipped.'
+          : '  /// How the child shrinks, `$easing` when null; it springs back along the',
+    );
+  if (easing != null) library.writeln('  /// same curve flipped.');
+  library
+    ..writeln('  final Curve${easing == null ? '' : '?'} curve;')
+    ..writeln()
+    ..writeln('  /// The size of the child at the bottom of a press, as a factor of its size.')
+    ..writeln('  final double scale;')
+    ..writeln()
+    ..writeln(
+      disabled == null
+          ? '  /// Whether the child answers; a disabled one is drawn at half opacity.'
+          : '  /// Whether the child answers; a disabled one is drawn at `$disabled`.',
+    )
+    ..writeln('  final bool isEnabled;')
+    ..writeln()
+    ..writeln('  /// Whether a tap or a long press makes a phone vibrate briefly.')
+    ..writeln('  final bool isHapticFeedbackOn;')
+    ..write(_cursorFields(theme))
+    ..writeln()
+    ..writeln('  /// A [child] that bounces when it is pressed.')
+    ..writeln('  const Bounceable({')
+    ..writeln('    required this.child,')
+    ..writeln('    super.key,')
+    ..writeln('    this.onTap,')
+    ..writeln('    this.onLongPress,')
+    ..writeln('    this.onTapDown,')
+    ..writeln('    this.onTapUp,')
+    ..writeln('    this.onTapCancel,')
+    ..writeln(duration == null ? '    this.duration = const Duration(milliseconds: 100),' : '    this.duration,')
+    ..writeln(easing == null ? '    this.curve = Curves.decelerate,' : '    this.curve,')
+    ..writeln('    this.scale = 0.96,')
+    ..writeln('    this.isEnabled = true,')
+    ..writeln('    this.isHapticFeedbackOn = true,')
+    ..write(_cursorDefaults(theme))
+    ..writeln('  });')
+    ..writeln()
+    ..writeln('  @override')
+    ..writeln('  Widget build(BuildContext context) => FiberBounceable(')
+    ..writeln('    onTap: onTap,')
+    ..writeln('    onLongPress: onLongPress,')
+    ..writeln('    onTapDown: onTapDown,')
+    ..writeln('    onTapUp: onTapUp,')
+    ..writeln('    onTapCancel: onTapCancel,')
+    ..writeln(duration == null ? '    duration: duration,' : '    duration: duration ?? $duration,')
+    ..writeln(easing == null ? '    curve: curve,' : '    curve: curve ?? $easing,')
+    ..writeln('    scale: scale,')
+    ..writeln('    isEnabled: isEnabled,');
+  if (disabled != null) library.writeln('    disabledOpacity: $disabled,');
+  library
+    ..writeln('    isHapticFeedbackOn: isHapticFeedbackOn,')
+    ..write(_cursorArguments(theme))
+    ..writeln('    child: child,')
     ..writeln('  );')
     ..writeln('}');
   return library.toString();

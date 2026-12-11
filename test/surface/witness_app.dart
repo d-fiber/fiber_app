@@ -138,6 +138,15 @@ final class WitnessView extends StatelessWidget {
           const FiberGap(8, axis: Axis.horizontal),
           const FiberText('Total', style: TextStyle(fontSize: 12)),
           const FiberSeparator(color: Color(0xFF999999)),
+          FiberPressable(
+            onTap: onPressed,
+            cursor: SystemMouseCursors.basic,
+            child: FiberBounceable(
+              onTap: onPressed,
+              disabledCursor: MouseCursor.defer,
+              child: const FiberText('Press', style: _style),
+            ),
+          ),
           const TextField(
             keyboardType: TextInputType.number,
             decoration: InputDecoration(labelText: 'Cost'),
