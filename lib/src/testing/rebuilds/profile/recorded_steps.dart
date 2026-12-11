@@ -66,7 +66,7 @@ final class RecordedSteps {
     final recording = await recordRebuilds(
       tester: tester,
       action: () => step.action(tester),
-      pump: step.pump,
+      isPumping: step.isPumping,
       maxFrames: defaultMaxFrames,
       label: _profileLabel,
     );

@@ -74,7 +74,7 @@ mixin ProviderTickerMixin<T> on ProviderNotifier<T> implements TickerProvider {
 
   @override
   Ticker createTicker(TickerCallback onTick) {
-    assert(!disposed, 'A disposed $runtimeType created a ticker.');
+    assert(!isDisposed, 'A disposed $runtimeType created a ticker.');
     final ticker = _ProviderTicker(onTick, owner: this, debugLabel: 'created by $runtimeType');
     _tickers.add(ticker);
     _update(ticker);

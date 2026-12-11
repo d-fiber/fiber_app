@@ -203,7 +203,7 @@ void main() {
     await tester.pumpWidget(const SizedBox());
 
     // Assert
-    expect(created.disposed, isTrue);
+    expect(created.isDisposed, isTrue);
   });
 
   testWidgets('a ProviderMulti2 whose second create throws disposes the first on unmount', (tester) async {
@@ -224,7 +224,7 @@ void main() {
     await tester.pumpWidget(const SizedBox());
 
     // Assert
-    expect(first.disposed, isTrue);
+    expect(first.isDisposed, isTrue);
   });
 
   testWidgets('a ready that throws is reported and the screen stays', (tester) async {

@@ -32,7 +32,7 @@ import 'package:flutter/material.dart';
 import 'package:navigator_example/gen/app/routes.g.dart';
 import 'package:navigator_example/shade.dart';
 
-@NavigatorView(name: 'home', initial: true)
+@NavigatorView(name: 'home', isInitial: true)
 final class HomeView extends StatelessWidget {
   const HomeView({super.key});
 

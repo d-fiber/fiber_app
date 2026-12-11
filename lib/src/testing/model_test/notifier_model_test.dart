@@ -78,22 +78,22 @@ import 'package:flutter_test/flutter_test.dart';
 /// Besides the [invariants], a run fails when:
 ///
 /// - an action or an invariant throws;
-/// - [checkUnhandledErrors]: an error is reported to `FlutterError`, or a
+/// - [isCheckingUnhandledErrors]: an error is reported to `FlutterError`, or a
 ///   `Future` nobody awaits fails;
-/// - [checkNotifyAfterDispose]: the notifier notifies after its dispose, from
+/// - [isCheckingNotifyAfterDispose]: the notifier notifies after its dispose, from
 ///   an async method or a subscription still running;
 /// - [uselessNotifySnapshot]: the value it reads did not change across a
 ///   notify. Return a copy or immutable values, such as
 ///   `(provider) => [provider.state.title, ...provider.state.items]`;
-/// - [checkPendingTimers], with [fakeAsync]: a timer is still active after
+/// - [isCheckingPendingTimers], with [isFakeAsync]: a timer is still active after
 ///   dispose;
-/// - [checkLeaks], off by default: a `ProviderNotifier` created during the
+/// - [isCheckingLeaks], off by default: a `ProviderNotifier` created during the
 ///   run is not disposed, or still holds subscriptions after its dispose.
 ///
-/// With [fakeAsync], the clock is fake: delays and debounces complete at
+/// With [isFakeAsync], the clock is fake: delays and debounces complete at
 /// once, in order, and after each step a random duration up to [maxElapse]
 /// passes, to let a debounce fire or not. A step waiting for something that
-/// never comes then fails instead of hanging. Without [fakeAsync], real time
+/// never comes then fails instead of hanging. Without [isFakeAsync], real time
 /// is used and [maxElapse] must be `null`.
 ///
 /// [skip], [tags] and [timeout] are passed to `test`.
@@ -105,12 +105,12 @@ void notifierModelTest<T extends ChangeNotifier>(
   int runs = 100,
   int maxSteps = 30,
   int? seed,
-  bool fakeAsync = false,
+  bool isFakeAsync = false,
   Duration? maxElapse,
-  bool checkNotifyAfterDispose = true,
-  bool checkUnhandledErrors = true,
-  bool checkPendingTimers = true,
-  bool checkLeaks = false,
+  bool isCheckingNotifyAfterDispose = true,
+  bool isCheckingUnhandledErrors = true,
+  bool isCheckingPendingTimers = true,
+  bool isCheckingLeaks = false,
   NotifierSnapshot<T>? uselessNotifySnapshot,
   int maxShrinks = 2000,
   Object? skip,
@@ -126,12 +126,12 @@ void notifierModelTest<T extends ChangeNotifier>(
       runs: runs,
       maxSteps: maxSteps,
       seed: seed,
-      fakeAsync: fakeAsync,
+      isFakeAsync: isFakeAsync,
       maxElapse: maxElapse,
-      checkNotifyAfterDispose: checkNotifyAfterDispose,
-      checkUnhandledErrors: checkUnhandledErrors,
-      checkPendingTimers: checkPendingTimers,
-      checkLeaks: checkLeaks,
+      isCheckingNotifyAfterDispose: isCheckingNotifyAfterDispose,
+      isCheckingUnhandledErrors: isCheckingUnhandledErrors,
+      isCheckingPendingTimers: isCheckingPendingTimers,
+      isCheckingLeaks: isCheckingLeaks,
       uselessNotifySnapshot: uselessNotifySnapshot,
       maxShrinks: maxShrinks,
     ),
@@ -152,12 +152,12 @@ Future<ModelTestResult> runNotifierModelTest<T extends ChangeNotifier>({
   int runs = 100,
   int maxSteps = 30,
   int? seed,
-  bool fakeAsync = false,
+  bool isFakeAsync = false,
   Duration? maxElapse,
-  bool checkNotifyAfterDispose = true,
-  bool checkUnhandledErrors = true,
-  bool checkPendingTimers = true,
-  bool checkLeaks = false,
+  bool isCheckingNotifyAfterDispose = true,
+  bool isCheckingUnhandledErrors = true,
+  bool isCheckingPendingTimers = true,
+  bool isCheckingLeaks = false,
   NotifierSnapshot<T>? uselessNotifySnapshot,
   int maxShrinks = 2000,
 }) async {
@@ -168,12 +168,12 @@ Future<ModelTestResult> runNotifierModelTest<T extends ChangeNotifier>({
     runs: runs,
     maxSteps: maxSteps,
     seed: seed,
-    fakeAsync: fakeAsync,
+    isFakeAsync: isFakeAsync,
     maxElapse: maxElapse,
-    checkNotifyAfterDispose: checkNotifyAfterDispose,
-    checkUnhandledErrors: checkUnhandledErrors,
-    checkPendingTimers: checkPendingTimers,
-    checkLeaks: checkLeaks,
+    isCheckingNotifyAfterDispose: isCheckingNotifyAfterDispose,
+    isCheckingUnhandledErrors: isCheckingUnhandledErrors,
+    isCheckingPendingTimers: isCheckingPendingTimers,
+    isCheckingLeaks: isCheckingLeaks,
     uselessNotifySnapshot: uselessNotifySnapshot,
     maxShrinks: maxShrinks,
   );

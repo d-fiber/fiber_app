@@ -55,12 +55,12 @@ void main() {
     printed = [];
     previousPrint = debugPrint;
     debugPrint = (message, {wrapWidth}) => printed.add(message ?? '');
-    ProviderNotifier.debugWarnNotifyAfterDispose = true;
+    ProviderNotifier.isDebugWarningNotifyAfterDispose = true;
   });
 
   tearDown(() {
     debugPrint = previousPrint;
-    ProviderNotifier.debugWarnNotifyAfterDispose = true;
+    ProviderNotifier.isDebugWarningNotifyAfterDispose = true;
   });
 
   group('debugAddNotifierLifecycleListener', () {
@@ -68,7 +68,7 @@ void main() {
       // Arrange
       final events = <_LifecycleEvent>[];
       final remove = debugAddNotifierLifecycleListener(
-        (notifier, created) => events.add(_LifecycleEvent(notifier: notifier, created: created)),
+        (notifier, created) => events.add(_LifecycleEvent(notifier: notifier, isCreated: created)),
       );
       final controller = StreamController<int>.broadcast(sync: true);
 
@@ -81,7 +81,7 @@ void main() {
 
       // Assert
       expect(events.map((e) => e.notifier), [a, b, a]);
-      expect(events.map((e) => e.created), [true, true, false]);
+      expect(events.map((e) => e.isCreated), [true, true, false]);
       await controller.close();
     });
   });
@@ -93,8 +93,8 @@ final class _LifecycleEvent {
   final ProviderNotifier<Object?> notifier;
 
   /// Whether the notifier was created, `false` when it was disposed.
-  final bool created;
+  final bool isCreated;
 
-  /// The event of [notifier]: [created] or disposed.
-  const _LifecycleEvent({required this.notifier, required this.created});
+  /// The event of [notifier]: [isCreated] or disposed.
+  const _LifecycleEvent({required this.notifier, required this.isCreated});
 }

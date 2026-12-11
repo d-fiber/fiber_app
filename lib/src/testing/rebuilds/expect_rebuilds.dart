@@ -48,7 +48,7 @@ import 'package:flutter_test/flutter_test.dart';
 /// - [max]: the total builds, all labels included.
 ///
 /// After [action], frames are pumped until the screen is idle, at most
-/// [maxFrames], or not at all if [pump] is `false`. Timers and animations
+/// [maxFrames], or not at all if [isPumping] is `false`. Timers and animations
 /// do not advance. Returns the builds per label. On failure, the message
 /// adds [reason] and says why each builder rebuilt.
 ///
@@ -66,11 +66,11 @@ Future<Map<String, int>> expectRebuilds({
   Map<String, int>? exactly,
   int? others,
   int? max,
-  bool pump = true,
+  bool isPumping = true,
   int maxFrames = defaultMaxFrames,
   String? reason,
 }) async {
-  final recording = await recordRebuilds(tester: tester, action: action, pump: pump, maxFrames: maxFrames);
+  final recording = await recordRebuilds(tester: tester, action: action, isPumping: isPumping, maxFrames: maxFrames);
   final expectation = RebuildExpectation(exactly: exactly, others: others, max: max);
   final errors = expectation.errorsIn(recording);
   if (errors.isNotEmpty) {

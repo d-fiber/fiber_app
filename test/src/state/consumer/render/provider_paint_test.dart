@@ -140,13 +140,13 @@ final class _ParentNotifyingDuringBuild extends StatefulWidget {
 }
 
 final class _ParentNotifyingDuringBuildState extends State<_ParentNotifyingDuringBuild> {
-  bool incOnBuild = false;
+  bool isIncrementingOnBuild = false;
 
   /// The notifier, read in [didChangeDependencies] because `context.read`
   /// asserts while this widget builds.
   late _ValuesNotifier _notifier;
 
-  void rebuildAndInc() => setState(() => incOnBuild = true);
+  void rebuildAndInc() => setState(() => isIncrementingOnBuild = true);
 
   @override
   void didChangeDependencies() {
@@ -156,8 +156,8 @@ final class _ParentNotifyingDuringBuildState extends State<_ParentNotifyingDurin
 
   @override
   Widget build(BuildContext context) {
-    if (incOnBuild) {
-      incOnBuild = false;
+    if (isIncrementingOnBuild) {
+      isIncrementingOnBuild = false;
       _notifier.inc();
     }
     return widget.child();
@@ -301,7 +301,7 @@ void main() {
       // Arrange
       final a = _ProviderVisual();
       final b = _ProviderVisual()..state.progress = 0.9;
-      var enabled = true;
+      var isEnabled = true;
       var current = a;
       late StateSetter setOuter;
       final painted = <double>[];
@@ -313,7 +313,7 @@ void main() {
               return Provider<_ProviderVisual>.value(
                 value: current,
                 builder: (context, provider, child) => TickerMode(
-                  enabled: enabled,
+                  enabled: isEnabled,
                   child: ProviderPaint<_ProviderVisual>(
                     select: (p) => p.state.progress,
                     size: const Size(10, 10),
@@ -325,7 +325,7 @@ void main() {
           ),
         ),
       );
-      setOuter(() => enabled = false);
+      setOuter(() => isEnabled = false);
       await tester.pump();
       painted.clear();
 
@@ -337,7 +337,7 @@ void main() {
       expect(painted, isEmpty, reason: 'hidden');
 
       // Act
-      setOuter(() => enabled = true);
+      setOuter(() => isEnabled = true);
       await tester.pump();
 
       // Assert
@@ -426,9 +426,9 @@ void main() {
   group('ProviderPaint stale canvas', () {
     setUp(_painted.clear);
 
-    for (final select in [true, false]) {
+    for (final isSelecting in [true, false]) {
       testWidgets('rebuilt by its parent in the frame of a notify during build, paints '
-          'the new value (select: $select)', (tester) async {
+          'the new value (select: $isSelecting)', (tester) async {
         // Arrange
         final key = GlobalKey<_ParentNotifyingDuringBuildState>();
         await tester.pumpWidget(
@@ -438,7 +438,7 @@ void main() {
               child: _ParentNotifyingDuringBuild(
                 key: key,
                 child: () => ProviderPaint<_ValuesNotifier>(
-                  select: select ? (p) => p.state.v : null,
+                  select: isSelecting ? (p) => p.state.v : null,
                   size: const Size(10, 10),
                   painter: _identicalPainterOfV,
                 ),
@@ -462,7 +462,7 @@ void main() {
       });
 
       testWidgets('rebuilt by itself while notifies were skipped, paints the latest '
-          'value (select: $select)', (tester) async {
+          'value (select: $isSelecting)', (tester) async {
         // Arrange
         final painted = <int>[];
         final n = _ValuesNotifier();
@@ -471,7 +471,7 @@ void main() {
             value: n,
             builder: (context, provider, child) => Center(
               child: ProviderPaint<_ValuesNotifier>(
-                select: select ? (p) => p.state.list[1] : null,
+                select: isSelecting ? (p) => p.state.list[1] : null,
                 size: const Size(10, 10),
                 painter: (provider, canvas, size) =>
                     painted.add(provider.state.list.length > 1 ? provider.state.list[1] : -1),
@@ -484,7 +484,7 @@ void main() {
         expect(painted.last, 3);
 
         // Act
-        if (select) {
+        if (isSelecting) {
           _notifyWithThrowingSelectThenNotifyWhileDirty(n);
         } else {
           _markDirtyThenNotify(tester: tester, n: n);

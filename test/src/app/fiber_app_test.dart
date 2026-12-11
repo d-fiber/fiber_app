@@ -355,7 +355,7 @@ void main() {
       await _run(tester, _app());
 
       // Assert
-      expect(ProviderDebug.enabled, isFalse);
+      expect(ProviderDebug.isEnabled, isFalse);
     });
 
     testWidgets('starts the image cache with the defaults', (tester) async {

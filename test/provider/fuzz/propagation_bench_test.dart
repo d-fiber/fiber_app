@@ -39,11 +39,11 @@ import 'package:flutter_test/flutter_test.dart';
 /// cases that matter: a useless notify, many notifies per frame, and a
 /// hidden screen. `flutter test` runs in debug mode: compare the numbers
 /// with each other, not with a release build.
-const _enabled = bool.fromEnvironment('BENCH');
+const _isEnabled = bool.fromEnvironment('BENCH');
 
 final class RowData {
   String title;
-  bool done = false;
+  bool isDone = false;
 
   RowData(this.title);
 }
@@ -69,7 +69,7 @@ final class Model extends ChangeNotifier {
 String _us(double v) => v.toStringAsFixed(0).padLeft(6);
 
 void main() {
-  testWidgets('A. useless notify, 500 builders', skip: !_enabled, (tester) async {
+  testWidgets('A. useless notify, 500 builders', skip: !_isEnabled, (tester) async {
     // Arrange
     final m = Model();
     var selects = 0;
@@ -101,7 +101,7 @@ void main() {
 
     // Act
     m.touch();
-    final scheduled = tester.binding.hasScheduledFrame;
+    final isScheduled = tester.binding.hasScheduledFrame;
     await tester.pump();
 
     const iters = 200;
@@ -150,7 +150,7 @@ void main() {
     m.touch();
     await tester.pump();
     print(
-      'A useless notify x500 builders | frame scheduled: $scheduled | '
+      'A useless notify x500 builders | frame scheduled: $isScheduled | '
       'notify (same turn) ${_us(notifyOnly)} us | notify (own turn) '
       '${_us(ownTurn / iters)} us | notify right after a frame '
       '${_us(afterFrame / iters)} us | notify+pump ${_us(withFrame)} us | '
@@ -159,7 +159,7 @@ void main() {
     await tester.pumpWidget(const SizedBox());
   });
 
-  testWidgets('B. 100 notifies + 1 change per frame, 500 row builders', skip: !_enabled, (tester) async {
+  testWidgets('B. 100 notifies + 1 change per frame, 500 row builders', skip: !_isEnabled, (tester) async {
     // Arrange
     final m = Model();
     var selects = 0;
@@ -176,11 +176,11 @@ void main() {
                     ProviderBuilder<Model>(
                       select: (m) {
                         selects++;
-                        return [m.rows[i].title, m.rows[i].done];
+                        return [m.rows[i].title, m.rows[i].isDone];
                       },
                       builder: (m) {
                         builds++;
-                        return Text('${m.rows[i].title} ${m.rows[i].done}');
+                        return Text('${m.rows[i].title} ${m.rows[i].isDone}');
                       },
                     ),
                 ],
@@ -195,7 +195,7 @@ void main() {
       for (var n = 0; n < 100; n++) {
         m.touch();
       }
-      m.rows[m.unrelated % 500].done ^= true;
+      m.rows[m.unrelated % 500].isDone ^= true;
       m.notifyListeners();
     }
 
@@ -227,8 +227,8 @@ void main() {
     await tester.pumpWidget(const SizedBox());
   });
 
-  testWidgets('C. hidden screen: 200 builders under an opaque route', skip: !_enabled, (tester) async {
-    for (final hidden in [false, true]) {
+  testWidgets('C. hidden screen: 200 builders under an opaque route', skip: !_isEnabled, (tester) async {
+    for (final isHidden in [false, true]) {
       // Arrange
       final m = Model();
       var selects = 0;
@@ -259,7 +259,7 @@ void main() {
           ),
         ),
       );
-      if (hidden) {
+      if (isHidden) {
         nav.currentState!.push(MaterialPageRoute<void>(builder: (_) => const Scaffold(body: Text('B'))));
         await tester.pumpAndSettle();
       }
@@ -279,18 +279,18 @@ void main() {
       }
       final perFrame = sw.elapsedMicroseconds / iters;
       print(
-        'C ${hidden ? 'hidden ' : 'visible'} screen 200 builders      | '
+        'C ${isHidden ? 'hidden ' : 'visible'} screen 200 builders      | '
         'notify+frame ${_us(perFrame)} us | '
         'selects/notify ${(selects / iters).toStringAsFixed(1)} | '
         'builds/notify ${(builds / iters).toStringAsFixed(1)}',
       );
-      if (hidden) {
+      if (isHidden) {
         nav.currentState!.pop();
         await tester.pumpAndSettle();
       }
 
       // Assert
-      if (hidden) {
+      if (isHidden) {
         expect(
           find.text('${m.counter}'),
           findsNWidgets(200),

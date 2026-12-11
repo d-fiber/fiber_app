@@ -40,7 +40,7 @@ abstract interface class TrackedConsumer {
   State? get state;
 
   /// Whether its last build used `select`.
-  bool get hasSelect;
+  bool get isSelecting;
 
   /// The sequence number of its last build.
   int get lastBuild;
@@ -54,5 +54,5 @@ abstract interface class TrackedConsumer {
 
   /// Whether it is dirty and going to rebuild, not only to check its select
   /// on build.
-  bool get willRebuild;
+  bool get isRebuilding;
 }

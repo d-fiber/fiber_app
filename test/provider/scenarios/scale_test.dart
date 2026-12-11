@@ -41,7 +41,7 @@ final class _CountState {
 final class _Counter extends ProviderNotifier<_CountState> {
   _Counter() : super(_CountState());
 
-  bool get debugHasListeners => hasListeners;
+  bool get isDebugListened => hasListeners;
 
   void increment() {
     state.value++;
@@ -101,7 +101,7 @@ void main() {
     // Assert
     expect(created, hasLength(1000));
     expect(disposed, hasLength(1000));
-    expect(created.where((counter) => counter.debugHasListeners), isEmpty);
+    expect(created.where((counter) => counter.isDebugListened), isEmpty);
   });
 
   testWidgets('two thousand builders: a notify runs each select at most twice and builds only what changed', (
@@ -157,7 +157,7 @@ void main() {
     await tester.pumpWidget(const SizedBox());
 
     // Assert
-    expect(counter.debugHasListeners, isFalse);
+    expect(counter.isDebugListened, isFalse);
   });
 
   testWidgets('two hundred nested builders each build once per change', (tester) async {

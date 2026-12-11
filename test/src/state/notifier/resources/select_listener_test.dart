@@ -84,8 +84,8 @@ final class _CartVM extends ProviderNotifier<_CartState> {
   final _AuthVM auth;
   late final VoidCallback removeRoles;
 
-  _CartVM({required this.auth, bool fireImmediately = false}) : super(_CartState()) {
-    listenTo(source: auth, select: (a) => a.state.userId, onChange: loadCart, fireImmediately: fireImmediately);
+  _CartVM({required this.auth, bool isFiredImmediately = false}) : super(_CartState()) {
+    listenTo(source: auth, select: (a) => a.state.userId, onChange: loadCart, isFiredImmediately: isFiredImmediately);
     removeRoles = listenTo(
       source: auth,
       select: (a) => a.state.roles,
@@ -174,7 +174,7 @@ void main() {
       final auth = _AuthVM()..login('u0');
 
       // Act
-      final cart = _CartVM(auth: auth, fireImmediately: true);
+      final cart = _CartVM(auth: auth, isFiredImmediately: true);
 
       // Assert
       expect(cart.state.loadedFor, ['u0']);
@@ -319,8 +319,8 @@ void main() {
         // Arrange
         late _AuthVM auth;
         late _CartVM cart;
-        final show = ValueNotifier<bool>(true);
-        addTearDown(show.dispose);
+        final isShown = ValueNotifier<bool>(true);
+        addTearDown(isShown.dispose);
 
         // Act
         await tester.pumpWidget(
@@ -328,7 +328,7 @@ void main() {
             home: Provider(
               create: (_) => auth = _AuthVM(),
               builder: (context, provider, child) => ValueListenableBuilder<bool>(
-                valueListenable: show,
+                valueListenable: isShown,
                 builder: (context, visible, _) => !visible
                     ? const SizedBox()
                     : Provider(
@@ -357,11 +357,11 @@ void main() {
 
         // Act
         final before = auth.listeners;
-        show.value = false;
+        isShown.value = false;
         await tester.pump();
 
         // Assert
-        expect(cart.disposed, isTrue);
+        expect(cart.isDisposed, isTrue);
         expect(auth.listeners, before - 2, reason: 'closing the cart screen removes its listeners from the auth');
 
         // Act
@@ -399,8 +399,8 @@ void main() {
       await tester.pumpWidget(const SizedBox());
 
       // Assert
-      expect(cart.disposed, isTrue);
-      expect(auth.disposed, isTrue);
+      expect(cart.isDisposed, isTrue);
+      expect(auth.isDisposed, isTrue);
     });
   });
 }

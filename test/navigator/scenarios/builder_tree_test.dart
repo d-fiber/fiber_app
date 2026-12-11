@@ -325,8 +325,8 @@ void main() {
     test('two initial views are refused', () async {
       // Arrange
       final files = {
-        'a_view.dart': simpleView(className: 'AView', annotation: ', initial: true'),
-        'b_view.dart': simpleView(className: 'BView', annotation: ', initial: true'),
+        'a_view.dart': simpleView(className: 'AView', annotation: ', isInitial: true'),
+        'b_view.dart': simpleView(className: 'BView', annotation: ', isInitial: true'),
       };
 
       // Act
@@ -341,7 +341,7 @@ void main() {
       final files = {
         'a_view.dart': simpleView(
           className: 'AView',
-          annotation: ', initial: true',
+          annotation: ', isInitial: true',
           parameters: 'required this.id',
           fields: 'final int id;',
         ),
@@ -427,13 +427,13 @@ Widget _grow(BuildContext context, Animation<double> animation,
 
     test('gesturePop false reaches the route', () async {
       // Arrange
-      final files = {'pay_view.dart': simpleView(className: 'PayView', annotation: ', gesturePop: false')};
+      final files = {'pay_view.dart': simpleView(className: 'PayView', annotation: ', isGesturePopAllowed: false')};
 
       // Act
       final outcome = await fixture.build(scenario: 'gesture_pop', files: files);
 
       // Assert
-      expect(outcome.code, contains('gesturePop: false'));
+      expect(outcome.code, contains('isGesturePopAllowed: false'));
     });
   });
 }

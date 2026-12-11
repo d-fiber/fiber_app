@@ -113,7 +113,7 @@ final class ViewReader {
       folders: _foldersOf(view: view, path: path),
       parameters: parameters,
       transition: transition,
-      gesturePop: annotation.gesturePop,
+      isGesturePopAllowed: annotation.isGesturePopAllowed,
     );
   }
 

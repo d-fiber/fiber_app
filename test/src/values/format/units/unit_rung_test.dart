@@ -36,10 +36,10 @@ void main() {
     const rung = UnitRung(unit: .milliliter, value: 999.4, digits: 0, next: 1000);
 
     // Act
-    final holds = rung.holdsTheMeasure;
+    final isHolding = rung.isHoldingTheMeasure;
 
     // Assert
-    expect(holds, isTrue);
+    expect(isHolding, isTrue);
   });
 
   test('passes a measure that rounds up to the next rung', () {
@@ -47,10 +47,10 @@ void main() {
     const rung = UnitRung(unit: .milliliter, value: 999.6, digits: 0, next: 1000);
 
     // Act
-    final holds = rung.holdsTheMeasure;
+    final isHolding = rung.isHoldingTheMeasure;
 
     // Assert
-    expect(holds, isFalse);
+    expect(isHolding, isFalse);
   });
 
   test('the top rung holds any measure', () {
@@ -58,10 +58,10 @@ void main() {
     const rung = UnitRung(unit: .cubicMeter, value: 1000000, digits: 1);
 
     // Act
-    final holds = rung.holdsTheMeasure;
+    final isHolding = rung.isHoldingTheMeasure;
 
     // Assert
-    expect(holds, isTrue);
+    expect(isHolding, isTrue);
   });
 
   test('rounds the magnitude to the decimals shown', () {

@@ -37,19 +37,19 @@ import 'package:flutter/foundation.dart';
 
 /// Collects what goes wrong while the monkey plays, between [start] and
 /// [stop]: errors reported to `FlutterError` or uncaught, notifies after
-/// dispose, notifiers created (with [checkLeaks]) and useless notifies
-/// (with [checkUselessNotifies]).
+/// dispose, notifiers created (with [isCheckingLeaks]) and useless notifies
+/// (with [isCheckingUselessNotifies]).
 @internal
 final class MonkeyObserver {
   /// Whether a notify after dispose is a problem.
-  final bool checkNotifyAfterDispose;
+  final bool isCheckingNotifyAfterDispose;
 
   /// Whether a useless notify is a problem.
-  final bool checkUselessNotifies;
+  final bool isCheckingUselessNotifies;
 
   /// Whether a notifier left undisposed or holding subscriptions is a
   /// problem.
-  final bool checkLeaks;
+  final bool isCheckingLeaks;
   final List<FlutterErrorDetails> _errors = [];
   final List<String> _warnings = [];
   final List<ProviderNotifier<Object?>> _created = [];
@@ -59,21 +59,21 @@ final class MonkeyObserver {
 
   /// An observer running the checks of `monkeyTest` of the same names.
   MonkeyObserver({
-    required this.checkNotifyAfterDispose,
-    required this.checkUselessNotifies,
-    required this.checkLeaks,
+    required this.isCheckingNotifyAfterDispose,
+    required this.isCheckingUselessNotifies,
+    required this.isCheckingLeaks,
   }) {
     _listeners = RunListeners(
       onError: _errors.add,
       onNotifyAfterDispose: _warnings.add,
-      onCreated: checkLeaks ? _created.add : null,
+      onCreated: isCheckingLeaks ? _created.add : null,
     );
   }
 
   /// Starts collecting.
   void start() {
     _listeners.start();
-    if (checkUselessNotifies) {
+    if (isCheckingUselessNotifies) {
       _tracking.start();
       _uselessNotifiesBefore = ProviderDebug.stats.uselessNotifies;
     }
@@ -82,7 +82,7 @@ final class MonkeyObserver {
   /// Stops collecting and restores what [start] changed.
   void stop() {
     _listeners.stop();
-    if (checkUselessNotifies) {
+    if (isCheckingUselessNotifies) {
       _tracking.stop();
     }
   }
@@ -101,18 +101,18 @@ final class MonkeyObserver {
   ///
   /// Leaks are judged only at the end of the test ([isEndOfTest]), and a
   /// notifier never disposed only once the screen was removed
-  /// ([isUnmounted]).
-  List<String> problems({required bool isEndOfTest, required bool isUnmounted}) => [
+  /// ([isScreenRemoved]).
+  List<String> problems({required bool isEndOfTest, required bool isScreenRemoved}) => [
     for (final error in _errors) error.toString(),
-    if (checkNotifyAfterDispose) ..._warnings,
-    if (checkLeaks && isEndOfTest) ?_describeLeaks(isUnmounted),
-    if (checkUselessNotifies) ?_describeUselessNotifies(),
+    if (isCheckingNotifyAfterDispose) ..._warnings,
+    if (isCheckingLeaks && isEndOfTest) ?_describeLeaks(isScreenRemoved),
+    if (isCheckingUselessNotifies) ?_describeUselessNotifies(),
   ];
 
-  String? _describeLeaks(bool requireDisposed) {
-    final leaks = describeLeaks(notifiers: _created, requireDisposed: requireDisposed);
+  String? _describeLeaks(bool isDisposeRequired) {
+    final leaks = describeLeaks(notifiers: _created, isDisposeRequired: isDisposeRequired);
     if (leaks.isEmpty) return null;
-    return 'Leaks (checkLeaks):\n${indentLines(lines: leaks, indent: '  ')}';
+    return 'Leaks (isCheckingLeaks):\n${indentLines(lines: leaks, indent: '  ')}';
   }
 
   String? _describeUselessNotifies() {

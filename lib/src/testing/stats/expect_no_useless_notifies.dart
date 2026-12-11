@@ -48,7 +48,7 @@ import 'package:flutter_test/flutter_test.dart';
 /// expectNoUselessNotifies();
 /// ```
 void expectNoUselessNotifies({ChangeNotifier? notifier, String? reason}) {
-  if (!ProviderDebug.enabled) {
+  if (!ProviderDebug.isEnabled) {
     fail(
       'expectNoUselessNotifies: ProviderDebug is not enabled. '
       'Call resetProviderStats() (e.g. in setUp) first.',

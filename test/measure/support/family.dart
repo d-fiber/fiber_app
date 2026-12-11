@@ -133,10 +133,10 @@ void testFamily<Q extends Quantity<Q, U>, U extends ScaledUnit>({
       final converted = first.toUnit(units.first);
 
       // Act
-      final same = first == converted;
+      final isSame = first == converted;
 
       // Assert
-      expect(same, isTrue);
+      expect(isSame, isTrue);
       expect(first.hashCode, converted.hashCode);
       expect(first.compareTo(converted), 0);
     });

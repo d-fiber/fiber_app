@@ -72,8 +72,8 @@ void main() {
     // Assert
     expect(options.csv, 'strings.csv');
     expect(options.output, 'lib/s.g.dart');
-    expect(options.failOnUnused, isTrue);
-    expect(options.includeTests, isFalse);
+    expect(options.isFailingOnUnused, isTrue);
+    expect(options.isIncludingTests, isFalse);
   });
 
   test('writes lib/gen/app/strings.g.dart without --output', () {

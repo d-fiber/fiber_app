@@ -35,11 +35,11 @@ import 'package:flutter_test/flutter_test.dart';
 /// `autoUpdateGoldenFiles` is restored before the test ends, as the binding
 /// checks it.
 Future<void> withGoldenUpdates({required Future<void> Function() body, required bool isUpdating}) async {
-  final previous = autoUpdateGoldenFiles;
+  final isAutoUpdateBefore = autoUpdateGoldenFiles;
   autoUpdateGoldenFiles = isUpdating;
   try {
     await body();
   } finally {
-    autoUpdateGoldenFiles = previous;
+    autoUpdateGoldenFiles = isAutoUpdateBefore;
   }
 }

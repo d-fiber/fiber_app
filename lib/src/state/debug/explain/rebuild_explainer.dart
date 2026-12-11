@@ -94,7 +94,7 @@ final class _Reason {
 }
 
 _Reason _reasonOf({required ConsumerRecord record, required NotifierRecord notifier, required DebugBuild build}) {
-  DebugSnapshotDiff? diff() => build.hasSelect && !debugSnapshotsEqual(a: build.previousSnapshot, b: build.snapshot)
+  DebugSnapshotDiff? diff() => build.isSelecting && !debugSnapshotsEqual(a: build.previousSnapshot, b: build.snapshot)
       ? debugSnapshotDiff(before: build.previousSnapshot, after: build.snapshot)
       : null;
 
@@ -111,21 +111,21 @@ _Reason _reasonOf({required ConsumerRecord record, required NotifierRecord notif
     return _Reason(
       reason: RebuildReason.parentRebuilt,
       // Only when the previous build selected too.
-      changes: record.hasSelect ? diff() : null,
+      changes: record.isSelecting ? diff() : null,
       childNote: _childNote(before: record.lastChild, after: build.child),
     );
   }
   if (record.isShown) {
     return _Reason(reason: RebuildReason.shownAgain, changes: diff());
   }
-  if (build.hasSelect) {
+  if (build.isSelecting) {
     if (diff() case final changes?) {
       return _Reason(reason: RebuildReason.selectChanged, changes: changes);
     }
   }
   // Same notifier as the last build here: the notifies since are its own.
   final notifies = notifier.totalNotifies - record.notifiesSeen;
-  if (!build.hasSelect && notifies > 0) {
+  if (!build.isSelecting && notifies > 0) {
     return const _Reason(reason: RebuildReason.noSelect);
   }
   return const _Reason(reason: RebuildReason.other);
@@ -133,12 +133,12 @@ _Reason _reasonOf({required ConsumerRecord record, required NotifierRecord notif
 
 void _countSelectChange({required ConsumerRecord record, required DebugSnapshotDiff changes}) {
   record.selectChanges++;
-  if (changes.sameText) {
+  if (changes.isSameText) {
     record
       ..sameTextChanges += 1
       ..lastSameTextChange = changes.changes.first;
   }
-  if (changes.record) {
+  if (changes.isRecording) {
     record.recordChanges++;
   }
 }

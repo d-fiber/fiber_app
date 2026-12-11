@@ -81,15 +81,18 @@ void main() {
       const before = FiberPlatformScope(platform: FiberPlatform.ios, child: SizedBox());
 
       // Act
-      final same = const FiberPlatformScope(platform: FiberPlatform.ios, child: SizedBox()).updateShouldNotify(before);
-      final other = const FiberPlatformScope(
+      final isSame = const FiberPlatformScope(
+        platform: FiberPlatform.ios,
+        child: SizedBox(),
+      ).updateShouldNotify(before);
+      final isNotifyingOther = const FiberPlatformScope(
         platform: FiberPlatform.android,
         child: SizedBox(),
       ).updateShouldNotify(before);
 
       // Assert
-      expect(same, isFalse);
-      expect(other, isTrue);
+      expect(isSame, isFalse);
+      expect(isNotifyingOther, isTrue);
     });
   });
 }

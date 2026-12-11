@@ -54,7 +54,7 @@ extension ProviderReadExtension on BuildContext {
   /// not a supertype.
   T read<T extends ChangeNotifier>() {
     assert(
-      debugIsCreatingNotifier || !_debugIsBuilding(this),
+      isDebugCreatingNotifier || !_debugIsBuilding(this),
       'context.read<$T>() was called while $widget was building. '
       'context.read does not rebuild the widget when the $T is replaced, '
       'so the widget could show a stale value. Use the Provider given to '

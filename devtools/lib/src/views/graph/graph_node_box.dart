@@ -121,7 +121,7 @@ final class _NodeAppearance {
       cornerRadius: 6,
       subtitle:
           '${consumer.builds} builds, ${consumer.skippedNotifies} skipped'
-          '${consumer.hasSelect ? '' : ', no select'}',
+          '${consumer.isSelecting ? '' : ', no select'}',
       tooltip: [
         consumer.widgetType,
         ?consumer.location,

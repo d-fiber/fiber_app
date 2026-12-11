@@ -124,6 +124,6 @@ void main() {
     await tester.pumpWidget(const SizedBox());
 
     // Assert
-    expect(notifiers.every((p) => p.disposed), isTrue);
+    expect(notifiers.every((p) => p.isDisposed), isTrue);
   });
 }

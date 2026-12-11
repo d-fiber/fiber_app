@@ -52,13 +52,13 @@ enum ProviderExtension {
   /// answers its state and badges.
   overlay('ext.provider.overlay'),
 
-  /// Reads or writes `ProviderDebug.explainRebuilds` (`enabled`) and
+  /// Reads or writes `ProviderDebug.isExplainingRebuilds` (`enabled`) and
   /// `explainFirstBuilds`.
   ///
   /// Older versions of provider do not answer it.
   explainRebuilds('ext.provider.explainRebuilds'),
 
-  /// Reads or writes `ProviderDebug.warnOnUselessNotify` (`enabled`).
+  /// Reads or writes `ProviderDebug.isWarningOnUselessNotify` (`enabled`).
   warnOnUselessNotify('ext.provider.warnOnUselessNotify');
 
   /// The name of the service extension, as registered by the runtime.

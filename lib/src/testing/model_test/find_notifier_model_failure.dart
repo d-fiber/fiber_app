@@ -61,12 +61,12 @@ Future<ModelTestResult> findNotifierModelFailure<T extends ChangeNotifier>({
   int runs = 100,
   int maxSteps = 30,
   int? seed,
-  bool fakeAsync = false,
+  bool isFakeAsync = false,
   Duration? maxElapse,
-  bool checkNotifyAfterDispose = true,
-  bool checkUnhandledErrors = true,
-  bool checkPendingTimers = true,
-  bool checkLeaks = false,
+  bool isCheckingNotifyAfterDispose = true,
+  bool isCheckingUnhandledErrors = true,
+  bool isCheckingPendingTimers = true,
+  bool isCheckingLeaks = false,
   NotifierSnapshot<T>? uselessNotifySnapshot,
   int maxShrinks = 2000,
 }) async {
@@ -75,10 +75,10 @@ Future<ModelTestResult> findNotifierModelFailure<T extends ChangeNotifier>({
     actions.every((action) => actions.where((other) => other.name == action.name).length == 1),
     'notifierModelTest: action names must be unique',
   );
-  assert(maxElapse == null || fakeAsync, 'notifierModelTest: maxElapse needs fakeAsync: true');
+  assert(maxElapse == null || isFakeAsync, 'notifierModelTest: maxElapse needs isFakeAsync: true');
   assert(runs > 0 && maxSteps > 0, 'runs and maxSteps must be positive');
   final actualSeed = seed ?? newRandomSeed();
-  final mode = ModelRunMode.of(fakeAsync: fakeAsync, maxElapse: maxElapse);
+  final mode = ModelRunMode.of(isFakeAsync: isFakeAsync, maxElapse: maxElapse);
   final search = ModelFailureSearch<T>(
     runner: ModelRunner<T>(
       settings: ModelSettings<T>(
@@ -86,10 +86,10 @@ Future<ModelTestResult> findNotifierModelFailure<T extends ChangeNotifier>({
         actions: actions,
         invariants: invariants,
         maxElapse: mode.maxElapse,
-        checkNotifyAfterDispose: checkNotifyAfterDispose,
-        checkUnhandledErrors: checkUnhandledErrors,
-        checkPendingTimers: checkPendingTimers,
-        checkLeaks: checkLeaks,
+        isCheckingNotifyAfterDispose: isCheckingNotifyAfterDispose,
+        isCheckingUnhandledErrors: isCheckingUnhandledErrors,
+        isCheckingPendingTimers: isCheckingPendingTimers,
+        isCheckingLeaks: isCheckingLeaks,
         uselessNotifySnapshot: uselessNotifySnapshot,
       ),
       mode: mode,

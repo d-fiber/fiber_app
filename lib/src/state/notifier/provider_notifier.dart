@@ -83,23 +83,23 @@ import 'package:flutter/widgets.dart';
 abstract class ProviderNotifier<T> with ChangeNotifier {
   /// Whether a `notifyListeners()` received after [dispose] prints a
   /// warning in debug mode, once per calling line. `true` by default.
-  static bool debugWarnNotifyAfterDispose = true;
+  static bool isDebugWarningNotifyAfterDispose = true;
 
   /// The state a view reads to render.
   final T state;
   final NotifierResources _resources = NotifierResources();
-  bool _disposed = false;
+  bool _isDisposed = false;
 
   /// A notifier holding [state].
   ProviderNotifier(this.state) {
     assert(() {
-      debugReportNotifierLifecycle(notifier: this, created: true);
+      debugReportNotifierLifecycle(notifier: this, isCreated: true);
       return true;
     }());
   }
 
   /// Whether [dispose] was called.
-  bool get disposed => _disposed;
+  bool get isDisposed => _isDisposed;
 
   /// Writes the logs of this provider, the only part of the app that can.
   ///
@@ -131,10 +131,10 @@ abstract class ProviderNotifier<T> with ChangeNotifier {
   /// Tells the view that [state] changed, unless this notifier is disposed.
   ///
   /// After [dispose], the call is ignored instead of throwing, see
-  /// [debugWarnNotifyAfterDispose].
+  /// [isDebugWarningNotifyAfterDispose].
   @override
   void notifyListeners() {
-    if (_disposed) {
+    if (_isDisposed) {
       assert(() {
         debugReportNotifyAfterDispose(notifier: this, stackTrace: StackTrace.current);
         return true;
@@ -257,7 +257,7 @@ abstract class ProviderNotifier<T> with ChangeNotifier {
   ///
   /// Values are compared like in `ProviderBuilder(select:)`: collections by
   /// content, a [Versioned] by its version. With
-  /// [fireImmediately], [onChange] is also called now with the current
+  /// [isFiredImmediately], [onChange] is also called now with the current
   /// value. The listener is removed when this notifier is disposed, or when
   /// the returned function is called. Two notifiers that keep changing each
   /// other are stopped after 100 rounds, with an assertion error in debug.
@@ -266,13 +266,13 @@ abstract class ProviderNotifier<T> with ChangeNotifier {
     required S source,
     required void Function(V value) onChange,
     required V Function(S source) select,
-    bool fireImmediately = false,
+    bool isFiredImmediately = false,
   }) {
-    if (_disposed) return _doNothing;
+    if (_isDisposed) return _doNothing;
     final listener = SelectListener<S, V>(owner: this, source: source, select: select, onChange: onChange);
     _resources.listeners.add(listener);
     listener.listen();
-    if (fireImmediately) {
+    if (isFiredImmediately) {
       onChange(listener.value);
     }
     return () => _resources.removeListener(listener);
@@ -282,15 +282,15 @@ abstract class ProviderNotifier<T> with ChangeNotifier {
   /// disposes the notifier.
   @override
   void dispose() {
-    final wasDisposed = _disposed;
+    final isDisposedBefore = _isDisposed;
     // First: a dispose refused during a notify leaves the notifier working,
     // so that the dispose made later releases it.
     super.dispose();
-    _disposed = true;
+    _isDisposed = true;
     _resources.release();
     assert(() {
-      if (!wasDisposed) {
-        debugReportNotifierLifecycle(notifier: this, created: false);
+      if (!isDisposedBefore) {
+        debugReportNotifierLifecycle(notifier: this, isCreated: false);
       }
       return true;
     }());
@@ -301,8 +301,8 @@ abstract class ProviderNotifier<T> with ChangeNotifier {
 
 /// The listeners added by `debugAddNotifierLifecycleListener`.
 @internal
-final DebugListeners<void Function(ProviderNotifier<Object?> notifier, bool created)> debugNotifierLifecycleListeners =
-    DebugListeners();
+final DebugListeners<void Function(ProviderNotifier<Object?> notifier, bool isCreated)>
+debugNotifierLifecycleListeners = DebugListeners();
 
 /// The listeners added by `debugAddNotifyAfterDisposeListener`.
 @internal
@@ -311,15 +311,15 @@ final DebugListeners<void Function(ProviderNotifier<Object?> notifier, String si
 
 /// Tells the lifecycle listeners that [notifier] was created or disposed.
 @internal
-void debugReportNotifierLifecycle({required ProviderNotifier<Object?> notifier, required bool created}) {
-  debugNotifierLifecycleListeners.forEach((listener) => listener(notifier, created));
+void debugReportNotifierLifecycle({required ProviderNotifier<Object?> notifier, required bool isCreated}) {
+  debugNotifierLifecycleListeners.forEach((listener) => listener(notifier, isCreated));
 }
 
 /// Tells the listeners, and warns once per calling line, that [notifier]
 /// received a `notifyListeners()` after it was disposed.
 @internal
 void debugReportNotifyAfterDispose({required ProviderNotifier<Object?> notifier, required StackTrace stackTrace}) {
-  final isWarning = ProviderNotifier.debugWarnNotifyAfterDispose;
+  final isWarning = ProviderNotifier.isDebugWarningNotifyAfterDispose;
   if (!isWarning && debugNotifyAfterDisposeListeners.isEmpty) return;
   final site = debugNotifyCallSite(stackTrace);
   debugNotifyAfterDisposeListeners.forEach((listener) => listener(notifier, site));

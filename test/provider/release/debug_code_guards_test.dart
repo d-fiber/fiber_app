@@ -104,14 +104,14 @@ void main() {
     expect(
       host,
       contains(
-        'void debugRebuildOverlayToggled(bool value) {\n'
+        'void debugRebuildOverlayToggled(bool isShown) {\n'
         '  if (!kDebugMode) return;',
       ),
     );
     expect(
       debug,
       contains(
-        'static set showRebuildOverlay(bool value) {\n'
+        'static set isRebuildOverlayShown(bool value) {\n'
         '    if (!kDebugMode) return;',
       ),
     );
@@ -149,7 +149,7 @@ void main() {
       notifier,
       contains(
         '    assert(() {\n'
-        '      debugReportNotifierLifecycle(notifier: this, created: true);',
+        '      debugReportNotifierLifecycle(notifier: this, isCreated: true);',
       ),
       reason: 'the hooks called by ProviderNotifier itself are inside asserts',
     );

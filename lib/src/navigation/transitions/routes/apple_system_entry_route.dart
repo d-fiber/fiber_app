@@ -54,7 +54,7 @@ final class AppleSystemEntryRoute extends CupertinoEntryRoute {
     BuildContext context,
     Animation<double> animation,
     Animation<double> secondaryAnimation,
-    bool allowSnapshotting,
+    bool isSnapshottingAllowed,
     Widget? child,
   ) {
     final curved = CurvedAnimation(

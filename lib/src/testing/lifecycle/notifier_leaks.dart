@@ -34,18 +34,19 @@ import 'package:flutter/foundation.dart';
 /// What [notifiers], created during a run of the kit, still hold: one line
 /// per leak, empty when there is none.
 ///
-/// A notifier not disposed is a leak only when [requireDisposed] is `true`
+/// A notifier not disposed is a leak only when [isDisposeRequired] is `true`
 /// (its screen was unmounted). A disposed notifier that still holds
 /// subscriptions usually has a `dispose()` override that does not call
 /// `super.dispose()`.
 @internal
-List<String> describeLeaks({required Iterable<ProviderNotifier<Object?>> notifiers, required bool requireDisposed}) => [
-  for (final notifier in notifiers)
-    if (!notifier.disposed && requireDisposed)
-      '${describeIdentity(notifier)} was created and never disposed'
-    else if (notifier.disposed && !debugLiveSubscriptions(notifier).isEmpty)
-      _describeHeldSubscriptions(notifier),
-];
+List<String> describeLeaks({required Iterable<ProviderNotifier<Object?>> notifiers, required bool isDisposeRequired}) =>
+    [
+      for (final notifier in notifiers)
+        if (!notifier.isDisposed && isDisposeRequired)
+          '${describeIdentity(notifier)} was created and never disposed'
+        else if (notifier.isDisposed && !debugLiveSubscriptions(notifier).isEmpty)
+          _describeHeldSubscriptions(notifier),
+    ];
 
 String _describeHeldSubscriptions(ProviderNotifier<Object?> notifier) =>
     '${describeIdentity(notifier)} was disposed but still holds '

@@ -89,7 +89,7 @@ void main() {
     await tester.pumpWidget(const SizedBox());
 
     // Assert
-    expect(counter.disposed, isTrue);
+    expect(counter.isDisposed, isTrue);
   });
 
   testWidgets('a reset rebuilds the count and nothing else', (tester) async {
@@ -171,8 +171,8 @@ void main() {
       widget: const MaterialApp(home: CounterView()),
       steps: 200,
       seed: 1,
-      checkUselessNotifies: true,
-      checkLeaks: true,
+      isCheckingUselessNotifies: true,
+      isCheckingLeaks: true,
     );
 
     // Assert

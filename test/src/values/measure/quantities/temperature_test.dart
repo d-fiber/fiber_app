@@ -155,10 +155,10 @@ void main() {
     ];
 
     // Act
-    final equal = zeros.every((zero) => zero == Temperature.absoluteZero);
+    final isEqual = zeros.every((zero) => zero == Temperature.absoluteZero);
 
     // Assert
-    expect(equal, isTrue);
+    expect(isEqual, isTrue);
   });
 
   test('a temperature below absolute zero throws BelowAbsoluteZeroError', () {
@@ -196,10 +196,10 @@ void main() {
     final kelvin = Temperature.kelvin(273.15);
 
     // Act
-    final equal = celsius == kelvin;
+    final isEqual = celsius == kelvin;
 
     // Assert
-    expect(equal, isTrue);
+    expect(isEqual, isTrue);
     expect(celsius.hashCode, kelvin.hashCode);
     expect(celsius.compareTo(kelvin), 0);
   });

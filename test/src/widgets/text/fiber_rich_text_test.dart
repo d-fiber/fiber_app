@@ -123,7 +123,7 @@ void main() {
     await _pump(
       tester,
       FiberRichText(
-        items: [FiberRichTextItem('Link', onTap: () => taps++, hapticFeedback: false)],
+        items: [FiberRichTextItem('Link', onTap: () => taps++, isHapticFeedbackOn: false)],
         style: _style,
       ),
     );
@@ -165,7 +165,7 @@ void main() {
             icon: const ThemeIcon.all(IconGlyph(IconData(0xe5c8), scale: 1.5)),
             iconPosition: FiberRichTextIconPosition.right,
             onTap: () => taps++,
-            hapticFeedback: false,
+            isHapticFeedbackOn: false,
           ),
         ],
         style: _style,

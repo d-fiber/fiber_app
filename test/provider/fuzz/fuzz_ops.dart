@@ -50,26 +50,26 @@ final class MutOp extends Op {
   final int kind;
   final int a;
   final int b;
-  final bool notify;
+  final bool isNotifying;
 
-  const MutOp({required this.k, required this.kind, required this.a, required this.b, this.notify = true});
+  const MutOp({required this.k, required this.kind, required this.a, required this.b, this.isNotifying = true});
 
   @override
   Future<void> run(Runner r) async {
     final n = r.world.ns[k];
     if (n == null) return;
     mutate(st: n.state, kind: kind, a: a, b: b);
-    if (notify) {
+    if (isNotifying) {
       n.notify();
     } else {
       r.world
         ..mutatedSilently.add(n)
-        ..silentSinceSettle = true;
+        ..isSilentSinceSettle = true;
     }
   }
 
   @override
-  String toString() => 'Mut(n$k, ${describeMutation(kind: kind, a: a, b: b)}${notify ? '' : ', NO notify'})';
+  String toString() => 'Mut(n$k, ${describeMutation(kind: kind, a: a, b: b)}${isNotifying ? '' : ', NO notify'})';
 }
 
 /// Many notifies in a row on notifier [k]: alternately the mutation [kind]
@@ -241,7 +241,7 @@ final class SlotOp extends Op {
       case 0:
         w.slots.remove(slot);
       case 1:
-        slot.mounted = !slot.mounted;
+        slot.isMounted = !slot.isMounted;
       case 2:
         slot.watch = value % catalog.length;
       case 3:
@@ -255,9 +255,9 @@ final class SlotOp extends Op {
       case 8:
         slot.nest = value % nestModes.length;
       case 9:
-        slot.noSelect = !slot.noSelect;
+        slot.isSelectSkipped = !slot.isSelectSkipped;
       case 10:
-        slot.updateWhenHidden = !slot.updateWhenHidden;
+        slot.isUpdatingWhenHidden = !slot.isUpdatingWhenHidden;
     }
     w.invalidateSlots();
   }
@@ -338,7 +338,7 @@ final class WorldOp extends Op {
     switch (what) {
       case 0:
         for (final n in w.retired) {
-          if (!n.disposed) {
+          if (!n.isDisposed) {
             n.dispose();
           }
         }
@@ -355,14 +355,14 @@ final class WorldOp extends Op {
         r.checkErrors();
       case 3:
         w
-          ..slotsInLayoutBuilder = !w.slotsInLayoutBuilder
+          ..isSlottedInLayoutBuilder = !w.isSlottedInLayoutBuilder
           ..invalidateSlots();
       case 4:
         w
-          ..layoutFirst = !w.layoutFirst
+          ..isLayoutFirst = !w.isLayoutFirst
           ..rebuildHost?.call();
       case 5:
-        w.tickerOn = !w.tickerOn;
+        w.isTickerOn = !w.isTickerOn;
         w.rebuildTickerMode?.call();
     }
   }

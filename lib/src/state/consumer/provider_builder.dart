@@ -74,7 +74,7 @@ typedef ProviderChildBuilderCallback<T> = Widget Function(T provider, Widget chi
 ///
 /// Several notifies in a row cause at most one rebuild per frame, and a
 /// screen that is not visible (covered by another route, an inactive tab)
-/// catches up when it is shown again, see [updateWhenHidden].
+/// catches up when it is shown again, see [isUpdatingWhenHidden].
 ///
 /// In a list, use one `ProviderBuilder` per row, each selecting what its
 /// row shows, so a change rebuilds only the rows it touches:
@@ -119,7 +119,7 @@ final class ProviderBuilder<T extends ChangeNotifier> extends StatefulWidget {
   /// or in an inactive tab waits: when it is shown again, it rebuilds once
   /// if what it selects changed meanwhile. Set it to `true` for a part that
   /// must stay current while hidden, such as one that starts an animation.
-  final bool updateWhenHidden;
+  final bool isUpdatingWhenHidden;
 
   /// A builder of the part of the screen that follows the notifier `T`.
   const ProviderBuilder({
@@ -127,7 +127,7 @@ final class ProviderBuilder<T extends ChangeNotifier> extends StatefulWidget {
     required ProviderBuilderCallback<T> this.builder,
     this.select,
     this.debugLabel,
-    this.updateWhenHidden = false,
+    this.isUpdatingWhenHidden = false,
   }) : childBuilder = null,
        child = null;
 
@@ -153,7 +153,7 @@ final class ProviderBuilder<T extends ChangeNotifier> extends StatefulWidget {
     required Widget this.child,
     this.select,
     this.debugLabel,
-    this.updateWhenHidden = false,
+    this.isUpdatingWhenHidden = false,
   }) : childBuilder = builder,
        builder = null;
 
@@ -170,13 +170,13 @@ final class _ProviderBuilderState<T extends ChangeNotifier> extends ConsumerStat
 
   /// Whether [build] checks the selected value before rebuilding, because
   /// this state was marked dirty only since an ancestor builder was.
-  bool _shouldCheckOnBuild = false;
+  bool _isCheckOnBuildNeeded = false;
 
   /// The nearest `ProviderBuilder` above, whatever its notifier.
   _ProviderBuilderState<ChangeNotifier>? _parentBuilder;
 
   @override
-  bool get updateWhenHidden => widget.updateWhenHidden;
+  bool get isUpdatingWhenHidden => widget.isUpdatingWhenHidden;
 
   @override
   RebuildOverlayKind get debugOverlayKind => RebuildOverlayKind.builder;
@@ -198,19 +198,19 @@ final class _ProviderBuilderState<T extends ChangeNotifier> extends ConsumerStat
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    _shouldCheckOnBuild = false;
+    _isCheckOnBuildNeeded = false;
   }
 
   @override
   void didUpdateWidget(ProviderBuilder<T> oldWidget) {
     super.didUpdateWidget(oldWidget);
-    _shouldCheckOnBuild = false;
+    _isCheckOnBuildNeeded = false;
   }
 
   @override
   void reassemble() {
     super.reassemble();
-    _shouldCheckOnBuild = false;
+    _isCheckOnBuildNeeded = false;
   }
 
   @override
@@ -221,8 +221,8 @@ final class _ProviderBuilderState<T extends ChangeNotifier> extends ConsumerStat
   }
 
   @override
-  void didShow({required bool hasMissedNotifies}) {
-    if (kDebugMode && hasMissedNotifies) {
+  void didShow({required bool isNotifyMissed}) {
+    if (kDebugMode && isNotifyMissed) {
       debugProviderConsumerShown(this);
     }
   }
@@ -235,7 +235,7 @@ final class _ProviderBuilderState<T extends ChangeNotifier> extends ConsumerStat
       return;
     }
     if (_isAncestorDirty()) {
-      _shouldCheckOnBuild = true;
+      _isCheckOnBuildNeeded = true;
       if (kDebugMode) {
         debugProviderConsumerCheckOnBuild(this);
       }
@@ -252,8 +252,8 @@ final class _ProviderBuilderState<T extends ChangeNotifier> extends ConsumerStat
   @override
   Widget buildWith({required T notifier, required int version}) {
     final select = widget.select;
-    if (_shouldCheckOnBuild) {
-      _shouldCheckOnBuild = false;
+    if (_isCheckOnBuildNeeded) {
+      _isCheckOnBuildNeeded = false;
       final last = _lastChild;
       if (select != null && last != null && _isUnchanged(notifier: notifier, select: select)) {
         _skip(version);
@@ -271,7 +271,7 @@ final class _ProviderBuilderState<T extends ChangeNotifier> extends ConsumerStat
         DebugBuild(
           state: this,
           notifier: notifier,
-          hasSelect: select != null,
+          isSelecting: select != null,
           debugLabel: widget.debugLabel,
           child: widget.child,
           isFirstBuild: _lastChild == null,

@@ -74,7 +74,7 @@ void main() {
     expect(service.calls, ['stats', 'overlay(null)', 'explainRebuilds(null)']);
     expect(controller.stats?.consumers, hasLength(5));
     expect(controller.overlay?.isShown, isTrue);
-    expect(controller.explainRebuilds, isFalse);
+    expect(controller.isExplainingRebuilds, isFalse);
     expect(controller.error, isNull);
   });
 
@@ -313,7 +313,7 @@ void main() {
 
       // Act
       final all = controller.visibleEvents.length;
-      controller.showsFirstBuilds = false;
+      controller.isShowingFirstBuilds = false;
 
       // Assert
       expect(controller.visibleEvents.length, all - 5);
@@ -341,7 +341,7 @@ void main() {
     await controller.setExplainRebuilds(true);
 
     // Assert
-    expect(controller.explainRebuilds, isTrue);
+    expect(controller.isExplainingRebuilds, isTrue);
 
     // Act
     service.emit(rebuild(consumerId: 1, label: 'x'));
@@ -359,13 +359,13 @@ void main() {
 
   test('explainRebuilds not available', () async {
     // Arrange
-    service.supportsExplainRebuilds = false;
+    service.isExplainRebuildsSupported = false;
 
     // Act
     await controller.setExplainRebuilds(true);
 
     // Assert
-    expect(controller.explainRebuilds, isNull);
+    expect(controller.isExplainingRebuilds, isNull);
     expect(controller.error, contains('explainRebuilds is not available'));
   });
 

@@ -57,7 +57,7 @@ AssetsInput readAssetsInput({required List<String> arguments, required String pr
   _checkOutputPlace(output: options.output, root: options.root);
   _checkPubspec(project: project, access: access);
   final assets = readAssetTree(project: project, root: options.root);
-  if (access.guardsOutput) {
+  if (access.isGuardingOutput) {
     _checkOutputAuthor(project: project, output: options.output);
   }
   return AssetsInput(
@@ -93,7 +93,7 @@ void _checkPubspec({required String project, required CommandAccess access}) {
   final pubspec = pubspecFileOf(project);
   if (pubspec.existsSync()) {
     checkPubspec(yaml: pubspec.readAsStringSync(), project: project);
-  } else if (access.needsPubspec) {
+  } else if (access.isPubspecNeeded) {
     throw PubspecNotFound(project: p.normalize(p.absolute(project)), parent: _parentWithPubspec(project));
   }
 }

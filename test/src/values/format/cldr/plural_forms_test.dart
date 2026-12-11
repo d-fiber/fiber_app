@@ -62,7 +62,7 @@ void main() {
 
     // Act
     final dropped = forms.format(category: .one, number: '-1');
-    final kept = forms.format(category: .one, number: '-1', needsNumber: true);
+    final kept = forms.format(category: .one, number: '-1', isNumberNeeded: true);
 
     // Assert
     expect(dropped, 'ساعة');

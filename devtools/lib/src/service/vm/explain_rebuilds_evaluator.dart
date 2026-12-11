@@ -33,7 +33,7 @@ import 'package:fiber_provider_devtools/src/protocol/provider_extension.dart';
 import 'package:fiber_provider_devtools/src/protocol/provider_protocol.dart';
 import 'package:vm_service/vm_service.dart';
 
-/// Reads or writes `ProviderDebug.explainRebuilds` by evaluating an expression
+/// Reads or writes `ProviderDebug.isExplainingRebuilds` by evaluating an expression
 /// in [ProviderProtocol.debugLibrary], for runtimes without
 /// [ProviderExtension.explainRebuilds].
 ///
@@ -47,9 +47,9 @@ final class ExplainRebuildsEvaluator {
   /// An evaluator that evaluates through [manager].
   ExplainRebuildsEvaluator(ServiceManager manager) : _manager = manager;
 
-  /// The value of `ProviderDebug.explainRebuilds` in the app of [service],
-  /// written first when [newValue] is not `null`, or `null` on any failure.
-  Future<bool?> evaluate({required VmService service, required bool? newValue}) async {
+  /// The value of `ProviderDebug.isExplainingRebuilds` in the app of [service],
+  /// written first when [isEnabled] is not `null`, or `null` on any failure.
+  Future<bool?> evaluate({required VmService service, required bool? isEnabled}) async {
     try {
       final isAlive = _isAlive ??= Disposable();
       final library = _debugLibrary ??= EvalOnDartLibrary(
@@ -57,9 +57,9 @@ final class ExplainRebuildsEvaluator {
         service,
         serviceManager: _manager,
       );
-      final expression = newValue == null
-          ? 'ProviderDebug.explainRebuilds'
-          : 'ProviderDebug.explainRebuilds = $newValue';
+      final expression = isEnabled == null
+          ? 'ProviderDebug.isExplainingRebuilds'
+          : 'ProviderDebug.isExplainingRebuilds = $isEnabled';
       final result = await library.eval(expression, isAlive: isAlive, shouldLogError: false);
       return switch (result?.valueAsString) {
         'true' => true,

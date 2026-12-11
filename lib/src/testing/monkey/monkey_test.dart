@@ -59,14 +59,14 @@ import 'package:flutter_test/flutter_test.dart';
 ///
 /// - an exception thrown by a callback or a build, or an error nobody
 ///   caught;
-/// - [checkNotifyAfterDispose]: a `ProviderNotifier` that notifies after its
+/// - [isCheckingNotifyAfterDispose]: a `ProviderNotifier` that notifies after its
 ///   screen was closed, from an async method or a subscription still running;
-/// - [checkUselessNotifies]: a useless notify (see
+/// - [isCheckingUselessNotifies]: a useless notify (see
 ///   `expectNoUselessNotifies`);
-/// - [checkLeaks]: at the end, a `ProviderNotifier` created during the test
+/// - [isCheckingLeaks]: at the end, a `ProviderNotifier` created during the test
 ///   and never disposed, or disposed but still holding subscriptions.
 ///
-/// With [unmountAtEnd], the screen is removed at the end and [maxPump] is
+/// With [isUnmountingAtEnd], the screen is removed at the end and [maxPump] is
 /// waited 3 times, so that work still running after it is gone is caught
 /// too.
 ///
@@ -75,7 +75,7 @@ import 'package:flutter_test/flutter_test.dart';
 /// touched, and with [only], only the widgets it finds are:
 /// `exclude: [find.text('Log out')]` keeps the monkey off the "Log out"
 /// button. Back presses and waits are not filtered. [texts] replaces the
-/// texts typed in fields. With [printLog], the actions of a passing run are
+/// texts typed in fields. With [isLogPrinted], the actions of a passing run are
 /// printed.
 Future<MonkeyReport> monkeyTest({
   required WidgetTester tester,
@@ -87,11 +87,11 @@ Future<MonkeyReport> monkeyTest({
   MonkeyWeights weights = const MonkeyWeights(),
   Duration maxPump = const Duration(seconds: 2),
   List<String>? texts,
-  bool checkNotifyAfterDispose = true,
-  bool checkUselessNotifies = false,
-  bool checkLeaks = false,
-  bool unmountAtEnd = true,
-  bool printLog = false,
+  bool isCheckingNotifyAfterDispose = true,
+  bool isCheckingUselessNotifies = false,
+  bool isCheckingLeaks = false,
+  bool isUnmountingAtEnd = true,
+  bool isLogPrinted = false,
 }) async {
   final actualSeed = seed ?? newRandomSeed();
   final monkey = Monkey(
@@ -103,16 +103,16 @@ Future<MonkeyReport> monkeyTest({
     maxPump: maxPump,
     texts: texts ?? _defaultTexts,
     observer: MonkeyObserver(
-      checkNotifyAfterDispose: checkNotifyAfterDispose,
-      checkUselessNotifies: checkUselessNotifies,
-      checkLeaks: checkLeaks,
+      isCheckingNotifyAfterDispose: isCheckingNotifyAfterDispose,
+      isCheckingUselessNotifies: isCheckingUselessNotifies,
+      isCheckingLeaks: isCheckingLeaks,
     ),
   );
-  final failure = await monkey.run(widget: widget, steps: steps, unmountAtEnd: unmountAtEnd);
+  final failure = await monkey.run(widget: widget, steps: steps, isUnmountingAtEnd: isUnmountingAtEnd);
   if (failure != null) {
     fail(failure);
   }
-  if (printLog) {
+  if (isLogPrinted) {
     debugPrint(
       'monkeyTest (seed $actualSeed):\n'
       '${indentLines(lines: monkey.log, indent: '  ')}',

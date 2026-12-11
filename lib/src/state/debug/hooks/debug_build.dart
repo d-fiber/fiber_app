@@ -42,7 +42,7 @@ final class DebugBuild {
   final ChangeNotifier notifier;
 
   /// Whether it has a `select`.
-  final bool hasSelect;
+  final bool isSelecting;
 
   /// Its `debugLabel`.
   final String? debugLabel;
@@ -66,7 +66,7 @@ final class DebugBuild {
   const DebugBuild({
     required this.state,
     required this.notifier,
-    required this.hasSelect,
+    required this.isSelecting,
     this.debugLabel,
     this.child,
     this.isFirstBuild,

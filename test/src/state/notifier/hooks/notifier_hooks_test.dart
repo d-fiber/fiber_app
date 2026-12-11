@@ -41,14 +41,14 @@ final class _HookState {
 final class _Hooked extends ProviderNotifier<_HookState> {
   final List<String> events;
   final String name;
-  final bool throwInInitState;
+  final bool isThrowingInInitState;
 
-  _Hooked({required this.events, this.name = 'a', this.throwInInitState = false}) : super(_HookState());
+  _Hooked({required this.events, this.name = 'a', this.isThrowingInInitState = false}) : super(_HookState());
 
   @override
   void initState(BuildContext context) {
     events.add('$name initState');
-    if (throwInInitState) {
+    if (isThrowingInInitState) {
       throw StateError('initState failed');
     }
     state.title = 'ready';
@@ -121,10 +121,10 @@ final class _ContextUser extends ProviderNotifier<_HookState> {
 
 Widget _wrap(Widget child) => Directionality(textDirection: TextDirection.ltr, child: child);
 
-Widget _screen({required List<String> events, bool throwInInitState = false}) => Provider<_Hooked>(
+Widget _screen({required List<String> events, bool isThrowingInInitState = false}) => Provider<_Hooked>(
   create: (_) {
     events.add('create');
-    return _Hooked(events: events, throwInInitState: throwInInitState);
+    return _Hooked(events: events, isThrowingInInitState: isThrowingInInitState);
   },
   builder: (context, provider, child) {
     events.add('build ${provider.state.title}');
@@ -195,7 +195,7 @@ void main() {
       final events = <String>[];
 
       // Act
-      await tester.pumpWidget(_wrap(_screen(events: events, throwInInitState: true)));
+      await tester.pumpWidget(_wrap(_screen(events: events, isThrowingInInitState: true)));
 
       // Assert
       expect(tester.takeException(), isA<StateError>().having((e) => e.message, 'message', 'initState failed'));

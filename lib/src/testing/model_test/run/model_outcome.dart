@@ -47,7 +47,7 @@ final class ModelOutcome<T extends ChangeNotifier> {
   ModelRunFailure? get failure => _failure;
 
   /// Whether the run failed.
-  bool get hasFailed => _failure != null;
+  bool get isFailed => _failure != null;
 
   /// The steps up to the failing one: the later steps cannot have caused
   /// the failure, so shrinking starts from these.
@@ -68,7 +68,7 @@ final class ModelOutcome<T extends ChangeNotifier> {
   /// before any step, `steps.length` after dispose, and the last step when
   /// `null`.
   void recordFailure({required ModelRunFailure failure, int? at}) {
-    if (hasFailed) return;
+    if (isFailed) return;
     _failure = failure;
     _failedAt = at ?? steps.length - 1;
   }

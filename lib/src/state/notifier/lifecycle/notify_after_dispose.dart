@@ -39,7 +39,7 @@ typedef DebugNotifyAfterDisposeListener = void Function(ProviderNotifier<Object?
 /// [ProviderNotifier].
 ///
 /// [listener] is called for each occurrence, even when
-/// [ProviderNotifier.debugWarnNotifyAfterDispose] is `false`. Returns the
+/// [ProviderNotifier.isDebugWarningNotifyAfterDispose] is `false`. Returns the
 /// function that removes it. Does nothing outside debug mode. Used by
 /// `package:fiber_app/testing.dart`.
 VoidCallback debugAddNotifyAfterDisposeListener(DebugNotifyAfterDisposeListener listener) {

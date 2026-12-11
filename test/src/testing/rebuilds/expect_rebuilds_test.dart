@@ -64,7 +64,7 @@ void main() {
         hasLength(1),
         reason: 'the unlabelled count is keyed by its type and location',
       );
-      expect(ProviderDebug.enabled, isFalse, reason: 'tracking is only enabled during the action');
+      expect(ProviderDebug.isEnabled, isFalse, reason: 'tracking is only enabled during the action');
     });
 
     testWidgets('fails with the reason of each rebuild', (tester) async {
@@ -87,7 +87,7 @@ void main() {
           contains('row 0 x1: notified (no select), after $cartToggleFrame'),
         ),
       );
-      expect(ProviderDebug.enabled, isTrue, reason: 'tracking stays enabled when it was before the action');
+      expect(ProviderDebug.isEnabled, isTrue, reason: 'tracking stays enabled when it was before the action');
     });
 
     testWidgets('reports unknown labels and a total over max', (tester) async {

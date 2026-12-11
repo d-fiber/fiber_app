@@ -42,14 +42,14 @@ import 'package:flutter/painting.dart';
 /// are transparent and the scroll bars follow the guidelines of the system
 /// the app runs on until the app writes its own, as plain getters with no
 /// `@override`, often the color of the brand faded with [brandAt]. Fiber
-/// works out [minTarget] and [hasPointer] from the system the app runs on:
+/// works out [minTarget] and [isPointerUsed] from the system the app runs on:
 /// they follow the guidelines of each system, and the app never writes
 /// them.
 abstract base class FamilyInteraction {
   final FiberPlatformFamily _family;
 
   /// The interaction of a family of devices, whose guidelines give
-  /// [minTarget] and [hasPointer].
+  /// [minTarget] and [isPointerUsed].
   const FamilyInteraction(this._family);
 
   /// The thickness of a scroll bar, in logical pixels: `FiberApp` draws the
@@ -82,7 +82,7 @@ abstract base class FamilyInteraction {
   /// Whether the user points with a mouse, which hovers over the controls
   /// before clicking them: on a computer and in a browser, not on a phone.
   @nonVirtual
-  bool get hasPointer => _family.hasPointer;
+  bool get isPointerUsed => _family.isPointerUsed;
 
   /// The color laid over a control while it is pressed, which `FiberApp`
   /// gives the widgets of Material as their highlight and their splash:

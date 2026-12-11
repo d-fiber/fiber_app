@@ -59,7 +59,7 @@ void main() {
       invariants: [
         (vm) => expect(['', 'a', 'b', 'c'], contains(vm.applied)),
       ],
-      fakeAsync: true,
+      isFakeAsync: true,
       maxElapse: const Duration(milliseconds: 600),
       runs: 30,
       seed: 1,

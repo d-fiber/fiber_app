@@ -78,7 +78,7 @@ final class CommonStringsCommand extends CsvCommand {
     final csv = await StringsCsv.read(project: project, path: options.csv);
     final files = await _dartFiles(project: project, generated: options.output);
     final chains = [for (final source in files.values) StringChains.of(source)];
-    if (chains.any((source) => source.readsEveryGroup)) {
+    if (chains.any((source) => source.isReadingEveryGroup)) {
       console.out.writeln(
         'The code keeps S.languageOf(...) whole, which may read any string: '
         'nothing moved.',

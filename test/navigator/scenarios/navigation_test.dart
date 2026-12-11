@@ -116,7 +116,7 @@ void main() {
 
       // Assert
       expect(labelsOf(router), ['/a']);
-      expect(router.canPop.value, isFalse);
+      expect(router.isPoppable.value, isFalse);
     });
 
     testWidgets('pop on the root screen does nothing', (tester) async {
@@ -188,10 +188,10 @@ void main() {
       await pumpRouter(tester: tester, router: sampleRouter());
 
       // Act
-      final handled = await tester.binding.handlePopRoute();
+      final isHandled = await tester.binding.handlePopRoute();
 
       // Assert
-      expect(handled, isFalse);
+      expect(isHandled, isFalse);
     });
 
     testWidgets('the system back button closes a screen that the swipe '

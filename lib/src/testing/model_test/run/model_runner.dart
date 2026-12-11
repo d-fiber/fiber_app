@@ -59,7 +59,7 @@ final class ModelRunner<T extends ChangeNotifier> {
     final listeners = RunListeners(
       onError: (details) => run.checks.errors.add(details.toString()),
       onNotifyAfterDispose: run.checks.warnings.add,
-      onCreated: settings.checkLeaks ? run.onCreated : null,
+      onCreated: settings.isCheckingLeaks ? run.onCreated : null,
     )..start();
     try {
       await mode.execute(run);

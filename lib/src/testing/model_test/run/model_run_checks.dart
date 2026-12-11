@@ -49,7 +49,7 @@ final class ModelRunChecks<T extends ChangeNotifier> {
   final List<String> warnings = [];
 
   /// The `ProviderNotifier`s created during the run, recorded only with
-  /// `checkLeaks`.
+  /// `isCheckingLeaks`.
   final List<ProviderNotifier<Object?>> created = [];
   UselessNotifyWatcher<T>? _uselessNotifies;
 
@@ -90,14 +90,14 @@ final class ModelRunChecks<T extends ChangeNotifier> {
   /// The unhandled errors as a failure for [reason], or `null` when there
   /// are none or they are not checked.
   ModelRunFailure? unhandledErrors(String reason) {
-    if (!settings.checkUnhandledErrors || errors.isEmpty) return null;
+    if (!settings.isCheckingUnhandledErrors || errors.isEmpty) return null;
     return ModelRunFailure(reason: reason, details: errors.join('\n'));
   }
 
   /// The notifies after dispose as a failure for [reason], or `null` when
   /// there are none or they are not checked.
   ModelRunFailure? _notifiesAfterDispose(String reason) {
-    if (!settings.checkNotifyAfterDispose || warnings.isEmpty) return null;
+    if (!settings.isCheckingNotifyAfterDispose || warnings.isEmpty) return null;
     return ModelRunFailure(reason: reason, details: warnings.join('\n'));
   }
 
@@ -126,10 +126,10 @@ final class ModelRunChecks<T extends ChangeNotifier> {
   /// The notifiers created by the run and leaking, as a failure, or `null`
   /// when there are none or leaks are not checked.
   ModelRunFailure? _leaksSeen() {
-    if (!settings.checkLeaks) return null;
-    final leaks = describeLeaks(notifiers: created, requireDisposed: true);
+    if (!settings.isCheckingLeaks) return null;
+    final leaks = describeLeaks(notifiers: created, isDisposeRequired: true);
     if (leaks.isEmpty) return null;
-    return ModelRunFailure(reason: 'leak after dispose (checkLeaks)', details: leaks.join('\n'));
+    return ModelRunFailure(reason: 'leak after dispose (isCheckingLeaks)', details: leaks.join('\n'));
   }
 
   Future<void> _checkInvariants({required T notifier, required String where}) async {

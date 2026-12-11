@@ -55,7 +55,7 @@ abstract final class CurrencyLocale {
   /// America, or no known language.
   static String? regionOf({required String tag, required Map<String, String> likely}) {
     final locale = LocaleTag.parse(tag);
-    if (locale.hasArea) return null;
+    if (locale.isArea) return null;
     final country = locale.country;
     if (country != null) return country;
     final script = locale.script;

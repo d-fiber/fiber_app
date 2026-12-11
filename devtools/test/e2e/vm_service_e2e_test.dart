@@ -138,21 +138,21 @@ void main() {
     final service = VmProviderService(connectedManager);
     addTearDown(() {
       service.dispose();
-      ProviderDebug.showRebuildOverlay = false;
+      ProviderDebug.isRebuildOverlayShown = false;
       ProviderDebug.disable();
       ProviderDebug.reset();
     });
     final events = <ProviderEvent>[];
     final subscription = service.events.listen(events.add);
     addTearDown(subscription.cancel);
-    expect(service.connected.value, isTrue);
+    expect(service.isConnected.value, isTrue);
 
     // Act
-    final enabled = await runReal(tester: tester, what: 'setEnabled', request: () => service.setTracking(true));
+    final isEnabled = await runReal(tester: tester, what: 'setEnabled', request: () => service.setTracking(true));
 
     // Assert
-    expect(enabled, isTrue);
-    expect(ProviderDebug.enabled, isTrue);
+    expect(isEnabled, isTrue);
+    expect(ProviderDebug.isEnabled, isTrue);
 
     // Act
     final counter = CounterVM();
@@ -197,22 +197,26 @@ void main() {
 
     // Assert
     expect(overlay?.isShown, isTrue);
-    expect(ProviderDebug.showRebuildOverlay, isTrue);
+    expect(ProviderDebug.isRebuildOverlayShown, isTrue);
 
     // Act
-    final explainOn = await runReal(tester: tester, what: 'explain', request: () => service.setExplainRebuilds(true));
+    final isExplainOn = await runReal(tester: tester, what: 'explain', request: () => service.setExplainRebuilds(true));
 
     // Assert
-    expect(explainOn, isTrue, reason: 'answered by ext.provider.explainRebuilds, no evaluation');
-    expect(ProviderDebug.explainRebuilds, isTrue);
+    expect(isExplainOn, isTrue, reason: 'answered by ext.provider.explainRebuilds, no evaluation');
+    expect(ProviderDebug.isExplainingRebuilds, isTrue);
     expect(await runReal(tester: tester, what: 'explain', request: service.fetchExplainRebuilds), isTrue);
 
     // Act
-    final explainOff = await runReal(tester: tester, what: 'explain', request: () => service.setExplainRebuilds(false));
+    final isExplainOff = await runReal(
+      tester: tester,
+      what: 'explain',
+      request: () => service.setExplainRebuilds(false),
+    );
 
     // Assert
-    expect(explainOff, isFalse);
-    expect(ProviderDebug.explainRebuilds, isFalse);
+    expect(isExplainOff, isFalse);
+    expect(ProviderDebug.isExplainingRebuilds, isFalse);
 
     // Act
     await runReal(tester: tester, what: 'reset', request: service.resetStats);

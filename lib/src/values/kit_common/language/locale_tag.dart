@@ -122,7 +122,7 @@ final class LocaleTag {
 
   /// Whether the tag names an area such as `419`, Latin America, which
   /// has no single country.
-  bool get hasArea => region != null && country == null;
+  bool get isArea => region != null && country == null;
 
   /// The locales tried for this tag, closest first, English last.
   List<String> get candidates {

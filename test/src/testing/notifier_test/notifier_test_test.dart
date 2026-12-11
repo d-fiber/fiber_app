@@ -57,7 +57,7 @@ void main() {
       build: CartVM.new,
       act: (vm) => vm.dispose(),
       expectNotifies: 0,
-      verify: (vm) => expect(vm.disposed, isTrue),
+      verify: (vm) => expect(vm.isDisposed, isTrue),
     );
 
     test('a wrong count lists the notifying methods', () async {
@@ -90,11 +90,11 @@ void main() {
 
       // Act
       await runNotifierTest<CartVM>(build: () => disposed = CartVM());
-      await runNotifierTest<CartVM>(build: () => kept = CartVM(), dispose: false);
+      await runNotifierTest<CartVM>(build: () => kept = CartVM(), isDisposing: false);
 
       // Assert
-      expect(disposed.disposed, isTrue);
-      expect(kept.disposed, isFalse);
+      expect(disposed.isDisposed, isTrue);
+      expect(kept.isDisposed, isFalse);
     });
   });
 }

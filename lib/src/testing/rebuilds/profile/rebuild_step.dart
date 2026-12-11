@@ -52,7 +52,7 @@ final class RebuildStep {
   final FutureOr<void> Function(WidgetTester tester) action;
 
   /// Whether frames are pumped after [action] until the screen is idle.
-  final bool pump;
+  final bool isPumping;
 
   /// The caps on the cost of this step, or `null` for none.
   ///
@@ -62,6 +62,6 @@ final class RebuildStep {
   final Budget? budget;
 
   /// A step named [name] that runs [action], then pumps frames unless
-  /// [pump] is `false`, and checks [budget] if given.
-  const RebuildStep({required this.name, required this.action, this.pump = true, this.budget});
+  /// [isPumping] is `false`, and checks [budget] if given.
+  const RebuildStep({required this.name, required this.action, this.isPumping = true, this.budget});
 }

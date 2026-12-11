@@ -40,19 +40,19 @@ final class LabeledSwitch extends StatelessWidget {
   final String tooltip;
 
   /// Whether the switch is on.
-  final bool value;
+  final bool isOn;
 
   /// Called with the new state when the user flips the switch, or `null` to
   /// disable it.
   final ValueChanged<bool>? onChanged;
 
-  /// A switch reading [value], labelled [label], explained by [tooltip], and
+  /// A switch reading [isOn], labelled [label], explained by [tooltip], and
   /// reporting changes to [onChanged].
   const LabeledSwitch({
     super.key,
     required this.label,
     required this.tooltip,
-    required this.value,
+    required this.isOn,
     required this.onChanged,
   });
 
@@ -63,7 +63,7 @@ final class LabeledSwitch extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Switch(value: value, onChanged: onChanged),
+          Switch(value: isOn, onChanged: onChanged),
           Text(label),
         ],
       ),

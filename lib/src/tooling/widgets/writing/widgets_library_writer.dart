@@ -262,7 +262,7 @@ String _icon(WidgetsTheme theme) {
     ..writeln()
     ..writeln('  /// Whether the glyph grows by its measured scale; when false, it is drawn')
     ..writeln('  /// as its font draws it.')
-    ..writeln('  final bool useScale;')
+    ..writeln('  final bool isScaleUsed;')
     ..writeln()
     ..writeln('  /// How the icon moves when [animateOn] changes; it stays still when null.')
     ..writeln('  final IconAnimation? animation;')
@@ -279,7 +279,7 @@ String _icon(WidgetsTheme theme) {
       ..writeln(iconSize == null ? '    this.size = defaultSize,' : '    this.size,')
       ..writeln('    this.color,')
       ..writeln('    this.semanticLabel,')
-      ..writeln('    this.useScale = true,')
+      ..writeln('    this.isScaleUsed = true,')
       ..writeln('    this.animation,')
       ..writeln('    this.animateOn,')
       ..writeln('  }) : _icon = FiberIcons.${icon.name};');
@@ -292,7 +292,7 @@ String _icon(WidgetsTheme theme) {
     ..writeln(iconSize == null ? '    size: size,' : '    size: size ?? $iconSize,')
     ..writeln('    color: color ?? ${theme.textColor},')
     ..writeln('    semanticLabel: semanticLabel,')
-    ..writeln('    useScale: useScale,')
+    ..writeln('    isScaleUsed: isScaleUsed,')
     ..writeln('    animation: animation,')
     ..writeln('    animateOn: animateOn,')
     ..writeln('  );')
@@ -479,7 +479,7 @@ String _linkText(WidgetsTheme theme) {
     ..writeln('  final TextDecoration? decoration;')
     ..writeln()
     ..writeln('  /// Whether a tap makes the device vibrate briefly.')
-    ..writeln('  final bool hapticFeedback;');
+    ..writeln('  final bool isHapticFeedbackOn;');
   for (final font in theme.fonts) {
     library
       ..writeln()
@@ -492,7 +492,7 @@ String _linkText(WidgetsTheme theme) {
       ..writeln('    this.isEnabled = true,')
       ..writeln('    this.textAlign,')
       ..writeln('    this.decoration,')
-      ..writeln('    this.hapticFeedback = true,')
+      ..writeln('    this.isHapticFeedbackOn = true,')
       ..writeln('  }) : _style = ${_functionOf(prefix: '_font', value: font)};');
   }
   library
@@ -506,7 +506,7 @@ String _linkText(WidgetsTheme theme) {
     ..writeln('    isEnabled: isEnabled,')
     ..writeln('    textAlign: textAlign,')
     ..writeln('    decoration: decoration,')
-    ..writeln('    hapticFeedback: hapticFeedback,')
+    ..writeln('    isHapticFeedbackOn: isHapticFeedbackOn,')
     ..writeln('  );')
     ..writeln('}')
     ..writeln();

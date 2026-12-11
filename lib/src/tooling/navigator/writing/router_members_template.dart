@@ -64,7 +64,7 @@ const String routerMembersTemplate = '''
   Observable<bool> get isRoot => _nav.router.isRoot;
 
   /// Whether [pop] has a screen, or a dialog, to close.
-  Observable<bool> get canPop => _nav.router.canPop;
+  Observable<bool> get isPoppable => _nav.router.isPoppable;
 
   /// Whether the screen on top is a [V]:
   /// `context.navigator.isOn<CartView>().value`.
@@ -104,5 +104,5 @@ const List<String> routerMemberNames = [
   'popUntil',
   'popToRoot',
   'pop',
-  'canPop',
+  'isPoppable',
 ];

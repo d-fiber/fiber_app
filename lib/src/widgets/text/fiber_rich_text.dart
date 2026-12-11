@@ -81,7 +81,7 @@ final class FiberRichTextItem {
   final bool isEnabled;
 
   /// Whether a tap makes the device vibrate briefly.
-  final bool hapticFeedback;
+  final bool isHapticFeedbackOn;
 
   /// A piece showing [text].
   const FiberRichTextItem(
@@ -92,13 +92,13 @@ final class FiberRichTextItem {
     this.iconPosition = FiberRichTextIconPosition.left,
     this.onTap,
     this.isEnabled = true,
-    this.hapticFeedback = true,
+    this.isHapticFeedbackOn = true,
   });
 
   bool get _isTappable => onTap != null && isEnabled;
 
   void _tap() {
-    if (hapticFeedback) HapticFeedback.mediumImpact();
+    if (isHapticFeedbackOn) HapticFeedback.mediumImpact();
     onTap?.call();
   }
 }

@@ -63,7 +63,7 @@ final class Dispatcher implements Flushable {
   @override
   bool isPending = false;
   @override
-  bool hasUsedSyncTurn = false;
+  bool isSyncTurnUsed = false;
   @override
   int flushedRound = 0;
 
@@ -131,10 +131,10 @@ final class Dispatcher implements Flushable {
   }
 
   void _updateListening() {
-    final shouldListen = _members.isNotEmpty;
-    if (shouldListen == _isListening) return;
-    _isListening = shouldListen;
-    if (shouldListen) {
+    final isListenNeeded = _members.isNotEmpty;
+    if (isListenNeeded == _isListening) return;
+    _isListening = isListenNeeded;
+    if (isListenNeeded) {
       notifier.addListener(_onNotify);
     } else {
       notifier.removeListener(_onNotify);
@@ -163,11 +163,11 @@ final class Dispatcher implements Flushable {
         flushScheduler.defer(dispatcher: this, trigger: FlushTrigger.microtask);
       case SchedulerPhase.idle:
       case SchedulerPhase.postFrameCallbacks:
-        if (binding.hasScheduledFrame || hasUsedSyncTurn) {
+        if (binding.hasScheduledFrame || isSyncTurnUsed) {
           flushScheduler.defer(dispatcher: this, trigger: FlushTrigger.frame);
         } else {
           // Right away, so that a notify that changes nothing costs no frame.
-          hasUsedSyncTurn = true;
+          isSyncTurnUsed = true;
           flushScheduler.endOfTurn(this);
           flush();
         }

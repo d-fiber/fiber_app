@@ -73,8 +73,8 @@ Widget _page({required List<String> events, required String name}) => Provider<_
   builder: (context, provider, child) => Text(name),
 );
 
-Widget _app({required List<String> events, bool hasObserver = true}) => MaterialApp(
-  navigatorObservers: [if (hasObserver) ProviderRouteObserver()],
+Widget _app({required List<String> events, bool isObserved = true}) => MaterialApp(
+  navigatorObservers: [if (isObserved) ProviderRouteObserver()],
   home: _page(events: events, name: 'home'),
 );
 
@@ -170,7 +170,7 @@ void main() {
   testWidgets('without ProviderRouteObserver, nothing is called', (tester) async {
     // Arrange
     final events = <String>[];
-    await tester.pumpWidget(_app(events: events, hasObserver: false));
+    await tester.pumpWidget(_app(events: events, isObserved: false));
 
     // Act
     await _push(tester: tester, events: events, name: 'detail');

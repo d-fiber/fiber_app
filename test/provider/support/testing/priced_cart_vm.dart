@@ -53,7 +53,7 @@ final class PricedCartVM extends ProviderNotifier<PricedCartState> {
 
   /// Selects the item [i], or unselects it.
   void toggle(int i) {
-    state.items[i].selected = !state.items[i].selected;
+    state.items[i].isSelected = !state.items[i].isSelected;
     notifyListeners();
   }
 

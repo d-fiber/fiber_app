@@ -75,9 +75,9 @@ final class ModelShrinker<T extends ChangeNotifier> {
       await _attempt(const []);
     }
     while (_current.isNotEmpty && !_isExhausted) {
-      final hasRemoved = await _removeChunks(chunk);
-      if (chunk == 1 && !hasRemoved) break;
-      chunk = hasRemoved ? math.max(1, math.min(chunk, _current.length ~/ 2)) : math.max(1, chunk ~/ 2);
+      final isRemoved = await _removeChunks(chunk);
+      if (chunk == 1 && !isRemoved) break;
+      chunk = isRemoved ? math.max(1, math.min(chunk, _current.length ~/ 2)) : math.max(1, chunk ~/ 2);
     }
     await _dropSkippedSteps();
   }
@@ -85,17 +85,17 @@ final class ModelShrinker<T extends ChangeNotifier> {
   /// Removes every chunk of [chunk] steps whose removal still fails;
   /// returns whether one was removed.
   Future<bool> _removeChunks(int chunk) async {
-    var hasRemoved = false;
+    var isRemoved = false;
     var i = 0;
     while (i < _current.length && !_isExhausted) {
       final candidate = [..._current.take(i), ..._current.skip(i + chunk)];
       if (await _attempt(candidate)) {
-        hasRemoved = true;
+        isRemoved = true;
       } else {
         i += chunk;
       }
     }
-    return hasRemoved;
+    return isRemoved;
   }
 
   /// Drops the skipped steps, which did nothing, if the sequence still
@@ -116,7 +116,7 @@ final class ModelShrinker<T extends ChangeNotifier> {
     }
     _replays++;
     final outcome = await _runner.execute(ReplayedSteps<T>(candidate));
-    if (!outcome.hasFailed) return false;
+    if (!outcome.isFailed) return false;
     _best = outcome;
     _current = outcome.relevantSteps;
     return true;

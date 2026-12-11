@@ -81,7 +81,7 @@ void main() {
       final app = _appWithOneUnused();
 
       // Act
-      final run = await app.clean(arguments: const [], confirms: true);
+      final run = await app.clean(arguments: const [], isConfirming: true);
 
       // Assert
       expect(run.exit, CommandExit.success);

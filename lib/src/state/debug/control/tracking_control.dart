@@ -39,13 +39,13 @@ import 'package:flutter/foundation.dart';
 /// Starts tracking builds and notifies, see `ProviderDebug.enable`. Does
 /// nothing outside debug mode.
 @internal
-void debugEnableTracking({bool? warnOnUselessNotify, bool? explainRebuilds}) {
+void debugEnableTracking({bool? isWarningOnUselessNotify, bool? isExplainingRebuilds}) {
   if (!kDebugMode) return;
-  if (warnOnUselessNotify != null) {
-    debugWarnOnUselessNotify = warnOnUselessNotify;
+  if (isWarningOnUselessNotify != null) {
+    isDebugWarningOnUselessNotify = isWarningOnUselessNotify;
   }
-  if (explainRebuilds != null) {
-    debugExplainRebuilds = explainRebuilds;
+  if (isExplainingRebuilds != null) {
+    isDebugExplainingRebuilds = isExplainingRebuilds;
   }
   debugRegistry.isEnabled = true;
 }
@@ -67,28 +67,28 @@ void debugResetTracking() {
   debugOverlayChanges.changed();
 }
 
-/// Writes `ProviderDebug.explainRebuilds`, enabling the tracking when [value]
+/// Writes `ProviderDebug.isExplainingRebuilds`, enabling the tracking when [isEnabled]
 /// is `true`.
 @internal
-void debugSetExplainRebuilds(bool value) {
+void debugSetExplainRebuilds(bool isEnabled) {
   if (!kDebugMode) return;
-  debugExplainRebuilds = value;
-  if (value) {
+  isDebugExplainingRebuilds = isEnabled;
+  if (isEnabled) {
     debugEnableTracking();
   }
 }
 
-/// Writes `ProviderDebug.showRebuildOverlay`, enabling the tracking when
-/// [value] is `true`, and shows or hides the overlay.
+/// Writes `ProviderDebug.isRebuildOverlayShown`, enabling the tracking when
+/// [isShown] is `true`, and shows or hides the overlay.
 @internal
-void debugSetShowRebuildOverlay(bool value) {
+void debugSetShowRebuildOverlay(bool isShown) {
   if (!kDebugMode) return;
-  if (value) {
+  if (isShown) {
     debugEnableTracking();
   }
-  if (value == debugShowRebuildOverlay.value) return;
-  debugShowRebuildOverlay.value = value;
-  debugRebuildOverlayToggled(value);
+  if (isShown == isDebugRebuildOverlayShown.value) return;
+  isDebugRebuildOverlayShown.value = isShown;
+  debugRebuildOverlayToggled(isShown);
 }
 
 /// The badges of the rebuild overlay, see
@@ -103,7 +103,7 @@ List<RebuildOverlayEntry> debugProviderOverlayEntries() {
 @internal
 ProviderStats debugProviderStats() {
   if (!kDebugMode) {
-    return const ProviderStats(enabled: false, consumers: [], notifiers: []);
+    return const ProviderStats(isEnabled: false, consumers: [], notifiers: []);
   }
   return debugRegistry.snapshot();
 }

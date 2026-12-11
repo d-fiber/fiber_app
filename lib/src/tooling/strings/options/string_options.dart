@@ -45,10 +45,10 @@ final class StringOptions {
   final String output;
 
   /// Whether the tests also count as users of the strings.
-  final bool includeTests;
+  final bool isIncludingTests;
 
   /// Whether finding unused strings makes `unused` fail (for CI).
-  final bool failOnUnused;
+  final bool isFailingOnUnused;
 
   /// What `clean` does: ask first, go ahead (`--yes`) or only show
   /// (`--dry-run`).
@@ -57,8 +57,8 @@ final class StringOptions {
   const StringOptions._({
     required this.csv,
     required this.output,
-    required this.includeTests,
-    required this.failOnUnused,
+    required this.isIncludingTests,
+    required this.isFailingOnUnused,
     required this.cleanMode,
   });
 
@@ -89,7 +89,7 @@ final class StringOptions {
         continue;
       }
       final option = _optionOf(argument: argument, accepted: accepted);
-      if (!option.takesValue) {
+      if (!option.isTakingValue) {
         if (!flags.contains(option)) flags.add(option);
         continue;
       }
@@ -105,8 +105,8 @@ final class StringOptions {
     return StringOptions._(
       csv: csv,
       output: values[StringOption.output] ?? defaultOutput,
-      includeTests: flags.contains(StringOption.includeTest),
-      failOnUnused: flags.contains(StringOption.fail),
+      isIncludingTests: flags.contains(StringOption.includeTest),
+      isFailingOnUnused: flags.contains(StringOption.fail),
       cleanMode: CleanMode.of(
         isDryRun: flags.contains(StringOption.dryRun),
         isConfirmed: flags.contains(StringOption.yes),

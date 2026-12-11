@@ -112,7 +112,7 @@ final class NotifierHooks with WidgetsBindingObserver {
 
   /// Whether the notifier still receives its hooks: attached, not
   /// disposed, and its scope still mounted.
-  bool get _isActive => _isAttached && !_notifier.disposed && _context.mounted;
+  bool get _isActive => _isAttached && !_notifier.isDisposed && _context.mounted;
 
   void _firstFrameDone(Duration _) {
     if (_isActive) {

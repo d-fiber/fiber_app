@@ -51,10 +51,10 @@ List<String> _missingEntriesOf({required AssetFolder folder, required List<Strin
   if (declared.contains(folder.path.asFolderEntry)) return const [];
   final missing = [
     for (final file in folder.files)
-      if (!file.kind.hasOwnSection && !declared.contains(file.path)) file.path,
+      if (!file.kind.isOwnSectionUsed && !declared.contains(file.path)) file.path,
   ];
   if (missing.isEmpty) return const [];
-  return folder.files.any((file) => file.kind.hasOwnSection) ? missing : [folder.path.asFolderEntry];
+  return folder.files.any((file) => file.kind.isOwnSectionUsed) ? missing : [folder.path.asFolderEntry];
 }
 
 /// Throws a [ShaderDeclaredAsAsset] when an entry of `flutter: assets:` in

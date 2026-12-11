@@ -145,12 +145,12 @@ final class AppRouter implements RouterConfig<RouteStack> {
   /// or a dialog or a sheet above it.
   ///
   /// ```dart
-  /// if (appRouter.canPop.value) appRouter.pop();
+  /// if (appRouter.isPoppable.value) appRouter.pop();
   /// ```
-  late final Observable<bool> canPop = _follow<bool>(read: () => _delegate.canPop);
+  late final Observable<bool> isPoppable = _follow<bool>(read: () => _delegate.isPoppable);
 
   /// Whether a single screen is open, so that the back button leaves the
-  /// app. A dialog shown above it does not count: see [canPop].
+  /// app. A dialog shown above it does not count: see [isPoppable].
   late final Observable<bool> isRoot = _follow<bool>(read: () => _stack.entries.length == 1);
 
   /// The number of screens in the stack, dialogs not counted.
@@ -230,7 +230,7 @@ final class AppRouter implements RouterConfig<RouteStack> {
   /// Whether a listener still follows one of the observables of this
   /// router, for the tests that check that a cancelled listener lets go.
   @visibleForTesting
-  bool get hasObservers => _changes.hasListener;
+  bool get isObserved => _changes.hasListener;
 
   /// Whether the screen on top is a [V].
   ///

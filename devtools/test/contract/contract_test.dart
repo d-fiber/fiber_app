@@ -194,7 +194,7 @@ void main() {
     debugProviderPostEvent = (kind, data) => events.add(RecordedEvent(kind: kind, data: _json(data), offset: clock));
     addTearDown(() {
       debugProviderPostEvent = previous;
-      ProviderDebug.showRebuildOverlay = false;
+      ProviderDebug.isRebuildOverlayShown = false;
       ProviderDebug.disable();
       ProviderDebug.reset();
     });
@@ -256,7 +256,7 @@ void main() {
       await step(counter.increment);
     }
     await step(() => cart.toggle(1));
-    ProviderDebug.showRebuildOverlay = true;
+    ProviderDebug.isRebuildOverlayShown = true;
     await tester.pump();
 
     // Act
@@ -270,13 +270,13 @@ void main() {
     expect(stats.isTracking, isTrue);
     expect(stats.consumers.map((c) => c.label), ['cart', 'title', 'everything', 'fresh', 'tens']);
     final cartStats = stats.consumers.firstWhere((c) => c.label == 'cart');
-    expect(cartStats.hasSelect, isTrue);
+    expect(cartStats.isSelecting, isTrue);
     expect(cartStats.builds, 3);
     expect(cartStats.rebuildReasons, {'firstBuild': 1, 'selectChanged': 2});
     expect(cartStats.lastRebuild?.reason, RebuildReasonKind.selectChanged);
     expect(cartStats.lastRebuild?.changes, ['select[1] true → false']);
     final everything = stats.consumers.firstWhere((c) => c.label == 'everything');
-    expect(everything.hasSelect, isFalse);
+    expect(everything.isSelecting, isFalse);
     expect(everything.rebuildReasons['noSelect'], 3);
     final fresh = stats.consumers.firstWhere((c) => c.label == 'fresh');
     expect(fresh.hints, isNotEmpty);

@@ -58,10 +58,10 @@ final class _Frame {
   final String location;
 
   /// Whether the line could be parsed.
-  final bool parsed;
+  final bool isParsed;
 
-  /// The frame of [member] at [location], [parsed] or not.
-  const _Frame({required this.member, required this.location, required this.parsed});
+  /// The frame of [member] at [location], [isParsed] or not.
+  const _Frame({required this.member, required this.location, required this.isParsed});
 }
 
 /// The method that called `notifyListeners()`, read from [stack], as
@@ -105,7 +105,7 @@ List<String> debugNotifyFrames(StackTrace stack) {
       continue;
     }
     final file = frame.location.split('/').last;
-    frames.add(frame.parsed ? '${frame.member} ($file)' : line);
+    frames.add(frame.isParsed ? '${frame.member} ($file)' : line);
     if (frames.length == _maxFrames) break;
   }
   return frames;
@@ -139,15 +139,15 @@ _Frame _parseFrame(String line) {
   // A group of a pattern that matched is never null: interpolating it reads
   // it without a null check.
   if (_vmFrame.firstMatch(line) case final match?) {
-    return _Frame(member: '${match.group(1)}', location: '${match.group(2)}', parsed: true);
+    return _Frame(member: '${match.group(1)}', location: '${match.group(2)}', isParsed: true);
   }
   if (_webFrame.firstMatch(line) case final match?) {
-    return _Frame(member: '${match.group(3)}'.trim(), location: '${match.group(1)}:${match.group(2)}', parsed: true);
+    return _Frame(member: '${match.group(3)}'.trim(), location: '${match.group(1)}:${match.group(2)}', isParsed: true);
   }
   if (_jsFrame.firstMatch(line) case final match?) {
-    return _Frame(member: '${match.group(1)}', location: '${match.group(2)}', parsed: true);
+    return _Frame(member: '${match.group(1)}', location: '${match.group(2)}', isParsed: true);
   }
-  return _Frame(member: line, location: '', parsed: false);
+  return _Frame(member: line, location: '', isParsed: false);
 }
 
 /// Whether [frame] is part of the notify itself: this package's listener,
@@ -170,5 +170,5 @@ bool _isSkippedCallerFrame({required _Frame frame, required String line}) {
   if (location.startsWith('dart:') || location.startsWith('dart-sdk/')) {
     return true;
   }
-  return !frame.parsed && (line.startsWith('package:') || line.startsWith('dart:') || line.startsWith('dart-sdk/'));
+  return !frame.isParsed && (line.startsWith('package:') || line.startsWith('dart:') || line.startsWith('dart-sdk/'));
 }

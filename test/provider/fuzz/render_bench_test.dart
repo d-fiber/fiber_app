@@ -40,7 +40,7 @@ import 'package:flutter_test/flutter_test.dart';
 /// `ProviderBuilder` rebuild, with 200 instances on screen and one notify
 /// per frame that changes every value. `flutter test` runs in debug mode:
 /// compare the numbers with each other, not with a release build.
-const _enabled = bool.fromEnvironment('BENCH');
+const _isEnabled = bool.fromEnvironment('BENCH');
 
 final class Model extends ChangeNotifier {
   int counter = 0;
@@ -185,7 +185,7 @@ void main() {
     }
   });
 
-  testWidgets('opacity: ProviderBuilder > Opacity vs ProviderOpacity', skip: !_enabled, (tester) async {
+  testWidgets('opacity: ProviderBuilder > Opacity vs ProviderOpacity', skip: !_isEnabled, (tester) async {
     // Act
     var m = Model();
     final rebuild = await _run(
@@ -212,7 +212,7 @@ void main() {
     _report(label: 'O ProviderOpacity(Heavy)', p: direct, base: rebuild);
   });
 
-  testWidgets('progress bar: ProviderBuilder > CustomPaint vs ProviderPaint', skip: !_enabled, (tester) async {
+  testWidgets('progress bar: ProviderBuilder > CustomPaint vs ProviderPaint', skip: !_isEnabled, (tester) async {
     // Act
     var m = Model();
     final rebuild = await _run(
@@ -257,7 +257,7 @@ void main() {
     _report(label: 'P ProviderPaint (vs LinearProgressIndicator)', p: direct, base: material);
   });
 
-  testWidgets('subtree: rebuilt vs ProviderBuilder.child', skip: !_enabled, (tester) async {
+  testWidgets('subtree: rebuilt vs ProviderBuilder.child', skip: !_isEnabled, (tester) async {
     // Act
     var m = Model();
     final rebuilt = await _run(

@@ -31,7 +31,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
 /// Tells the router about the routes that are not screens of the stack,
-/// such as a dialog, which change `AppRouter.canPop`.
+/// such as a dialog, which change `AppRouter.isPoppable`.
 @internal
 final class RouteChangesObserver extends NavigatorObserver {
   final VoidCallback _onChange;

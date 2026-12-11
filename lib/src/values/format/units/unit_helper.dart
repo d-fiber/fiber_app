@@ -112,7 +112,12 @@ final class UnitHelper {
       return forms.other.replaceAll('{0}', number);
     }
     final shown = value.withUnsignedZero(digits);
-    return data.plural(forms: forms, number: numbers.format(shown), symbols: numbers.symbols, needsNumber: shown < 0);
+    return data.plural(
+      forms: forms,
+      number: numbers.format(shown),
+      symbols: numbers.symbols,
+      isNumberNeeded: shown < 0,
+    );
   }
 
   /// [size] in the largest unit that keeps the number at 1 or more once
@@ -320,7 +325,7 @@ final class UnitHelper {
   /// [rungs], a ladder of units from the smallest, written on the first
   /// rung that holds the measure, in [style].
   String _climb({required List<UnitRung> rungs, required FormatStyle style}) {
-    final rung = rungs.firstWhere((rung) => rung.holdsTheMeasure);
+    final rung = rungs.firstWhere((rung) => rung.isHoldingTheMeasure);
     return format(value: rung.value, unit: rung.unit, style: style, digits: rung.digits);
   }
 }

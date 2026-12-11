@@ -96,7 +96,7 @@ final class DurationHelper {
           forms: data.units.of(unit).of(style),
           number: numbers.format(isSigned ? -count : count),
           symbols: numbers.symbols,
-          needsNumber: isSigned,
+          isNumberNeeded: isSigned,
         ),
       );
     }

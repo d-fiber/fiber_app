@@ -219,10 +219,10 @@ void main() {
       final mile = Length.miles(1);
 
       // Act
-      final less = kilometer < mile;
+      final isLess = kilometer < mile;
 
       // Assert
-      expect(less, isTrue);
+      expect(isLess, isTrue);
       expect(kilometer <= mile, isTrue);
       expect(kilometer > mile, isFalse);
       expect(kilometer >= mile, isFalse);
@@ -236,10 +236,10 @@ void main() {
       final meters = Length.meters(1000);
 
       // Act
-      final equal = kilometer == meters;
+      final isEqual = kilometer == meters;
 
       // Assert
-      expect(equal, isTrue);
+      expect(isEqual, isTrue);
       expect(kilometer.hashCode, meters.hashCode);
       expect(kilometer.compareTo(meters), 0);
       expect({kilometer, meters}, hasLength(1));
@@ -251,10 +251,10 @@ void main() {
       final negative = Length.meters(-0.0);
 
       // Act
-      final equal = zero == negative;
+      final isEqual = zero == negative;
 
       // Assert
-      expect(equal, isTrue);
+      expect(isEqual, isTrue);
       expect(zero.hashCode, negative.hashCode);
       expect(zero.compareTo(negative), 0);
       expect(negative.toString(), '0 m');
@@ -266,10 +266,10 @@ void main() {
       final Object area = Area.squareMeters(1);
 
       // Act
-      final equal = length == area;
+      final isEqual = length == area;
 
       // Assert
-      expect(equal, isFalse);
+      expect(isEqual, isFalse);
     });
 
     test('min, max and clamp pick a measure by its amount', () {
@@ -296,10 +296,10 @@ void main() {
       final mile = Length.miles(1);
 
       // Act
-      final close = mile.isCloseTo(other: Length.meters(1609.3), tolerance: Length.meters(1));
+      final isClose = mile.isCloseTo(other: Length.meters(1609.3), tolerance: Length.meters(1));
 
       // Assert
-      expect(close, isTrue);
+      expect(isClose, isTrue);
       expect(mile.isCloseTo(other: Length.meters(1600), tolerance: Length.meters(1)), isFalse);
     });
 

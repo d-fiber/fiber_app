@@ -84,9 +84,9 @@ void main() {
       expect(_scaleOf(tester), 1.5);
     });
 
-    testWidgets('draws the glyph as its font does when useScale is off', (tester) async {
+    testWidgets('draws the glyph as its font does when isScaleUsed is off', (tester) async {
       // Arrange
-      const icon = FiberIcon(_star, size: 24, color: Color(0xFF000000), useScale: false);
+      const icon = FiberIcon(_star, size: 24, color: Color(0xFF000000), isScaleUsed: false);
 
       // Act
       await _pump(tester, icon);

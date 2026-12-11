@@ -70,7 +70,7 @@ final class ViewDeclaration {
   final DartCode? transition;
 
   /// Whether the back swipe of iOS closes it.
-  final bool gesturePop;
+  final bool isGesturePopAllowed;
 
   /// Whether it is the main view of its folder: named like the folder
   /// (`store` in `lib/store/`), it opens at the path of the folder and with
@@ -93,7 +93,7 @@ final class ViewDeclaration {
     required this.folders,
     required this.parameters,
     this.transition,
-    this.gesturePop = true,
+    this.isGesturePopAllowed = true,
   });
 
   /// A view saved by [toJson] in the first pass of the builder.
@@ -107,7 +107,7 @@ final class ViewDeclaration {
       'isInitial': final bool isInitial,
       'folders': final List<Object?> folders,
       'parameters': final List<Object?> parameters,
-      'gesturePop': final bool gesturePop,
+      'gesturePop': final bool isGesturePopAllowed,
     } =>
       ViewDeclaration(
         className: className,
@@ -123,7 +123,7 @@ final class ViewDeclaration {
           final String code => DartCode(code),
           _ => null,
         },
-        gesturePop: gesturePop,
+        isGesturePopAllowed: isGesturePopAllowed,
       ),
     _ => throw FormatException('Not a view saved by navigator', json),
   };
@@ -152,6 +152,6 @@ final class ViewDeclaration {
     'folders': folders,
     'parameters': [for (final parameter in parameters) parameter.toJson()],
     'transition': transition?.text,
-    'gesturePop': gesturePop,
+    'gesturePop': isGesturePopAllowed,
   };
 }

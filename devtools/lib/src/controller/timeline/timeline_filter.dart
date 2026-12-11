@@ -54,7 +54,7 @@ final class TimelineFilter {
   TimelineKind kind = TimelineKind.all;
 
   /// Whether the first build of each builder is visible.
-  bool showsFirstBuilds = true;
+  bool isShowingFirstBuilds = true;
 
   /// The lowercase search text of each event already searched, kept since
   /// each typed key searches the whole timeline again.
@@ -78,7 +78,7 @@ final class TimelineFilter {
   /// Whether [event] passes the kind, first build and notifier filters.
   bool _isVisible({required ProviderEvent event, required EventNotifierResolver resolver}) {
     if (!kind.shows(event)) return false;
-    if (!showsFirstBuilds && event.isFirstBuild) return false;
+    if (!isShowingFirstBuilds && event.isFirstBuild) return false;
     return notifierId == null || resolver.notifierIdOf(event) == notifierId;
   }
 

@@ -65,6 +65,6 @@ final class UnusedStringsCommand extends CsvCommand {
       return;
     }
     console.writeList(title: '${unused.length} unused strings:', items: unused.chains);
-    if (options.failOnUnused) throw const UnusedStringsFound();
+    if (options.isFailingOnUnused) throw const UnusedStringsFound();
   }
 }

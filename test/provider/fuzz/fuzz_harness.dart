@@ -128,7 +128,7 @@ final class Runner {
     return render is RenderAnimatedOpacity ? render.opacity.value : null;
   }
 
-  void check(bool settled) {
+  void check(bool isSettled) {
     checkErrors();
     stats.checks++;
     // One listener per reference, plus the dispatcher: a single listener
@@ -145,8 +145,8 @@ final class Runner {
       final where =
           'slot ${slot.id} (${spec.name}, n${slot.notifier}, '
           '${hideModes[slot.hide]}, side ${slot.side}, ${slot.describe()}, '
-          'mounted ${slot.mounted})';
-      if (!slot.present) {
+          'mounted ${slot.isMounted})';
+      if (!slot.isPresent) {
         if (w != absent || r != absent) {
           throw FuzzFailure(category: 'not-removed', message: '$where: watch "$w", reference "$r", expected nothing');
         }
@@ -160,9 +160,9 @@ final class Runner {
       }
       // A state mutated without a notify is seen by whatever rebuilds: the
       // reference may rebuild (after an earlier notify) when the watch skips.
-      final silent = world.mutatedSilently.contains(n);
-      final transient = world.notifiedDuringBuild || world.silentSinceSettle;
-      if (w != r && !silent && (settled || !transient)) {
+      final isSilent = world.mutatedSilently.contains(n);
+      final isTransient = world.isNotifiedDuringBuild || world.isSilentSinceSettle;
+      if (w != r && !isSilent && (isSettled || !isTransient)) {
         throw FuzzFailure(
           category: 'watch!=reference ${spec.name}',
           message: '$where: watch renders "$w", reference renders "$r"',
@@ -170,10 +170,10 @@ final class Runner {
       }
       // The opacity may show a value from the middle of a burst of notifies,
       // so it is compared only once the frames settle.
-      final paintedValue = slot.painted ? _paintedValue(slot) : null;
+      final paintedValue = slot.isPainted ? _paintedValue(slot) : null;
       final opacity = _opacityValue(slot);
-      if (!silent && (settled || !transient)) {
-        if (settled) {
+      if (!isSilent && (isSettled || !isTransient)) {
+        if (isSettled) {
           stats.opacityChecks++;
           final fromReference = r == absent ? null : opacityFor(r);
           if (opacity != fromReference) {
@@ -193,7 +193,7 @@ final class Runner {
           }
         }
       }
-      if (settled && !silent) {
+      if (isSettled && !isSilent) {
         stats.settledChecks++;
         String expected;
         try {
@@ -219,19 +219,19 @@ final class Runner {
         }
       }
     }
-    if (settled) {
+    if (isSettled) {
       world
-        ..notifiedDuringBuild = false
-        ..silentSinceSettle = world.mutatedSilently.isNotEmpty;
+        ..isNotifiedDuringBuild = false
+        ..isSilentSinceSettle = world.mutatedSilently.isNotEmpty;
       final all = {...world.ns.nonNulls, ...world.retired};
       for (final n in all) {
         final expected = (expectedListeners[n] ?? 0) + (dispatched.contains(n) ? 1 : 0);
-        if (n.listenerCount != expected || n.listened != (expected > 0)) {
+        if (n.listenerCount != expected || n.isListened != (expected > 0)) {
           throw FuzzFailure(
             category: 'listeners',
             message:
                 'notifier #${n.tag}: ${n.listenerCount} listeners '
-                '(hasListeners ${n.listened}), expected $expected',
+                '(hasListeners ${n.isListened}), expected $expected',
           );
         }
       }
@@ -257,7 +257,7 @@ final class Runner {
     } catch (e, s) {
       failure = FuzzFailure(category: 'exception', message: '$e\n$s');
     } finally {
-      stats.counting = false;
+      stats.isCounting = false;
       FlutterError.onError = previousOnError;
       tester.takeException();
       await _tearDownWorld();
@@ -290,7 +290,7 @@ final class Runner {
     await tester.pumpWidget(const SizedBox());
     checkErrors();
     for (final n in {...world.ns.nonNulls, ...world.retired}) {
-      if (n.listened || n.listenerCount != 0) {
+      if (n.isListened || n.listenerCount != 0) {
         throw FuzzFailure(
           category: 'listeners',
           message:
@@ -299,7 +299,7 @@ final class Runner {
         );
       }
     }
-    if (owned != null && !owned.disposed) {
+    if (owned != null && !owned.isDisposed) {
       throw FuzzFailure(category: 'dispose', message: 'Provider notifier not disposed');
     }
     owned?.notify();
@@ -310,7 +310,7 @@ final class Runner {
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(seconds: 1));
     for (final n in {...world.ns.nonNulls, ...world.retired}) {
-      if (!n.disposed) {
+      if (!n.isDisposed) {
         n.dispose();
       }
     }
@@ -327,9 +327,9 @@ Future<String?> runSeed({
   required int seed,
   int minOps = 20,
   int maxOps = 100,
-  bool precision = false,
+  bool isPrecise = false,
 }) async {
-  final ops = generateOps(seed: seed, minOps: minOps, maxOps: maxOps, precision: precision);
+  final ops = generateOps(seed: seed, minOps: minOps, maxOps: maxOps, isPrecise: isPrecise);
   stats.sequences++;
   final failure = await Runner(tester: tester, stats: stats).run(ops);
   if (failure == null) return null;
@@ -353,17 +353,17 @@ Future<List<Op>> shrink({required WidgetTester tester, required List<Op> ops, re
 
   var chunk = current.length ~/ 2;
   while (chunk >= 1) {
-    var removed = false;
+    var isRemoved = false;
     for (var start = 0; start + chunk <= current.length;) {
       final candidate = [...current.sublist(0, start), ...current.sublist(start + chunk)];
       if (await fails(candidate)) {
         current = candidate;
-        removed = true;
+        isRemoved = true;
       } else {
         start += chunk;
       }
     }
-    if (!removed) {
+    if (!isRemoved) {
       chunk ~/= 2;
     }
   }

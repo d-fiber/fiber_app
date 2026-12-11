@@ -41,15 +41,15 @@ bool _isFrameCallbackAdded = false;
 bool _isSyncScheduled = false;
 OverlayEntry? _autoEntry;
 OverlayState? _autoOverlay;
-bool _hasWarnedNoHost = false;
+bool _isMissingHostWarned = false;
 
 /// Shows or hides the rebuild overlay. Called by the
-/// `ProviderDebug.showRebuildOverlay` setter.
+/// `ProviderDebug.isRebuildOverlayShown` setter.
 @internal
-void debugRebuildOverlayToggled(bool value) {
+void debugRebuildOverlayToggled(bool isShown) {
   if (!kDebugMode) return;
-  _hasWarnedNoHost = false;
-  if (value) {
+  _isMissingHostWarned = false;
+  if (isShown) {
     debugAdoptMountedConsumers();
   }
   ensureOverlayFrameCallback();
@@ -69,7 +69,7 @@ void ensureOverlayFrameCallback() {
   if (_isFrameCallbackAdded) return;
   _isFrameCallbackAdded = true;
   SchedulerBinding.instance.addPersistentFrameCallback((_) {
-    if (debugShowRebuildOverlay.value || _autoEntry != null) {
+    if (isDebugRebuildOverlayShown.value || _autoEntry != null) {
       scheduleOverlaySync();
     }
   });
@@ -91,7 +91,7 @@ void scheduleOverlaySync() {
 /// Inserts the automatic overlay in the root `Overlay` when it is needed
 /// (shown, and no [ProviderDebugOverlay]), removes it otherwise.
 void _syncHost() {
-  final isWanted = debugShowRebuildOverlay.value && !RenderRebuildOverlay.hosts.any((host) => !host.isAuto);
+  final isWanted = isDebugRebuildOverlayShown.value && !RenderRebuildOverlay.hosts.any((host) => !host.isAuto);
   if (_autoEntry case final entry?) {
     final overlay = _autoOverlay;
     final isOverlayMounted = overlay != null && overlay.mounted;
@@ -124,10 +124,10 @@ void _insertAutoEntry() {
 /// Warns once that there is no `Overlay` to show the badges in, only when
 /// there is something to show: not while the app is torn down.
 void _warnNoHost() {
-  if (_hasWarnedNoHost || RenderRebuildOverlay.hosts.isNotEmpty || debugOverlayTargets().isEmpty) {
+  if (_isMissingHostWarned || RenderRebuildOverlay.hosts.isNotEmpty || debugOverlayTargets().isEmpty) {
     return;
   }
-  _hasWarnedNoHost = true;
+  _isMissingHostWarned = true;
   debugPrint(
     'provider: showRebuildOverlay is on, but there is no Overlay '
     '(no MaterialApp / WidgetsApp / Navigator yet). Wrap the app in '

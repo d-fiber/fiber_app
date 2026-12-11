@@ -34,19 +34,19 @@ import 'package:flutter/foundation.dart';
 /// afterwards only if it was off before.
 @internal
 final class TrackingSession {
-  bool _wasEnabled = true;
+  bool _isEnabledBefore = true;
 
   /// Turns the tracking on if it is off.
   void start() {
-    _wasEnabled = ProviderDebug.enabled;
-    if (!_wasEnabled) {
+    _isEnabledBefore = ProviderDebug.isEnabled;
+    if (!_isEnabledBefore) {
       ProviderDebug.enable();
     }
   }
 
   /// Turns the tracking off if [start] turned it on.
   void stop() {
-    if (!_wasEnabled) {
+    if (!_isEnabledBefore) {
       ProviderDebug.disable();
     }
   }

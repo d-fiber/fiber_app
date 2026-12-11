@@ -70,7 +70,7 @@ final class NavigatorView {
 
   /// Whether the app starts on this screen when its URL says nothing else.
   /// One view at most.
-  final bool initial;
+  final bool isInitial;
 
   /// How the screen comes in and goes out: [NavigatorTransition.system],
   /// [NavigatorTransition.fade], [NavigatorTransition.none],
@@ -81,8 +81,8 @@ final class NavigatorView {
 
   /// Whether the back swipe of iOS closes this screen. `false` for a screen
   /// the user must not leave by a gesture (a sign in, a payment).
-  final bool gesturePop;
+  final bool isGesturePopAllowed;
 
   /// A screen called [name] in `context.navigator`.
-  const NavigatorView({required this.name, this.initial = false, this.transition, this.gesturePop = true});
+  const NavigatorView({required this.name, this.isInitial = false, this.transition, this.isGesturePopAllowed = true});
 }

@@ -77,12 +77,12 @@ void main() {
 
       // Act
       final isEnabled = action.isEnabled(const NavigateBackIntent(), context);
-      final popped = await action.invoke(const NavigateBackIntent(), context);
+      final isPopped = await action.invoke(const NavigateBackIntent(), context);
       await tester.pumpAndSettle();
 
       // Assert
       expect(isEnabled, isTrue);
-      expect(popped, isTrue);
+      expect(isPopped, isTrue);
       expect(router.depth, 1);
     });
   });

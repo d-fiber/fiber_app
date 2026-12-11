@@ -42,7 +42,7 @@ import '../support/test_watch.dart';
 /// It measures the cost of a notify for `provider.watch` on large selected
 /// collections, against the naive [_OldWatch]. `flutter test` runs in debug
 /// mode: compare the numbers with each other, not with a release build.
-const _enabled = bool.fromEnvironment('BENCH');
+const _isEnabled = bool.fromEnvironment('BENCH');
 
 /// The notifies measured when the selected value does not change.
 const _unchangedRuns = 200;
@@ -103,12 +103,12 @@ final List<_BenchCase> cases = [
 
 void main() {
   for (final _BenchCase(:name, :select, :change) in cases) {
-    for (final old in [false, true]) {
-      testWidgets('${old ? 'old' : 'new'} watch, $name', skip: !_enabled, (tester) async {
+    for (final isOld in [false, true]) {
+      testWidgets('${isOld ? 'old' : 'new'} watch, $name', skip: !_isEnabled, (tester) async {
         // Arrange
         final notifier = BigNotifier();
         await tester.pumpWidget(
-          old
+          isOld
               ? _OldWatch<BigState, Object?>(notifier: notifier, select: select, builder: (_) => const SizedBox())
               : notifier.watch(select: select, builder: (_) => const SizedBox()),
         );
@@ -118,7 +118,7 @@ void main() {
         final changed = await _changedNotifyCost(tester: tester, notifier: notifier, change: change);
         final pump = await _emptyFrameCost(tester);
         print(
-          '${old ? 'OLD' : 'NEW'} | ${name.padRight(40)} | '
+          '${isOld ? 'OLD' : 'NEW'} | ${name.padRight(40)} | '
           'unchanged notify ${unchanged.toStringAsFixed(0).padLeft(6)} us | '
           'changed notify+frame ${changed.toStringAsFixed(0).padLeft(6)} us '
           '(empty frame ${pump.toStringAsFixed(0)} us)',
@@ -194,7 +194,7 @@ final class _OldWatch<S, V> extends StatefulWidget {
 final class _OldWatchState<S, V> extends State<_OldWatch<S, V>> {
   static const _equality = DeepCollectionEquality();
   Object? _snapshot;
-  bool _scheduled = false;
+  bool _isScheduled = false;
 
   bool get _isDirty => switch (context) {
     Element(:final dirty) => dirty,
@@ -208,14 +208,14 @@ final class _OldWatchState<S, V> extends State<_OldWatch<S, V>> {
   }
 
   void _onNotify() {
-    if (!mounted || _scheduled || _isDirty) return;
+    if (!mounted || _isScheduled || _isDirty) return;
     if (_equality.equals(_snapshot, widget.select(widget.notifier.state))) {
       return;
     }
     if (SchedulerBinding.instance.schedulerPhase == SchedulerPhase.persistentCallbacks) {
-      _scheduled = true;
+      _isScheduled = true;
       SchedulerBinding.instance.addPostFrameCallback((_) {
-        _scheduled = false;
+        _isScheduled = false;
         if (mounted) {
           setState(() {});
         }

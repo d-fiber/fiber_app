@@ -55,7 +55,7 @@ final class SelectListener<S extends ChangeNotifier, V> {
   bool _isRunning = false;
 
   /// Whether [source] notified again while [onChange] was running.
-  bool _notifiedAgain = false;
+  bool _isNotifiedAgain = false;
 
   /// A listener of [source] for [owner], not listening until [listen].
   SelectListener({required this.owner, required this.source, required this.select, required this.onChange})
@@ -83,14 +83,14 @@ final class SelectListener<S extends ChangeNotifier, V> {
   void _onNotify() {
     if (_isRemoved) return;
     if (_isRunning) {
-      _notifiedAgain = true;
+      _isNotifiedAgain = true;
       return;
     }
     _isRunning = true;
     try {
       var rounds = 0;
       do {
-        _notifiedAgain = false;
+        _isNotifiedAgain = false;
         final value = select(source);
         if (snapshotMatches(snapshot: _snapshot, value: value)) continue;
         _value = value;
@@ -107,10 +107,10 @@ final class SelectListener<S extends ChangeNotifier, V> {
           return;
         }
         onChange(value);
-      } while (_notifiedAgain && !_isRemoved);
+      } while (_isNotifiedAgain && !_isRemoved);
     } finally {
       _isRunning = false;
-      _notifiedAgain = false;
+      _isNotifiedAgain = false;
     }
   }
 }

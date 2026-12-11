@@ -89,9 +89,9 @@ final class Slot {
   int hide;
   int exposure;
   int nest = 0;
-  bool noSelect = false;
-  bool updateWhenHidden = false;
-  bool mounted = true;
+  bool isSelectSkipped = false;
+  bool isUpdatingWhenHidden = false;
+  bool isMounted = true;
 
   /// Odd slots keep the same watch widget instance until it is configured
   /// differently: a change of notifier (swap, Slot.notifier) then reaches
@@ -115,20 +115,20 @@ final class Slot {
     this.exposure = 0,
   });
 
-  bool get cachesWatch => id.isOdd;
-  bool get present => mounted && hide != 3;
+  bool get isWatchCached => id.isOdd;
+  bool get isPresent => isMounted && hide != 3;
 
   /// Its ProviderPaint is painted (not under an Offstage, a hidden
   /// IndexedStack child or Visibility).
-  bool get painted => hide == 0 || hide == 5;
+  bool get isPainted => hide == 0 || hide == 5;
 
   /// Tickers disabled for its watch (it then defers its updates).
-  bool hidden(World world) => !updateWhenHidden && (hide == 2 || hide == 5 || (side == 1 && !world.tickerOn));
+  bool hidden(World world) => !isUpdatingWhenHidden && (hide == 2 || hide == 5 || (side == 1 && !world.isTickerOn));
 
   String describe() =>
       '${exposures[exposure]}, ${nestModes[nest]}'
-      '${noSelect ? ', no select' : ''}'
-      '${updateWhenHidden ? ', updateWhenHidden' : ''}';
+      '${isSelectSkipped ? ', no select' : ''}'
+      '${isUpdatingWhenHidden ? ', updateWhenHidden' : ''}';
 }
 
 /// Counters accumulated over all the sequences of a run.
@@ -153,11 +153,11 @@ final class Stats {
   /// the precision run, where nothing but notifies rebuilds the watches):
   /// watch builds, reference builds after a notify, and those after which
   /// the text changed.
-  bool counting = false;
+  bool isCounting = false;
   final Map<String, List<int>> perWatch = {};
 
   void count({required String watch, required int index}) {
-    if (counting) {
+    if (isCounting) {
       (perWatch[watch] ??= [0, 0, 0])[index]++;
     }
   }
@@ -221,22 +221,22 @@ final class World {
   /// (and the reference) rebuild on the next frame, while widgets that were
   /// already dirty rebuild in this one, so the comparison between the watch
   /// and the reference waits until the frames settle.
-  bool notifiedDuringBuild = false;
+  bool isNotifiedDuringBuild = false;
 
   /// Set when a state was mutated without a notify: whatever rebuilds sees
   /// the change (the reference rebuilds more often than the watch), so the
   /// comparison between the watch and the reference waits until a notify
   /// and settled frames.
-  bool silentSinceSettle = false;
+  bool isSilentSinceSettle = false;
   void Function(FuzzState)? layoutAction;
   int layoutTarget = 0;
   void Function(FuzzState)? buildAction;
   int buildTarget = 0;
-  bool layoutFirst = false;
-  bool slotsInLayoutBuilder = false;
+  bool isLayoutFirst = false;
+  bool isSlottedInLayoutBuilder = false;
 
   /// The TickerMode of side 1, toggled in place without rebuilding the slots.
-  bool tickerOn = true;
+  bool isTickerOn = true;
   void Function()? rebuildTickerMode;
   int nextTag = 0;
   int nextSlotId = 0;
@@ -270,7 +270,7 @@ final class World {
   Widget buildSlots() {
     final sides = [<Widget>[], <Widget>[]];
     for (final slot in slots) {
-      if (!slot.mounted) continue;
+      if (!slot.isMounted) continue;
       final n = ns[slot.notifier];
       if (n == null) continue;
       final spec = catalog[slot.watch];
@@ -291,14 +291,14 @@ final class World {
         ),
       ],
     );
-    if (slotsInLayoutBuilder) return LayoutBuilder(builder: (_, __) => content);
+    if (isSlottedInLayoutBuilder) return LayoutBuilder(builder: (_, __) => content);
     return content;
   }
 
   Widget _watch({required Slot slot, required FuzzNotifier n, required WatchSpec spec}) {
     final exposure = slot.exposure == 2 && slot.notifier != 2 ? 1 : slot.exposure;
     Widget inner<T extends ProviderNotifier<FuzzState>>() {
-      if (!slot.cachesWatch) return _builders<T>(slot: slot, spec: spec);
+      if (!slot.isWatchCached) return _builders<T>(slot: slot, spec: spec);
       // Cleared by every SlotOp but a change of notifier (same T then).
       return slot.cachedWatch ??= _builders<T>(slot: slot, spec: spec);
     }
@@ -332,8 +332,8 @@ final class World {
     Widget leaf() => Stack(
       children: [
         ProviderBuilder<T>(
-          select: slot.noSelect ? null : (p) => spec.select(p.state),
-          updateWhenHidden: slot.updateWhenHidden,
+          select: slot.isSelectSkipped ? null : (p) => spec.select(p.state),
+          isUpdatingWhenHidden: slot.isUpdatingWhenHidden,
           builder: (p) {
             final v = spec.select(p.state);
             stats
@@ -345,15 +345,15 @@ final class World {
         RepaintBoundary(
           child: ProviderPaint<T>(
             key: slot.pKey,
-            select: slot.noSelect ? null : (p) => spec.select(p.state),
-            updateWhenHidden: slot.updateWhenHidden,
+            select: slot.isSelectSkipped ? null : (p) => spec.select(p.state),
+            isUpdatingWhenHidden: slot.isUpdatingWhenHidden,
             size: const Size(1, 1),
             painter: painter as ProviderPainterCallback<T>,
           ),
         ),
         ProviderOpacity<T>(
           key: slot.oKey,
-          updateWhenHidden: slot.updateWhenHidden,
+          isUpdatingWhenHidden: slot.isUpdatingWhenHidden,
           opacity: (p) => opacityFor(spec.render(spec.select(p.state))),
           child: const SizedBox(width: 1, height: 1),
         ),
@@ -363,14 +363,14 @@ final class World {
       case 1:
         return ProviderBuilder<T>(
           select: (p) => p.state.i,
-          updateWhenHidden: slot.updateWhenHidden,
+          isUpdatingWhenHidden: slot.isUpdatingWhenHidden,
           builder: (_) => leaf(),
         );
       case 2:
         final inner = leaf();
         return ProviderBuilder<T>(
           select: (p) => p.state.i,
-          updateWhenHidden: slot.updateWhenHidden,
+          isUpdatingWhenHidden: slot.isUpdatingWhenHidden,
           builder: (_) => inner,
         );
       default:
@@ -426,7 +426,7 @@ final class _TickerToggleState extends State<TickerToggle> {
   }
 
   @override
-  Widget build(BuildContext context) => TickerMode(enabled: widget.world.tickerOn, child: widget.child);
+  Widget build(BuildContext context) => TickerMode(enabled: widget.world.isTickerOn, child: widget.child);
 }
 
 /// Records the text its builder produced, i.e. what is rendered.
@@ -481,8 +481,8 @@ final class Reference extends StatefulWidget {
 }
 
 final class _ReferenceState extends State<Reference> {
-  bool _scheduled = false;
-  bool _fromNotify = false;
+  bool _isScheduled = false;
+  bool _isFromNotify = false;
   String? _last;
 
   @override
@@ -501,18 +501,18 @@ final class _ReferenceState extends State<Reference> {
   }
 
   void _onNotify() {
-    if (!mounted || _scheduled || (context as Element).dirty) return;
+    if (!mounted || _isScheduled || (context as Element).dirty) return;
     if (SchedulerBinding.instance.schedulerPhase == SchedulerPhase.persistentCallbacks) {
-      _scheduled = true;
+      _isScheduled = true;
       SchedulerBinding.instance.addPostFrameCallback((_) {
-        _scheduled = false;
+        _isScheduled = false;
         if (mounted) {
-          setState(() => _fromNotify = true);
+          setState(() => _isFromNotify = true);
         }
       });
       return;
     }
-    setState(() => _fromNotify = true);
+    setState(() => _isFromNotify = true);
   }
 
   @override
@@ -531,8 +531,8 @@ final class _ReferenceState extends State<Reference> {
     } on SelectBoom {
       text = null; // the watch shows an ErrorWidget: no text
     }
-    if (_fromNotify) {
-      _fromNotify = false;
+    if (_isFromNotify) {
+      _isFromNotify = false;
       stats
         ..refNotifyBuilds += 1
         ..count(watch: widget.spec.name, index: 1);
@@ -584,7 +584,7 @@ final class _HostState extends State<Host> {
         world.layoutAction = null;
         if (action != null) {
           world
-            ..notifiedDuringBuild = true
+            ..isNotifiedDuringBuild = true
             ..mutateAndNotify(k: world.layoutTarget, apply: action);
         }
         return const SizedBox();
@@ -594,14 +594,14 @@ final class _HostState extends State<Host> {
       textDirection: TextDirection.ltr,
       child: Stack(
         children: [
-          if (world.layoutFirst) layout,
+          if (world.isLayoutFirst) layout,
           Builder(
             builder: (context) {
               final action = world.buildAction;
               world.buildAction = null;
               if (action != null) {
                 world
-                  ..notifiedDuringBuild = true
+                  ..isNotifiedDuringBuild = true
                   ..mutateAndNotify(k: world.buildTarget, apply: action);
               }
               return const SizedBox();
@@ -620,7 +620,7 @@ final class _HostState extends State<Host> {
             },
             builder: (context, provider, state) => world.cachedSlots ??= world.buildSlots(),
           ),
-          if (!world.layoutFirst) layout,
+          if (!world.isLayoutFirst) layout,
         ],
       ),
     );

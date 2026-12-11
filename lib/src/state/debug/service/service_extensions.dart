@@ -71,7 +71,7 @@ Map<String, Object?> debugRebuildOverlayExtension(Map<String, String> params) {
     debugSetShowRebuildOverlay(enabled != 'false');
   }
   return {
-    'enabled': debugShowRebuildOverlay.value,
+    'enabled': isDebugRebuildOverlayShown.value,
     'entries': [for (final entry in debugProviderOverlayEntries()) entry.toJson()],
   };
 }
@@ -85,11 +85,11 @@ Map<String, Object?> debugExplainRebuildsExtension(Map<String, String> params) {
   }
   final firstBuilds = params['explainFirstBuilds'];
   if (firstBuilds != null && kDebugMode) {
-    debugExplainFirstBuilds = firstBuilds != 'false';
+    isDebugExplainingFirstBuilds = firstBuilds != 'false';
   }
   return {
-    'enabled': debugExplainRebuilds,
-    'explainFirstBuilds': debugExplainFirstBuilds,
+    'enabled': isDebugExplainingRebuilds,
+    'explainFirstBuilds': isDebugExplainingFirstBuilds,
     'tracking': debugRegistry.isEnabled,
   };
 }
@@ -100,12 +100,12 @@ Map<String, Object?> debugWarnOnUselessNotifyExtension(Map<String, String> param
   final enabled = params['enabled'];
   if (enabled != null && kDebugMode) {
     if (enabled == 'false') {
-      debugWarnOnUselessNotify = false;
+      isDebugWarningOnUselessNotify = false;
     } else {
-      debugEnableTracking(warnOnUselessNotify: true);
+      debugEnableTracking(isWarningOnUselessNotify: true);
     }
   }
-  return {'enabled': debugWarnOnUselessNotify, 'tracking': debugRegistry.isEnabled};
+  return {'enabled': isDebugWarningOnUselessNotify, 'tracking': debugRegistry.isEnabled};
 }
 
 /// The handler of `ProviderDebug.setEnabledExtension`.

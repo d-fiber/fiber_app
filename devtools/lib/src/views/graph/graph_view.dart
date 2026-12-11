@@ -59,8 +59,8 @@ final class GraphView extends StatelessWidget {
         LabeledCheckbox(
           key: const Key('graph-disposed'),
           label: 'Show disposed builders',
-          value: controller.showsDisposedBuilders,
-          onChanged: (value) => controller.showsDisposedBuilders = value,
+          isChecked: controller.isShowingDisposedBuilders,
+          onChanged: (value) => controller.isShowingDisposedBuilders = value,
         ),
         Expanded(
           child: InteractiveViewer(

@@ -108,7 +108,7 @@ final class FormatLanguage {
   /// area, as `es_419` names Latin America.
   String? get region {
     final locale = _locale;
-    if (locale.hasArea) return null;
+    if (locale.isArea) return null;
     return locale.country ?? cldr.region;
   }
 

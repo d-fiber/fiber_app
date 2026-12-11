@@ -150,7 +150,7 @@ void main() {
     });
   }
 
-  testWidgets('checkLeaks: a notifier never disposed', (tester) async {
+  testWidgets('isCheckingLeaks: a notifier never disposed', (tester) async {
     // Act
     final message = await failureMessageOf(
       monkeyTest(
@@ -158,27 +158,27 @@ void main() {
         widget: _ShopApp(() => _ShopVM(isLeakingBasket: true)),
         seed: 1,
         steps: 40,
-        checkLeaks: true,
+        isCheckingLeaks: true,
       ),
     );
 
     // Assert
     expect(message, startsWith('monkeyTest failed at unmount (seed: 1)'));
-    expect(message, contains('Leaks (checkLeaks):'));
+    expect(message, contains('Leaks (isCheckingLeaks):'));
     expect(message, contains('BasketVM#'));
     expect(message, contains('was created and never disposed'));
     expect(message, isNot(contains('ShopVM#')));
     await _cleanUp(tester);
   });
 
-  testWidgets('checkLeaks: a correct screen passes', (tester) async {
+  testWidgets('isCheckingLeaks: a correct screen passes', (tester) async {
     // Act
     final report = await monkeyTest(
       tester: tester,
       widget: const _ShopApp(_ShopVM.new),
       seed: 1,
       steps: 40,
-      checkLeaks: true,
+      isCheckingLeaks: true,
     );
 
     // Assert
@@ -205,8 +205,8 @@ void main() {
       widget: _ShopApp(() => _ShopVM(isLeakingBasket: true)),
       seed: 1,
       steps: 40,
-      checkLeaks: true,
-      unmountAtEnd: false,
+      isCheckingLeaks: true,
+      isUnmountingAtEnd: false,
     );
 
     // Assert
@@ -221,7 +221,7 @@ void main() {
         tester: tester,
         widget: const _ShopApp(_ShopVM.new),
         seed: 2,
-        checkUselessNotifies: true,
+        isCheckingUselessNotifies: true,
         weights: const MonkeyWeights(enterText: 0),
       ),
     );
@@ -267,7 +267,7 @@ final class _ShopVM extends ProviderNotifier<_ShopState> {
   final int? boomAt;
 
   /// Planted notify after dispose: [refresh] notifies 1 s later without
-  /// checking `disposed`.
+  /// checking `isDisposed`.
   final bool isRefreshLate;
 
   /// Planted leak: [dispose] forgets to dispose [basket].
@@ -305,7 +305,7 @@ final class _ShopVM extends ProviderNotifier<_ShopState> {
 
   Future<void> refresh() async {
     await Future<void>.delayed(const Duration(seconds: 1));
-    if (!isRefreshLate && disposed) return;
+    if (!isRefreshLate && isDisposed) return;
     state.refreshes++;
     notifyListeners();
   }

@@ -59,7 +59,7 @@ final class AppRouterDelegate extends RouterDelegate<RouteStack>
 
   /// Whether something can be closed: a screen under the top one, or a
   /// dialog or a sheet above the screens.
-  bool get canPop => _stack.entries.length > 1 || (_navigator?.canPop() ?? false);
+  bool get isPoppable => _stack.entries.length > 1 || (_navigator?.canPop() ?? false);
 
   NavigatorState? get _navigator => navigatorKey.currentState;
 

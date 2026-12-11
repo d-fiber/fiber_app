@@ -51,7 +51,7 @@ final class StartCountingOp extends Op {
   const StartCountingOp();
 
   @override
-  Future<void> run(Runner r) async => r.stats.counting = true;
+  Future<void> run(Runner r) async => r.stats.isCounting = true;
 
   @override
   String toString() => 'StartCounting';
@@ -60,7 +60,7 @@ final class StartCountingOp extends Op {
 /// [precision]: after the initial slots, only notifies (sync and deferred,
 /// never during a build) and pumps, so that every rebuild of a watch is
 /// caused by a notify.
-List<Op> generateOps({required int seed, int minOps = 20, int maxOps = 100, bool precision = false}) {
+List<Op> generateOps({required int seed, int minOps = 20, int maxOps = 100, bool isPrecise = false}) {
   final rng = Rng(seed);
   // Each sequence focuses on a few watches: most slots use them and most
   // mutations change what they read.
@@ -85,7 +85,7 @@ List<Op> generateOps({required int seed, int minOps = 20, int maxOps = 100, bool
     );
   }
   ops.add(const PumpOp(0));
-  if (precision) {
+  if (isPrecise) {
     ops.add(const StartCountingOp());
   }
   while (ops.length < count) {
@@ -94,7 +94,7 @@ List<Op> generateOps({required int seed, int minOps = 20, int maxOps = 100, bool
     final kind = mutationKind();
     final a = rng.next(1000);
     final b = rng.next(1000);
-    if (precision) {
+    if (isPrecise) {
       if (roll < 55) {
         ops.add(MutOp(k: k, kind: kind, a: a, b: b));
       } else if (roll < 60) {
@@ -116,7 +116,7 @@ List<Op> generateOps({required int seed, int minOps = 20, int maxOps = 100, bool
       continue;
     }
     if (roll < 34) {
-      ops.add(MutOp(k: k, kind: kind, a: a, b: b, notify: !rng.chance(0.04)));
+      ops.add(MutOp(k: k, kind: kind, a: a, b: b, isNotifying: !rng.chance(0.04)));
     } else if (roll < 38) {
       ops.add(BurstOp(k: k, count: 2 + rng.next(40), kind: kind, a: a, b: b, how: rng.next(4)));
     } else if (roll < 41) {

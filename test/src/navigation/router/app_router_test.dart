@@ -103,7 +103,7 @@ void main() {
 
     // Assert
     expect(find.text('product 42 2'), findsOneWidget);
-    expect(router.canPop.value, isTrue);
+    expect(router.isPoppable.value, isTrue);
   });
 
   testWidgets('pop gives the result back to push', (tester) async {
@@ -129,11 +129,11 @@ void main() {
     await tester.pumpAndSettle();
 
     // Act
-    final handled = await tester.binding.handlePopRoute();
+    final isHandled = await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
 
     // Assert
-    expect(handled, isTrue);
+    expect(isHandled, isTrue);
     expect(await result, isNull);
     expect(find.text('home'), findsOneWidget);
   });
@@ -148,7 +148,7 @@ void main() {
 
     // Assert
     expect(find.text('product 3 null'), findsOneWidget);
-    expect(router.canPop.value, isFalse);
+    expect(router.isPoppable.value, isFalse);
   });
 
   testWidgets('a location the platform opens is shown (deep link)', (tester) async {

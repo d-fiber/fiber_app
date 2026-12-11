@@ -78,7 +78,7 @@ final class RouteResolver {
       state: state,
       child: child,
       transition: transition ?? route.transition ?? _transition,
-      gesturePop: route.gesturePop,
+      isGesturePopAllowed: route.isGesturePopAllowed,
       completer: completer,
     );
   }

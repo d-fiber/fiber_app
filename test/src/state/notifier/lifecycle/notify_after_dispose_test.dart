@@ -106,12 +106,12 @@ void main() {
     printed = [];
     previousPrint = debugPrint;
     debugPrint = (message, {wrapWidth}) => printed.add(message ?? '');
-    ProviderNotifier.debugWarnNotifyAfterDispose = true;
+    ProviderNotifier.isDebugWarningNotifyAfterDispose = true;
   }
 
   void restorePrintsAndTheWarning() {
     debugPrint = previousPrint;
-    ProviderNotifier.debugWarnNotifyAfterDispose = true;
+    ProviderNotifier.isDebugWarningNotifyAfterDispose = true;
   }
 
   group('the notify-after-dispose warning', () {
@@ -153,7 +153,7 @@ void main() {
 
     test('the warning can be turned off', () async {
       // Arrange
-      ProviderNotifier.debugWarnNotifyAfterDispose = false;
+      ProviderNotifier.isDebugWarningNotifyAfterDispose = false;
       final controller = StreamController<String>.broadcast(sync: true);
       ProviderLeaky(controller.stream).dispose();
 
@@ -181,7 +181,7 @@ void main() {
       final message = printed.single;
       expect(message, contains('ProviderLoading.load'));
       expect(message, contains('an async method completed after dispose'));
-      expect(message, contains('if (disposed) return;'));
+      expect(message, contains('if (isDisposed) return;'));
       expect(message, contains('.store(this)'));
       expect(message, isNot(contains('most likely')));
     });
@@ -232,7 +232,7 @@ void main() {
 
     test('fires even when the warning is turned off', () async {
       // Arrange
-      ProviderNotifier.debugWarnNotifyAfterDispose = false;
+      ProviderNotifier.isDebugWarningNotifyAfterDispose = false;
       var count = 0;
       final remove = debugAddNotifyAfterDisposeListener((notifier, site) => count++);
       addTearDown(remove);

@@ -90,7 +90,7 @@ void main() {
       expect(number, ['select 1 → 1.0']);
       expect(set, ['select added: 3', 'select removed: 2']);
       expect(kind, ['select [1] → {1}']);
-      expect(record.record, isTrue);
+      expect(record.isRecording, isTrue);
       expect(record.changes.single, contains('record'));
     });
 
@@ -103,13 +103,13 @@ void main() {
       );
 
       // Assert
-      expect(result.sameText, isTrue);
+      expect(result.isSameText, isTrue);
       expect(result.changes, ['select Box(1) → Box(1) (same text, not ==)']);
       expect(
         debugSnapshotDiff(
           before: snapshotOf([_BoxWithoutEquality(1), 2]),
           after: snapshotOf([_BoxWithoutEquality(1), 3]),
-        ).sameText,
+        ).isSameText,
         isFalse,
       );
     });

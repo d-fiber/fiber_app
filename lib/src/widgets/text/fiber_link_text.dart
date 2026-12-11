@@ -77,7 +77,7 @@ final class FiberLinkText extends StatelessWidget {
   final TextDecoration? decoration;
 
   /// Whether a tap makes the device vibrate briefly.
-  final bool hapticFeedback;
+  final bool isHapticFeedbackOn;
 
   /// [data] in [style], running [onTap] on a tap.
   const FiberLinkText(
@@ -89,11 +89,11 @@ final class FiberLinkText extends StatelessWidget {
     this.isEnabled = true,
     this.textAlign,
     this.decoration,
-    this.hapticFeedback = true,
+    this.isHapticFeedbackOn = true,
   });
 
   void _tap() {
-    if (hapticFeedback) HapticFeedback.mediumImpact();
+    if (isHapticFeedbackOn) HapticFeedback.mediumImpact();
     onTap();
   }
 

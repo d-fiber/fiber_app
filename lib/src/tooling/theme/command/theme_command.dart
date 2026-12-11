@@ -74,5 +74,5 @@ abstract base class ThemeCommand extends ToolCommand {
   /// The unused values of the theme of the app in the current folder.
   @protected
   Future<List<UnusedThemeValue>> unusedValues(List<ThemeFlag> flags) =>
-      UnusedThemeValues.find(package: Directory.current.path, includeTest: flags.contains(ThemeFlag.includeTest));
+      UnusedThemeValues.find(package: Directory.current.path, isIncludingTests: flags.contains(ThemeFlag.includeTest));
 }

@@ -228,7 +228,7 @@ void main() {
 
       // Assert
       expect(targets, <double>[32, 28, 28, 32, 32]);
-      expect(const _StandardInteraction().hasPointer, isTrue);
+      expect(const _StandardInteraction().isPointerUsed, isTrue);
       expect(const _StandardInteraction().scrollbarThickness, 8);
     });
 

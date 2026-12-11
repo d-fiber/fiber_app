@@ -156,7 +156,7 @@ final class DebugRegistry {
     final explanation = explainRebuild(record: record, notifier: notifier, build: build);
     record
       ..debugLabel = build.debugLabel
-      ..hasSelect = build.hasSelect
+      ..isSelecting = build.isSelecting
       ..builds += 1
       ..lastBuild = ++_sequence
       ..lastWidget = state.widget
@@ -269,7 +269,7 @@ final class DebugRegistry {
   /// The stats as of now.
   ProviderStats snapshot() {
     return ProviderStats(
-      enabled: isEnabled,
+      isEnabled: isEnabled,
       consumers: [for (final consumer in _consumers) consumer.snapshot()],
       notifiers: [for (final notifier in _notifiers) notifier.snapshot()],
     );

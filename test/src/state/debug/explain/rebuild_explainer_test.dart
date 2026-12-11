@@ -79,7 +79,7 @@ Future<List<String>> _captureLogsAsync(Future<void> Function() body) async {
   return logs;
 }
 
-Widget _app({required CartVM vm, Widget? extra, bool selectTitle = true}) {
+Widget _app({required CartVM vm, Widget? extra, bool isTitleSelected = true}) {
   return Directionality(
     textDirection: TextDirection.ltr,
     child: Provider.value(
@@ -93,7 +93,7 @@ Widget _app({required CartVM vm, Widget? extra, bool selectTitle = true}) {
           ),
           ProviderBuilder<CartVM>(
             debugLabel: 'title',
-            select: selectTitle ? (p) => p.state.title : null,
+            select: isTitleSelected ? (p) => p.state.title : null,
             builder: (p) => Text(p.state.title),
           ),
           if (extra != null) extra,
@@ -113,8 +113,8 @@ void main() {
     });
 
     tearDown(() {
-      ProviderDebug.explainRebuilds = false;
-      ProviderDebug.explainFirstBuilds = false;
+      ProviderDebug.isExplainingRebuilds = false;
+      ProviderDebug.isExplainingFirstBuilds = false;
       ProviderDebug.disable();
       ProviderDebug.reset();
     });
@@ -123,7 +123,7 @@ void main() {
         'method', (tester) async {
       // Arrange
       await tester.pumpWidget(_app(vm: vm));
-      ProviderDebug.explainRebuilds = true;
+      ProviderDebug.isExplainingRebuilds = true;
 
       // Act
       final logs = await _captureLogsAsync(() async {
@@ -176,7 +176,7 @@ void main() {
     testWidgets('the reasons no select, parent rebuilt, notifier changed and first '
         'build', (tester) async {
       // Arrange
-      await tester.pumpWidget(_app(vm: vm, selectTitle: false));
+      await tester.pumpWidget(_app(vm: vm, isTitleSelected: false));
 
       // Act
       vm.touch();
@@ -188,7 +188,7 @@ void main() {
       expect(title.message, startsWith('notified (no select), after CartVM.touch'));
 
       // Act
-      await tester.pumpWidget(_app(vm: vm, selectTitle: false));
+      await tester.pumpWidget(_app(vm: vm, isTitleSelected: false));
 
       // Assert
       title = ProviderDebug.rebuildLog.lastWhere((e) => e.label == 'title');
@@ -197,7 +197,7 @@ void main() {
 
       // Act
       final other = CartVM();
-      await tester.pumpWidget(_app(vm: other, selectTitle: false));
+      await tester.pumpWidget(_app(vm: other, isTitleSelected: false));
 
       // Assert
       title = ProviderDebug.rebuildLog.lastWhere((e) => e.label == 'title');
@@ -205,7 +205,7 @@ void main() {
 
       // Act
       await tester.pumpWidget(const SizedBox());
-      await tester.pumpWidget(_app(vm: other, selectTitle: false));
+      await tester.pumpWidget(_app(vm: other, isTitleSelected: false));
 
       // Assert
       title = ProviderDebug.rebuildLog.lastWhere((e) => e.label == 'title');
@@ -214,7 +214,7 @@ void main() {
 
     testWidgets('first builds are only printed when asked', (tester) async {
       // Arrange
-      ProviderDebug.explainRebuilds = true;
+      ProviderDebug.isExplainingRebuilds = true;
 
       // Act
       var logs = await _captureLogsAsync(() => tester.pumpWidget(_app(vm: vm)));
@@ -224,7 +224,7 @@ void main() {
 
       // Act
       await tester.pumpWidget(const SizedBox());
-      ProviderDebug.explainFirstBuilds = true;
+      ProviderDebug.isExplainingFirstBuilds = true;
       logs = await _captureLogsAsync(() => tester.pumpWidget(_app(vm: vm)));
 
       // Assert
@@ -233,20 +233,20 @@ void main() {
 
     testWidgets('a builder notified while hidden rebuilds as shown again when shown', (tester) async {
       // Arrange
-      var enabled = true;
+      var isEnabled = true;
       late StateSetter setOuter;
       final sameAppNotRebuiltByTheParent = _app(vm: vm);
       await tester.pumpWidget(
         StatefulBuilder(
           builder: (context, setState) {
             setOuter = setState;
-            return TickerMode(enabled: enabled, child: sameAppNotRebuiltByTheParent);
+            return TickerMode(enabled: isEnabled, child: sameAppNotRebuiltByTheParent);
           },
         ),
       );
 
       // Act
-      setOuter(() => enabled = false);
+      setOuter(() => isEnabled = false);
       await tester.pump();
       vm.toggle(0);
       await tester.pump();
@@ -255,7 +255,7 @@ void main() {
       expect(ProviderDebug.rebuildLog.where((e) => e.label == 'cart'), hasLength(1));
 
       // Act
-      setOuter(() => enabled = true);
+      setOuter(() => isEnabled = true);
       await tester.pump();
 
       // Assert
@@ -380,7 +380,7 @@ void main() {
       expect(events, isEmpty);
       expect(ProviderDebug.rebuildLog, isEmpty);
       expect(ProviderDebug.stats.consumers, isEmpty);
-      expect(ProviderDebug.explainRebuilds, isFalse);
+      expect(ProviderDebug.isExplainingRebuilds, isFalse);
     });
 
     testWidgets('with the tracking on and explainRebuilds off, rebuilds are recorded '
@@ -402,10 +402,10 @@ void main() {
       ProviderDebug.disable();
 
       // Act
-      ProviderDebug.explainRebuilds = true;
+      ProviderDebug.isExplainingRebuilds = true;
 
       // Assert
-      expect(ProviderDebug.enabled, isTrue);
+      expect(ProviderDebug.isEnabled, isTrue);
       final logs = _captureLogs(() {});
       expect(logs, isEmpty);
     });

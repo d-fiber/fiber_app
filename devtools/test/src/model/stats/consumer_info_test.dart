@@ -58,7 +58,7 @@ void main() {
       ConsumerInfo withSelect({required int skipped, required int changes}) => ConsumerInfo(
         id: const ConsumerId(1),
         label: 'a',
-        hasSelect: true,
+        isSelecting: true,
         skippedNotifies: skipped,
         selectChanges: changes,
         selectEvaluations: skipped + changes,

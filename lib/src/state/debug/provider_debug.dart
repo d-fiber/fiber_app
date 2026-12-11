@@ -62,7 +62,7 @@ export 'package:fiber_app/src/state/debug/service/service_extensions.dart'
 /// `main()` or in a test `setUp`:
 ///
 /// ```dart
-/// ProviderDebug.enable(warnOnUselessNotify: true);
+/// ProviderDebug.enable(isWarningOnUselessNotify: true);
 /// // ... use the app ...
 /// debugPrint(ProviderDebug.report());
 /// ```
@@ -70,7 +70,7 @@ export 'package:fiber_app/src/state/debug/service/service_extensions.dart'
 /// A notify is useless when no `ProviderBuilder` listening to that notifier
 /// rebuilt because of it: every builder uses `select` and saw the same
 /// value, or there is no builder at all. Builders hidden from the screen
-/// (see `ProviderBuilder.updateWhenHidden`) never make a notify useless.
+/// (see `ProviderBuilder.isUpdatingWhenHidden`) never make a notify useless.
 ///
 /// DevTools reads the same stats through [statsExtension].
 // ignore: avoid_classes_with_only_static_members, the public entry point
@@ -86,23 +86,23 @@ abstract final class ProviderDebug {
   static const setEnabledExtension = providerSetEnabledExtension;
 
   /// The service extension showing or hiding the rebuild overlay (see
-  /// [showRebuildOverlay]) and returning its badges.
+  /// [isRebuildOverlayShown]) and returning its badges.
   ///
   /// It takes an optional `enabled` parameter, `'true'` or `'false'`, and
   /// returns `{"enabled": bool, "entries": [RebuildOverlayEntry.toJson(),
   /// ...]}`.
   static const overlayExtension = providerOverlayExtension;
 
-  /// The service extension reading and writing [explainRebuilds] and
-  /// [explainFirstBuilds].
+  /// The service extension reading and writing [isExplainingRebuilds] and
+  /// [isExplainingFirstBuilds].
   ///
   /// It takes optional `enabled` and `explainFirstBuilds` parameters,
   /// `'true'` or `'false'`, and returns `{"enabled": bool,
   /// "explainFirstBuilds": bool, "tracking": bool}`, where `tracking` is
-  /// [enabled].
+  /// [isEnabled].
   static const explainRebuildsExtension = providerExplainRebuildsExtension;
 
-  /// The service extension reading and writing [warnOnUselessNotify].
+  /// The service extension reading and writing [isWarningOnUselessNotify].
   ///
   /// It takes an optional `enabled` parameter, `'true'` or `'false'`, and
   /// returns `{"enabled": bool, "tracking": bool}`. Enabling it also enables
@@ -120,18 +120,18 @@ abstract final class ProviderDebug {
   /// updates in the rebuild overlay. Builders use [RebuildReason.color].
   static const Color renderUpdateColor = providerRenderUpdateColor;
 
-  /// Whether [explainRebuilds] also prints the first build of each
+  /// Whether [isExplainingRebuilds] also prints the first build of each
   /// `ProviderBuilder`. `false` by default: a screen would print one line
   /// per builder when it opens.
-  static bool get explainFirstBuilds => debugExplainFirstBuilds;
+  static bool get isExplainingFirstBuilds => isDebugExplainingFirstBuilds;
 
-  static set explainFirstBuilds(bool value) => debugExplainFirstBuilds = value;
+  static set isExplainingFirstBuilds(bool value) => isDebugExplainingFirstBuilds = value;
 
   /// Whether a `debugPrint` warning is emitted for each useless notify.
   /// `false` by default.
-  static bool get warnOnUselessNotify => debugWarnOnUselessNotify;
+  static bool get isWarningOnUselessNotify => isDebugWarningOnUselessNotify;
 
-  static set warnOnUselessNotify(bool value) => debugWarnOnUselessNotify = value;
+  static set isWarningOnUselessNotify(bool value) => isDebugWarningOnUselessNotify = value;
 
   /// Whether each rebuild of a `ProviderBuilder` is explained with
   /// `debugPrint`, to answer "why did this rebuild?":
@@ -143,11 +143,11 @@ abstract final class ProviderDebug {
   /// Setting it to `true` also enables the tracking (see [enable]): the
   /// builders already in the tree are explained from their next build.
   /// Setting it back to `false` only stops the printing. The first builds
-  /// are not printed unless [explainFirstBuilds] is `true`. Does nothing
+  /// are not printed unless [isExplainingFirstBuilds] is `true`. Does nothing
   /// outside debug mode.
-  static bool get explainRebuilds => debugExplainRebuilds;
+  static bool get isExplainingRebuilds => isDebugExplainingRebuilds;
 
-  static set explainRebuilds(bool value) {
+  static set isExplainingRebuilds(bool value) {
     if (!kDebugMode) return;
     if (value) {
       debugEnsureProviderServiceExtensions();
@@ -171,13 +171,13 @@ abstract final class ProviderDebug {
   /// where it is painted. The app never rebuilds nor repaints because of it.
   ///
   /// ```dart
-  /// ProviderDebug.showRebuildOverlay = true;
+  /// ProviderDebug.isRebuildOverlayShown = true;
   /// ```
   ///
   /// [disable] hides it. Does nothing outside debug mode.
-  static bool get showRebuildOverlay => debugShowRebuildOverlay.value;
+  static bool get isRebuildOverlayShown => isDebugRebuildOverlayShown.value;
 
-  static set showRebuildOverlay(bool value) {
+  static set isRebuildOverlayShown(bool value) {
     if (!kDebugMode) return;
     if (value) {
       debugEnsureProviderServiceExtensions();
@@ -185,9 +185,9 @@ abstract final class ProviderDebug {
     debugSetShowRebuildOverlay(value);
   }
 
-  /// Notifies when [showRebuildOverlay] changes, from DevTools for example,
+  /// Notifies when [isRebuildOverlayShown] changes, from DevTools for example,
   /// for a debug switch in the app.
-  static ValueListenable<bool> get showRebuildOverlayListenable => debugShowRebuildOverlay;
+  static ValueListenable<bool> get isRebuildOverlayShownListenable => isDebugRebuildOverlayShown;
 
   /// The badges of the rebuild overlay: one per mounted `ProviderBuilder`,
   /// `ProviderOpacity` and `ProviderPaint` known to the tracking, with its
@@ -209,7 +209,7 @@ abstract final class ProviderDebug {
   }
 
   /// Whether the tracking is enabled. Always `false` outside debug mode.
-  static bool get enabled => debugRegistry.isEnabled;
+  static bool get isEnabled => debugRegistry.isEnabled;
 
   /// A snapshot of the current stats.
   ///
@@ -219,12 +219,12 @@ abstract final class ProviderDebug {
 
   /// Starts tracking builds and notifies. Does nothing outside debug mode.
   ///
-  /// The builders are tracked from their next build. [warnOnUselessNotify]
-  /// and [explainRebuilds], when given, set the settings of the same name.
-  static void enable({bool? warnOnUselessNotify, bool? explainRebuilds}) {
+  /// The builders are tracked from their next build. [isWarningOnUselessNotify]
+  /// and [isExplainingRebuilds], when given, set the settings of the same name.
+  static void enable({bool? isWarningOnUselessNotify, bool? isExplainingRebuilds}) {
     if (!kDebugMode) return;
     debugEnsureProviderServiceExtensions();
-    debugEnableTracking(warnOnUselessNotify: warnOnUselessNotify, explainRebuilds: explainRebuilds);
+    debugEnableTracking(isWarningOnUselessNotify: isWarningOnUselessNotify, isExplainingRebuilds: isExplainingRebuilds);
   }
 
   /// Stops tracking and hides the rebuild overlay.

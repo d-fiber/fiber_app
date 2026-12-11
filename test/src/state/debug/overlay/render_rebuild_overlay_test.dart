@@ -81,10 +81,10 @@ const _tickerBuilderNotRebuiltByItsParent = ProviderBuilder<VM>(
 
 Widget _screen({
   required VM vm,
-  bool showC = true,
-  bool hiddenTicker = false,
-  bool offstage = false,
-  bool extra = false,
+  bool isCShown = true,
+  bool isTickerHidden = false,
+  bool isOffstage = false,
+  bool isExtraShown = false,
 }) {
   return _Counted(
     Provider<VM>.value(
@@ -114,18 +114,19 @@ Widget _screen({
                 ),
               ),
             ),
-            if (showC)
+            if (isCShown)
               ProviderBuilder<VM>(
                 debugLabel: 'c',
                 select: (p) => p.b,
                 builder: (p) => SizedBox(width: 120, height: 30, child: Text('c ${p.b}')),
               ),
-            TickerMode(enabled: !hiddenTicker, child: _tickerBuilderNotRebuiltByItsParent),
+            TickerMode(enabled: !isTickerHidden, child: _tickerBuilderNotRebuiltByItsParent),
             Offstage(
-              offstage: offstage,
+              offstage: isOffstage,
               child: ProviderBuilder<VM>(debugLabel: 'offstage', builder: (p) => const SizedBox(width: 50, height: 20)),
             ),
-            if (extra) ProviderBuilder<VM>(debugLabel: 'extra', builder: (p) => const SizedBox(width: 50, height: 20)),
+            if (isExtraShown)
+              ProviderBuilder<VM>(debugLabel: 'extra', builder: (p) => const SizedBox(width: 50, height: 20)),
             ProviderOpacity<VM>(opacity: (p) => p.opacity, child: const SizedBox(width: 80, height: 20)),
             ElevatedButton(onPressed: () {}, child: const Text('button')),
           ],
@@ -157,7 +158,7 @@ Map<String, DebugOverlayTarget> _paintedBadgesByLabel(WidgetTester tester) => {
 RebuildOverlayEntry _entry(String label) => ProviderDebug.rebuildOverlayEntries.singleWhere((e) => e.label == label);
 
 Future<void> _show(WidgetTester tester) async {
-  ProviderDebug.showRebuildOverlay = true;
+  ProviderDebug.isRebuildOverlayShown = true;
   await tester.pump();
   await tester.pump();
 }
@@ -185,7 +186,7 @@ void main() {
   });
 
   tearDown(() {
-    ProviderDebug.showRebuildOverlay = false;
+    ProviderDebug.isRebuildOverlayShown = false;
     ProviderDebug.disable();
   });
 
@@ -199,7 +200,7 @@ void main() {
     await tester.pump();
 
     // Assert
-    expect(ProviderDebug.showRebuildOverlay, isFalse);
+    expect(ProviderDebug.isRebuildOverlayShown, isFalse);
     expect(find.byType(RebuildOverlayLayer), findsNothing);
   });
 
@@ -259,14 +260,14 @@ void main() {
     expect(_entry('inner').color, RebuildReason.parentRebuilt.color);
 
     // Act
-    await tester.pumpWidget(_app(_screen(vm: vm, extra: true)));
+    await tester.pumpWidget(_app(_screen(vm: vm, isExtraShown: true)));
 
     // Assert
     expect(_entry('extra').lastReason, RebuildReason.firstBuild, reason: 'mounted while the overlay is shown');
     expect(_entry('extra').color, RebuildReason.firstBuild.color);
 
     // Act
-    await tester.pumpWidget(_app(_screen(vm: vm, hiddenTicker: true)));
+    await tester.pumpWidget(_app(_screen(vm: vm, isTickerHidden: true)));
     vm.incA();
     await tester.pump();
     await tester.pumpWidget(_app(_screen(vm: vm)));
@@ -343,7 +344,7 @@ void main() {
   testWidgets('hidden builders and builders under an opaque route get no badge', (tester) async {
     // Arrange
     final vm = VM();
-    await tester.pumpWidget(_app(_screen(vm: vm, hiddenTicker: true, offstage: true)));
+    await tester.pumpWidget(_app(_screen(vm: vm, isTickerHidden: true, isOffstage: true)));
 
     // Act
     await _show(tester);
@@ -355,7 +356,7 @@ void main() {
     expect(badges.keys, isNot(contains('offstage')));
     expect(_entry('ticker').rect, isNull);
     expect(_entry('offstage').rect, isNull);
-    expect(_entry('a').visible, isTrue);
+    expect(_entry('a').isVisible, isTrue);
 
     // Act
     final navigator = tester.state<NavigatorState>(find.byType(Navigator));
@@ -419,7 +420,7 @@ void main() {
     expect(_paintedBadgesByLabel(tester).keys, contains('c'));
 
     // Act
-    await tester.pumpWidget(_app(_screen(vm: vm, showC: false)));
+    await tester.pumpWidget(_app(_screen(vm: vm, isCShown: false)));
     await tester.pump();
 
     // Assert
@@ -438,7 +439,7 @@ void main() {
     expect(find.byType(RebuildOverlayLayer), findsOneWidget);
 
     // Act
-    ProviderDebug.showRebuildOverlay = false;
+    ProviderDebug.isRebuildOverlayShown = false;
     await tester.pump();
 
     // Assert
@@ -455,7 +456,7 @@ void main() {
     await tester.pump();
 
     // Assert
-    expect(ProviderDebug.showRebuildOverlay, isFalse, reason: 'disable also hides the overlay');
+    expect(ProviderDebug.isRebuildOverlayShown, isFalse, reason: 'disable also hides the overlay');
     expect(find.byType(RebuildOverlayLayer), findsNothing);
   });
 
@@ -476,7 +477,7 @@ void main() {
 
     // Act
     await tester.pumpAndSettle();
-    ProviderDebug.showRebuildOverlay = false;
+    ProviderDebug.isRebuildOverlayShown = false;
     await tester.pumpAndSettle();
 
     // Assert
@@ -555,7 +556,7 @@ void main() {
     final entry = ProviderDebug.rebuildOverlayEntries.singleWhere((e) => e.kind == RebuildOverlayKind.opacity);
     expect(entry.count, 1);
     expect(entry.color, ProviderDebug.renderUpdateColor);
-    expect(entry.visible, isTrue);
+    expect(entry.isVisible, isTrue);
     expect(entry.describe(), contains('1 opacity updates'));
   });
 }

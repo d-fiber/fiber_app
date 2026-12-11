@@ -56,7 +56,7 @@ enum RebuildReason {
   final String description;
 
   /// The color of this reason in the rebuild overlay, see
-  /// `ProviderDebug.showRebuildOverlay`.
+  /// `ProviderDebug.isRebuildOverlayShown`.
   final Color color;
 
   const RebuildReason({required this.description, required this.color});

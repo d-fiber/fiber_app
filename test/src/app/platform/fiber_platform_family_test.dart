@@ -69,7 +69,7 @@ void main() {
       [32, 28, 28, 32, 32],
       [40, 40, 40, 40, 40],
     ]);
-    expect([for (final family in FiberPlatformFamily.values) family.hasPointer], [false, true, true]);
+    expect([for (final family in FiberPlatformFamily.values) family.isPointerUsed], [false, true, true]);
   });
 
   testWidgets('outside a browser, the family follows the system', (tester) async {

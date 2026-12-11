@@ -124,7 +124,7 @@ void main() {
       printed = [];
       previousPrint = debugPrint;
       debugPrint = (message, {wrapWidth}) => printed.add(message ?? '');
-      ProviderNotifier.debugWarnNotifyAfterDispose = true;
+      ProviderNotifier.isDebugWarningNotifyAfterDispose = true;
     });
 
     void restoreDebugPrintBeforeFlutterTestChecksIt() {
@@ -133,10 +133,10 @@ void main() {
 
     tearDown(() {
       debugPrint = previousPrint;
-      ProviderNotifier.debugWarnNotifyAfterDispose = true;
-      ProviderDebug.explainRebuilds = false;
-      ProviderDebug.explainFirstBuilds = false;
-      ProviderDebug.warnOnUselessNotify = false;
+      ProviderNotifier.isDebugWarningNotifyAfterDispose = true;
+      ProviderDebug.isExplainingRebuilds = false;
+      ProviderDebug.isExplainingFirstBuilds = false;
+      ProviderDebug.isWarningOnUselessNotify = false;
       ProviderDebug.disable();
       ProviderDebug.reset();
     });
@@ -155,14 +155,14 @@ void main() {
         'explainFirstBuilds': false,
         'tracking': true,
       }, reason: 'enabling explainRebuilds enables the tracking');
-      expect(ProviderDebug.explainRebuilds, isTrue);
+      expect(ProviderDebug.isExplainingRebuilds, isTrue);
 
       // Act
       final firstBuilds = debugExplainRebuildsExtension({'explainFirstBuilds': 'true'});
 
       // Assert
       expect(firstBuilds, containsPair('explainFirstBuilds', true));
-      expect(ProviderDebug.explainFirstBuilds, isTrue);
+      expect(ProviderDebug.isExplainingFirstBuilds, isTrue);
 
       // Act
       final off = debugExplainRebuildsExtension({'enabled': 'false', 'explainFirstBuilds': 'false'});
@@ -213,7 +213,7 @@ void main() {
 
       // Assert
       expect(enabled, {'enabled': true, 'tracking': true});
-      expect(ProviderDebug.warnOnUselessNotify, isTrue);
+      expect(ProviderDebug.isWarningOnUselessNotify, isTrue);
 
       // Act
       final disabled = debugWarnOnUselessNotifyExtension({'enabled': 'false'});
@@ -229,7 +229,7 @@ void main() {
     });
 
     tearDown(() {
-      ProviderDebug.showRebuildOverlay = false;
+      ProviderDebug.isRebuildOverlayShown = false;
       ProviderDebug.disable();
     });
 

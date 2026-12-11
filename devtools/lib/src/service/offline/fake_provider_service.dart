@@ -45,7 +45,7 @@ import 'package:flutter/foundation.dart';
 /// turning the overlay or `explainRebuilds` on also turns the tracking on.
 /// Each request is logged in [calls], so a test can check which service
 /// extension a control called, written as the extension name and its
-/// `enabled` argument. Set [isRegistered] or [supportsExplainRebuilds] to
+/// `enabled` argument. Set [isRegistered] or [isExplainRebuildsSupported] to
 /// false to play an app that cannot answer.
 ///
 /// ```dart
@@ -56,7 +56,7 @@ import 'package:flutter/foundation.dart';
 final class FakeProviderService implements ProviderService {
   /// Whether `explainRebuilds` can be read and written; when false it
   /// answers `null`.
-  bool supportsExplainRebuilds;
+  bool isExplainRebuildsSupported;
 
   /// Whether the service extensions answer.
   ///
@@ -70,7 +70,7 @@ final class FakeProviderService implements ProviderService {
   StatsSnapshot _stats;
   OverlayStatus _overlay;
   RecordedSession? _session;
-  final ValueNotifier<bool> _connected;
+  final ValueNotifier<bool> _isConnected;
   final _events = StreamController<ProviderEvent>.broadcast();
   Timer? _replayTimer;
   bool _isExplainingRebuilds = false;
@@ -81,11 +81,11 @@ final class FakeProviderService implements ProviderService {
     StatsSnapshot stats = StatsSnapshot.empty,
     OverlayStatus overlay = const OverlayStatus(isShown: false),
     bool isConnected = true,
-    this.supportsExplainRebuilds = true,
+    this.isExplainRebuildsSupported = true,
     this.isRegistered = true,
   }) : _stats = stats,
        _overlay = overlay,
-       _connected = ValueNotifier(isConnected);
+       _isConnected = ValueNotifier(isConnected);
 
   /// A service answering the stats and overlay of [session], which can post
   /// its events with [emitSession] or [replay].
@@ -93,10 +93,10 @@ final class FakeProviderService implements ProviderService {
       FakeProviderService(stats: session.stats, overlay: session.overlay).._session = session;
 
   @override
-  ValueListenable<bool> get connected => _connected;
+  ValueListenable<bool> get isConnected => _isConnected;
 
   /// Connects or disconnects the fake app.
-  set isConnected(bool value) => _connected.value = value;
+  set isConnected(bool value) => _isConnected.value = value;
 
   @override
   Stream<ProviderEvent> get events => _events.stream;
@@ -187,7 +187,7 @@ final class FakeProviderService implements ProviderService {
   @override
   Future<bool?> fetchExplainRebuilds() async {
     calls.add('explainRebuilds(null)');
-    return _canExplainRebuilds ? _isExplainingRebuilds : null;
+    return _isExplainRebuildsAvailable ? _isExplainingRebuilds : null;
   }
 
   /// Turning `explainRebuilds` on also turns the tracking on, like the
@@ -195,7 +195,7 @@ final class FakeProviderService implements ProviderService {
   @override
   Future<bool?> setExplainRebuilds(bool isEnabled) async {
     calls.add('explainRebuilds($isEnabled)');
-    if (!_canExplainRebuilds) return null;
+    if (!_isExplainRebuildsAvailable) return null;
     _isExplainingRebuilds = isEnabled;
     if (isEnabled) {
       _stats = _stats.withTracking(true);
@@ -207,17 +207,17 @@ final class FakeProviderService implements ProviderService {
   void dispose() {
     _replayTimer?.cancel();
     unawaited(_events.close());
-    _connected.dispose();
+    _isConnected.dispose();
   }
 
   /// Whether `explainRebuilds` can be read and written right now.
-  bool get _canExplainRebuilds => supportsExplainRebuilds && _connected.value;
+  bool get _isExplainRebuildsAvailable => isExplainRebuildsSupported && _isConnected.value;
 
   /// Logs [call] in [calls], then throws [ProviderUnavailable] when the
   /// app is disconnected or not [isRegistered].
   void _receive(String call) {
     calls.add(call);
-    if (!_connected.value) {
+    if (!_isConnected.value) {
       throw const ProviderUnavailable('No app connected.');
     }
     if (!isRegistered) {

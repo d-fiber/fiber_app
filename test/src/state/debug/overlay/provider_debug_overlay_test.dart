@@ -51,7 +51,7 @@ Map<String, DebugOverlayTarget> _paintedBadgesByLabel(WidgetTester tester) => {
 };
 
 Future<void> _show(WidgetTester tester) async {
-  ProviderDebug.showRebuildOverlay = true;
+  ProviderDebug.isRebuildOverlayShown = true;
   await tester.pump();
   await tester.pump();
 }
@@ -76,7 +76,7 @@ void main() {
   setUp(_resetStatsWithoutTrackingAsTheOverlayEnablesIt);
 
   tearDown(() {
-    ProviderDebug.showRebuildOverlay = false;
+    ProviderDebug.isRebuildOverlayShown = false;
     ProviderDebug.disable();
   });
 
@@ -128,7 +128,7 @@ void main() {
     );
 
     // Act
-    ProviderDebug.showRebuildOverlay = false;
+    ProviderDebug.isRebuildOverlayShown = false;
     await tester.pump();
 
     // Assert

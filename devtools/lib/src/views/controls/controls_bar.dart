@@ -65,31 +65,31 @@ final class ControlsBar extends StatelessWidget {
             key: const Key('tracking-switch'),
             label: 'Tracking',
             tooltip: 'ProviderDebug.enable() / disable()',
-            value: stats?.isTracking ?? false,
+            isOn: stats?.isTracking ?? false,
             onChanged: isConnected ? (value) => unawaited(controller.setTracking(value)) : null,
           ),
           LabeledSwitch(
             key: const Key('overlay-switch'),
             label: 'Rebuild overlay',
-            tooltip: 'ProviderDebug.showRebuildOverlay: badges on the device',
-            value: controller.overlay?.isShown ?? false,
+            tooltip: 'ProviderDebug.isRebuildOverlayShown: badges on the device',
+            isOn: controller.overlay?.isShown ?? false,
             onChanged: isConnected ? (value) => unawaited(controller.setOverlay(value)) : null,
           ),
           LabeledSwitch(
             key: const Key('explain-switch'),
             label: 'explainRebuilds',
-            tooltip: controller.explainRebuilds == null
+            tooltip: controller.isExplainingRebuilds == null
                 ? 'Not available (evaluated through the VM: no service '
                       'extension yet)'
-                : 'ProviderDebug.explainRebuilds: debugPrint each rebuild '
+                : 'ProviderDebug.isExplainingRebuilds: debugPrint each rebuild '
                       'in the app console',
-            value: controller.explainRebuilds ?? false,
+            isOn: controller.isExplainingRebuilds ?? false,
             onChanged: isConnected ? (value) => unawaited(controller.setExplainRebuilds(value)) : null,
           ),
           LabeledCheckbox(
             key: const Key('auto-refresh'),
             label: 'Auto-refresh',
-            value: controller.isAutoRefreshing,
+            isChecked: controller.isAutoRefreshing,
             onChanged: (value) => controller.isAutoRefreshing = value,
           ),
           IconButton(

@@ -159,10 +159,10 @@ void main() {
       const before = FiberScrollBehavior(FiberPlatform.macos, scrollbarThickness: 6);
 
       // Act
-      final changes = const FiberScrollBehavior(FiberPlatform.macos, scrollbarThickness: 8).shouldNotify(before);
+      final isChanging = const FiberScrollBehavior(FiberPlatform.macos, scrollbarThickness: 8).shouldNotify(before);
 
       // Assert
-      expect(changes, isTrue);
+      expect(isChanging, isTrue);
     });
 
     test('drags with touch, a stylus and a trackpad, not a mouse', () {
@@ -184,12 +184,12 @@ void main() {
       const before = FiberScrollBehavior(FiberPlatform.ios);
 
       // Act
-      final same = const FiberScrollBehavior(FiberPlatform.ios).shouldNotify(before);
-      final other = const FiberScrollBehavior(FiberPlatform.linux).shouldNotify(before);
+      final isSame = const FiberScrollBehavior(FiberPlatform.ios).shouldNotify(before);
+      final isNotifyingOther = const FiberScrollBehavior(FiberPlatform.linux).shouldNotify(before);
 
       // Assert
-      expect(same, isFalse);
-      expect(other, isTrue);
+      expect(isSame, isFalse);
+      expect(isNotifyingOther, isTrue);
     });
   });
 }

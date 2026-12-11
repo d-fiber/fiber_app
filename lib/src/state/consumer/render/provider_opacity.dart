@@ -48,7 +48,7 @@ import 'package:flutter/widgets.dart';
 /// ```
 ///
 /// The value must be between 0 and 1. A hidden screen catches up when it is
-/// shown again, see [updateWhenHidden].
+/// shown again, see [isUpdatingWhenHidden].
 final class ProviderOpacity<T extends ChangeNotifier> extends StatefulWidget {
   /// The opacity of [child], between 0.0 and 1.0, read from the notifier.
   final double Function(T provider) opacity;
@@ -58,19 +58,19 @@ final class ProviderOpacity<T extends ChangeNotifier> extends StatefulWidget {
   final Widget? child;
 
   /// Whether the semantics of [child] are kept when the opacity is 0.
-  final bool alwaysIncludeSemantics;
+  final bool isSemanticsAlwaysIncluded;
 
   /// Whether the opacity keeps following the notifier while hidden, see
-  /// `ProviderBuilder.updateWhenHidden`.
-  final bool updateWhenHidden;
+  /// `ProviderBuilder.isUpdatingWhenHidden`.
+  final bool isUpdatingWhenHidden;
 
   /// A [child] faded by the [opacity] of the notifier `T`.
   const ProviderOpacity({
     super.key,
     required this.opacity,
     this.child,
-    this.alwaysIncludeSemantics = false,
-    this.updateWhenHidden = false,
+    this.isSemanticsAlwaysIncluded = false,
+    this.isUpdatingWhenHidden = false,
   });
 
   @override
@@ -84,7 +84,7 @@ final class _ProviderOpacityState<T extends ChangeNotifier> extends RenderBindin
   RebuildOverlayKind get debugOverlayKind => RebuildOverlayKind.opacity;
 
   @override
-  bool get updateWhenHidden => widget.updateWhenHidden;
+  bool get isUpdatingWhenHidden => widget.isUpdatingWhenHidden;
 
   @override
   void apply(T notifier) {
@@ -100,7 +100,7 @@ final class _ProviderOpacityState<T extends ChangeNotifier> extends RenderBindin
     _opacity.value = _read(notifier);
     return FadeTransition(
       opacity: _opacity,
-      alwaysIncludeSemantics: widget.alwaysIncludeSemantics,
+      alwaysIncludeSemantics: widget.isSemanticsAlwaysIncluded,
       child: widget.child,
     );
   }

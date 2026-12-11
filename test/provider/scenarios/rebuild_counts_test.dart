@@ -40,7 +40,7 @@ final class _CountState {
 final class _Counter extends ProviderNotifier<_CountState> {
   _Counter({int value = 0}) : super(_CountState()..value = value);
 
-  bool get debugHasListeners => hasListeners;
+  bool get isDebugListened => hasListeners;
 
   void increment() {
     state.value++;
@@ -83,7 +83,7 @@ void main() {
 
     // Assert
     expect(find.text('100'), findsOneWidget);
-    expect(left.debugHasListeners, isFalse, reason: 'no listener left behind');
+    expect(left.isDebugListened, isFalse, reason: 'no listener left behind');
 
     // Act
     builds = 0;
@@ -128,7 +128,7 @@ void main() {
     await tester.pump();
 
     // Assert
-    expect(first.debugHasListeners, isFalse);
+    expect(first.isDebugListened, isFalse);
     expect(builds, 0);
     expect(find.text('7'), findsOneWidget);
   });
@@ -274,27 +274,29 @@ void main() {
   testWidgets('a hidden builder removed before it is shown again leaves no listener', (tester) async {
     // Arrange
     final counter = _Counter();
-    Widget app({required bool hasBuilder}) => _wrap(
+    Widget app({required bool isBuilderShown}) => _wrap(
       _shown(
         counter: counter,
         child: TickerMode(
           enabled: false,
-          child: hasBuilder ? ProviderBuilder<_Counter>(builder: (p) => Text('${p.state.value}')) : const SizedBox(),
+          child: isBuilderShown
+              ? ProviderBuilder<_Counter>(builder: (p) => Text('${p.state.value}'))
+              : const SizedBox(),
         ),
       ),
     );
-    await tester.pumpWidget(app(hasBuilder: true));
+    await tester.pumpWidget(app(isBuilderShown: true));
     counter.increment();
     await tester.pump();
 
     // Act
-    await tester.pumpWidget(app(hasBuilder: false));
+    await tester.pumpWidget(app(isBuilderShown: false));
     counter.increment();
     await tester.pump();
 
     // Assert
     expect(tester.takeException(), isNull);
-    expect(counter.debugHasListeners, isFalse);
+    expect(counter.isDebugListened, isFalse);
   });
 
   testWidgets('a builder hidden during many notifies builds once when shown again', (tester) async {

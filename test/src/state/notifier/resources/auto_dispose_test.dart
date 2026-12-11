@@ -63,8 +63,8 @@ void main() {
   group('AutoDisposeExtension', () {
     testWidgets('a stored stream updates the view, its subscription is cancelled on dispose', (tester) async {
       // Arrange
-      var cancelled = false;
-      final controller = StreamController<_Status>(onCancel: () => cancelled = true);
+      var isCancelled = false;
+      final controller = StreamController<_Status>(onCancel: () => isCancelled = true);
       await tester.pumpWidget(
         _wrap(
           stateView<_ProviderServer, _ServerState>(
@@ -87,14 +87,14 @@ void main() {
       await tester.pumpWidget(const SizedBox());
 
       // Assert
-      expect(cancelled, isTrue);
+      expect(isCancelled, isTrue);
       unawaited(controller.close());
     });
 
     test('store after dispose cancels right away', () async {
       // Arrange
-      var cancelled = false;
-      final controller = StreamController<int>(onCancel: () => cancelled = true);
+      var isCancelled = false;
+      final controller = StreamController<int>(onCancel: () => isCancelled = true);
       final provider = _ProviderServer()..dispose();
 
       // Act
@@ -102,7 +102,7 @@ void main() {
       await Future<void>.delayed(Duration.zero);
 
       // Assert
-      expect(cancelled, isTrue);
+      expect(isCancelled, isTrue);
       await controller.close();
     });
 

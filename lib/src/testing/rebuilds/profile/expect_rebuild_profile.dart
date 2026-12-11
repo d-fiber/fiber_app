@@ -85,7 +85,7 @@ Future<void> expectRebuildProfile({
     steps.every((step) => steps.where((other) => other.name == step.name).length == 1),
     'expectRebuildProfile: step names must be unique',
   );
-  if (!profileFilesSupported) {
+  if (!isProfileFileSupported) {
     fail(
       'expectRebuildProfile is not supported on the web (rebuild profiles are '
       'files). Skip this test on the web (`skip: kIsWeb`), or use '

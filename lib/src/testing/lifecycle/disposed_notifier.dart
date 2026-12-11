@@ -35,4 +35,4 @@ import 'package:flutter/foundation.dart';
 /// A plain `ChangeNotifier` does not say whether it was disposed, so it is
 /// never seen as disposed.
 @internal
-bool isDisposedNotifier(ChangeNotifier notifier) => notifier is ProviderNotifier && notifier.disposed;
+bool isDisposedNotifier(ChangeNotifier notifier) => notifier is ProviderNotifier && notifier.isDisposed;

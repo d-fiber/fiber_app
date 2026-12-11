@@ -75,7 +75,7 @@ final class ConsumerInfo with Parity {
   final NotifierId? notifierId;
 
   /// Whether the builder filters the notifies with a `select`.
-  final bool hasSelect;
+  final bool isSelecting;
 
   /// Whether the builder is still in the widget tree.
   final bool isMounted;
@@ -117,7 +117,7 @@ final class ConsumerInfo with Parity {
     this.widgetType = '',
     this.location,
     this.notifierId,
-    this.hasSelect = false,
+    this.isSelecting = false,
     this.isMounted = true,
     this.builds = 0,
     this.skippedNotifies = 0,
@@ -140,7 +140,7 @@ final class ConsumerInfo with Parity {
       widgetType: lenientString(json['widgetType']) ?? '',
       location: lenientString(json['location']),
       notifierId: NotifierId.parse(json['notifierId']),
-      hasSelect: json['hasSelect'] == true,
+      isSelecting: json['hasSelect'] == true,
       isMounted: json['mounted'] != false,
       builds: lenientInt(value: json['builds']),
       skippedNotifies: skipped,
@@ -169,7 +169,7 @@ final class ConsumerInfo with Parity {
   /// compares [filterRate] to [goodFilterRate].
   Efficacy get efficacy {
     if (hints.isNotEmpty) return Efficacy.warning;
-    if (!hasSelect) {
+    if (!isSelecting) {
       final notified = rebuildReasons[RebuildReasonName(RebuildReasonKind.noSelect.name)] ?? 0;
       return notified >= hotNoSelectBuilds ? Efficacy.noSelectHot : Efficacy.noSelect;
     }
@@ -187,7 +187,7 @@ final class ConsumerInfo with Parity {
     ..value('widgetType', widgetType)
     ..value('location', location)
     ..value('notifierId', notifierId)
-    ..value('hasSelect', hasSelect)
+    ..value('hasSelect', isSelecting)
     ..value('isMounted', isMounted)
     ..value('builds', builds)
     ..value('skippedNotifies', skippedNotifies)

@@ -37,9 +37,9 @@ final class _TabsState {
 }
 
 final class _TabsProvider extends ProviderNotifier<_TabsState> with ProviderTickerMixin<_TabsState> {
-  final bool disposeControllers;
+  final bool isDisposingControllers;
 
-  _TabsProvider({this.disposeControllers = true}) : super(_TabsState()) {
+  _TabsProvider({this.isDisposingControllers = true}) : super(_TabsState()) {
     state.tabs = TabController(length: 2, vsync: this);
   }
 
@@ -50,7 +50,7 @@ final class _TabsProvider extends ProviderNotifier<_TabsState> with ProviderTick
 
   @override
   void dispose() {
-    if (disposeControllers) {
+    if (isDisposingControllers) {
       state.tabs.dispose();
       state.fade.dispose();
     }
@@ -58,10 +58,10 @@ final class _TabsProvider extends ProviderNotifier<_TabsState> with ProviderTick
   }
 }
 
-Widget _screen({required _TabsProvider Function() create, bool on = true}) => Directionality(
+Widget _screen({required _TabsProvider Function() create, bool isOn = true}) => Directionality(
   textDirection: TextDirection.ltr,
   child: TickerMode(
-    enabled: on,
+    enabled: isOn,
     child: Provider<_TabsProvider>(create: (_) => create(), builder: (context, provider, child) => const SizedBox()),
   ),
 );
@@ -98,7 +98,7 @@ void main() {
   testWidgets('the tickers are muted while the screen is not shown', (tester) async {
     // Arrange
     late _TabsProvider provider;
-    await tester.pumpWidget(_screen(create: () => provider = _TabsProvider(), on: false));
+    await tester.pumpWidget(_screen(create: () => provider = _TabsProvider(), isOn: false));
 
     // Act
     provider.state.fade.forward().ignore();
@@ -126,13 +126,13 @@ void main() {
 
     // Assert
     expect(tester.takeException(), isNull);
-    expect(provider.disposed, isTrue);
+    expect(provider.isDisposed, isTrue);
   });
 
   testWidgets('a ticker still running at dispose is reported', (tester) async {
     // Arrange
     late _TabsProvider provider;
-    await tester.pumpWidget(_screen(create: () => provider = _TabsProvider(disposeControllers: false)));
+    await tester.pumpWidget(_screen(create: () => provider = _TabsProvider(isDisposingControllers: false)));
     provider.state.fade.repeat().ignore();
     await tester.pump();
 
@@ -173,7 +173,7 @@ void main() {
 
     // Assert
     expect(provider.state.fade.value, valueWhenMoved);
-    expect(provider.disposed, isFalse, reason: 'moved, not recreated');
+    expect(provider.isDisposed, isFalse, reason: 'moved, not recreated');
     provider.state.fade.stop();
   });
 }

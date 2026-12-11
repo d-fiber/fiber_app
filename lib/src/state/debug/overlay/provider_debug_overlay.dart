@@ -31,7 +31,7 @@ import 'package:fiber_app/src/state/debug/overlay/rebuild_overlay_layer.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
-/// Hosts the rebuild overlay (see `ProviderDebug.showRebuildOverlay`)
+/// Hosts the rebuild overlay (see `ProviderDebug.isRebuildOverlayShown`)
 /// above [child].
 ///
 /// Optional: without it, the overlay appears over the whole app. Use it for
@@ -41,7 +41,7 @@ import 'package:flutter/widgets.dart';
 /// runApp(const ProviderDebugOverlay(child: MyApp()));
 /// ```
 ///
-/// It paints nothing while `ProviderDebug.showRebuildOverlay` is
+/// It paints nothing while `ProviderDebug.isRebuildOverlayShown` is
 /// `false`, and toggling it never rebuilds [child]. Outside debug mode it
 /// returns [child].
 final class ProviderDebugOverlay extends StatelessWidget {

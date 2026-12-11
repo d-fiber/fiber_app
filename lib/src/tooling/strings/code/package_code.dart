@@ -60,7 +60,7 @@ final class PackageCode {
     }
     return PackageCode._(
       project: project,
-      folders: [_libFolder, if (options.includeTests) _testFolder],
+      folders: [_libFolder, if (options.isIncludingTests) _testFolder],
       generatedFile: options.output,
     );
   }

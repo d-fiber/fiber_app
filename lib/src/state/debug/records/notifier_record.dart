@@ -124,9 +124,9 @@ final class NotifierRecord {
     return lastRenderUpdate > notify.sequence ||
         consumers.any(
           (consumer) =>
-              (consumer.state != null && !consumer.hasSelect) ||
+              (consumer.state != null && !consumer.isSelecting) ||
               consumer.lastBuild > notify.sequence ||
-              (consumer.willRebuild && !identical(consumer, settled)),
+              (consumer.isRebuilding && !identical(consumer, settled)),
         );
   }
 

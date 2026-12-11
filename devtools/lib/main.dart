@@ -37,7 +37,7 @@ import 'package:flutter/material.dart';
 ///
 /// Turn it on with `--dart-define=provider_demo=true` to work on the UI
 /// without starting an app.
-const demoMode = bool.fromEnvironment('provider_demo');
+const isDemo = bool.fromEnvironment('provider_demo');
 
 void main() {
   runApp(const ProviderDevToolsExtension());
@@ -46,13 +46,13 @@ void main() {
 /// The `provider` tab of DevTools.
 ///
 /// It shows the rebuilds and useless notifies of the inspected app, or of a
-/// recorded session in [demoMode].
+/// recorded session in [isDemo].
 final class ProviderDevToolsExtension extends StatelessWidget {
   /// The extension, connected to DevTools.
   const ProviderDevToolsExtension({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return const DevToolsExtension(child: demoMode ? DemoExtensionBody() : VmExtensionBody());
+    return const DevToolsExtension(child: isDemo ? DemoExtensionBody() : VmExtensionBody());
   }
 }

@@ -90,15 +90,15 @@ List<String> _recordNotifiesAfterDispose() {
 }
 
 void main() {
-  late bool previousWarning;
+  late bool isWarningBefore;
 
   setUp(() {
-    previousWarning = ProviderNotifier.debugWarnNotifyAfterDispose;
-    ProviderNotifier.debugWarnNotifyAfterDispose = false;
+    isWarningBefore = ProviderNotifier.isDebugWarningNotifyAfterDispose;
+    ProviderNotifier.isDebugWarningNotifyAfterDispose = false;
   });
 
   tearDown(() {
-    ProviderNotifier.debugWarnNotifyAfterDispose = previousWarning;
+    ProviderNotifier.isDebugWarningNotifyAfterDispose = isWarningBefore;
   });
 
   testWidgets('an error of a stored stream is shown, the next value clears it', (tester) async {
@@ -156,7 +156,7 @@ void main() {
 
     // Assert
     expect(tester.takeException(), isNull);
-    expect(feed.disposed, isTrue);
+    expect(feed.isDisposed, isTrue);
     expect(sites.single, contains('_Feed.startPolling'));
   });
 

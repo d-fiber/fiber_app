@@ -45,7 +45,7 @@ import 'package:flutter/foundation.dart';
 @immutable
 final class ProviderStats {
   /// Whether the tracking was enabled when the snapshot was taken.
-  final bool enabled;
+  final bool isEnabled;
 
   /// One entry per tracked `ProviderBuilder`, the disposed ones included
   /// until `ProviderDebug.reset`.
@@ -55,7 +55,7 @@ final class ProviderStats {
   final List<NotifierStats> notifiers;
 
   /// The stats of [consumers] and [notifiers].
-  const ProviderStats({required this.enabled, required this.consumers, required this.notifiers});
+  const ProviderStats({required this.isEnabled, required this.consumers, required this.notifiers});
 
   /// The number of useless notifies, all notifiers included.
   int get uselessNotifies => notifiers.fold(0, (sum, notifier) => sum + notifier.uselessNotifies);
@@ -70,7 +70,7 @@ final class ProviderStats {
   /// These stats as a JSON-compatible map, the payload of
   /// `ProviderDebug.statsExtension`.
   Map<String, Object?> toJson() => {
-    'enabled': enabled,
+    'enabled': isEnabled,
     'consumers': [for (final consumer in consumers) consumer.toJson()],
     'notifiers': [for (final notifier in notifiers) notifier.toJson()],
     'hints': hints,
@@ -80,10 +80,10 @@ final class ProviderStats {
   /// the builders with their builds, and the hints.
   String report() {
     final buffer = StringBuffer('provider debug report')
-      ..write(enabled ? '' : ' (tracking disabled)')
+      ..write(isEnabled ? '' : ' (tracking disabled)')
       ..writeln();
     if (consumers.isEmpty && notifiers.isEmpty) {
-      buffer.writeln(enabled ? '  Nothing tracked yet.' : '  Nothing tracked. Call ProviderDebug.enable().');
+      buffer.writeln(isEnabled ? '  Nothing tracked yet.' : '  Nothing tracked. Call ProviderDebug.enable().');
       return buffer.toString();
     }
     _writeNotifiers(buffer);
@@ -109,8 +109,8 @@ final class ProviderStats {
     buffer.writeln('Consumers:');
     for (final consumer in consumers) {
       buffer.writeln(
-        '  ${consumer.label}${consumer.hasSelect ? ' [select]' : ''}'
-        '${consumer.mounted ? '' : ' (disposed)'}: '
+        '  ${consumer.label}${consumer.isSelecting ? ' [select]' : ''}'
+        '${consumer.isMounted ? '' : ' (disposed)'}: '
         '${consumer.builds} builds, ${consumer.skippedNotifies} skipped notifies',
       );
       if (consumer.rebuildReasons.isNotEmpty) {

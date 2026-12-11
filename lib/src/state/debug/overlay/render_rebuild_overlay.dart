@@ -92,7 +92,7 @@ final class RenderRebuildOverlay extends RenderProxyBox {
   }
 
   /// Whether this overlay paints the badges.
-  bool get isActive => debugShowRebuildOverlay.value && debugRegistry.isEnabled && identical(primary, this);
+  bool get isActive => isDebugRebuildOverlayShown.value && debugRegistry.isEnabled && identical(primary, this);
 
   /// The badges painted by the last paint, in local coordinates.
   @visibleForTesting
@@ -110,14 +110,14 @@ final class RenderRebuildOverlay extends RenderProxyBox {
     super.attach(owner);
     hosts.add(this);
     debugOverlayChanges.addListener(_onChanged);
-    debugShowRebuildOverlay.addListener(_onToggled);
+    isDebugRebuildOverlayShown.addListener(_onToggled);
   }
 
   @override
   void detach() {
     hosts.remove(this);
     debugOverlayChanges.removeListener(_onChanged);
-    debugShowRebuildOverlay.removeListener(_onToggled);
+    isDebugRebuildOverlayShown.removeListener(_onToggled);
     _forgetPaint();
     super.detach();
   }

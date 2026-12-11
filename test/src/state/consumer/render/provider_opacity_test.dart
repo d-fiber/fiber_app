@@ -125,13 +125,13 @@ final class _ParentNotifyingDuringBuild extends StatefulWidget {
 }
 
 final class _ParentNotifyingDuringBuildState extends State<_ParentNotifyingDuringBuild> {
-  bool incOnBuild = false;
+  bool isIncrementingOnBuild = false;
 
   /// The notifier, read in [didChangeDependencies] because `context.read`
   /// asserts while this widget builds.
   late _ValuesNotifier _notifier;
 
-  void rebuildAndInc() => setState(() => incOnBuild = true);
+  void rebuildAndInc() => setState(() => isIncrementingOnBuild = true);
 
   @override
   void didChangeDependencies() {
@@ -141,8 +141,8 @@ final class _ParentNotifyingDuringBuildState extends State<_ParentNotifyingDurin
 
   @override
   Widget build(BuildContext context) {
-    if (incOnBuild) {
-      incOnBuild = false;
+    if (isIncrementingOnBuild) {
+      isIncrementingOnBuild = false;
       _notifier.inc();
     }
     return widget.child();
@@ -264,7 +264,7 @@ void main() {
         'applied when shown again', (tester) async {
       // Arrange
       final p = _ProviderVisual()..state.opacity = 0.5;
-      var enabled = true;
+      var isEnabled = true;
       late StateSetter setOuter;
       var reads = 0;
       await tester.pumpWidget(
@@ -275,7 +275,7 @@ void main() {
               builder: (context, set) {
                 setOuter = set;
                 return TickerMode(
-                  enabled: enabled,
+                  enabled: isEnabled,
                   child: Column(
                     children: [
                       ProviderOpacity<_ProviderVisual>(
@@ -287,7 +287,7 @@ void main() {
                       ),
                       ProviderOpacity<_ProviderVisual>(
                         key: const Key('always'),
-                        updateWhenHidden: true,
+                        isUpdatingWhenHidden: true,
                         opacity: (p) => p.state.opacity,
                         child: const SizedBox(width: 1, height: 1),
                       ),
@@ -299,7 +299,7 @@ void main() {
           ),
         ),
       );
-      setOuter(() => enabled = false);
+      setOuter(() => isEnabled = false);
       await tester.pump();
       reads = 0;
 
@@ -319,7 +319,7 @@ void main() {
       );
 
       // Act
-      setOuter(() => enabled = true);
+      setOuter(() => isEnabled = true);
       await tester.pump();
 
       // Assert
@@ -412,8 +412,8 @@ void main() {
     testWidgets('notifies while building and laying out do not throw', (tester) async {
       // Arrange
       final p = _ProviderVisual();
-      var notifyInLayout = false;
-      var notifyInBuild = false;
+      var isNotifyingInLayout = false;
+      var isNotifyingInBuild = false;
       late StateSetter setOuter;
       await tester.pumpWidget(
         _ltr(
@@ -422,14 +422,14 @@ void main() {
             builder: (context, provider, child) => StatefulBuilder(
               builder: (context, set) {
                 setOuter = set;
-                if (notifyInBuild) {
-                  notifyInBuild = false;
+                if (isNotifyingInBuild) {
+                  isNotifyingInBuild = false;
                   p.setOpacity(0.3);
                 }
                 return LayoutBuilder(
                   builder: (context, constraints) {
-                    if (notifyInLayout) {
-                      notifyInLayout = false;
+                    if (isNotifyingInLayout) {
+                      isNotifyingInLayout = false;
                       p.setOpacity(0.7);
                     }
                     return ProviderOpacity<_ProviderVisual>(opacity: (p) => p.state.opacity, child: const SizedBox());
@@ -442,7 +442,7 @@ void main() {
       );
 
       // Act
-      setOuter(() => notifyInBuild = true);
+      setOuter(() => isNotifyingInBuild = true);
       await tester.pump();
       await tester.pump();
 
@@ -450,7 +450,7 @@ void main() {
       expect(_opacityOf(tester: tester), 0.3);
 
       // Act
-      setOuter(() => notifyInLayout = true);
+      setOuter(() => isNotifyingInLayout = true);
       await tester.pump();
       await tester.pump();
 
@@ -502,7 +502,7 @@ void main() {
       // Arrange
       final random = Random(42);
       final p = _ProviderVisual();
-      var enabled = true;
+      var isEnabled = true;
       late StateSetter setOuter;
       await tester.pumpWidget(
         _ltr(
@@ -512,7 +512,7 @@ void main() {
               builder: (context, set) {
                 setOuter = set;
                 return TickerMode(
-                  enabled: enabled,
+                  enabled: isEnabled,
                   child: Column(
                     children: [
                       ProviderBuilder<_ProviderVisual>(
@@ -540,7 +540,7 @@ void main() {
           }
         }
         if (random.nextInt(10) == 0) {
-          setOuter(() => enabled = !enabled);
+          setOuter(() => isEnabled = !isEnabled);
         }
         await tester.pump();
         if (random.nextInt(3) == 0) {
@@ -550,7 +550,7 @@ void main() {
         // Assert
         final reference = tester.renderObject<RenderOpacity>(find.byType(Opacity)).opacity;
         expect(_opacityOf(tester: tester), reference, reason: 'step $step');
-        if (enabled) {
+        if (isEnabled) {
           expect(reference, p.state.opacity, reason: 'step $step');
         }
       }

@@ -63,12 +63,12 @@ void main() {
     printed = [];
     previousPrint = debugPrint;
     debugPrint = (message, {wrapWidth}) => printed.add(message ?? '');
-    ProviderNotifier.debugWarnNotifyAfterDispose = true;
+    ProviderNotifier.isDebugWarningNotifyAfterDispose = true;
   });
 
   tearDown(() {
     debugPrint = previousPrint;
-    ProviderNotifier.debugWarnNotifyAfterDispose = true;
+    ProviderNotifier.isDebugWarningNotifyAfterDispose = true;
   });
 
   group('debugLiveSubscriptions', () {
@@ -107,7 +107,7 @@ void main() {
 
       // Assert
       expect(debugLiveSubscriptions(vm).subscriptions, 1);
-      expect(vm.disposed, isFalse);
+      expect(vm.isDisposed, isFalse);
       await controller.close();
     });
   });

@@ -96,17 +96,17 @@ final class CldrLocaleData {
   ///
   /// The category follows the number as written, decimals included, so
   /// English writes `1 mile` but `1.0 miles`, and French `1,5 litre`. With
-  /// [needsNumber] true, a form without `{0}` gives way to the other one,
+  /// [isNumberNeeded] true, a form without `{0}` gives way to the other one,
   /// as `PluralForms.format` says.
   String plural({
     required PluralForms forms,
     required String number,
     required NumberSymbols symbols,
-    bool needsNumber = false,
+    bool isNumberNeeded = false,
   }) => forms.format(
     category: pluralRule(PluralOperands.written(text: number, symbols: symbols)),
     number: number,
-    needsNumber: needsNumber,
+    isNumberNeeded: isNumberNeeded,
   );
 
   /// The data of [tag], such as `fr`, `pt-BR` or `de_CH`: the exact locale

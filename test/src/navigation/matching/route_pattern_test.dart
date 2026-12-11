@@ -84,14 +84,14 @@ void main() {
     // Act
     final number = parseRouteInt('12');
     final notNumber = parseRouteInt('x');
-    final boolean = parseRouteBool('true');
+    final isTrue = parseRouteBool('true');
     final direction = parseRouteEnum(values: directions, text: 'ltr');
     final notDirection = parseRouteEnum(values: directions, text: 'up');
 
     // Assert
     expect(number, 12);
     expect(notNumber, isNull);
-    expect(boolean, isTrue);
+    expect(isTrue, isTrue);
     expect(direction, TextDirection.ltr);
     expect(notDirection, isNull);
   });

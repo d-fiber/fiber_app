@@ -75,13 +75,17 @@ final class AppRouteInformationProvider extends RouteInformationProvider with Wi
     RouteInformation routeInformation, {
     RouteInformationReportingType type = RouteInformationReportingType.none,
   }) {
-    final replace = switch (type) {
+    final isReplacing = switch (type) {
       RouteInformationReportingType.neglect => true,
       RouteInformationReportingType.navigate => false,
       RouteInformationReportingType.none => _reported == null || _reported == routeInformation.uri,
     };
     SystemNavigator.selectMultiEntryHistory();
-    SystemNavigator.routeInformationUpdated(uri: routeInformation.uri, state: routeInformation.state, replace: replace);
+    SystemNavigator.routeInformationUpdated(
+      uri: routeInformation.uri,
+      state: routeInformation.state,
+      replace: isReplacing,
+    );
     _reported = routeInformation.uri;
     _value = routeInformation;
   }

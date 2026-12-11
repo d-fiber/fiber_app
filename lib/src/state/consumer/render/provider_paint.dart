@@ -81,11 +81,11 @@ final class ProviderPaint<T extends ChangeNotifier> extends StatefulWidget {
   final bool isComplex;
 
   /// See `CustomPaint.willChange`.
-  final bool willChange;
+  final bool isChanging;
 
   /// Whether the canvas keeps repainting while hidden, see
-  /// `ProviderBuilder.updateWhenHidden`.
-  final bool updateWhenHidden;
+  /// `ProviderBuilder.isUpdatingWhenHidden`.
+  final bool isUpdatingWhenHidden;
 
   /// A canvas painted by [painter] with the notifier `T`.
   const ProviderPaint({
@@ -95,8 +95,8 @@ final class ProviderPaint<T extends ChangeNotifier> extends StatefulWidget {
     this.size = Size.zero,
     this.child,
     this.isComplex = false,
-    this.willChange = false,
-    this.updateWhenHidden = false,
+    this.isChanging = false,
+    this.isUpdatingWhenHidden = false,
   });
 
   @override
@@ -121,7 +121,7 @@ final class _ProviderPaintState<T extends ChangeNotifier> extends RenderBindingS
   RebuildOverlayKind get debugOverlayKind => RebuildOverlayKind.paint;
 
   @override
-  bool get updateWhenHidden => widget.updateWhenHidden;
+  bool get isUpdatingWhenHidden => widget.isUpdatingWhenHidden;
 
   @override
   void apply(T notifier) {
@@ -153,7 +153,7 @@ final class _ProviderPaintState<T extends ChangeNotifier> extends RenderBindingS
       ),
       size: widget.size,
       isComplex: widget.isComplex,
-      willChange: widget.willChange,
+      willChange: widget.isChanging,
       child: widget.child,
     );
   }

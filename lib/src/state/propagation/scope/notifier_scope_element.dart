@@ -43,7 +43,7 @@ int _debugCreateDepth = 0;
 /// running, or the first hooks of the notifier it created, where
 /// `context.read` is allowed during a build. Always false in release mode.
 @internal
-bool get debugIsCreatingNotifier => _debugCreateDepth > 0;
+bool get isDebugCreatingNotifier => _debugCreateDepth > 0;
 
 /// The element of a `NotifierScope`: owns the notifier it exposes.
 ///

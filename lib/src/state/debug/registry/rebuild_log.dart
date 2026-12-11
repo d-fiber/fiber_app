@@ -50,7 +50,7 @@ final class RebuildLog {
   final DebugListeners<void Function(RebuildExplanation explanation)> listeners = DebugListeners();
 
   /// Keeps [explanation], gives it to the [listeners] and the DevTools
-  /// event stream, and prints it when `ProviderDebug.explainRebuilds` asks
+  /// event stream, and prints it when `ProviderDebug.isExplainingRebuilds` asks
   /// for it.
   void publish(RebuildExplanation explanation) {
     entries.add(explanation);
@@ -59,7 +59,7 @@ final class RebuildLog {
     }
     listeners.forEach((listener) => listener(explanation));
     postProviderEvent(eventKind: providerRebuildEvent, eventData: explanation.toJson());
-    if (debugExplainRebuilds && (explanation.reason != RebuildReason.firstBuild || debugExplainFirstBuilds)) {
+    if (isDebugExplainingRebuilds && (explanation.reason != RebuildReason.firstBuild || isDebugExplainingFirstBuilds)) {
       debugPrint('provider: $explanation');
     }
   }

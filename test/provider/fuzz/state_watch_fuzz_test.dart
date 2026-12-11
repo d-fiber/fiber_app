@@ -78,7 +78,7 @@ void main() {
         seed: _single,
         minOps: _minOps,
         maxOps: _maxOps,
-        precision: _single >= _precisionSeedStart,
+        isPrecise: _single >= _precisionSeedStart,
       );
       print(stats);
 
@@ -127,7 +127,7 @@ void main() {
         seed: _precisionSeedStart + seed,
         minOps: _minOps,
         maxOps: _maxOps,
-        precision: true,
+        isPrecise: true,
       );
       if (report != null) {
         reports.add(report);

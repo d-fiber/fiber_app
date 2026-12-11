@@ -61,8 +61,8 @@ final class ProviderStateNotifier<P extends ChangeNotifier> extends StatelessWid
 
   /// Creates the notifier with [create], once, and disposes it when this
   /// widget leaves the tree.
-  ProviderStateNotifier({super.key, required Create<P> create, bool? lazy, this._builder, this._child})
-    : _source = CreatedNotifier<P>(create: create, isLazy: lazy ?? true);
+  ProviderStateNotifier({super.key, required Create<P> create, bool? isLazy, this._builder, this._child})
+    : _source = CreatedNotifier<P>(create: create, isLazy: isLazy ?? true);
 
   /// Provides an existing [value]. It is not disposed when this widget leaves
   /// the tree.

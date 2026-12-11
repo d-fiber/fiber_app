@@ -56,7 +56,7 @@ void main() {
         color: _link,
         decoration: TextDecoration.underline,
         onTap: () => taps++,
-        hapticFeedback: false,
+        isHapticFeedbackOn: false,
       ),
     );
 
@@ -94,7 +94,7 @@ void main() {
     var taps = 0;
     await _pump(
       tester,
-      FiberLinkText('Help', style: _style, onTap: () => taps++, isEnabled: false, hapticFeedback: false),
+      FiberLinkText('Help', style: _style, onTap: () => taps++, isEnabled: false, isHapticFeedbackOn: false),
     );
 
     // Act

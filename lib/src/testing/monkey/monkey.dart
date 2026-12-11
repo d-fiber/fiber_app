@@ -69,7 +69,7 @@ final class Monkey {
   final MonkeyObserver _observer;
   late final MonkeyActionContext _context;
   bool _isEndOfTest = false;
-  bool _isUnmounted = false;
+  bool _isScreenRemoved = false;
 
   /// A monkey with the settings of `monkeyTest` of the same names.
   Monkey({
@@ -87,7 +87,7 @@ final class Monkey {
 
   /// Plays [steps] steps on [widget]; returns the failure message, or
   /// `null` when nothing went wrong.
-  Future<String?> run({required Widget widget, required int steps, required bool unmountAtEnd}) async {
+  Future<String?> run({required Widget widget, required int steps, required bool isUnmountingAtEnd}) async {
     _observer.start();
     try {
       // Uncaught async errors of the screen (futures started by a tap) are
@@ -96,7 +96,7 @@ final class Monkey {
       unawaited(
         runZonedGuarded(() async {
           try {
-            result.complete(await _play(widget: widget, steps: steps, unmountAtEnd: unmountAtEnd));
+            result.complete(await _play(widget: widget, steps: steps, isUnmountingAtEnd: isUnmountingAtEnd));
           } on Object catch (error, stack) {
             result.complete('monkeyTest failed (seed: $seed): $error\n$stack');
           }
@@ -108,7 +108,7 @@ final class Monkey {
     }
   }
 
-  Future<String?> _play({required Widget widget, required int steps, required bool unmountAtEnd}) async {
+  Future<String?> _play({required Widget widget, required int steps, required bool isUnmountingAtEnd}) async {
     final startFailure = await _guard(
       where: 'pumpWidget',
       body: () async {
@@ -133,8 +133,8 @@ final class Monkey {
       if (failure != null) return failure;
     }
     _isEndOfTest = true;
-    if (unmountAtEnd) return _guard(where: 'unmount', body: _unmount);
-    return _observer.checkLeaks ? _guard(where: 'end', body: () async {}) : null;
+    if (isUnmountingAtEnd) return _guard(where: 'unmount', body: _unmount);
+    return _observer.isCheckingLeaks ? _guard(where: 'end', body: () async {}) : null;
   }
 
   /// Replaces the tree by an empty one and lets the work still running after
@@ -146,7 +146,7 @@ final class Monkey {
     for (var i = 0; i < 3; i++) {
       await _tester.pump(maxPump);
     }
-    _isUnmounted = true;
+    _isScreenRemoved = true;
   }
 
   MonkeyAction _pickAction(MonkeyTargets targets) => pickWeighted(
@@ -168,7 +168,7 @@ final class Monkey {
     } on Object catch (error, stack) {
       problems.add('Exception during $where: $error\n$stack');
     }
-    problems.addAll(_observer.problems(isEndOfTest: _isEndOfTest, isUnmounted: _isUnmounted));
+    problems.addAll(_observer.problems(isEndOfTest: _isEndOfTest, isScreenRemoved: _isScreenRemoved));
     if (problems.isEmpty) return null;
     return _describeFailure(where: where, problems: problems);
   }

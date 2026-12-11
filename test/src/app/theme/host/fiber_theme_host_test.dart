@@ -335,13 +335,13 @@ void main() {
     await tester.pump();
     await tester.pump();
     final duringChange = _shownAccent(tester);
-    final hasOldScreen = _oldScreen.evaluate().isNotEmpty;
+    final isOldScreenShown = _oldScreen.evaluate().isNotEmpty;
     final isCircle = find.descendant(of: _oldScreen, matching: find.byType(ClipPath)).evaluate().isNotEmpty;
     await tester.pumpAndSettle();
 
     // Assert
     expect(duringChange, _accent.dark);
-    expect(hasOldScreen, isTrue);
+    expect(isOldScreenShown, isTrue);
     expect(isCircle, isTrue);
     expect(_oldScreen, findsNothing);
     expect(_accents.sublist(builds), <Color>[_accent.dark]);
@@ -359,13 +359,13 @@ void main() {
     _darkSystem(tester);
     await tester.pump();
     await tester.pump();
-    final hasOldScreen = _oldScreen.evaluate().isNotEmpty;
+    final isOldScreenShown = _oldScreen.evaluate().isNotEmpty;
     await tester.pump(const Duration(milliseconds: 150));
     final opacity = tester.widget<Opacity>(find.descendant(of: _oldScreen, matching: find.byType(Opacity))).opacity;
     await tester.pumpAndSettle();
 
     // Assert
-    expect(hasOldScreen, isTrue);
+    expect(isOldScreenShown, isTrue);
     expect(opacity, inExclusiveRange(0, 1));
     expect(_shownAccent(tester), _accent.dark);
     expect(_oldScreen, findsNothing);

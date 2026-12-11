@@ -52,7 +52,7 @@ final class ConsumerRecord extends TrackedWidgetRecord implements TrackedConsume
   /// The `debugLabel` of its last build.
   String? debugLabel;
   @override
-  bool hasSelect = false;
+  bool isSelecting = false;
 
   /// See [ConsumerStats.builds].
   int builds = 0;
@@ -107,7 +107,7 @@ final class ConsumerRecord extends TrackedWidgetRecord implements TrackedConsume
   }
 
   @override
-  bool get willRebuild => isDirty && !isCheckingOnBuild;
+  bool get isRebuilding => isDirty && !isCheckingOnBuild;
 
   @override
   String get label => debugLabel ?? creationLabel;
@@ -141,8 +141,8 @@ final class ConsumerRecord extends TrackedWidgetRecord implements TrackedConsume
     widgetType: widgetType,
     location: location,
     notifierId: notifier?.id,
-    hasSelect: hasSelect,
-    mounted: state != null,
+    isSelecting: isSelecting,
+    isMounted: state != null,
     builds: builds,
     skippedNotifies: skippedNotifies,
     rebuildReasons: Map.unmodifiable(reasons),

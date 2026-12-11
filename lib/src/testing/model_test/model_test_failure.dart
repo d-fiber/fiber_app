@@ -53,7 +53,7 @@ final class ModelTestFailure {
   ///
   /// If not, the notifier depends on something else than the actions (time,
   /// global state), and the sequence is not shortened.
-  final bool reproducible;
+  final bool isReproducible;
 
   /// The seed of the test, to pass as `seed:` to replay it.
   final int seed;
@@ -72,7 +72,7 @@ final class ModelTestFailure {
 
   /// Whether shortening stopped at `maxShrinks` replays, so that a shorter
   /// failing sequence may exist.
-  final bool shrinkExhausted;
+  final bool isShrinkExhausted;
   final ModelRunFailure _failure;
   final List<StepLog> _log;
 
@@ -86,8 +86,8 @@ final class ModelTestFailure {
     required this.replays,
     required this._failure,
     required this._log,
-    required this.shrinkExhausted,
-    required this.reproducible,
+    required this.isShrinkExhausted,
+    required this.isReproducible,
   });
 
   /// The minimal failing sequence: the names of its actions, skipped steps
@@ -129,7 +129,7 @@ final class ModelTestFailure {
 
   String _describeSequence() {
     final origin = 'Seed: $seed (run $run of $runs).';
-    if (!reproducible) {
+    if (!isReproducible) {
       return '$origin Not shrunk: replaying the sequence did not fail again '
           '(a notifier depending on something else than the actions: time, '
           'global state...). The $originalLength steps:';
@@ -137,6 +137,6 @@ final class ModelTestFailure {
     final length = sequence.length;
     return '$origin Shrunk from $originalLength to '
         '$length step${length == 1 ? '' : 's'} '
-        '($replays replays${shrinkExhausted ? ', stopped at maxShrinks' : ''}):';
+        '($replays replays${isShrinkExhausted ? ', stopped at maxShrinks' : ''}):';
   }
 }

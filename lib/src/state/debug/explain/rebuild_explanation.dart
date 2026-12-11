@@ -32,14 +32,14 @@ import 'package:fiber_app/src/state/debug/stats/debug_consumer_id.dart';
 import 'package:fiber_app/src/state/debug/stats/debug_notifier_id.dart';
 import 'package:flutter/foundation.dart';
 
-/// Why a `ProviderBuilder` rebuilt, see `ProviderDebug.explainRebuilds`.
+/// Why a `ProviderBuilder` rebuilt, see `ProviderDebug.isExplainingRebuilds`.
 ///
 /// Use it to find what made a part of a screen rebuild: the reason, the
 /// selected values that changed, and the method that notified. Read the
 /// recent ones in `ProviderDebug.rebuildLog`, or turn on the printing:
 ///
 /// ```dart
-/// ProviderDebug.explainRebuilds = true;
+/// ProviderDebug.isExplainingRebuilds = true;
 /// // Prints, for each rebuild:
 /// // provider: [cart] rebuilt: select[1] false → true, after CartVM.toggle (cart_vm.dart:42:5)
 /// ```

@@ -97,7 +97,7 @@ final class _BuilderName extends StatelessWidget {
     return Tooltip(
       message: [consumer.widgetType, ?consumer.location].join('\n'),
       child: Text(
-        '${consumer.label}${consumer.hasSelect ? '' : ' (no select)'}'
+        '${consumer.label}${consumer.isSelecting ? '' : ' (no select)'}'
         '${consumer.isMounted ? '' : ' (disposed)'}',
         style: TextStyle(decoration: consumer.isMounted ? null : TextDecoration.lineThrough),
       ),

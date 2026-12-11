@@ -51,7 +51,7 @@ final class RouteEntry {
   final NavigatorTransition transition;
 
   /// Whether the back swipe of iOS closes it.
-  final bool gesturePop;
+  final bool isGesturePopAllowed;
 
   /// The result of `push`, `null` for a screen opened otherwise.
   final Completer<Object?>? completer;
@@ -62,7 +62,7 @@ final class RouteEntry {
     required this.state,
     required this.child,
     required this.transition,
-    this.gesturePop = true,
+    this.isGesturePopAllowed = true,
     this.completer,
   }) : key = ValueKey<int>(_nextKey++);
 

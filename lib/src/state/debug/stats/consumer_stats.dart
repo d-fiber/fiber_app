@@ -71,10 +71,10 @@ final class ConsumerStats {
   final DebugNotifierId? notifierId;
 
   /// Whether the last build used `select`.
-  final bool hasSelect;
+  final bool isSelecting;
 
   /// Whether the builder is still in the tree.
-  final bool mounted;
+  final bool isMounted;
 
   /// The number of times `builder` was called.
   final int builds;
@@ -110,8 +110,8 @@ final class ConsumerStats {
     required this.widgetType,
     required this.location,
     required this.notifierId,
-    required this.hasSelect,
-    required this.mounted,
+    required this.isSelecting,
+    required this.isMounted,
     required this.builds,
     required this.skippedNotifies,
     this.rebuildReasons = const {},
@@ -151,7 +151,7 @@ final class ConsumerStats {
 
   String? get _filterHint {
     final evaluations = selectEvaluations;
-    if (!hasSelect || evaluations < minEvaluationsForHint || selectChanges <= evaluations * inefficientSelectRatio) {
+    if (!isSelecting || evaluations < minEvaluationsForHint || selectChanges <= evaluations * inefficientSelectRatio) {
       return null;
     }
     return 'select almost never filters: it changed on $selectChanges of '
@@ -166,8 +166,8 @@ final class ConsumerStats {
     'widgetType': widgetType,
     'location': location,
     'notifierId': notifierId,
-    'hasSelect': hasSelect,
-    'mounted': mounted,
+    'hasSelect': isSelecting,
+    'mounted': isMounted,
     'builds': builds,
     'skippedNotifies': skippedNotifies,
     'rebuildReasons': {for (final entry in rebuildReasons.entries) entry.key.name: entry.value},

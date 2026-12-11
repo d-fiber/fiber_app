@@ -42,7 +42,7 @@ void debugWarnNotifyAfterDisposeOnce({required Type notifierType, required Strin
       '    $site\n'
       'Something kept running after the page was closed. Either:\n'
       '  - an async method completed after dispose (e.g. '
-      '`await fetch(); notifyListeners();`): check `if (disposed) return;` '
+      '`await fetch(); notifyListeners();`): check `if (isDisposed) return;` '
       'after each await;\n'
       '  - or a stream subscription, Timer or listener was not cancelled: '
       'add .store(this) to the subscription, or cancel it in dispose() '

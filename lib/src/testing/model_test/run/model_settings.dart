@@ -49,16 +49,16 @@ final class ModelSettings<T extends ChangeNotifier> {
   final Duration? maxElapse;
 
   /// Whether a notify after dispose fails the run.
-  final bool checkNotifyAfterDispose;
+  final bool isCheckingNotifyAfterDispose;
 
   /// Whether an error reported to `FlutterError` or uncaught fails the run.
-  final bool checkUnhandledErrors;
+  final bool isCheckingUnhandledErrors;
 
   /// Whether a timer still active after dispose fails the run.
-  final bool checkPendingTimers;
+  final bool isCheckingPendingTimers;
 
   /// Whether a notifier created by the run and leaking fails the run.
-  final bool checkLeaks;
+  final bool isCheckingLeaks;
 
   /// The value compared before and after each notify, or `null` not to
   /// check useless notifies.
@@ -70,10 +70,10 @@ final class ModelSettings<T extends ChangeNotifier> {
     required this.actions,
     required this.invariants,
     required this.maxElapse,
-    required this.checkNotifyAfterDispose,
-    required this.checkUnhandledErrors,
-    required this.checkPendingTimers,
-    required this.checkLeaks,
+    required this.isCheckingNotifyAfterDispose,
+    required this.isCheckingUnhandledErrors,
+    required this.isCheckingPendingTimers,
+    required this.isCheckingLeaks,
     required this.uselessNotifySnapshot,
   });
 }

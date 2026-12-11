@@ -51,7 +51,7 @@ final class ProviderMyView extends ChangeNotifier {
     notifyListeners();
   }
 
-  bool get debugHasListeners => hasListeners;
+  bool get isDebugListened => hasListeners;
 }
 
 final class _UntrackedNotifier extends ProviderNotifier<int> {
@@ -65,12 +65,12 @@ Future<void> _touchTwiceEnablingWarningsBeforeTheSecond({
   await tester.pumpWidget(_app(vm: vm));
   vm.touch();
   await tester.pump();
-  ProviderDebug.enable(warnOnUselessNotify: true);
+  ProviderDebug.enable(isWarningOnUselessNotify: true);
   vm.touch();
   await tester.pump();
 }
 
-Widget _app({required ProviderMyView vm, bool select = true, String? titleLabel}) {
+Widget _app({required ProviderMyView vm, bool isSelecting = true, String? titleLabel}) {
   return Directionality(
     textDirection: TextDirection.ltr,
     child: Provider.value(
@@ -79,10 +79,13 @@ Widget _app({required ProviderMyView vm, bool select = true, String? titleLabel}
         children: [
           ProviderBuilder<ProviderMyView>(
             debugLabel: titleLabel,
-            select: select ? (p) => p.title : null,
+            select: isSelecting ? (p) => p.title : null,
             builder: (p) => Text(p.title),
           ),
-          ProviderBuilder<ProviderMyView>(select: select ? (p) => p.subtitle : null, builder: (p) => Text(p.subtitle)),
+          ProviderBuilder<ProviderMyView>(
+            select: isSelecting ? (p) => p.subtitle : null,
+            builder: (p) => Text(p.subtitle),
+          ),
         ],
       ),
     ),
@@ -101,7 +104,7 @@ void main() {
     tearDown(() {
       ProviderDebug.disable();
       ProviderDebug.reset();
-      ProviderDebug.warnOnUselessNotify = false;
+      ProviderDebug.isWarningOnUselessNotify = false;
     });
 
     testWidgets('nothing is tracked while disabled', (tester) async {
@@ -115,10 +118,10 @@ void main() {
 
       // Assert
       final stats = ProviderDebug.stats;
-      expect(stats.enabled, isFalse);
+      expect(stats.isEnabled, isFalse);
       expect(stats.consumers, isEmpty);
       expect(stats.notifiers, isEmpty);
-      expect(vm.debugHasListeners, isTrue, reason: 'only the listeners of the consumers remain');
+      expect(vm.isDebugListened, isTrue, reason: 'only the listeners of the consumers remain');
       expect(ProviderDebug.report(), contains('tracking disabled'));
     });
 
@@ -139,8 +142,8 @@ void main() {
       final title = consumers.firstWhere((c) => c.label == 'title');
       expect(title.builds, 2);
       expect(title.skippedNotifies, 1);
-      expect(title.hasSelect, isTrue);
-      expect(title.mounted, isTrue);
+      expect(title.isSelecting, isTrue);
+      expect(title.isMounted, isTrue);
 
       final subtitle = consumers.firstWhere((c) => c.label != 'title');
       expect(subtitle.builds, 2);
@@ -248,7 +251,7 @@ void main() {
 
     testWidgets('consumers without select make every notify useful', (tester) async {
       // Arrange
-      await tester.pumpWidget(_app(vm: vm, select: false));
+      await tester.pumpWidget(_app(vm: vm, isSelecting: false));
 
       // Act
       vm.touch();
@@ -257,7 +260,7 @@ void main() {
       // Assert
       final stats = ProviderDebug.stats;
       expect(stats.uselessNotifies, 0);
-      expect(stats.consumers.every((c) => c.builds == 2 && !c.hasSelect), isTrue);
+      expect(stats.consumers.every((c) => c.builds == 2 && !c.isSelecting), isTrue);
     });
 
     testWidgets('expectNoUselessNotifies can target one notifier', (tester) async {
@@ -349,10 +352,10 @@ void main() {
 
       // Assert
       final stats = ProviderDebug.stats;
-      expect(stats.consumers.every((c) => !c.mounted), isTrue);
+      expect(stats.consumers.every((c) => !c.isMounted), isTrue);
       expect(stats.notifiers.single.consumers, 0);
       expect(ProviderDebug.report(), contains('(disposed)'));
-      expect(vm.debugHasListeners, isFalse);
+      expect(vm.isDebugListened, isFalse);
 
       // Act
       ProviderDebug.reset();
@@ -391,7 +394,7 @@ void main() {
       await tester.pumpWidget(_app(vm: next));
 
       // Assert
-      expect(vm.debugHasListeners, isFalse);
+      expect(vm.isDebugListened, isFalse);
 
       // Act
       next.touch();
@@ -452,7 +455,7 @@ void main() {
     tearDown(() {
       ProviderDebug.disable();
       ProviderDebug.reset();
-      ProviderDebug.explainRebuilds = false;
+      ProviderDebug.isExplainingRebuilds = false;
     });
 
     test('disable, reset and report before any enable do not throw', () {
@@ -462,7 +465,7 @@ void main() {
       final report = ProviderDebug.report();
 
       // Assert
-      expect(ProviderDebug.enabled, isFalse);
+      expect(ProviderDebug.isEnabled, isFalse);
       expect(report, contains('tracking disabled'));
       expect(ProviderDebug.statsFor(ProviderMyView()), isNull);
     });
@@ -490,7 +493,7 @@ void main() {
       final previousPrint = debugPrint;
       debugPrint = (message, {wrapWidth}) => printed.add(message ?? '');
       final vm = ProviderMyView();
-      ProviderDebug.enable(explainRebuilds: true);
+      ProviderDebug.enable(isExplainingRebuilds: true);
       ProviderDebug.disable();
       await tester.pumpWidget(_app(vm: vm));
 

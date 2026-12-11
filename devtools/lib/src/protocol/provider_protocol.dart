@@ -31,7 +31,7 @@
 /// extension (`ProviderExtension`) nor an event kind (`ProviderEventKind`).
 abstract final class ProviderProtocol {
   /// The library that declares `ProviderDebug`, used to evaluate
-  /// `ProviderDebug.explainRebuilds` when the connected runtime has no
+  /// `ProviderDebug.isExplainingRebuilds` when the connected runtime has no
   /// `ProviderExtension.explainRebuilds`.
   static const debugLibrary = 'package:fiber_app/src/state/debug/provider_debug.dart';
 }

@@ -86,7 +86,7 @@ final class _RebuilderState extends State<_Rebuilder> {
 final class _Todo {
   final int id;
   String title;
-  bool done = false;
+  bool isDone = false;
 
   _Todo({required this.id, required this.title});
 }
@@ -106,7 +106,7 @@ final class _ProviderTodo extends ProviderNotifier<_TodoState> {
   }
 
   void toggle(int index) {
-    state.todos[index].done = !state.todos[index].done;
+    state.todos[index].isDone = !state.todos[index].isDone;
     notifyListeners();
   }
 
@@ -162,7 +162,7 @@ final class _ProviderServer extends ProviderNotifier<_ServerState> {
   }
 
   // ignore: invalid_use_of_protected_member
-  bool get listened => hasListeners;
+  bool get isListened => hasListeners;
 }
 
 final class _Bag {
@@ -311,7 +311,7 @@ void main() {
       listBuilds = 0;
     });
 
-    Widget app({required int count, bool keyed = false}) => _ltr(
+    Widget app({required int count, bool isKeyed = false}) => _ltr(
       Provider(
         create: (_) => vm = _ProviderTodo(count),
         builder: (context, provider, child) => ProviderBuilder<_ProviderTodo>(
@@ -321,14 +321,14 @@ void main() {
             return ListView.builder(
               itemExtent: 20,
               itemCount: p.state.todos.length,
-              findChildIndexCallback: keyed ? (key) => _indexOfMovedRow(todos: p.state.todos, key: key) : null,
+              findChildIndexCallback: isKeyed ? (key) => _indexOfMovedRow(todos: p.state.todos, key: key) : null,
               itemBuilder: (context, i) => ProviderBuilder<_ProviderTodo>(
-                key: keyed ? ValueKey(p.state.todos[i].id) : null,
-                select: (p) => [p.state.todos[i].title, p.state.todos[i].done],
+                key: isKeyed ? ValueKey(p.state.todos[i].id) : null,
+                select: (p) => [p.state.todos[i].title, p.state.todos[i].isDone],
                 builder: (p) {
                   rowBuildsByIndex[i] = (rowBuildsByIndex[i] ?? 0) + 1;
                   final todo = p.state.todos[i];
-                  return Text('${todo.title}${todo.done ? ' ✓' : ''}');
+                  return Text('${todo.title}${todo.isDone ? ' ✓' : ''}');
                 },
               ),
             );
@@ -427,7 +427,7 @@ void main() {
 
     testWidgets('with keyed rows, the element follows its item on insert', (tester) async {
       // Arrange
-      await tester.pumpWidget(app(count: 3, keyed: true));
+      await tester.pumpWidget(app(count: 3, isKeyed: true));
       final elementOfT0 = tester.element(find.text('t0'));
 
       // Act
@@ -754,13 +754,13 @@ void main() {
       final created = vm;
 
       // Assert
-      expect(created.listened, isTrue);
+      expect(created.isListened, isTrue);
 
       // Act
       await tester.pumpWidget(const SizedBox());
 
       // Assert
-      expect(created.disposed, isTrue);
+      expect(created.isDisposed, isTrue);
 
       // Act
       created.setStatus(Status.running);
@@ -769,28 +769,28 @@ void main() {
     testWidgets('a watch removed from the tree stops listening', (tester) async {
       // Arrange
       final notifier = _ProviderServer();
-      var show = true;
+      var isShown = true;
       late StateSetter setOuter;
       await tester.pumpWidget(
         _ltr(
           StatefulBuilder(
             builder: (context, setState) {
               setOuter = setState;
-              return show ? notifier.watch(select: (s) => s.status, builder: (s) => Text('$s')) : const SizedBox();
+              return isShown ? notifier.watch(select: (s) => s.status, builder: (s) => Text('$s')) : const SizedBox();
             },
           ),
         ),
       );
 
       // Assert
-      expect(notifier.listened, isTrue);
+      expect(notifier.isListened, isTrue);
 
       // Act
-      setOuter(() => show = false);
+      setOuter(() => isShown = false);
       await tester.pump();
 
       // Assert
-      expect(notifier.listened, isFalse);
+      expect(notifier.isListened, isFalse);
       notifier.dispose();
     });
 
@@ -806,7 +806,7 @@ void main() {
 
       // Assert
       expect(find.text('second'), findsOneWidget);
-      expect(first.listened, isFalse);
+      expect(first.isListened, isFalse);
 
       // Act
       second.rename('renamed');
@@ -1013,7 +1013,7 @@ void main() {
       testWidgets('a new builder closure that throws, then the same value notified '
           'again, shows the value', (tester) async {
         // Arrange
-        var fail = false;
+        var isFailing = false;
         final errors = <FlutterErrorDetails>[];
         final previous = FlutterError.onError;
         FlutterError.onError = errors.add;
@@ -1027,7 +1027,7 @@ void main() {
                   return bag.watch(
                     select: (b) => b.i,
                     builder: (i) {
-                      if (fail) {
+                      if (isFailing) {
                         throw StateError('boom');
                       }
                       return Text('$i');
@@ -1039,14 +1039,14 @@ void main() {
           );
 
           // Act
-          setOuter(() => fail = true);
+          setOuter(() => isFailing = true);
           await tester.pump();
 
           // Assert
           expect(errors, isNotEmpty);
 
           // Act
-          fail = false;
+          isFailing = false;
           await change(tester: tester, apply: (_) {});
         } finally {
           FlutterError.onError = previous;
@@ -1097,7 +1097,7 @@ void main() {
         await tester.pumpWidget(const SizedBox());
 
         // Assert
-        expect(created.disposed, isTrue);
+        expect(created.isDisposed, isTrue);
       });
     });
   });
@@ -1106,7 +1106,7 @@ void main() {
     testWidgets('a builder also rebuilt by its parent builds once, with no extra frame', (tester) async {
       // Arrange
       var builds = 0;
-      var notifyOnce = false;
+      var isNotifyingOnce = false;
       final key = GlobalKey<_RebuilderState>();
       await tester.pumpWidget(
         _ltr(
@@ -1118,8 +1118,8 @@ void main() {
                 children: [
                   Builder(
                     builder: (context) {
-                      if (notifyOnce) {
-                        notifyOnce = false;
+                      if (isNotifyingOnce) {
+                        isNotifyingOnce = false;
                         provider.setA(1);
                       }
                       return const SizedBox();
@@ -1140,7 +1140,7 @@ void main() {
       );
 
       // Act
-      notifyOnce = true;
+      isNotifyingOnce = true;
       key.currentState!.rebuild();
       await tester.pump();
 

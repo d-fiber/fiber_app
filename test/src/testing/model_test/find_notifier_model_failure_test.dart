@@ -54,7 +54,7 @@ void main() {
       // Assert
       final failure = _failureOf(result);
       expect(failure.sequence, ['add', 'add', 'clear']);
-      expect(failure.reproducible, isTrue);
+      expect(failure.isReproducible, isTrue);
       expect(failure.originalLength, greaterThan(3));
       expect(failure.reason, 'invariant #1 failed after step 3 (clear)');
       final message = failure.describe();
@@ -128,13 +128,13 @@ void main() {
       expect(failure.sequence, ['toggle 3rd'], reason: 'toggle(2) on an empty cart is enough');
     });
 
-    test('async actions with fakeAsync: a notify after dispose is replayed '
+    test('async actions with isFakeAsync: a notify after dispose is replayed '
         'and shrunk', () async {
       // Act
       final result = await findNotifierModelFailure<_LateVM>(
         build: _LateVM.new,
         actions: [NotifierAction(name: 'load', run: (notifier, random) => unawaited(notifier.load()))],
-        fakeAsync: true,
+        isFakeAsync: true,
         runs: 5,
         seed: 1,
       );
@@ -145,7 +145,7 @@ void main() {
       expect(failure.details, contains('LateVM.notifyListeners()'));
       expect(failure.details, contains('LateVM.load'));
       expect(
-        failure.reproducible,
+        failure.isReproducible,
         isTrue,
         reason:
             'every notify after dispose is seen, not only the first of '
@@ -164,14 +164,14 @@ void main() {
           NotifierAction(name: 'noop', run: (notifier, random) {}, weight: 5),
           NotifierAction(name: 'load', run: (notifier, random) => unawaited(notifier.load()), when: (vm) => true),
         ],
-        fakeAsync: true,
+        isFakeAsync: true,
         maxSteps: 20,
         seed: 3,
       );
       Future<ModelTestResult> findAlone() => findNotifierModelFailure<_LateVM>(
         build: _LateVM.new,
         actions: [NotifierAction(name: 'load', run: (notifier, random) => unawaited(notifier.load()))],
-        fakeAsync: true,
+        isFakeAsync: true,
         runs: 1,
         seed: 1,
       );
@@ -182,9 +182,9 @@ void main() {
 
       // Assert
       expect(failure.reason, 'notifyListeners() after dispose');
-      expect(failure.reproducible, isTrue);
+      expect(failure.isReproducible, isTrue);
       expect(failure.sequence, ['load']);
-      expect(again.reproducible, isTrue);
+      expect(again.isReproducible, isTrue);
     });
 
     group('checkLeaks', () {
@@ -196,13 +196,13 @@ void main() {
             NotifierAction(name: 'inc', run: (notifier, random) => notifier.inc()),
             NotifierAction(name: 'open', run: (notifier, random) => notifier.open()),
           ],
-          checkLeaks: true,
+          isCheckingLeaks: true,
           seed: 1,
         );
 
         // Assert
         final failure = _failureOf(result);
-        expect(failure.reason, 'leak after dispose (checkLeaks)');
+        expect(failure.reason, 'leak after dispose (isCheckingLeaks)');
         expect(failure.details, contains('ChildVM#'));
         expect(failure.details, contains('was created and never disposed'));
         expect(failure.sequence, ['open']);
@@ -213,14 +213,14 @@ void main() {
         final result = await findNotifierModelFailure<_BrokenVM>(
           build: _BrokenVM.new,
           actions: [NotifierAction(name: 'noop', run: (notifier, random) {})],
-          checkLeaks: true,
+          isCheckingLeaks: true,
           runs: 1,
           seed: 1,
         );
 
         // Assert
         final failure = _failureOf(result);
-        expect(failure.reason, 'leak after dispose (checkLeaks)');
+        expect(failure.reason, 'leak after dispose (isCheckingLeaks)');
         expect(failure.details, contains('BrokenVM#'));
         expect(failure.sequence, isEmpty);
       });
@@ -233,7 +233,7 @@ void main() {
             NotifierAction(name: 'inc', run: (notifier, random) => notifier.inc()),
             NotifierAction(name: 'open', run: (notifier, random) => notifier.open()),
           ],
-          checkLeaks: true,
+          isCheckingLeaks: true,
           runs: 20,
           seed: 1,
         );
@@ -274,7 +274,7 @@ void main() {
       expect(failure.sequence, ['inc', 'inc', 'save']);
     });
 
-    test('a timer still active after dispose (fakeAsync)', () async {
+    test('a timer still active after dispose (isFakeAsync)', () async {
       // Act
       final result = await findNotifierModelFailure<_PollingVM>(
         build: _PollingVM.new,
@@ -282,7 +282,7 @@ void main() {
           NotifierAction(name: 'poll', run: (notifier, random) => notifier.startPolling()),
           NotifierAction(name: 'noop', run: (notifier, random) {}),
         ],
-        fakeAsync: true,
+        isFakeAsync: true,
         seed: 1,
       );
 
@@ -292,7 +292,7 @@ void main() {
       expect(failure.sequence, ['poll']);
     });
 
-    test('a step awaiting a future that never completes (fakeAsync)', () async {
+    test('a step awaiting a future that never completes (isFakeAsync)', () async {
       // Arrange
       final never = Completer<void>();
 
@@ -300,7 +300,7 @@ void main() {
       final result = await findNotifierModelFailure<PricedCartVM>(
         build: PricedCartVM.new,
         actions: [NotifierAction(name: 'hang', run: (notifier, random) => never.future)],
-        fakeAsync: true,
+        isFakeAsync: true,
         runs: 1,
         seed: 1,
       );
@@ -318,7 +318,7 @@ void main() {
         build: DebouncedSearchVM.new,
         actions: [NotifierAction(name: 'type', run: (notifier, random) => notifier.type('x'))],
         invariants: [(vm) => expect(vm.applied, '')],
-        fakeAsync: true,
+        isFakeAsync: true,
         maxElapse: const Duration(seconds: 1),
         seed: 1,
       );
@@ -408,7 +408,7 @@ final class _BrokenVM extends ProviderNotifier<int> {
   void dispose() {}
 }
 
-/// Notifies after a delay, without checking `disposed`.
+/// Notifies after a delay, without checking `isDisposed`.
 final class _LateVM extends ProviderNotifier<List<int>> {
   _LateVM() : super([]);
 

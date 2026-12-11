@@ -53,7 +53,7 @@ final class GenAssetLottie extends AssetAtPath {
   /// The widget that plays this animation.
   ///
   /// Without [controller], it plays as soon as it loads, in a loop unless
-  /// [repeat] is `false`, and [isAnimated] `false` shows its first frame.
+  /// [isRepeating] is `false`, and [isAnimated] `false` shows its first frame.
   /// With [controller], the controller drives it: [onLoaded] gives the
   /// duration of the animation, to set on the controller. [errorBuilder]
   /// shows something when the file cannot be read, and [bundle] loads it
@@ -75,8 +75,8 @@ final class GenAssetLottie extends AssetAtPath {
     AlignmentGeometry? alignment,
     Animation<double>? controller,
     bool? isAnimated,
-    bool? repeat,
-    bool? reverse,
+    bool? isRepeating,
+    bool? isReversed,
     ValueChanged<Duration>? onLoaded,
     ImageErrorWidgetBuilder? errorBuilder,
     AssetBundle? bundle,
@@ -89,8 +89,8 @@ final class GenAssetLottie extends AssetAtPath {
     alignment: alignment,
     controller: controller,
     animate: isAnimated,
-    repeat: repeat,
-    reverse: reverse,
+    repeat: isRepeating,
+    reverse: isReversed,
     onLoaded: onLoaded == null ? null : (composition) => onLoaded(composition.duration),
     errorBuilder: errorBuilder,
     bundle: bundle,

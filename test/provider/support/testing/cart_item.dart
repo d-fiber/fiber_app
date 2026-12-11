@@ -33,7 +33,7 @@ final class CartItem {
   final int price;
 
   /// Whether this item is selected.
-  bool selected = false;
+  bool isSelected = false;
 
   /// An unselected item costing [price].
   CartItem(this.price);

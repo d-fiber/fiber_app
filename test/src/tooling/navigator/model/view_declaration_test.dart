@@ -61,7 +61,7 @@ void main() {
         ),
       ],
       transition: const DartCode('NavigatorTransition.fade'),
-      gesturePop: false,
+      isGesturePopAllowed: false,
     );
     final saved = jsonDecode(jsonEncode(view.toJson()));
 

@@ -41,8 +41,8 @@ sealed class ModelRunMode {
   const ModelRunMode();
 
   /// The mode of `notifierModelTest(fakeAsync:, maxElapse:)`.
-  factory ModelRunMode.of({required bool fakeAsync, required Duration? maxElapse}) =>
-      fakeAsync ? FakeAsyncMode(maxElapse) : const RealAsyncMode();
+  factory ModelRunMode.of({required bool isFakeAsync, required Duration? maxElapse}) =>
+      isFakeAsync ? FakeAsyncMode(maxElapse) : const RealAsyncMode();
 
   /// The longest fake time elapsed after a step, or `null` for none.
   Duration? get maxElapse;
@@ -87,14 +87,14 @@ final class FakeAsyncMode extends ModelRunMode {
       );
       return;
     }
-    if (run.outcome.hasFailed) return;
+    if (run.outcome.isFailed) return;
     // Periodic timers fire once after dispose, so that one still running is
     // seen as pending.
     async
       ..elapse(const Duration(minutes: 1))
       ..flushMicrotasks();
     run.checkAfterDispose(
-      run.settings.checkPendingTimers && run.isDisposedByRun
+      run.settings.isCheckingPendingTimers && run.isDisposedByRun
           ? [for (final timer in async.pendingTimers) timer.debugString]
           : const [],
     );
@@ -117,7 +117,7 @@ final class RealAsyncMode extends ModelRunMode {
       runZonedGuarded(() async {
         try {
           await run.play();
-          if (!run.outcome.hasFailed) {
+          if (!run.outcome.isFailed) {
             await _letContinuationsRun();
             run.checkAfterDispose(const []);
           }

@@ -93,13 +93,13 @@ final class PluralForms {
   /// the language writes it: `format(category: .other, number: '1 500')`
   /// gives `1 500 jours` in French.
   ///
-  /// With [needsNumber] true, a form without `{0}`, such as the Arabic
+  /// With [isNumberNeeded] true, a form without `{0}`, such as the Arabic
   /// `ساعة` for one hour, gives way to [other], so that a number that
   /// carries information the words do not, such as the minus sign of
   /// `-1 hour`, is never dropped.
-  String format({required PluralCategory category, required String number, bool needsNumber = false}) {
+  String format({required PluralCategory category, required String number, bool isNumberNeeded = false}) {
     final form = select(category);
-    final kept = needsNumber && !form.contains(_placeholder) ? other : form;
+    final kept = isNumberNeeded && !form.contains(_placeholder) ? other : form;
     return kept.replaceAll(_placeholder, number);
   }
 }

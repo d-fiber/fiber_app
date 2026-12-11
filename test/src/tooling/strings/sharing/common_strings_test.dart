@@ -218,7 +218,7 @@ final e = S.languageOf(Language.fr).common.settings;
     final chains = StringChains.of('final french = S.languageOf(Language.fr); final a = S.add.save;');
 
     // Assert
-    expect(chains.readsEveryGroup, isTrue);
-    expect(StringChains.of('final a = S.add.save;').readsEveryGroup, isFalse);
+    expect(chains.isReadingEveryGroup, isTrue);
+    expect(StringChains.of('final a = S.add.save;').isReadingEveryGroup, isFalse);
   });
 }

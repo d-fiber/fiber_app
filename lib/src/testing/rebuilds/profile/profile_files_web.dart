@@ -32,7 +32,7 @@ import 'package:flutter/foundation.dart';
 /// Whether rebuild profiles can be read and written on this platform: never
 /// on the web, which has no file system.
 @internal
-const bool profileFilesSupported = false;
+const bool isProfileFileSupported = false;
 
 /// Returns [directory] unchanged: there is no file system to resolve it in.
 @internal

@@ -91,7 +91,7 @@ final class ModelFailureSearch<T extends ChangeNotifier> {
     required int run,
   }) async {
     final replay = await runner.execute(ReplayedSteps<T>(outcome.steps));
-    final isReproducible = replay.hasFailed;
+    final isReproducible = replay.isFailed;
     final shrinker = ModelShrinker<T>(runner: runner, failing: outcome, maxReplays: maxShrinks);
     if (isReproducible) {
       await shrinker.shrink();
@@ -105,8 +105,8 @@ final class ModelFailureSearch<T extends ChangeNotifier> {
       replays: isReproducible ? shrinker.replays : 1,
       failure: shrunk.failure ?? failure,
       log: shrunk.log,
-      shrinkExhausted: shrinker.isExhausted,
-      reproducible: isReproducible,
+      isShrinkExhausted: shrinker.isExhausted,
+      isReproducible: isReproducible,
     );
   }
 }

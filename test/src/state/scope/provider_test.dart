@@ -43,7 +43,7 @@ final class _ViewState {
 
 final class _ProviderMyView extends ChangeNotifier {
   _ViewState state = const _ViewState();
-  bool disposed = false;
+  bool isDisposed = false;
 
   void setTitle(String title) {
     state = _ViewState(title: title, subtitle: state.subtitle);
@@ -57,7 +57,7 @@ final class _ProviderMyView extends ChangeNotifier {
 
   @override
   void dispose() {
-    disposed = true;
+    isDisposed = true;
     super.dispose();
   }
 }
@@ -83,7 +83,7 @@ void main() {
     subtitleBuilds = 0;
   });
 
-  Widget screen(bool useSelect) {
+  Widget screen(bool isSelecting) {
     return Directionality(
       textDirection: TextDirection.ltr,
       child: Provider(
@@ -93,14 +93,14 @@ void main() {
           return Column(
             children: [
               ProviderBuilder<_ProviderMyView>(
-                select: useSelect ? (p) => p.state.title : null,
+                select: isSelecting ? (p) => p.state.title : null,
                 builder: (p) {
                   titleBuilds++;
                   return Text(p.state.title);
                 },
               ),
               ProviderBuilder<_ProviderMyView>(
-                select: useSelect ? (p) => p.state.subtitle : null,
+                select: isSelecting ? (p) => p.state.subtitle : null,
                 builder: (p) {
                   subtitleBuilds++;
                   return Text(p.state.subtitle);
@@ -235,7 +235,7 @@ void main() {
     await tester.pumpWidget(const SizedBox());
 
     // Assert
-    expect(created.disposed, isTrue);
+    expect(created.isDisposed, isTrue);
 
     // Arrange
     final external = _ProviderMyView();
@@ -245,7 +245,7 @@ void main() {
     await tester.pumpWidget(const SizedBox());
 
     // Assert
-    expect(external.disposed, isFalse);
+    expect(external.isDisposed, isFalse);
     external.dispose();
   });
 
@@ -348,12 +348,12 @@ void main() {
     final notifier = _ProviderMyView();
     var builds = 0;
 
-    Widget app(bool useSelect) => Directionality(
+    Widget app(bool isSelecting) => Directionality(
       textDirection: TextDirection.ltr,
       child: Provider.value(
         value: notifier,
         builder: (context, provider, child) => ProviderBuilder<_ProviderMyView>(
-          select: useSelect ? (p) => p.state.title : null,
+          select: isSelecting ? (p) => p.state.title : null,
           builder: (p) {
             builds++;
             return Text('${p.state.title} ${p.state.subtitle}');

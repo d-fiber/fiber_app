@@ -93,7 +93,7 @@ final class RebuildOverlayEntry {
   });
 
   /// Whether the widget is painted, see [rect].
-  bool get visible => rect != null;
+  bool get isVisible => rect != null;
 
   /// What tapping the badge prints: `[cart] 3 builds, 1.0/s, last: ...`.
   String describe() {

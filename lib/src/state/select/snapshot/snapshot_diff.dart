@@ -47,13 +47,18 @@ final class DebugSnapshotDiff {
   /// Whether every change prints the same before and after (`Foo → Foo`):
   /// the value is likely an object without `==`, or a new instance each
   /// time.
-  final bool sameText;
+  final bool isSameText;
 
   /// Whether a record was selected: it never compares the same, see
   /// [snapshotOf].
-  final bool record;
+  final bool isRecording;
 
-  const DebugSnapshotDiff._({required this.changes, required this.total, required this.sameText, required this.record});
+  const DebugSnapshotDiff._({
+    required this.changes,
+    required this.total,
+    required this.isSameText,
+    required this.isRecording,
+  });
 
   /// Whether no change was found.
   bool get isEmpty => total == 0;
@@ -106,8 +111,8 @@ DebugSnapshotDiff debugSnapshotDiff({
   return DebugSnapshotDiff._(
     changes: differ.changes,
     total: differ.total,
-    sameText: differ.total > 0 && differ.sameText == differ.total,
-    record: differ.record,
+    isSameText: differ.total > 0 && differ.sameText == differ.total,
+    isRecording: differ.isRecording,
   );
 }
 
@@ -116,14 +121,14 @@ final class _Differ {
   final List<String> changes = [];
   int total = 0;
   int sameText = 0;
-  bool record = false;
+  bool isRecording = false;
 
   _Differ(this.maxChanges);
 
   void compare({required String path, required Object? a, required Object? b}) {
     if (debugSnapshotsEqual(a: a, b: b)) return;
     if (b is ChangedSnapshot) {
-      record = true;
+      isRecording = true;
       _add('$path is a record (never equal: return a list instead)');
     } else if (a is ChangedSnapshot) {
       _add('$path (no previous value) → ${debugDescribeSnapshot(b)}');

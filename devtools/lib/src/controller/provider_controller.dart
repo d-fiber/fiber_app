@@ -70,10 +70,10 @@ final class ProviderController extends ChangeNotifier {
   bool _isDisposed = false;
   StatsSnapshot? _stats;
   OverlayStatus? _overlay;
-  bool? _explainRebuilds;
+  bool? _isExplainingRebuilds;
   String? _error;
   bool _isAutoRefreshing = true;
-  bool _showsDisposedBuilders = false;
+  bool _isShowingDisposedBuilders = false;
   List<ProviderEvent>? _visibleEvents;
   List<ConsumerInfo>? _buildersByBuilds;
   List<NotifierInfo>? _notifiersByUselessNotifies;
@@ -86,11 +86,11 @@ final class ProviderController extends ChangeNotifier {
   ProviderController({required this.service, Duration? pollInterval = const Duration(seconds: 1), int maxEvents = 5000})
     : _timeline = EventTimeline(maxEvents) {
     _subscription = service.events.listen(_onEvent);
-    service.connected.addListener(_onConnectionChanged);
+    service.isConnected.addListener(_onConnectionChanged);
     if (pollInterval != null) {
       _poll = Timer.periodic(pollInterval, (_) => _onPoll());
     }
-    if (service.connected.value) {
+    if (service.isConnected.value) {
       unawaited(refreshAll());
     }
   }
@@ -109,15 +109,15 @@ final class ProviderController extends ChangeNotifier {
   /// first one.
   OverlayStatus? get overlay => _overlay;
 
-  /// The value of `ProviderDebug.explainRebuilds`, or `null` when
+  /// The value of `ProviderDebug.isExplainingRebuilds`, or `null` when
   /// unknown or not available on the app.
-  bool? get explainRebuilds => _explainRebuilds;
+  bool? get isExplainingRebuilds => _isExplainingRebuilds;
 
   /// Why the last request failed, or `null` after a success.
   String? get error => _error;
 
   /// Whether an app is connected.
-  bool get isConnected => service.connected.value;
+  bool get isConnected => service.isConnected.value;
 
   /// Whether the stats are refreshed every poll interval.
   bool get isAutoRefreshing => _isAutoRefreshing;
@@ -147,13 +147,13 @@ final class ProviderController extends ChangeNotifier {
   set kind(TimelineKind value) => _updateTimeline(() => _filter.kind = value);
 
   /// Whether the first build of each builder is visible, `true` by default.
-  bool get showsFirstBuilds => _filter.showsFirstBuilds;
-  set showsFirstBuilds(bool value) => _updateTimeline(() => _filter.showsFirstBuilds = value);
+  bool get isShowingFirstBuilds => _filter.isShowingFirstBuilds;
+  set isShowingFirstBuilds(bool value) => _updateTimeline(() => _filter.isShowingFirstBuilds = value);
 
   /// Whether the graph also shows the builders that left the widget tree.
-  bool get showsDisposedBuilders => _showsDisposedBuilders;
-  set showsDisposedBuilders(bool value) => _update(() {
-    _showsDisposedBuilders = value;
+  bool get isShowingDisposedBuilders => _isShowingDisposedBuilders;
+  set isShowingDisposedBuilders(bool value) => _update(() {
+    _isShowingDisposedBuilders = value;
     _graphLayout = null;
   });
 
@@ -176,10 +176,10 @@ final class ProviderController extends ChangeNotifier {
   );
 
   /// The graph of the last [stats], with the disposed builders when
-  /// [showsDisposedBuilders], or `null` before any stats.
+  /// [isShowingDisposedBuilders], or `null` before any stats.
   GraphLayout? get graphLayout => switch (_stats) {
     null => null,
-    final stats => _graphLayout ??= computeGraphLayout(stats: stats, includeDisposed: _showsDisposedBuilders),
+    final stats => _graphLayout ??= computeGraphLayout(stats: stats, isIncludingDisposed: _isShowingDisposedBuilders),
   };
 
   /// Finds the notifier of an event through the last [stats].
@@ -233,15 +233,15 @@ final class ProviderController extends ChangeNotifier {
     await refreshStats();
   }
 
-  /// Writes [isEnabled] into `ProviderDebug.explainRebuilds`, then refreshes
+  /// Writes [isEnabled] into `ProviderDebug.isExplainingRebuilds`, then refreshes
   /// the stats, since turning it on turns the tracking on.
   ///
   /// Sets [error] when the app cannot do it.
   Future<void> setExplainRebuilds(bool isEnabled) async {
-    final result = await service.setExplainRebuilds(isEnabled);
+    final isExplaining = await service.setExplainRebuilds(isEnabled);
     await refreshStats();
-    _explainRebuilds = result;
-    if (result == null) {
+    _isExplainingRebuilds = isExplaining;
+    if (isExplaining == null) {
       _error =
           'explainRebuilds is not available on this app (no '
           '${ProviderExtension.explainRebuilds.method} service '
@@ -266,7 +266,7 @@ final class ProviderController extends ChangeNotifier {
     _cancelEventsNotification();
     _poll?.cancel();
     unawaited(_subscription.cancel());
-    service.connected.removeListener(_onConnectionChanged);
+    service.isConnected.removeListener(_onConnectionChanged);
     super.dispose();
   }
 
@@ -298,7 +298,7 @@ final class ProviderController extends ChangeNotifier {
     if (await _attemptThenNotify(service.fetchOverlay) case final overlay?) {
       _overlay = overlay;
     }
-    _explainRebuilds = await service.fetchExplainRebuilds();
+    _isExplainingRebuilds = await service.fetchExplainRebuilds();
     notifyListeners();
   }
 

@@ -128,31 +128,31 @@ final class ScenarioProject {
   /// Runs `assets` with [arguments].
   Future<ScenarioRun> assets([List<String> arguments = const []]) => _run(
     command: (console) => const GenerateAssetsCommand().execute(arguments: arguments, project: path, console: console),
-    confirms: false,
+    isConfirming: false,
   );
 
   /// Runs `unused` with [arguments].
   Future<ScenarioRun> unused([List<String> arguments = const []]) => _run(
     command: (console) => const UnusedAssetsCommand().execute(arguments: arguments, project: path, console: console),
-    confirms: false,
+    isConfirming: false,
   );
 
   /// Runs `clean` with [arguments], answering yes to its question when
-  /// [confirms].
-  Future<ScenarioRun> clean({required List<String> arguments, bool confirms = false}) => _run(
+  /// [isConfirming].
+  Future<ScenarioRun> clean({required List<String> arguments, bool isConfirming = false}) => _run(
     command: (console) => const CleanAssetsCommand().execute(arguments: arguments, project: path, console: console),
-    confirms: confirms,
+    isConfirming: isConfirming,
   );
 
-  /// Runs [command] with a console that answers [confirms], and gathers
+  /// Runs [command] with a console that answers [isConfirming], and gathers
   /// what it wrote.
   Future<ScenarioRun> _run({
     required Future<CommandExit> Function(CommandConsole console) command,
-    required bool confirms,
+    required bool isConfirming,
   }) async {
     final out = StringBuffer();
     final err = StringBuffer();
-    final exit = await command(CommandConsole(out: out, err: err, confirm: (_) => confirms));
+    final exit = await command(CommandConsole(out: out, err: err, confirm: (_) => isConfirming));
     return ScenarioRun(exit: exit, out: out.toString(), err: err.toString());
   }
 

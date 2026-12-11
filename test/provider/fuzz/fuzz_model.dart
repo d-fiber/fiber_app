@@ -65,7 +65,7 @@ final class VBox implements Versioned {
 final class FuzzState {
   int i = 0;
   int? ni;
-  bool b = false;
+  bool isB = false;
   String s = '';
   double d = 0;
   num n = 0;
@@ -114,7 +114,7 @@ final class FuzzNotifier extends ProviderNotifier<FuzzState> {
   int get listenerCount => _mirror.length;
 
   // ignore: invalid_use_of_protected_member
-  bool get listened => hasListeners;
+  bool get isListened => hasListeners;
 
   @override
   void addListener(VoidCallback listener) {
@@ -130,7 +130,7 @@ final class FuzzNotifier extends ProviderNotifier<FuzzState> {
 
   @override
   void notifyListeners() {
-    if (!disposed) {
+    if (!isDisposed) {
       notifies++;
       onNotify?.call(this);
     }
@@ -201,7 +201,7 @@ void mutate({required FuzzState st, required int kind, required int a, required 
     case 1:
       st.ni = a % 3 == 0 ? null : a % 3;
     case 2:
-      st.b = a.isEven;
+      st.isB = a.isEven;
     case 3:
       st.s = _strings[a % _strings.length];
     case 4:
@@ -445,7 +445,7 @@ String _toText(Object? v) => '$v';
 final List<WatchSpec> catalog = [
   WatchSpec(name: 'i', kinds: const [0, 49], select: (s) => s.i),
   WatchSpec(name: 'ni', kinds: const [1], select: (s) => s.ni),
-  WatchSpec(name: 'b', kinds: const [2], select: (s) => s.b),
+  WatchSpec(name: 'b', kinds: const [2], select: (s) => s.isB),
   WatchSpec(name: 's', kinds: const [3, 49], select: (s) => s.s),
   WatchSpec(name: 'd', kinds: const [4, 49], select: (s) => s.d),
   WatchSpec(name: 'n', kinds: const [5], select: (s) => s.n),
@@ -487,7 +487,7 @@ final List<WatchSpec> catalog = [
       return [s.i, s.s];
     },
   ),
-  WatchSpec(name: 'multi', kinds: const [1, 2, 4, 6, 7], select: (s) => [s.e, s.b, s.dt, s.ni, s.d]),
+  WatchSpec(name: 'multi', kinds: const [1, 2, 4, 6, 7], select: (s) => [s.e, s.isB, s.dt, s.ni, s.d]),
   WatchSpec(
     name: 'firstOrNull',
     kinds: const [8, 9, 10, 11, 12, 13, 14, 15],

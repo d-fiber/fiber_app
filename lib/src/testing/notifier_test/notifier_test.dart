@@ -45,7 +45,7 @@ import 'package:flutter_test/flutter_test.dart';
 /// is the number of notifies [act] must make (an `int` or a matcher such as
 /// `greaterThan(0)`), and [verify] checks the state afterwards. [act] and
 /// [verify] may be async. The notifier is disposed at the end unless
-/// [dispose] is `false`. [skip] and [tags] are passed to `test`.
+/// [isDisposing] is `false`. [skip] and [tags] are passed to `test`.
 ///
 /// ```dart
 /// notifierTest<CartVM>(
@@ -62,13 +62,19 @@ void notifierTest<T extends ChangeNotifier>(
   FutureOr<void> Function(T notifier)? act,
   Object? expectNotifies,
   FutureOr<void> Function(T notifier)? verify,
-  bool dispose = true,
+  bool isDisposing = true,
   Object? skip,
   Object? tags,
 }) {
   test(
     description,
-    () => runNotifierTest<T>(build: build, act: act, expectNotifies: expectNotifies, verify: verify, dispose: dispose),
+    () => runNotifierTest<T>(
+      build: build,
+      act: act,
+      expectNotifies: expectNotifies,
+      verify: verify,
+      isDisposing: isDisposing,
+    ),
     skip: skip,
     tags: tags,
   );
@@ -92,7 +98,7 @@ Future<void> runNotifierTest<T extends ChangeNotifier>({
   FutureOr<void> Function(T notifier)? act,
   Object? expectNotifies,
   FutureOr<void> Function(T notifier)? verify,
-  bool dispose = true,
+  bool isDisposing = true,
 }) async {
   final notifier = build();
   final origins = <String>[];
@@ -107,7 +113,7 @@ Future<void> runNotifierTest<T extends ChangeNotifier>({
     await verify?.call(notifier);
   } finally {
     notifier.removeListener(listener);
-    if (dispose && !isDisposedNotifier(notifier)) {
+    if (isDisposing && !isDisposedNotifier(notifier)) {
       notifier.dispose();
     }
   }

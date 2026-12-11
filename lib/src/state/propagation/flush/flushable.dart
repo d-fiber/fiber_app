@@ -38,7 +38,7 @@ abstract interface class Flushable {
 
   /// Whether a notify was already evaluated synchronously in the current
   /// turn, so that the next ones wait for the next frame.
-  abstract bool hasUsedSyncTurn;
+  abstract bool isSyncTurnUsed;
 
   /// The round of the scheduler that last flushed it, 0 before any.
   abstract int flushedRound;

@@ -49,7 +49,7 @@ import 'package:flutter/widgets.dart';
 ///
 /// The glyph grows by its scale, so that its ink touches the edges of the
 /// [size] square and every icon reads at one size; it may then draw past
-/// its box, which stays [size] wide. With [useScale] off, the glyph is
+/// its box, which stays [size] wide. With [isScaleUsed] off, the glyph is
 /// drawn as its font draws it, to line it up with a text of the same size.
 ///
 /// With an [animation], the icon moves each time [animateOn] changes from
@@ -85,7 +85,7 @@ final class FiberIcon extends StatefulWidget {
   final String? semanticLabel;
 
   /// Whether the glyph grows by its scale, on by default.
-  final bool useScale;
+  final bool isScaleUsed;
 
   /// How the icon moves when [animateOn] changes, or null for an icon that
   /// stays still.
@@ -102,7 +102,7 @@ final class FiberIcon extends StatefulWidget {
     required this.color,
     super.key,
     this.semanticLabel,
-    this.useScale = true,
+    this.isScaleUsed = true,
     this.animation,
     this.animateOn,
   });
@@ -268,7 +268,7 @@ final class _FiberIconState extends State<FiberIcon> with SingleTickerProviderSt
   static Widget _glyphOf(FiberIcon icon) {
     final glyph = icon.icon.glyph;
     return Transform.scale(
-      scale: icon.useScale ? glyph.scale : 1,
+      scale: icon.isScaleUsed ? glyph.scale : 1,
       child: Icon(glyph.data, size: icon.size, color: icon.color, semanticLabel: icon.semanticLabel),
     );
   }

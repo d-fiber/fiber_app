@@ -49,7 +49,7 @@ enum FiberPlatformFamily {
   /// Android and iOS phones and tablets, driven by touch.
   mobile(
     <FiberPlatform>[FiberPlatform.android, FiberPlatform.ios],
-    hasPointer: false,
+    isPointerUsed: false,
     appleMinTarget: 44,
     otherMinTarget: 48,
   ),
@@ -57,13 +57,13 @@ enum FiberPlatformFamily {
   /// macOS, Windows and Linux computers, driven by a mouse and a keyboard.
   desktop(
     <FiberPlatform>[FiberPlatform.macos, FiberPlatform.windows, FiberPlatform.linux],
-    hasPointer: true,
+    isPointerUsed: true,
     appleMinTarget: 28,
     otherMinTarget: 32,
   ),
 
   /// Chromium, Firefox and Safari browsers, on any of the systems.
-  web(FiberPlatform.values, hasPointer: true, appleMinTarget: 40, otherMinTarget: 40);
+  web(FiberPlatform.values, isPointerUsed: true, appleMinTarget: 40, otherMinTarget: 40);
 
   /// The systems of this family.
   final List<FiberPlatform> platforms;
@@ -72,7 +72,7 @@ enum FiberPlatformFamily {
   /// the controls before clicking them: a computer, and a page, mostly used
   /// with a mouse.
   @internal
-  final bool hasPointer;
+  final bool isPointerUsed;
 
   /// The smallest side of a control on a system of Apple, as its
   /// guidelines give it.
@@ -83,7 +83,7 @@ enum FiberPlatformFamily {
 
   const FiberPlatformFamily(
     this.platforms, {
-    required this.hasPointer,
+    required this.isPointerUsed,
     required this._appleMinTarget,
     required this._otherMinTarget,
   });

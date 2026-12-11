@@ -43,7 +43,7 @@ final class _CountState {
 final class _Counter extends ProviderNotifier<_CountState> {
   _Counter() : super(_CountState());
 
-  bool get debugHasListeners => hasListeners;
+  bool get isDebugListened => hasListeners;
 
   void increment() {
     state.value++;
@@ -152,14 +152,14 @@ void main() {
 
       // Assert
       expect(reported.single.toString(), contains('during the call to'));
-      expect(counter.disposed, isFalse);
+      expect(counter.isDisposed, isFalse);
       expect(calls, 1);
 
       // Act
       counter.dispose();
 
       // Assert
-      expect(counter.disposed, isTrue);
+      expect(counter.isDisposed, isTrue);
       expect(disposals, 1, reason: 'the leak checks see the dispose that succeeded');
     });
 
@@ -195,7 +195,7 @@ void main() {
 
       // Assert
       expect(follower.seen, isEmpty);
-      expect(source.debugHasListeners, isFalse);
+      expect(source.isDebugListened, isFalse);
     });
   });
 
@@ -244,7 +244,7 @@ void main() {
 
       // Assert
       expect(follower.seen, [1]);
-      expect(source.debugHasListeners, isFalse);
+      expect(source.isDebugListened, isFalse);
     });
 
     test('the listener removed inside its own onChange receives nothing more', () {
@@ -265,7 +265,7 @@ void main() {
 
       // Assert
       expect(follower.seen, [1]);
-      expect(source.debugHasListeners, isFalse);
+      expect(source.isDebugListened, isFalse);
       expect(debugLiveSubscriptions(follower).isEmpty, isTrue);
       follower.dispose();
     });
@@ -284,7 +284,7 @@ void main() {
 
       // Assert
       expect(follower.seen, hasLength(1000));
-      expect(source.debugHasListeners, isFalse);
+      expect(source.isDebugListened, isFalse);
       expect(debugLiveSubscriptions(follower).isEmpty, isTrue);
     });
   });

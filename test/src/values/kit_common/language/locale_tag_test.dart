@@ -66,7 +66,7 @@ void main() {
     // Assert
     expect(tag.region, '419');
     expect(tag.country, isNull);
-    expect(tag.hasArea, isTrue);
+    expect(tag.isArea, isTrue);
   });
 
   test('reads a text without a language as undetermined', () {

@@ -61,7 +61,7 @@ void main() {
     // Act
     final withValue = [
       for (final option in all)
-        if (option.takesValue) option,
+        if (option.isTakingValue) option,
     ];
 
     // Assert

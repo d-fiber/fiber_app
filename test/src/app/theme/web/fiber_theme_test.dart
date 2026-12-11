@@ -207,7 +207,7 @@ void main() {
       // Assert
       expect(targets, <double>[40, 40, 40, 40, 40]);
       expect(const _Interaction().hovered, const Color(0x14000000));
-      expect(const _Interaction().hasPointer, isTrue);
+      expect(const _Interaction().isPointerUsed, isTrue);
     });
 
     test(

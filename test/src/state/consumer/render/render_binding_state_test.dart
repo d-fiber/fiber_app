@@ -67,7 +67,7 @@ final class _ParentNotifyingDuringBuild extends StatefulWidget {
 }
 
 final class _ParentNotifyingDuringBuildState extends State<_ParentNotifyingDuringBuild> {
-  bool incOnBuild = false;
+  bool isIncrementingOnBuild = false;
 
   /// The notifier, read in [didChangeDependencies] because `context.read`
   /// asserts while this widget builds.
@@ -81,8 +81,8 @@ final class _ParentNotifyingDuringBuildState extends State<_ParentNotifyingDurin
 
   @override
   Widget build(BuildContext context) {
-    if (incOnBuild) {
-      incOnBuild = false;
+    if (isIncrementingOnBuild) {
+      isIncrementingOnBuild = false;
       _notifier.inc();
     }
     return widget.child();
@@ -186,11 +186,11 @@ void main() {
       // Arrange
       final n = _ValuesNotifier();
       _painted.clear();
-      Widget app(bool select) => Provider.value(
+      Widget app(bool isSelecting) => Provider.value(
         value: n,
         builder: (context, provider, child) => Center(
           child: ProviderPaint<_ValuesNotifier>(
-            select: select ? (p) => p.state.v : null,
+            select: isSelecting ? (p) => p.state.v : null,
             size: const Size(10, 10),
             painter: _identicalPainterOfV,
           ),

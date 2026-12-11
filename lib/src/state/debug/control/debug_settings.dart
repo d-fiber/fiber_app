@@ -29,20 +29,20 @@
 
 import 'package:flutter/foundation.dart';
 
-/// The value of `ProviderDebug.explainFirstBuilds`.
+/// The value of `ProviderDebug.isExplainingFirstBuilds`.
 @internal
-bool debugExplainFirstBuilds = false;
+bool isDebugExplainingFirstBuilds = false;
 
-/// The value of `ProviderDebug.warnOnUselessNotify`.
+/// The value of `ProviderDebug.isWarningOnUselessNotify`.
 @internal
-bool debugWarnOnUselessNotify = false;
+bool isDebugWarningOnUselessNotify = false;
 
-/// The value of `ProviderDebug.explainRebuilds`, written by
+/// The value of `ProviderDebug.isExplainingRebuilds`, written by
 /// `debugSetExplainRebuilds`.
 @internal
-bool debugExplainRebuilds = false;
+bool isDebugExplainingRebuilds = false;
 
-/// The value of `ProviderDebug.showRebuildOverlay`, written by
+/// The value of `ProviderDebug.isRebuildOverlayShown`, written by
 /// `debugSetShowRebuildOverlay`.
 @internal
-final ValueNotifier<bool> debugShowRebuildOverlay = ValueNotifier<bool>(false);
+final ValueNotifier<bool> isDebugRebuildOverlayShown = ValueNotifier<bool>(false);

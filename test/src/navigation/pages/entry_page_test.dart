@@ -61,7 +61,7 @@ Future<AppRouter> _pumpApp({
       ViewRoute(
         path: '/b',
         view: _Screen,
-        gesturePop: false,
+        isGesturePopAllowed: false,
         transition: viewTransition,
         build: (_) => const _Screen('b'),
       ),

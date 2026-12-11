@@ -73,13 +73,13 @@ Widget _rowsSelectingA({
   required int count,
   required List<int> selects,
   required List<int> builds,
-  bool updateWhenHidden = false,
+  bool isUpdatingWhenHidden = false,
 }) {
   return Wrap(
     children: [
       for (var i = 0; i < count; i++)
         ProviderBuilder<_P>(
-          updateWhenHidden: updateWhenHidden,
+          isUpdatingWhenHidden: isUpdatingWhenHidden,
           select: (p) {
             selects[i]++;
             return p.state.a;
@@ -197,7 +197,7 @@ void main() {
 
     // Assert
     expect(vm.listeners, 0);
-    expect(vm.disposed, isTrue);
+    expect(vm.isDisposed, isTrue);
   });
 
   testWidgets('100 notifies in a synchronous burst: each select runs at most '
@@ -331,7 +331,7 @@ void main() {
     final selects = List.filled(3, 0);
     final builds = List.filled(3, 0);
     final eager = [0];
-    var enabled = true;
+    var isEnabled = true;
     late StateSetter setOuter;
     final content = _rowsSelectingA(count: 3, selects: selects, builds: builds);
     await tester.pumpWidget(
@@ -343,13 +343,13 @@ void main() {
               StatefulBuilder(
                 builder: (context, setState) {
                   setOuter = setState;
-                  return TickerMode(enabled: enabled, child: content);
+                  return TickerMode(enabled: isEnabled, child: content);
                 },
               ),
               TickerMode(
                 enabled: false,
                 child: ProviderBuilder<_P>(
-                  updateWhenHidden: true,
+                  isUpdatingWhenHidden: true,
                   select: (p) => p.state.a,
                   builder: (p) {
                     eager[0]++;
@@ -362,7 +362,7 @@ void main() {
         ),
       ),
     );
-    setOuter(() => enabled = false);
+    setOuter(() => isEnabled = false);
     await tester.pump();
     selects.fillRange(0, 3, 0);
 
@@ -375,13 +375,13 @@ void main() {
     // Assert
     expect(selects, everyElement(0));
     expect(find.text('0:0'), findsOneWidget, reason: 'stale while hidden');
-    expect(find.text('eager 2'), findsOneWidget, reason: 'updateWhenHidden: true updates while hidden');
+    expect(find.text('eager 2'), findsOneWidget, reason: 'isUpdatingWhenHidden: true updates while hidden');
     expect(eager[0], 3);
 
     // Act
     vm.setA(0);
     builds.fillRange(0, 3, 0);
-    setOuter(() => enabled = true);
+    setOuter(() => isEnabled = true);
     await tester.pump();
 
     // Assert
@@ -389,10 +389,10 @@ void main() {
     expect(builds, everyElement(0), reason: 'same value as before hiding: shown without a rebuild');
 
     // Act
-    setOuter(() => enabled = false);
+    setOuter(() => isEnabled = false);
     await tester.pump();
     vm.setA(3);
-    setOuter(() => enabled = true);
+    setOuter(() => isEnabled = true);
     await tester.pump();
 
     // Assert
@@ -404,7 +404,7 @@ void main() {
     // Arrange
     late _P vm;
     var builds = 0;
-    var withSelect = true;
+    var isSelecting = true;
     late StateSetter setOuter;
     await tester.pumpWidget(
       _wrap(
@@ -414,7 +414,7 @@ void main() {
             builder: (context, setState) {
               setOuter = setState;
               return ProviderBuilder<_P>(
-                select: withSelect ? (p) => p.state.a : null,
+                select: isSelecting ? (p) => p.state.a : null,
                 builder: (p) {
                   builds++;
                   return Text('${p.state.a}');
@@ -425,7 +425,7 @@ void main() {
         ),
       ),
     );
-    setOuter(() => withSelect = false);
+    setOuter(() => isSelecting = false);
     await tester.pump();
     builds = 0;
 
@@ -437,7 +437,7 @@ void main() {
     expect(builds, 1, reason: 'no select: rebuilds on every notify');
 
     // Arrange
-    setOuter(() => withSelect = true);
+    setOuter(() => isSelecting = true);
     await tester.pump();
     builds = 0;
 

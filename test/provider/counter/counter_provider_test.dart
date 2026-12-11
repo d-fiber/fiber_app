@@ -64,7 +64,7 @@ void main() {
       NotifierAction(name: 'reset', run: (notifier, random) => notifier.reset()),
     ],
     seed: 1,
-    checkLeaks: true,
+    isCheckingLeaks: true,
     // Assert
     invariants: [(counter) => expect(counter.state.count, isNonNegative)],
     uselessNotifySnapshot: (counter) => [counter.state.count, counter.state.seconds],

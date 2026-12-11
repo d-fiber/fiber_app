@@ -104,7 +104,7 @@ final class _FiberThemeHostState extends State<FiberThemeHost>
   Offset _origin = Offset.zero;
 
   /// The mode waiting for the picture of the old one, null when none is.
-  bool? _pendingDark;
+  bool? _isDarkPending;
   Locale? _locale;
   ThemeData? _material;
 
@@ -186,25 +186,25 @@ final class _FiberThemeHostState extends State<FiberThemeHost>
   void followSystem() {
     if (!mounted) return;
     final isDark = _isSystemDark();
-    if (isDark == (_pendingDark ?? ShownTheme.current.isDark)) return;
+    if (isDark == (_isDarkPending ?? ShownTheme.current.isDark)) return;
     if (widget.theme.themeChangeAnimation.duration == Duration.zero || MediaQuery.disableAnimationsOf(context)) {
-      _pendingDark = null;
+      _isDarkPending = null;
       _show(isDark: isDark);
       return;
     }
-    if (_pendingDark == null) {
+    if (_isDarkPending == null) {
       SchedulerBinding.instance
         ..addPostFrameCallback((_) => _playChange())
         ..ensureVisualUpdate();
     }
-    _pendingDark = isDark;
+    _isDarkPending = isDark;
   }
 
   /// Takes the picture of the screen in the old mode, then shows the new
   /// mode beneath it and lets the picture leave.
   void _playChange() {
-    final isDark = _pendingDark;
-    _pendingDark = null;
+    final isDark = _isDarkPending;
+    _isDarkPending = null;
     if (!mounted || isDark == null || isDark == ShownTheme.current.isDark) return;
     final screen = _screenKey.currentContext?.findRenderObject();
     if (screen is! RenderRepaintBoundary || !screen.hasSize) return _show(isDark: isDark);

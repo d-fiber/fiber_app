@@ -54,7 +54,7 @@ extension AutoDisposeExtension on StreamSubscription<Object?> {
   /// subscription is kept until dispose, even after its stream is done. For
   /// a one-off request, use `await stream.first` instead.
   void store<T>(ProviderNotifier<T> provider) {
-    if (provider.disposed) {
+    if (provider.isDisposed) {
       unawaited(cancel());
       return;
     }

@@ -215,10 +215,10 @@ void main() {
           }
 
           // Assert
-          final expected = identical(current, snapshotInstance) && current.version == snapshotVersion;
+          final isExpected = identical(current, snapshotInstance) && current.version == snapshotVersion;
           expect(
             snapshotMatches(snapshot: snapshot, value: [current, 1]),
-            expected,
+            isExpected,
             reason: 'seed $seed step $step',
           );
         }

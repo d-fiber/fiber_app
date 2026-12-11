@@ -161,8 +161,8 @@ final class ModelRun<T extends ChangeNotifier> implements StepPlayer<T> {
     try {
       await checks.check(notifier: notifier, where: 'after build');
       for (var i = 0; i < source.length; i++) {
-        final hasPlayed = await source.playStep(run: this, notifier: notifier, index: i);
-        if (!hasPlayed) break;
+        final isPlayed = await source.playStep(run: this, notifier: notifier, index: i);
+        if (!isPlayed) break;
       }
     } on ModelRunFailure catch (failure) {
       outcome.recordFailure(failure: failure);

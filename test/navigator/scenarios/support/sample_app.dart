@@ -192,7 +192,7 @@ List<ViewRoute> sampleRoutes() => [
     path: '/locked',
     view: LockedScreen,
     transition: NavigatorTransition.cupertino,
-    gesturePop: false,
+    isGesturePopAllowed: false,
     build: (_) => const LockedScreen(),
   ),
   ViewRoute(

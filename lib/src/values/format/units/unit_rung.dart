@@ -57,7 +57,7 @@ final class UnitRung {
 
   /// Whether the measure is written on this rung: its value, once rounded
   /// to [digits], stays under [next], or this is the top rung.
-  bool get holdsTheMeasure => switch (next) {
+  bool get isHoldingTheMeasure => switch (next) {
     null => true,
     final next => roundedMagnitude(value: value, digits: digits) < next,
   };

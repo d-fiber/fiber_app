@@ -53,7 +53,7 @@ import 'package:vm_service/vm_service.dart';
 final class VmProviderService implements ProviderService {
   final ServiceManager _manager;
   final ExplainRebuildsEvaluator _evaluator;
-  final _connected = ValueNotifier<bool>(false);
+  final _isConnected = ValueNotifier<bool>(false);
   final _events = StreamController<ProviderEvent>.broadcast();
   StreamSubscription<Event>? _subscription;
 
@@ -64,7 +64,7 @@ final class VmProviderService implements ProviderService {
   }
 
   @override
-  ValueListenable<bool> get connected => _connected;
+  ValueListenable<bool> get isConnected => _isConnected;
 
   @override
   Stream<ProviderEvent> get events => _events.stream;
@@ -101,22 +101,22 @@ final class VmProviderService implements ProviderService {
     unawaited(_subscription?.cancel());
     _evaluator.forget();
     unawaited(_events.close());
-    _connected.dispose();
+    _isConnected.dispose();
   }
 
-  /// The value of `ProviderDebug.explainRebuilds`, written first when
-  /// [newValue] is not `null`.
+  /// The value of `ProviderDebug.isExplainingRebuilds`, written first when
+  /// [isEnabled] is not `null`.
   ///
   /// Any failure gives `null`, the "cannot do it" answer the controller
   /// reports to the user.
-  Future<bool?> _explainRebuilds(bool? newValue) async {
+  Future<bool?> _explainRebuilds(bool? isEnabled) async {
     final service = _manager.service;
-    if (!_connected.value || service == null) return null;
+    if (!_isConnected.value || service == null) return null;
     try {
-      return await _callExplainRebuildsExtension(newValue);
+      return await _callExplainRebuildsExtension(isEnabled);
     } on RPCError catch (error) {
       final isOlderRuntime = error.code == RPCErrorKind.kMethodNotFound.code;
-      return isOlderRuntime ? _evaluator.evaluate(service: service, newValue: newValue) : null;
+      return isOlderRuntime ? _evaluator.evaluate(service: service, isEnabled: isEnabled) : null;
     } on Object {
       return null;
     }
@@ -129,7 +129,7 @@ final class VmProviderService implements ProviderService {
     if (isConnected) {
       _listenToExtensionEvents(service);
     }
-    _connected.value = isConnected;
+    _isConnected.value = isConnected;
   }
 
   void _forgetPreviousApp() {
@@ -158,7 +158,7 @@ final class VmProviderService implements ProviderService {
   /// The answer of [extension] called with [arguments], or a
   /// [ProviderUnavailable] thrown when the app cannot answer.
   Future<Map<String, Object?>> _call({required ProviderExtension extension, Map<String, String>? arguments}) async {
-    if (!_connected.value) {
+    if (!_isConnected.value) {
       throw const ProviderUnavailable('No app connected.');
     }
     final method = extension.method;
@@ -178,11 +178,11 @@ final class VmProviderService implements ProviderService {
   }
 
   /// The answer of [ProviderExtension.explainRebuilds], which writes
-  /// [newValue] first when it is not `null`.
-  Future<bool?> _callExplainRebuildsExtension(bool? newValue) async {
+  /// [isEnabled] first when it is not `null`.
+  Future<bool?> _callExplainRebuildsExtension(bool? isEnabled) async {
     final response = await _manager.callServiceExtensionOnMainIsolate(
       ProviderExtension.explainRebuilds.method,
-      args: {if (newValue != null) 'enabled': '$newValue'},
+      args: {if (isEnabled != null) 'enabled': '$isEnabled'},
     );
     final enabled = decodeExtensionResult(response.json)['enabled'];
     return enabled is bool ? enabled : null;

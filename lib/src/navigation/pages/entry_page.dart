@@ -52,7 +52,7 @@ final class EntryPage extends EntryRoutePage {
   Widget get child => entry.child;
 
   @override
-  bool get gesturePop => entry.gesturePop;
+  bool get isGesturePopAllowed => entry.isGesturePopAllowed;
 
   @override
   void complete(Object? result) => entry.complete(result);

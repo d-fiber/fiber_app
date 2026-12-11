@@ -70,7 +70,7 @@ void main() {
 
     // Act
     final layout = computeGraphLayout(stats: stats);
-    final withDisposed = computeGraphLayout(stats: stats, includeDisposed: true);
+    final withDisposed = computeGraphLayout(stats: stats, isIncludingDisposed: true);
 
     // Assert
     expect(layout.nodes.map((n) => n.key), [

@@ -50,7 +50,7 @@ import 'package:flutter/foundation.dart';
 /// ```
 abstract interface class ProviderService {
   /// Whether an app is connected.
-  ValueListenable<bool> get connected;
+  ValueListenable<bool> get isConnected;
 
   /// The `provider:*` events posted by the app, as a broadcast stream.
   Stream<ProviderEvent> get events;
@@ -73,11 +73,11 @@ abstract interface class ProviderService {
   /// otherwise, with `ext.provider.overlay`, and returns its new state.
   Future<OverlayStatus> setOverlay(bool isShown);
 
-  /// The value of `ProviderDebug.explainRebuilds`, or `null` when the
+  /// The value of `ProviderDebug.isExplainingRebuilds`, or `null` when the
   /// connected app cannot read it.
   Future<bool?> fetchExplainRebuilds();
 
-  /// Writes [isEnabled] into `ProviderDebug.explainRebuilds` and returns the
+  /// Writes [isEnabled] into `ProviderDebug.isExplainingRebuilds` and returns the
   /// new value, or `null` when the connected app cannot write it, the same
   /// way as [fetchExplainRebuilds].
   Future<bool?> setExplainRebuilds(bool isEnabled);

@@ -52,7 +52,7 @@ abstract base class EntryRoutePage extends Page<Object?> {
   Widget get child;
 
   /// Whether the back swipe of iOS closes the screen.
-  bool get gesturePop;
+  bool get isGesturePopAllowed;
 
   /// Gives [result] to the caller of `push`, once.
   void complete(Object? result);

@@ -70,7 +70,7 @@ final class _RouteEntryCode {
       "path: '${view.path}'",
       'view: ${view.classCode}',
       if (view.transition case final transition?) 'transition: $transition',
-      if (!view.gesturePop) 'gesturePop: false',
+      if (!view.isGesturePopAllowed) 'isGesturePopAllowed: false',
       'build: (\$state) $_buildBody',
     ];
     return '  ViewRoute(${options.join(', ')}),\n';

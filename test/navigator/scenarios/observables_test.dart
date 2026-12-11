@@ -349,7 +349,7 @@ void main() {
     });
   });
 
-  group('depth, isRoot and canPop', () {
+  group('depth, isRoot and isPoppable', () {
     testWidgets('start on a single screen', (tester) async {
       // Arrange
       final router = await pumpRouter(tester: tester, router: sampleRouter());
@@ -360,7 +360,7 @@ void main() {
       // Assert
       expect(depth, 1);
       expect(router.isRoot.value, isTrue);
-      expect(router.canPop.value, isFalse);
+      expect(router.isPoppable.value, isFalse);
     });
 
     testWidgets('follow the screens opened and closed, once per change', (tester) async {
@@ -368,7 +368,7 @@ void main() {
       final router = await pumpRouter(tester: tester, router: sampleRouter());
       final depth = _heard(router.depth);
       final isRoot = _heard(router.isRoot);
-      final canPop = _heard(router.canPop);
+      final canPop = _heard(router.isPoppable);
 
       // Act
       unawaited(router.push<void>(location: '/a'));
@@ -384,10 +384,10 @@ void main() {
       expect(canPop, [false, true, false]);
     });
 
-    testWidgets('canPop follows a dialog above the first screen', (tester) async {
+    testWidgets('isPoppable follows a dialog above the first screen', (tester) async {
       // Arrange
       final router = await pumpRouter(tester: tester, router: sampleRouter());
-      final canPop = _heard(router.canPop);
+      final canPop = _heard(router.isPoppable);
       final isRoot = _heard(router.isRoot);
 
       // Act
@@ -495,7 +495,7 @@ void main() {
         router.previous,
         router.stack,
         router.location,
-        router.canPop,
+        router.isPoppable,
         router.isRoot,
         router.depth,
         router.isOn<HomeScreen>(),
@@ -515,7 +515,7 @@ void main() {
 
       // Assert
       expect(ended, observables.length);
-      expect(router.hasObservers, isFalse);
+      expect(router.isObserved, isFalse);
     });
 
     testWidgets('a stream listened to after dispose gives the value now and '
@@ -551,6 +551,6 @@ void main() {
     await tester.pump();
 
     // Assert
-    expect(router.hasObservers, isFalse);
+    expect(router.isObserved, isFalse);
   });
 }

@@ -46,7 +46,7 @@ import 'package:flutter_test/flutter_test.dart';
 /// apart: an animation of 300 ms costs about 19 frames. With
 /// `frameInterval: Duration.zero` the clock does not move and a running
 /// animation never ends. The test fails if the screen is still not idle
-/// after [frameLimit] frames. With [pump] `false`, only the frames pumped
+/// after [frameLimit] frames. With [isPumping] `false`, only the frames pumped
 /// by [action] are counted. [reason] is added to the failure message.
 ///
 /// ```dart
@@ -66,7 +66,7 @@ Future<BudgetReport> expectBudget({
   int? maxFrames,
   int? maxWidgetBuilds,
   int? maxNotifies,
-  bool pump = true,
+  bool isPumping = true,
   Duration frameInterval = const Duration(milliseconds: 16),
   int frameLimit = 1000,
   String? reason,
@@ -82,7 +82,7 @@ Future<BudgetReport> expectBudget({
   final meter = await BudgetMeter.record(
     action: () async {
       await action();
-      if (pump) {
+      if (isPumping) {
         isSettled = await pumpUntilSettled(tester: tester, frameInterval: frameInterval, frameLimit: frameLimit);
       }
     },

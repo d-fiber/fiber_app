@@ -34,7 +34,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 /// Whether rebuild profiles can be read and written on this platform.
 @internal
-const bool profileFilesSupported = true;
+const bool isProfileFileSupported = true;
 
 /// [directory] resolved like the paths of `matchesGoldenFile`: relative to
 /// the test file, or else to the package root.

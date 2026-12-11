@@ -30,7 +30,7 @@
 import 'package:fiber_app/src/state/debug/provider_debug.dart' show ProviderDebug;
 
 /// Starts each test from zero notifies and rebuilds, and turns the counting
-/// on unless [enable] is `false`.
+/// on unless [isEnabled] is `false`.
 ///
 /// Without it, what a previous test of the file counted shows up in
 /// `expectNoUselessNotifies` and in the rebuild checks.
@@ -38,9 +38,9 @@ import 'package:fiber_app/src/state/debug/provider_debug.dart' show ProviderDebu
 /// ```dart
 /// setUp(resetProviderStats);
 /// ```
-void resetProviderStats([bool enable = true]) {
+void resetProviderStats([bool isEnabled = true]) {
   ProviderDebug.reset();
-  if (enable) {
+  if (isEnabled) {
     ProviderDebug.enable();
   }
 }

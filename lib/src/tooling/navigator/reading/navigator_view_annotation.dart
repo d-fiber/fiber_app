@@ -38,10 +38,10 @@ extension type const NavigatorViewAnnotation(ConstantReader _constant) {
   String get name => _constant.read('name').stringValue;
 
   /// Whether the app starts on the view.
-  bool get isInitial => _constant.read('initial').boolValue;
+  bool get isInitial => _constant.read('isInitial').boolValue;
 
   /// Whether the back swipe of iOS closes the view.
-  bool get gesturePop => _constant.read('gesturePop').boolValue;
+  bool get isGesturePopAllowed => _constant.read('isGesturePopAllowed').boolValue;
 
   /// The `NavigatorTransition` constant given, `null` when it gives none.
   ConstantReader? get transition => switch (_constant.peek('transition')) {

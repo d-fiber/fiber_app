@@ -40,7 +40,7 @@ import 'package:flutter_test/flutter_test.dart';
 const int defaultMaxFrames = 10;
 
 /// Runs [action], then pumps frames until the screen is idle, at most
-/// [maxFrames], unless [pump] is `false`; returns a meter holding the
+/// [maxFrames], unless [isPumping] is `false`; returns a meter holding the
 /// builds it caused.
 ///
 /// Timers and animations do not advance. [label] keys the builds, as in
@@ -49,14 +49,14 @@ const int defaultMaxFrames = 10;
 Future<BudgetMeter> recordRebuilds({
   required WidgetTester tester,
   required FutureOr<void> Function() action,
-  required bool pump,
+  required bool isPumping,
   required int maxFrames,
   String Function(RebuildExplanation explanation)? label,
 }) => BudgetMeter.record(
   label: label,
   action: () async {
     await action();
-    if (pump) {
+    if (isPumping) {
       await pumpUntilIdle(tester: tester, maxFrames: maxFrames);
     }
   },

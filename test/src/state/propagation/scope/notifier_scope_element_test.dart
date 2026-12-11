@@ -61,15 +61,15 @@ final class _P extends ProviderNotifier<_S> {
 final class _Disposal extends ProviderNotifier<_S> {
   final String name;
   final List<String> disposals;
-  final bool throwsOnDispose;
+  final bool isThrowingOnDispose;
 
-  _Disposal({required this.name, required this.disposals, this.throwsOnDispose = false}) : super(_S());
+  _Disposal({required this.name, required this.disposals, this.isThrowingOnDispose = false}) : super(_S());
 
   @override
   void dispose() {
     disposals.add(name);
     super.dispose();
-    if (throwsOnDispose) {
+    if (isThrowingOnDispose) {
       throw StateError('$name failed to dispose');
     }
   }
@@ -80,7 +80,7 @@ final class _First extends _Disposal {
 }
 
 final class _Failing extends _Disposal {
-  _Failing({required super.disposals}) : super(name: 'failing', throwsOnDispose: true);
+  _Failing({required super.disposals}) : super(name: 'failing', isThrowingOnDispose: true);
 }
 
 final class _Last extends _Disposal {
@@ -154,7 +154,7 @@ void main() {
 
       // Assert
       expect(read, same(created));
-      expect(read.disposed, isTrue);
+      expect(read.isDisposed, isTrue);
     });
 
     testWidgets('a created notifier replaced by a value is disposed, the value never', (tester) async {
@@ -169,14 +169,14 @@ void main() {
 
       // Assert
       expect(find.text('5'), findsOneWidget);
-      expect(created.disposed, isTrue);
+      expect(created.isDisposed, isTrue);
       expect(created.listeners, 0);
 
       // Act
       await tester.pumpWidget(const SizedBox());
 
       // Assert
-      expect(given.disposed, isFalse);
+      expect(given.isDisposed, isFalse);
       given.dispose();
     });
 
@@ -193,8 +193,8 @@ void main() {
       await tester.pumpWidget(const SizedBox());
 
       // Assert
-      expect(first.disposed, isFalse);
-      expect(second.disposed, isFalse);
+      expect(first.isDisposed, isFalse);
+      expect(second.isDisposed, isFalse);
       first.dispose();
       second.dispose();
     });
@@ -254,7 +254,7 @@ void main() {
 
     // Assert
     expect(creates, 1);
-    expect(created.disposed, isFalse);
+    expect(created.isDisposed, isFalse);
     expect(find.text('4'), findsOneWidget);
   });
 
@@ -352,7 +352,7 @@ void main() {
       late _P created;
       Widget app(String label) => _wrap(
         ProviderStateNotifier<_P>(
-          lazy: false,
+          isLazy: false,
           create: (_) {
             attempts++;
             if (attempts == 1) throw StateError('no network');
@@ -373,7 +373,7 @@ void main() {
       expect(tester.takeException(), isNull);
       expect(find.text('second'), findsOneWidget);
       expect(attempts, 2);
-      expect(created.disposed, isFalse);
+      expect(created.isDisposed, isFalse);
     });
 
     testWidgets('a value replaced by a create starts the created notifier once', (tester) async {
@@ -407,8 +407,8 @@ void main() {
       await tester.pumpWidget(const SizedBox());
 
       // Assert
-      expect(created.single.disposed, isTrue);
-      expect(given.disposed, isFalse);
+      expect(created.single.isDisposed, isTrue);
+      expect(given.isDisposed, isFalse);
       given.dispose();
     });
 

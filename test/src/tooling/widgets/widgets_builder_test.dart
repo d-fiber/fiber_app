@@ -311,7 +311,7 @@ final class BrandColors extends FiberActionColors {
     final outcome = await fixture.build(
       scenario: 'icon_desktop',
       theme: familyTheme(family: 'desktop', fonts: _fonts, spacing: _spacing),
-      usage: 'const Icon.add(), const Icon.heartFill(useScale: false),',
+      usage: 'const Icon.add(), const Icon.heartFill(isScaleUsed: false),',
     );
 
     // Assert

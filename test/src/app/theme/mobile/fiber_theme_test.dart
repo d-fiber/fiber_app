@@ -396,7 +396,7 @@ void main() {
         FiberPlatform.linux,
       ]);
       expect(targets, <double>[48, 44, 44, 48, 48]);
-      expect(const _StandardInteraction().hasPointer, isFalse);
+      expect(const _StandardInteraction().isPointerUsed, isFalse);
       expect(const _StandardInteraction().scrollbarThickness, 4);
     });
 

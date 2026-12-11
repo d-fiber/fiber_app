@@ -68,7 +68,7 @@ final class GraphLayout {
 ///
 /// Notifiers come in id order, each vertically centered on its builders.
 /// Builders whose notifier is unknown come last, without edge. Disposed
-/// builders are left out unless [includeDisposed].
+/// builders are left out unless [isIncludingDisposed].
 ///
 /// ```dart
 /// final layout = computeGraphLayout(stats);
@@ -77,11 +77,11 @@ final class GraphLayout {
 GraphLayout computeGraphLayout({
   required StatsSnapshot stats,
   GraphMetrics metrics = const GraphMetrics(),
-  bool includeDisposed = false,
+  bool isIncludingDisposed = false,
 }) {
   final consumers = [
     for (final consumer in stats.consumers)
-      if (includeDisposed || consumer.isMounted) consumer,
+      if (isIncludingDisposed || consumer.isMounted) consumer,
   ];
   final notifiers = [...stats.notifiers]..sort((a, b) => a.id.value.compareTo(b.id.value));
   return _TwoColumnLayout(

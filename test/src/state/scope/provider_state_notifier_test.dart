@@ -122,7 +122,7 @@ void main() {
     await tester.pumpWidget(const SizedBox());
 
     // Assert
-    expect(server.disposed, isTrue);
+    expect(server.isDisposed, isTrue);
   });
 
   testWidgets('a notify during build does not throw, dependents are updated next frame', (tester) async {
@@ -181,7 +181,7 @@ void main() {
     await tester.pumpWidget(const SizedBox());
 
     // Assert
-    expect(external.disposed, isFalse);
+    expect(external.isDisposed, isFalse);
     external.dispose();
   });
 

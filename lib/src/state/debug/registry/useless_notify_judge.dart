@@ -106,7 +106,7 @@ final class UselessNotifyJudge {
   }
 
   /// Counts [notify] as useless for [notifier], posts it to DevTools and
-  /// prints it when `ProviderDebug.warnOnUselessNotify` asks for it.
+  /// prints it when `ProviderDebug.isWarningOnUselessNotify` asks for it.
   void _report({required NotifierRecord notifier, required PendingNotify notify}) {
     final frames = debugNotifyFrames(notify.stack);
     final origin = frames.isEmpty ? '<unknown>' : frames.first;
@@ -118,7 +118,7 @@ final class UselessNotifyJudge {
       eventKind: providerUselessNotifyEvent,
       eventData: {'notifierId': notifier.id, 'notifierType': notifier.type, 'origin': origin, 'count': site.count},
     );
-    if (debugWarnOnUselessNotify) {
+    if (isDebugWarningOnUselessNotify) {
       debugPrint(
         'provider: useless notifyListeners() on '
         '${notifier.type}#${notifier.id}, no ProviderBuilder rebuilt.\n'

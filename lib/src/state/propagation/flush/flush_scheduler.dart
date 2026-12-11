@@ -68,7 +68,7 @@ final class FlushScheduler {
     scheduleMicrotask(() {
       _isEndOfTurnScheduled = false;
       for (final used in _syncUsed) {
-        used.hasUsedSyncTurn = false;
+        used.isSyncTurnUsed = false;
       }
       _syncUsed.clear();
     });

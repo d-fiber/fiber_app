@@ -74,8 +74,8 @@ final class TimelineToolbar extends StatelessWidget {
           LabeledCheckbox(
             key: const Key('hide-first-builds'),
             label: 'Hide first builds',
-            value: !controller.showsFirstBuilds,
-            onChanged: (hides) => controller.showsFirstBuilds = !hides,
+            isChecked: !controller.isShowingFirstBuilds,
+            onChanged: (hides) => controller.isShowingFirstBuilds = !hides,
           ),
           IconButton(
             key: const Key('pause-button'),

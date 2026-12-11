@@ -33,9 +33,9 @@ import 'package:flutter/foundation.dart';
 
 /// Called when a [ProviderNotifier] is created and when it is disposed.
 ///
-/// [created] is `true` when called from the constructor, where the fields
+/// [isCreated] is `true` when called from the constructor, where the fields
 /// of the subclass may not be set yet, and `false` once, on dispose.
-typedef DebugNotifierLifecycleListener = void Function(ProviderNotifier<Object?> notifier, bool created);
+typedef DebugNotifierLifecycleListener = void Function(ProviderNotifier<Object?> notifier, bool isCreated);
 
 /// Calls [listener] when a [ProviderNotifier] is created or disposed, for
 /// example to find the notifiers a test created and never disposed.
