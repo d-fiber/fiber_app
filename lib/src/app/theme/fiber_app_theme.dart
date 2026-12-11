@@ -27,6 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'package:fiber_app/src/app/platform/fiber_platform_family.dart';
 import 'package:fiber_app/src/app/theme/change/theme_change_animation.dart';
 import 'package:fiber_app/src/app/theme/fonts/theme_font_family.dart';
 import 'package:flutter/foundation.dart';
@@ -48,6 +49,11 @@ abstract base class FiberAppTheme {
   /// A theme, for the `FiberTheme` of each theme library.
   @internal
   const FiberAppTheme();
+
+  /// The family of devices the theme is made for, which tells the widgets
+  /// whether the user points with a mouse.
+  @internal
+  FiberPlatformFamily get family;
 
   /// How the app moves from one mode to the other, and in how long.
   @internal

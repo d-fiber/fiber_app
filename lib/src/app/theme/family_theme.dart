@@ -126,6 +126,9 @@ abstract base class FamilyTheme<F extends FamilyFonts, I extends FamilyInteracti
   });
 
   @override
+  FiberPlatformFamily get family => _family;
+
+  @override
   ThemeChangeAnimation get themeChangeAnimation => _transitions.themeChange;
 
   @override

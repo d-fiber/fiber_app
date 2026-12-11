@@ -34,6 +34,8 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../../support/shown_family.dart';
+
 const TextStyle _style = TextStyle(fontSize: 20, color: Color(0xFF111111));
 const Color _text = Color(0xFF222222);
 const Color _link = Color(0xFF1680D1);
@@ -93,7 +95,6 @@ void main() {
     expect(spans[0].style?.color, _text);
     expect(spans[1].style?.color, _link);
     expect(spans[2].style?.color, const Color(0xFF00FF00));
-    expect(spans[1].mouseCursor, SystemMouseCursors.click);
   });
 
   testWidgets('draws a piece in its own style over the one of the line', (tester) async {
@@ -152,6 +153,83 @@ void main() {
     expect(link.recognizer, isNull);
     expect(link.style?.color, _link.withValues(alpha: 0.5));
   });
+
+  testWidgets('leaves the cursor of its links to what lies under them on mobile', (tester) async {
+    // Arrange
+    showFamily(FiberPlatformFamily.mobile);
+
+    // Act
+    await _pump(
+      tester,
+      FiberRichText(
+        items: [
+          FiberRichTextItem('Link', onTap: () {}),
+          FiberRichTextItem('Off', onTap: () {}, isEnabled: false),
+          FiberRichTextItem('Next', icon: const ThemeIcon.all(IconGlyph(IconData(0xe5c8), scale: 1.5)), onTap: () {}),
+        ],
+        style: _style,
+      ),
+    );
+
+    // Assert
+    final spans = _spansOf(tester);
+    expect(spans[0].mouseCursor, MouseCursor.defer);
+    expect(spans[1].mouseCursor, MouseCursor.defer);
+    expect(find.descendant(of: find.byType(FiberRichText), matching: find.byType(MouseRegion)), findsNothing);
+  });
+
+  for (final family in pointerFamilies) {
+    testWidgets('shows a hand over a link and the arrow over a disabled one on ${family.name}', (tester) async {
+      // Arrange
+      showFamily(family);
+
+      // Act
+      await _pump(
+        tester,
+        FiberRichText(
+          items: [
+            const FiberRichTextItem('Plain'),
+            FiberRichTextItem('Link', onTap: () {}),
+            FiberRichTextItem('Off', onTap: () {}, isEnabled: false),
+          ],
+          style: _style,
+        ),
+      );
+
+      // Assert
+      final spans = _spansOf(tester);
+      expect(spans[0].mouseCursor, MouseCursor.defer);
+      expect(spans[1].mouseCursor, SystemMouseCursors.click);
+      expect(spans[2].mouseCursor, SystemMouseCursors.basic);
+    });
+
+    testWidgets('shows a hand over a link with an icon, and the arrow once disabled, on ${family.name}', (
+      tester,
+    ) async {
+      // Arrange
+      showFamily(family);
+      const icon = ThemeIcon.all(IconGlyph(IconData(0xe5c8), scale: 1.5));
+
+      // Act
+      await _pump(
+        tester,
+        FiberRichText(
+          items: [
+            FiberRichTextItem('Next', icon: icon, onTap: () {}),
+            FiberRichTextItem('Off', icon: icon, onTap: () {}, isEnabled: false),
+            const FiberRichTextItem('Plain', icon: icon),
+          ],
+          style: _style,
+        ),
+      );
+
+      // Assert
+      final regions = tester.widgetList<MouseRegion>(
+        find.descendant(of: find.byType(FiberRichText), matching: find.byType(MouseRegion)),
+      );
+      expect([for (final region in regions) region.cursor], [SystemMouseCursors.click, SystemMouseCursors.basic]);
+    });
+  }
 
   testWidgets('draws the icon of a piece on its side, and runs its action on a tap of it', (tester) async {
     // Arrange

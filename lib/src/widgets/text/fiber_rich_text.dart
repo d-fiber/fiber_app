@@ -29,6 +29,7 @@
 
 import 'package:fiber_app/src/widgets/icon/family_icon.dart';
 import 'package:fiber_app/src/widgets/icon/fiber_icon.dart';
+import 'package:fiber_app/src/widgets/pointer/click_cursor.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
@@ -46,7 +47,8 @@ enum FiberRichTextIconPosition {
 /// own style, color, icon or action.
 ///
 /// A piece with an [onTap] is a link: a tap runs it, after a brief
-/// vibration, and the pointer becomes a hand over it.
+/// vibration, and, on desktop and the web, the pointer becomes a hand over
+/// it, or stays the arrow of the system over a disabled one.
 ///
 /// ```dart
 /// FiberRichTextItem(S.signUp.accept);
@@ -222,7 +224,7 @@ final class _FiberRichTextState extends State<FiberRichText> {
       text: text,
       style: style,
       recognizer: _recognizerOf(item),
-      mouseCursor: item._isTappable ? SystemMouseCursors.click : null,
+      mouseCursor: item.onTap == null ? null : spanClickCursor(isEnabled: item.isEnabled),
     );
   }
 
@@ -248,22 +250,18 @@ final class _FiberRichTextState extends State<FiberRichText> {
     );
     final spacing = SizedBox(width: widget.iconSpacing);
     final isLeft = item.iconPosition == FiberRichTextIconPosition.left;
+    final content = Wrap(
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: <Widget>[
+        if (isLeft) ...<Widget>[drawn, spacing],
+        Text(text, style: style),
+        if (!isLeft) ...<Widget>[spacing, drawn],
+      ],
+    );
+    final tappable = GestureDetector(onTap: item._isTappable ? item._tap : null, child: content);
     return WidgetSpan(
       alignment: PlaceholderAlignment.middle,
-      child: MouseRegion(
-        cursor: item._isTappable ? SystemMouseCursors.click : MouseCursor.defer,
-        child: GestureDetector(
-          onTap: item._isTappable ? item._tap : null,
-          child: Wrap(
-            crossAxisAlignment: WrapCrossAlignment.center,
-            children: <Widget>[
-              if (isLeft) ...<Widget>[drawn, spacing],
-              Text(text, style: style),
-              if (!isLeft) ...<Widget>[spacing, drawn],
-            ],
-          ),
-        ),
-      ),
+      child: item.onTap == null ? content : withClickCursor(tappable, isEnabled: item.isEnabled),
     );
   }
 }

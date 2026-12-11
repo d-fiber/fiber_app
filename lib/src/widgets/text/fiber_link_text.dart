@@ -27,12 +27,13 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'package:fiber_app/src/widgets/pointer/click_cursor.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 /// A text that works as a link, in a style and a color the app gives: a
-/// tap runs [onTap], after a brief vibration, and the pointer becomes a
-/// hand over it.
+/// tap runs [onTap], after a brief vibration, and, on desktop and the
+/// web, the pointer becomes a hand over it.
 ///
 /// What a tap does is up to the app, such as opening a screen of its
 /// router: the link itself opens nothing.
@@ -52,7 +53,8 @@ import 'package:flutter/widgets.dart';
 /// FiberLinkText(S.login.help, style: Theme.fonts.body1.copyWith(fontSize: 40), color: Theme.colors.action.link, onTap: openHelp);
 /// ```
 ///
-/// A disabled link is drawn at half opacity and ignores taps.
+/// A disabled link is drawn at half opacity and ignores taps; on desktop
+/// and the web, the pointer stays the arrow of the system over it.
 final class FiberLinkText extends StatelessWidget {
   /// The text of the link.
   final String data;
@@ -98,12 +100,11 @@ final class FiberLinkText extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) => IgnorePointer(
-    ignoring: !isEnabled,
-    child: Opacity(
-      opacity: isEnabled ? 1 : 0.5,
-      child: MouseRegion(
-        cursor: SystemMouseCursors.click,
+  Widget build(BuildContext context) => withClickCursor(
+    IgnorePointer(
+      ignoring: !isEnabled,
+      child: Opacity(
+        opacity: isEnabled ? 1 : 0.5,
         child: GestureDetector(
           onTap: _tap,
           child: Text(
@@ -117,5 +118,6 @@ final class FiberLinkText extends StatelessWidget {
         ),
       ),
     ),
+    isEnabled: isEnabled,
   );
 }

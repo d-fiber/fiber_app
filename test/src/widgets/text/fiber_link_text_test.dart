@@ -31,6 +31,8 @@ import 'package:fiber_app/fiber_app.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../../support/shown_family.dart';
+
 const TextStyle _style = TextStyle(fontSize: 14, color: Color(0xFF111111));
 const Color _link = Color(0xFF1680D1);
 
@@ -78,16 +80,46 @@ void main() {
     expect(tester.widget<Text>(find.text('Help')).style?.color, const Color(0xFF111111));
   });
 
-  testWidgets('shows a hand over the link', (tester) async {
+  testWidgets('adds no cursor over the link on mobile', (tester) async {
+    // Arrange
+    showFamily(FiberPlatformFamily.mobile);
+
     // Act
     await _pump(tester, FiberLinkText('Help', style: _style, onTap: () {}));
 
     // Assert
-    final region = tester.widget<MouseRegion>(
-      find.ancestor(of: find.text('Help'), matching: find.byType(MouseRegion)).first,
-    );
-    expect(region.cursor, SystemMouseCursors.click);
+    expect(find.descendant(of: find.byType(FiberLinkText), matching: find.byType(MouseRegion)), findsNothing);
   });
+
+  for (final family in pointerFamilies) {
+    testWidgets('shows a hand over the link on ${family.name}', (tester) async {
+      // Arrange
+      showFamily(family);
+
+      // Act
+      await _pump(tester, FiberLinkText('Help', style: _style, onTap: () {}));
+
+      // Assert
+      final region = tester.widget<MouseRegion>(
+        find.descendant(of: find.byType(FiberLinkText), matching: find.byType(MouseRegion)),
+      );
+      expect(region.cursor, SystemMouseCursors.click);
+    });
+
+    testWidgets('keeps the arrow of the system over a disabled link on ${family.name}', (tester) async {
+      // Arrange
+      showFamily(family);
+
+      // Act
+      await _pump(tester, FiberLinkText('Help', style: _style, onTap: () {}, isEnabled: false));
+
+      // Assert
+      final region = tester.widget<MouseRegion>(
+        find.descendant(of: find.byType(FiberLinkText), matching: find.byType(MouseRegion)),
+      );
+      expect(region.cursor, SystemMouseCursors.basic);
+    });
+  }
 
   testWidgets('draws a disabled link at half opacity and ignores its taps', (tester) async {
     // Arrange

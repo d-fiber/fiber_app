@@ -31,6 +31,8 @@ import 'package:fiber_app/fiber_app.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../../support/shown_family.dart';
+
 const TextStyle _style = TextStyle(fontSize: 14, color: Color(0xFF111111));
 const Color _link = Color(0xFF1680D1);
 final String _long = List<String>.filled(60, 'word').join(' ');
@@ -164,4 +166,81 @@ void main() {
     expect(find.text('Read more'), findsNothing);
     expect(tester.getSize(find.byType(FiberText)).height, greaterThan(closedHeight));
   });
+
+  testWidgets('adds no cursor over a text that opens on mobile', (tester) async {
+    // Arrange
+    showFamily(FiberPlatformFamily.mobile);
+
+    // Act
+    await _pump(
+      tester,
+      Column(
+        children: [
+          FiberText(
+            _long,
+            style: _style,
+            readMore: const FiberReadMore.inline(more: 'More', less: 'Less', maxLines: 2),
+          ),
+          FiberText(
+            _long,
+            style: _style,
+            readMore: const FiberReadMore.fade(more: 'Read more', maxLines: 2),
+          ),
+        ],
+      ),
+    );
+
+    // Assert
+    final root = tester.widget<RichText>(find.textContaining(' More', findRichText: true).first).text as TextSpan;
+    final button = (root.children!.single as TextSpan).children!.single as TextSpan;
+    expect(button.mouseCursor, MouseCursor.defer);
+    expect(find.descendant(of: find.byType(FiberText), matching: find.byType(MouseRegion)), findsNothing);
+  });
+
+  for (final family in pointerFamilies) {
+    testWidgets('shows a hand over a text that opens inline on ${family.name}', (tester) async {
+      // Arrange
+      showFamily(family);
+
+      // Act
+      await _pump(
+        tester,
+        FiberText(
+          _long,
+          style: _style,
+          readMore: const FiberReadMore.inline(more: 'More', less: 'Less', maxLines: 2),
+        ),
+      );
+
+      // Assert
+      final root = tester.widget<RichText>(find.textContaining(' More', findRichText: true).first).text as TextSpan;
+      final button = (root.children!.single as TextSpan).children!.single as TextSpan;
+      final regions = tester.widgetList<MouseRegion>(
+        find.descendant(of: find.byType(FiberText), matching: find.byType(MouseRegion)),
+      );
+      expect(button.mouseCursor, SystemMouseCursors.click);
+      expect([for (final region in regions) region.cursor], [SystemMouseCursors.click]);
+    });
+
+    testWidgets('shows a hand over a fading text and its button on ${family.name}', (tester) async {
+      // Arrange
+      showFamily(family);
+
+      // Act
+      await _pump(
+        tester,
+        FiberText(
+          _long,
+          style: _style,
+          readMore: const FiberReadMore.fade(more: 'Read more', maxLines: 2),
+        ),
+      );
+
+      // Assert
+      final regions = tester.widgetList<MouseRegion>(
+        find.descendant(of: find.byType(FiberText), matching: find.byType(MouseRegion)),
+      );
+      expect([for (final region in regions) region.cursor], [SystemMouseCursors.click, SystemMouseCursors.click]);
+    });
+  }
 }

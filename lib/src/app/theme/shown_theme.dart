@@ -28,6 +28,7 @@
 // in legal action.
 
 import 'package:fiber_app/src/app/platform/fiber_platform.dart';
+import 'package:fiber_app/src/app/platform/fiber_platform_family.dart';
 import 'package:fiber_app/src/app/theme/fiber_app_theme.dart';
 import 'package:fiber_app/src/app/theme/fonts/font_family.dart';
 import 'package:fiber_app/src/app/theme/fonts/theme_font_family.dart';
@@ -60,6 +61,10 @@ final class ShownTheme {
 
   /// The system the theme adapts to.
   FiberPlatform get platform => adaptedPlatform ?? FiberPlatform.current;
+
+  /// The family of devices of the theme on screen, the family the app runs
+  /// in outside a `FiberApp`.
+  FiberPlatformFamily get family => theme?.family ?? FiberPlatformFamily.current;
 
   /// The color of the brand of the theme on screen, the red of the
   /// standard theme outside a `FiberApp`.

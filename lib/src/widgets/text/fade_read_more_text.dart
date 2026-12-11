@@ -27,6 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'package:fiber_app/src/widgets/pointer/click_cursor.dart';
 import 'package:fiber_app/src/widgets/text/closed_text.dart';
 import 'package:fiber_app/src/widgets/text/fiber_read_more.dart';
 import 'package:flutter/foundation.dart';
@@ -115,17 +116,20 @@ final class _FadeReadMoreTextState extends State<FadeReadMoreText> with SingleTi
         return Column(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
-            GestureDetector(
-              onTap: _toggle,
-              child: AnimatedSize(
-                alignment: Alignment.topCenter,
-                duration: widget.readMore.duration,
-                curve: Curves.easeInOut,
-                child: ConstrainedBox(
-                  constraints: _isOpen ? const BoxConstraints() : BoxConstraints(maxHeight: closed.height),
-                  child: _fading(text),
+            withClickCursor(
+              GestureDetector(
+                onTap: _toggle,
+                child: AnimatedSize(
+                  alignment: Alignment.topCenter,
+                  duration: widget.readMore.duration,
+                  curve: Curves.easeInOut,
+                  child: ConstrainedBox(
+                    constraints: _isOpen ? const BoxConstraints() : BoxConstraints(maxHeight: closed.height),
+                    child: _fading(text),
+                  ),
                 ),
               ),
+              isEnabled: true,
             ),
             _button(),
           ],
@@ -182,9 +186,12 @@ final class _FadeReadMoreTextState extends State<FadeReadMoreText> with SingleTi
             },
             child: custom != null
                 ? custom(isOpen: _isOpen, toggle: _toggle)
-                : GestureDetector(
-                    onTap: _toggle,
-                    child: Text(widget.readMore.more, style: widget.buttonStyle),
+                : withClickCursor(
+                    GestureDetector(
+                      onTap: _toggle,
+                      child: Text(widget.readMore.more, style: widget.buttonStyle),
+                    ),
+                    isEnabled: true,
                   ),
           ),
         ),

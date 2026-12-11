@@ -27,6 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'package:fiber_app/src/widgets/pointer/click_cursor.dart';
 import 'package:fiber_app/src/widgets/text/closed_text.dart';
 import 'package:fiber_app/src/widgets/text/fiber_read_more.dart';
 import 'package:flutter/foundation.dart';
@@ -112,15 +113,18 @@ final class _InlineReadMoreTextState extends State<InlineReadMoreText> {
       builder: (context, constraints) {
         final cutText = _cutText(constraints);
         if (cutText == null) return Text(widget.text, style: widget.style);
-        return GestureDetector(
-          onTap: _toggle,
-          child: AnimatedCrossFade(
-            firstChild: _withButton(text: cutText, button: widget.readMore.more),
-            secondChild: _withButton(text: widget.text, button: widget.readMore.less),
-            crossFadeState: _isOpen ? CrossFadeState.showSecond : CrossFadeState.showFirst,
-            duration: widget.readMore.duration,
-            sizeCurve: Curves.ease,
+        return withClickCursor(
+          GestureDetector(
+            onTap: _toggle,
+            child: AnimatedCrossFade(
+              firstChild: _withButton(text: cutText, button: widget.readMore.more),
+              secondChild: _withButton(text: widget.text, button: widget.readMore.less),
+              crossFadeState: _isOpen ? CrossFadeState.showSecond : CrossFadeState.showFirst,
+              duration: widget.readMore.duration,
+              sizeCurve: Curves.ease,
+            ),
           ),
+          isEnabled: true,
         );
       },
     );
@@ -131,7 +135,14 @@ final class _InlineReadMoreTextState extends State<InlineReadMoreText> {
     TextSpan(
       text: text,
       style: widget.style,
-      children: <InlineSpan>[TextSpan(text: ' $button', style: widget.buttonStyle, recognizer: _buttonTap)],
+      children: <InlineSpan>[
+        TextSpan(
+          text: ' $button',
+          style: widget.buttonStyle,
+          recognizer: _buttonTap,
+          mouseCursor: spanClickCursor(isEnabled: true),
+        ),
+      ],
     ),
   );
 }
