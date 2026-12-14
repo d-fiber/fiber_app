@@ -232,10 +232,10 @@ export 'package:fiber_app/src/widgets/text/fiber_link_text.dart';
 export 'package:fiber_app/src/widgets/text/fiber_read_more.dart';
 export 'package:fiber_app/src/widgets/text/fiber_rich_text.dart';
 export 'package:fiber_app/src/widgets/text/fiber_text.dart';
-export 'package:fiber_env/env.dart';
+export 'package:fiber_env/fiber_env.dart';
 export 'package:fiber_log/write.dart'
     show DebugLog, ErrorLog, FatalLog, InfoLog, LogGroupWriter, LogGroups, LogMessages, TraceLog, WarningLog;
 export 'package:fiber_network_media_app/network_media_app.dart';
-export 'package:fiber_observable/observable.dart';
-export 'package:fiber_parity/parity.dart';
+export 'package:fiber_observable/fiber_observable.dart';
+export 'package:fiber_parity/fiber_parity.dart';
 export 'package:flutter/painting.dart' show Color, FontWeight;

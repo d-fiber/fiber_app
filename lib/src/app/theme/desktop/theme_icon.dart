@@ -31,7 +31,7 @@ import 'package:fiber_app/src/app/platform/fiber_platform.dart';
 import 'package:fiber_app/src/app/theme/shown_theme.dart';
 import 'package:fiber_app/src/widgets/icon/family_icon.dart';
 import 'package:fiber_app/src/widgets/icon/icon_glyph.dart';
-import 'package:fiber_parity/parity.dart';
+import 'package:fiber_parity/fiber_parity.dart';
 
 /// An icon drawn with the glyph of the computer it runs on: the glyph of
 /// macOS on a Mac, of Windows on Windows, of Linux on Linux, each with its

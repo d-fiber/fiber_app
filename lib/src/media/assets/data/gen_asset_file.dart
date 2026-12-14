@@ -33,7 +33,7 @@ import 'package:fiber_app/src/media/assets/data/gen_asset_csv_delimiter.dart';
 import 'package:fiber_app/src/media/assets/errors/gen_asset_exception.dart';
 import 'package:fiber_app/src/media/assets/reading/asset_text.dart';
 import 'package:fiber_app/src/media/assets/reading/csv_rows.dart';
-import 'package:fiber_parity/parity.dart';
+import 'package:fiber_parity/fiber_parity.dart';
 import 'package:flutter/services.dart';
 
 /// A data file of the app that loads and decodes itself: a JSON, a CSV or

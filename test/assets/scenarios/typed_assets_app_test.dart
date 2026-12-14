@@ -33,7 +33,6 @@ library;
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:path/path.dart' as p;
 
 import '../../support/sdk_tools.dart';
 import '../support/fake_asset_bundle.dart';
@@ -115,7 +114,7 @@ void main() {
 
 /// A model of the app, read the way the code fiber_json writes reads it.
 const String _shopModel = '''
-import 'package:fiber_json/json.dart';
+import 'package:fiber_json/fiber_json.dart';
 
 final class Shop {
   final String name;
@@ -142,8 +141,7 @@ void main() {
             'dependencies:\n'
             '  flutter:\n    sdk: flutter\n'
             '  fiber_app:\n    path: ${Directory.current.path}\n'
-            '  fiber_json:\n'
-            '    path: ${p.normalize(p.join(Directory.current.path, '../../packages/core/json'))}\n'
+            '  fiber_json: ^1.0.0\n'
             'dev_dependencies:\n'
             '  flutter_test:\n    sdk: flutter\n'
             'fiber_app:\n'

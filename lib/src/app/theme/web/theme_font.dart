@@ -28,7 +28,7 @@
 // in legal action.
 
 import 'package:fiber_app/src/app/theme/fonts/font.dart';
-import 'package:fiber_parity/parity.dart';
+import 'package:fiber_parity/fiber_parity.dart';
 import 'package:flutter/painting.dart';
 
 /// A style of text of the theme of a web app, written once for every

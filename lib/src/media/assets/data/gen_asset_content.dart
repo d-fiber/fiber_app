@@ -29,7 +29,7 @@
 
 import 'package:fiber_app/src/media/assets/asset_at_path.dart';
 import 'package:fiber_app/src/media/assets/errors/gen_asset_exception.dart';
-import 'package:fiber_parity/parity.dart';
+import 'package:fiber_parity/fiber_parity.dart';
 
 /// What a file asset holds, once loaded and decoded: the value of a JSON
 /// file, the rows of a CSV file, or the text of a text file.

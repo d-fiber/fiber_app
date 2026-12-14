@@ -28,7 +28,7 @@
 // in legal action.
 
 import 'package:fiber_app/src/app/theme/fonts/theme_font_family.dart';
-import 'package:fiber_parity/parity.dart';
+import 'package:fiber_parity/fiber_parity.dart';
 import 'package:flutter/painting.dart';
 import 'package:meta/meta.dart';
 

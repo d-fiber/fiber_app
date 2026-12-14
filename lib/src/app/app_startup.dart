@@ -33,7 +33,7 @@ import 'package:fiber_app/src/navigation/router/navigator_observer_registry.dart
 import 'package:fiber_app/src/values/format/format.dart';
 import 'package:fiber_app/src/values/money/currency/currency.g.dart';
 import 'package:fiber_app/src/widgets/icon/icon_fonts.dart';
-import 'package:fiber_log/log.dart' show LogNavigatorObserver;
+import 'package:fiber_log/fiber_log.dart' show LogNavigatorObserver;
 import 'package:fiber_network_media_app/network_media_app.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';

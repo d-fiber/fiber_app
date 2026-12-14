@@ -44,7 +44,7 @@ import 'package:fiber_app/src/navigation/router/route_changes_observer.dart';
 import 'package:fiber_app/src/navigation/routes/view_route.dart';
 import 'package:fiber_app/src/navigation/stack/route_stack.dart';
 import 'package:fiber_app/src/navigation/transitions/navigator_transition.dart';
-import 'package:fiber_observable/observable.dart';
+import 'package:fiber_observable/fiber_observable.dart';
 import 'package:flutter/widgets.dart';
 
 /// The router of the app: a stack of screens, opened by location.

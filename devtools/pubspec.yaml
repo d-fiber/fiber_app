@@ -13,8 +13,7 @@ environment:
 dependencies:
   devtools_app_shared: ^0.5.1
   devtools_extensions: ^0.5.1
-  fiber_parity:
-    path: ../../../packages/core/parity
+  fiber_parity: ^1.0.0
   flutter:
     sdk: flutter
   vm_service: ^15.4.0

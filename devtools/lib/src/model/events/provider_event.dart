@@ -27,7 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_parity/parity.dart';
+import 'package:fiber_parity/fiber_parity.dart';
 import 'package:fiber_provider_devtools/src/model/events/rebuild_time_source.dart';
 import 'package:fiber_provider_devtools/src/model/ids/consumer_id.dart';
 import 'package:fiber_provider_devtools/src/model/ids/notifier_id.dart';

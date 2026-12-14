@@ -30,7 +30,7 @@
 import 'package:fiber_app/src/app/theme/shown_theme.dart';
 import 'package:fiber_app/src/widgets/icon/family_icon.dart';
 import 'package:fiber_app/src/widgets/icon/icon_glyph.dart';
-import 'package:fiber_parity/parity.dart';
+import 'package:fiber_parity/fiber_parity.dart';
 
 /// An icon drawn with the glyph of Android on Android and the glyph of iOS
 /// on iOS, each with its measured scale.

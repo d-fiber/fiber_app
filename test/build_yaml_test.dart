@@ -27,6 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:fiber_app/src/tooling/widgets/builders/widgets_builder.dart';
@@ -36,6 +37,14 @@ import 'package:yaml/yaml.dart';
 YamlMap _yaml(String path) => loadYaml(File(path).readAsStringSync()) as YamlMap;
 
 YamlMap _builders(String path) => _yaml(path)['builders'] as YamlMap;
+
+YamlMap _buildersOf(String package) {
+  final config = jsonDecode(File('.dart_tool/package_config.json').readAsStringSync()) as Map<String, Object?>;
+  final packages = (config['packages']! as List<Object?>).cast<Map<String, Object?>>();
+  final entry = packages.firstWhere((candidate) => candidate['name'] == package);
+  final root = Directory('.dart_tool').absolute.uri.resolve('${entry['rootUri']}/');
+  return _builders(File.fromUri(root.resolve('build.yaml')).path);
+}
 
 void main() {
   test('each builder names a factory of builder.dart and applies to apps', () {
@@ -99,7 +108,7 @@ void main() {
 
   test('the log messages reuse the builder of fiber_log', () {
     // Arrange
-    final source = _builders('../../packages/core/log/build.yaml');
+    final source = _buildersOf('fiber_log');
 
     // Act
     final own = _builders('build.yaml')['log'] as YamlMap;
@@ -128,7 +137,7 @@ void main() {
 
   test('the env classes reuse the builder of fiber_env', () {
     // Arrange
-    final source = _builders('../../packages/core/env/build.yaml');
+    final source = _buildersOf('fiber_env');
 
     // Act
     final own = _builders('build.yaml')['env'] as YamlMap;

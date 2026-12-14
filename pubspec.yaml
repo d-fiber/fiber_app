@@ -27,18 +27,13 @@ dependencies:
     path: ../../packages/shared/analytika/app
   fiber_app_lints:
     path: lints
-  fiber_env:
-    path: ../../packages/core/env
-  fiber_lint:
-    path: ../../packages/lint
-  fiber_log:
-    path: ../../packages/core/log
+  fiber_env: ^1.0.0
+  fiber_lint: ^1.0.0
+  fiber_log: ^1.0.0
   fiber_network_media_app:
     path: ../../packages/shared/network_media/app
-  fiber_observable:
-    path: ../../packages/core/observable
-  fiber_parity:
-    path: ../../packages/core/parity
+  fiber_observable: ^1.0.0
+  fiber_parity: ^1.0.0
   fluentui_system_icons: ^1.1.273
   flutter:
     sdk: flutter

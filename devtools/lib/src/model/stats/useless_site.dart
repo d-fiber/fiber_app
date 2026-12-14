@@ -27,7 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_parity/parity.dart';
+import 'package:fiber_parity/fiber_parity.dart';
 import 'package:fiber_provider_devtools/src/protocol/json/lenient_json.dart';
 
 /// A place in the source that called `notifyListeners()` without rebuilding

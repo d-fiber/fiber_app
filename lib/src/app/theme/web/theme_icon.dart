@@ -29,7 +29,7 @@
 
 import 'package:fiber_app/src/widgets/icon/family_icon.dart';
 import 'package:fiber_app/src/widgets/icon/icon_glyph.dart';
-import 'package:fiber_parity/parity.dart';
+import 'package:fiber_parity/fiber_parity.dart';
 
 /// An icon drawn with one glyph in every browser, with its measured scale.
 ///
