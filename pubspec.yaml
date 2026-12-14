@@ -29,7 +29,7 @@ dependencies:
     path: lints
   fiber_env:
     path: ../../packages/core/env
-  fiber_lint_foundation:
+  fiber_lint:
     path: ../../packages/lint
   fiber_log:
     path: ../../packages/core/log
