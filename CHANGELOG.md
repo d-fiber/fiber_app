@@ -29,8 +29,8 @@
 * Adds `Money.clamp`, which keeps an amount between a `lower` and an `upper` amount, as the measures do.
 * Adds the measures, such as `Length`, `Mass`, `Temperature`, `Volume`, `Speed` and `DataSize`, with their units, conversions, arithmetic, rounding to a step and parsing, and `MeasureError`.
 * **Breaking:** `allocate` and `split` throw the same `InvalidRatiosError` and `InvalidPartsError` for money and for measures: `InvalidMeasureRatiosError` and `InvalidMeasurePartsError` are removed, and the two errors are no longer a `MoneyError` nor a `MeasureError`, so an `on MoneyError` or `on MeasureError` clause no longer catches them.
-* Exports the analytics of the screens of `fiber_analytika_app`: `AnalytikaApp`, `Tracked`, `TrackedForm`, `TrackedTabs` and the values they take.
-* Exports `NetworkImageView`, `CachedImageProvider` and `NetworkImageCache` of `fiber_network_media_app`, for the images of URLs kept on the device with their blurhash.
+* Exports the analytics of the screens of `fiber_app_analytika`: `AnalytikaApp`, `Tracked`, `TrackedForm`, `TrackedTabs` and the values they take.
+* Exports `NetworkImageView`, `CachedImageProvider` and `NetworkImageCache` of `fiber_app_network_media`, for the images of URLs kept on the device with their blurhash.
 * Exports `fiber_observable` and `fiber_parity`.
 * Exports `@Env` and `@EnvKey` of `fiber_env`, and declares the builder `fiber_app|env`, which writes the values of the `.env` file of each `@Env` class of an app as typed constants in `lib/gen/env/`.
 * Adds `package:fiber_app/testing.dart`: `flutter_test`, `tester.pumpFiberApp`, `startNetworkImageCacheForTest`, and the test kit of provider, `notifierTest`, `expectRebuilds`, `expectNoUselessNotifies`, `expectRebuildProfile`, `expectBudget`, `notifierModelTest` and `monkeyTest`.

@@ -84,7 +84,6 @@
 /// ```
 library;
 
-export 'package:fiber_analytika_app/analytika_app.dart';
 export 'package:fiber_app/fiber_app.dart';
 export 'package:fiber_app/src/app/fiber_app.dart';
 export 'package:fiber_app/src/app/localization/fiber_localization.dart';
@@ -232,10 +231,11 @@ export 'package:fiber_app/src/widgets/text/fiber_link_text.dart';
 export 'package:fiber_app/src/widgets/text/fiber_read_more.dart';
 export 'package:fiber_app/src/widgets/text/fiber_rich_text.dart';
 export 'package:fiber_app/src/widgets/text/fiber_text.dart';
+export 'package:fiber_app_analytika/fiber_app_analytika.dart';
+export 'package:fiber_app_network_media/fiber_app_network_media.dart';
 export 'package:fiber_env/fiber_env.dart';
 export 'package:fiber_log/write.dart'
     show DebugLog, ErrorLog, FatalLog, InfoLog, LogGroupWriter, LogGroups, LogMessages, TraceLog, WarningLog;
-export 'package:fiber_network_media_app/network_media_app.dart';
 export 'package:fiber_observable/fiber_observable.dart';
 export 'package:fiber_parity/fiber_parity.dart';
 export 'package:flutter/painting.dart' show Color, FontWeight;

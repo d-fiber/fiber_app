@@ -165,15 +165,15 @@ void main() {
     final library = File('lib/fiber_app.dart').readAsStringSync();
 
     // Act
-    final analytikaExports = RegExp("export 'package:fiber_analytika[^;]*;")
+    final analytikaExports = RegExp("export 'package:fiber_(app_|services_)?analytika/[^;]*;")
         .allMatches(library)
         .map((match) => match[0]!.replaceAll(RegExp(r'\s+'), ' '));
 
     // Assert
-    expect(analytikaExports, ["export 'package:fiber_analytika_app/analytika_app.dart';"]);
+    expect(analytikaExports, ["export 'package:fiber_app_analytika/fiber_app_analytika.dart';"]);
   });
 
-  test('the app side of the analytics comes from fiber_analytika_app, not '
+  test('the app side of the analytics comes from fiber_app_analytika, not '
       'from lib/src', () {
     // Arrange
     final library = File('lib/fiber_app.dart').readAsLinesSync();
@@ -185,9 +185,9 @@ void main() {
     // Assert
     expect(ownCapture, isEmpty);
     expect(Directory('lib/src/analytics').existsSync(), isFalse);
-    expect(pubspec, contains('fiber_analytika_app:'));
-    expect(pubspec, isNot(contains('fiber_analytika_services:')));
-    expect(pubspec, isNot(contains('fiber_analytika_foundation:')));
+    expect(pubspec, contains('fiber_app_analytika:'));
+    expect(pubspec, isNot(contains('fiber_services_analytika:')));
+    expect(pubspec, isNot(contains('fiber_analytika:')));
   });
 
   test('the one import gives the app side of the analytics', () {
@@ -415,7 +415,7 @@ void main() {
     }
   });
 
-  test('network_image comes from fiber_network_media_app as a whole', () {
+  test('network_image comes from fiber_app_network_media as a whole', () {
     // Arrange
     final app = File('lib/fiber_app.dart').readAsLinesSync();
     final testing = File('lib/testing.dart').readAsLinesSync();
@@ -425,8 +425,8 @@ void main() {
     final helpers = testing.where((line) => line.contains('network_media'));
 
     // Assert
-    expect(images, ["export 'package:fiber_network_media_app/network_media_app.dart';"]);
-    expect(helpers, ["export 'package:fiber_network_media_app/testing.dart';"]);
+    expect(images, ["export 'package:fiber_app_network_media/fiber_app_network_media.dart';"]);
+    expect(helpers, ["export 'package:fiber_app_network_media/testing.dart';"]);
     expect(Directory('lib/src/ui').existsSync(), isFalse);
   });
 

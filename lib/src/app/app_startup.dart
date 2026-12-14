@@ -27,14 +27,14 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_analytika_app/analytika_app.dart';
 import 'package:fiber_app/src/navigation/router/app_router.dart';
 import 'package:fiber_app/src/navigation/router/navigator_observer_registry.dart';
 import 'package:fiber_app/src/values/format/format.dart';
 import 'package:fiber_app/src/values/money/currency/currency.g.dart';
 import 'package:fiber_app/src/widgets/icon/icon_fonts.dart';
+import 'package:fiber_app_analytika/fiber_app_analytika.dart';
+import 'package:fiber_app_network_media/fiber_app_network_media.dart';
 import 'package:fiber_log/fiber_log.dart' show LogNavigatorObserver;
-import 'package:fiber_network_media_app/network_media_app.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 

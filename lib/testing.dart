@@ -77,5 +77,5 @@ export 'package:fiber_app/src/testing/rebuilds/rebuild_recording.dart' show defa
 export 'package:fiber_app/src/testing/stats/expect_no_useless_notifies.dart' show expectNoUselessNotifies;
 export 'package:fiber_app/src/testing/stats/reset_provider_stats.dart' show resetProviderStats;
 export 'package:fiber_app/src/testing/tester/fiber_app_tester.dart';
-export 'package:fiber_network_media_app/testing.dart';
+export 'package:fiber_app_network_media/testing.dart';
 export 'package:flutter_test/flutter_test.dart';

@@ -29,7 +29,6 @@
 
 import 'dart:async';
 
-import 'package:fiber_analytika_app/analytika_app.dart';
 import 'package:fiber_app/src/app/localization/fiber_localization.dart';
 import 'package:fiber_app/src/app/localization/fiber_strings_delegate.dart';
 import 'package:fiber_app/src/app/platform/fiber_orientation.dart';
@@ -39,6 +38,7 @@ import 'package:fiber_app/src/app/theme/host/fiber_theme_host.dart';
 import 'package:fiber_app/src/app/theme/standard_theme.dart';
 import 'package:fiber_app/src/app/widgets_app/fiber_widgets_app.dart';
 import 'package:fiber_app/src/navigation/router/app_router.dart';
+import 'package:fiber_app_analytika/fiber_app_analytika.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
