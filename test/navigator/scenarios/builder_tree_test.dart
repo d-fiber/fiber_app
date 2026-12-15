@@ -27,6 +27,11 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+// The first test builds the analysis context of the Flutter SDK, which takes
+// more than the default 30 seconds on a busy CI runner.
+@Timeout(Duration(minutes: 2))
+library;
+
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/view_fixture.dart';
