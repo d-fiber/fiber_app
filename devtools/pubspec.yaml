@@ -11,8 +11,8 @@ environment:
   flutter: ">=3.41.0"
 
 dependencies:
-  devtools_app_shared: ^0.5.1
-  devtools_extensions: ^0.5.1
+  devtools_app_shared: ^0.6.0
+  devtools_extensions: ^0.6.0
   fiber_parity: ^1.0.0
   flutter:
     sdk: flutter
