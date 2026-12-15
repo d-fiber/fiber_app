@@ -6,8 +6,8 @@
 
 import 'package:fiber_app/src/app/theme/mobile/theme_icon.dart';
 import 'package:fiber_app/src/widgets/icon/icon_glyph.dart';
-import 'package:flutter/cupertino.dart' show CupertinoIcons;
-import 'package:flutter/material.dart' show Icons;
+import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
+import 'package:material_ui/material_ui.dart' show Icons;
 import 'package:flutter/widgets.dart' show staticIconProvider;
 import 'package:material_symbols_icons/symbols.dart';
 

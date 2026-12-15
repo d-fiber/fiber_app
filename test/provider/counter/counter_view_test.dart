@@ -29,7 +29,7 @@
 
 import 'package:fiber_app/fiber_app.dart';
 import 'package:fiber_app/testing.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'counter_provider.dart';
 import 'counter_view.dart';

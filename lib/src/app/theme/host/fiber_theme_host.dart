@@ -41,10 +41,10 @@ import 'package:fiber_app/src/app/theme/host/rebuild_tree.dart';
 import 'package:fiber_app/src/app/theme/shown_theme.dart';
 import 'package:fiber_app/src/app/widgets_app/fiber_scroll_behavior.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart' show Theme, ThemeData;
 import 'package:flutter/rendering.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart' show Theme, ThemeData;
 
 /// Shows [theme] in the light or the dark mode of the system, and in the
 /// language of the app, and builds every widget below it again when either

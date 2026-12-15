@@ -32,8 +32,8 @@ import 'package:fiber_app/src/app/app_startup.dart';
 import 'package:fiber_app/testing.dart';
 import 'package:fiber_log/write.dart' show LogNavigatorObserver;
 import 'package:flutter/foundation.dart' show SynchronousFuture;
-import 'package:flutter/material.dart' hide runApp;
 import 'package:flutter/services.dart' show SystemChannels;
+import 'package:material_ui/material_ui.dart' hide runApp;
 
 const String _home = 'home';
 

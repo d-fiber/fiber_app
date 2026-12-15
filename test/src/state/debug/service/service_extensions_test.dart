@@ -33,7 +33,7 @@ import 'package:fiber_app/src/state/debug/service/service_extensions.dart'
     show debugExplainRebuildsExtension, debugRebuildOverlayExtension, debugWarnOnUselessNotifyExtension;
 import 'package:fiber_app/testing.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 final class _Counter {
   int value = 0;

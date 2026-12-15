@@ -35,9 +35,9 @@ import 'package:fiber_app/src/app/theme/mobile/fiber_icons.g.dart' as mobile;
 import 'package:fiber_app/src/app/theme/mobile/theme_icon.dart';
 import 'package:fiber_app/src/app/theme/web/fiber_icons.g.dart' as web;
 import 'package:flutter/foundation.dart' show TargetPlatform, defaultTargetPlatform;
-import 'package:flutter/material.dart' show Icon, IconData, Icons;
 import 'package:flutter/widgets.dart' show Center, Directionality, Size, TextDirection, Transform;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart' show Icon, IconData, Icons;
 
 import '../../../../tool/icons/font_outlines.dart';
 import '../../../../tool/icons/glyph_ink.dart';
