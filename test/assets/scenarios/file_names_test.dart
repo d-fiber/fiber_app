@@ -36,6 +36,7 @@ import 'package:fiber_app_lints/assets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
 
+import '../../support/local_overrides.dart';
 import '../../support/sdk_tools.dart';
 import 'scenario_project.dart';
 
@@ -241,6 +242,7 @@ void main() {
             '  flutter:\n    sdk: flutter\n'
             '  fiber_app:\n    path: ${Directory.current.path}\n',
       )
+      ..writeAll(localOverrides())
       ..touch([
         for (final file in names.keys)
           if (names[file] != 'asset') 'assets/$file',

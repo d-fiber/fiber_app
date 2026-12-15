@@ -35,6 +35,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
 
+import '../../support/local_overrides.dart';
 import '../../support/sdk_tools.dart' show dartTool;
 import '../support/temporary_package.dart';
 import 'support/flutter_app.dart';
@@ -44,25 +45,14 @@ const String _csv =
     'common;next;Next;Suivant\n'
     'common;cancel;Cancel;Annuler\n';
 
-/// The folder of the fiber_app package of the monorepo, `fiber/app`, found
-/// in the first folder above the package that holds it, whatever the depth
-/// of the package.
-final String _fiberApp = _fiberAppAbove(p.absolute(Directory.current.path));
-
-String _fiberAppAbove(String folder) {
-  final candidate = p.join(folder, 'fiber', 'app');
-  if (File(p.join(candidate, 'pubspec.yaml')).existsSync()) return candidate;
-  final parent = p.dirname(folder);
-  if (parent == folder) {
-    throw const FileSystemException('No fiber/app folder above the package.');
-  }
-  return _fiberAppAbove(parent);
-}
+/// The folder of this package, from which the tests run.
+final String _fiberApp = p.absolute(Directory.current.path);
 
 void main() {
   test('fiber_app runs strings, strings_unused and strings_clean', () async {
     // Arrange
     final app = packageWith({
+      ...localOverrides(),
       'pubspec.yaml':
           'name: shop\n'
           'publish_to: none\n'
@@ -113,6 +103,7 @@ void main() {
   test('an app without format gets a Language that compiles alone', () async {
     // Arrange
     final app = packageWith({
+      ...localOverrides(),
       'pubspec.yaml':
           'name: plain\n'
           'publish_to: none\n'
