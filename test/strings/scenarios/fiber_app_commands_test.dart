@@ -36,9 +36,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
 
 import '../../support/local_overrides.dart';
-import '../../support/sdk_tools.dart' show dartTool;
+import '../../support/sdk_tools.dart' show dartTool, pubGetCacheFirst;
 import '../support/temporary_package.dart';
-import 'support/flutter_app.dart';
 
 const String _csv =
     'group;id;en;fr\n'
@@ -73,7 +72,7 @@ void main() {
           '  DateTime(2026, 11, 27),\n'
           ');\n',
     });
-    final pubGet = await _pubGet(app);
+    final pubGet = await pubGetCacheFirst(app);
     Future<ProcessResult> run(List<String> arguments) =>
         Process.run(dartTool, ['run', ...arguments], workingDirectory: app);
 
@@ -118,7 +117,7 @@ void main() {
           '\n'
           'final label = S.languageOf(Language.fr).common.next;\n',
     });
-    final pubGet = await _pubGet(app);
+    final pubGet = await pubGetCacheFirst(app);
 
     // Act
     final strings = await runScript(script: 'strings', arguments: ['assets/strings.csv'], package: app);
@@ -130,13 +129,4 @@ void main() {
     expect(File(p.join(app, 'lib/gen/app/strings.g.dart')).readAsStringSync(), isNot(contains('TaggedLanguage')));
     expect(analysis.exitCode, 0, reason: '${analysis.stdout}');
   });
-}
-
-/// Fetches the dependencies of [app] from the pub cache, and from pub.dev
-/// when the cache misses one, as on a fresh CI runner whose cache only holds
-/// the dependencies of this package.
-Future<ProcessResult> _pubGet(String app) async {
-  final offline = await Process.run(flutterTool, ['pub', 'get', '--offline'], workingDirectory: app);
-  if (offline.exitCode == 0) return offline;
-  return Process.run(flutterTool, ['pub', 'get'], workingDirectory: app);
 }
