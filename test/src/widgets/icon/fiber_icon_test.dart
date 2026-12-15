@@ -27,6 +27,8 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'dart:io' show Platform;
+
 import 'package:fiber_app/fiber_app.dart';
 import 'package:fiber_app/src/app/theme/desktop/fiber_icons.g.dart' as desktop;
 import 'package:fiber_app/src/app/theme/mobile/fiber_icons.g.dart' as mobile;
@@ -37,8 +39,10 @@ import 'package:flutter/material.dart' show Icon, IconData, Icons;
 import 'package:flutter/widgets.dart' show Center, Directionality, Size, TextDirection, Transform;
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../../../tool/icons/font_outlines.dart';
 import '../../../../tool/icons/glyph_ink.dart';
 import '../../../../tool/icons/glyph_sets.dart';
+import '../../../../tool/icons/outline_reach.dart';
 
 const ThemeIcon _star = ThemeIcon(
   android: IconGlyph(Icons.star, scale: 1.5),
@@ -50,9 +54,9 @@ Future<void> _pump(WidgetTester tester, Widget icon) =>
 
 double _scaleOf(WidgetTester tester) => tester.widget<Transform>(find.byType(Transform)).transform.getMaxScaleOnAxis();
 
-/// Every fifth icon of [values], so that the sample covers the whole catalog in a few seconds.
+/// Every tenth icon of [values], so that the sample covers the whole catalog in a few seconds.
 List<FamilyIcon> _sample(List<FamilyIcon> values) => <FamilyIcon>[
-  for (var index = 0; index < values.length; index += 5) values[index],
+  for (var index = 0; index < values.length; index += 10) values[index],
 ];
 
 void main() {
@@ -109,11 +113,64 @@ void main() {
 
     group('grows each glyph until its ink touches the edge of its square', () {
       late GlyphSets sets;
+      late Map<GlyphSet, FontOutlines> fonts;
 
-      setUpAll(() => sets = GlyphSets.read());
+      setUpAll(() {
+        sets = GlyphSets.read();
+        fonts = <GlyphSet, FontOutlines>{for (final set in GlyphSet.values) set: FontOutlines.parse(sets.fontOf(set))};
+      });
+
+      /// The glyphs of [glyphs] whose outline, grown by their scale, ends
+      /// further than 1 % of the side from the edge of the square, on a
+      /// system that lays lines out as Apple does when [isApple].
+      List<String> astray(Iterable<IconGlyph> glyphs, {required bool isApple}) => <String>[
+        for (final glyph in glyphs)
+          if (_reachOf(glyph, fonts: fonts, isApple: isApple) case final reach
+              when (reach - GlyphInk.side / 2).abs() > GlyphInk.side * 0.01)
+            '${glyph.data.fontFamily} ${glyph.data.codePoint.toRadixString(16)}: $reach',
+      ];
+
+      test('in the outline of every glyph of mobile, on Android and on iOS', () {
+        // Arrange
+        const icons = mobile.FiberIcons.values;
+
+        // Act
+        final android = astray(icons.map((icon) => icon.android), isApple: false);
+        final ios = astray(icons.map((icon) => icon.ios), isApple: true);
+
+        // Assert
+        expect(android, isEmpty);
+        expect(ios, isEmpty);
+      });
+
+      test('in the outline of every glyph of desktop, on macOS, Windows and Linux', () {
+        // Arrange
+        const icons = desktop.FiberIcons.values;
+
+        // Act
+        final macos = astray(icons.map((icon) => icon.macos), isApple: true);
+        final windows = astray(icons.map((icon) => icon.windows), isApple: false);
+        final linux = astray(icons.map((icon) => icon.linux), isApple: false);
+
+        // Assert
+        expect(macos, isEmpty);
+        expect(windows, isEmpty);
+        expect(linux, isEmpty);
+      });
+
+      test('in the outline of every glyph of the web', () {
+        // Arrange
+        const icons = web.FiberIcons.values;
+
+        // Act
+        final browsers = astray(icons.map((icon) => icon.glyph), isApple: false);
+
+        // Assert
+        expect(browsers, isEmpty);
+      });
 
       testWidgets(
-        'on every system',
+        'by drawing the outline grown by its scale, on every system',
         timeout: const Timeout(Duration(minutes: 2)),
         variant: const TargetPlatformVariant(<TargetPlatform>{
           TargetPlatform.android,
@@ -130,45 +187,36 @@ void main() {
             TargetPlatform.macOS || TargetPlatform.windows || TargetPlatform.linux => desktop.FiberIcons.values,
             _ => mobile.FiberIcons.values,
           });
-          final reaches = <double>[];
+          final gaps = <String>[];
 
           // Act
           for (final icon in icons) {
+            final glyph = icon.glyph;
             final ink = await GlyphInk.measure(
               tester,
               FiberIcon(icon, size: GlyphInk.side, color: const Color(0xFF000000)),
             );
-            reaches.add(ink.reach);
+            final outline = _reachOf(glyph, fonts: fonts, isApple: Platform.isMacOS);
+            if ((ink.reach - outline).abs() > 1.5) {
+              gaps.add('${glyph.data.codePoint.toRadixString(16)}: ${ink.reach}, $outline');
+            }
           }
 
           // Assert
-          for (final reach in reaches) {
-            expect(reach, closeTo(GlyphInk.side / 2, GlyphInk.side * 0.01));
-          }
+          expect(gaps, isEmpty);
         },
       );
-
-      testWidgets('on the web', timeout: const Timeout(Duration(minutes: 2)), (tester) async {
-        // Arrange
-        await tester.runAsync(sets.load);
-        useMeasuringView(tester);
-        final icons = _sample(web.FiberIcons.values);
-        final reaches = <double>[];
-
-        // Act
-        for (final icon in icons) {
-          final ink = await GlyphInk.measure(
-            tester,
-            FiberIcon(icon, size: GlyphInk.side, color: const Color(0xFF000000)),
-          );
-          reaches.add(ink.reach);
-        }
-
-        // Assert
-        for (final reach in reaches) {
-          expect(reach, closeTo(GlyphInk.side / 2, GlyphInk.side * 0.01));
-        }
-      });
     });
   });
 }
+
+/// How far the outline of [glyph], grown by its scale, reaches from the
+/// middle of the square of [GlyphInk.side] pixels, from its font in [fonts].
+double _reachOf(IconGlyph glyph, {required Map<GlyphSet, FontOutlines> fonts, required bool isApple}) =>
+    outlineReach(
+      font: fonts[GlyphSet.of(glyph.data)]!,
+      codePoint: glyph.data.codePoint,
+      side: GlyphInk.side,
+      isApple: isApple,
+    ) *
+    glyph.scale;
