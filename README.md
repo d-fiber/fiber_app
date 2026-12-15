@@ -1,8 +1,10 @@
 # fiber_app
 
+[![CI](https://github.com/d-fiber/fiber_app/actions/workflows/ci.yml/badge.svg)](https://github.com/d-fiber/fiber_app/actions/workflows/ci.yml)
+
 The widget side of a Fiber app in one dependency: screens and their state, routes, texts, assets, dates and prices, the analytics of the screens, and the tools that generate, check and test them.
 
-Your app imports `package:fiber_app/fiber_app.dart` and nothing else, not even `package:flutter`: the lints report any other import in `lib/`. `fiber_app` never starts your services. It always comes with its sibling, [fiber_services](../services/README.md), and `main` starts the services before the app. It draws nothing either: the root widget behaves like the system it runs on and leaves the look to your screens.
+Your app imports `package:fiber_app/fiber_app.dart` and nothing else, not even `package:flutter`: the lints report any other import in `lib/`. `fiber_app` never starts your services. It always comes with its sibling, [fiber_services](https://github.com/d-fiber/fiber_services), and `main` starts the services before the app. It draws nothing either: the root widget behaves like the system it runs on and leaves the look to your screens.
 
 |             | Android | iOS   | Linux | macOS  | Web | Windows |
 |-------------|---------|-------|-------|--------|-----|---------|
@@ -23,10 +25,10 @@ Future<void> main() async {
 }
 ```
 
-See the [example app](../../example/app/lib/main.dart) of the repository for a complete app with its [services](../../example/services/lib/services.dart).
+The `analysis_options.yaml` of your app turns on the rules of [fiber_app_lints](https://pub.dev/packages/fiber_app_lints):
 
-## Documentation
+```yaml
+include: package:fiber_app/lints.yaml
+```
 
-The [fiber_app documentation](https://docs.page/d-fiber/fiber_flutter/app) covers the setup, the screens, the tests, the commands and the FAQ, with a guide for each part: [provider](https://docs.page/d-fiber/fiber_flutter/app/provider), [navigator](https://docs.page/d-fiber/fiber_flutter/app/navigator), [strings](https://docs.page/d-fiber/fiber_flutter/app/strings), [assets](https://docs.page/d-fiber/fiber_flutter/app/assets), [format](https://docs.page/d-fiber/fiber_flutter/app/format), [money](https://docs.page/d-fiber/fiber_flutter/app/money), [measure](https://docs.page/d-fiber/fiber_flutter/app/measure), [widgets_app](https://docs.page/d-fiber/fiber_flutter/app/widgets-app), [kit_common](https://docs.page/d-fiber/fiber_flutter/app/kit-common) and [lints](https://docs.page/d-fiber/fiber_flutter/app/lints).
-
-For maintainers, [fiber_app internals](https://docs.page/d-fiber/fiber_flutter/contributing/app/fiber-app) describes how the package is built. The changes are in [CHANGELOG.md](CHANGELOG.md).
+The [examples](https://github.com/d-fiber/fiber_app/tree/main/example) show the root widget, the navigator, the typed assets, the strings and the diagnostics of the lints, each on a screen or two. The changes are in [CHANGELOG.md](https://github.com/d-fiber/fiber_app/blob/main/CHANGELOG.md).

@@ -36,19 +36,18 @@ import 'package:yaml/yaml.dart';
 YamlMap _lints() => loadYaml(File('lib/lints.yaml').readAsStringSync()) as YamlMap;
 
 void main() {
-  test('the plugin path leads to fiber_app_lints', () {
+  test('the plugin is fiber_app_lints of pub.dev, at the version the package depends on', () {
     // Arrange
-    final plugin = (_lints()['plugins'] as YamlMap)['fiber_app_lints'] as YamlMap;
+    final plugin = (_lints()['plugins'] as YamlMap)['fiber_app_lints'] as String;
 
     // Act
-    final pubspec = File(p.join('lib', plugin['path'] as String, 'pubspec.yaml'));
+    final pubspec = loadYaml(File('pubspec.yaml').readAsStringSync()) as YamlMap;
 
     // Assert
-    final name = (loadYaml(pubspec.readAsStringSync()) as YamlMap)['name'];
-    expect(name, 'fiber_app_lints');
+    expect(plugin, (pubspec['dependencies'] as YamlMap)['fiber_app_lints']);
   });
 
-  test('the include leads to the lint rules of the repository', () {
+  test('the include leads to the lint rules the package ships', () {
     // Arrange
     final include = _lints()['include'] as String;
 
@@ -56,8 +55,9 @@ void main() {
     final rules = File(p.join('lib', include));
 
     // Assert
-    expect(p.normalize(rules.absolute.path), p.normalize(File('../../analysis_options.yaml').absolute.path));
+    expect(include, 'core_lints.yaml');
     expect(rules.existsSync(), isTrue);
+    expect(rules.readAsStringSync(), startsWith('include: all_lint_rules.yaml\n'));
   });
 
   test('the code of an app needs no doc comments', () {

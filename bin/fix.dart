@@ -29,7 +29,7 @@
 
 import 'dart:io';
 
-import 'package:fiber_app_lints/app_lints.dart';
+import 'package:fiber_app_lints/fiber_app_lints.dart';
 import 'package:fiber_lint/fiber_lint.dart';
 import 'package:fiber_lint/fixer.dart';
 

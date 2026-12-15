@@ -35,6 +35,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
 
+import '../../support/local_overrides.dart';
 import '../../support/sdk_tools.dart';
 import 'scenario_project.dart';
 
@@ -54,7 +55,7 @@ Future<ScenarioProject> _appWithAssets(Map<String, String> files) async {
           'name: shop\nenvironment:\n  sdk: ">=3.13.0 <4.0.0"\n'
           'dependencies:\n  fiber_app:\n    path: $fiberApp\n',
     )
-    ..writeAll(files);
+    ..writeAll({...localOverrides(), ...files});
   final get = await _runDart(arguments: ['pub', 'get', '--offline'], folder: app.path);
   expect(get.exitCode, 0, reason: '${get.stdout}${get.stderr}');
   return app;

@@ -36,6 +36,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
 
 import '../support/bin_runner.dart';
+import '../support/local_overrides.dart';
 
 /// Runs [command] in [folder] with the Flutter SDK of the PATH, as a
 /// developer would in an app that depends on fiber_app.
@@ -50,6 +51,7 @@ Future<String> _appWithFiberApp(Map<String, String> files) async {
         'name: shop\nenvironment:\n  sdk: ">=3.13.0 <4.0.0"\n'
         'dependencies:\n  flutter:\n    sdk: flutter\n'
         '  fiber_app:\n    path: ${Directory.current.path}\n',
+    ...localOverrides(),
     ...files,
   });
   final get = await _run(command: ['flutter', 'pub', 'get', '--offline'], folder: app);

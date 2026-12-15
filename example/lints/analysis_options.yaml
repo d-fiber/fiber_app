@@ -1,0 +1,13 @@
+formatter:
+  page_width: 120
+
+analyzer:
+  exclude:
+    - build/**
+
+plugins:
+  fiber_app_lints:
+    version: ^1.0.0
+    diagnostics:
+      unguarded_notify: true
+      unremoved_listener: true

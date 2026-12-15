@@ -1,15 +1,9 @@
 name: fiber_app
 description: >-
-  The app side of a Fiber app in one dependency: provider, navigator and its
-  routes builder, the typed assets and strings with their commands, format
-  with money and measure, network_image for the images of URLs, the capture
-  of the analytics, the writing of fiber_log, the annotations of fiber_env,
-  observable and parity re-exported,
-  runApp and the FiberApp widget for the start of the app, the test kit and
-  the DevTools tab of provider, and the lints with the fiber_app_lints
-  plugin.
+  The app side of a Fiber app in one dependency: provider, navigator, typed
+  assets and strings, format, theme, widgets and the test kit.
 version: 1.0.0
-publish_to: none
+repository: https://github.com/d-fiber/fiber_app
 
 environment:
   sdk: ">=3.13.0 <4.0.0"
@@ -24,8 +18,7 @@ dependencies:
   dart_style: ^3.1.13
   fake_async: ^1.3.0
   fiber_app_analytika: ^1.0.0
-  fiber_app_lints:
-    path: lints
+  fiber_app_lints: ^1.0.0
   fiber_app_network_media: ^1.0.0
   fiber_env: ^1.0.0
   fiber_lint: ^1.0.0

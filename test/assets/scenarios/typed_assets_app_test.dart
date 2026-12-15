@@ -34,6 +34,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../support/local_overrides.dart';
 import '../../support/sdk_tools.dart';
 import '../support/fake_asset_bundle.dart';
 import '../support/fixtures.dart';
@@ -134,6 +135,7 @@ void main() {
     // Arrange
     final app = ScenarioProject.create()
       ..writeAll({
+        ...localOverrides(),
         'pubspec.yaml':
             'name: shop\n'
             'publish_to: none\n'
