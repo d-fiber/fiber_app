@@ -31,7 +31,10 @@ import 'package:fiber_app/fiber_app.dart';
 import 'package:fiber_app/theme/mobile.dart';
 import 'package:flutter/cupertino.dart' show CupertinoIcons;
 import 'package:flutter/material.dart' show Icons;
+import 'package:flutter/widgets.dart' show IconData;
 import 'package:flutter_test/flutter_test.dart';
+
+IconGlyph _glyph(IconData data) => IconGlyph(data, scale: 1);
 
 void main() {
   group('ThemeIcon of mobile', () {
@@ -86,6 +89,44 @@ void main() {
 
       // Assert
       expect(scales, everyElement(inInclusiveRange(0.5, 3)));
+    });
+  });
+
+  group('ThemeIcon of mobile as a value', () {
+    test('all gives one glyph to Android and iOS', () {
+      // Arrange
+      final glyph = _glyph(Icons.favorite);
+
+      // Act
+      final icon = ThemeIcon.all(glyph);
+
+      // Assert
+      expect(icon.android, glyph);
+      expect(icon.ios, glyph);
+    });
+
+    test('equals an icon of the same two glyphs, with the same hash', () {
+      // Arrange
+      final icon = ThemeIcon(android: _glyph(Icons.favorite), ios: _glyph(CupertinoIcons.heart));
+
+      // Act
+      final same = ThemeIcon(android: _glyph(Icons.favorite), ios: _glyph(CupertinoIcons.heart));
+
+      // Assert
+      expect(same, icon);
+      expect(same.hashCode, icon.hashCode);
+    });
+
+    test('tells apart icons that differ on one system and names each system', () {
+      // Arrange
+      final icon = ThemeIcon(android: _glyph(Icons.favorite), ios: _glyph(CupertinoIcons.heart));
+
+      // Act
+      final other = ThemeIcon.all(_glyph(Icons.favorite));
+
+      // Assert
+      expect(other, isNot(icon));
+      expect(other.toString(), allOf(contains('android:'), contains('ios:')));
     });
   });
 }

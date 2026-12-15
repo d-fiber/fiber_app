@@ -31,6 +31,7 @@ import 'package:fiber_app/src/app/theme/desktop/fiber_icons.g.dart' as desktop;
 import 'package:fiber_app/src/app/theme/mobile/fiber_icons.g.dart' as mobile;
 import 'package:fiber_app/src/app/theme/web/fiber_icons.g.dart' as web;
 import 'package:fiber_app/src/widgets/icon/icon_fonts.dart';
+import 'package:flutter/foundation.dart' show LicenseRegistry;
 import 'package:flutter/widgets.dart' show IconData;
 import 'package:flutter_test/flutter_test.dart';
 
@@ -65,6 +66,23 @@ void main() {
 
       // Assert
       expect(families, containsAll(<String>['MaterialSymbolsRounded', 'MaterialSymbolsSharp']));
+    });
+
+    testWidgets('adds the licences of the Yaru and the Lucide icons, once', (tester) async {
+      // Arrange
+      final before = await tester.runAsync(() => LicenseRegistry.licenses.toList());
+
+      // Act
+      IconFonts.registerLicenses();
+      IconFonts.registerLicenses();
+      final after = await tester.runAsync(() => LicenseRegistry.licenses.toList());
+
+      // Assert
+      final added = after!.skip(before!.length).toList();
+      expect(added.map((entry) => entry.packages.single), <String>['Yaru icons', 'Lucide icons']);
+      final yaru = added.first.paragraphs.map((paragraph) => paragraph.text).join('\n');
+      expect(yaru, startsWith('The Yaru icons, drawn by the Ubuntu Yaru team'));
+      expect(yaru.length, greaterThan(200));
     });
   });
 }

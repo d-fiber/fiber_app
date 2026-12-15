@@ -31,7 +31,10 @@ import 'package:fiber_app/fiber_app.dart';
 import 'package:fiber_app/src/app/theme/mobile/fiber_icons.g.dart' as mobile;
 import 'package:fiber_app/theme/desktop.dart';
 import 'package:flutter/cupertino.dart' show CupertinoIcons;
+import 'package:flutter/widgets.dart' show IconData;
 import 'package:flutter_test/flutter_test.dart';
+
+IconGlyph _glyph(IconData data) => IconGlyph(data, scale: 1);
 
 void main() {
   group('ThemeIcon of desktop', () {
@@ -93,6 +96,49 @@ void main() {
 
       // Assert
       expect(mobileGlyphs.containsAll(macos), isTrue);
+    });
+  });
+
+  group('ThemeIcon of desktop as a value', () {
+    test('all gives one glyph to macOS, Windows and Linux', () {
+      // Arrange
+      final glyph = _glyph(CupertinoIcons.heart);
+
+      // Act
+      final icon = ThemeIcon.all(glyph);
+
+      // Assert
+      expect(icon.macos, glyph);
+      expect(icon.windows, glyph);
+      expect(icon.linux, glyph);
+    });
+
+    test('equals an icon of the same three glyphs, with the same hash', () {
+      // Arrange
+      final icon = ThemeIcon.all(_glyph(CupertinoIcons.heart));
+
+      // Act
+      final same = ThemeIcon.all(_glyph(CupertinoIcons.heart));
+
+      // Assert
+      expect(same, icon);
+      expect(same.hashCode, icon.hashCode);
+    });
+
+    test('tells apart icons that differ on one system and names each system', () {
+      // Arrange
+      final icon = ThemeIcon.all(_glyph(CupertinoIcons.heart));
+
+      // Act
+      final other = ThemeIcon(
+        macos: _glyph(CupertinoIcons.heart),
+        windows: _glyph(CupertinoIcons.heart),
+        linux: _glyph(CupertinoIcons.star),
+      );
+
+      // Assert
+      expect(other, isNot(icon));
+      expect(other.toString(), allOf(contains('macos:'), contains('windows:'), contains('linux:')));
     });
   });
 }
