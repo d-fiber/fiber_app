@@ -5,11 +5,14 @@
 </p>
 
 <p align="center">
+  <a href="https://pub.dev/packages/fiber_app"><img src="https://img.shields.io/pub/v/fiber_app.svg" alt="pub version"></a>
   <a href="https://github.com/d-fiber/fiber_app/actions/workflows/ci.yml"><img src="https://github.com/d-fiber/fiber_app/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
+  <a href="https://pub.dev/packages/fiber_app/score"><img src="https://img.shields.io/pub/points/fiber_app" alt="pub points"></a>
   <a href="https://github.com/d-fiber/fiber_app/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-proprietary-lightgrey.svg" alt="License"></a>
 </p>
 
 <p align="center">
+  <a href="https://pub.dev/documentation/fiber_app/latest/">API reference</a> |
   <a href="https://github.com/d-fiber/fiber_app/tree/main/example">Examples</a> |
   <a href="https://github.com/d-fiber/fiber_app/blob/main/CHANGELOG.md">Changelog</a> |
   <a href="https://github.com/d-fiber/fiber_services">fiber_services</a>
@@ -31,7 +34,11 @@ Screens and their state, routes, texts, assets, dates and prices, the analytics 
 
 ## Installation
 
-`fiber_app` is not on pub.dev yet: a project takes it from this repository by git, next to `fiber_services`. The `analysis_options.yaml` of the app turns on its rules:
+```sh
+flutter pub add fiber_app
+```
+
+The app depends on `fiber_app` and on its services package, which depends on `fiber_services`. The `analysis_options.yaml` of the app turns on its rules:
 
 ```yaml
 include: package:fiber_app/lints.yaml
@@ -56,6 +63,7 @@ Future<void> main() async {
 
 ## Documentation
 
+- [API reference](https://pub.dev/documentation/fiber_app/latest/) for every class and command.
 - [Examples](https://github.com/d-fiber/fiber_app/tree/main/example) for the root widget, the navigator, the typed assets, the strings and the diagnostics of the lints, each on a screen or two.
 - [Changelog](https://github.com/d-fiber/fiber_app/blob/main/CHANGELOG.md) for everything the package offers and the changes of each version.
 
