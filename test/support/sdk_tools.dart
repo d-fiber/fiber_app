@@ -41,6 +41,15 @@ String get dartTool => p.join(_flutterRoot, 'bin', _named('dart'));
 /// The `flutter` tool of the SDK that runs the tests.
 String get flutterTool => p.join(_flutterRoot, 'bin', _named('flutter'));
 
+/// Fetches the dependencies of the app at [folder] from the pub cache, and
+/// from pub.dev when the cache misses one, as on a fresh CI runner whose
+/// cache only holds the dependencies of this package.
+Future<ProcessResult> pubGetCacheFirst(String folder) async {
+  final offline = await Process.run(flutterTool, ['pub', 'get', '--offline'], workingDirectory: folder);
+  if (offline.exitCode == 0) return offline;
+  return Process.run(flutterTool, ['pub', 'get'], workingDirectory: folder);
+}
+
 /// The root of the Flutter SDK that runs the tests.
 String get _flutterRoot {
   final root = Platform.environment['FLUTTER_ROOT'];
