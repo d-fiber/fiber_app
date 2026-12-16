@@ -28,7 +28,7 @@
 // in legal action.
 
 import 'package:fiber_app/fiber_app.dart' show ProviderDebug;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider_devtools_example/counter_page.dart';
 
 void main() {

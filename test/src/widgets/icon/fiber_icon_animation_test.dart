@@ -30,9 +30,9 @@
 import 'package:fiber_app/fiber_app.dart';
 import 'package:fiber_app/src/app/theme/mobile/theme_icon.dart';
 import 'package:fiber_app/src/widgets/icon/icon_particles_painter.dart';
-import 'package:flutter/material.dart' show Icons;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart' show Icons;
 
 const ThemeIcon _heart = ThemeIcon(
   android: IconGlyph(Icons.favorite_border, scale: 1),

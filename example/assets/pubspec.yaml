@@ -10,6 +10,7 @@ dependencies:
     path: ../..
   flutter:
     sdk: flutter
+  material_ui: ^1.14.0
 
 dev_dependencies:
   flutter_svg: ^2.5.1

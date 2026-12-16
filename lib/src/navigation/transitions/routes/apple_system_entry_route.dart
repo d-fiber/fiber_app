@@ -27,8 +27,8 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:fiber_app/src/navigation/transitions/routes/cupertino_entry_route.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 
 /// The system animation of iOS: the Cupertino slide, slower to come back

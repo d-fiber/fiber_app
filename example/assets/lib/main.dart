@@ -29,7 +29,7 @@
 
 import 'package:assets_example/gen/app/assets.g.dart';
 import 'package:fiber_app/fiber_app.dart' hide runApp;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();

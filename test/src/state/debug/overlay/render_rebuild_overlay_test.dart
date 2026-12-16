@@ -33,8 +33,8 @@ import 'package:fiber_app/src/state/debug/overlay/overlay_badge.dart';
 import 'package:fiber_app/src/state/debug/overlay/rebuild_overlay_layer.dart';
 import 'package:fiber_app/src/state/debug/overlay/render_rebuild_overlay.dart';
 import 'package:fiber_app/testing.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart' show RenderConstrainedBox;
+import 'package:material_ui/material_ui.dart';
 
 const _heatColorAtTenRebuildsPerSecond = Color(0xEED50000);
 const _fadedFlashes = Duration(seconds: 2);

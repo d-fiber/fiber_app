@@ -27,7 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:strings_example/gen/app/strings.g.dart';
 
 final class HomePage extends StatelessWidget {

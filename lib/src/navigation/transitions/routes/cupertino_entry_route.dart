@@ -27,9 +27,9 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:fiber_app/src/navigation/pages/entry_route_page.dart';
 import 'package:fiber_app/src/navigation/transitions/routes/entry_route.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 
 /// A route with the Cupertino slide and its back swipe, unless the screen

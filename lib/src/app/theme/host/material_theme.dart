@@ -29,7 +29,7 @@
 
 import 'package:fiber_app/src/app/theme/fiber_app_theme.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The theme the widgets of Material read below `FiberApp`, made from
 /// [theme] in the dark mode when [isDark], the light one otherwise.

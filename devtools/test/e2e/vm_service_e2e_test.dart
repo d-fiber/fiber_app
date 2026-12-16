@@ -43,8 +43,8 @@ import 'package:fiber_provider_devtools/src/model/events/provider_event.dart';
 import 'package:fiber_provider_devtools/src/model/events/rebuild_time_source.dart';
 import 'package:fiber_provider_devtools/src/model/reasons/rebuild_reason_kind.dart';
 import 'package:fiber_provider_devtools/src/service/vm/vm_provider_service.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:vm_service/vm_service.dart';
 import 'package:vm_service/vm_service_io.dart';
 

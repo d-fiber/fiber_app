@@ -27,10 +27,10 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
 import 'package:fiber_app/fiber_app.dart';
 import 'package:fiber_app/src/app/theme/mobile/fiber_icons.g.dart' as mobile;
 import 'package:fiber_app/theme/desktop.dart';
-import 'package:flutter/cupertino.dart' show CupertinoIcons;
 import 'package:flutter/widgets.dart' show IconData;
 import 'package:flutter_test/flutter_test.dart';
 
