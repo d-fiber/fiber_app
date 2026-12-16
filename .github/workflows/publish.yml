@@ -6,7 +6,7 @@ on:
 jobs:
   publish:
     name: Publish to pub.dev
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: startsWith(github.ref, 'refs/tags/fiber_app-v')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     environment: pub.dev
@@ -35,7 +35,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
         run: |
-          version="${TAG#v}"
+          version="${TAG#fiber_app-v}"
           awk -v heading="## $version" '
             $0 == heading { inside = 1; next }
             inside && /^## / { exit }
