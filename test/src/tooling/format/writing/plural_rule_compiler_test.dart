@@ -100,6 +100,13 @@ void main() {
     void compile() => compiler.nameFor('xx');
 
     // Assert
-    expect(compile, throwsA(isA<CldrDataException>()));
+    expect(
+      compile,
+      throwsA(
+        isA<CldrDataException>()
+            .having((error) => error.problem, 'problem', CldrDataProblem.unknownPluralRelation)
+            .having((error) => error.toString(), 'text', 'CldrDataException(unknownPluralRelation): q = 1'),
+      ),
+    );
   });
 }
