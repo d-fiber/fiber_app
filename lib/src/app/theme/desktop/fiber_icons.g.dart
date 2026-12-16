@@ -6,7 +6,7 @@
 
 import 'package:fiber_app/src/app/theme/desktop/theme_icon.dart';
 import 'package:fiber_app/src/widgets/icon/icon_glyph.dart';
-import 'package:flutter/cupertino.dart' show CupertinoIcons;
+import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
 import 'package:flutter/widgets.dart' show IconData, staticIconProvider;
 
 const String _fluent = 'fluentui_system_icons';

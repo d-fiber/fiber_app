@@ -174,7 +174,7 @@ void main() {
       ..writeBytes(file: 'assets/fonts/Poppins-Bold.ttf', bytes: fixtureBytes('fonts/Poppins-Bold.ttf'))
       ..writeBytes(file: 'assets/animations/dot.json', bytes: fixtureBytes('lottie/dot.json'))
       ..writeBytes(file: 'assets/sounds/ding.mp3', bytes: [1, 2, 3]);
-    final pubGet = await Process.run(flutterTool, ['pub', 'get', '--offline'], workingDirectory: app.path);
+    final pubGet = await pubGetCacheFirst(app.path);
 
     // Act
     final generate = await Process.run(dartTool, ['run', 'fiber_app:assets'], workingDirectory: app.path);

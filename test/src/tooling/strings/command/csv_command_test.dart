@@ -207,4 +207,85 @@ void main() {
     expect(outcome.exit, CommandExit.cannotWrite);
     expect(outcome.err, startsWith('Cannot write ${p.join(package, 'lib/gen/app/strings.g.dart')} ('));
   });
+
+  test('clean with --yes removes the unused rows, writes the getters and lists what it removed', () async {
+    // Arrange
+    final package = _packageWith({
+      _csvPath: 'group;id;en\ncommon;next;Next\ncommon;cancel;Cancel\n',
+      'lib/main.dart': 'final label = S.common.next;\n',
+    });
+
+    // Act
+    final outcome = await _execute(
+      command: const CleanStringsCommand(),
+      arguments: const [_csvPath, '--yes'],
+      project: package,
+    );
+
+    // Assert
+    expect(outcome.exit, CommandExit.success);
+    expect(
+      outcome.out,
+      '1 rows to remove from $_csvPath:\n'
+      '  S.common.cancel\n'
+      'Removed 1 rows, wrote lib/gen/app/strings.g.dart\n',
+    );
+    expect(File(p.join(package, _csvPath)).readAsStringSync(), 'group;id;en\ncommon;next;Next\n');
+    expect(File(p.join(package, 'lib/gen/app/strings.g.dart')).readAsStringSync(), isNot(contains('cancel')));
+  });
+
+  test('clean without --yes, refused at the prompt, keeps every row', () async {
+    // Arrange
+    const csv = 'group;id;en\ncommon;next;Next\ncommon;cancel;Cancel\n';
+    final package = _packageWith({_csvPath: csv, 'lib/main.dart': 'final label = S.common.next;\n'});
+
+    // Act
+    final outcome = await _execute(command: const CleanStringsCommand(), arguments: const [_csvPath], project: package);
+
+    // Assert
+    expect(outcome.exit, CommandExit.success);
+    expect(outcome.out, isNot(contains('Removed')));
+    expect(File(p.join(package, _csvPath)).readAsStringSync(), csv);
+  });
+
+  test('clean and unused in a package that uses every string say so and change nothing', () async {
+    // Arrange
+    const csv = 'group;id;en\ncommon;next;Next\n';
+    final package = _packageWith({_csvPath: csv, 'lib/main.dart': 'final label = S.common.next;\n'});
+
+    // Act
+    final clean = await _execute(
+      command: const CleanStringsCommand(),
+      arguments: const [_csvPath, '--yes'],
+      project: package,
+    );
+    final unused = await _execute(
+      command: const UnusedStringsCommand(),
+      arguments: const [_csvPath, '--fail'],
+      project: package,
+    );
+
+    // Assert
+    expect(clean.out, 'Every string is used: nothing to clean.\n');
+    expect(unused.out, 'Every string is used.\n');
+    expect(unused.exit, CommandExit.success);
+    expect(File(p.join(package, _csvPath)).readAsStringSync(), csv);
+  });
+
+  test('a CSV file at the former place ends with noInput and names the place to move it to', () async {
+    // Arrange
+    final package = _packageWith({'lib/src/common/strings.csv': 'group;id;en\ncommon;next;Next\n'});
+
+    // Act
+    final outcome = await _execute(
+      command: const GenerateStringsCommand(),
+      arguments: const ['lib/src/common/strings.csv'],
+      project: package,
+    );
+
+    // Assert
+    expect(outcome.exit, CommandExit.noInput);
+    expect(outcome.err, '${StringsLocation.formerMessage}\n');
+    expect(File(p.join(package, 'lib/gen/app/strings.g.dart')).existsSync(), isFalse);
+  });
 }

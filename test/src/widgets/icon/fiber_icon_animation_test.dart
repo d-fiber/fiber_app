@@ -30,9 +30,9 @@
 import 'package:fiber_app/fiber_app.dart';
 import 'package:fiber_app/src/app/theme/mobile/theme_icon.dart';
 import 'package:fiber_app/src/widgets/icon/icon_particles_painter.dart';
-import 'package:flutter/material.dart' show Icons;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart' show Icons;
 
 const ThemeIcon _heart = ThemeIcon(
   android: IconGlyph(Icons.favorite_border, scale: 1),
@@ -182,6 +182,20 @@ void main() {
 
         // Act
         await _pump(tester, animation: null);
+
+        // Assert
+        expect(tester.hasRunningAnimations, isFalse);
+        expect(find.byType(Opacity), findsNothing);
+        expect(_transforms, findsOneWidget);
+      });
+
+      testWidgets('stops at rest once the icon is given a pulse that plays once', (tester) async {
+        // Arrange
+        await _pump(tester, animation: const IconAnimation.pulse(duration: _duration, isRepeating: true));
+        await tester.pump(_duration * 0.5);
+
+        // Act
+        await _pump(tester, animation: const IconAnimation.pulse(duration: _duration));
 
         // Assert
         expect(tester.hasRunningAnimations, isFalse);

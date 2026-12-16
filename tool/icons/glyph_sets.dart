@@ -89,6 +89,10 @@ enum GlyphSet {
   /// names its glyphs in constants, which its release build keeps.
   // ignore: non_const_argument_for_const_parameter, the code point is read from the sources of the set
   IconData glyph(int codePoint) => IconData(codePoint, fontFamily: family, fontPackage: package);
+
+  /// The set [data] draws from.
+  static GlyphSet of(IconData data) =>
+      values.firstWhere((set) => set.family == data.fontFamily && set.package == data.fontPackage);
 }
 
 /// A glyph of a set, with its name in the set.
@@ -169,6 +173,9 @@ final class GlyphSets {
 
   /// Loads the font of every set into the engine, so that the glyphs draw
   /// as they do in an app.
+  /// The bytes of the font file of [set].
+  Uint8List fontOf(GlyphSet set) => _fontFile(set).readAsBytesSync();
+
   Future<void> load() async {
     for (final set in GlyphSet.values) {
       final bytes = _fontFile(set).readAsBytesSync();

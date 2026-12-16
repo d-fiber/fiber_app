@@ -41,7 +41,7 @@ import 'package:fiber_app/src/navigation/router/app_router.dart';
 import 'package:fiber_app_analytika/fiber_app_analytika.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
 
 /// The root of a Fiber app, which Fiber's `runApp` starts, then shows.
 ///

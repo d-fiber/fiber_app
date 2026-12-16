@@ -28,7 +28,7 @@
 // in legal action.
 
 import 'package:fiber_app/fiber_app.dart';
-import 'package:flutter/material.dart' show Icon, Icons, Text, Theme;
+import 'package:material_ui/material_ui.dart' show Icon, Icons, Text, Theme;
 
 import 'counter_provider.dart';
 

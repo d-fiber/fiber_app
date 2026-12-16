@@ -128,7 +128,7 @@ String _describeType(Element element) {
   void consider(Element candidate) {
     final widget = candidate.widget;
     final name = widget.runtimeType.toString();
-    if (debugIsWidgetLocalCreation(widget)) {
+    if (_isWrittenByApp(widget)) {
       local = name;
     } else if (public == null && !name.startsWith('_') && !_plumbing.contains(name.split('<').first)) {
       public = name;
@@ -144,6 +144,23 @@ String _describeType(Element element) {
   }
   return local ?? public ?? element.widget.runtimeType.toString();
 }
+
+/// Whether [widget] was created by the app or the test, rather than by
+/// Flutter or by its libraries of Material and Cupertino, whose widgets
+/// Flutter takes for those of the app since they are not in its own package.
+bool _isWrittenByApp(Widget widget) {
+  if (!debugIsWidgetLocalCreation(widget)) return false;
+  final node = widget.toDiagnosticsNode().toJsonMap(
+    InspectorSerializationDelegate(service: WidgetInspectorService.instance),
+  );
+  final location = node['creationLocation'];
+  final file = location is Map<String, Object?> ? location['file'] : null;
+  return file is! String || !_designLibrary.hasMatch(file);
+}
+
+/// A file of `material_ui` or `cupertino_ui`, in the pub cache or in a
+/// checkout: `.../material_ui-1.14.0/lib/src/ink_well.dart`.
+final RegExp _designLibrary = RegExp(r'[/\\](material_ui|cupertino_ui)(-[^/\\]+)?[/\\]lib[/\\]');
 
 /// The first text below [root], cut to 30 characters, or `null`.
 String? _firstText(Element root) {

@@ -27,9 +27,13 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'package:fiber_app/fiber_app.dart';
 import 'package:fiber_app/theme/web.dart';
+import 'package:flutter/widgets.dart' show IconData;
 import 'package:flutter_lucide/flutter_lucide.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+IconGlyph _glyph(IconData data) => IconGlyph(data, scale: 1);
 
 void main() {
   group('ThemeIcon of the web', () {
@@ -57,6 +61,32 @@ void main() {
 
       // Assert
       expect(families, <String>{'lucide'});
+    });
+  });
+
+  group('ThemeIcon of the web as a value', () {
+    test('equals an icon of the same glyph, with the same hash', () {
+      // Arrange
+      final icon = ThemeIcon.all(_glyph(LucideIcons.heart));
+
+      // Act
+      final same = ThemeIcon.all(_glyph(LucideIcons.heart));
+
+      // Assert
+      expect(same, icon);
+      expect(same.hashCode, icon.hashCode);
+    });
+
+    test('tells apart icons of another glyph and names its glyph', () {
+      // Arrange
+      final icon = ThemeIcon.all(_glyph(LucideIcons.heart));
+
+      // Act
+      final other = ThemeIcon.all(_glyph(LucideIcons.star));
+
+      // Assert
+      expect(other, isNot(icon));
+      expect(other.toString(), contains('glyph:'));
     });
   });
 }

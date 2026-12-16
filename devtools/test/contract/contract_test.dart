@@ -61,8 +61,8 @@ import 'package:fiber_provider_devtools/src/protocol/provider_extension.dart';
 import 'package:fiber_provider_devtools/src/protocol/provider_protocol.dart';
 import 'package:fiber_provider_devtools/src/service/offline/recorded_event.dart';
 import 'package:fiber_provider_devtools/src/service/offline/recorded_session.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The time between two steps of the recorded session.
 const stepDuration = Duration(milliseconds: 400);

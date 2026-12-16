@@ -27,6 +27,11 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+// The first test builds the analysis context of the Flutter SDK, which takes
+// more than the default 30 seconds on a busy CI runner.
+@Timeout(Duration(minutes: 2))
+library;
+
 import 'package:fiber_app/src/app/theme/desktop/fiber_icons.g.dart' as desktop;
 import 'package:fiber_app/src/app/theme/mobile/fiber_icons.g.dart' as mobile;
 import 'package:fiber_app/src/app/theme/web/fiber_icons.g.dart' as web;

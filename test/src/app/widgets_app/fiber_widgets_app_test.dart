@@ -30,10 +30,10 @@
 import 'package:fiber_app/fiber_app.dart';
 import 'package:fiber_app/src/app/shortcuts/intents/exit_app_intent.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart' show MaterialRectArcTween;
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart' show MaterialRectArcTween;
 
 import '../../../support/stack_router.dart';
 

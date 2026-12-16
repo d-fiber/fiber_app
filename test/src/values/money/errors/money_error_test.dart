@@ -186,4 +186,42 @@ void main() {
     expect(sum(), largest, reason: 'the sum stays exact past an int');
     expect(overflow, throwsA(isA<MoneyOverflowError>()));
   });
+
+  test('a text with no amount names the text and the expected form', () {
+    // Act
+    Money parse() => Money.parse(text: '12,50', currency: .eur);
+
+    // Assert
+    expect(
+      parse,
+      throwsA(
+        isA<InvalidAmountError>()
+            .having((error) => error.text, 'text', '12,50')
+            .having((error) => error.message, 'message', "'12,50' is not a decimal amount such as '19.99' or '-0.5'."),
+      ),
+    );
+  });
+
+  test('an overflow names the minor units and the currency', () {
+    // Arrange
+    const largest = Money.minor(minorUnits: 9223372036854775807, currency: Currency.eur);
+
+    // Act
+    Money add() => largest + const Money.minor(minorUnits: 1, currency: Currency.eur);
+
+    // Assert
+    expect(
+      add,
+      throwsA(
+        isA<MoneyOverflowError>()
+            .having((error) => error.currency, 'currency', Currency.eur)
+            .having((error) => error.minorUnits, 'minorUnits', BigInt.parse('9223372036854775808'))
+            .having(
+              (error) => error.message,
+              'message',
+              '9223372036854775808 minor units of EUR do not fit in an integer.',
+            ),
+      ),
+    );
+  });
 }

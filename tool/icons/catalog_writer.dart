@@ -129,13 +129,13 @@ String writeCatalog(CatalogFamily family, List<CatalogIcon> icons) {
   switch (family) {
     case CatalogFamily.mobile:
       buffer
-        ..writeln("import 'package:flutter/cupertino.dart' show CupertinoIcons;")
-        ..writeln("import 'package:flutter/material.dart' show Icons;")
+        ..writeln("import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;")
+        ..writeln("import 'package:material_ui/material_ui.dart' show Icons;")
         ..writeln("import 'package:flutter/widgets.dart' show staticIconProvider;")
         ..writeln("import 'package:material_symbols_icons/symbols.dart';");
     case CatalogFamily.desktop:
       buffer
-        ..writeln("import 'package:flutter/cupertino.dart' show CupertinoIcons;")
+        ..writeln("import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;")
         ..writeln("import 'package:flutter/widgets.dart' show IconData, staticIconProvider;")
         ..writeln()
         ..writeln("const String _fluent = 'fluentui_system_icons';")

@@ -30,8 +30,8 @@
 import 'dart:io';
 
 import 'package:fiber_app/fiber_app.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 @LogMessages(tag: 'cart')
 abstract final class _CartLogs {
@@ -348,6 +348,30 @@ void main() {
     // Assert
     expect(types, hasLength(28));
     expect(functions, hasLength(11));
+  });
+
+  test('Material and Cupertino come from material_ui and cupertino_ui, which Flutter deprecates its own for', () {
+    // Arrange
+    final libraries = Directory('lib').listSync(recursive: true).whereType<File>().where((file) {
+      return file.path.endsWith('.dart') && !file.path.contains('/gen/');
+    });
+
+    // Act
+    final deprecated = <String>[
+      for (final library in libraries)
+        if (RegExp(
+          r"^(import|export) 'package:(flutter/material|flutter/cupertino)\.dart'",
+          multiLine: true,
+        ).hasMatch(library.readAsStringSync()))
+          library.path,
+    ];
+
+    // Assert
+    expect(deprecated, isEmpty);
+    expect(
+      File('lib/src/flutter/flutter_surface.dart').readAsStringSync(),
+      contains("export 'package:material_ui/material_ui.dart'"),
+    );
   });
 
   test('navigation and the typed assets come from lib/src, not tooling', () {

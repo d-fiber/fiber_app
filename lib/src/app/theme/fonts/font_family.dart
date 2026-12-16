@@ -1339,9 +1339,6 @@ enum FontFamily implements ThemeFontFamily {
   /// FingerPaint.
   fingerPaint,
 
-  /// Finlandica.
-  finlandica,
-
   /// FiraCode.
   firaCode,
 
@@ -4279,9 +4276,6 @@ enum FontFamily implements ThemeFontFamily {
   /// Saira.
   saira,
 
-  /// SairaStencilOne.
-  sairaStencilOne,
-
   /// Salsa.
   salsa,
 
@@ -5554,7 +5548,6 @@ enum FontFamily implements ThemeFontFamily {
     FontFamily.festive => GoogleFonts.festive(textStyle: style),
     FontFamily.figtree => GoogleFonts.figtree(textStyle: style),
     FontFamily.fingerPaint => GoogleFonts.fingerPaint(textStyle: style),
-    FontFamily.finlandica => GoogleFonts.finlandica(textStyle: style),
     FontFamily.firaCode => GoogleFonts.firaCode(textStyle: style),
     FontFamily.firaMono => GoogleFonts.firaMono(textStyle: style),
     FontFamily.firaSans => GoogleFonts.firaSans(textStyle: style),
@@ -6534,7 +6527,6 @@ enum FontFamily implements ThemeFontFamily {
     FontFamily.sahitya => GoogleFonts.sahitya(textStyle: style),
     FontFamily.sail => GoogleFonts.sail(textStyle: style),
     FontFamily.saira => GoogleFonts.saira(textStyle: style),
-    FontFamily.sairaStencilOne => GoogleFonts.sairaStencilOne(textStyle: style),
     FontFamily.salsa => GoogleFonts.salsa(textStyle: style),
     FontFamily.sanchez => GoogleFonts.sanchez(textStyle: style),
     FontFamily.sancreek => GoogleFonts.sancreek(textStyle: style),

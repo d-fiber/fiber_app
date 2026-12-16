@@ -122,5 +122,50 @@ void main() {
       expect(result.total, 20);
       expect(result.changes, hasLength(6));
     });
+
+    test('a map entry: a change is located in its key or its value', () {
+      // Act
+      final value = _diff(a: const MapEntry('a', 1), b: const MapEntry('a', 2));
+      final key = _diff(a: const MapEntry('a', 1), b: const MapEntry('b', 1));
+      final same = _diff(a: const MapEntry('a', 1), b: const MapEntry('a', 1));
+
+      // Assert
+      expect(value, ['select.value 1 → 2']);
+      expect(key, ["select.key 'a' → 'b'"]);
+      expect(same, isEmpty);
+    });
+
+    test('a value after a record is described with no previous value', () {
+      // Act
+      final result = debugSnapshotDiff(before: changedSnapshot, after: snapshotOf([1]));
+
+      // Assert
+      expect(result.changes, ['select (no previous value) → [1]']);
+      expect(result.isRecording, isFalse);
+    });
+
+    test('sets: a change of order, or elements with the same text but not ==, are described', () {
+      // Act
+      final reordered = _diff(a: {1, 2}, b: {2, 1});
+      final sameText = debugSnapshotDiff(
+        before: snapshotOf({_BoxWithoutEquality(1)}),
+        after: snapshotOf({_BoxWithoutEquality(1)}),
+      );
+
+      // Assert
+      expect(reordered, ['select order changed: {1, 2} → {2, 1}']);
+      expect(sameText.changes, ['select {Box(1)} → {Box(1)} (same text, not ==)']);
+      expect(sameText.isSameText, isTrue);
+    });
+
+    test('is empty when nothing changed', () {
+      // Act
+      final unchanged = debugSnapshotDiff(before: snapshotOf([1, 'a']), after: snapshotOf([1, 'a']));
+      final changed = debugSnapshotDiff(before: snapshotOf([1]), after: snapshotOf([2]));
+
+      // Assert
+      expect(unchanged.isEmpty, isTrue);
+      expect(changed.isEmpty, isFalse);
+    });
   });
 }

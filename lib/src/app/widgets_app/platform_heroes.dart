@@ -29,8 +29,8 @@
 
 import 'package:fiber_app/src/app/platform/fiber_platform.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart' show MaterialRectArcTween;
 import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart' show MaterialRectArcTween;
 
 /// The controller of the heroes of [platform]: a hero flies on an arc on
 /// Android, as Material asks, and in a straight line elsewhere.

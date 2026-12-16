@@ -57,7 +57,7 @@ library;
 
 export 'package:fiber_app/src/run_app.dart' show runApp;
 export 'package:flutter/foundation.dart' show listEquals;
-export 'package:flutter/material.dart'
+export 'package:material_ui/material_ui.dart'
     show
         BuildContext,
         MaterialApp,
@@ -123,5 +123,5 @@ export 'package:flutter/material.dart'
         TextInputType,
         FocusNode,
         ScrollController,
-        TextEditingController;
-export 'package:flutter_localizations/flutter_localizations.dart' show GlobalMaterialLocalizations;
+        TextEditingController,
+        GlobalMaterialLocalizations;
