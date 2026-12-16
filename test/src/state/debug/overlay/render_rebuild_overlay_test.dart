@@ -34,6 +34,7 @@ import 'package:fiber_app/src/state/debug/overlay/rebuild_overlay_layer.dart';
 import 'package:fiber_app/src/state/debug/overlay/render_rebuild_overlay.dart';
 import 'package:fiber_app/testing.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart' show RenderConstrainedBox;
 
 const _heatColorAtTenRebuildsPerSecond = Color(0xEED50000);
 const _fadedFlashes = Duration(seconds: 2);
@@ -558,5 +559,69 @@ void main() {
     expect(entry.color, ProviderDebug.renderUpdateColor);
     expect(entry.isVisible, isTrue);
     expect(entry.describe(), contains('1 opacity updates'));
+  });
+
+  testWidgets('a press on a badge that the system cancels prints nothing', (tester) async {
+    // Arrange
+    final vm = VM();
+    await tester.pumpWidget(
+      _app(
+        Provider<VM>.value(
+          value: vm,
+          builder: (context, provider, child) => Center(
+            child: ProviderBuilder<VM>(
+              debugLabel: 'a',
+              select: (p) => p.a,
+              builder: (p) => SizedBox(width: 200, height: 100, child: Text('${p.a}')),
+            ),
+          ),
+        ),
+      ),
+    );
+    await _show(tester);
+    vm.incA();
+    await tester.pump();
+    final badge = _shownOverlay(tester).debugBadges.single.rect;
+
+    // Act
+    final logs = await _captureDebugPrints(() async {
+      final gesture = await tester.startGesture(badge.center);
+      await gesture.cancel();
+      await gesture.removePointer();
+      await tester.pump();
+    });
+
+    // Assert
+    expect(logs, isEmpty);
+  });
+
+  testWidgets('lays out dry at the size of its child, or of the whole space with none', (tester) async {
+    // Arrange
+    const constraints = BoxConstraints(maxWidth: 300, maxHeight: 200);
+    final alone = RenderRebuildOverlay(isAuto: true);
+    final wrapping = RenderRebuildOverlay(isAuto: true)
+      ..child = RenderConstrainedBox(additionalConstraints: BoxConstraints.tight(const Size(40, 30)));
+
+    // Act
+    final aloneSize = alone.getDryLayout(constraints);
+    final wrappingSize = wrapping.getDryLayout(constraints);
+
+    // Assert
+    expect(aloneSize, const Size(300, 200));
+    expect(wrappingSize, const Size(40, 30));
+  });
+
+  testWidgets('follows the view it is given', (tester) async {
+    // Arrange
+    final overlay = RenderRebuildOverlay(isAuto: true);
+
+    // Act
+    overlay.view = tester.view;
+    final shown = overlay.view;
+    overlay.view = null;
+
+    // Assert
+    expect(shown, same(tester.view));
+    expect(overlay.view, isNull);
   });
 }
