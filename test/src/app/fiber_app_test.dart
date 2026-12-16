@@ -27,8 +27,10 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoLocalizations;
 import 'package:fiber_app/fiber_app.dart';
 import 'package:fiber_app/src/app/app_startup.dart';
+import 'package:fiber_app/src/app/theme/shown_theme.dart';
 import 'package:fiber_app/testing.dart';
 import 'package:fiber_log/write.dart' show LogNavigatorObserver;
 import 'package:flutter/foundation.dart' show SynchronousFuture;
@@ -39,13 +41,32 @@ const String _home = 'home';
 
 /// A router of one page, disposed at the end of the test, as the app
 /// owns its router.
-AppRouter _router() {
+AppRouter _router({Widget page = const Text(_home)}) {
   final router = AppRouter(
     initialLocation: '/home',
-    routes: [ViewRoute(path: '/home', view: Text, build: (_) => const Text(_home))],
+    routes: [ViewRoute(path: '/home', view: Text, build: (_) => page)],
   );
   addTearDown(router.dispose);
   return router;
+}
+
+/// The context of a page of Material: a bar, a field and a button, the
+/// widgets that need the theme and the texts of Material.
+late BuildContext _materialContext;
+
+final class _MaterialPage extends StatelessWidget {
+  const _MaterialPage();
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(title: const Text(_home)),
+    body: Builder(
+      builder: (context) {
+        _materialContext = context;
+        return const Column(children: <Widget>[TextField(), BackButton()]);
+      },
+    ),
+  );
 }
 
 String _title() => 'Tasks';
@@ -584,6 +605,58 @@ void main() {
       // Assert
       final root = tester.widget<FiberWidgetsApp>(find.byType(FiberWidgetsApp));
       expect(root.localization, const FiberLocalization(delegates: GlobalMaterialLocalizations.delegates));
+    });
+
+    testWidgets('gives the widgets of material_ui its theme and their texts', (tester) async {
+      // Act
+      await tester.pumpWidget(
+        FiberApp(
+          router: _router(page: const _MaterialPage()),
+          title: _title,
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // Assert
+      final context = _materialContext;
+      final theme = ShownTheme.current.theme!;
+      expect(tester.takeException(), isNull);
+      expect(find.byType(TextField), findsOneWidget);
+      expect(Theme.of(context).scaffoldBackgroundColor, theme.pageColor);
+      expect(Theme.of(context).splashColor, theme.pressedColor);
+      expect(MaterialLocalizations.of(context).backButtonTooltip, 'Back');
+    });
+
+    testWidgets('gives the widgets of cupertino_ui their texts', (tester) async {
+      // Act
+      await tester.pumpWidget(
+        FiberApp(
+          router: _router(page: const _MaterialPage()),
+          title: _title,
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // Assert
+      expect(CupertinoLocalizations.of(_materialContext).todayLabel, 'Today');
+    });
+
+    testWidgets('gives the texts of material_ui in the language of the device', (tester) async {
+      // Arrange
+      _deviceSpeaks(tester, const <Locale>[Locale('fr')]);
+
+      // Act
+      await tester.pumpWidget(
+        FiberApp(
+          router: _router(page: const _MaterialPage()),
+          title: _title,
+          strings: const _StringsDelegate(),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // Assert
+      expect(MaterialLocalizations.of(_materialContext).backButtonTooltip, 'Retour');
     });
 
     testWidgets('shows the language of the device the strings have', (tester) async {
