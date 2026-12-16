@@ -188,6 +188,20 @@ void main() {
         expect(find.byType(Opacity), findsNothing);
         expect(_transforms, findsOneWidget);
       });
+
+      testWidgets('stops at rest once the icon is given a pulse that plays once', (tester) async {
+        // Arrange
+        await _pump(tester, animation: const IconAnimation.pulse(duration: _duration, isRepeating: true));
+        await tester.pump(_duration * 0.5);
+
+        // Act
+        await _pump(tester, animation: const IconAnimation.pulse(duration: _duration));
+
+        // Assert
+        expect(tester.hasRunningAnimations, isFalse);
+        expect(find.byType(Opacity), findsNothing);
+        expect(_transforms, findsOneWidget);
+      });
     });
 
     group('flip', () {

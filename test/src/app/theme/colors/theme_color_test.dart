@@ -79,4 +79,31 @@ void main() {
     expect(faded.dark.a, closeTo(0.5, 0.01));
     expect(faded.dark.r, _black.r);
   });
+
+  test('both gives its color to the light and the dark mode', () {
+    // Arrange
+    final color = _white.withValues(alpha: 0.5);
+
+    // Act
+    final both = ThemeColor.both(color);
+
+    // Assert
+    expect(both.light, color);
+    expect(both.dark, color);
+  });
+
+  test('equals a color of the same two modes, with the same hash, and tells apart another', () {
+    // Arrange
+    final color = ThemeColor(light: _white.withValues(alpha: 0.5), dark: _black);
+
+    // Act
+    final same = ThemeColor(light: _white.withValues(alpha: 0.5), dark: _black);
+    final other = ThemeColor(light: _white, dark: _black.withValues(alpha: 0.5));
+
+    // Assert
+    expect(same, color);
+    expect(same.hashCode, color.hashCode);
+    expect(other, isNot(color));
+    expect(color.toString(), allOf(contains('light:'), contains('dark:')));
+  });
 }
