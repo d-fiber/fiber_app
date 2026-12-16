@@ -352,6 +352,8 @@ void main() {
 
   test('Material and Cupertino come from material_ui and cupertino_ui, which Flutter deprecates its own for', () {
     // Arrange
+    // Only lib/ is read: the DevTools extension in devtools/ stays on
+    // package:flutter/material.dart, the Material of devtools_app_shared 0.5.
     final libraries = Directory('lib').listSync(recursive: true).whereType<File>().where((file) {
       return file.path.endsWith('.dart') && !file.path.contains('/gen/');
     });
