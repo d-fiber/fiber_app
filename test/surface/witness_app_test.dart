@@ -27,7 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/testing.dart' show expect, find, findsOneWidget, testWidgets;
+import 'package:fiber_app/testing.dart' show expect, find, findsOneWidget, hasLength, isNotNull, test, testWidgets;
 
 import 'witness_app.dart';
 
@@ -39,5 +39,15 @@ void main() {
     // Assert
     expect(find.text('Witness'), findsOneWidget);
     expect(find.text('Same'), findsOneWidget);
+  });
+
+  test('a theme file sets the Flutter values of every facet with fiber_app.dart alone', () {
+    // Act
+    final conversions = witnessConversions();
+
+    // Assert
+    expect(witnessSurface.activation?.dragStartBehavior, isNotNull);
+    expect(witnessFacets, hasLength(11));
+    expect(conversions, hasLength(5));
   });
 }
