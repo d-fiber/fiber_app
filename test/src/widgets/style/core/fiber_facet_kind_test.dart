@@ -58,16 +58,18 @@ final class _Sources {
     final context = collection.contextFor(style);
     final facets = <String, ClassElement>{};
     final mixins = <String, MixinElement>{};
-    for (final folder in <String>['facets', 'mixins']) {
-      for (final file in Directory(p.join(style, folder)).listSync().whereType<File>()) {
-        final result = await context.currentSession.getResolvedLibrary(file.path);
-        if (result is! ResolvedLibraryResult) throw StateError('$result');
-        for (final element in result.element.classes) {
-          if (element.name case final name?) facets[name] = element;
-        }
-        for (final element in result.element.mixins) {
-          if (element.name case final name?) mixins[name] = element;
-        }
+    final files = Directory(style).listSync(recursive: true).whereType<File>().where((file) {
+      final name = p.basename(file.path);
+      return (name.startsWith('fiber_') && name.endsWith('_facet.dart')) || name.startsWith('has_');
+    });
+    for (final file in files) {
+      final result = await context.currentSession.getResolvedLibrary(file.path);
+      if (result is! ResolvedLibraryResult) throw StateError('$result');
+      for (final element in result.element.classes) {
+        if (element.name case final name?) facets[name] = element;
+      }
+      for (final element in result.element.mixins) {
+        if (element.name case final name?) mixins[name] = element;
       }
     }
     return _Sources(facets: facets, mixins: mixins);

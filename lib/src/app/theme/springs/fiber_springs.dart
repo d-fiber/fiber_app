@@ -27,8 +27,8 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/widgets/style/values/fiber_motion_spec.dart';
-import 'package:fiber_app/src/widgets/style/values/fiber_spring_token.dart';
+import 'package:fiber_app/src/widgets/style/values/motion/fiber_motion_spec.dart';
+import 'package:fiber_app/src/widgets/style/values/motion/fiber_spring_token.dart';
 
 /// The springs of a theme: how its widgets move, grow and fade, named by
 /// their use as the motion schemes of Material 3 name them.
