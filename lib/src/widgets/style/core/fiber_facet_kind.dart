@@ -489,6 +489,332 @@ enum FiberFacetKind {
     'sharedTransition',
     families: FiberPlatformFamily.values,
     fields: <String>['id', 'motion', 'isContentMorphed', 'isPlaceholderKept', 'flightZIndex', 'flightClip'],
+  ),
+
+  /// How a scrolling area moves, settles and shows its scrollbar.
+  ///
+  /// Held by `FiberScrollFacet`, set through the mixin `HasScroll`.
+  scroll(
+    'scroll',
+    families: FiberPlatformFamily.values,
+    fields: <String>[
+      'physics',
+      'scrollbar',
+      'overscroll',
+      'overscrollColor',
+      'contentPadding',
+      'keyboardDismiss',
+      'clip',
+      'snap',
+      'viewportFraction',
+      'isPaddedAtEnds',
+      'isTopTapScrolling',
+      'snapAlign',
+      'isSnapStopped',
+      'snapPadding',
+      'isChainingPrevented',
+      'isGutterReserved',
+      'edgeFade',
+      'programmaticMotion',
+      'dragDevices',
+      'decelerationRate',
+    ],
+  ),
+
+  /// How a widget changes as the content scrolls: a parallax, a fade across the viewport, a bar that pins,
+  ///
+  /// Held by `FiberScrollEffectFacet`, set through the mixin `HasScrollEffect`.
+  scrollEffect(
+    'scrollEffect',
+    families: FiberPlatformFamily.values,
+    fields: <String>[
+      'parallax',
+      'phases',
+      'pinning',
+      'isTitleCollapsed',
+      'isStretchedOnOverscroll',
+      'isHiddenOnScroll',
+    ],
+  ),
+
+  /// The pull to refresh of a list.
+  ///
+  /// Held by `FiberRefreshFacet`, set through the mixin `HasRefresh`.
+  refresh(
+    'refresh',
+    families: FiberPlatformFamily.values,
+    fields: <String>[
+      'kind',
+      'color',
+      'backgroundColor',
+      'displacement',
+      'edgeOffset',
+      'triggerDistance',
+      'strokeWidth',
+      'triggerMode',
+    ],
+  ),
+
+  /// How an overlay shows: a dialog, a menu, a toast or a sheet, its veil, its place, its motion and how it
+  ///
+  /// Held by `FiberOverlayFacet`, set through the mixin `HasOverlay`.
+  overlay(
+    'overlay',
+    families: FiberPlatformFamily.values,
+    fields: <String>[
+      'barrier',
+      'alignment',
+      'margin',
+      'isSafeAreaKept',
+      'isKeyboardAvoided',
+      'maxWidth',
+      'maxHeight',
+      'transition',
+      'motion',
+      'autoDismissAfter',
+      'isFocusTrapped',
+      'isFocusRestored',
+      'isDragDismissible',
+      'dismissThreshold',
+      'isModal',
+      'backgroundInteractionUpTo',
+      'backgroundEffect',
+      'compactAdaptation',
+      'isPredictiveBack',
+      'maxVisible',
+      'stackGap',
+      'stackMode',
+      'dismissDirections',
+      'isTimerPausedOnHover',
+      'isTimerPausedOnFocus',
+      'isTimerOffWithScreenReader',
+      'isDismissedOnOutsideTap',
+      'isDismissedOnScroll',
+      'isClosedOnSelect',
+      'isHingeAvoided',
+    ],
+  ),
+
+  /// Where a widget is placed next to the one it follows: a badge, a menu, a popover.
+  ///
+  /// Held by `FiberAnchorFacet`, set through the mixin `HasAnchor`.
+  anchor('anchor', families: FiberPlatformFamily.values, fields: <String>['anchor']),
+
+  /// The track, the thumb and the marks of a switch, a checkbox, a slider, a progress bar or a loader.
+  ///
+  /// Held by `FiberIndicatorFacet`, set through the mixin `HasIndicator`.
+  indicator(
+    'indicator',
+    families: FiberPlatformFamily.values,
+    fields: <String>[
+      'trackSize',
+      'thumbSize',
+      'thumbInset',
+      'strokeWidth',
+      'strokeCap',
+      'mark',
+      'markColor',
+      'markStrokeWidth',
+      'trackFill',
+      'thumbFill',
+      'progressFill',
+      'period',
+      'minSegment',
+      'loaderKind',
+      'size',
+      'markPath',
+      'trackGap',
+      'stopIndicator',
+      'wave',
+      'secondaryProgressFill',
+      'tickMarks',
+      'valueIndicator',
+      'thumbExtent',
+      'isElastic',
+      'fillByValue',
+      'tickCount',
+      'isOnOffLabelsShown',
+      'minThumbSeparation',
+      'overlappingStrokeColor',
+    ],
+  ),
+
+  /// The dots that show the current page of a carousel.
+  ///
+  /// Held by `FiberPageIndicatorFacet`, set through the mixin `HasPageIndicator`.
+  pageIndicator(
+    'pageIndicator',
+    families: FiberPlatformFamily.values,
+    fields: <String>['dotSize', 'activeDotSize', 'dotSpacing', 'dotShape', 'dotFill', 'effect', 'maxVisibleDots'],
+  ),
+
+  /// The cursor, the selection, the label and the keyboard of a field.
+  ///
+  /// Held by `FiberInputFacet`, set through the mixin `HasInput`.
+  input(
+    'input',
+    families: FiberPlatformFamily.values,
+    fields: <String>[
+      'cursorColor',
+      'cursorWidth',
+      'cursorHeight',
+      'cursorRadius',
+      'isCursorBlinking',
+      'isCursorOpacityAnimated',
+      'selectionColor',
+      'selectionHandleColor',
+      'isMagnifierEnabled',
+      'obscuringCharacter',
+      'keyboardAppearance',
+      'scrollPadding',
+      'labelBehavior',
+      'isLabelAlignedWithHint',
+      'isDense',
+      'isCounterShown',
+      'minLines',
+      'isAutoGrowing',
+      'textAlignVertical',
+      'selectionHeightStyle',
+      'selectionWidthStyle',
+      'misspelledStyle',
+      'cursorOffset',
+      'cursorShape',
+      'hintFade',
+      'isHintHiddenOnFocus',
+      'selectionToolbar',
+      'magnifier',
+      'isLastCharacterShown',
+    ],
+  ),
+
+  /// How an image covers its room, what shows while it loads or when it fails, and how it comes in.
+  ///
+  /// Held by `FiberImageFacet`, set through the mixin `HasImage`.
+  image(
+    'image',
+    families: FiberPlatformFamily.values,
+    fields: <String>[
+      'fit',
+      'alignment',
+      'repeat',
+      'filterQuality',
+      'isAntiAliased',
+      'centerSlice',
+      'isTextDirectionMatched',
+      'placeholder',
+      'fadeIn',
+      'isGaplessPlayback',
+      'errorPlaceholder',
+      'isAnimationPausedWhenReducedMotion',
+      'loopCount',
+    ],
+  ),
+
+  /// The line between two widgets, such as between the rows of a list.
+  ///
+  /// Held by `FiberSeparatorFacet`, set through the mixin `HasSeparator`.
+  separator(
+    'separator',
+    families: FiberPlatformFamily.values,
+    fields: <String>[
+      'color',
+      'thickness',
+      'indent',
+      'endIndent',
+      'isBetweenOnly',
+      'style',
+      'fill',
+      'extent',
+      'axis',
+      'indentMode',
+      'isHiddenNextToActive',
+      'dashPattern',
+      'cap',
+      'isHairline',
+    ],
+  ),
+
+  /// How a widget is dragged: the directions, the points it settles on, the look while it is lifted, the handle of
+  ///
+  /// Held by `FiberDragFacet`, set through the mixin `HasDrag`.
+  drag(
+    'drag',
+    families: FiberPlatformFamily.values,
+    fields: <String>[
+      'directions',
+      'dismissThreshold',
+      'flingVelocity',
+      'resistance',
+      'isEnabled',
+      'snapPoints',
+      'isHandleShown',
+      'thresholds',
+      'startDelay',
+      'lift',
+      'sourceOpacity',
+      'autoScroll',
+      'handle',
+      'isSystemGestureEdgeAvoided',
+    ],
+  ),
+
+  /// How a row shows the actions under it as it is swiped.
+  ///
+  /// Held by `FiberSwipeActionsFacet`, set through the mixin `HasSwipeActions`.
+  swipeActions(
+    'swipeActions',
+    families: FiberPlatformFamily.values,
+    fields: <String>[
+      'revealMode',
+      'isFullSwipeEnabled',
+      'fullSwipeThreshold',
+      'actionExtent',
+      'motion',
+      'isClosedOnScroll',
+      'isClosedOnOtherOpen',
+    ],
+  ),
+
+  /// How a widget lifts into a preview with its menu, on a long press.
+  ///
+  /// Held by `FiberPreviewFacet`, set through the mixin `HasPreview`.
+  preview(
+    'preview',
+    families: FiberPlatformFamily.values,
+    fields: <String>['liftScale', 'background', 'previewShape', 'motion', 'isMenuAttached'],
+  ),
+
+  /// How a section folds and unfolds: its chevron, what opens it, and whether its content stays while it is
+  ///
+  /// Held by `FiberCollapseFacet`, set through the mixin `HasCollapse`.
+  collapse(
+    'collapse',
+    families: FiberPlatformFamily.values,
+    fields: <String>['chevronRotation', 'chevronPosition', 'isStateKept', 'headerTapArea'],
+  ),
+
+  /// The window of a desktop app: its material, its title bar and its corners.
+  ///
+  /// Held by `FiberWindowFacet`, set through the mixin `HasWindow`.
+  window(
+    'window',
+    families: <FiberPlatformFamily>[FiberPlatformFamily.desktop],
+    fields: <String>['material', 'titleBarStyle', 'isFullSizeContent', 'cornerPreference', 'trafficLightsOffset'],
+  ),
+
+  /// The bars of the system over and under a screen, on a phone: the colors of their icons and their background.
+  ///
+  /// Held by `FiberSystemBarsFacet`, set through the mixin `HasSystemBars`.
+  systemBars(
+    'systemBars',
+    families: <FiberPlatformFamily>[FiberPlatformFamily.mobile],
+    fields: <String>[
+      'statusBarIconBrightness',
+      'navigationBarColor',
+      'navigationBarIconBrightness',
+      'isContrastEnforced',
+      'isEdgeToEdge',
+    ],
   );
 
   /// The name of the field of a style that holds the facet, and of the

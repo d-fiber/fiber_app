@@ -56,4 +56,34 @@ void main() {
     expect(merged, japanese);
     expect(arabic.merge(null), arabic);
   });
+  test('merge of a drag threshold and of a threshold fill takes every field of the other', () {
+    // Arrange
+    const up = FiberDragThreshold(direction: FiberDragDirection.up, threshold: 0.3);
+    const down = FiberDragThreshold(direction: FiberDragDirection.down, threshold: 0.6);
+    const low = FiberThresholdFill(threshold: 0.2, fill: FiberFill.color(Color(0xFFFF0000)));
+    const high = FiberThresholdFill(threshold: 0.8, fill: FiberFill.color(Color(0xFF00FF00)));
+
+    // Act
+    final mergedThreshold = up.merge(down);
+    final mergedFill = low.merge(high);
+
+    // Assert
+    expect(mergedThreshold, down);
+    expect(up.merge(null), up);
+    expect(mergedFill, high);
+    expect(low.merge(null), low);
+  });
+
+  test('an image placeholder built at run time equals its constant twin', () {
+    // Arrange
+    final size = <double>[24].first;
+
+    // Act
+    final placeholder = FiberIconPlaceholder(size: size);
+    const build = FiberNoPlaceholder.new;
+
+    // Assert
+    expect(placeholder, const FiberIconPlaceholder(size: 24));
+    expect(build(), const FiberNoPlaceholder());
+  });
 }

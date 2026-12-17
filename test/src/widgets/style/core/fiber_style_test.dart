@@ -186,6 +186,92 @@ final class _EveryContentStyle extends FiberStyle
   });
 }
 
+final class _EveryFamilyStyle extends FiberStyle
+    with
+        HasScroll,
+        HasScrollEffect,
+        HasRefresh,
+        HasOverlay,
+        HasAnchor,
+        HasIndicator,
+        HasPageIndicator,
+        HasInput,
+        HasImage,
+        HasSeparator,
+        HasDrag,
+        HasSwipeActions,
+        HasPreview,
+        HasCollapse,
+        HasWindow,
+        HasSystemBars {
+  @override
+  final FiberScrollFacet? scroll;
+
+  @override
+  final FiberScrollEffectFacet? scrollEffect;
+
+  @override
+  final FiberRefreshFacet? refresh;
+
+  @override
+  final FiberOverlayFacet? overlay;
+
+  @override
+  final FiberAnchorFacet? anchor;
+
+  @override
+  final FiberIndicatorFacet? indicator;
+
+  @override
+  final FiberPageIndicatorFacet? pageIndicator;
+
+  @override
+  final FiberInputFacet? input;
+
+  @override
+  final FiberImageFacet? image;
+
+  @override
+  final FiberSeparatorFacet? separator;
+
+  @override
+  final FiberDragFacet? drag;
+
+  @override
+  final FiberSwipeActionsFacet? swipeActions;
+
+  @override
+  final FiberPreviewFacet? preview;
+
+  @override
+  final FiberCollapseFacet? collapse;
+
+  @override
+  final FiberWindowFacet? window;
+
+  @override
+  final FiberSystemBarsFacet? systemBars;
+
+  const _EveryFamilyStyle({
+    this.scroll,
+    this.scrollEffect,
+    this.refresh,
+    this.overlay,
+    this.anchor,
+    this.indicator,
+    this.pageIndicator,
+    this.input,
+    this.image,
+    this.separator,
+    this.drag,
+    this.swipeActions,
+    this.preview,
+    this.collapse,
+    this.window,
+    this.systemBars,
+  });
+}
+
 enum _GalleryPart { tile, caption }
 
 final class _GalleryStyle extends FiberComposedStyle<_GalleryPart> with HasGrid {
@@ -285,19 +371,30 @@ void main() {
     expect(const FiberPart<_GalleryPart>(name: _GalleryPart.caption, style: _BadgeStyle()), isNot(part));
   });
 
-  test('the pointer and the keyboard are left out on mobile, the haptics on the web, the rest written everywhere', () {
-    // Arrange
-    const kinds = FiberFacetKind.values;
+  test(
+    'the pointer, the keyboard and the window are left out on mobile, the haptics and the system bars on the web',
+    () {
+      // Arrange
+      const kinds = FiberFacetKind.values;
 
-    // Act
-    List<FiberFacetKind> leftOut(FiberPlatformFamily family) =>
-        kinds.where((kind) => !kind.isWrittenFor(family)).toList();
+      // Act
+      List<FiberFacetKind> leftOut(FiberPlatformFamily family) =>
+          kinds.where((kind) => !kind.isWrittenFor(family)).toList();
 
-    // Assert
-    expect(leftOut(FiberPlatformFamily.mobile), <FiberFacetKind>[FiberFacetKind.pointer, FiberFacetKind.keyboard]);
-    expect(leftOut(FiberPlatformFamily.desktop), isEmpty);
-    expect(leftOut(FiberPlatformFamily.web), <FiberFacetKind>[FiberFacetKind.haptics]);
-  });
+      // Assert
+      expect(leftOut(FiberPlatformFamily.mobile), <FiberFacetKind>[
+        FiberFacetKind.pointer,
+        FiberFacetKind.keyboard,
+        FiberFacetKind.window,
+      ]);
+      expect(leftOut(FiberPlatformFamily.desktop), <FiberFacetKind>[FiberFacetKind.systemBars]);
+      expect(leftOut(FiberPlatformFamily.web), <FiberFacetKind>[
+        FiberFacetKind.haptics,
+        FiberFacetKind.window,
+        FiberFacetKind.systemBars,
+      ]);
+    },
+  );
 
   test('each kind is named after its parameter, with no two alike', () {
     // Arrange
@@ -312,7 +409,9 @@ void main() {
     expect(kinds.map((kind) => kind.name), <String>[
       'sizing', 'spacing', 'layout', 'shape', 'background', 'border', 'focusRing', 'shadow', 'effects', 'grid', //
       'table', 'placeholder', 'foreground', 'typography', 'feedback', 'haptics', 'motion', 'pointer', 'keyboard', //
-      'activation', 'accessibility', 'sound', 'symbol', 'attention', 'stateEvent', 'sharedTransition',
+      'activation', 'accessibility', 'sound', 'symbol', 'attention', 'stateEvent', 'sharedTransition', 'scroll', //
+      'scrollEffect', 'refresh', 'overlay', 'anchor', 'indicator', 'pageIndicator', 'input', 'image', 'separator', //
+      'drag', 'swipeActions', 'preview', 'collapse', 'window', 'systemBars',
     ]);
   });
 
@@ -424,5 +523,54 @@ void main() {
       ),
     );
     expect(style, isNot(const _EveryContentStyle()));
+  });
+  test('a style with every facet of a family of widgets declares them all, in the order of the kinds', () {
+    // Arrange
+    const style = _EveryFamilyStyle(
+      scroll: FiberScrollFacet(),
+      scrollEffect: FiberScrollEffectFacet(),
+      refresh: FiberRefreshFacet(),
+      overlay: FiberOverlayFacet(),
+      anchor: FiberAnchorFacet(),
+      indicator: FiberIndicatorFacet(),
+      pageIndicator: FiberPageIndicatorFacet(),
+      input: FiberInputFacet(),
+      image: FiberImageFacet(),
+      separator: FiberSeparatorFacet(),
+      drag: FiberDragFacet(),
+      swipeActions: FiberSwipeActionsFacet(),
+      preview: FiberPreviewFacet(),
+      collapse: FiberCollapseFacet(),
+      window: FiberWindowFacet(),
+      systemBars: FiberSystemBarsFacet(),
+    );
+
+    // Act
+    final facets = style.facets;
+
+    // Assert
+    expect(facets, FiberFacetKind.values.skip(26));
+    expect(
+      style,
+      const _EveryFamilyStyle(
+        scroll: FiberScrollFacet(),
+        scrollEffect: FiberScrollEffectFacet(),
+        refresh: FiberRefreshFacet(),
+        overlay: FiberOverlayFacet(),
+        anchor: FiberAnchorFacet(),
+        indicator: FiberIndicatorFacet(),
+        pageIndicator: FiberPageIndicatorFacet(),
+        input: FiberInputFacet(),
+        image: FiberImageFacet(),
+        separator: FiberSeparatorFacet(),
+        drag: FiberDragFacet(),
+        swipeActions: FiberSwipeActionsFacet(),
+        preview: FiberPreviewFacet(),
+        collapse: FiberCollapseFacet(),
+        window: FiberWindowFacet(),
+        systemBars: FiberSystemBarsFacet(),
+      ),
+    );
+    expect(style, isNot(const _EveryFamilyStyle()));
   });
 }
