@@ -33,7 +33,7 @@ import 'package:fiber_provider_devtools/src/views/timeline/rebuild_tile.dart';
 import 'package:fiber_provider_devtools/src/views/timeline/timeline_toolbar.dart';
 import 'package:fiber_provider_devtools/src/views/timeline/useless_notify_tile.dart';
 import 'package:fiber_provider_devtools/src/views/widgets/empty_message.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The live list of the rebuilds and useless notifies, newest first, under
 /// its filters.

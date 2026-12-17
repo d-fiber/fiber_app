@@ -29,7 +29,7 @@
 
 import 'package:fiber_provider_devtools/src/model/events/provider_event.dart';
 import 'package:fiber_provider_devtools/src/views/widgets/color_tag.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A tag in the color of the reason of a build, with the description of
 /// the reason in a tooltip.

@@ -1,3 +1,8 @@
+## 1.1.2
+
+* Raises the constraints of the dependencies to their latest versions: `fiber_app_lints` 1.2.0, `fiber_env` 1.0.1, `fiber_lint` 1.0.2, `fiber_log` 1.1.1, `fiber_observable` 1.0.1, `fiber_parity` 1.0.1, `analyzer` 14.8, `build_runner` 2.17.2 (still below 2.18, whose internals `fiber build` reads), `dart_style`, `flutter_svg`, `flutter_lucide`, `glob`, `intl`, `meta`, `clock`, `fake_async` and `yaml_edit`. The plugin named in `lints.yaml` follows `fiber_app_lints` 1.2.0.
+* The DevTools extension takes `devtools_app_shared` and `devtools_extensions` 0.6 and `package:material_ui` instead of `package:flutter/material.dart`, which Flutter 3.50 deprecates; the extension in `extension/devtools` is built again.
+
 ## 1.1.1
 
 * The builder `fiber_app|widgets` finds `FiberSurfaceStyle` through the files of the app `theme.dart` imports, such as `surfaces.dart` or `colors.dart`, which import `fiber_app.dart`: the `Pressable` and the `Bounceable` of an app whose `theme.dart` imports only the theme library of its family now take one parameter per facet, as 1.1.0 says.

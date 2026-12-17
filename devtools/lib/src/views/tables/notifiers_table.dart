@@ -30,7 +30,7 @@
 import 'package:fiber_provider_devtools/src/model/stats/notifier_info.dart';
 import 'package:fiber_provider_devtools/src/views/style/display_format.dart';
 import 'package:fiber_provider_devtools/src/views/style/style_tokens.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// One row per notifier: its counters and the places that made useless
 /// notifies, with their stacks in tooltips.

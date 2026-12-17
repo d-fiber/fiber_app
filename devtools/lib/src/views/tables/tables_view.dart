@@ -32,7 +32,7 @@ import 'package:fiber_provider_devtools/src/model/stats/stats_snapshot.dart';
 import 'package:fiber_provider_devtools/src/views/tables/builders_table.dart';
 import 'package:fiber_provider_devtools/src/views/tables/notifiers_table.dart';
 import 'package:fiber_provider_devtools/src/views/widgets/empty_message.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The per-builder and per-notifier stats, then the hints of the runtime.
 ///

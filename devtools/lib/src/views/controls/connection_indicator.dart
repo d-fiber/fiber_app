@@ -28,7 +28,7 @@
 // in legal action.
 
 import 'package:fiber_provider_devtools/src/views/controls/connection_status.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A colored dot followed by the [ConnectionStatus] of the app.
 final class ConnectionIndicator extends StatelessWidget {

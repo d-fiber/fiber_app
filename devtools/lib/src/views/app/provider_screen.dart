@@ -32,7 +32,7 @@ import 'package:fiber_provider_devtools/src/views/controls/controls_bar.dart';
 import 'package:fiber_provider_devtools/src/views/graph/graph_view.dart';
 import 'package:fiber_provider_devtools/src/views/tables/tables_view.dart';
 import 'package:fiber_provider_devtools/src/views/timeline/timeline_view.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The controls on top, then the Timeline, Builders & notifiers and Graph
 /// tabs.

@@ -30,7 +30,7 @@
 import 'package:fiber_provider_devtools/src/model/reasons/rebuild_reason_name.dart';
 import 'package:fiber_provider_devtools/src/views/style/display_format.dart';
 import 'package:fiber_provider_devtools/src/views/widgets/color_tag.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// One colored tag per rebuild reason with its count, such as
 /// `selectChanged ×2`, or a dash when there is none.

@@ -33,7 +33,7 @@ import 'package:fiber_provider_devtools/src/views/style/display_format.dart';
 import 'package:fiber_provider_devtools/src/views/tables/efficacy_cell.dart';
 import 'package:fiber_provider_devtools/src/views/tables/reasons_breakdown.dart';
 import 'package:fiber_provider_devtools/src/views/widgets/reason_chip.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// One row per `ProviderBuilder`: its notifier, its counters, how well its
 /// `select` filters, and the reasons of its builds.

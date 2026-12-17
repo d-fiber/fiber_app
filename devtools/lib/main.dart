@@ -30,7 +30,7 @@
 import 'package:devtools_extensions/devtools_extensions.dart';
 import 'package:fiber_provider_devtools/src/views/app/demo_extension_body.dart';
 import 'package:fiber_provider_devtools/src/views/app/vm_extension_body.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Whether the extension replays a recorded session instead of reading a
 /// running app.

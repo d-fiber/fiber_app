@@ -31,7 +31,7 @@ import 'package:fiber_provider_devtools/src/controller/graph/graph_node.dart';
 import 'package:fiber_provider_devtools/src/model/stats/consumer_info.dart';
 import 'package:fiber_provider_devtools/src/model/stats/notifier_info.dart';
 import 'package:fiber_provider_devtools/src/views/style/style_tokens.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The box of a graph node: its label, a line of counters, and the details
 /// in a tooltip.

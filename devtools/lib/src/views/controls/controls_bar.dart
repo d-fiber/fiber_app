@@ -35,7 +35,7 @@ import 'package:fiber_provider_devtools/src/views/controls/connection_indicator.
 import 'package:fiber_provider_devtools/src/views/controls/connection_status.dart';
 import 'package:fiber_provider_devtools/src/views/widgets/labeled_checkbox.dart';
 import 'package:fiber_provider_devtools/src/views/widgets/labeled_switch.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The connection status, the tracking, overlay and `explainRebuilds`
 /// switches, the refresh and reset buttons, and a summary of the stats.

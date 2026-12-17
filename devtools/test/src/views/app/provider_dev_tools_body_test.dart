@@ -33,8 +33,8 @@ import 'package:fiber_provider_devtools/src/service/offline/fake_provider_servic
 import 'package:fiber_provider_devtools/src/views/app/provider_dev_tools_body.dart';
 import 'package:fiber_provider_devtools/src/views/timeline/rebuild_tile.dart';
 import 'package:fiber_provider_devtools/src/views/timeline/useless_notify_tile.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../support/recorded_session_fixture.dart';
 import '../../../support/widget_harness.dart';

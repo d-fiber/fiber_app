@@ -33,7 +33,7 @@ import 'package:fiber_provider_devtools/src/views/graph/graph_edges_painter.dart
 import 'package:fiber_provider_devtools/src/views/graph/graph_node_box.dart';
 import 'package:fiber_provider_devtools/src/views/widgets/empty_message.dart';
 import 'package:fiber_provider_devtools/src/views/widgets/labeled_checkbox.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The notifiers on the left, linked to the builders listening to them on
 /// the right, in a view that zooms and pans.

@@ -31,7 +31,7 @@ import 'package:fiber_provider_devtools/src/model/events/provider_event.dart';
 import 'package:fiber_provider_devtools/src/views/style/style_tokens.dart';
 import 'package:fiber_provider_devtools/src/views/timeline/timeline_tile_frame.dart';
 import 'package:fiber_provider_devtools/src/views/widgets/color_tag.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A row of the timeline for a `notifyListeners()` that rebuilt nothing,
 /// in red, with the place it came from.
