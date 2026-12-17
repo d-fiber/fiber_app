@@ -134,14 +134,31 @@ ThemeStyles _stylesOf({
   );
 }
 
-/// The class [name] exported by a library [library] imports, null when none
-/// does.
+/// The class [name] exported by a library [library] imports, or by a
+/// library one of the files of the app it imports imports, such as
+/// `fiber_app.dart` through `surfaces.dart` when `theme.dart` itself only
+/// imports the theme library of its family; null when none does.
 InterfaceElement? _importedClass({required LibraryElement library, required String name}) {
-  for (final import in library.firstFragment.libraryImports) {
-    final element = import.importedLibrary?.exportNamespace.get2(name);
-    if (element is InterfaceElement) return element;
+  final seen = <LibraryElement>{library};
+  final waiting = <LibraryElement>[library];
+  while (waiting.isNotEmpty) {
+    final current = waiting.removeAt(0);
+    for (final import in current.firstFragment.libraryImports) {
+      final imported = import.importedLibrary;
+      if (imported == null) continue;
+      final element = imported.exportNamespace.get2(name);
+      if (element is InterfaceElement) return element;
+      if (seen.add(imported) && _packageOf(imported) == _packageOf(library)) waiting.add(imported);
+    }
   }
   return null;
+}
+
+/// The package of [library], such as `app` for `package:app/main.dart`,
+/// null outside a package.
+String? _packageOf(LibraryElement library) {
+  final uri = library.uri;
+  return uri.scheme == 'package' ? uri.pathSegments.first : null;
 }
 
 /// The facets of [style], one for each of its mixins marked with
