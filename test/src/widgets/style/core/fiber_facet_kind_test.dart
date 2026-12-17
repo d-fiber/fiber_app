@@ -48,17 +48,17 @@ final class _Sources {
   const _Sources({required this.facets, required this.mixins});
 
   static Future<_Sources> read() async {
-    final style = p.normalize(p.absolute('lib/src/widgets/style'));
+    final widgets = p.normalize(p.absolute('lib/src/widgets'));
     final config = jsonDecode(File('.dart_tool/package_config.json').readAsStringSync()) as Map<String, Object?>;
     final packages = (config['packages']! as List<Object?>).cast<Map<String, Object?>>();
     final flutter = packages.firstWhere((package) => package['name'] == 'flutter');
     final flutterRoot = p.fromUri(Directory('.dart_tool').absolute.uri.resolve('${flutter['rootUri']}'));
     final sdk = p.normalize(p.join(flutterRoot, '..', '..', 'bin', 'cache', 'dart-sdk'));
-    final collection = AnalysisContextCollection(includedPaths: <String>[style], sdkPath: sdk);
-    final context = collection.contextFor(style);
+    final collection = AnalysisContextCollection(includedPaths: <String>[widgets], sdkPath: sdk);
+    final context = collection.contextFor(widgets);
     final facets = <String, ClassElement>{};
     final mixins = <String, MixinElement>{};
-    final files = Directory(style).listSync(recursive: true).whereType<File>().where((file) {
+    final files = Directory(widgets).listSync(recursive: true).whereType<File>().where((file) {
       final name = p.basename(file.path);
       return (name.startsWith('fiber_') && name.endsWith('_facet.dart')) || name.startsWith('has_');
     });

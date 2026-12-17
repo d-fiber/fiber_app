@@ -31,9 +31,9 @@ import 'dart:async';
 
 import 'package:fiber_app/src/app/platform/fiber_platform_family.dart';
 import 'package:fiber_app/src/app/theme/shown_theme.dart';
+import 'package:fiber_app/src/widgets/interaction/haptics/fiber_haptic_trigger.dart';
 import 'package:fiber_app/src/widgets/interaction/styled_surface.dart';
 import 'package:fiber_app/src/widgets/pointer/click_cursor.dart';
-import 'package:fiber_app/src/widgets/style/interaction/haptics/fiber_haptic_trigger.dart';
 import 'package:fiber_app/src/widgets/style/state/fiber_active_states.dart';
 import 'package:fiber_app/src/widgets/surface/fiber_surface_style.dart';
 import 'package:flutter/services.dart';

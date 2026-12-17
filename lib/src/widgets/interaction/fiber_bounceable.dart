@@ -28,10 +28,10 @@
 // in legal action.
 
 import 'package:fiber_app/src/app/theme/shown_theme.dart';
+import 'package:fiber_app/src/values/motion/fiber_motion_spec.dart';
+import 'package:fiber_app/src/widgets/effect/feedback/fiber_feedback_effect.dart';
 import 'package:fiber_app/src/widgets/interaction/fiber_pressable.dart';
 import 'package:fiber_app/src/widgets/interaction/styled_surface.dart';
-import 'package:fiber_app/src/widgets/style/effect/feedback/fiber_feedback_effect.dart';
-import 'package:fiber_app/src/widgets/style/values/motion/fiber_motion_spec.dart';
 import 'package:fiber_app/src/widgets/surface/fiber_surface_style.dart';
 import 'package:flutter/widgets.dart';
 
