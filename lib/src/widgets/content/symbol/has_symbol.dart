@@ -27,30 +27,30 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/widgets/content/symbol/fiber_symbol_facet.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_facet_kind.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_facet_mixin.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_style.dart';
+import 'package:fiber_app/src/widgets/content/symbol/symbol_facet.dart';
+import 'package:fiber_app/src/widgets/style/core/facet_kind.dart';
+import 'package:fiber_app/src/widgets/style/core/facet_mixin.dart';
+import 'package:fiber_app/src/widgets/style/core/style.dart';
 import 'package:fiber_parity/fiber_parity.dart';
 
 /// The symbol facet of a style: a style that mixes it in lets the app
 /// set its [symbol], and its widget takes a `symbol:` to change it on one screen.
 ///
 /// ```dart
-/// final class CardStyle extends FiberStyle with HasSymbol {
+/// final class CardStyle extends Style with HasSymbol {
 ///   @override
-///   final FiberSymbolFacet? symbol;
+///   final SymbolFacet? symbol;
 ///
 ///   const CardStyle({this.symbol});
 /// }
 /// ```
-@FiberFacetMixin(FiberFacetKind.symbol)
-base mixin HasSymbol on FiberStyle {
+@FacetMixin(FacetKind.symbol)
+base mixin HasSymbol on Style {
   /// The symbol of the style, left to the widget when null.
-  FiberSymbolFacet? get symbol;
+  SymbolFacet? get symbol;
 
   @override
-  List<FiberFacetKind> get facets => <FiberFacetKind>[...super.facets, FiberFacetKind.symbol];
+  List<FacetKind> get facets => <FacetKind>[...super.facets, FacetKind.symbol];
 
   @override
   void props(ParityProps props) {

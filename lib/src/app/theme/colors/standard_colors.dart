@@ -27,10 +27,10 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/app/theme/colors/fiber_action_colors.dart';
-import 'package:fiber_app/src/app/theme/colors/fiber_background_colors.dart';
-import 'package:fiber_app/src/app/theme/colors/fiber_colors.dart';
-import 'package:fiber_app/src/app/theme/colors/fiber_text_colors.dart';
+import 'package:fiber_app/src/app/theme/colors/base_action_colors.dart';
+import 'package:fiber_app/src/app/theme/colors/base_background_colors.dart';
+import 'package:fiber_app/src/app/theme/colors/base_colors.dart';
+import 'package:fiber_app/src/app/theme/colors/base_text_colors.dart';
 import 'package:fiber_app/src/app/theme/colors/theme_color.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
@@ -38,35 +38,35 @@ import 'package:flutter/painting.dart';
 /// The colors of an app that gives no theme: a red brand on a light grey
 /// background, the same values `fiber create` writes for a new app.
 @internal
-final class StandardColors extends FiberColors {
+final class StandardColors extends BaseColors {
   /// The colors of the standard theme.
   const StandardColors();
 
   @override
-  FiberActionColors get action => const _Action();
+  BaseActionColors get action => const _Action();
 
   @override
-  FiberBackgroundColors get background => const _Background();
+  BaseBackgroundColors get background => const _Background();
 
   @override
-  FiberTextColors get text => const _Text();
+  BaseTextColors get text => const _Text();
 }
 
-final class _Action extends FiberActionColors {
+final class _Action extends BaseActionColors {
   const _Action();
 
   @override
   Color get primary => const ThemeColor(light: Color(0xFFFA062B), dark: Color(0xFFFA062B)).color;
 }
 
-final class _Background extends FiberBackgroundColors {
+final class _Background extends BaseBackgroundColors {
   const _Background();
 
   @override
   Color get primary => const ThemeColor(light: Color(0xFFF2F1F6), dark: Color(0xFF0B0B0C)).color;
 }
 
-final class _Text extends FiberTextColors {
+final class _Text extends BaseTextColors {
   const _Text();
 
   @override

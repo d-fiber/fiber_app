@@ -27,30 +27,30 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/widgets/box/focus_ring/fiber_focus_ring_facet.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_facet_kind.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_facet_mixin.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_style.dart';
+import 'package:fiber_app/src/widgets/box/focus_ring/focus_ring_facet.dart';
+import 'package:fiber_app/src/widgets/style/core/facet_kind.dart';
+import 'package:fiber_app/src/widgets/style/core/facet_mixin.dart';
+import 'package:fiber_app/src/widgets/style/core/style.dart';
 import 'package:fiber_parity/fiber_parity.dart';
 
 /// The focus ring facet of a style: a style that mixes it in lets the app
 /// set its [focusRing], and its widget takes a `focusRing:` to change it on one screen.
 ///
 /// ```dart
-/// final class CardStyle extends FiberStyle with HasFocusRing {
+/// final class CardStyle extends Style with HasFocusRing {
 ///   @override
-///   final FiberFocusRingFacet? focusRing;
+///   final FocusRingFacet? focusRing;
 ///
 ///   const CardStyle({this.focusRing});
 /// }
 /// ```
-@FiberFacetMixin(FiberFacetKind.focusRing)
-base mixin HasFocusRing on FiberStyle {
+@FacetMixin(FacetKind.focusRing)
+base mixin HasFocusRing on Style {
   /// The focusRing of the style, left to the widget when null.
-  FiberFocusRingFacet? get focusRing;
+  FocusRingFacet? get focusRing;
 
   @override
-  List<FiberFacetKind> get facets => <FiberFacetKind>[...super.facets, FiberFacetKind.focusRing];
+  List<FacetKind> get facets => <FacetKind>[...super.facets, FacetKind.focusRing];
 
   @override
   void props(ParityProps props) {

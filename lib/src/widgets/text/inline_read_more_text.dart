@@ -29,12 +29,12 @@
 
 import 'package:fiber_app/src/widgets/pointer/click_cursor.dart';
 import 'package:fiber_app/src/widgets/text/closed_text.dart';
-import 'package:fiber_app/src/widgets/text/fiber_read_more.dart';
+import 'package:fiber_app/src/widgets/text/read_more.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/widgets.dart';
 
-/// The text of a [FiberReadMore.inline]: cut at its lines with "… Read
+/// The text of a [ReadMore.inline]: cut at its lines with "… Read
 /// more", whole with "Read less" once open.
 @internal
 final class InlineReadMoreText extends StatefulWidget {
@@ -42,7 +42,7 @@ final class InlineReadMoreText extends StatefulWidget {
   final String text;
 
   /// How the text opens.
-  final FiberInlineReadMore readMore;
+  final InlineReadMore readMore;
 
   /// The style of the text.
   final TextStyle style;

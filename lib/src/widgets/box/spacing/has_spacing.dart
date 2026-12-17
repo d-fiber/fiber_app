@@ -27,30 +27,30 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/widgets/box/spacing/fiber_spacing_facet.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_facet_kind.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_facet_mixin.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_style.dart';
+import 'package:fiber_app/src/widgets/box/spacing/spacing_facet.dart';
+import 'package:fiber_app/src/widgets/style/core/facet_kind.dart';
+import 'package:fiber_app/src/widgets/style/core/facet_mixin.dart';
+import 'package:fiber_app/src/widgets/style/core/style.dart';
 import 'package:fiber_parity/fiber_parity.dart';
 
 /// The spacing facet of a style: a style that mixes it in lets the app
 /// set its [spacing], and its widget takes a `spacing:` to change it on one screen.
 ///
 /// ```dart
-/// final class CardStyle extends FiberStyle with HasSpacing {
+/// final class CardStyle extends Style with HasSpacing {
 ///   @override
-///   final FiberSpacingFacet? spacing;
+///   final SpacingFacet? spacing;
 ///
 ///   const CardStyle({this.spacing});
 /// }
 /// ```
-@FiberFacetMixin(FiberFacetKind.spacing)
-base mixin HasSpacing on FiberStyle {
+@FacetMixin(FacetKind.spacing)
+base mixin HasSpacing on Style {
   /// The spacing of the style, left to the widget when null.
-  FiberSpacingFacet? get spacing;
+  SpacingFacet? get spacing;
 
   @override
-  List<FiberFacetKind> get facets => <FiberFacetKind>[...super.facets, FiberFacetKind.spacing];
+  List<FacetKind> get facets => <FacetKind>[...super.facets, FacetKind.spacing];
 
   @override
   void props(ParityProps props) {

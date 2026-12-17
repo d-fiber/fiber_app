@@ -27,30 +27,30 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/widgets/effect/motion/fiber_motion_facet.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_facet_kind.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_facet_mixin.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_style.dart';
+import 'package:fiber_app/src/widgets/effect/motion/motion_facet.dart';
+import 'package:fiber_app/src/widgets/style/core/facet_kind.dart';
+import 'package:fiber_app/src/widgets/style/core/facet_mixin.dart';
+import 'package:fiber_app/src/widgets/style/core/style.dart';
 import 'package:fiber_parity/fiber_parity.dart';
 
 /// The motion facet of a style: a style that mixes it in lets the app
 /// set its [motion], and its widget takes a `motion:` to change it on one screen.
 ///
 /// ```dart
-/// final class CardStyle extends FiberStyle with HasMotion {
+/// final class CardStyle extends Style with HasMotion {
 ///   @override
-///   final FiberMotionFacet? motion;
+///   final MotionFacet? motion;
 ///
 ///   const CardStyle({this.motion});
 /// }
 /// ```
-@FiberFacetMixin(FiberFacetKind.motion)
-base mixin HasMotion on FiberStyle {
+@FacetMixin(FacetKind.motion)
+base mixin HasMotion on Style {
   /// The motion of the style, left to the widget when null.
-  FiberMotionFacet? get motion;
+  MotionFacet? get motion;
 
   @override
-  List<FiberFacetKind> get facets => <FiberFacetKind>[...super.facets, FiberFacetKind.motion];
+  List<FacetKind> get facets => <FacetKind>[...super.facets, FacetKind.motion];
 
   @override
   void props(ParityProps props) {

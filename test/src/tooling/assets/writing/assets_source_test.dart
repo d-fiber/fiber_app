@@ -36,7 +36,7 @@ import '../../../../assets/support/temporary_app.dart';
 
 /// The source generated for an app holding the empty files [paths],
 /// importing the typed assets from [runtimeImport].
-String _sourceOf(List<String> paths, {String runtimeImport = fiberAppLibrary}) => assetsSourceOf(
+String _sourceOf(List<String> paths, {String runtimeImport = appLibrary}) => assetsSourceOf(
   root: readAssetTree(project: appWith(paths), root: 'assets'),
   runtimeImport: runtimeImport,
 );

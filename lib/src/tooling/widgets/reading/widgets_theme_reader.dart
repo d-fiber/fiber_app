@@ -42,22 +42,22 @@ import 'package:source_gen/source_gen.dart';
 /// `lib/src/common/theme/theme.dart`, into the [WidgetsTheme] its widgets
 /// are generated from.
 ///
-/// The family of the app is read on the `FiberTheme` the theme extends,
-/// which Fiber marks with `@FiberFamilyTheme`. The parts are found by their
-/// type, not by their name: the static field whose class extends `FiberFonts`
-/// gives the styles of `Text`, the one that extends `FiberSpacing` the spaces
-/// of `Gap` and `Separator`, the one that extends `FiberColors` their colors,
-/// the first width of the one that extends `FiberBorders` the thickness of
+/// The family of the app is read on the `BaseTheme` the theme extends,
+/// which Fiber marks with `@ThemeFamily`. The parts are found by their
+/// type, not by their name: the static field whose class extends `BaseFonts`
+/// gives the styles of `Text`, the one that extends `BaseSpacing` the spaces
+/// of `Gap` and `Separator`, the one that extends `BaseColors` their colors,
+/// the first width of the one that extends `BaseBorders` the thickness of
 /// `Separator`, the `standard` of the group of the one that extends
-/// `FiberSizes` the size of `Icon`, and the one that extends `FiberSurfaces`
+/// `BaseSizes` the size of `Icon`, and the one that extends `BaseSurfaces`
 /// the styles of `Pressable` and `Bounceable`. Every public getter of a part
 /// counts, those of the app and those it inherits from Fiber, each with the
 /// first documentation found from the app up to Fiber.
 ///
-/// The facets of a style, such as `FiberSurfaceStyle`, are read on its `Has`
-/// mixins, each marked with `@FiberFacetMixin` and the kind of facet it adds,
+/// The facets of a style, such as `SurfaceStyle`, are read on its `Has`
+/// mixins, each marked with `@FacetMixin` and the kind of facet it adds,
 /// which names the parameter and the families it is written for. The icons
-/// are every constant of the `FiberIcons` of the theme library of the
+/// are every constant of the `FamilyIcons` of the theme library of the
 /// family.
 ///
 /// ```dart
@@ -162,7 +162,7 @@ String? _packageOf(LibraryElement library) {
 }
 
 /// The facets of [style], one for each of its mixins marked with
-/// `@FiberFacetMixin`, in the order of the mixins.
+/// `@FacetMixin`, in the order of the mixins.
 List<FacetParameter> _facetsOf(InterfaceElement style) => <FacetParameter>[
   for (final mixin in style.mixins)
     if (_facetOf(mixin) case final facet?) facet,
@@ -172,7 +172,7 @@ List<FacetParameter> _facetsOf(InterfaceElement style) => <FacetParameter>[
 FacetParameter? _facetOf(InterfaceType mixin) {
   for (final annotation in mixin.element.metadata.annotations) {
     final value = annotation.computeConstantValue();
-    if (value?.type?.element?.name != 'FiberFacetMixin') continue;
+    if (value?.type?.element?.name != 'FacetMixin') continue;
     final kind = value?.getField('kind');
     final name = kind?.getField('parameterName')?.toStringValue();
     final families = kind?.getField('families')?.toListValue();
@@ -194,13 +194,13 @@ FacetParameter? _facetOf(InterfaceType mixin) {
 /// The name of the enum value [value], such as `mobile`.
 String? _enumName(DartObject value) => value.getField('_name')?.toStringValue();
 
-/// The family the `FiberTheme` of [theme] is marked for, such as `mobile`,
+/// The family the `BaseTheme` of [theme] is marked for, such as `mobile`,
 /// null when no class it extends is marked.
 String? _familyOf(ClassElement theme) {
   for (InterfaceElement? element = theme; element != null; element = element.supertype?.element) {
     for (final annotation in element.metadata.annotations) {
       final value = annotation.computeConstantValue();
-      if (value?.type?.element?.name != 'FiberFamilyTheme') continue;
+      if (value?.type?.element?.name != 'ThemeFamily') continue;
       return switch (value?.getField('family')) {
         final family? => _enumName(family),
         null => null,
@@ -210,11 +210,11 @@ String? _familyOf(ClassElement theme) {
   return null;
 }
 
-/// The constants of the `FiberIcons` of [family], found in the theme library
+/// The constants of the `FamilyIcons` of [family], found in the theme library
 /// of the family [library] imports, in the order they are written, each
 /// with its documentation.
 List<ThemeValue> _iconsOf({required LibraryElement library, required String family}) {
-  final icons = _importedClass(library: library, name: 'FiberIcons');
+  final icons = _importedClass(library: library, name: 'FamilyIcons');
   if (icons is! ClassElement || !'${icons.library.uri}'.contains('/theme/$family/')) return const <ThemeValue>[];
   return <ThemeValue>[
     for (final field in icons.fields)
@@ -232,12 +232,12 @@ List<ThemeValue> _iconsOf({required LibraryElement library, required String fami
 
 /// The base of every theme class, found by name: it imports Flutter,
 /// which the builder, running outside of an app, cannot load.
-const TypeChecker _theme = TypeChecker.typeNamedLiterally('FiberAppTheme', inPackage: 'fiber_app');
+const TypeChecker _theme = TypeChecker.typeNamedLiterally('AppTheme', inPackage: 'fiber_app');
 const TypeChecker _fonts = TypeChecker.typeNamedLiterally('FamilyFonts', inPackage: 'fiber_app');
-const TypeChecker _spacing = TypeChecker.typeNamedLiterally('FiberSpacing', inPackage: 'fiber_app');
-const TypeChecker _colors = TypeChecker.typeNamedLiterally('FiberColors', inPackage: 'fiber_app');
-const TypeChecker _borders = TypeChecker.typeNamedLiterally('FiberBorders', inPackage: 'fiber_app');
-const TypeChecker _sizes = TypeChecker.typeNamedLiterally('FiberSizes', inPackage: 'fiber_app');
+const TypeChecker _spacing = TypeChecker.typeNamedLiterally('BaseSpacing', inPackage: 'fiber_app');
+const TypeChecker _colors = TypeChecker.typeNamedLiterally('BaseColors', inPackage: 'fiber_app');
+const TypeChecker _borders = TypeChecker.typeNamedLiterally('BaseBorders', inPackage: 'fiber_app');
+const TypeChecker _sizes = TypeChecker.typeNamedLiterally('BaseSizes', inPackage: 'fiber_app');
 const TypeChecker _iconSizes = TypeChecker.typeNamedLiterally('FamilyIconSizes', inPackage: 'fiber_app');
 
 /// The code of the first width of the borders of [theme], the thinnest,
@@ -252,7 +252,7 @@ String? _thinnestBorderOf({required ClassElement theme, required String themeNam
 
 /// The code of the `standard` size of the group of icon sizes of [theme],
 /// such as `Theme.sizes.icon.standard`, or `null` when its sizes give no
-/// group that extends `FiberIconSizes`.
+/// group that extends `BaseIconSizes`.
 String? _iconSizeOf({required ClassElement theme, required String themeName, required LibraryElement library}) {
   final sizes = _partOf(theme: theme, checker: _sizes);
   if (sizes == null) return null;

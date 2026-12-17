@@ -28,53 +28,53 @@
 // in legal action.
 
 import 'package:fiber_app/src/app/theme/change/theme_change_animation.dart';
-import 'package:fiber_app/src/app/theme/colors/fiber_action_colors.dart';
-import 'package:fiber_app/src/app/theme/colors/fiber_background_colors.dart';
-import 'package:fiber_app/src/app/theme/colors/fiber_colors.dart';
-import 'package:fiber_app/src/app/theme/colors/fiber_text_colors.dart';
+import 'package:fiber_app/src/app/theme/colors/base_action_colors.dart';
+import 'package:fiber_app/src/app/theme/colors/base_background_colors.dart';
+import 'package:fiber_app/src/app/theme/colors/base_colors.dart';
+import 'package:fiber_app/src/app/theme/colors/base_text_colors.dart';
 import 'package:fiber_app/src/app/theme/colors/theme_color.dart';
-import 'package:fiber_app/src/app/theme/easings/fiber_easings.dart';
-import 'package:fiber_app/src/app/theme/layout/fiber_layout.dart';
-import 'package:fiber_app/src/app/theme/opacities/fiber_opacities.dart';
-import 'package:fiber_app/src/app/theme/scales/fiber_borders.dart';
-import 'package:fiber_app/src/app/theme/scales/fiber_radii.dart';
-import 'package:fiber_app/src/app/theme/scales/fiber_spacing.dart';
-import 'package:fiber_app/src/app/theme/shadows/fiber_shadows.dart';
-import 'package:fiber_app/src/app/theme/sizes/fiber_sizes.dart';
-import 'package:fiber_app/src/app/theme/transitions/fiber_transitions.dart';
+import 'package:fiber_app/src/app/theme/easings/base_easings.dart';
+import 'package:fiber_app/src/app/theme/layout/base_layout.dart';
+import 'package:fiber_app/src/app/theme/opacities/base_opacities.dart';
+import 'package:fiber_app/src/app/theme/scales/base_borders.dart';
+import 'package:fiber_app/src/app/theme/scales/base_radii.dart';
+import 'package:fiber_app/src/app/theme/scales/base_spacing.dart';
+import 'package:fiber_app/src/app/theme/shadows/base_shadows.dart';
+import 'package:fiber_app/src/app/theme/sizes/base_sizes.dart';
+import 'package:fiber_app/src/app/theme/transitions/base_transitions.dart';
 import 'package:flutter/animation.dart';
 import 'package:flutter/painting.dart';
 
 /// The colors Fiber asks a theme for, written out as `fiber create` writes
 /// them, for a test that overrides only the colors it checks.
-base class TestColors extends FiberColors {
+base class TestColors extends BaseColors {
   const TestColors();
 
   @override
-  FiberActionColors get action => const TestActionColors();
+  BaseActionColors get action => const TestActionColors();
 
   @override
-  FiberBackgroundColors get background => const TestBackgroundColors();
+  BaseBackgroundColors get background => const TestBackgroundColors();
 
   @override
-  FiberTextColors get text => const TestTextColors();
+  BaseTextColors get text => const TestTextColors();
 }
 
-base class TestActionColors extends FiberActionColors {
+base class TestActionColors extends BaseActionColors {
   const TestActionColors();
 
   @override
   Color get primary => const ThemeColor(light: Color(0xFFFA062B), dark: Color(0xFFFA062B)).color;
 }
 
-base class TestBackgroundColors extends FiberBackgroundColors {
+base class TestBackgroundColors extends BaseBackgroundColors {
   const TestBackgroundColors();
 
   @override
   Color get primary => const ThemeColor(light: Color(0xFFF2F1F6), dark: Color(0xFF0B0B0C)).color;
 }
 
-base class TestTextColors extends FiberTextColors {
+base class TestTextColors extends BaseTextColors {
   const TestTextColors();
 
   @override
@@ -83,7 +83,7 @@ base class TestTextColors extends FiberTextColors {
 
 /// The spaces of a theme, which Fiber reads none of: a space of the app's
 /// own.
-base class TestSpacing extends FiberSpacing {
+base class TestSpacing extends BaseSpacing {
   const TestSpacing();
 
   double get medium => 16;
@@ -91,7 +91,7 @@ base class TestSpacing extends FiberSpacing {
 
 /// The radii of a theme, which Fiber reads none of: a radius of the app's
 /// own.
-base class TestRadii extends FiberRadii {
+base class TestRadii extends BaseRadii {
   const TestRadii();
 
   double get medium => 8;
@@ -99,7 +99,7 @@ base class TestRadii extends FiberRadii {
 
 /// The widths of the borders of a theme, which Fiber reads none of: a
 /// width of the app's own.
-base class TestBorders extends FiberBorders {
+base class TestBorders extends BaseBorders {
   const TestBorders();
 
   double get thin => 1;
@@ -107,7 +107,7 @@ base class TestBorders extends FiberBorders {
 
 /// The shadows of a theme, which Fiber reads none of: a shadow of the
 /// app's own.
-base class TestShadows extends FiberShadows {
+base class TestShadows extends BaseShadows {
   const TestShadows();
 
   List<BoxShadow> get card => const <BoxShadow>[BoxShadow(color: Color(0x1F000000), blurRadius: 3)];
@@ -115,7 +115,7 @@ base class TestShadows extends FiberShadows {
 
 /// The opacities of a theme, which Fiber reads none of: an opacity of the
 /// app's own.
-base class TestOpacities extends FiberOpacities {
+base class TestOpacities extends BaseOpacities {
   const TestOpacities();
 
   double get disabled => 0.38;
@@ -123,7 +123,7 @@ base class TestOpacities extends FiberOpacities {
 
 /// The sizes of a theme, which Fiber reads none of: a group of sizes of
 /// the app's own.
-base class TestSizes extends FiberSizes {
+base class TestSizes extends BaseSizes {
   const TestSizes();
 
   TestControlSizes get control => const TestControlSizes();
@@ -138,7 +138,7 @@ base class TestControlSizes {
 
 /// The easings of a theme, which Fiber reads none of: an easing of the
 /// app's own.
-base class TestEasings extends FiberEasings {
+base class TestEasings extends BaseEasings {
   const TestEasings();
 
   Curve get standard => const Cubic(0.2, 0, 0, 1);
@@ -146,7 +146,7 @@ base class TestEasings extends FiberEasings {
 
 /// The layout of a theme, which Fiber reads none of: a padding of the
 /// app's own.
-base class TestLayout extends FiberLayout {
+base class TestLayout extends BaseLayout {
   const TestLayout();
 
   EdgeInsets get page => const EdgeInsets.all(16);
@@ -154,7 +154,7 @@ base class TestLayout extends FiberLayout {
 
 /// The transitions of a theme: the change of mode Fiber plays, a circle of
 /// 300 milliseconds unless given.
-base class TestTransitions extends FiberTransitions {
+base class TestTransitions extends BaseTransitions {
   @override
   final ThemeChangeAnimation themeChange;
 

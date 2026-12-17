@@ -39,7 +39,7 @@ import '../../../../assets/support/fixtures.dart';
 /// library of the assets package.
 String _sourceOf(ScenarioProject app) => assetsSourceOf(
   root: readAssetTree(project: app.path, root: 'assets'),
-  runtimeImport: fiberAppLibrary,
+  runtimeImport: appLibrary,
 );
 
 /// An app whose pubspec is [pubspec].

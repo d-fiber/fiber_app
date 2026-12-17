@@ -29,12 +29,12 @@
 
 import 'dart:math' as math;
 
-import 'package:fiber_app/src/values/color/fiber_fill.dart';
-import 'package:fiber_app/src/values/shape/fiber_shape.dart';
-import 'package:fiber_app/src/values/stroke/fiber_border_side.dart';
-import 'package:fiber_app/src/values/stroke/fiber_border_sides.dart';
-import 'package:fiber_app/src/values/stroke/fiber_stroke_align.dart';
-import 'package:fiber_app/src/values/stroke/fiber_stroke_style.dart';
+import 'package:fiber_app/src/values/color/fill.dart';
+import 'package:fiber_app/src/values/shape/shape.dart';
+import 'package:fiber_app/src/values/stroke/stroke_align.dart';
+import 'package:fiber_app/src/values/stroke/stroke_side.dart';
+import 'package:fiber_app/src/values/stroke/stroke_sides.dart';
+import 'package:fiber_app/src/values/stroke/stroke_style.dart';
 import 'package:fiber_app/src/widgets/surface/painting/fill_painting.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
@@ -46,13 +46,13 @@ import 'package:flutter/painting.dart';
 /// rounded rectangle, the only shapes they are meant for; on any other shape, the top side is drawn all around.
 ///
 /// ```dart
-/// paintSides(canvas, sides: sides, shape: const FiberPillShape(), rect: rect, textDirection: TextDirection.ltr);
+/// paintSides(canvas, sides: sides, shape: const PillShape(), rect: rect, textDirection: TextDirection.ltr);
 /// ```
 @internal
 void paintSides(
   Canvas canvas, {
-  required FiberBorderSides sides,
-  required FiberShape? shape,
+  required StrokeSides sides,
+  required Shape? shape,
   required Rect rect,
   required TextDirection textDirection,
 }) {
@@ -60,13 +60,13 @@ void paintSides(
   final end = sides.end;
   final left = textDirection == TextDirection.ltr ? start : end;
   final right = textDirection == TextDirection.ltr ? end : start;
-  final isEdgeShape = shape == null || shape is FiberRectangleShape || shape is FiberRoundedShape;
-  final isBeveledInOut = <FiberBorderSide?>[
+  final isEdgeShape = shape == null || shape is RectangleShape || shape is RoundedShape;
+  final isBeveledInOut = <StrokeSide?>[
     sides.top,
     sides.bottom,
     start,
     end,
-  ].any((side) => side?.style == FiberStrokeStyle.inset || side?.style == FiberStrokeStyle.outset);
+  ].any((side) => side?.style == StrokeStyle.inset || side?.style == StrokeStyle.outset);
   if ((sides.isUniform && !isBeveledInOut) || !isEdgeShape) {
     final side = sides.top ?? start ?? sides.bottom ?? end;
     if (side == null || !side.isVisible) return;
@@ -115,15 +115,15 @@ void paintSides(
     final edge = edges[index];
     final side = edge.side;
     if (side == null || !side.isVisible) continue;
-    final style = side.style ?? FiberStrokeStyle.solid;
+    final style = side.style ?? StrokeStyle.solid;
     final isLit = index == 1 || index == 2;
     final shaded = switch (style) {
-      FiberStrokeStyle.inset => side.copyWith(
-        style: () => FiberStrokeStyle.solid,
+      StrokeStyle.inset => side.copyWith(
+        style: () => StrokeStyle.solid,
         fill: () => _shade(side, isLighter: isLit),
       ),
-      FiberStrokeStyle.outset => side.copyWith(
-        style: () => FiberStrokeStyle.solid,
+      StrokeStyle.outset => side.copyWith(
+        style: () => StrokeStyle.solid,
         fill: () => _shade(side, isLighter: !isLit),
       ),
       _ => side,
@@ -132,21 +132,21 @@ void paintSides(
     canvas
       ..save()
       ..clipPath(sector);
-    if (shaded.style == FiberStrokeStyle.solid || shaded.style == null) {
+    if (shaded.style == StrokeStyle.solid || shaded.style == null) {
       strokeOutline(canvas, side: shaded, path: outer, rect: rect, textDirection: textDirection);
     } else {
       final width = shaded.width ?? 0;
-      final inset = switch (shaded.align ?? FiberStrokeAlign.inside) {
-        FiberStrokeAlign.inside => width / 2,
-        FiberStrokeAlign.center => 0.0,
-        FiberStrokeAlign.outside => -width / 2,
+      final inset = switch (shaded.align ?? StrokeAlign.inside) {
+        StrokeAlign.inside => width / 2,
+        StrokeAlign.center => 0.0,
+        StrokeAlign.outside => -width / 2,
       };
       final line = Path()
         ..moveTo(edge.from.dx + edge.inward.dx * inset, edge.from.dy + edge.inward.dy * inset)
         ..lineTo(edge.to.dx + edge.inward.dx * inset, edge.to.dy + edge.inward.dy * inset);
       _strokeStyled(
         canvas,
-        side: shaded.copyWith(align: () => FiberStrokeAlign.center),
+        side: shaded.copyWith(align: () => StrokeAlign.center),
         path: line,
         rect: rect,
         textDirection: textDirection,
@@ -164,20 +164,20 @@ void paintSides(
 @internal
 void strokeOutline(
   Canvas canvas, {
-  required FiberBorderSide side,
+  required StrokeSide side,
   required Path path,
   required Rect rect,
   required TextDirection textDirection,
 }) {
   if (!side.isVisible) return;
-  final align = side.align ?? FiberStrokeAlign.inside;
-  if (align == FiberStrokeAlign.center || (side.isHairline ?? false)) {
+  final align = side.align ?? StrokeAlign.inside;
+  if (align == StrokeAlign.center || (side.isHairline ?? false)) {
     _strokeStyled(canvas, side: side, path: path, rect: rect, textDirection: textDirection);
     return;
   }
-  final doubled = side.copyWith(width: () => (side.width ?? 0) * 2, align: () => FiberStrokeAlign.center);
+  final doubled = side.copyWith(width: () => (side.width ?? 0) * 2, align: () => StrokeAlign.center);
   canvas.save();
-  if (align == FiberStrokeAlign.inside) {
+  if (align == StrokeAlign.inside) {
     canvas.clipPath(path);
   } else {
     final reach = rect.inflate((side.width ?? 0) * 2 + (side.wave?.amplitude ?? 0) * 2);
@@ -189,33 +189,33 @@ void strokeOutline(
 
 void _strokeStyled(
   Canvas canvas, {
-  required FiberBorderSide side,
+  required StrokeSide side,
   required Path path,
   required Rect rect,
   required TextDirection textDirection,
 }) {
   final width = (side.isHairline ?? false) ? 0.0 : side.width ?? 0;
-  final paint = paintOf(side.fill ?? const FiberNoFill(), rect: rect, textDirection: textDirection)
+  final paint = paintOf(side.fill ?? const NoFill(), rect: rect, textDirection: textDirection)
     ..style = PaintingStyle.stroke
     ..strokeWidth = width
     ..strokeCap = side.cap ?? StrokeCap.butt
     ..strokeJoin = side.join ?? StrokeJoin.miter
     ..strokeMiterLimit = side.miterLimit ?? 4;
-  switch (side.style ?? FiberStrokeStyle.solid) {
-    case FiberStrokeStyle.none:
+  switch (side.style ?? StrokeStyle.solid) {
+    case StrokeStyle.none:
       return;
-    case FiberStrokeStyle.solid || FiberStrokeStyle.inset || FiberStrokeStyle.outset:
+    case StrokeStyle.solid || StrokeStyle.inset || StrokeStyle.outset:
       canvas.drawPath(path, paint);
-    case FiberStrokeStyle.dashed:
+    case StrokeStyle.dashed:
       final pattern = side.dashPattern ?? <double>[math.max<double>(width, 1) * 3, math.max<double>(width, 1) * 2];
       canvas.drawPath(_dashed(path, pattern, side.dashOffset ?? 0), paint);
-    case FiberStrokeStyle.dotted:
+    case StrokeStyle.dotted:
       final dot = math.max<double>(width, 1);
       canvas.drawPath(
         _dashed(path, side.dashPattern ?? <double>[0.01, dot * 2], side.dashOffset ?? 0),
         paint..strokeCap = StrokeCap.round,
       );
-    case FiberStrokeStyle.doubleLine:
+    case StrokeStyle.doubleLine:
       canvas
         ..saveLayer(rect.inflate(width * 2), Paint())
         ..drawPath(path, paint)
@@ -227,15 +227,15 @@ void _strokeStyled(
             ..blendMode = BlendMode.clear,
         )
         ..restore();
-    case FiberStrokeStyle.groove || FiberStrokeStyle.ridge:
-      final isGroove = side.style == FiberStrokeStyle.groove;
+    case StrokeStyle.groove || StrokeStyle.ridge:
+      final isGroove = side.style == StrokeStyle.groove;
       canvas
         ..drawPath(path, Paint.from(paint)..color = _toned(paint.color, isLighter: !isGroove))
         ..save()
         ..clipPath(path)
         ..drawPath(path, Paint.from(paint)..color = _toned(paint.color, isLighter: isGroove))
         ..restore();
-    case FiberStrokeStyle.wavy:
+    case StrokeStyle.wavy:
       final wave = side.wave;
       canvas.drawPath(
         wave == null ? path : _waved(path, amplitude: wave.amplitude, wavelength: wave.wavelength),
@@ -244,8 +244,8 @@ void _strokeStyled(
   }
 }
 
-Path _outline(FiberShape? shape, Rect rect, TextDirection textDirection) =>
-    (shape ?? const FiberRectangleShape()).pathOf(rect, textDirection: textDirection);
+Path _outline(Shape? shape, Rect rect, TextDirection textDirection) =>
+    (shape ?? const RectangleShape()).pathOf(rect, textDirection: textDirection);
 
 Path _dashed(Path path, List<double> pattern, double offset) {
   final dashes = Path();
@@ -307,13 +307,13 @@ List<Offset> _reach(List<Offset> sector, Offset center, Rect rect) {
 Color _toned(Color color, {required bool isLighter}) =>
     Color.lerp(color, isLighter ? const Color(0xFFFFFFFF) : const Color(0xFF000000), 0.35) ?? color;
 
-FiberColorFill _shade(FiberBorderSide side, {required bool isLighter}) {
-  final color = paintOf(side.fill ?? const FiberNoFill(), rect: Rect.zero, textDirection: TextDirection.ltr).color;
-  return FiberColorFill(_toned(color, isLighter: isLighter));
+ColorFill _shade(StrokeSide side, {required bool isLighter}) {
+  final color = paintOf(side.fill ?? const NoFill(), rect: Rect.zero, textDirection: TextDirection.ltr).color;
+  return ColorFill(_toned(color, isLighter: isLighter));
 }
 
 final class _Edge {
-  final FiberBorderSide? side;
+  final StrokeSide? side;
   final List<Offset> sector;
   final Offset from;
   final Offset to;

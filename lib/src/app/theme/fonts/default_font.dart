@@ -27,14 +27,14 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/app/platform/fiber_platform.dart';
-import 'package:fiber_app/src/app/platform/fiber_platform_family.dart';
+import 'package:fiber_app/src/app/platform/device_platform.dart';
+import 'package:fiber_app/src/app/platform/platform_family.dart';
 import 'package:fiber_app/src/app/theme/fonts/font.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 
 /// The body text of each system, as its guidelines give it, which
-/// `FiberApp` gives every text that names no style: a `Text` with no style,
+/// `AppRoot` gives every text that names no style: a `Text` with no style,
 /// the texts of the widgets of Flutter and the fields.
 ///
 /// The app names no style for these texts, so Fiber picks the one each
@@ -55,7 +55,7 @@ import 'package:flutter/painting.dart';
 ///   (success criterion 1.4.8).
 ///
 /// ```dart
-/// DefaultFont.of(FiberPlatformFamily.mobile, platform: FiberPlatform.ios); // 17/22
+/// DefaultFont.of(PlatformFamily.mobile, platform: DevicePlatform.ios); // 17/22
 /// ```
 @internal
 final class DefaultFont {
@@ -69,14 +69,14 @@ final class DefaultFont {
   const DefaultFont._();
 
   /// The body text of [family] on [platform], in the family of the theme
-  /// `FiberApp` shows.
-  static TextStyle of(FiberPlatformFamily family, {required FiberPlatform platform}) => switch (family) {
-    FiberPlatformFamily.mobile => platform.isApple ? _ios : _android,
-    FiberPlatformFamily.desktop => switch (platform) {
-      FiberPlatform.macos || FiberPlatform.ios => _macos,
-      FiberPlatform.windows || FiberPlatform.android => _windows,
-      FiberPlatform.linux => _linux,
+  /// `AppRoot` shows.
+  static TextStyle of(PlatformFamily family, {required DevicePlatform platform}) => switch (family) {
+    PlatformFamily.mobile => platform.isApple ? _ios : _android,
+    PlatformFamily.desktop => switch (platform) {
+      DevicePlatform.macos || DevicePlatform.ios => _macos,
+      DevicePlatform.windows || DevicePlatform.android => _windows,
+      DevicePlatform.linux => _linux,
     },
-    FiberPlatformFamily.web => _web,
+    PlatformFamily.web => _web,
   }.shownStyle;
 }

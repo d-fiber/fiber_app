@@ -27,14 +27,14 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/app/theme/desktop/fiber_interaction.dart';
+import 'package:fiber_app/src/app/theme/desktop/base_interaction.dart';
 import 'package:fiber_app/src/app/theme/interaction/standard_interaction_colors.dart';
 import 'package:flutter/foundation.dart';
 
 /// The interaction of the standard desktop theme, the values `fiber create`
 /// writes for a new app.
 @internal
-base class StandardInteraction extends FiberInteraction with StandardInteractionColors {
+base class StandardInteraction extends BaseInteraction with StandardInteractionColors {
   /// The interaction of the standard desktop theme.
   const StandardInteraction();
 

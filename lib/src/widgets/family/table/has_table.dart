@@ -27,30 +27,30 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/widgets/family/table/fiber_table_facet.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_facet_kind.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_facet_mixin.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_style.dart';
+import 'package:fiber_app/src/widgets/family/table/table_facet.dart';
+import 'package:fiber_app/src/widgets/style/core/facet_kind.dart';
+import 'package:fiber_app/src/widgets/style/core/facet_mixin.dart';
+import 'package:fiber_app/src/widgets/style/core/style.dart';
 import 'package:fiber_parity/fiber_parity.dart';
 
 /// The table facet of a style: a style that mixes it in lets the app
 /// set its [table], and its widget takes a `table:` to change it on one screen.
 ///
 /// ```dart
-/// final class CardStyle extends FiberStyle with HasTable {
+/// final class CardStyle extends Style with HasTable {
 ///   @override
-///   final FiberTableFacet? table;
+///   final TableFacet? table;
 ///
 ///   const CardStyle({this.table});
 /// }
 /// ```
-@FiberFacetMixin(FiberFacetKind.table)
-base mixin HasTable on FiberStyle {
+@FacetMixin(FacetKind.table)
+base mixin HasTable on Style {
   /// The table of the style, left to the widget when null.
-  FiberTableFacet? get table;
+  TableFacet? get table;
 
   @override
-  List<FiberFacetKind> get facets => <FiberFacetKind>[...super.facets, FiberFacetKind.table];
+  List<FacetKind> get facets => <FacetKind>[...super.facets, FacetKind.table];
 
   @override
   void props(ParityProps props) {

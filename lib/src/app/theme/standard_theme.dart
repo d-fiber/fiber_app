@@ -27,19 +27,19 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/app/platform/fiber_platform_family.dart';
-import 'package:fiber_app/src/app/theme/desktop/fiber_theme.dart' as desktop;
-import 'package:fiber_app/src/app/theme/fiber_app_theme.dart';
-import 'package:fiber_app/src/app/theme/mobile/fiber_theme.dart' as mobile;
-import 'package:fiber_app/src/app/theme/web/fiber_theme.dart' as web;
+import 'package:fiber_app/src/app/platform/platform_family.dart';
+import 'package:fiber_app/src/app/theme/app_theme.dart';
+import 'package:fiber_app/src/app/theme/desktop/base_theme.dart' as desktop;
+import 'package:fiber_app/src/app/theme/mobile/base_theme.dart' as mobile;
+import 'package:fiber_app/src/app/theme/web/base_theme.dart' as web;
 import 'package:flutter/foundation.dart';
 
-/// The theme `FiberApp` shows when it is given none: the standard theme of
+/// The theme `AppRoot` shows when it is given none: the standard theme of
 /// [family], a red brand on a light grey background in the font of the
 /// system.
 @internal
-FiberAppTheme standardThemeOf(FiberPlatformFamily family) => switch (family) {
-  FiberPlatformFamily.mobile => mobile.FiberTheme.standard,
-  FiberPlatformFamily.desktop => desktop.FiberTheme.standard,
-  FiberPlatformFamily.web => web.FiberTheme.standard,
+AppTheme standardThemeOf(PlatformFamily family) => switch (family) {
+  PlatformFamily.mobile => mobile.BaseTheme.standard,
+  PlatformFamily.desktop => desktop.BaseTheme.standard,
+  PlatformFamily.web => web.BaseTheme.standard,
 };

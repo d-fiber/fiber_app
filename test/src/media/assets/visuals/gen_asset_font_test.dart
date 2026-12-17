@@ -49,7 +49,7 @@ final class _Fonts extends StandardFonts {
   ThemeFontFamily get family => const GenAssetFont('Poppins');
 }
 
-final class _Theme extends FiberTheme {
+final class _Theme extends BaseTheme {
   static const _Fonts fonts = _Fonts();
 
   const _Theme()

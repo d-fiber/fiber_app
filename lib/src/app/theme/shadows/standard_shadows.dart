@@ -27,13 +27,13 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/app/theme/shadows/fiber_shadows.dart';
+import 'package:fiber_app/src/app/theme/shadows/base_shadows.dart';
 import 'package:flutter/foundation.dart';
 
 /// The shadows of the standard theme, the values `fiber create` writes for
 /// a new app.
 @internal
-base class StandardShadows extends FiberShadows {
+base class StandardShadows extends BaseShadows {
   /// The shadows of the standard theme.
   const StandardShadows();
 }

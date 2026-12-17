@@ -27,30 +27,30 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/widgets/content/typography/fiber_typography_facet.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_facet_kind.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_facet_mixin.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_style.dart';
+import 'package:fiber_app/src/widgets/content/typography/typography_facet.dart';
+import 'package:fiber_app/src/widgets/style/core/facet_kind.dart';
+import 'package:fiber_app/src/widgets/style/core/facet_mixin.dart';
+import 'package:fiber_app/src/widgets/style/core/style.dart';
 import 'package:fiber_parity/fiber_parity.dart';
 
 /// The typography facet of a style: a style that mixes it in lets the app
 /// set its [typography], and its widget takes a `typography:` to change it on one screen.
 ///
 /// ```dart
-/// final class CardStyle extends FiberStyle with HasTypography {
+/// final class CardStyle extends Style with HasTypography {
 ///   @override
-///   final FiberTypographyFacet? typography;
+///   final TypographyFacet? typography;
 ///
 ///   const CardStyle({this.typography});
 /// }
 /// ```
-@FiberFacetMixin(FiberFacetKind.typography)
-base mixin HasTypography on FiberStyle {
+@FacetMixin(FacetKind.typography)
+base mixin HasTypography on Style {
   /// The typography of the style, left to the widget when null.
-  FiberTypographyFacet? get typography;
+  TypographyFacet? get typography;
 
   @override
-  List<FiberFacetKind> get facets => <FiberFacetKind>[...super.facets, FiberFacetKind.typography];
+  List<FacetKind> get facets => <FacetKind>[...super.facets, FacetKind.typography];
 
   @override
   void props(ParityProps props) {

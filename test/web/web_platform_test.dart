@@ -39,7 +39,7 @@ final class _Visitor {
   final String navigatorPlatform;
   final String userAgent;
   final int maxTouchPoints;
-  final FiberPlatform expected;
+  final DevicePlatform expected;
 
   const _Visitor({
     required this.navigatorPlatform,
@@ -54,38 +54,38 @@ const List<_Visitor> _visitors = <_Visitor>[
     navigatorPlatform: 'iPhone',
     userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)',
     maxTouchPoints: 5,
-    expected: FiberPlatform.ios,
+    expected: DevicePlatform.ios,
   ),
   _Visitor(
     navigatorPlatform: 'MacIntel',
     userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)',
     maxTouchPoints: 5,
-    expected: FiberPlatform.ios,
+    expected: DevicePlatform.ios,
   ),
   _Visitor(
     navigatorPlatform: 'MacIntel',
     userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)',
     maxTouchPoints: 0,
-    expected: FiberPlatform.macos,
+    expected: DevicePlatform.macos,
   ),
   _Visitor(
     navigatorPlatform: 'Win32',
     userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)',
     maxTouchPoints: 10,
-    expected: FiberPlatform.windows,
+    expected: DevicePlatform.windows,
   ),
   _Visitor(
     navigatorPlatform: 'Linux x86_64',
     userAgent: 'Mozilla/5.0 (X11; Linux x86_64)',
     maxTouchPoints: 0,
-    expected: FiberPlatform.linux,
+    expected: DevicePlatform.linux,
   ),
 ];
 
 void main() {
   tearDown(() => ui_web.browser.debugOperatingSystemOverride = null);
 
-  group('FiberPlatform in a browser', () {
+  group('DevicePlatform in a browser', () {
     for (final visitor in _visitors) {
       test('is ${visitor.expected.name} for ${visitor.navigatorPlatform} '
           'with ${visitor.maxTouchPoints} touch points', () {
@@ -96,7 +96,7 @@ void main() {
         );
 
         // Act
-        final platform = FiberPlatform.current;
+        final platform = DevicePlatform.current;
 
         // Assert
         expect(platform, visitor.expected, reason: visitor.userAgent);

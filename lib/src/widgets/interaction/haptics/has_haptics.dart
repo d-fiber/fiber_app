@@ -27,30 +27,30 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/widgets/interaction/haptics/fiber_haptics_facet.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_facet_kind.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_facet_mixin.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_style.dart';
+import 'package:fiber_app/src/widgets/interaction/haptics/haptics_facet.dart';
+import 'package:fiber_app/src/widgets/style/core/facet_kind.dart';
+import 'package:fiber_app/src/widgets/style/core/facet_mixin.dart';
+import 'package:fiber_app/src/widgets/style/core/style.dart';
 import 'package:fiber_parity/fiber_parity.dart';
 
 /// The haptics facet of a style: a style that mixes it in lets the app
 /// set its [haptics], and its widget takes a `haptics:` to change it on one screen.
 ///
 /// ```dart
-/// final class CardStyle extends FiberStyle with HasHaptics {
+/// final class CardStyle extends Style with HasHaptics {
 ///   @override
-///   final FiberHapticsFacet? haptics;
+///   final HapticsFacet? haptics;
 ///
 ///   const CardStyle({this.haptics});
 /// }
 /// ```
-@FiberFacetMixin(FiberFacetKind.haptics)
-base mixin HasHaptics on FiberStyle {
+@FacetMixin(FacetKind.haptics)
+base mixin HasHaptics on Style {
   /// The haptics of the style, left to the widget when null.
-  FiberHapticsFacet? get haptics;
+  HapticsFacet? get haptics;
 
   @override
-  List<FiberFacetKind> get facets => <FiberFacetKind>[...super.facets, FiberFacetKind.haptics];
+  List<FacetKind> get facets => <FacetKind>[...super.facets, FacetKind.haptics];
 
   @override
   void props(ParityProps props) {

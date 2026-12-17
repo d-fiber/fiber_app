@@ -33,8 +33,8 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   test('merge of a rule whose fields are all required takes every field of the other', () {
     // Arrange
-    const sound = FiberSoundRule(trigger: FiberSoundTrigger.tap, sound: FiberSoundRef.asset('a'));
-    const other = FiberSoundRule(trigger: FiberSoundTrigger.release, sound: FiberSoundRef.asset('b'));
+    const sound = SoundRule(trigger: SoundTrigger.tap, sound: SoundRef.asset('a'));
+    const other = SoundRule(trigger: SoundTrigger.release, sound: SoundRef.asset('b'));
 
     // Act
     final merged = sound.merge(other);
@@ -46,8 +46,8 @@ void main() {
 
   test('merge of a script style takes every field of the other', () {
     // Arrange
-    const arabic = FiberScriptTextStyle(script: 'Arab', style: TextStyle(height: 1.5));
-    const japanese = FiberScriptTextStyle(script: 'Jpan', style: TextStyle(height: 1.6));
+    const arabic = ScriptTextStyle(script: 'Arab', style: TextStyle(height: 1.5));
+    const japanese = ScriptTextStyle(script: 'Jpan', style: TextStyle(height: 1.6));
 
     // Act
     final merged = arabic.merge(japanese);
@@ -58,10 +58,10 @@ void main() {
   });
   test('merge of a drag threshold and of a threshold fill takes every field of the other', () {
     // Arrange
-    const up = FiberDragThreshold(direction: FiberDragDirection.up, threshold: 0.3);
-    const down = FiberDragThreshold(direction: FiberDragDirection.down, threshold: 0.6);
-    const low = FiberThresholdFill(threshold: 0.2, fill: FiberFill.color(Color(0xFFFF0000)));
-    const high = FiberThresholdFill(threshold: 0.8, fill: FiberFill.color(Color(0xFF00FF00)));
+    const up = DragThreshold(direction: DragDirection.up, threshold: 0.3);
+    const down = DragThreshold(direction: DragDirection.down, threshold: 0.6);
+    const low = ThresholdFill(threshold: 0.2, fill: Fill.color(Color(0xFFFF0000)));
+    const high = ThresholdFill(threshold: 0.8, fill: Fill.color(Color(0xFF00FF00)));
 
     // Act
     final mergedThreshold = up.merge(down);
@@ -79,11 +79,11 @@ void main() {
     final size = <double>[24].first;
 
     // Act
-    final placeholder = FiberIconPlaceholder(size: size);
-    const build = FiberNoPlaceholder.new;
+    final placeholder = IconPlaceholder(size: size);
+    const build = NoPlaceholder.new;
 
     // Assert
-    expect(placeholder, const FiberIconPlaceholder(size: 24));
-    expect(build(), const FiberNoPlaceholder());
+    expect(placeholder, const IconPlaceholder(size: 24));
+    expect(build(), const NoPlaceholder());
   });
 }

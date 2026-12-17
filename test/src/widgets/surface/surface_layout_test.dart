@@ -37,63 +37,57 @@ void main() {
   group('sizing', () {
     testWidgets('takes its width and height, scaled with the text when asked', (tester) async {
       // Arrange
-      const style = FiberSurfaceStyle(sizing: FiberSizingFacet(width: 120, height: 50, isScaledWithText: true));
+      const style = SurfaceStyle(sizing: SizingFacet(width: 120, height: 50, isScaledWithText: true));
 
       // Act
       await pumpSurface(
         tester,
-        const FiberSurface(style: style, child: content),
+        const Surface(style: style, child: content),
         media: const MediaQueryData(size: Size(400, 600), textScaler: TextScaler.linear(2)),
       );
 
       // Assert
-      expect(tester.getSize(find.byType(FiberSurface)), const Size(240, 100));
+      expect(tester.getSize(find.byType(Surface)), const Size(240, 100));
     });
 
     testWidgets('fills, hugs, keeps a ratio, stays within its bounds and its least target', (tester) async {
       // Arrange
-      final cases = <FiberSizingFacet, Size>{
-        const FiberSizingFacet(widthMode: FiberSizeMode.fill, height: 30): const Size(800, 30),
-        const FiberSizingFacet(width: 300, widthMode: FiberSizeMode.hug, heightMode: FiberSizeMode.hug): const Size(
-          100,
-          40,
-        ),
-        const FiberSizingFacet(width: 100, aspectRatio: 2): const Size(100, 50),
-        const FiberSizingFacet(minWidth: 150, minHeight: 60): const Size(150, 60),
-        const FiberSizingFacet(maxWidth: 80, maxHeight: 30): const Size(80, 30),
-        const FiberSizingFacet(isMinTargetKept: true, isShrinkWrapped: true): const Size(100, 48),
-        const FiberSizingFacet(widthFactor: 0.5, heightMode: FiberSizeMode.fill, heightFactor: 0.1): const Size(
-          400,
-          60,
-        ),
-        const FiberSizingFacet(isExpanded: true): const Size(800, 40),
+      final cases = <SizingFacet, Size>{
+        const SizingFacet(widthMode: SizeMode.fill, height: 30): const Size(800, 30),
+        const SizingFacet(width: 300, widthMode: SizeMode.hug, heightMode: SizeMode.hug): const Size(100, 40),
+        const SizingFacet(width: 100, aspectRatio: 2): const Size(100, 50),
+        const SizingFacet(minWidth: 150, minHeight: 60): const Size(150, 60),
+        const SizingFacet(maxWidth: 80, maxHeight: 30): const Size(80, 30),
+        const SizingFacet(isMinTargetKept: true, isShrinkWrapped: true): const Size(100, 48),
+        const SizingFacet(widthFactor: 0.5, heightMode: SizeMode.fill, heightFactor: 0.1): const Size(400, 60),
+        const SizingFacet(isExpanded: true): const Size(800, 40),
       };
 
       for (final entry in cases.entries) {
         // Act
         await pumpSurface(
           tester,
-          FiberSurface(
-            style: FiberSurfaceStyle(sizing: entry.key),
+          Surface(
+            style: SurfaceStyle(sizing: entry.key),
             child: content,
           ),
         );
 
         // Assert
-        expect(tester.getSize(find.byType(FiberSurface)), entry.value, reason: '${entry.key}');
+        expect(tester.getSize(find.byType(Surface)), entry.value, reason: '${entry.key}');
       }
     });
 
     testWidgets('takes the width of its content as asked, and sits on its baseline', (tester) async {
       // Arrange
-      final cases = <FiberIntrinsicSize>[...FiberIntrinsicSize.values];
+      final cases = <IntrinsicSize>[...IntrinsicSize.values];
 
       for (final intrinsic in cases) {
         // Act
         await pumpSurface(
           tester,
-          FiberSurface(
-            style: FiberSurfaceStyle(sizing: FiberSizingFacet(intrinsicWidth: intrinsic, baseline: 20)),
+          Surface(
+            style: SurfaceStyle(sizing: SizingFacet(intrinsicWidth: intrinsic, baseline: 20)),
             child: const Text('Hello', key: contentKey),
           ),
         );
@@ -106,7 +100,7 @@ void main() {
 
     testWidgets('shares the room of a row by its flex', (tester) async {
       // Arrange
-      const style = FiberSurfaceStyle(sizing: FiberSizingFacet(flex: 1, flexFit: FlexFit.tight));
+      const style = SurfaceStyle(sizing: SizingFacet(flex: 1, flexFit: FlexFit.tight));
 
       // Act
       await pumpSurface(
@@ -115,7 +109,7 @@ void main() {
           width: 300,
           child: Row(
             children: <Widget>[
-              FiberSurface(style: style, child: content),
+              Surface(style: style, child: content),
               SizedBox(width: 100),
             ],
           ),
@@ -123,28 +117,24 @@ void main() {
       );
 
       // Assert
-      expect(tester.getSize(find.byType(FiberSurface)).width, 200);
+      expect(tester.getSize(find.byType(Surface)).width, 200);
     });
   });
 
   group('spacing', () {
     testWidgets('pads its content, sets it within its margin and aligns it', (tester) async {
       // Arrange
-      const style = FiberSurfaceStyle(
-        sizing: FiberSizingFacet(width: 200, height: 100),
-        spacing: FiberSpacingFacet(
-          padding: EdgeInsets.all(10),
-          margin: EdgeInsets.all(5),
-          alignment: Alignment.bottomRight,
-        ),
+      const style = SurfaceStyle(
+        sizing: SizingFacet(width: 200, height: 100),
+        spacing: SpacingFacet(padding: EdgeInsets.all(10), margin: EdgeInsets.all(5), alignment: Alignment.bottomRight),
       );
 
       // Act
-      await pumpSurface(tester, const FiberSurface(style: style, child: content));
+      await pumpSurface(tester, const Surface(style: style, child: content));
 
       // Assert
-      expect(tester.getSize(find.byType(FiberSurface)), const Size(210, 110));
-      final surface = tester.getRect(find.byType(FiberSurface));
+      expect(tester.getSize(find.byType(Surface)), const Size(210, 110));
+      final surface = tester.getRect(find.byType(Surface));
       expect(tester.getBottomRight(find.byKey(contentKey)), surface.bottomRight - const Offset(15, 15));
     });
 
@@ -157,45 +147,38 @@ void main() {
         viewInsets: EdgeInsets.only(bottom: 200),
         systemGestureInsets: EdgeInsets.symmetric(horizontal: 16),
       );
-      final cases = <FiberSpacingFacet, Size>{
-        const FiberSpacingFacet(safeAreaEdges: <FiberEdge>[FiberEdge.top, FiberEdge.bottom]): const Size(100, 90),
-        const FiberSpacingFacet(
-          safeAreaEdges: <FiberEdge>[FiberEdge.start, FiberEdge.end, FiberEdge.top, FiberEdge.bottom],
+      final cases = <SpacingFacet, Size>{
+        const SpacingFacet(safeAreaEdges: <Edge>[Edge.top, Edge.bottom]): const Size(100, 90),
+        const SpacingFacet(
+          safeAreaEdges: <Edge>[Edge.start, Edge.end, Edge.top, Edge.bottom],
           isBottomPaddingKept: true,
-          safeAreaMode: FiberSafeAreaMode.margin,
+          safeAreaMode: SafeAreaMode.margin,
         ): const Size(
           110,
           94,
         ),
-        const FiberSpacingFacet(insetKinds: <FiberInsetKind>[FiberInsetKind.statusBar, FiberInsetKind.navigationBar]):
-            const Size(100, 90),
-        const FiberSpacingFacet(insetKinds: <FiberInsetKind>[FiberInsetKind.keyboard]): const Size(100, 240),
-        const FiberSpacingFacet(insetKinds: <FiberInsetKind>[FiberInsetKind.systemGestures]): const Size(132, 40),
-        const FiberSpacingFacet(
-          insetKinds: <FiberInsetKind>[FiberInsetKind.displayCutout],
-          safeAreaMinimum: EdgeInsets.all(8),
-        ): const Size(
-          116,
-          56,
-        ),
-        const FiberSpacingFacet(safeAreaEdges: <FiberEdge>[FiberEdge.top], safeAreaMode: FiberSafeAreaMode.ignore):
-            const Size(100, 40),
-        const FiberSpacingFacet(padding: EdgeInsets.all(2), isScaledWithText: true): const Size(104, 44),
+        const SpacingFacet(insetKinds: <InsetKind>[InsetKind.statusBar, InsetKind.navigationBar]): const Size(100, 90),
+        const SpacingFacet(insetKinds: <InsetKind>[InsetKind.keyboard]): const Size(100, 240),
+        const SpacingFacet(insetKinds: <InsetKind>[InsetKind.systemGestures]): const Size(132, 40),
+        const SpacingFacet(insetKinds: <InsetKind>[InsetKind.displayCutout], safeAreaMinimum: EdgeInsets.all(8)):
+            const Size(116, 56),
+        const SpacingFacet(safeAreaEdges: <Edge>[Edge.top], safeAreaMode: SafeAreaMode.ignore): const Size(100, 40),
+        const SpacingFacet(padding: EdgeInsets.all(2), isScaledWithText: true): const Size(104, 44),
       };
 
       for (final entry in cases.entries) {
         // Act
         await pumpSurface(
           tester,
-          FiberSurface(
-            style: FiberSurfaceStyle(spacing: entry.key),
+          Surface(
+            style: SurfaceStyle(spacing: entry.key),
             child: content,
           ),
           media: media,
         );
 
         // Assert
-        expect(tester.getSize(find.byType(FiberSurface)), entry.value, reason: '${entry.key}');
+        expect(tester.getSize(find.byType(Surface)), entry.value, reason: '${entry.key}');
       }
     });
   });
@@ -203,17 +186,17 @@ void main() {
   group('content', () {
     testWidgets('gives its content the text and icon looks of its style, its text scale clamped', (tester) async {
       // Arrange
-      const style = FiberSurfaceStyle(
-        foreground: FiberForegroundFacet(
-          color: FiberStates<Color>.all(Color(0xFF112233)),
-          iconFill: FiberStates<double>.all(1),
-          iconWeight: FiberStates<double>.all(500),
-          iconGrade: FiberStates<double>.all(0),
-          iconOpticalSize: FiberStates<double>.all(24),
+      const style = SurfaceStyle(
+        foreground: ForegroundFacet(
+          color: States<Color>.all(Color(0xFF112233)),
+          iconFill: States<double>.all(1),
+          iconWeight: States<double>.all(500),
+          iconGrade: States<double>.all(0),
+          iconOpticalSize: States<double>.all(24),
           iconShadows: <Shadow>[Shadow(blurRadius: 1)],
           isIconTextScaled: true,
         ),
-        typography: FiberTypographyFacet(
+        typography: TypographyFacet(
           textAlign: TextAlign.center,
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
@@ -226,7 +209,7 @@ void main() {
       // Act
       await pumpSurface(
         tester,
-        const FiberSurface(
+        const Surface(
           style: style,
           child: Text('Hi', key: contentKey),
         ),
@@ -250,12 +233,12 @@ void main() {
     testWidgets('tells a screen reader its role, labels and states', (tester) async {
       // Arrange
       final handle = tester.ensureSemantics();
-      const style = FiberSurfaceStyle(
-        accessibility: FiberAccessibilityFacet(
+      const style = SurfaceStyle(
+        accessibility: AccessibilityFacet(
           label: 'Wi-Fi',
           hint: 'Turns the network on',
           value: 'On',
-          role: FiberSemanticRole.toggle,
+          role: SemanticRole.toggle,
           sortKey: 1,
           identifier: 'wifi',
           tapHint: 'switch',
@@ -271,9 +254,9 @@ void main() {
       // Act
       await pumpSurface(
         tester,
-        FiberSurface(style: style, isSelected: true, onTap: () => taps++, onLongPress: () {}, child: content),
+        Surface(style: style, isSelected: true, onTap: () => taps++, onLongPress: () {}, child: content),
       );
-      final node = tester.getSemantics(find.byType(FiberSurface));
+      final node = tester.getSemantics(find.byType(Surface));
       tester.semantics.tap(find.semantics.byLabel('Wi-Fi'));
       await tester.pump(const Duration(milliseconds: 500));
 
@@ -302,29 +285,25 @@ void main() {
     testWidgets('spells out, speaks in its language, merges, leaves out and hides as asked', (tester) async {
       // Arrange
       final handle = tester.ensureSemantics();
-      final cases = <FiberAccessibilityFacet>[
-        const FiberAccessibilityFacet(label: 'AB12', isSpelledOut: true, labelLocale: Locale('fr')),
-        const FiberAccessibilityFacet(label: 'Header', role: FiberSemanticRole.header, headingLevel: 2),
-        const FiberAccessibilityFacet(role: FiberSemanticRole.checkbox, isMergingChildren: true, isLiveRegion: true),
-        const FiberAccessibilityFacet(
-          role: FiberSemanticRole.link,
-          isExcludingChildren: true,
-          isAccessibilityFocusBlocked: true,
-        ),
-        const FiberAccessibilityFacet(role: FiberSemanticRole.radio, traversalChild: 'child'),
-        const FiberAccessibilityFacet(role: FiberSemanticRole.slider),
-        const FiberAccessibilityFacet(role: FiberSemanticRole.image),
-        const FiberAccessibilityFacet(role: FiberSemanticRole.textField),
-        const FiberAccessibilityFacet(role: FiberSemanticRole.keyboardKey),
-        const FiberAccessibilityFacet(label: 'Hidden', isHidden: true),
+      final cases = <AccessibilityFacet>[
+        const AccessibilityFacet(label: 'AB12', isSpelledOut: true, labelLocale: Locale('fr')),
+        const AccessibilityFacet(label: 'Header', role: SemanticRole.header, headingLevel: 2),
+        const AccessibilityFacet(role: SemanticRole.checkbox, isMergingChildren: true, isLiveRegion: true),
+        const AccessibilityFacet(role: SemanticRole.link, isExcludingChildren: true, isAccessibilityFocusBlocked: true),
+        const AccessibilityFacet(role: SemanticRole.radio, traversalChild: 'child'),
+        const AccessibilityFacet(role: SemanticRole.slider),
+        const AccessibilityFacet(role: SemanticRole.image),
+        const AccessibilityFacet(role: SemanticRole.textField),
+        const AccessibilityFacet(role: SemanticRole.keyboardKey),
+        const AccessibilityFacet(label: 'Hidden', isHidden: true),
       ];
 
       for (final accessibility in cases) {
         // Act
         await pumpSurface(
           tester,
-          FiberSurface(
-            style: FiberSurfaceStyle(accessibility: accessibility),
+          Surface(
+            style: SurfaceStyle(accessibility: accessibility),
             isSelected: true,
             onTap: () {},
             child: const Text('inside'),

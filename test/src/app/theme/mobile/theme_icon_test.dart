@@ -42,13 +42,13 @@ void main() {
       tester,
     ) async {
       // Arrange
-      const icon = FiberIcons.heartFill;
+      const icon = FamilyIcons.heartFill;
 
       // Act
       final glyph = icon.glyph;
 
       // Assert
-      final isApple = FiberPlatform.current.isApple;
+      final isApple = DevicePlatform.current.isApple;
       expect(glyph.data, isApple ? CupertinoIcons.heart_fill : Icons.favorite);
       expect(glyph, isApple ? icon.ios : icon.android);
     });
@@ -66,10 +66,10 @@ void main() {
     });
   });
 
-  group('FiberIcons of mobile', () {
+  group('FamilyIcons of mobile', () {
     test('draws every icon with a Material glyph on Android and a Cupertino glyph on iOS', () {
       // Arrange
-      const icons = FiberIcons.values;
+      const icons = FamilyIcons.values;
 
       // Act
       final android = icons.map((icon) => icon.android.data.fontFamily).toSet();
@@ -82,7 +82,7 @@ void main() {
 
     test('gives every glyph a scale', () {
       // Arrange
-      const icons = FiberIcons.values;
+      const icons = FamilyIcons.values;
 
       // Act
       final scales = icons.expand((icon) => <double>[icon.android.scale, icon.ios.scale]);

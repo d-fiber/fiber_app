@@ -29,8 +29,8 @@
 
 /// A file the build writes in `lib/gen/widgets/`, in the same tree as the
 /// widgets of `fiber_app`: `text/text.g.dart` holds the `Text` of the app,
-/// built on `FiberText`, and `layout/gap.g.dart` its `Gap`, built on
-/// `FiberGap`.
+/// built on `RawText`, and `layout/gap.g.dart` its `Gap`, built on
+/// `RawGap`.
 ///
 /// ```dart
 /// const WidgetsFile(path: 'layout/gap.g.dart', code: 'final class Gap extends StatelessWidget { ... }');

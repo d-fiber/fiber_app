@@ -27,13 +27,13 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/app/theme/sizes/fiber_sizes.dart';
+import 'package:fiber_app/src/app/theme/sizes/base_sizes.dart';
 import 'package:flutter/foundation.dart';
 
 /// The sizes of the standard theme, the values `fiber create` writes for a
 /// new app.
 @internal
-base class StandardSizes extends FiberSizes {
+base class StandardSizes extends BaseSizes {
   /// The sizes of the standard theme.
   const StandardSizes();
 }

@@ -47,27 +47,27 @@ final Uint8List _pixel = Uint8List.fromList(<int>[
   0x4E, 0x44, 0xAE, 0x42, 0x60, 0x82,
 ]);
 
-FiberSurfaceStyle _filled(FiberFill fill, {FiberShape? shape}) => FiberSurfaceStyle(
-  shape: shape == null ? null : FiberShapeFacet(shape: FiberStates<FiberShape>.all(shape)),
-  background: FiberBackgroundFacet(fill: FiberStates<FiberFill>.all(fill)),
+SurfaceStyle _filled(Fill fill, {Shape? shape}) => SurfaceStyle(
+  shape: shape == null ? null : ShapeFacet(shape: States<Shape>.all(shape)),
+  background: BackgroundFacet(fill: States<Fill>.all(fill)),
 );
 
-FiberSurfaceStyle _bordered(FiberBorderSides sides, {FiberShape? shape}) => FiberSurfaceStyle(
-  shape: shape == null ? null : FiberShapeFacet(shape: FiberStates<FiberShape>.all(shape)),
-  border: FiberBorderFacet(sides: FiberStates<FiberBorderSides>.all(sides)),
+SurfaceStyle _bordered(StrokeSides sides, {Shape? shape}) => SurfaceStyle(
+  shape: shape == null ? null : ShapeFacet(shape: States<Shape>.all(shape)),
+  border: BorderFacet(sides: States<StrokeSides>.all(sides)),
 );
 
 RenderObject _painted(WidgetTester tester) =>
-    tester.renderObject(find.descendant(of: find.byType(FiberSurface), matching: find.byType(CustomPaint)).first);
+    tester.renderObject(find.descendant(of: find.byType(Surface), matching: find.byType(CustomPaint)).first);
 
 void main() {
   group('fills', () {
     testWidgets('a color fills the outline', (tester) async {
       // Arrange
-      final style = _filled(const FiberFill.color(_red));
+      final style = _filled(const Fill.color(_red));
 
       // Act
-      await pumpSurface(tester, FiberSurface(style: style, child: content));
+      await pumpSurface(tester, Surface(style: style, child: content));
 
       // Assert
       expect(_painted(tester), paints..path(color: _red));
@@ -75,10 +75,10 @@ void main() {
 
     testWidgets('a gradient fills the outline with its shader', (tester) async {
       // Arrange
-      final style = _filled(const FiberFill.gradient(LinearGradient(colors: <Color>[_red, _blue])));
+      final style = _filled(const Fill.gradient(LinearGradient(colors: <Color>[_red, _blue])));
 
       // Act
-      await pumpSurface(tester, FiberSurface(style: style, child: content));
+      await pumpSurface(tester, Surface(style: style, child: content));
 
       // Assert
       expect(
@@ -89,28 +89,28 @@ void main() {
 
     testWidgets('layers, patterns, noise, meshes, shaders and blends each draw something', (tester) async {
       // Arrange
-      final fills = <FiberFill>[
-        const FiberFill.layers(<FiberFill>[FiberFill.color(_red), FiberFill.color(_blue)]),
-        for (final kind in FiberPatternKind.values)
-          FiberFill.pattern(kind: kind, color: _blue, background: _red, spacing: 6, thickness: 1, angleTurns: 0.125),
-        const FiberFill.noise(opacity: 0.2, seed: 3, base: FiberFill.color(_red)),
-        const FiberFill.noise(isMonochrome: false, scale: 2),
-        const FiberFill.mesh(
-          FiberMeshGradient(
+      final fills = <Fill>[
+        const Fill.layers(<Fill>[Fill.color(_red), Fill.color(_blue)]),
+        for (final kind in PatternKind.values)
+          Fill.pattern(kind: kind, color: _blue, background: _red, spacing: 6, thickness: 1, angleTurns: 0.125),
+        const Fill.noise(opacity: 0.2, seed: 3, base: Fill.color(_red)),
+        const Fill.noise(isMonochrome: false, scale: 2),
+        const Fill.mesh(
+          MeshGradient(
             columns: 2,
             rows: 2,
             points: <Offset>[Offset(0, 0), Offset(1, 0), Offset(0, 1), Offset(1, 1)],
             colors: <Color>[_red, _blue, _green, _red],
           ),
         ),
-        const FiberFill.mesh(FiberMeshGradient(columns: 2, rows: 2, points: <Offset>[], colors: <Color>[_green])),
-        const FiberFill.shader(FiberShaderRef(asset: 'shaders/glow.frag'), fallback: FiberFill.color(_green)),
-        const FiberFill.blended(fill: FiberFill.color(_blue), blendMode: BlendMode.multiply, opacity: 0.5),
+        const Fill.mesh(MeshGradient(columns: 2, rows: 2, points: <Offset>[], colors: <Color>[_green])),
+        const Fill.shader(ShaderRef(asset: 'shaders/glow.frag'), fallback: Fill.color(_green)),
+        const Fill.blended(fill: Fill.color(_blue), blendMode: BlendMode.multiply, opacity: 0.5),
       ];
 
       for (final fill in fills) {
         // Act
-        await pumpSurface(tester, FiberSurface(style: _filled(fill), child: content));
+        await pumpSurface(tester, Surface(style: _filled(fill), child: content));
 
         // Assert
         expect(tester.takeException(), isNull);
@@ -120,14 +120,14 @@ void main() {
 
     testWidgets('an image is drawn inside the outline once it has loaded, and let go with the surface', (tester) async {
       // Arrange
-      final image = FiberFill.image(FiberImagePaint(image: MemoryImage(_pixel), fit: BoxFit.cover));
+      final image = Fill.image(ImagePaint(image: MemoryImage(_pixel), fit: BoxFit.cover));
 
       // Act
       await tester.runAsync(() async {
         await pumpSurface(
           tester,
-          FiberSurface(
-            style: _filled(image, shape: const FiberOvalShape()),
+          Surface(
+            style: _filled(image, shape: const OvalShape()),
             child: content,
           ),
         );
@@ -146,27 +146,25 @@ void main() {
       tester,
     ) async {
       // Arrange
-      const style = FiberSurfaceStyle(
-        background: FiberBackgroundFacet(
-          fill: FiberStates<FiberFill>.all(FiberFill.color(_red)),
-          area: FiberPaintArea.paddingBox,
+      const style = SurfaceStyle(
+        background: BackgroundFacet(
+          fill: States<Fill>.all(Fill.color(_red)),
+          area: PaintArea.paddingBox,
           blendMode: BlendMode.multiply,
           isIsolated: true,
         ),
-        border: FiberBorderFacet(
-          sides: FiberStates<FiberBorderSides>.all(
-            FiberBorderSides.all(FiberBorderSide(fill: FiberFill.color(_blue), width: 4)),
-          ),
+        border: BorderFacet(
+          sides: States<StrokeSides>.all(StrokeSides.all(StrokeSide(fill: Fill.color(_blue), width: 4))),
         ),
-        effects: FiberEffectsFacet(
-          backdrop: FiberStates<FiberBackdrop>.all(
-            FiberBackdrop(blurSigma: 8, tint: FiberFill.color(_green), saturation: 1.4, brightness: 1.1),
+        effects: EffectsFacet(
+          backdrop: States<Backdrop>.all(
+            Backdrop(blurSigma: 8, tint: Fill.color(_green), saturation: 1.4, brightness: 1.1),
           ),
         ),
       );
 
       // Act
-      await pumpSurface(tester, const FiberSurface(style: style, child: content));
+      await pumpSurface(tester, const Surface(style: style, child: content));
 
       // Assert
       expect(find.byType(BackdropFilter), findsOneWidget);
@@ -178,25 +176,25 @@ void main() {
   group('borders', () {
     testWidgets('every style of line strokes the outline, on every shape', (tester) async {
       // Arrange
-      const shapes = <FiberShape?>[
+      const shapes = <Shape?>[
         null,
-        FiberRoundedShape(radius: BorderRadius.all(Radius.circular(8))),
-        FiberPillShape(),
-        FiberOvalShape(),
-        FiberBeveledShape(cut: BorderRadius.all(Radius.circular(6))),
+        RoundedShape(radius: BorderRadius.all(Radius.circular(8))),
+        PillShape(),
+        OvalShape(),
+        BeveledShape(cut: BorderRadius.all(Radius.circular(6))),
       ];
 
       for (final shape in shapes) {
-        for (final style in FiberStrokeStyle.values) {
-          for (final align in FiberStrokeAlign.values) {
+        for (final style in StrokeStyle.values) {
+          for (final align in StrokeAlign.values) {
             // Act
             await pumpSurface(
               tester,
-              FiberSurface(
+              Surface(
                 style: _bordered(
-                  FiberBorderSides.all(
-                    FiberBorderSide(
-                      fill: const FiberFill.color(_blue),
+                  StrokeSides.all(
+                    StrokeSide(
+                      fill: const Fill.color(_blue),
                       width: 3,
                       style: style,
                       align: align,
@@ -220,19 +218,19 @@ void main() {
     testWidgets('a wavy line follows its wave along the outline', (tester) async {
       // Arrange
       final style = _bordered(
-        const FiberBorderSides.all(
-          FiberBorderSide(
-            fill: FiberFill.color(_blue),
+        const StrokeSides.all(
+          StrokeSide(
+            fill: Fill.color(_blue),
             width: 1,
-            style: FiberStrokeStyle.wavy,
-            wave: FiberWave(amplitude: 2, wavelength: 8),
+            style: StrokeStyle.wavy,
+            wave: Wave(amplitude: 2, wavelength: 8),
           ),
         ),
-        shape: const FiberPillShape(),
+        shape: const PillShape(),
       );
 
       // Act
-      await pumpSurface(tester, FiberSurface(style: style, child: content));
+      await pumpSurface(tester, Surface(style: style, child: content));
 
       // Assert
       expect(_painted(tester), paints..path(color: _blue, style: PaintingStyle.stroke));
@@ -240,22 +238,22 @@ void main() {
 
     testWidgets('sides of their own are each drawn on their edge, with dashes and gradients', (tester) async {
       // Arrange
-      final sides = <FiberBorderSides>[
-        const FiberBorderSides(
-          top: FiberBorderSide(fill: FiberFill.color(_red), width: 2),
-          bottom: FiberBorderSide(fill: FiberFill.color(_blue), width: 4, style: FiberStrokeStyle.dashed),
-          start: FiberBorderSide(fill: FiberFill.color(_green), width: 1, style: FiberStrokeStyle.inset),
-          end: FiberBorderSide(fill: FiberFill.color(_green), width: 1, style: FiberStrokeStyle.outset),
+      final sides = <StrokeSides>[
+        const StrokeSides(
+          top: StrokeSide(fill: Fill.color(_red), width: 2),
+          bottom: StrokeSide(fill: Fill.color(_blue), width: 4, style: StrokeStyle.dashed),
+          start: StrokeSide(fill: Fill.color(_green), width: 1, style: StrokeStyle.inset),
+          end: StrokeSide(fill: Fill.color(_green), width: 1, style: StrokeStyle.outset),
         ),
-        const FiberBorderSides.symmetric(
-          vertical: FiberBorderSide(
-            fill: FiberFill.gradient(LinearGradient(colors: <Color>[_red, _blue])),
+        const StrokeSides.symmetric(
+          vertical: StrokeSide(
+            fill: Fill.gradient(LinearGradient(colors: <Color>[_red, _blue])),
             width: 2,
-            style: FiberStrokeStyle.dotted,
+            style: StrokeStyle.dotted,
             dashPattern: <double>[2, 2],
             dashOffset: 1,
           ),
-          horizontal: FiberBorderSide(fill: FiberFill.color(_red), width: 0.5, style: FiberStrokeStyle.groove),
+          horizontal: StrokeSide(fill: Fill.color(_red), width: 0.5, style: StrokeStyle.groove),
         ),
       ];
 
@@ -263,8 +261,8 @@ void main() {
         // Act
         await pumpSurface(
           tester,
-          FiberSurface(
-            style: _bordered(side, shape: const FiberRoundedShape(radius: BorderRadius.all(Radius.circular(4)))),
+          Surface(
+            style: _bordered(side, shape: const RoundedShape(radius: BorderRadius.all(Radius.circular(4)))),
             child: content,
           ),
         );
@@ -277,21 +275,19 @@ void main() {
 
     testWidgets('a border over the content, set off and ringed, is drawn by the painter in front', (tester) async {
       // Arrange
-      const style = FiberSurfaceStyle(
-        border: FiberBorderFacet(
-          sides: FiberStates<FiberBorderSides>.all(
-            FiberBorderSides.all(FiberBorderSide(fill: FiberFill.color(_blue), width: 2)),
-          ),
+      const style = SurfaceStyle(
+        border: BorderFacet(
+          sides: States<StrokeSides>.all(StrokeSides.all(StrokeSide(fill: Fill.color(_blue), width: 2))),
           isPaintedOverContent: true,
           offset: 2,
-          rings: <FiberBorderSides>[FiberBorderSides.all(FiberBorderSide(fill: FiberFill.color(_red), width: 1))],
+          rings: <StrokeSides>[StrokeSides.all(StrokeSide(fill: Fill.color(_red), width: 1))],
         ),
       );
 
       // Act
-      await pumpSurface(tester, const FiberSurface(style: style, child: content));
+      await pumpSurface(tester, const Surface(style: style, child: content));
       final front = tester
-          .widgetList<CustomPaint>(find.descendant(of: find.byType(FiberSurface), matching: find.byType(CustomPaint)))
+          .widgetList<CustomPaint>(find.descendant(of: find.byType(Surface), matching: find.byType(CustomPaint)))
           .first;
 
       // Assert
@@ -303,29 +299,29 @@ void main() {
   group('shadows', () {
     testWidgets('outer, inner, spread, knocked out and long shadows each draw', (tester) async {
       // Arrange
-      const layers = FiberShadowLayers(
-        layers: <FiberShadowLayer>[
-          FiberShadowLayer(color: _red, blurRadius: 6, spreadRadius: 2, offset: Offset(1, 2)),
-          FiberShadowLayer(color: _blue, blurRadius: 3, isInner: true, offset: Offset(0, 1)),
-          FiberShadowLayer(color: _blue, spreadRadius: 1, isInner: true),
-          FiberShadowLayer(color: _green, isKnockedOut: true, blurRadius: 2),
-          FiberShadowLayer(color: _green, longShadow: FiberLongShadow(angleTurns: 0.125, length: 12)),
-          FiberShadowLayer(
-            fill: FiberFill.gradient(LinearGradient(colors: <Color>[_red, _blue])),
+      const layers = ShadowLayers(
+        layers: <ShadowLayer>[
+          ShadowLayer(color: _red, blurRadius: 6, spreadRadius: 2, offset: Offset(1, 2)),
+          ShadowLayer(color: _blue, blurRadius: 3, isInner: true, offset: Offset(0, 1)),
+          ShadowLayer(color: _blue, spreadRadius: 1, isInner: true),
+          ShadowLayer(color: _green, isKnockedOut: true, blurRadius: 2),
+          ShadowLayer(color: _green, longShadow: LongShadow(angleTurns: 0.125, length: 12)),
+          ShadowLayer(
+            fill: Fill.gradient(LinearGradient(colors: <Color>[_red, _blue])),
             blurRadius: 4,
             blurStyle: BlurStyle.outer,
             blendMode: BlendMode.multiply,
           ),
         ],
       );
-      const style = FiberSurfaceStyle(
-        shape: FiberShapeFacet(shape: FiberStates<FiberShape>.all(FiberPillShape())),
-        background: FiberBackgroundFacet(fill: FiberStates<FiberFill>.all(FiberFill.color(_red))),
-        shadow: FiberShadowFacet(layers: FiberStates<FiberShadowLayers>.all(layers)),
+      const style = SurfaceStyle(
+        shape: ShapeFacet(shape: States<Shape>.all(PillShape())),
+        background: BackgroundFacet(fill: States<Fill>.all(Fill.color(_red))),
+        shadow: ShadowFacet(layers: States<ShadowLayers>.all(layers)),
       );
 
       // Act
-      await pumpSurface(tester, const FiberSurface(style: style, child: content));
+      await pumpSurface(tester, const Surface(style: style, child: content));
 
       // Assert
       expect(tester.takeException(), isNull);
@@ -336,9 +332,9 @@ void main() {
   group('effects', () {
     testWidgets('a shimmer sweeps while the system allows motion, and pulses when asked', (tester) async {
       // Arrange
-      FiberSurfaceStyle style(FiberShimmerMode mode) => FiberSurfaceStyle(
-        effects: FiberEffectsFacet(
-          shimmer: FiberShimmer(
+      SurfaceStyle style(ShimmerMode mode) => SurfaceStyle(
+        effects: EffectsFacet(
+          shimmer: Shimmer(
             baseColor: _red,
             highlightColor: _blue,
             period: const Duration(milliseconds: 400),
@@ -348,9 +344,9 @@ void main() {
         ),
       );
 
-      for (final mode in FiberShimmerMode.values) {
+      for (final mode in ShimmerMode.values) {
         // Act
-        await pumpSurface(tester, FiberSurface(style: style(mode), child: content));
+        await pumpSurface(tester, Surface(style: style(mode), child: content));
         await tester.pump(const Duration(milliseconds: 100));
 
         // Assert
@@ -363,32 +359,35 @@ void main() {
       tester,
     ) async {
       // Arrange
-      const style = FiberSurfaceStyle(
-        effects: FiberEffectsFacet(
-          transform: FiberStates<FiberTransform>.all(
-            FiberTransform(rotationTurns: 0.01, scale: 0.9, translation: FiberOffset(dx: 2, dy: 0), perspective: 0.001),
+      const style = SurfaceStyle(
+        effects: EffectsFacet(
+          transform: States<Transformation>.all(
+            Transformation(
+              rotationTurns: 0.01,
+              scale: 0.9,
+              translation: AdaptiveOffset(dx: 2, dy: 0),
+              perspective: 0.001,
+            ),
           ),
-          imageFilter: FiberStates<FiberImageFilter>.all(FiberImageFilter.blur(sigmaX: 1, sigmaY: 1)),
-          colorAdjust: FiberStates<FiberColorAdjust>.all(FiberColorAdjust(grayscale: 1)),
-          mask: FiberStates<FiberMask>.all(
-            FiberMask(fill: FiberFill.gradient(LinearGradient(colors: <Color>[_red, Color(0x00000000)]))),
-          ),
+          imageFilter: States<ContentFilter>.all(ContentFilter.blur(sigmaX: 1, sigmaY: 1)),
+          colorAdjust: States<ColorAdjust>.all(ColorAdjust(grayscale: 1)),
+          mask: States<Mask>.all(Mask(fill: Fill.gradient(LinearGradient(colors: <Color>[_red, Color(0x00000000)])))),
           clip: Clip.hardEdge,
-          opacity: FiberStates<double>.all(0.8),
+          opacity: States<double>.all(0.8),
         ),
-        foreground: FiberForegroundFacet(
-          color: FiberStates<Color>.all(_red),
-          iconColor: FiberStates<Color>.all(_blue),
-          iconSize: FiberStates<double>.all(18),
-          opacity: FiberStates<double>.all(0.5),
+        foreground: ForegroundFacet(
+          color: States<Color>.all(_red),
+          iconColor: States<Color>.all(_blue),
+          iconSize: States<double>.all(18),
+          opacity: States<double>.all(0.5),
         ),
-        typography: FiberTypographyFacet(style: FiberStates<TextStyle>.all(TextStyle(fontSize: 13))),
+        typography: TypographyFacet(style: States<TextStyle>.all(TextStyle(fontSize: 13))),
       );
 
       // Act
       await pumpSurface(
         tester,
-        const FiberSurface(
+        const Surface(
           style: style,
           child: Text('Hi', key: contentKey),
         ),

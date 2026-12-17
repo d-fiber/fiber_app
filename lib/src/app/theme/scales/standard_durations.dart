@@ -27,13 +27,13 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/app/theme/scales/fiber_durations.dart';
+import 'package:fiber_app/src/app/theme/scales/base_durations.dart';
 import 'package:flutter/foundation.dart';
 
 /// The durations of an app that gives no theme, the same values
 /// `fiber create` writes for a new app.
 @internal
-base class StandardDurations extends FiberDurations {
+base class StandardDurations extends BaseDurations {
   /// The durations of the standard theme.
   const StandardDurations();
 }

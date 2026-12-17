@@ -27,13 +27,13 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/app/theme/opacities/fiber_opacities.dart';
+import 'package:fiber_app/src/app/theme/opacities/base_opacities.dart';
 import 'package:flutter/foundation.dart';
 
 /// The opacities of the standard theme, the values `fiber create` writes
 /// for a new app.
 @internal
-base class StandardOpacities extends FiberOpacities {
+base class StandardOpacities extends BaseOpacities {
   /// The opacities of the standard theme.
   const StandardOpacities();
 }

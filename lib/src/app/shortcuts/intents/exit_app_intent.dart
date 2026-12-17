@@ -31,7 +31,7 @@ import 'package:flutter/widgets.dart';
 
 /// Asks the app to close, as its window's close button does.
 ///
-/// `FiberWidgetsApp` sends it on Ctrl+Q and Ctrl+W on Linux, Ctrl+W on
+/// `RootWidgetsApp` sends it on Ctrl+Q and Ctrl+W on Linux, Ctrl+W on
 /// Windows and ⌘W on a Mac. The other closing keys belong to the system:
 /// Alt+F4 on Windows, ⌘Q through the menu of the Mac.
 ///

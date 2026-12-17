@@ -32,7 +32,7 @@ import 'package:flutter/painting.dart';
 
 /// The fonts every family of devices has: the [family] of the theme.
 ///
-/// Each theme library names its fonts `FiberFonts`. Fiber asks for the
+/// Each theme library names its fonts `BaseFonts`. Fiber asks for the
 /// family only, as it reads it itself: every style is the app's own
 /// getter, such as `body1`, `title1` or `caption2`, which the app names,
 /// changes, adds or removes as it likes. Each style is a getter that gives

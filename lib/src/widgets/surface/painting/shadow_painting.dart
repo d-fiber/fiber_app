@@ -29,9 +29,9 @@
 
 import 'dart:math' as math;
 
-import 'package:fiber_app/src/values/color/fiber_fill.dart';
-import 'package:fiber_app/src/values/shadow/fiber_shadow_layer.dart';
-import 'package:fiber_app/src/values/shape/fiber_shape.dart';
+import 'package:fiber_app/src/values/color/fill.dart';
+import 'package:fiber_app/src/values/shadow/shadow_layer.dart';
+import 'package:fiber_app/src/values/shape/shape.dart';
 import 'package:fiber_app/src/widgets/surface/painting/fill_painting.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
@@ -47,8 +47,8 @@ import 'package:flutter/painting.dart';
 @internal
 void paintOuterShadows(
   Canvas canvas, {
-  required List<FiberShadowLayer> layers,
-  required FiberShape? shape,
+  required List<ShadowLayer> layers,
+  required Shape? shape,
   required Rect rect,
   required TextDirection textDirection,
   bool isKnockedOut = false,
@@ -89,8 +89,8 @@ void paintOuterShadows(
 @internal
 void paintInnerShadows(
   Canvas canvas, {
-  required List<FiberShadowLayer> layers,
-  required FiberShape? shape,
+  required List<ShadowLayer> layers,
+  required Shape? shape,
   required Rect rect,
   required TextDirection textDirection,
 }) {
@@ -117,12 +117,12 @@ void paintInnerShadows(
 @internal
 double sigmaOf(double radius) => radius > 0 ? radius * 0.57735 + 0.5 : 0;
 
-Paint _paintOf(FiberShadowLayer layer, {required Rect rect, required TextDirection textDirection}) {
+Paint _paintOf(ShadowLayer layer, {required Rect rect, required TextDirection textDirection}) {
   final fill = layer.fill;
   final paint = fill == null
       ? (Paint()..color = layer.color ?? const Color(0x00000000))
       : paintOf(
-          fill is FiberNoFill ? FiberColorFill(layer.color ?? const Color(0x00000000)) : fill,
+          fill is NoFill ? ColorFill(layer.color ?? const Color(0x00000000)) : fill,
           rect: rect,
           textDirection: textDirection,
         );
@@ -133,5 +133,5 @@ Paint _paintOf(FiberShadowLayer layer, {required Rect rect, required TextDirecti
   return paint;
 }
 
-Path _pathOf(FiberShape? shape, Rect rect, TextDirection textDirection) =>
-    (shape ?? const FiberRectangleShape()).pathOf(rect, textDirection: textDirection);
+Path _pathOf(Shape? shape, Rect rect, TextDirection textDirection) =>
+    (shape ?? const RectangleShape()).pathOf(rect, textDirection: textDirection);

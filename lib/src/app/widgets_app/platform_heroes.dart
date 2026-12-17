@@ -27,7 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/app/platform/fiber_platform.dart';
+import 'package:fiber_app/src/app/platform/device_platform.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart' show MaterialRectArcTween;
@@ -35,9 +35,9 @@ import 'package:material_ui/material_ui.dart' show MaterialRectArcTween;
 /// The controller of the heroes of [platform]: a hero flies on an arc on
 /// Android, as Material asks, and in a straight line elsewhere.
 @internal
-HeroController heroControllerOf(FiberPlatform platform) => switch (platform) {
-  FiberPlatform.android => HeroController(
+HeroController heroControllerOf(DevicePlatform platform) => switch (platform) {
+  DevicePlatform.android => HeroController(
     createRectTween: (begin, end) => MaterialRectArcTween(begin: begin, end: end),
   ),
-  FiberPlatform.ios || FiberPlatform.macos || FiberPlatform.windows || FiberPlatform.linux => HeroController(),
+  DevicePlatform.ios || DevicePlatform.macos || DevicePlatform.windows || DevicePlatform.linux => HeroController(),
 };

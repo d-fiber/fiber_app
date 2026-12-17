@@ -35,14 +35,17 @@ import 'package:fiber_app/theme/mobile.dart';
 /// a screen uses it.
 ///
 /// It compiles only while the surface holds what such an app needs, such
-/// as the `TextStyle` a `FiberText` takes: a name removed from the surface, or a
+/// as the `TextStyle` a `RawText` takes: a name removed from the surface, or a
 /// widget added without the types it asks for, breaks this file first.
 final class WitnessApp extends StatefulWidget {
   /// The app, on its one screen.
   const WitnessApp({super.key});
 
   /// How a `main` starts a Fiber app.
-  static const Future<void> Function(FiberApp app) start = runApp;
+  static const Future<void> Function(AppRoot app) start = runApp;
+
+  /// The texts of Material an app with Material widgets adds to its own.
+  static const delegates = GlobalMaterialLocalizations.delegates;
 
   @override
   State<WitnessApp> createState() => _WitnessAppState();
@@ -52,18 +55,23 @@ final class _WitnessAppState extends State<WitnessApp> {
   final TextEditingController _title = TextEditingController();
   final FocusNode _focus = FocusNode();
   final ScrollController _scroll = ScrollController();
+  late final AppRouter _router = AppRouter(
+    initialLocation: '/witness',
+    routes: [
+      ViewRoute(
+        path: '/witness',
+        view: WitnessView,
+        build: (_) => WitnessView(title: _title, focus: _focus, scroll: _scroll),
+      ),
+    ],
+  );
 
   @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      theme: ThemeData(),
-      localizationsDelegates: GlobalMaterialLocalizations.delegates,
-      home: WitnessView(title: _title, focus: _focus, scroll: _scroll),
-    );
-  }
+  Widget build(BuildContext context) => AppRoot(router: _router, title: () => 'Witness');
 
   @override
   void dispose() {
+    _router.dispose();
     _title.dispose();
     _focus.dispose();
     _scroll.dispose();
@@ -104,11 +112,11 @@ final class WitnessView extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const FiberText('Witness', style: _style),
+        title: const RawText('Witness', style: _style),
         actions: [
-          IconButton(
-            onPressed: onPressed,
-            icon: const FiberIcon(FiberIcons.gear, size: 24, color: Color(0xFF1C1D27)),
+          RawPressable(
+            onTap: onPressed,
+            child: const RawIcon(FamilyIcons.gear, size: 24, color: Color(0xFF1C1D27)),
           ),
         ],
       ),
@@ -122,7 +130,7 @@ final class WitnessView extends StatelessWidget {
           ),
           Padding(
             padding: const EdgeInsets.all(8),
-            child: FiberText(
+            child: RawText(
               listEquals(<int>[1], <int>[1]) ? 'Same' : 'Different',
               style: const TextStyle(fontSize: 28),
               textAlign: TextAlign.center,
@@ -135,16 +143,16 @@ final class WitnessView extends StatelessWidget {
             child: ClipRRect(borderRadius: BorderRadius.all(Radius.circular(8)), child: SizedBox(width: 8, height: 8)),
           ),
           _WitnessWipe(progress: _curve.transform(0.5)),
-          const FiberGap(8, axis: Axis.horizontal),
-          const FiberText('Total', style: TextStyle(fontSize: 12)),
-          const FiberSeparator(color: Color(0xFF999999)),
-          FiberPressable(
+          const RawGap(8, axis: Axis.horizontal),
+          const RawText('Total', style: TextStyle(fontSize: 12)),
+          const RawSeparator(color: Color(0xFF999999)),
+          RawPressable(
             onTap: onPressed,
             cursor: SystemMouseCursors.basic,
-            child: FiberBounceable(
+            child: RawBounceable(
               onTap: onPressed,
               disabledCursor: MouseCursor.defer,
-              child: const FiberText('Press', style: _style),
+              child: const RawText('Press', style: _style),
             ),
           ),
           const TextField(
@@ -158,23 +166,23 @@ final class WitnessView extends StatelessWidget {
               children: [
                 const ListTile(
                   key: ValueKey<int>(1),
-                  title: FiberText('Tile', style: _style),
+                  title: RawText('Tile', style: _style),
                 ),
                 CheckboxListTile(
                   value: true,
                   onChanged: (value) {},
                   controlAffinity: ListTileControlAffinity.leading,
-                  title: const FiberText('Done', style: _style),
+                  title: const RawText('Done', style: _style),
                 ),
                 SwitchListTile(
                   value: false,
                   onChanged: (value) {},
-                  title: const FiberText('Sync', style: _style),
+                  title: const RawText('Sync', style: _style),
                 ),
                 Center(
                   child: FilledButton(
                     onPressed: onPressed,
-                    child: const FiberText('Save', style: _style),
+                    child: const RawText('Save', style: _style),
                   ),
                 ),
               ],
@@ -184,7 +192,7 @@ final class WitnessView extends StatelessWidget {
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: onPressed,
-        child: const FiberIcon(FiberIcons.add, size: 24, color: Color(0xFFFFFFFF)),
+        child: const RawIcon(FamilyIcons.add, size: 24, color: Color(0xFFFFFFFF)),
       ),
     );
   }
@@ -209,69 +217,56 @@ const List<ShortcutActivator> _shortcuts = <ShortcutActivator>[
 ];
 
 /// A surface a theme file writes with `fiber_app.dart` alone, setting the Flutter values of a box.
-const FiberSurfaceStyle witnessSurface = FiberSurfaceStyle(
-  sizing: FiberSizingFacet(flexFit: FlexFit.tight, alignSelf: CrossAxisAlignment.center, hitInsets: _inset),
-  spacing: FiberSpacingFacet(
+const SurfaceStyle witnessSurface = SurfaceStyle(
+  sizing: SizingFacet(flexFit: FlexFit.tight, alignSelf: CrossAxisAlignment.center, hitInsets: _inset),
+  spacing: SpacingFacet(
     padding: _inset,
     alignment: _alignment,
     mainAlignment: MainAxisAlignment.center,
     runAlignment: WrapAlignment.start,
     textBaseline: TextBaseline.alphabetic,
   ),
-  background: FiberBackgroundFacet(
-    fill: FiberStates<FiberFill>.all(FiberFill.gradient(_gradient)),
-    blendMode: BlendMode.srcOver,
-  ),
-  border: FiberBorderFacet(
-    sides: FiberStates<FiberBorderSides>.all(
-      FiberBorderSides.all(
-        FiberBorderSide(
-          fill: FiberFill.color(Color(0xFF000000)),
-          width: 1,
-          cap: StrokeCap.round,
-          join: StrokeJoin.round,
-        ),
+  background: BackgroundFacet(fill: States<Fill>.all(Fill.gradient(_gradient)), blendMode: BlendMode.srcOver),
+  border: BorderFacet(
+    sides: States<StrokeSides>.all(
+      StrokeSides.all(
+        StrokeSide(fill: Fill.color(Color(0xFF000000)), width: 1, cap: StrokeCap.round, join: StrokeJoin.round),
       ),
     ),
   ),
-  shadow: FiberShadowFacet(
-    layers: FiberStates<FiberShadowLayers>.all(
-      FiberShadowLayers(layers: <FiberShadowLayer>[FiberShadowLayer(blurRadius: 4, blurStyle: BlurStyle.normal)]),
+  shadow: ShadowFacet(
+    layers: States<ShadowLayers>.all(
+      ShadowLayers(layers: <ShadowLayer>[ShadowLayer(blurRadius: 4, blurStyle: BlurStyle.normal)]),
     ),
   ),
-  foreground: FiberForegroundFacet(iconShadows: <Shadow>[Shadow(blurRadius: 1)]),
-  typography: FiberTypographyFacet(
+  foreground: ForegroundFacet(iconShadows: <Shadow>[Shadow(blurRadius: 1)]),
+  typography: TypographyFacet(
     strut: StrutStyle(height: 1.2),
     textHeightBehavior: TextHeightBehavior(applyHeightToFirstAscent: false),
     textWidthBasis: TextWidthBasis.longestLine,
   ),
-  effects: FiberEffectsFacet(
+  effects: EffectsFacet(
     clip: Clip.antiAlias,
-    imageFilter: FiberStates<FiberImageFilter>.all(
-      FiberImageFilter.blur(sigmaX: 1, sigmaY: 1, tileMode: TileMode.decal),
-    ),
+    imageFilter: States<ContentFilter>.all(ContentFilter.blur(sigmaX: 1, sigmaY: 1, tileMode: TileMode.decal)),
   ),
-  keyboard: FiberKeyboardFacet(shortcuts: _shortcuts),
-  activation: FiberActivationFacet(hitTestBehavior: HitTestBehavior.opaque, dragStartBehavior: DragStartBehavior.down),
-  accessibility: FiberAccessibilityFacet(labelLocale: Locale('fr')),
+  keyboard: KeyboardFacet(shortcuts: _shortcuts),
+  activation: ActivationFacet(hitTestBehavior: HitTestBehavior.opaque, dragStartBehavior: DragStartBehavior.down),
+  accessibility: AccessibilityFacet(labelLocale: Locale('fr')),
 );
 
 /// The facets of other widgets, and the values of the styles, that take the other Flutter types.
 const List<Object> witnessFacets = <Object>[
   _witnessKey,
-  FiberImageFacet(repeat: ImageRepeat.noRepeat, filterQuality: FilterQuality.medium),
-  FiberPlaceholderFacet(radius: _radius),
-  FiberInputFacet(
+  ImageFacet(repeat: ImageRepeat.noRepeat, filterQuality: FilterQuality.medium),
+  PlaceholderFacet(radius: _radius),
+  InputFacet(
     textAlignVertical: TextAlignVertical.center,
     selectionHeightStyle: BoxHeightStyle.tight,
     selectionWidthStyle: BoxWidthStyle.tight,
   ),
-  FiberSystemBarsFacet(statusBarIconBrightness: Brightness.dark),
-  FiberResolveContext(orientation: Orientation.portrait),
-  FiberImagePaint(
-    image: AssetImage('assets/paper.png'),
-    colorFilter: ColorFilter.mode(Color(0xFF000000), BlendMode.srcIn),
-  ),
+  SystemBarsFacet(statusBarIconBrightness: Brightness.dark),
+  ResolveContext(orientation: Orientation.portrait),
+  ImagePaint(image: AssetImage('assets/paper.png'), colorFilter: ColorFilter.mode(Color(0xFF000000), BlendMode.srcIn)),
   _gradients,
   _images,
   SemanticsRole.none,
@@ -280,11 +275,11 @@ const List<Object> witnessFacets = <Object>[
 
 /// What the values of the styles give, the way a widget of the app reads them.
 List<Object> witnessConversions() => <Object>[
-  _named<OutlinedBorder>(const FiberRoundedShape(radius: BorderRadius.all(Radius.circular(4))).toBorder()),
-  _named<Matrix4>(const FiberTransform(scale: 2).toMatrix(size: const Size(8, 8), textDirection: TextDirection.ltr)),
-  _named<ImageFilter>(const FiberImageFilter.blur(sigmaX: 1, sigmaY: 1).toImageFilter()),
-  _named<SpringDescription>(const FiberSpringMotion(bounce: 0.2).toSpringDescription()),
-  FiberPointerKind.of(PointerDeviceKind.mouse),
+  _named<OutlinedBorder>(const RoundedShape(radius: BorderRadius.all(Radius.circular(4))).toBorder()),
+  _named<Matrix4>(const Transformation(scale: 2).toMatrix(size: const Size(8, 8), textDirection: TextDirection.ltr)),
+  _named<ImageFilter>(const ContentFilter.blur(sigmaX: 1, sigmaY: 1).toImageFilter()),
+  _named<SpringDescription>(const SpringMotion(bounce: 0.2).toSpringDescription()),
+  PointerKind.of(PointerDeviceKind.mouse),
 ];
 
 /// [value], named by its type [T].

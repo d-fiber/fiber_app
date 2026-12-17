@@ -29,6 +29,7 @@
 
 import 'package:fiber_app/fiber_app.dart';
 import 'package:fiber_app/testing.dart';
+import 'package:material_ui/material_ui.dart' show MaterialApp;
 import 'package:provider_devtools_example/counter_page.dart';
 
 ConsumerStats _consumer(String label) => ProviderDebug.stats.consumers.singleWhere((c) => c.label == label);

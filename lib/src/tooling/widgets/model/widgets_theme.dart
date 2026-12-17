@@ -65,7 +65,7 @@ final class WidgetsTheme {
   final String themeClass;
 
   /// The family of devices the theme is made for, `mobile`, `desktop` or
-  /// `web`, read on the `FiberTheme` it extends.
+  /// `web`, read on the `BaseTheme` it extends.
   final String family;
 
   /// The code that reads the fonts, such as `Theme.fonts`.
@@ -82,10 +82,10 @@ final class WidgetsTheme {
   final List<ThemeValue> spaces;
 
   /// The theme library of the family of the app, such as
-  /// `package:fiber_app/theme/mobile.dart`, which gives its `FiberIcons`.
+  /// `package:fiber_app/theme/mobile.dart`, which gives its `FamilyIcons`.
   final Uri iconsLibrary;
 
-  /// Every icon of the `FiberIcons` of [iconsLibrary], one `Icon`
+  /// Every icon of the `FamilyIcons` of [iconsLibrary], one `Icon`
   /// constructor each.
   final List<ThemeValue> icons;
 
@@ -153,7 +153,7 @@ final class WidgetsTheme {
   String partCodeOf(ValueSource source) => switch (source) {
     ValueSource.fonts => fontsCode,
     ValueSource.spaces => spacingCode,
-    ValueSource.icons => 'FiberIcons',
+    ValueSource.icons => 'FamilyIcons',
   };
 
   /// The styles of the part whose Fiber class is [part], null when no

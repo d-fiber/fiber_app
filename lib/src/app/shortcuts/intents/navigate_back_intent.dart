@@ -32,7 +32,7 @@ import 'package:flutter/widgets.dart';
 /// Asks the app to go back to the previous page, as the back button of a
 /// browser or of Android does.
 ///
-/// `FiberWidgetsApp` sends it on Alt+← on Windows and Linux and on ⌘[ on a
+/// `RootWidgetsApp` sends it on Alt+← on Windows and Linux and on ⌘[ on a
 /// Mac, the keys their own apps go back with.
 ///
 /// ```dart

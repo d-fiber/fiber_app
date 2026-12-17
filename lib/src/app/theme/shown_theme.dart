@@ -27,76 +27,76 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/app/platform/fiber_platform.dart';
-import 'package:fiber_app/src/app/platform/fiber_platform_family.dart';
-import 'package:fiber_app/src/app/theme/fiber_app_theme.dart';
+import 'package:fiber_app/src/app/platform/device_platform.dart';
+import 'package:fiber_app/src/app/platform/platform_family.dart';
+import 'package:fiber_app/src/app/theme/app_theme.dart';
 import 'package:fiber_app/src/app/theme/fonts/font_family.dart';
 import 'package:fiber_app/src/app/theme/fonts/theme_font_family.dart';
-import 'package:fiber_app/src/app/theme/springs/fiber_springs.dart';
+import 'package:fiber_app/src/app/theme/springs/base_springs.dart';
 import 'package:fiber_app/src/app/theme/springs/standard_springs.dart';
-import 'package:fiber_app/src/app/theme/variants/fiber_contrast.dart';
-import 'package:fiber_app/src/app/theme/variants/fiber_interface_level.dart';
+import 'package:fiber_app/src/app/theme/variants/contrast.dart';
+import 'package:fiber_app/src/app/theme/variants/interface_level.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 
-/// What `FiberApp` shows now: the light or the dark mode, the contrast, the
+/// What `AppRoot` shows now: the light or the dark mode, the contrast, the
 /// level of the surface being built, the system it adapts to and its theme.
 ///
 /// The values of a theme are read without a `BuildContext`, such as
 /// `Theme.colors.text.primary`, so they read the mode and the system
-/// here. `FiberApp` writes them, and builds every widget again when they
-/// change. Outside a `FiberApp`, the theme shows in the light mode, on the
+/// here. `AppRoot` writes them, and builds every widget again when they
+/// change. Outside a `AppRoot`, the theme shows in the light mode, on the
 /// system the app runs on.
 @internal
 final class ShownTheme {
-  /// What `FiberApp` shows now.
+  /// What `AppRoot` shows now.
   static final ShownTheme current = ShownTheme._();
 
   bool _isDark = false;
   bool? _scopedDark;
-  FiberInterfaceLevel? _scopedInterfaceLevel;
+  InterfaceLevel? _scopedInterfaceLevel;
 
   /// The contrast the user asks the system for.
-  FiberContrast contrast = FiberContrast.standard;
+  Contrast contrast = Contrast.standard;
 
-  /// The system `FiberApp` adapts to, or null outside a `FiberApp`.
-  FiberPlatform? adaptedPlatform;
+  /// The system `AppRoot` adapts to, or null outside a `AppRoot`.
+  DevicePlatform? adaptedPlatform;
 
-  /// The theme `FiberApp` shows, or null outside a `FiberApp`.
-  FiberAppTheme? theme;
+  /// The theme `AppRoot` shows, or null outside a `AppRoot`.
+  AppTheme? theme;
 
   ShownTheme._();
 
   /// Whether the app shows the dark colors, those of the nearest
-  /// `FiberBrightnessScope` while its subtree is built.
+  /// `BrightnessScope` while its subtree is built.
   bool get isDark => _scopedDark ?? _isDark;
 
   /// Shows the dark colors of the system when [isDark], the light ones
   /// otherwise.
   set isDark(bool isDark) => _isDark = isDark;
 
-  /// The level of the surface being built: [FiberInterfaceLevel.base] for a
-  /// screen, [FiberInterfaceLevel.elevated] inside what opens over it.
-  FiberInterfaceLevel get interfaceLevel => _scopedInterfaceLevel ?? FiberInterfaceLevel.base;
+  /// The level of the surface being built: [InterfaceLevel.base] for a
+  /// screen, [InterfaceLevel.elevated] inside what opens over it.
+  InterfaceLevel get interfaceLevel => _scopedInterfaceLevel ?? InterfaceLevel.base;
 
   /// The system the theme adapts to.
-  FiberPlatform get platform => adaptedPlatform ?? FiberPlatform.current;
+  DevicePlatform get platform => adaptedPlatform ?? DevicePlatform.current;
 
   /// The family of devices of the theme on screen, the family the app runs
-  /// in outside a `FiberApp`.
-  FiberPlatformFamily get family => theme?.family ?? FiberPlatformFamily.current;
+  /// in outside a `AppRoot`.
+  PlatformFamily get family => theme?.family ?? PlatformFamily.current;
 
   /// The color of the brand of the theme on screen, the red of the
-  /// standard theme outside a `FiberApp`.
+  /// standard theme outside a `AppRoot`.
   Color get brand => theme?.brand ?? const Color(0xFFFA062B);
 
   /// The family of the fonts of the theme on screen, the font of the
-  /// system outside a `FiberApp`.
+  /// system outside a `AppRoot`.
   ThemeFontFamily get fontFamily => theme?.fontFamily ?? FontFamily.system;
 
   /// The springs of the theme on screen, those `fiber create` writes
-  /// outside a `FiberApp` or for a theme that gives none.
-  FiberSprings get springs => theme?.springs ?? const StandardSprings();
+  /// outside a `AppRoot` or for a theme that gives none.
+  BaseSprings get springs => theme?.springs ?? const StandardSprings();
 
   /// Runs [build] with the dark colors when [isDark] is true, the light ones
   /// when it is false, and on a surface at [interfaceLevel] when given, then
@@ -104,7 +104,7 @@ final class ShownTheme {
   ///
   /// A scope calls it around the build of its subtree, so that the colors
   /// read there follow the scope.
-  T runScoped<T>({required T Function() build, bool? isDark, FiberInterfaceLevel? interfaceLevel}) {
+  T runScoped<T>({required T Function() build, bool? isDark, InterfaceLevel? interfaceLevel}) {
     final dark = _scopedDark;
     final level = _scopedInterfaceLevel;
     _scopedDark = isDark ?? dark;
@@ -117,12 +117,12 @@ final class ShownTheme {
     }
   }
 
-  /// Forgets the app, when its `FiberApp` leaves the screen.
+  /// Forgets the app, when its `AppRoot` leaves the screen.
   void reset() {
     _isDark = false;
     _scopedDark = null;
     _scopedInterfaceLevel = null;
-    contrast = FiberContrast.standard;
+    contrast = Contrast.standard;
     adaptedPlatform = null;
     theme = null;
   }

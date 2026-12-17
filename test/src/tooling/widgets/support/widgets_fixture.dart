@@ -138,7 +138,7 @@ final class WidgetsFixture {
             relative: 'lib/$scenario/usage.dart',
             content: [
               "import 'package:fiber_app/fiber_app.dart';",
-              if (usage.contains('FiberIcons')) "import '${read.iconsLibrary}' show FiberIcons;",
+              if (usage.contains('FamilyIcons')) "import '${read.iconsLibrary}' show FamilyIcons;",
               "import 'widgets.g.dart';",
               '',
               'List<Widget> use() => [',
@@ -197,7 +197,7 @@ String mobileTheme({
 import 'package:fiber_app/fiber_app.dart';
 import 'package:fiber_app/theme/mobile.dart';
 
-final class Theme extends FiberTheme {
+final class Theme extends BaseTheme {
   static const Colors colors = Colors();
   static const Fonts fonts = Fonts();
   static const Interaction interaction = Interaction();
@@ -230,13 +230,13 @@ ${surfaces == null ? '' : '  static const Surfaces surfaces = Surfaces();\n'}
       );
 }
 
-final class Colors extends FiberColors {
+final class Colors extends BaseColors {
   const Colors();
 
   $colors
 }
 
-final class ActionColors extends FiberActionColors {
+final class ActionColors extends BaseActionColors {
   const ActionColors();
 
   @override
@@ -245,14 +245,14 @@ final class ActionColors extends FiberActionColors {
   Color get link => const Color(0xFF1680D1);
 }
 
-final class BackgroundColors extends FiberBackgroundColors {
+final class BackgroundColors extends BaseBackgroundColors {
   const BackgroundColors();
 
   @override
   Color get primary => const Color(0xFFF2F1F6);
 }
 
-final class TextColors extends FiberTextColors {
+final class TextColors extends BaseTextColors {
   const TextColors();
 
   @override
@@ -265,7 +265,7 @@ final class OutlineColors {
   Color get separator => const Color(0x6696969C);
 }
 
-final class Fonts extends FiberFonts {
+final class Fonts extends BaseFonts {
   const Fonts();
 
   @override
@@ -274,7 +274,7 @@ final class Fonts extends FiberFonts {
   $fonts
 }
 
-final class Interaction extends FiberInteraction {
+final class Interaction extends BaseInteraction {
   const Interaction();
 
   @override
@@ -290,57 +290,57 @@ final class Interaction extends FiberInteraction {
   Color get focused => brandAt(0.12);
 }
 
-final class Spacing extends FiberSpacing {
+final class Spacing extends BaseSpacing {
   const Spacing();
 
   $spacing
 }
 
-final class Radii extends FiberRadii {
+final class Radii extends BaseRadii {
   const Radii();
 }
 
-final class Borders extends FiberBorders {
+final class Borders extends BaseBorders {
   const Borders();
 
   $borders
 }
 
-final class Shadows extends FiberShadows {
+final class Shadows extends BaseShadows {
   const Shadows();
 }
 
-final class Opacities extends FiberOpacities {
+final class Opacities extends BaseOpacities {
   const Opacities();
 
   $opacities
 }
 
-final class Sizes extends FiberSizes {
+final class Sizes extends BaseSizes {
   const Sizes();
 
   $sizes
 }
 
-final class IconSizes extends FiberIconSizes {
+final class IconSizes extends BaseIconSizes {
   const IconSizes();
 
   double get large => 32;
 }
 
-final class Durations extends FiberDurations {
+final class Durations extends BaseDurations {
   const Durations();
 
   $durations
 }
 
-final class Easings extends FiberEasings {
+final class Easings extends BaseEasings {
   const Easings();
 
   $easings
 }
 
-final class Layout extends FiberLayout {
+final class Layout extends BaseLayout {
   const Layout();
 
   EdgeInsets get page => const EdgeInsets.all(16);
@@ -348,8 +348,8 @@ final class Layout extends FiberLayout {
   EdgeInsets get content => const EdgeInsets.all(10);
 }
 
-${surfaces == null ? '' : 'final class Surfaces extends FiberSurfaces {\n  const Surfaces();\n\n$surfaces\n}\n'}
-final class Transitions extends FiberTransitions {
+${surfaces == null ? '' : 'final class Surfaces extends BaseSurfaces {\n  const Surfaces();\n\n$surfaces\n}\n'}
+final class Transitions extends BaseTransitions {
   const Transitions();
 
   @override

@@ -1,0 +1,61 @@
+// Copyright (C) 2026 Fiber
+//
+// All rights reserved. This script, including its code and logic, is the
+// exclusive property of Fiber. Redistribution, reproduction,
+// or modification of any part of this script is strictly prohibited
+// without prior written permission from Fiber.
+//
+// Conditions of use:
+// - The code may not be copied, duplicated, or used, in whole or in part,
+//   for any purpose without explicit authorization.
+// - Redistribution of this code, with or without modification, is not
+//   permitted unless expressly agreed upon by Fiber.
+// - The name "Fiber" and any associated branding, logos, or
+//   trademarks may not be used to endorse or promote derived products
+//   or services without prior written approval.
+//
+// Disclaimer:
+// THIS SCRIPT AND ITS CODE ARE PROVIDED "AS IS" WITHOUT WARRANTY OF ANY KIND,
+// EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY,
+// FITNESS FOR A PARTICULAR PURPOSE, OR NON-INFRINGEMENT. IN NO EVENT SHALL
+// Fiber BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+// EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING BUT NOT LIMITED TO LOSS OF USE,
+// DATA, PROFITS, OR BUSINESS INTERRUPTION) ARISING OUT OF OR RELATED TO THE USE
+// OR INABILITY TO USE THIS SCRIPT, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+//
+// Unauthorized copying or reproduction of this script, in whole or in part,
+// is a violation of applicable intellectual property laws and will result
+// in legal action.
+
+import 'package:fiber_parity/fiber_parity.dart';
+
+/// How a widget runs its action again and again while it is held, such as the plus of a stepper.
+///
+/// ```dart
+/// ActivationFacet(repeatWhileHeld: RepeatWhileHeld(delay: Duration(milliseconds: 400), interval: Duration(milliseconds: 80)));
+/// ```
+final class RepeatWhileHeld with Parity {
+  /// How long the widget is held before the action repeats.
+  final Duration? delay;
+
+  /// The time between two runs of the action.
+  final Duration? interval;
+
+  /// Each value left unset unless given.
+  const RepeatWhileHeld({this.delay, this.interval});
+
+  /// These values with those given changed; a function given sets its value, to null too.
+  RepeatWhileHeld copyWith({Duration? Function()? delay, Duration? Function()? interval}) => RepeatWhileHeld(
+    delay: delay == null ? this.delay : delay(),
+    interval: interval == null ? this.interval : interval(),
+  );
+
+  /// These values, with each value [other] sets taking the place of the one here.
+  RepeatWhileHeld merge(RepeatWhileHeld? other) =>
+      other == null ? this : RepeatWhileHeld(delay: other.delay ?? delay, interval: other.interval ?? interval);
+
+  @override
+  void props(ParityProps props) => props
+    ..value('delay', delay)
+    ..value('interval', interval);
+}

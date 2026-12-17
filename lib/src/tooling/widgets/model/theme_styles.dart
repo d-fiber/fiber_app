@@ -35,13 +35,13 @@ import 'package:fiber_app/src/tooling/widgets/model/theme_value.dart';
 /// facets of their style class.
 ///
 /// ```dart
-/// const ThemeStyles(part: 'FiberSurfaces', style: 'FiberSurfaceStyle', code: 'Theme.surfaces', getters: [], facets: []);
+/// const ThemeStyles(part: 'BaseSurfaces', style: 'SurfaceStyle', code: 'Theme.surfaces', getters: [], facets: []);
 /// ```
 final class ThemeStyles {
-  /// The class of Fiber the part extends, such as `FiberSurfaces`.
+  /// The class of Fiber the part extends, such as `BaseSurfaces`.
   final String part;
 
-  /// The class of the styles, such as `FiberSurfaceStyle`.
+  /// The class of the styles, such as `SurfaceStyle`.
   final String style;
 
   /// The code that reads the part, such as `Theme.surfaces`, null when the

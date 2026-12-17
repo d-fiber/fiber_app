@@ -27,27 +27,27 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/app/platform/fiber_platform_family.dart';
+import 'package:fiber_app/src/app/platform/platform_family.dart';
+import 'package:fiber_app/src/app/theme/app_theme.dart';
 import 'package:fiber_app/src/app/theme/change/theme_change_animation.dart';
-import 'package:fiber_app/src/app/theme/colors/fiber_colors.dart';
-import 'package:fiber_app/src/app/theme/easings/fiber_easings.dart';
-import 'package:fiber_app/src/app/theme/fiber_app_theme.dart';
+import 'package:fiber_app/src/app/theme/colors/base_colors.dart';
+import 'package:fiber_app/src/app/theme/easings/base_easings.dart';
 import 'package:fiber_app/src/app/theme/fonts/default_font.dart';
 import 'package:fiber_app/src/app/theme/fonts/family_fonts.dart';
 import 'package:fiber_app/src/app/theme/fonts/theme_font_family.dart';
 import 'package:fiber_app/src/app/theme/interaction/family_interaction.dart';
-import 'package:fiber_app/src/app/theme/layout/fiber_layout.dart';
-import 'package:fiber_app/src/app/theme/opacities/fiber_opacities.dart';
-import 'package:fiber_app/src/app/theme/scales/fiber_borders.dart';
-import 'package:fiber_app/src/app/theme/scales/fiber_durations.dart';
-import 'package:fiber_app/src/app/theme/scales/fiber_radii.dart';
-import 'package:fiber_app/src/app/theme/scales/fiber_spacing.dart';
-import 'package:fiber_app/src/app/theme/shadows/fiber_shadows.dart';
+import 'package:fiber_app/src/app/theme/layout/base_layout.dart';
+import 'package:fiber_app/src/app/theme/opacities/base_opacities.dart';
+import 'package:fiber_app/src/app/theme/scales/base_borders.dart';
+import 'package:fiber_app/src/app/theme/scales/base_durations.dart';
+import 'package:fiber_app/src/app/theme/scales/base_radii.dart';
+import 'package:fiber_app/src/app/theme/scales/base_spacing.dart';
+import 'package:fiber_app/src/app/theme/shadows/base_shadows.dart';
 import 'package:fiber_app/src/app/theme/shown_theme.dart';
-import 'package:fiber_app/src/app/theme/sizes/fiber_sizes.dart';
-import 'package:fiber_app/src/app/theme/springs/fiber_springs.dart';
+import 'package:fiber_app/src/app/theme/sizes/base_sizes.dart';
+import 'package:fiber_app/src/app/theme/springs/base_springs.dart';
 import 'package:fiber_app/src/app/theme/springs/standard_springs.dart';
-import 'package:fiber_app/src/app/theme/transitions/fiber_transitions.dart';
+import 'package:fiber_app/src/app/theme/transitions/base_transitions.dart';
 import 'package:flutter/painting.dart';
 
 /// The look of an app made for one family of devices, from its thirteen
@@ -55,10 +55,10 @@ import 'package:flutter/painting.dart';
 /// its borders, its shadows, its opacities, its sizes, its durations, its
 /// easings, its layout and its transitions.
 ///
-/// Each theme library names it `FiberTheme`. The app declares every part
+/// Each theme library names it `BaseTheme`. The app declares every part
 /// of its theme as a constant of its `Theme`, which the screens read, and
 /// gives every one of them to this constructor the same way, so that the
-/// theme `FiberApp` holds is the whole theme of the app. `FiberApp` reads
+/// theme `AppRoot` holds is the whole theme of the app. `AppRoot` reads
 /// the parts it draws with: the background and the body text, the colors
 /// and the scroll bars of the interaction, and the change of mode of the
 /// transitions. It draws nothing with the other parts, which only the
@@ -71,40 +71,40 @@ import 'package:flutter/painting.dart';
 /// Every text that names no style is written in the body text of the
 /// system the app runs on, as its guidelines give it, in the `family` of
 /// the fonts and the `text.primary` color: the app names no style for it.
-abstract base class FamilyTheme<F extends FamilyFonts, I extends FamilyInteraction> extends FiberAppTheme {
-  final FiberPlatformFamily _family;
-  final FiberColors _colors;
+abstract base class FamilyTheme<F extends FamilyFonts, I extends FamilyInteraction> extends AppTheme {
+  final PlatformFamily _family;
+  final BaseColors _colors;
   final F _fonts;
   final I _interaction;
-  // Held so that the theme holds every part, given the same way as the others; FiberApp draws nothing with it.
+  // Held so that the theme holds every part, given the same way as the others; AppRoot draws nothing with it.
   // ignore: unused_field
-  final FiberSpacing _spacing;
-  // Held so that the theme holds every part, given the same way as the others; FiberApp draws nothing with it.
+  final BaseSpacing _spacing;
+  // Held so that the theme holds every part, given the same way as the others; AppRoot draws nothing with it.
   // ignore: unused_field
-  final FiberRadii _radii;
-  // Held so that the theme holds every part, given the same way as the others; FiberApp draws nothing with it.
+  final BaseRadii _radii;
+  // Held so that the theme holds every part, given the same way as the others; AppRoot draws nothing with it.
   // ignore: unused_field
-  final FiberBorders _borders;
-  // Held so that the theme holds every part, given the same way as the others; FiberApp draws nothing with it.
+  final BaseBorders _borders;
+  // Held so that the theme holds every part, given the same way as the others; AppRoot draws nothing with it.
   // ignore: unused_field
-  final FiberShadows _shadows;
-  // Held so that the theme holds every part, given the same way as the others; FiberApp draws nothing with it.
+  final BaseShadows _shadows;
+  // Held so that the theme holds every part, given the same way as the others; AppRoot draws nothing with it.
   // ignore: unused_field
-  final FiberOpacities _opacities;
-  // Held so that the theme holds every part, given the same way as the others; FiberApp draws nothing with it.
+  final BaseOpacities _opacities;
+  // Held so that the theme holds every part, given the same way as the others; AppRoot draws nothing with it.
   // ignore: unused_field
-  final FiberSizes _sizes;
-  // Held so that the theme holds every part, given the same way as the others; FiberApp draws nothing with it.
+  final BaseSizes _sizes;
+  // Held so that the theme holds every part, given the same way as the others; AppRoot draws nothing with it.
   // ignore: unused_field
-  final FiberDurations _durations;
-  // Held so that the theme holds every part, given the same way as the others; FiberApp draws nothing with it.
+  final BaseDurations _durations;
+  // Held so that the theme holds every part, given the same way as the others; AppRoot draws nothing with it.
   // ignore: unused_field
-  final FiberEasings _easings;
-  // Held so that the theme holds every part, given the same way as the others; FiberApp draws nothing with it.
+  final BaseEasings _easings;
+  // Held so that the theme holds every part, given the same way as the others; AppRoot draws nothing with it.
   // ignore: unused_field
-  final FiberLayout _layout;
-  final FiberTransitions _transitions;
-  final FiberSprings _springs;
+  final BaseLayout _layout;
+  final BaseTransitions _transitions;
+  final BaseSprings _springs;
 
   /// The theme of an app, from its `colors`, its `fonts`, its
   /// `interaction`, its `spacing`, its `radii`, its `borders`, its
@@ -131,7 +131,7 @@ abstract base class FamilyTheme<F extends FamilyFonts, I extends FamilyInteracti
   });
 
   @override
-  FiberPlatformFamily get family => _family;
+  PlatformFamily get family => _family;
 
   @override
   ThemeChangeAnimation get themeChangeAnimation => _transitions.themeChange;
@@ -162,5 +162,5 @@ abstract base class FamilyTheme<F extends FamilyFonts, I extends FamilyInteracti
   Color get focusedColor => _interaction.focused;
 
   @override
-  FiberSprings get springs => _springs;
+  BaseSprings get springs => _springs;
 }

@@ -27,30 +27,30 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/widgets/family/page_indicator/fiber_page_indicator_facet.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_facet_kind.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_facet_mixin.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_style.dart';
+import 'package:fiber_app/src/widgets/family/page_indicator/page_indicator_facet.dart';
+import 'package:fiber_app/src/widgets/style/core/facet_kind.dart';
+import 'package:fiber_app/src/widgets/style/core/facet_mixin.dart';
+import 'package:fiber_app/src/widgets/style/core/style.dart';
 import 'package:fiber_parity/fiber_parity.dart';
 
 /// The page indicator facet of a style: a style that mixes it in lets the app
 /// set its [pageIndicator], and its widget takes a `pageIndicator:` to change it on one screen.
 ///
 /// ```dart
-/// final class CardStyle extends FiberStyle with HasPageIndicator {
+/// final class CardStyle extends Style with HasPageIndicator {
 ///   @override
-///   final FiberPageIndicatorFacet? pageIndicator;
+///   final PageIndicatorFacet? pageIndicator;
 ///
 ///   const CardStyle({this.pageIndicator});
 /// }
 /// ```
-@FiberFacetMixin(FiberFacetKind.pageIndicator)
-base mixin HasPageIndicator on FiberStyle {
+@FacetMixin(FacetKind.pageIndicator)
+base mixin HasPageIndicator on Style {
   /// The pageIndicator of the style, left to the widget when null.
-  FiberPageIndicatorFacet? get pageIndicator;
+  PageIndicatorFacet? get pageIndicator;
 
   @override
-  List<FiberFacetKind> get facets => <FiberFacetKind>[...super.facets, FiberFacetKind.pageIndicator];
+  List<FacetKind> get facets => <FacetKind>[...super.facets, FacetKind.pageIndicator];
 
   @override
   void props(ParityProps props) {

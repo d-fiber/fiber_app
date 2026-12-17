@@ -39,10 +39,10 @@ void main() {
   const red = Color(0xFFFF0000);
   const blue = Color(0xFF0000FF);
 
-  group('FiberColorAdjust', () {
+  group('ColorAdjust', () {
     test('with no value it changes nothing', () {
       // Arrange
-      const adjust = FiberColorAdjust.identity;
+      const adjust = ColorAdjust.identity;
 
       // Act
       final matrix = adjust.toMatrix();
@@ -55,14 +55,14 @@ void main() {
 
     test('each change gives the matrix of the filter of CSS', () {
       // Arrange
-      const brightness = FiberColorAdjust(brightness: 0.5);
-      const contrast = FiberColorAdjust(contrast: 0);
-      const grey = FiberColorAdjust(grayscale: 1);
-      const saturated = FiberColorAdjust(saturation: 1);
-      const inverted = FiberColorAdjust(invert: 1);
-      const faded = FiberColorAdjust(opacity: 0.5);
-      const hue = FiberColorAdjust(hueRotateTurns: 0);
-      const sepia = FiberColorAdjust(sepia: 0);
+      const brightness = ColorAdjust(brightness: 0.5);
+      const contrast = ColorAdjust(contrast: 0);
+      const grey = ColorAdjust(grayscale: 1);
+      const saturated = ColorAdjust(saturation: 1);
+      const inverted = ColorAdjust(invert: 1);
+      const faded = ColorAdjust(opacity: 0.5);
+      const hue = ColorAdjust(hueRotateTurns: 0);
+      const sepia = ColorAdjust(sepia: 0);
 
       // Act
       final greyMatrix = grey.toMatrix();
@@ -83,7 +83,7 @@ void main() {
 
     test('changes apply in the order of the fields', () {
       // Arrange
-      const adjust = FiberColorAdjust(brightness: 2, opacity: 0.5, sepia: 1, hueRotateTurns: 0.5);
+      const adjust = ColorAdjust(brightness: 2, opacity: 0.5, sepia: 1, hueRotateTurns: 0.5);
 
       // Act
       final matrix = adjust.toMatrix();
@@ -96,11 +96,11 @@ void main() {
 
     test('two changes blend, a value left out blending from no change', () {
       // Arrange
-      const from = FiberColorAdjust();
-      const to = FiberColorAdjust(grayscale: 1, brightness: 0.5);
+      const from = ColorAdjust();
+      const to = ColorAdjust(grayscale: 1, brightness: 0.5);
 
       // Act
-      final between = FiberColorAdjust.lerp(from, to, 0.5);
+      final between = ColorAdjust.lerp(from, to, 0.5);
 
       // Assert
       expect(between.grayscale, 0.5);
@@ -109,10 +109,10 @@ void main() {
     });
   });
 
-  group('FiberOffset', () {
+  group('AdaptiveOffset', () {
     test('a plain offset moves by logical pixels whatever the direction', () {
       // Arrange
-      const offset = FiberOffset(dx: 4, dy: 2);
+      const offset = AdaptiveOffset(dx: 4, dy: 2);
 
       // Act
       final rtl = offset.resolve(size: const Size(100, 50), textDirection: TextDirection.rtl);
@@ -123,7 +123,7 @@ void main() {
 
     test('a directional and fractional offset moves by a share of the size toward the end', () {
       // Arrange
-      const offset = FiberOffset(dx: 0.5, dy: 1, isFractional: true, isDirectional: true);
+      const offset = AdaptiveOffset(dx: 0.5, dy: 1, isFractional: true, isDirectional: true);
 
       // Act
       final ltr = offset.resolve(size: const Size(100, 50), textDirection: TextDirection.ltr);
@@ -136,22 +136,22 @@ void main() {
 
     test('two offsets blend', () {
       // Arrange
-      const to = FiberOffset(dx: 10, dy: 20, isFractional: true);
+      const to = AdaptiveOffset(dx: 10, dy: 20, isFractional: true);
 
       // Act
-      final early = FiberOffset.lerp(FiberOffset.zero, to, 0.25);
-      final late = FiberOffset.lerp(FiberOffset.zero, to, 0.75);
+      final early = AdaptiveOffset.lerp(AdaptiveOffset.zero, to, 0.25);
+      final late = AdaptiveOffset.lerp(AdaptiveOffset.zero, to, 0.75);
 
       // Assert
-      expect(early, const FiberOffset(dx: 2.5, dy: 5));
-      expect(late, const FiberOffset(dx: 7.5, dy: 15, isFractional: true));
+      expect(early, const AdaptiveOffset(dx: 2.5, dy: 5));
+      expect(late, const AdaptiveOffset(dx: 7.5, dy: 15, isFractional: true));
     });
   });
 
-  group('FiberTransform', () {
+  group('Transformation', () {
     test('no change gives the identity matrix', () {
       // Arrange
-      const transform = FiberTransform.identity;
+      const transform = Transformation.identity;
 
       // Act
       final matrix = transform.toMatrix(size: const Size(100, 100), textDirection: TextDirection.ltr);
@@ -162,10 +162,10 @@ void main() {
 
     test('a scale grows the widget around its origin, and a move follows the reading direction', () {
       // Arrange
-      const transform = FiberTransform(
+      const transform = Transformation(
         scale: 2,
         origin: Alignment.topLeft,
-        translation: FiberOffset(dx: 10, dy: 0, isDirectional: true),
+        translation: AdaptiveOffset(dx: 10, dy: 0, isDirectional: true),
       );
 
       // Act
@@ -179,38 +179,38 @@ void main() {
 
     test('a half turn around the axis down shows the back, which a flat turn does not', () {
       // Arrange
-      const flipped = FiberTransform(rotationY: 0.5, perspective: 0.001);
-      const turned = FiberTransform(rotationTurns: 0.5, skewX: 0.01, skewY: 0.01, translationZ: 2, rotationX: 0);
+      const flipped = Transformation(rotationY: 0.5, perspective: 0.001);
+      const turned = Transformation(rotationTurns: 0.5, skewX: 0.01, skewY: 0.01, translationZ: 2, rotationX: 0);
 
       // Act
       final flippedMatrix = flipped.toMatrix(size: const Size(10, 10), textDirection: TextDirection.ltr);
       final turnedMatrix = turned.toMatrix(size: const Size(10, 10), textDirection: TextDirection.ltr);
 
       // Assert
-      expect(FiberTransform.isBackfaceShown(flippedMatrix), isTrue);
-      expect(FiberTransform.isBackfaceShown(turnedMatrix), isFalse);
+      expect(Transformation.isBackfaceShown(flippedMatrix), isTrue);
+      expect(Transformation.isBackfaceShown(turnedMatrix), isFalse);
     });
 
     test('two changes blend, a value left out blending from no change', () {
       // Arrange
-      const from = FiberTransform(isHitTestTransformed: false);
-      const to = FiberTransform(
+      const from = Transformation(isHitTestTransformed: false);
+      const to = Transformation(
         scale: 0.5,
         rotationTurns: 1,
-        translation: FiberOffset(dx: 10, dy: 0),
+        translation: AdaptiveOffset(dx: 10, dy: 0),
         origin: Alignment.topLeft,
         isBackfaceVisible: false,
       );
 
       // Act
-      final early = FiberTransform.lerp(from, to, 0.25);
-      final late = FiberTransform.lerp(from, to, 0.75);
-      final none = FiberTransform.lerp(from, from, 0.5);
+      final early = Transformation.lerp(from, to, 0.25);
+      final late = Transformation.lerp(from, to, 0.75);
+      final none = Transformation.lerp(from, from, 0.5);
 
       // Assert
       expect(early.scale, 0.875);
       expect(early.rotationTurns, 0.25);
-      expect(early.translation, const FiberOffset(dx: 2.5, dy: 0));
+      expect(early.translation, const AdaptiveOffset(dx: 2.5, dy: 0));
       expect(early.isHitTestTransformed, isFalse);
       expect(late.isBackfaceVisible, isFalse);
       expect(none.translation, isNull);
@@ -218,14 +218,14 @@ void main() {
     });
   });
 
-  group('FiberShadowLayer and FiberShadowLayers', () {
+  group('ShadowLayer and ShadowLayers', () {
     test('a layer gives the box shadow Flutter draws, see-through with nothing set', () {
       // Arrange
-      const layer = FiberShadowLayer(color: red, offset: Offset(0, 2), blurRadius: 4, spreadRadius: 1);
+      const layer = ShadowLayer(color: red, offset: Offset(0, 2), blurRadius: 4, spreadRadius: 1);
 
       // Act
       final shadow = layer.toBoxShadow();
-      final empty = const FiberShadowLayer().toBoxShadow();
+      final empty = const ShadowLayer().toBoxShadow();
 
       // Assert
       expect(shadow, const BoxShadow(color: red, offset: Offset(0, 2), blurRadius: 4, spreadRadius: 1));
@@ -234,17 +234,17 @@ void main() {
 
     test('two layers blend, their fills too when both have one', () {
       // Arrange
-      const from = FiberShadowLayer(color: red, fill: FiberFill.color(red), blurRadius: 0, isInner: true);
-      const to = FiberShadowLayer(color: blue, fill: FiberFill.color(blue), blurRadius: 8);
-      const noFill = FiberShadowLayer(longShadow: FiberLongShadow(angleTurns: 0, length: 4));
+      const from = ShadowLayer(color: red, fill: Fill.color(red), blurRadius: 0, isInner: true);
+      const to = ShadowLayer(color: blue, fill: Fill.color(blue), blurRadius: 8);
+      const noFill = ShadowLayer(longShadow: LongShadow(angleTurns: 0, length: 4));
 
       // Act
-      final between = FiberShadowLayer.lerp(from, to, 0.5);
-      final swapped = FiberShadowLayer.lerp(from, noFill, 0.75);
+      final between = ShadowLayer.lerp(from, to, 0.5);
+      final swapped = ShadowLayer.lerp(from, noFill, 0.75);
 
       // Assert
       expect(between.blurRadius, 4);
-      expect(between.fill, FiberFill.color(Color.lerp(red, blue, 0.5)!));
+      expect(between.fill, Fill.color(Color.lerp(red, blue, 0.5)!));
       expect(between.isInner, isNull);
       expect(swapped.fill, isNull);
       expect(swapped.longShadow, noFill.longShadow);
@@ -252,7 +252,7 @@ void main() {
 
     test('an elevation becomes two shadows that grow with it, and none at zero', () {
       // Arrange
-      const raised = FiberShadowLayers(elevation: 4, elevationColor: red);
+      const raised = ShadowLayers(elevation: 4, elevationColor: red);
 
       // Act
       final layers = raised.resolvedLayers;
@@ -260,46 +260,46 @@ void main() {
       // Assert
       expect(layers, hasLength(2));
       expect(layers.first.offset, const Offset(0, 2));
-      expect(const FiberShadowLayers(elevation: 0).resolvedLayers, isEmpty);
-      expect(const FiberShadowLayers().resolvedLayers, isEmpty);
-      expect(const FiberShadowLayers(elevation: 1).resolvedLayers.first.color!.a, closeTo(0.2, 1e-6));
+      expect(const ShadowLayers(elevation: 0).resolvedLayers, isEmpty);
+      expect(const ShadowLayers().resolvedLayers, isEmpty);
+      expect(const ShadowLayers(elevation: 1).resolvedLayers.first.color!.a, closeTo(0.2, 1e-6));
     });
 
     test('outer and inner layers are told apart, and a shadow with no match fades', () {
       // Arrange
-      const layers = FiberShadowLayers(
-        layers: <FiberShadowLayer>[
-          FiberShadowLayer(color: red),
-          FiberShadowLayer(color: blue, isInner: true),
+      const layers = ShadowLayers(
+        layers: <ShadowLayer>[
+          ShadowLayer(color: red),
+          ShadowLayer(color: blue, isInner: true),
         ],
       );
-      const single = FiberShadowLayers(layers: <FiberShadowLayer>[FiberShadowLayer(blurRadius: 2)]);
+      const single = ShadowLayers(layers: <ShadowLayer>[ShadowLayer(blurRadius: 2)]);
 
       // Act
-      final grown = FiberShadowLayers.lerp(single, layers, 0.5);
-      final shrunk = FiberShadowLayers.lerp(layers, single, 0.5);
+      final grown = ShadowLayers.lerp(single, layers, 0.5);
+      final shrunk = ShadowLayers.lerp(layers, single, 0.5);
 
       // Assert
-      expect(layers.outerLayers, <FiberShadowLayer>[const FiberShadowLayer(color: red)]);
-      expect(layers.innerLayers, <FiberShadowLayer>[const FiberShadowLayer(color: blue, isInner: true)]);
+      expect(layers.outerLayers, <ShadowLayer>[const ShadowLayer(color: red)]);
+      expect(layers.innerLayers, <ShadowLayer>[const ShadowLayer(color: blue, isInner: true)]);
       expect(grown.layers, hasLength(2));
       expect(grown.layers![1].color!.a, closeTo(0.5, 1e-6));
       expect(shrunk.layers, hasLength(2));
     });
   });
 
-  group('FiberBorderSide and FiberBorderSides', () {
+  group('StrokeSide and StrokeSides', () {
     test('a side draws a line only with a width or as a hairline, a style and a visible fill', () {
       // Arrange
-      const fill = FiberFill.color(red);
+      const fill = Fill.color(red);
 
       // Act
       final visible = <bool>[
-        const FiberBorderSide(fill: fill, width: 1).isVisible,
-        const FiberBorderSide(fill: fill, isHairline: true).isVisible,
-        const FiberBorderSide(fill: fill).isVisible,
-        const FiberBorderSide(fill: fill, width: 1, style: FiberStrokeStyle.none).isVisible,
-        const FiberBorderSide(width: 1).isVisible,
+        const StrokeSide(fill: fill, width: 1).isVisible,
+        const StrokeSide(fill: fill, isHairline: true).isVisible,
+        const StrokeSide(fill: fill).isVisible,
+        const StrokeSide(fill: fill, width: 1, style: StrokeStyle.none).isVisible,
+        const StrokeSide(width: 1).isVisible,
       ];
 
       // Assert
@@ -308,19 +308,13 @@ void main() {
 
     test('two sides blend, and a missing side grows from no width', () {
       // Arrange
-      const from = FiberBorderSide(
-        fill: FiberFill.color(red),
-        width: 2,
-        dashOffset: 0,
-        miterLimit: 4,
-        style: FiberStrokeStyle.dashed,
-      );
-      const to = FiberBorderSide(fill: FiberFill.color(blue), width: 4, dashOffset: 10, miterLimit: 8);
+      const from = StrokeSide(fill: Fill.color(red), width: 2, dashOffset: 0, miterLimit: 4, style: StrokeStyle.dashed);
+      const to = StrokeSide(fill: Fill.color(blue), width: 4, dashOffset: 10, miterLimit: 8);
 
       // Act
-      final between = FiberBorderSide.lerp(from, to, 0.5)!;
-      final growing = FiberBorderSide.lerp(null, to, 0.5)!;
-      final shrinking = FiberBorderSide.lerp(from, null, 0.25)!;
+      final between = StrokeSide.lerp(from, to, 0.5)!;
+      final growing = StrokeSide.lerp(null, to, 0.5)!;
+      final shrinking = StrokeSide.lerp(from, null, 0.25)!;
 
       // Assert
       expect(between.width, 3);
@@ -329,19 +323,19 @@ void main() {
       expect(between.style, isNull);
       expect(growing.width, 2);
       expect(shrinking.width, 1.5);
-      expect(shrinking.style, FiberStrokeStyle.dashed);
-      expect(FiberBorderSide.lerp(null, null, 0.5), isNull);
+      expect(shrinking.style, StrokeStyle.dashed);
+      expect(StrokeSide.lerp(null, null, 0.5), isNull);
     });
 
     test('the four sides are built all alike or two by two, and blend side by side', () {
       // Arrange
-      const side = FiberBorderSide(width: 1);
-      const other = FiberBorderSide(width: 3);
+      const side = StrokeSide(width: 1);
+      const other = StrokeSide(width: 3);
 
       // Act
-      const all = FiberBorderSides.all(side);
-      const symmetric = FiberBorderSides.symmetric(vertical: side, horizontal: other);
-      final between = FiberBorderSides.lerp(all, const FiberBorderSides.all(other), 0.5);
+      const all = StrokeSides.all(side);
+      const symmetric = StrokeSides.symmetric(vertical: side, horizontal: other);
+      final between = StrokeSides.lerp(all, const StrokeSides.all(other), 0.5);
 
       // Assert
       expect(all.isUniform, isTrue);
@@ -352,19 +346,19 @@ void main() {
     });
   });
 
-  group('FiberBackdrop', () {
+  group('Backdrop', () {
     test('two glasses blend, their tints too when both have one', () {
       // Arrange
-      const from = FiberBackdrop(blurSigma: 0, tint: FiberFill.color(red), groupId: 'a', isInteractive: true);
-      const to = FiberBackdrop(blurSigma: 20, tint: FiberFill.color(blue), refraction: 1, groupId: 'b');
+      const from = Backdrop(blurSigma: 0, tint: Fill.color(red), groupId: 'a', isInteractive: true);
+      const to = Backdrop(blurSigma: 20, tint: Fill.color(blue), refraction: 1, groupId: 'b');
 
       // Act
-      final early = FiberBackdrop.lerp(from, to, 0.25);
-      final late = FiberBackdrop.lerp(from, const FiberBackdrop(blurSigma: 20), 0.75);
+      final early = Backdrop.lerp(from, to, 0.25);
+      final late = Backdrop.lerp(from, const Backdrop(blurSigma: 20), 0.75);
 
       // Assert
       expect(early.blurSigma, 5);
-      expect(early.tint, FiberFill.color(Color.lerp(red, blue, 0.25)!));
+      expect(early.tint, Fill.color(Color.lerp(red, blue, 0.25)!));
       expect(early.groupId, 'a');
       expect(early.isInteractive, isTrue);
       expect(early.refraction, 0.25);
@@ -375,10 +369,10 @@ void main() {
   group('the other values', () {
     test('a haptic pattern lasts until its last beat, and an empty one not at all', () {
       // Arrange
-      const pattern = FiberHapticPattern(
-        events: <FiberHapticEvent>[
-          FiberHapticEvent(time: Duration(milliseconds: 90), kind: FiberHapticKind.heavy),
-          FiberHapticEvent(time: Duration.zero, kind: FiberHapticKind.light),
+      const pattern = HapticPattern(
+        events: <HapticEvent>[
+          HapticEvent(time: Duration(milliseconds: 90), kind: HapticKind.heavy),
+          HapticEvent(time: Duration.zero, kind: HapticKind.light),
         ],
       );
 
@@ -387,22 +381,22 @@ void main() {
 
       // Assert
       expect(duration, const Duration(milliseconds: 90));
-      expect(const FiberHapticPattern(events: <FiberHapticEvent>[]).duration, Duration.zero);
+      expect(const HapticPattern(events: <HapticEvent>[]).duration, Duration.zero);
     });
 
     test('a sound is one of the system or a file of the app', () {
       // Arrange
-      const system = FiberSoundRef.system(FiberSystemSound.tick);
-      const asset = FiberSoundRef.asset('assets/pop.wav');
+      const system = SoundRef.system(SystemSoundKind.tick);
+      const asset = SoundRef.asset('assets/pop.wav');
 
       // Act
-      final sound = (system as FiberSystemSoundRef).sound;
-      final path = (asset as FiberAssetSoundRef).path;
+      final sound = (system as SystemSoundRef).sound;
+      final path = (asset as AssetSoundRef).path;
 
       // Assert
-      expect(sound, FiberSystemSound.tick);
+      expect(sound, SystemSoundKind.tick);
       expect(path, 'assets/pop.wav');
-      expect(system, isNot(const FiberSoundRef.system(FiberSystemSound.click)));
+      expect(system, isNot(const SoundRef.system(SystemSoundKind.click)));
     });
 
     test('every haptic kind plays a vibration Flutter has, and every system sound plays', () async {
@@ -423,33 +417,33 @@ void main() {
       );
 
       // Act
-      for (final kind in FiberHapticKind.values) {
+      for (final kind in HapticKind.values) {
         await kind.play();
       }
-      for (final sound in FiberSystemSound.values) {
+      for (final sound in SystemSoundKind.values) {
         await sound.play();
       }
 
       // Assert
-      expect(calls, hasLength(FiberHapticKind.values.length + FiberSystemSound.values.length));
+      expect(calls, hasLength(HapticKind.values.length + SystemSoundKind.values.length));
       expect(calls.first.arguments, 'HapticFeedbackType.lightImpact');
       expect(calls.last.arguments, 'SystemSoundType.alert');
     });
 
     test('the roles, the keys and the corners carry what Flutter reads', () {
       // Arrange
-      const roles = FiberSemanticRole.values;
+      const roles = SemanticRole.values;
 
       // Act
       final buttons = roles.where((role) => role.isButton);
 
       // Assert
-      expect(buttons, <FiberSemanticRole>[FiberSemanticRole.button]);
-      expect(FiberSemanticRole.navigation.semanticsRole, SemanticsRole.navigation);
-      expect(FiberSemanticRole.keyboardKey.isKeyboardKey, isTrue);
-      expect(FiberSemanticRole.radio.isInMutuallyExclusiveGroup, isTrue);
-      expect(FiberActivationKey.gameButtonA.activator, const SingleActivator(LogicalKeyboardKey.gameButtonA));
-      expect(FiberCorner.square, const FiberCorner(kind: FiberCornerKind.square));
+      expect(buttons, <SemanticRole>[SemanticRole.button]);
+      expect(SemanticRole.navigation.semanticsRole, SemanticsRole.navigation);
+      expect(SemanticRole.keyboardKey.isKeyboardKey, isTrue);
+      expect(SemanticRole.radio.isInMutuallyExclusiveGroup, isTrue);
+      expect(ActivationKey.gameButtonA.activator, const SingleActivator(LogicalKeyboardKey.gameButtonA));
+      expect(Corner.square, const Corner(kind: CornerKind.square));
     });
   });
 }

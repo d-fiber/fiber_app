@@ -29,14 +29,14 @@
 
 import 'dart:math' as math;
 
-import 'package:fiber_app/src/values/color/fiber_fill.dart';
-import 'package:fiber_app/src/values/color/fiber_shimmer.dart';
-import 'package:fiber_app/src/values/color/fiber_shimmer_mode.dart';
-import 'package:fiber_app/src/values/shape/fiber_shape.dart';
-import 'package:fiber_app/src/values/stroke/fiber_border_side.dart';
-import 'package:fiber_app/src/values/stroke/fiber_border_sides.dart';
-import 'package:fiber_app/src/values/stroke/fiber_stroke_align.dart';
-import 'package:fiber_app/src/widgets/box/focus_ring/fiber_focus_ring_facet.dart';
+import 'package:fiber_app/src/values/color/fill.dart';
+import 'package:fiber_app/src/values/color/shimmer.dart';
+import 'package:fiber_app/src/values/color/shimmer_mode.dart';
+import 'package:fiber_app/src/values/shape/shape.dart';
+import 'package:fiber_app/src/values/stroke/stroke_align.dart';
+import 'package:fiber_app/src/values/stroke/stroke_side.dart';
+import 'package:fiber_app/src/values/stroke/stroke_sides.dart';
+import 'package:fiber_app/src/widgets/box/focus_ring/focus_ring_facet.dart';
 import 'package:fiber_app/src/widgets/surface/look/surface_look.dart';
 import 'package:fiber_app/src/widgets/surface/painting/fill_painting.dart';
 import 'package:fiber_app/src/widgets/surface/painting/shadow_painting.dart';
@@ -79,7 +79,7 @@ final class SurfacePaint {
   final SurfaceLook look;
 
   /// The ring drawn around the surface while it shows its focus.
-  final FiberFocusRingFacet? focusRing;
+  final FocusRingFacet? focusRing;
 
   /// The blend of the background with what lies under it.
   final BlendMode? backgroundBlendMode;
@@ -97,14 +97,14 @@ final class SurfacePaint {
   final double borderOffset;
 
   /// More outlines drawn outside of the border, each outside the one before.
-  final List<FiberBorderSides> rings;
+  final List<StrokeSides> rings;
 
   /// Whether no outer shadow shows under the surface.
   final bool isShadowKnockedOut;
 
   /// The light that sweeps over the surface while it loads, and where the sweep is, from 0 to 1, or null to show it
   /// still.
-  final FiberShimmer? shimmer;
+  final Shimmer? shimmer;
 
   /// Where the sweep of [shimmer] is, from 0 to 1.
   final double shimmerProgress;
@@ -132,7 +132,7 @@ final class SurfacePaint {
     this.backgroundInset = EdgeInsets.zero,
     this.isBorderOverContent = false,
     this.borderOffset = 0,
-    this.rings = const <FiberBorderSides>[],
+    this.rings = const <StrokeSides>[],
     this.isShadowKnockedOut = false,
     this.shimmer,
     this.shimmerProgress = 0,
@@ -141,7 +141,7 @@ final class SurfacePaint {
   });
 
   /// The outline of the surface over [rect].
-  Path outlineOf(Rect rect) => (look.shape ?? const FiberRectangleShape()).pathOf(rect, textDirection: textDirection);
+  Path outlineOf(Rect rect) => (look.shape ?? const RectangleShape()).pathOf(rect, textDirection: textDirection);
 }
 
 /// Paints what lies under the content of a surface: its focus ring and its outer shadows, its background, its
@@ -216,7 +216,7 @@ final class SurfaceBackPainter extends CustomPainter {
     final fill =
         ring.fill ??
         switch (ring.color) {
-          final color? => FiberFill.color(color),
+          final color? => Fill.color(color),
           null => null,
         };
     if (fill == null) return;
@@ -225,7 +225,7 @@ final class SurfaceBackPainter extends CustomPainter {
     final offset = ring.offset ?? 0;
     final shape = ring.shape ?? surface.look.shape;
     Path outline(double inflate) =>
-        (shape ?? const FiberRectangleShape()).pathOf(rect.inflate(inflate), textDirection: surface.textDirection);
+        (shape ?? const RectangleShape()).pathOf(rect.inflate(inflate), textDirection: surface.textDirection);
     canvas.saveLayer(
       rect.inflate(offset + width + innerWidth + (ring.blurRadius ?? 0) * 3 + 1),
       Paint()..color = Color.fromRGBO(0, 0, 0, shown.clamp(0.0, 1.0)),
@@ -234,7 +234,7 @@ final class SurfaceBackPainter extends CustomPainter {
     if (innerColor != null && innerWidth > 0) {
       strokeOutline(
         canvas,
-        side: FiberBorderSide(fill: FiberFill.color(innerColor), width: innerWidth, align: FiberStrokeAlign.center),
+        side: StrokeSide(fill: Fill.color(innerColor), width: innerWidth, align: StrokeAlign.center),
         path: outline(offset + innerWidth / 2),
         rect: rect,
         textDirection: surface.textDirection,
@@ -252,7 +252,7 @@ final class SurfaceBackPainter extends CustomPainter {
     }
     strokeOutline(
       canvas,
-      side: FiberBorderSide(fill: fill, width: width, style: ring.style, align: FiberStrokeAlign.center),
+      side: StrokeSide(fill: fill, width: width, style: ring.style, align: StrokeAlign.center),
       path: outline(offset + innerWidth + width / 2),
       rect: rect,
       textDirection: surface.textDirection,
@@ -268,7 +268,7 @@ final class SurfaceBackPainter extends CustomPainter {
     final progress = surface.shimmerProgress;
     final path = surface.outlineOf(rect);
     final paint = Paint();
-    if (shimmer.mode == FiberShimmerMode.pulse) {
+    if (shimmer.mode == ShimmerMode.pulse) {
       paint.color = Color.lerp(base, light, 0.5 - 0.5 * math.cos(progress * 2 * math.pi)) ?? base;
     } else {
       final isDown = shimmer.direction == Axis.vertical;
@@ -342,14 +342,14 @@ void paintBorderOf(Canvas canvas, SurfacePaint surface, Rect rect) {
   paintSides(canvas, sides: sides, shape: surface.look.shape, rect: area, textDirection: surface.textDirection);
   var reach = area;
   final widest = <double>[
-    for (final side in <FiberBorderSide?>[sides.top, sides.bottom, sides.start, sides.end])
-      if (side != null && side.isVisible && side.align != FiberStrokeAlign.inside) side.width ?? 0,
+    for (final side in <StrokeSide?>[sides.top, sides.bottom, sides.start, sides.end])
+      if (side != null && side.isVisible && side.align != StrokeAlign.inside) side.width ?? 0,
   ].fold<double>(0, math.max);
   reach = reach.inflate(widest);
   for (final ring in surface.rings) {
     final first = ring.top ?? ring.start ?? ring.bottom ?? ring.end;
     if (first == null) continue;
-    final side = first.copyWith(align: () => FiberStrokeAlign.outside);
+    final side = first.copyWith(align: () => StrokeAlign.outside);
     final path = surface.outlineOf(reach);
     strokeOutline(canvas, side: side, path: path, rect: reach, textDirection: surface.textDirection);
     reach = reach.inflate(side.width ?? 0);
@@ -361,8 +361,8 @@ void paintBorderOf(Canvas canvas, SurfacePaint surface, Rect rect) {
 EdgeInsets insetOfSides({required SurfaceLook look, required TextDirection textDirection}) {
   final sides = look.sides;
   if (sides == null) return EdgeInsets.zero;
-  double widthOf(FiberBorderSide? side) =>
-      side == null || !side.isVisible || side.align == FiberStrokeAlign.outside ? 0 : side.width ?? 0;
+  double widthOf(StrokeSide? side) =>
+      side == null || !side.isVisible || side.align == StrokeAlign.outside ? 0 : side.width ?? 0;
   final start = widthOf(sides.start);
   final end = widthOf(sides.end);
   return EdgeInsets.fromLTRB(

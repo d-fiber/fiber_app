@@ -28,13 +28,13 @@
 // in legal action.
 
 import 'package:fiber_app/src/app/theme/change/theme_change_animation.dart';
-import 'package:fiber_app/src/app/theme/transitions/fiber_transitions.dart';
+import 'package:fiber_app/src/app/theme/transitions/base_transitions.dart';
 import 'package:flutter/foundation.dart';
 
 /// The transitions of an app that gives no theme, the same values
 /// `fiber create` writes for a new app.
 @internal
-base class StandardTransitions extends FiberTransitions {
+base class StandardTransitions extends BaseTransitions {
   /// The transitions of the standard theme.
   const StandardTransitions();
 

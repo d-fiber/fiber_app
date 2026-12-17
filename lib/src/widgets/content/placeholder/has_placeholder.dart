@@ -27,30 +27,30 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/widgets/content/placeholder/fiber_placeholder_facet.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_facet_kind.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_facet_mixin.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_style.dart';
+import 'package:fiber_app/src/widgets/content/placeholder/placeholder_facet.dart';
+import 'package:fiber_app/src/widgets/style/core/facet_kind.dart';
+import 'package:fiber_app/src/widgets/style/core/facet_mixin.dart';
+import 'package:fiber_app/src/widgets/style/core/style.dart';
 import 'package:fiber_parity/fiber_parity.dart';
 
 /// The placeholder facet of a style: a style that mixes it in lets the app
 /// set its [placeholder], and its widget takes a `placeholder:` to change it on one screen.
 ///
 /// ```dart
-/// final class CardStyle extends FiberStyle with HasPlaceholder {
+/// final class CardStyle extends Style with HasPlaceholder {
 ///   @override
-///   final FiberPlaceholderFacet? placeholder;
+///   final PlaceholderFacet? placeholder;
 ///
 ///   const CardStyle({this.placeholder});
 /// }
 /// ```
-@FiberFacetMixin(FiberFacetKind.placeholder)
-base mixin HasPlaceholder on FiberStyle {
+@FacetMixin(FacetKind.placeholder)
+base mixin HasPlaceholder on Style {
   /// The placeholder of the style, left to the widget when null.
-  FiberPlaceholderFacet? get placeholder;
+  PlaceholderFacet? get placeholder;
 
   @override
-  List<FiberFacetKind> get facets => <FiberFacetKind>[...super.facets, FiberFacetKind.placeholder];
+  List<FacetKind> get facets => <FacetKind>[...super.facets, FacetKind.placeholder];
 
   @override
   void props(ParityProps props) {

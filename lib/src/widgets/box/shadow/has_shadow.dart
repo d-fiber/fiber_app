@@ -27,30 +27,30 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/widgets/box/shadow/fiber_shadow_facet.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_facet_kind.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_facet_mixin.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_style.dart';
+import 'package:fiber_app/src/widgets/box/shadow/shadow_facet.dart';
+import 'package:fiber_app/src/widgets/style/core/facet_kind.dart';
+import 'package:fiber_app/src/widgets/style/core/facet_mixin.dart';
+import 'package:fiber_app/src/widgets/style/core/style.dart';
 import 'package:fiber_parity/fiber_parity.dart';
 
 /// The shadow facet of a style: a style that mixes it in lets the app
 /// set its [shadow], and its widget takes a `shadow:` to change it on one screen.
 ///
 /// ```dart
-/// final class CardStyle extends FiberStyle with HasShadow {
+/// final class CardStyle extends Style with HasShadow {
 ///   @override
-///   final FiberShadowFacet? shadow;
+///   final ShadowFacet? shadow;
 ///
 ///   const CardStyle({this.shadow});
 /// }
 /// ```
-@FiberFacetMixin(FiberFacetKind.shadow)
-base mixin HasShadow on FiberStyle {
+@FacetMixin(FacetKind.shadow)
+base mixin HasShadow on Style {
   /// The shadow of the style, left to the widget when null.
-  FiberShadowFacet? get shadow;
+  ShadowFacet? get shadow;
 
   @override
-  List<FiberFacetKind> get facets => <FiberFacetKind>[...super.facets, FiberFacetKind.shadow];
+  List<FacetKind> get facets => <FacetKind>[...super.facets, FacetKind.shadow];
 
   @override
   void props(ParityProps props) {

@@ -27,30 +27,30 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/widgets/effect/feedback/fiber_feedback_facet.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_facet_kind.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_facet_mixin.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_style.dart';
+import 'package:fiber_app/src/widgets/effect/feedback/feedback_facet.dart';
+import 'package:fiber_app/src/widgets/style/core/facet_kind.dart';
+import 'package:fiber_app/src/widgets/style/core/facet_mixin.dart';
+import 'package:fiber_app/src/widgets/style/core/style.dart';
 import 'package:fiber_parity/fiber_parity.dart';
 
 /// The feedback facet of a style: a style that mixes it in lets the app
 /// set its [feedback], and its widget takes a `feedback:` to change it on one screen.
 ///
 /// ```dart
-/// final class CardStyle extends FiberStyle with HasFeedback {
+/// final class CardStyle extends Style with HasFeedback {
 ///   @override
-///   final FiberFeedbackFacet? feedback;
+///   final FeedbackFacet? feedback;
 ///
 ///   const CardStyle({this.feedback});
 /// }
 /// ```
-@FiberFacetMixin(FiberFacetKind.feedback)
-base mixin HasFeedback on FiberStyle {
+@FacetMixin(FacetKind.feedback)
+base mixin HasFeedback on Style {
   /// The feedback of the style, left to the widget when null.
-  FiberFeedbackFacet? get feedback;
+  FeedbackFacet? get feedback;
 
   @override
-  List<FiberFacetKind> get facets => <FiberFacetKind>[...super.facets, FiberFacetKind.feedback];
+  List<FacetKind> get facets => <FacetKind>[...super.facets, FacetKind.feedback];
 
   @override
   void props(ParityProps props) {

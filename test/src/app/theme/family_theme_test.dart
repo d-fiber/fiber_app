@@ -28,22 +28,22 @@
 // in legal action.
 
 import 'package:fiber_app/fiber_app.dart';
-import 'package:fiber_app/src/app/theme/desktop/fiber_theme.dart' as desktop;
-import 'package:fiber_app/src/app/theme/mobile/fiber_theme.dart' as mobile;
-import 'package:fiber_app/src/app/theme/web/fiber_theme.dart' as web;
+import 'package:fiber_app/src/app/theme/desktop/base_theme.dart' as desktop;
+import 'package:fiber_app/src/app/theme/mobile/base_theme.dart' as mobile;
+import 'package:fiber_app/src/app/theme/web/base_theme.dart' as web;
 import 'package:fiber_app/testing.dart';
 import 'package:flutter/foundation.dart' show TargetPlatform;
 import 'package:flutter/widgets.dart' show BuildContext, Builder, ScrollBehavior, ScrollConfiguration, WidgetState;
 import 'package:material_ui/material_ui.dart' show Text, Theme, ThemeData;
 
-/// What the pages below `FiberApp` read of the theme: the theme of
+/// What the pages below `AppRoot` read of the theme: the theme of
 /// Material and the behavior of the lists.
 final class _Read {
   ThemeData? material;
   ScrollBehavior? scroll;
 }
 
-Future<_Read> _pump(WidgetTester tester, {FiberAppTheme? theme}) async {
+Future<_Read> _pump(WidgetTester tester, {AppTheme? theme}) async {
   final read = _Read();
   final router = AppRouter(
     initialLocation: '/home',
@@ -63,7 +63,7 @@ Future<_Read> _pump(WidgetTester tester, {FiberAppTheme? theme}) async {
     ],
   );
   addTearDown(router.dispose);
-  await tester.pumpFiberApp(FiberApp(router: router, title: () => 'Home', theme: theme));
+  await tester.pumpAppRoot(AppRoot(router: router, title: () => 'Home', theme: theme));
   await tester.pumpAndSettle();
   return read;
 }
@@ -72,18 +72,18 @@ void main() {
   group('FamilyTheme', () {
     testWidgets('draws the scroll bars of the pages at the thickness of the interaction', (tester) async {
       // Act
-      final read = await _pump(tester, theme: desktop.FiberTheme.standard);
+      final read = await _pump(tester, theme: desktop.BaseTheme.standard);
 
       // Assert
       final scroll = read.scroll;
-      expect(scroll, isA<FiberScrollBehavior>());
-      expect((scroll! as FiberScrollBehavior).scrollbarThickness, 8);
-      expect((scroll as FiberScrollBehavior).platform, FiberPlatform.macos);
+      expect(scroll, isA<PlatformScrollBehavior>());
+      expect((scroll! as PlatformScrollBehavior).scrollbarThickness, 8);
+      expect((scroll as PlatformScrollBehavior).platform, DevicePlatform.macos);
     }, variant: TargetPlatformVariant.only(TargetPlatform.macOS));
 
     testWidgets('gives the scroll bars of Material the thickness of the interaction', (tester) async {
       // Act
-      final read = await _pump(tester, theme: mobile.FiberTheme.standard);
+      final read = await _pump(tester, theme: mobile.BaseTheme.standard);
 
       // Assert
       final thickness = read.material?.scrollbarTheme.thickness?.resolve(<WidgetState>{});
@@ -95,7 +95,7 @@ void main() {
       const brand = Color(0xFFFA062B);
 
       // Act
-      final read = await _pump(tester, theme: web.FiberTheme.standard);
+      final read = await _pump(tester, theme: web.BaseTheme.standard);
 
       // Assert
       final material = read.material;
@@ -110,11 +110,7 @@ void main() {
       final thicknesses = <double?>[];
 
       // Act
-      for (final theme in <FiberAppTheme>[
-        mobile.FiberTheme.standard,
-        desktop.FiberTheme.standard,
-        web.FiberTheme.standard,
-      ]) {
+      for (final theme in <AppTheme>[mobile.BaseTheme.standard, desktop.BaseTheme.standard, web.BaseTheme.standard]) {
         final read = await _pump(tester, theme: theme);
         thicknesses.add(read.material?.scrollbarTheme.thickness?.resolve(<WidgetState>{}));
       }

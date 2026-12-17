@@ -27,30 +27,30 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/widgets/interaction/swipe_actions/fiber_swipe_actions_facet.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_facet_kind.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_facet_mixin.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_style.dart';
+import 'package:fiber_app/src/widgets/interaction/swipe_actions/swipe_actions_facet.dart';
+import 'package:fiber_app/src/widgets/style/core/facet_kind.dart';
+import 'package:fiber_app/src/widgets/style/core/facet_mixin.dart';
+import 'package:fiber_app/src/widgets/style/core/style.dart';
 import 'package:fiber_parity/fiber_parity.dart';
 
 /// The swipe actions facet of a style: a style that mixes it in lets the app
 /// set its [swipeActions], and its widget takes a `swipeActions:` to change it on one screen.
 ///
 /// ```dart
-/// final class CardStyle extends FiberStyle with HasSwipeActions {
+/// final class CardStyle extends Style with HasSwipeActions {
 ///   @override
-///   final FiberSwipeActionsFacet? swipeActions;
+///   final SwipeActionsFacet? swipeActions;
 ///
 ///   const CardStyle({this.swipeActions});
 /// }
 /// ```
-@FiberFacetMixin(FiberFacetKind.swipeActions)
-base mixin HasSwipeActions on FiberStyle {
+@FacetMixin(FacetKind.swipeActions)
+base mixin HasSwipeActions on Style {
   /// The swipeActions of the style, left to the widget when null.
-  FiberSwipeActionsFacet? get swipeActions;
+  SwipeActionsFacet? get swipeActions;
 
   @override
-  List<FiberFacetKind> get facets => <FiberFacetKind>[...super.facets, FiberFacetKind.swipeActions];
+  List<FacetKind> get facets => <FacetKind>[...super.facets, FacetKind.swipeActions];
 
   @override
   void props(ParityProps props) {

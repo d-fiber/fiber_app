@@ -27,30 +27,30 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/widgets/effect/effects/fiber_effects_facet.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_facet_kind.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_facet_mixin.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_style.dart';
+import 'package:fiber_app/src/widgets/effect/effects/effects_facet.dart';
+import 'package:fiber_app/src/widgets/style/core/facet_kind.dart';
+import 'package:fiber_app/src/widgets/style/core/facet_mixin.dart';
+import 'package:fiber_app/src/widgets/style/core/style.dart';
 import 'package:fiber_parity/fiber_parity.dart';
 
 /// The effects facet of a style: a style that mixes it in lets the app
 /// set its [effects], and its widget takes a `effects:` to change it on one screen.
 ///
 /// ```dart
-/// final class CardStyle extends FiberStyle with HasEffects {
+/// final class CardStyle extends Style with HasEffects {
 ///   @override
-///   final FiberEffectsFacet? effects;
+///   final EffectsFacet? effects;
 ///
 ///   const CardStyle({this.effects});
 /// }
 /// ```
-@FiberFacetMixin(FiberFacetKind.effects)
-base mixin HasEffects on FiberStyle {
+@FacetMixin(FacetKind.effects)
+base mixin HasEffects on Style {
   /// The effects of the style, left to the widget when null.
-  FiberEffectsFacet? get effects;
+  EffectsFacet? get effects;
 
   @override
-  List<FiberFacetKind> get facets => <FiberFacetKind>[...super.facets, FiberFacetKind.effects];
+  List<FacetKind> get facets => <FacetKind>[...super.facets, FacetKind.effects];
 
   @override
   void props(ParityProps props) {

@@ -29,11 +29,11 @@
 
 import 'package:fiber_app/src/widgets/pointer/click_cursor.dart';
 import 'package:fiber_app/src/widgets/text/closed_text.dart';
-import 'package:fiber_app/src/widgets/text/fiber_read_more.dart';
+import 'package:fiber_app/src/widgets/text/read_more.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
-/// The text of a [FiberReadMore.fade]: its closed lines fading out above
+/// The text of a [ReadMore.fade]: its closed lines fading out above
 /// a button, and the whole text once open, always above the room of the
 /// button.
 @internal
@@ -42,7 +42,7 @@ final class FadeReadMoreText extends StatefulWidget {
   final String text;
 
   /// How the text opens.
-  final FiberFadeReadMore readMore;
+  final FadeReadMore readMore;
 
   /// The style of the text.
   final TextStyle style;
@@ -180,9 +180,9 @@ final class _FadeReadMoreTextState extends State<FadeReadMoreText> with SingleTi
           offset: _buttonRise,
           child: Align(
             alignment: switch (widget.readMore.alignment) {
-              FiberReadMoreAlignment.start => AlignmentDirectional.centerStart,
-              FiberReadMoreAlignment.center => AlignmentDirectional.center,
-              FiberReadMoreAlignment.end => AlignmentDirectional.centerEnd,
+              ReadMoreAlignment.start => AlignmentDirectional.centerStart,
+              ReadMoreAlignment.center => AlignmentDirectional.center,
+              ReadMoreAlignment.end => AlignmentDirectional.centerEnd,
             },
             child: custom != null
                 ? custom(isOpen: _isOpen, toggle: _toggle)

@@ -27,30 +27,30 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/widgets/family/refresh/fiber_refresh_facet.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_facet_kind.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_facet_mixin.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_style.dart';
+import 'package:fiber_app/src/widgets/family/refresh/refresh_facet.dart';
+import 'package:fiber_app/src/widgets/style/core/facet_kind.dart';
+import 'package:fiber_app/src/widgets/style/core/facet_mixin.dart';
+import 'package:fiber_app/src/widgets/style/core/style.dart';
 import 'package:fiber_parity/fiber_parity.dart';
 
 /// The refresh facet of a style: a style that mixes it in lets the app
 /// set its [refresh], and its widget takes a `refresh:` to change it on one screen.
 ///
 /// ```dart
-/// final class CardStyle extends FiberStyle with HasRefresh {
+/// final class CardStyle extends Style with HasRefresh {
 ///   @override
-///   final FiberRefreshFacet? refresh;
+///   final RefreshFacet? refresh;
 ///
 ///   const CardStyle({this.refresh});
 /// }
 /// ```
-@FiberFacetMixin(FiberFacetKind.refresh)
-base mixin HasRefresh on FiberStyle {
+@FacetMixin(FacetKind.refresh)
+base mixin HasRefresh on Style {
   /// The refresh of the style, left to the widget when null.
-  FiberRefreshFacet? get refresh;
+  RefreshFacet? get refresh;
 
   @override
-  List<FiberFacetKind> get facets => <FiberFacetKind>[...super.facets, FiberFacetKind.refresh];
+  List<FacetKind> get facets => <FacetKind>[...super.facets, FacetKind.refresh];
 
   @override
   void props(ParityProps props) {

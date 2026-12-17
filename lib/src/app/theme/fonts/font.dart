@@ -81,7 +81,7 @@ final class Font with Parity {
       Font(size: size, weight: strongerWeight(weight), height: height, letterSpacing: letterSpacing, family: family);
 
   /// The text style of this font, in its own family or else in the family
-  /// of the theme `FiberApp` shows.
+  /// of the theme `AppRoot` shows.
   @internal
   TextStyle get shownStyle => (family ?? ShownTheme.current.fontFamily).styled(
     TextStyle(fontSize: size, fontWeight: weight, height: height, letterSpacing: letterSpacing),

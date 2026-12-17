@@ -27,13 +27,13 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/app/theme/scales/fiber_borders.dart';
+import 'package:fiber_app/src/app/theme/scales/base_borders.dart';
 import 'package:flutter/foundation.dart';
 
 /// The widths of the borders of the standard theme, the values
 /// `fiber create` writes for a new app.
 @internal
-base class StandardBorders extends FiberBorders {
+base class StandardBorders extends BaseBorders {
   /// The widths of the borders of the standard theme.
   const StandardBorders();
 }

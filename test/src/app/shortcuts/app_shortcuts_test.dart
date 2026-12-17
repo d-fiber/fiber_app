@@ -37,7 +37,7 @@ import 'package:flutter_test/flutter_test.dart';
 const SingleActivator _scrollDownWithControl = SingleActivator(LogicalKeyboardKey.arrowDown, control: true);
 const SingleActivator _scrollDownWithCommand = SingleActivator(LogicalKeyboardKey.arrowDown, meta: true);
 
-List<String> _keysOf({required FiberPlatform platform, required Type intent}) => <String>[
+List<String> _keysOf({required DevicePlatform platform, required Type intent}) => <String>[
   for (final entry in appShortcutsOf(platform: platform, isWeb: false).entries)
     if (entry.value.runtimeType == intent) _describe(entry.key),
 ];
@@ -53,7 +53,7 @@ String _describe(ShortcutActivator activator) => switch (activator) {
 /// from the maps of that time, so that a change to any key shows here.
 final class _Pinned {
   final String name;
-  final FiberPlatform platform;
+  final DevicePlatform platform;
   final bool isWeb;
   final Map<ShortcutActivator, Intent> shortcuts;
 
@@ -147,21 +147,21 @@ const Map<ShortcutActivator, Intent> _pinnedWeb = <ShortcutActivator, Intent>{
 };
 
 const List<_Pinned> _pinned = <_Pinned>[
-  _Pinned(name: 'Android', platform: FiberPlatform.android, isWeb: false, shortcuts: _pinnedAndroid),
-  _Pinned(name: 'iOS', platform: FiberPlatform.ios, isWeb: false, shortcuts: _pinnedIos),
-  _Pinned(name: 'macOS', platform: FiberPlatform.macos, isWeb: false, shortcuts: _pinnedMacos),
-  _Pinned(name: 'Windows', platform: FiberPlatform.windows, isWeb: false, shortcuts: _pinnedWindows),
-  _Pinned(name: 'Linux', platform: FiberPlatform.linux, isWeb: false, shortcuts: _pinnedLinux),
-  _Pinned(name: 'a browser on Android', platform: FiberPlatform.android, isWeb: true, shortcuts: _pinnedWeb),
-  _Pinned(name: 'a browser on iOS', platform: FiberPlatform.ios, isWeb: true, shortcuts: _pinnedWeb),
-  _Pinned(name: 'a browser on macOS', platform: FiberPlatform.macos, isWeb: true, shortcuts: _pinnedWeb),
-  _Pinned(name: 'a browser on Windows', platform: FiberPlatform.windows, isWeb: true, shortcuts: _pinnedWeb),
-  _Pinned(name: 'a browser on Linux', platform: FiberPlatform.linux, isWeb: true, shortcuts: _pinnedWeb),
+  _Pinned(name: 'Android', platform: DevicePlatform.android, isWeb: false, shortcuts: _pinnedAndroid),
+  _Pinned(name: 'iOS', platform: DevicePlatform.ios, isWeb: false, shortcuts: _pinnedIos),
+  _Pinned(name: 'macOS', platform: DevicePlatform.macos, isWeb: false, shortcuts: _pinnedMacos),
+  _Pinned(name: 'Windows', platform: DevicePlatform.windows, isWeb: false, shortcuts: _pinnedWindows),
+  _Pinned(name: 'Linux', platform: DevicePlatform.linux, isWeb: false, shortcuts: _pinnedLinux),
+  _Pinned(name: 'a browser on Android', platform: DevicePlatform.android, isWeb: true, shortcuts: _pinnedWeb),
+  _Pinned(name: 'a browser on iOS', platform: DevicePlatform.ios, isWeb: true, shortcuts: _pinnedWeb),
+  _Pinned(name: 'a browser on macOS', platform: DevicePlatform.macos, isWeb: true, shortcuts: _pinnedWeb),
+  _Pinned(name: 'a browser on Windows', platform: DevicePlatform.windows, isWeb: true, shortcuts: _pinnedWeb),
+  _Pinned(name: 'a browser on Linux', platform: DevicePlatform.linux, isWeb: true, shortcuts: _pinnedWeb),
 ];
 
 void main() {
   group('appShortcutsOf', () {
-    for (final platform in <FiberPlatform>[FiberPlatform.android, FiberPlatform.windows, FiberPlatform.linux]) {
+    for (final platform in <DevicePlatform>[DevicePlatform.android, DevicePlatform.windows, DevicePlatform.linux]) {
       test('scrolls with Ctrl on ${platform.name}', () {
         // Arrange
         final target = platform;
@@ -175,7 +175,7 @@ void main() {
       });
     }
 
-    for (final platform in <FiberPlatform>[FiberPlatform.ios, FiberPlatform.macos]) {
+    for (final platform in <DevicePlatform>[DevicePlatform.ios, DevicePlatform.macos]) {
       test('scrolls with Command on ${platform.name}', () {
         // Arrange
         final target = platform;
@@ -191,39 +191,39 @@ void main() {
 
     test('goes back with the keys of each computer', () {
       // Arrange
-      const desktops = <FiberPlatform>[FiberPlatform.macos, FiberPlatform.windows, FiberPlatform.linux];
+      const desktops = <DevicePlatform>[DevicePlatform.macos, DevicePlatform.windows, DevicePlatform.linux];
 
       // Act
-      final back = <FiberPlatform, List<String>>{
+      final back = <DevicePlatform, List<String>>{
         for (final platform in desktops) platform: _keysOf(platform: platform, intent: NavigateBackIntent),
       };
 
       // Assert
-      expect(back, <FiberPlatform, List<String>>{
-        FiberPlatform.macos: <String>['Meta+['],
-        FiberPlatform.windows: <String>['Alt+Arrow Left'],
-        FiberPlatform.linux: <String>['Alt+Arrow Left'],
+      expect(back, <DevicePlatform, List<String>>{
+        DevicePlatform.macos: <String>['Meta+['],
+        DevicePlatform.windows: <String>['Alt+Arrow Left'],
+        DevicePlatform.linux: <String>['Alt+Arrow Left'],
       });
     });
 
     test('closes with the keys of each computer', () {
       // Arrange
-      const desktops = <FiberPlatform>[FiberPlatform.macos, FiberPlatform.windows, FiberPlatform.linux];
+      const desktops = <DevicePlatform>[DevicePlatform.macos, DevicePlatform.windows, DevicePlatform.linux];
 
       // Act
-      final exit = <FiberPlatform, List<String>>{
+      final exit = <DevicePlatform, List<String>>{
         for (final platform in desktops) platform: _keysOf(platform: platform, intent: ExitAppIntent),
       };
 
       // Assert
-      expect(exit, <FiberPlatform, List<String>>{
-        FiberPlatform.macos: <String>['Meta+W'],
-        FiberPlatform.windows: <String>['Ctrl+W'],
-        FiberPlatform.linux: <String>['Ctrl+W', 'Ctrl+Q'],
+      expect(exit, <DevicePlatform, List<String>>{
+        DevicePlatform.macos: <String>['Meta+W'],
+        DevicePlatform.windows: <String>['Ctrl+W'],
+        DevicePlatform.linux: <String>['Ctrl+W', 'Ctrl+Q'],
       });
     });
 
-    for (final platform in <FiberPlatform>[FiberPlatform.android, FiberPlatform.ios]) {
+    for (final platform in <DevicePlatform>[DevicePlatform.android, DevicePlatform.ios]) {
       test('leaves going back and closing to ${platform.name}', () {
         // Arrange
         final target = platform;
@@ -237,7 +237,7 @@ void main() {
       });
     }
 
-    for (final platform in FiberPlatform.values) {
+    for (final platform in DevicePlatform.values) {
       test('answers the keys of a web page in a browser on '
           '${platform.name}', () {
         // Arrange
@@ -254,7 +254,7 @@ void main() {
       });
     }
 
-    for (final platform in FiberPlatform.values) {
+    for (final platform in DevicePlatform.values) {
       test('moves the focus with Tab and closes with Escape on '
           '${platform.name}', () {
         // Arrange

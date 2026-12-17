@@ -27,8 +27,8 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/values/shape/fiber_shape.dart';
-import 'package:fiber_app/src/widgets/effect/effects/fiber_transform.dart';
+import 'package:fiber_app/src/values/shape/shape.dart';
+import 'package:fiber_app/src/widgets/effect/effects/transformation.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
@@ -47,7 +47,7 @@ final class SurfaceHitArea extends SingleChildRenderObjectWidget {
   final EdgeInsetsGeometry insets;
 
   /// The outline a touch must fall in, any point of the area when null.
-  final FiberShape? shape;
+  final Shape? shape;
 
   /// An area around [child].
   const SurfaceHitArea({required this.insets, required super.child, super.key, this.shape});
@@ -68,7 +68,7 @@ final class SurfaceHitArea extends SingleChildRenderObjectWidget {
 
 final class _RenderSurfaceHitArea extends RenderProxyBox {
   EdgeInsets insets;
-  FiberShape? shape;
+  Shape? shape;
   TextDirection textDirection;
 
   _RenderSurfaceHitArea({required this.insets, required this.shape, required this.textDirection});
@@ -119,12 +119,12 @@ final class _RenderMinContentWidth extends RenderProxyBox {
 /// translation or an origin given as a fraction follows it.
 ///
 /// ```dart
-/// SurfaceTransform(transform: const FiberTransform(rotationTurns: 0.01), child: card);
+/// SurfaceTransform(transform: const Transformation(rotationTurns: 0.01), child: card);
 /// ```
 @internal
 final class SurfaceTransform extends SingleChildRenderObjectWidget {
   /// The transform of the style, none when null.
-  final FiberTransform? transform;
+  final Transformation? transform;
 
   /// A transform around the center of [child], such as the tilt of a press.
   final Matrix4? extra;
@@ -147,19 +147,19 @@ final class SurfaceTransform extends SingleChildRenderObjectWidget {
 }
 
 final class _RenderSurfaceTransform extends RenderProxyBox {
-  FiberTransform? _transform;
+  Transformation? _transform;
   Matrix4? _extra;
   TextDirection _textDirection;
 
   _RenderSurfaceTransform({required this._transform, required this._extra, required this._textDirection});
 
-  FiberTransform? get transform => _transform;
+  Transformation? get transform => _transform;
 
   Matrix4? get extra => _extra;
 
   TextDirection get textDirection => _textDirection;
 
-  set transform(FiberTransform? value) {
+  set transform(Transformation? value) {
     if (value == _transform) return;
     _transform = value;
     markNeedsPaint();
@@ -226,11 +226,11 @@ final class _RenderSurfaceTransform extends RenderProxyBox {
   }
 }
 
-/// Cuts [FiberShape] out of the area it clips, a rectangle when null.
+/// Cuts [Shape] out of the area it clips, a rectangle when null.
 @internal
 final class SurfaceShapeClipper extends CustomClipper<Path> {
   /// The outline kept.
-  final FiberShape? shape;
+  final Shape? shape;
 
   /// The direction the outline is laid out in.
   final TextDirection textDirection;
@@ -239,8 +239,7 @@ final class SurfaceShapeClipper extends CustomClipper<Path> {
   const SurfaceShapeClipper({required this.shape, required this.textDirection});
 
   @override
-  Path getClip(Size size) =>
-      (shape ?? const FiberRectangleShape()).pathOf(Offset.zero & size, textDirection: textDirection);
+  Path getClip(Size size) => (shape ?? const RectangleShape()).pathOf(Offset.zero & size, textDirection: textDirection);
 
   @override
   bool shouldReclip(SurfaceShapeClipper oldClipper) =>

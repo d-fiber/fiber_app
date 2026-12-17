@@ -56,7 +56,7 @@ List<String> get widgetsFilePaths => <String>[widgetsBarrelPath, for (final widg
 const ValueWidget _icon = ValueWidget(
   name: 'Icon',
   path: 'icon/icon.g.dart',
-  fiberWidget: 'FiberIcon',
+  fiberWidget: 'RawIcon',
   source: ValueSource.icons,
   valueField: '_icon',
   docs: <String>[
@@ -68,12 +68,12 @@ const ValueWidget _icon = ValueWidget(
     '```',
     '',
     'Each glyph grows by a scale measured for it, so that every icon fills its square alike whatever the font it',
-    'comes from. The icons are those of `FiberIcons`: an icon that a system of the family cannot draw is not there.',
+    'comes from. The icons are those of `FamilyIcons`: an icon that a system of the family cannot draw is not there.',
     '',
     'With an [animation], the icon moves each time [animateOn] changes, a value of the state of the provider, and',
     'never on its first build.',
   ],
-  constructorDocs: 'The icon `FiberIcons.{value}`.',
+  constructorDocs: 'The icon `FamilyIcons.{value}`.',
   parameters: <WidgetParameter>[
     WidgetParameter(
       name: 'size',
@@ -130,9 +130,9 @@ const WidgetParameter _isEnabled = WidgetParameter(
 const StyledWidget _bounceable = StyledWidget(
   name: 'Bounceable',
   path: 'interaction/bounceable.g.dart',
-  fiberWidget: 'FiberBounceable',
-  part: 'FiberSurfaces',
-  style: 'FiberSurfaceStyle',
+  fiberWidget: 'RawBounceable',
+  part: 'BaseSurfaces',
+  style: 'SurfaceStyle',
   widgetGetter: 'bounceable',
   reservedGetters: <String>['pressable'],
   docs: <String>[
@@ -169,9 +169,9 @@ const StyledWidget _bounceable = StyledWidget(
 const StyledWidget _pressable = StyledWidget(
   name: 'Pressable',
   path: 'interaction/pressable.g.dart',
-  fiberWidget: 'FiberPressable',
-  part: 'FiberSurfaces',
-  style: 'FiberSurfaceStyle',
+  fiberWidget: 'RawPressable',
+  part: 'BaseSurfaces',
+  style: 'SurfaceStyle',
   widgetGetter: 'pressable',
   reservedGetters: <String>['bounceable'],
   docs: <String>[
@@ -215,7 +215,7 @@ const WidgetParameter _axis = WidgetParameter(
 const ValueWidget _gap = ValueWidget(
   name: 'Gap',
   path: 'layout/gap.g.dart',
-  fiberWidget: 'FiberGap',
+  fiberWidget: 'RawGap',
   source: ValueSource.spaces,
   valueField: '_extent',
   docs: <String>[
@@ -235,7 +235,7 @@ const ValueWidget _gap = ValueWidget(
 const ValueWidget _separator = ValueWidget(
   name: 'Separator',
   path: 'layout/separator.g.dart',
-  fiberWidget: 'FiberSeparator',
+  fiberWidget: 'RawSeparator',
   source: ValueSource.spaces,
   valueField: '_space',
   valueArgument: 'space',
@@ -284,7 +284,7 @@ const WidgetParameter _data = WidgetParameter(
 const ValueWidget _linkText = ValueWidget(
   name: 'LinkText',
   path: 'text/link_text.g.dart',
-  fiberWidget: 'FiberLinkText',
+  fiberWidget: 'RawLinkText',
   source: ValueSource.fonts,
   valueField: '_style',
   valueArgument: 'style',
@@ -331,7 +331,7 @@ const ValueWidget _linkText = ValueWidget(
 const ValueWidget _richText = ValueWidget(
   name: 'RichText',
   path: 'text/rich_text.g.dart',
-  fiberWidget: 'FiberRichText',
+  fiberWidget: 'RawRichText',
   source: ValueSource.fonts,
   valueField: '_style',
   valueArgument: 'style',
@@ -341,7 +341,7 @@ const ValueWidget _richText = ValueWidget(
     '[linkColor] or the piece says otherwise; a piece takes another style of the fonts with its `style`:',
     '',
     '```dart',
-    'RichText.{first}(items: [FiberRichTextItem(S.signUp.accept), FiberRichTextItem(S.signUp.terms, onTap: openTerms)]);',
+    'RichText.{first}(items: [RichTextItem(S.signUp.accept), RichTextItem(S.signUp.terms, onTap: openTerms)]);',
     '```',
     '',
     'A style added to the fonts of the theme gets its constructor at the next build, and a style removed loses it.',
@@ -350,7 +350,7 @@ const ValueWidget _richText = ValueWidget(
   parameters: <WidgetParameter>[
     WidgetParameter(
       name: 'items',
-      type: 'List<FiberRichTextItem>',
+      type: 'List<RichTextItem>',
       docs: 'The pieces of the line, in order; two are joined by a space.',
       isRequired: true,
     ),
@@ -382,7 +382,7 @@ const ValueWidget _richText = ValueWidget(
 const ValueWidget _text = ValueWidget(
   name: 'Text',
   path: 'text/text.g.dart',
-  fiberWidget: 'FiberText',
+  fiberWidget: 'RawText',
   source: ValueSource.fonts,
   valueField: '_style',
   valueArgument: 'style',
@@ -412,11 +412,7 @@ const ValueWidget _text = ValueWidget(
       docs: 'A line drawn with the text, such as an underline.',
     ),
     WidgetParameter(name: 'maxLength', type: 'int?', docs: 'The most characters shown, no limit when null.'),
-    WidgetParameter(
-      name: 'readMore',
-      type: 'FiberReadMore?',
-      docs: 'How a long text opens on a tap, instead of being cut.',
-    ),
+    WidgetParameter(name: 'readMore', type: 'ReadMore?', docs: 'How a long text opens on a tap, instead of being cut.'),
     WidgetParameter(
       name: 'readMoreColor',
       type: 'Color?',

@@ -27,13 +27,13 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/app/theme/layout/fiber_layout.dart';
+import 'package:fiber_app/src/app/theme/layout/base_layout.dart';
 import 'package:flutter/foundation.dart';
 
 /// The layout of the standard theme, the values `fiber create` writes for a
 /// new app.
 @internal
-base class StandardLayout extends FiberLayout {
+base class StandardLayout extends BaseLayout {
   /// The layout of the standard theme.
   const StandardLayout();
 }

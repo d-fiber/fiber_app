@@ -32,7 +32,7 @@
 /// `HasSizing`.
 ///
 /// ```dart
-/// const FacetParameter(name: 'sizing', type: 'FiberSizingFacet', families: ['mobile', 'desktop', 'web']);
+/// const FacetParameter(name: 'sizing', type: 'SizingFacet', families: ['mobile', 'desktop', 'web']);
 /// ```
 final class FacetParameter {
   /// The name of the parameter and of the field of the style.

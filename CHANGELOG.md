@@ -1,3 +1,78 @@
+## 2.0.0
+
+### Breaking changes
+
+* Every type, function and constant of fiber_app drops the `Fiber` prefix, which said nothing a reader did not know: `FiberSurface` is `Surface`, `FiberFacetKind` is `FacetKind`, `FiberBackgroundFacet` is `BackgroundFacet`, `FiberStyle` is `Style`. The package keeps its name, `fiber_app`, and the files follow their types, such as `surface/surface.dart`.
+* A name that would meet another one takes a name of its own, without the prefix: the parts of the theme an app extends start with `Base` (`final class Colors extends BaseColors`), and the widgets an app wraps in a generated widget of the same name start with `Raw`, as the unstyled widgets of Flutter do (`RawText` under the `Text` of the app). The table below lists them; every other type only loses `Fiber`.
+
+| Before | After |
+| --- | --- |
+| `FiberActionColors` | `BaseActionColors` |
+| `FiberBackgroundColors` | `BaseBackgroundColors` |
+| `FiberTextColors` | `BaseTextColors` |
+| `FiberColors` | `BaseColors` |
+| `FiberFonts` | `BaseFonts` |
+| `FiberInteraction` | `BaseInteraction` |
+| `FiberSpacing` | `BaseSpacing` |
+| `FiberRadii` | `BaseRadii` |
+| `FiberBorders` | `BaseBorders` |
+| `FiberShadows` | `BaseShadows` |
+| `FiberOpacities` | `BaseOpacities` |
+| `FiberSizes` | `BaseSizes` |
+| `FiberIconSizes` | `BaseIconSizes` |
+| `FiberDurations` | `BaseDurations` |
+| `FiberEasings` | `BaseEasings` |
+| `FiberLayout` | `BaseLayout` |
+| `FiberTransitions` | `BaseTransitions` |
+| `FiberSurfaces` | `BaseSurfaces` |
+| `FiberSprings` | `BaseSprings` |
+| `FiberTheme` | `BaseTheme` |
+| `FiberStringsDelegate` | `BaseStringsDelegate` |
+| `FiberApp` | `AppRoot` |
+| `FiberFamilyTheme` | `ThemeFamily` |
+| `FiberText` | `RawText` |
+| `FiberIcon` | `RawIcon` |
+| `FiberGap` | `RawGap` |
+| `FiberSeparator` | `RawSeparator` |
+| `FiberLinkText` | `RawLinkText` |
+| `FiberRichText` | `RawRichText` |
+| `FiberPressable` | `RawPressable` |
+| `FiberBounceable` | `RawBounceable` |
+| `FiberIcons` | `FamilyIcons` |
+| `FiberBorderSide` | `StrokeSide` |
+| `FiberBorderSides` | `StrokeSides` |
+| `FiberCurve` | `Easing` |
+| `FiberCubicCurve` | `CubicEasing` |
+| `FiberLinearCurve` | `LinearEasing` |
+| `FiberPiecewiseCurve` | `PiecewiseEasing` |
+| `FiberStepsCurve` | `StepsEasing` |
+| `FiberHyphens` | `Hyphenation` |
+| `FiberImageFilter` | `ContentFilter` |
+| `FiberOffset` | `AdaptiveOffset` |
+| `FiberOrientation` | `ScreenOrientation` |
+| `FiberState` | `StyleState` |
+| `FiberTextDirection` | `ReadingDirection` |
+| `FiberTransform` | `Transformation` |
+| `FiberPlatform` | `DevicePlatform` |
+| `FiberNotchedShape` | `NotchShape` |
+| `FiberScrollBehavior` | `PlatformScrollBehavior` |
+| `FiberScrollPhysics` | `ScrollPhysicsKind` |
+| `FiberTableColumnWidth` | `ColumnWidth` |
+| `FiberWidgetsApp` | `RootWidgetsApp` |
+| `FiberSystemSound` | `SystemSoundKind` |
+| `fiberCurveOf` | `easingOf` |
+| `fiberAppLibrary` | `appLibrary` |
+
+Every other name only loses the prefix: `FiberAccessibilityFacet`, `FiberActivationFacet`, `FiberActivationKey`, `FiberActiveStates`, `FiberAllowedInteraction`, `FiberAnchor`, `FiberAnchorFacet`, `FiberAppTesterExtension`, `FiberAppTheme`, `FiberArrow`, `FiberArrowShape`, `FiberAssetSoundRef`, `FiberAsyncPolicy`, `FiberAttentionFacet`, `FiberAttentionKind`, `FiberAutoScroll`, `FiberBackdrop`, `FiberBackgroundEffect`, `FiberBackgroundFacet`, `FiberBarrier`, `FiberBeveledShape`, `FiberBlendedFill`, `FiberBlobShape`, `FiberBlurFilter`, `FiberBlurredPlaceholder`, `FiberBorderFacet`, `FiberBorderImage`, `FiberBorderImageRepeat`, `FiberBrightnessScope`, `FiberChevronPosition`, `FiberCircleShape`, `FiberCollapseFacet`, `FiberColorAdjust`, `FiberColorAdjustFilter`, `FiberColorFill`, `FiberCombinedShape`, `FiberComposedFilter`, `FiberComposedStyle`, `FiberConcentricShape`, `FiberContentSwap`, `FiberContextCondition`, `FiberContextVariant`, `FiberContinuousShape`, `FiberContrast`, `FiberControlSize`, `FiberCorner`, `FiberCornerKind`, `FiberCornersShape`, `FiberCursorShape`, `FiberCustomLayer`, `FiberCustomState`, `FiberCutShape`, `FiberDecelerationRate`, `FiberDensity`, `FiberDilateFilter`, `FiberDragDirection`, `FiberDragFacet`, `FiberDragHandle`, `FiberDragLift`, `FiberDragThreshold`, `FiberDropShadowFilter`, `FiberEdge`, `FiberEdgeFade`, `FiberEdgeFadeStyle`, `FiberEffectsFacet`, `FiberErodeFilter`, `FiberFacetKind`, `FiberFacetMixin`, `FiberFadeReadMore`, `FiberFeedbackEffect`, `FiberFeedbackFacet`, `FiberFill`, `FiberFillPlaceholder`, `FiberFlaredShape`, `FiberFocusRingFacet`, `FiberFocusRingTrigger`, `FiberForegroundFacet`, `FiberGradientFill`, `FiberGradientSpace`, `FiberGridFacet`, `FiberGridTrack`, `FiberGridTrackKind`, `FiberHapticEvent`, `FiberHapticKind`, `FiberHapticPattern`, `FiberHapticRule`, `FiberHapticTrigger`, `FiberHapticsFacet`, `FiberHeaderTapArea`, `FiberHighlightFeedback`, `FiberIconPlaceholder`, `FiberIconRenderingMode`, `FiberImageFacet`, `FiberImageFill`, `FiberImagePaint`, `FiberImagePlaceholder`, `FiberIndicatorFacet`, `FiberInitialsPlaceholder`, `FiberInlineReadMore`, `FiberInputFacet`, `FiberInsetKind`, `FiberInterfaceLevel`, `FiberIntrinsicSize`, `FiberKeyboardAppearance`, `FiberKeyboardDismiss`, `FiberKeyboardFacet`, `FiberKeyframe`, `FiberKeyframesMotion`, `FiberLabelBehavior`, `FiberLabelVisibility`, `FiberLayeredFill`, `FiberLayoutFacet`, `FiberLayoutPriority`, `FiberLiveRegionPoliteness`, `FiberLoaderKind`, `FiberLoaderPlacement`, `FiberLocalization`, `FiberLongShadow`, `FiberMagnifierStyle`, `FiberMark`, `FiberMask`, `FiberMaskComposite`, `FiberMaskMode`, `FiberMaterialShape`, `FiberMaterialShapePreset`, `FiberMatrixFilter`, `FiberMeshFill`, `FiberMeshGradient`, `FiberMotionFacet`, `FiberMotionSpec`, `FiberNoFill`, `FiberNoPlaceholder`, `FiberNoiseFill`, `FiberOpacityFeedback`, `FiberOvalShape`, `FiberOverlayFacet`, `FiberOverlayFeedback`, `FiberOverlayPresentation`, `FiberOverlayTransition`, `FiberOverscroll`, `FiberPageIndicatorEffect`, `FiberPageIndicatorFacet`, `FiberPaintArea`, `FiberPart`, `FiberPathShape`, `FiberPatternFill`, `FiberPatternKind`, `FiberPillShape`, `FiberPinning`, `FiberPlaceholderFacet`, `FiberPlacement`, `FiberPlatformFamily`, `FiberPlatformScope`, `FiberPointerFacet`, `FiberPointerGlowFeedback`, `FiberPointerKind`, `FiberPointerPassThrough`, `FiberPolygonShape`, `FiberPosition`, `FiberPositionMatch`, `FiberPreviewFacet`, `FiberReadMore`, `FiberReadMoreAlignment`, `FiberReadMoreButton`, `FiberRectangleShape`, `FiberReducedMotion`, `FiberRefreshFacet`, `FiberRefreshKind`, `FiberRefreshTriggerMode`, `FiberRepeatMotion`, `FiberRepeatWhileHeld`, `FiberResolveContext`, `FiberResponsive`, `FiberRichTextIconPosition`, `FiberRichTextItem`, `FiberRippleFeedback`, `FiberRoundedShape`, `FiberSafeAreaMode`, `FiberScaleFeedback`, `FiberScriptTextStyle`, `FiberScrollEffectFacet`, `FiberScrollFacet`, `FiberScrollPhases`, `FiberScrollSnap`, `FiberScrollbarStyle`, `FiberScrollbarVisibility`, `FiberSelectionToolbar`, `FiberSemanticRole`, `FiberSeparatorFacet`, `FiberSeparatorIndent`, `FiberShaderFill`, `FiberShaderFilter`, `FiberShaderRef`, `FiberShadowFacet`, `FiberShadowLayer`, `FiberShadowLayers`, `FiberShape`, `FiberShapeFacet`, `FiberShapeOperation`, `FiberShapePath`, `FiberSharedTransitionFacet`, `FiberShimmer`, `FiberShimmerMode`, `FiberShimmerPlaceholder`, `FiberSizeBasis`, `FiberSizeClass`, `FiberSizeMode`, `FiberSizingFacet`, `FiberSlotPlacement`, `FiberSlotVisibility`, `FiberSnapAlign`, `FiberSoundFacet`, `FiberSoundRef`, `FiberSoundRule`, `FiberSoundTrigger`, `FiberSpacingFacet`, `FiberSparkleFeedback`, `FiberSpringMotion`, `FiberSpringToken`, `FiberSquishFeedback`, `FiberStarShape`, `FiberStateEvent`, `FiberStateEventEffect`, `FiberStateEventFacet`, `FiberStateEventRule`, `FiberStateValues`, `FiberStates`, `FiberStepJump`, `FiberStopIndicator`, `FiberStrokeAlign`, `FiberStrokeStyle`, `FiberStyle`, `FiberStyleScope`, `FiberSurface`, `FiberSurfaceStyle`, `FiberSvgPathShape`, `FiberSwipeActionsFacet`, `FiberSwipeReveal`, `FiberSymbolEffect`, `FiberSymbolFacet`, `FiberSymbolTrigger`, `FiberSymbolVariant`, `FiberSystemBarsFacet`, `FiberSystemSoundRef`, `FiberTableColumnKind`, `FiberTableFacet`, `FiberTextAutoSize`, `FiberTextCase`, `FiberTextStroke`, `FiberTextTrim`, `FiberTextWrap`, `FiberThemeHost`, `FiberThemedMotion`, `FiberThresholdFill`, `FiberThumbExtent`, `FiberTickMarks`, `FiberTiltFeedback`, `FiberTimingMotion`, `FiberTitleBarStyle`, `FiberToastStack`, `FiberTooltipStyle`, `FiberTooltipTrigger`, `FiberTransitionValues`, `FiberTraversalPolicy`, `FiberTriggerPhase`, `FiberTypographyFacet`, `FiberValueIndicator`, `FiberValueIndicatorVisibility`, `FiberWave`, `FiberWhiteSpace`, `FiberWindowCorner`, `FiberWindowFacet`, `FiberWindowMaterial`, `FiberWordBreak`.
+
+* `fiber_app.dart` no longer exports the Flutter widgets Fiber draws itself: `IconButton`, which an app generates from the buttons of its theme, and `MaterialApp` with its `ThemeData`, which `AppRoot` replaces. A package that still needs them imports `package:material_ui/material_ui.dart`.
+* The tester extension pumps an app with `pumpAppRoot`, in place of `pumpFiberApp`.
+
+### Changes
+
+* `fiber_app.dart` exports the Flutter types the styles take: those of `dart:ui` (`BoxHeightStyle`, `BoxWidthStyle`, `ImageFilter`, `SemanticsRole`), of `gestures` (`DragStartBehavior`, `PointerDeviceKind`) and of `services` (`LogicalKeyboardKey`, `SystemSoundType`), so that a theme file sets every facet with `fiber_app.dart` alone.
+* The builder `fiber_app|widgets` writes the new names into the generated widgets of an app: run `dart run fiber_app:build` once the theme files use them.
+
 ## 1.2.0
 
 * Adds `FiberSurface`, the widget that draws every facet of a `FiberSurfaceStyle`. That covers the size, the safe area, the shape, every kind of `FiberFill`, the border with its stroke styles and rings, the focus ring, the outer and inner shadows, the foreground and the text, the transform, the filters, the color change, the mask, the backdrop and the shimmer. It also covers the effects of feedback, its haptics, the cursor, the tooltip, the keys, the activation and what a screen reader says. Each value follows the states of the surface, among them pressed, hovered, focused from the keyboard, selected, disabled, loading and error. It moves to a new state along the springs or timings of `FiberMotionFacet`, and jumps or fades when the system asks for less motion.
@@ -62,7 +137,7 @@
 * Exports `NetworkImageView`, `CachedImageProvider` and `NetworkImageCache` of `fiber_app_network_media`, for the images of URLs kept on the device with their blurhash.
 * Exports `fiber_observable` and `fiber_parity`.
 * Exports `@Env` and `@EnvKey` of `fiber_env`, and declares the builder `fiber_app|env`, which writes the values of the `.env` file of each `@Env` class of an app as typed constants in `lib/gen/env/`.
-* Adds `package:fiber_app/testing.dart`: `flutter_test`, `tester.pumpFiberApp`, `startNetworkImageCacheForTest`, and the test kit of provider, `notifierTest`, `expectRebuilds`, `expectNoUselessNotifies`, `expectRebuildProfile`, `expectBudget`, `notifierModelTest` and `monkeyTest`.
+* Adds `package:fiber_app/testing.dart`: `flutter_test`, `tester.pumpAppRoot`, `startNetworkImageCacheForTest`, and the test kit of provider, `notifierTest`, `expectRebuilds`, `expectNoUselessNotifies`, `expectRebuildProfile`, `expectBudget`, `notifierModelTest` and `monkeyTest`.
 * Adds `package:fiber_app/lints.yaml`, which turns on the lint rules of the repository and the `fiber_app_lints` plugin, and `dart run fiber_app:fix`, which applies their quick fixes.
 * Adds `dart run fiber_app:build` and `dart run fiber_app:watch`, which write every generated file of the app, those of `fiber_services` included.
 * Ships the provider tab of DevTools, listed as `fiber_app`.

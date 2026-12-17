@@ -27,20 +27,17 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/app/platform/fiber_platform_family.dart';
+import 'package:fiber_app/src/app/platform/platform_family.dart';
 import 'package:fiber_app/src/app/theme/shown_theme.dart';
 import 'package:fiber_app/src/app/theme/standard_theme.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-/// Shows the standard theme of [family], as the `FiberApp` of an app of
+/// Shows the standard theme of [family], as the `AppRoot` of an app of
 /// that family would, until the end of the test.
-void showFamily(FiberPlatformFamily family) {
+void showFamily(PlatformFamily family) {
   ShownTheme.current.theme = standardThemeOf(family);
   addTearDown(ShownTheme.current.reset);
 }
 
 /// The families whose user points with a mouse.
-const List<FiberPlatformFamily> pointerFamilies = <FiberPlatformFamily>[
-  FiberPlatformFamily.desktop,
-  FiberPlatformFamily.web,
-];
+const List<PlatformFamily> pointerFamilies = <PlatformFamily>[PlatformFamily.desktop, PlatformFamily.web];

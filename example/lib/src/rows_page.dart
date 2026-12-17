@@ -35,7 +35,7 @@ final class RowsPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final platform = FiberPlatformScope.of(context);
+    final platform = PlatformScope.of(context);
     return SafeArea(
       child: ListView.builder(
         itemCount: 60,

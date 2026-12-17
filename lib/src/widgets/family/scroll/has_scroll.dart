@@ -27,30 +27,30 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/widgets/family/scroll/fiber_scroll_facet.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_facet_kind.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_facet_mixin.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_style.dart';
+import 'package:fiber_app/src/widgets/family/scroll/scroll_facet.dart';
+import 'package:fiber_app/src/widgets/style/core/facet_kind.dart';
+import 'package:fiber_app/src/widgets/style/core/facet_mixin.dart';
+import 'package:fiber_app/src/widgets/style/core/style.dart';
 import 'package:fiber_parity/fiber_parity.dart';
 
 /// The scroll facet of a style: a style that mixes it in lets the app
 /// set its [scroll], and its widget takes a `scroll:` to change it on one screen.
 ///
 /// ```dart
-/// final class CardStyle extends FiberStyle with HasScroll {
+/// final class CardStyle extends Style with HasScroll {
 ///   @override
-///   final FiberScrollFacet? scroll;
+///   final ScrollFacet? scroll;
 ///
 ///   const CardStyle({this.scroll});
 /// }
 /// ```
-@FiberFacetMixin(FiberFacetKind.scroll)
-base mixin HasScroll on FiberStyle {
+@FacetMixin(FacetKind.scroll)
+base mixin HasScroll on Style {
   /// The scroll of the style, left to the widget when null.
-  FiberScrollFacet? get scroll;
+  ScrollFacet? get scroll;
 
   @override
-  List<FiberFacetKind> get facets => <FiberFacetKind>[...super.facets, FiberFacetKind.scroll];
+  List<FacetKind> get facets => <FacetKind>[...super.facets, FacetKind.scroll];
 
   @override
   void props(ParityProps props) {

@@ -79,14 +79,14 @@ void main() {
     expect(find.text('0'), findsOneWidget);
   });
 
-  testWidgets('pumpFiberApp starts the app side and shows the app', (tester) async {
+  testWidgets('pumpAppRoot starts the app side and shows the app', (tester) async {
     // Arrange
     addTearDown(() => expect(AnalytikaApp.isRunning.value, isFalse));
 
     // Act
     final router = _router();
     addTearDown(router.dispose);
-    await tester.pumpFiberApp(FiberApp(router: router, title: () => 'Home'));
+    await tester.pumpAppRoot(AppRoot(router: router, title: () => 'Home'));
 
     // Assert
     expect(AnalytikaApp.isRunning.value, isTrue);

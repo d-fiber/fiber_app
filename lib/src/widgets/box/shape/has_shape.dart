@@ -27,30 +27,30 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/widgets/box/shape/fiber_shape_facet.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_facet_kind.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_facet_mixin.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_style.dart';
+import 'package:fiber_app/src/widgets/box/shape/shape_facet.dart';
+import 'package:fiber_app/src/widgets/style/core/facet_kind.dart';
+import 'package:fiber_app/src/widgets/style/core/facet_mixin.dart';
+import 'package:fiber_app/src/widgets/style/core/style.dart';
 import 'package:fiber_parity/fiber_parity.dart';
 
 /// The shape facet of a style: a style that mixes it in lets the app
 /// set its [shape], and its widget takes a `shape:` to change it on one screen.
 ///
 /// ```dart
-/// final class CardStyle extends FiberStyle with HasShape {
+/// final class CardStyle extends Style with HasShape {
 ///   @override
-///   final FiberShapeFacet? shape;
+///   final ShapeFacet? shape;
 ///
 ///   const CardStyle({this.shape});
 /// }
 /// ```
-@FiberFacetMixin(FiberFacetKind.shape)
-base mixin HasShape on FiberStyle {
+@FacetMixin(FacetKind.shape)
+base mixin HasShape on Style {
   /// The shape of the style, left to the widget when null.
-  FiberShapeFacet? get shape;
+  ShapeFacet? get shape;
 
   @override
-  List<FiberFacetKind> get facets => <FiberFacetKind>[...super.facets, FiberFacetKind.shape];
+  List<FacetKind> get facets => <FacetKind>[...super.facets, FacetKind.shape];
 
   @override
   void props(ParityProps props) {
