@@ -28,8 +28,8 @@
 // in legal action.
 
 /// The part of the theme every family of devices shares, which each theme
-/// library exports next to its own `FiberTheme`, `FiberFonts` and
-/// `FiberInteraction`: the colors, the fonts and their families, the
+/// library exports next to its own `BaseTheme`, `BaseFonts` and
+/// `BaseInteraction`: the colors, the fonts and their families, the
 /// scales, the shadows, the opacities, the sizes, the easings, the springs,
 /// the surfaces, the layout, the transitions and the change of mode, with
 /// the contrasts and levels a `ThemeColor` takes a color for. The names of Flutter that a
@@ -40,25 +40,25 @@ library;
 
 export 'package:fiber_app/src/app/theme/change/theme_change_animation.dart';
 export 'package:fiber_app/src/app/theme/change/theme_change_frame.dart';
-export 'package:fiber_app/src/app/theme/colors/fiber_action_colors.dart';
-export 'package:fiber_app/src/app/theme/colors/fiber_background_colors.dart';
-export 'package:fiber_app/src/app/theme/colors/fiber_colors.dart';
-export 'package:fiber_app/src/app/theme/colors/fiber_text_colors.dart';
+export 'package:fiber_app/src/app/theme/colors/base_action_colors.dart';
+export 'package:fiber_app/src/app/theme/colors/base_background_colors.dart';
+export 'package:fiber_app/src/app/theme/colors/base_colors.dart';
+export 'package:fiber_app/src/app/theme/colors/base_text_colors.dart';
 export 'package:fiber_app/src/app/theme/colors/theme_color.dart';
-export 'package:fiber_app/src/app/theme/components/fiber_surfaces.dart';
-export 'package:fiber_app/src/app/theme/easings/fiber_easings.dart';
+export 'package:fiber_app/src/app/theme/components/base_surfaces.dart';
+export 'package:fiber_app/src/app/theme/easings/base_easings.dart';
 export 'package:fiber_app/src/app/theme/fonts/font.dart';
 export 'package:fiber_app/src/app/theme/fonts/font_family.dart';
 export 'package:fiber_app/src/app/theme/fonts/theme_font_family.dart';
-export 'package:fiber_app/src/app/theme/layout/fiber_layout.dart';
-export 'package:fiber_app/src/app/theme/opacities/fiber_opacities.dart';
-export 'package:fiber_app/src/app/theme/scales/fiber_borders.dart';
-export 'package:fiber_app/src/app/theme/scales/fiber_durations.dart';
-export 'package:fiber_app/src/app/theme/scales/fiber_radii.dart';
-export 'package:fiber_app/src/app/theme/scales/fiber_spacing.dart';
-export 'package:fiber_app/src/app/theme/shadows/fiber_shadows.dart';
-export 'package:fiber_app/src/app/theme/sizes/fiber_sizes.dart';
-export 'package:fiber_app/src/app/theme/springs/fiber_springs.dart';
-export 'package:fiber_app/src/app/theme/transitions/fiber_transitions.dart';
-export 'package:fiber_app/src/app/theme/variants/fiber_contrast.dart';
-export 'package:fiber_app/src/app/theme/variants/fiber_interface_level.dart';
+export 'package:fiber_app/src/app/theme/layout/base_layout.dart';
+export 'package:fiber_app/src/app/theme/opacities/base_opacities.dart';
+export 'package:fiber_app/src/app/theme/scales/base_borders.dart';
+export 'package:fiber_app/src/app/theme/scales/base_durations.dart';
+export 'package:fiber_app/src/app/theme/scales/base_radii.dart';
+export 'package:fiber_app/src/app/theme/scales/base_spacing.dart';
+export 'package:fiber_app/src/app/theme/shadows/base_shadows.dart';
+export 'package:fiber_app/src/app/theme/sizes/base_sizes.dart';
+export 'package:fiber_app/src/app/theme/springs/base_springs.dart';
+export 'package:fiber_app/src/app/theme/transitions/base_transitions.dart';
+export 'package:fiber_app/src/app/theme/variants/contrast.dart';
+export 'package:fiber_app/src/app/theme/variants/interface_level.dart';

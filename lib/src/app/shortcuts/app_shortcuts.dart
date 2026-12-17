@@ -27,7 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/app/platform/fiber_platform.dart';
+import 'package:fiber_app/src/app/platform/device_platform.dart';
 import 'package:fiber_app/src/app/shortcuts/intents/exit_app_intent.dart';
 import 'package:fiber_app/src/app/shortcuts/intents/navigate_back_intent.dart';
 import 'package:flutter/services.dart';
@@ -54,20 +54,20 @@ import 'package:flutter/widgets.dart';
 ///
 /// ```dart
 /// Shortcuts(
-///   shortcuts: appShortcutsOf(platform: FiberPlatform.linux, isWeb: false),
+///   shortcuts: appShortcutsOf(platform: DevicePlatform.linux, isWeb: false),
 ///   child: child,
 /// );
 /// ```
-Map<ShortcutActivator, Intent> appShortcutsOf({required FiberPlatform platform, required bool isWeb}) {
+Map<ShortcutActivator, Intent> appShortcutsOf({required DevicePlatform platform, required bool isWeb}) {
   if (isWeb) {
     return _webShortcuts;
   }
   return switch (platform) {
-    FiberPlatform.android => _controlShortcuts,
-    FiberPlatform.ios => _commandShortcuts,
-    FiberPlatform.macos => _macosShortcuts,
-    FiberPlatform.windows => _windowsShortcuts,
-    FiberPlatform.linux => _linuxShortcuts,
+    DevicePlatform.android => _controlShortcuts,
+    DevicePlatform.ios => _commandShortcuts,
+    DevicePlatform.macos => _macosShortcuts,
+    DevicePlatform.windows => _windowsShortcuts,
+    DevicePlatform.linux => _linuxShortcuts,
   };
 }
 

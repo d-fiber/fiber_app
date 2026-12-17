@@ -27,11 +27,11 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/app/theme/fiber_app_theme.dart';
+import 'package:fiber_app/src/app/theme/app_theme.dart';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// The theme the widgets of Material read below `FiberApp`, made from
+/// The theme the widgets of Material read below `AppRoot`, made from
 /// [theme] in the dark mode when [isDark], the light one otherwise.
 ///
 /// Its colors come from the brand, its pages from the background of
@@ -39,7 +39,7 @@ import 'package:material_ui/material_ui.dart';
 /// and the thickness of the scroll bars from its interaction, so that a
 /// widget of Material looks like the rest of the app.
 @internal
-ThemeData materialThemeOf(FiberAppTheme theme, {required bool isDark}) => ThemeData(
+ThemeData materialThemeOf(AppTheme theme, {required bool isDark}) => ThemeData(
   colorSchemeSeed: theme.brand,
   brightness: isDark ? Brightness.dark : Brightness.light,
   scaffoldBackgroundColor: theme.pageColor,

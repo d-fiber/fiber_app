@@ -32,9 +32,9 @@
 @Timeout(Duration(minutes: 2))
 library;
 
-import 'package:fiber_app/src/app/theme/desktop/fiber_icons.g.dart' as desktop;
-import 'package:fiber_app/src/app/theme/mobile/fiber_icons.g.dart' as mobile;
-import 'package:fiber_app/src/app/theme/web/fiber_icons.g.dart' as web;
+import 'package:fiber_app/src/app/theme/desktop/family_icons.g.dart' as desktop;
+import 'package:fiber_app/src/app/theme/mobile/family_icons.g.dart' as mobile;
+import 'package:fiber_app/src/app/theme/web/family_icons.g.dart' as web;
 import 'package:fiber_app/src/tooling/widgets/model/themed_widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -56,13 +56,13 @@ const String _spacing = '''
 
 const String _surfaces = '''
   /// The surface a pressable is.
-  FiberSurfaceStyle get pressable => const FiberSurfaceStyle(sizing: FiberSizingFacet(isMinTargetKept: true));
+  SurfaceStyle get pressable => const SurfaceStyle(sizing: SizingFacet(isMinTargetKept: true));
 
-  FiberSurfaceStyle get bounceable => const FiberSurfaceStyle(
-    feedback: FiberFeedbackFacet(effects: <FiberFeedbackEffect>[FiberScaleFeedback(scale: 0.96)]),
+  SurfaceStyle get bounceable => const SurfaceStyle(
+    feedback: FeedbackFacet(effects: <FeedbackEffect>[ScaleFeedback(scale: 0.96)]),
   );
 
-  FiberSurfaceStyle get card => const FiberSurfaceStyle(effects: FiberEffectsFacet(opacity: FiberStates.all(1)));
+  SurfaceStyle get card => const SurfaceStyle(effects: EffectsFacet(opacity: States.all(1)));
 ''';
 
 void main() {
@@ -98,9 +98,9 @@ void main() {
       theme: mobileTheme(fonts: _fonts, spacing: _spacing),
       usage: '''
 const RichText.body1(
-  items: [FiberRichTextItem('By signing up you accept the'), FiberRichTextItem('terms', style: TextStyle())],
+  items: [RichTextItem('By signing up you accept the'), RichTextItem('terms', style: TextStyle())],
 ),
-RichText.title1(items: [FiberRichTextItem('Next', icon: FiberIcons.checkmark, onTap: () {})], linkColor: Color(0xFF000000)),
+RichText.title1(items: [RichTextItem('Next', icon: FamilyIcons.checkmark, onTap: () {})], linkColor: Color(0xFF000000)),
 LinkText.body1('Forgot password?', onTap: () {}),
 LinkText.title1('Help', onTap: () {}, isEnabled: false, color: Color(0xFF000000)),
 ''',
@@ -249,7 +249,7 @@ LinkText.title1('Help', onTap: () {}, isEnabled: false, color: Color(0xFF000000)
   TextColors get text => const TextColors();
 }
 
-final class BrandColors extends FiberActionColors {
+final class BrandColors extends BaseActionColors {
   const BrandColors();
 
   @override
@@ -299,12 +299,12 @@ final class BrandColors extends FiberActionColors {
 
     // Assert
     expect(outcome.compileErrors, isEmpty);
-    expect([for (final icon in outcome.theme!.icons) icon.name], hasLength(mobile.FiberIcons.values.length));
+    expect([for (final icon in outcome.theme!.icons) icon.name], hasLength(mobile.FamilyIcons.values.length));
     final icon = outcome.code('icon/icon.g.dart');
-    expect(icon, contains("import 'package:fiber_app/theme/mobile.dart' show FiberIcons;"));
+    expect(icon, contains("import 'package:fiber_app/theme/mobile.dart' show FamilyIcons;"));
     expect(icon, contains('size: size ?? Theme.sizes.icon.standard,'));
     expect(outcome.theme!.iconSize, 'Theme.sizes.icon.standard');
-    expect(icon, contains(': _icon = FiberIcons.heartFill;'));
+    expect(icon, contains(': _icon = FamilyIcons.heartFill;'));
     expect(icon, contains('/// android `favorite`, ios `heart_fill`.'));
     expect(icon, contains('color: color ?? Theme.colors.text.primary,'));
   });
@@ -323,10 +323,10 @@ final class BrandColors extends FiberActionColors {
     // Assert
     expect(outcome.compileErrors, isEmpty);
     final icon = outcome.code('icon/icon.g.dart');
-    expect(icon, contains("import 'package:fiber_app/fiber_app.dart' show FamilyIcon, FiberIcon, IconAnimation;"));
+    expect(icon, contains("import 'package:fiber_app/fiber_app.dart' show FamilyIcon, IconAnimation, RawIcon;"));
     expect(icon, contains('final IconAnimation? animation;'));
     expect(icon, contains('final Object? animateOn;'));
-    expect(icon, contains('    this.animation,\n    this.animateOn,\n  }) : _icon = FiberIcons.heartFill;'));
+    expect(icon, contains('    this.animation,\n    this.animateOn,\n  }) : _icon = FamilyIcons.heartFill;'));
     expect(icon, contains('    animation: animation,\n    animateOn: animateOn,\n  );'));
   });
 
@@ -340,10 +340,10 @@ final class BrandColors extends FiberActionColors {
 
     // Assert
     expect(outcome.compileErrors, isEmpty);
-    expect(outcome.theme!.icons, hasLength(desktop.FiberIcons.values.length));
+    expect(outcome.theme!.icons, hasLength(desktop.FamilyIcons.values.length));
     expect(
       outcome.code('icon/icon.g.dart'),
-      contains("import 'package:fiber_app/theme/desktop.dart' show FiberIcons;"),
+      contains("import 'package:fiber_app/theme/desktop.dart' show FamilyIcons;"),
     );
   });
 
@@ -357,7 +357,7 @@ final class BrandColors extends FiberActionColors {
 
     // Assert
     expect(outcome.compileErrors, isEmpty);
-    expect(outcome.theme!.icons, hasLength(web.FiberIcons.values.length));
+    expect(outcome.theme!.icons, hasLength(web.FamilyIcons.values.length));
     expect(outcome.code('icon/icon.g.dart'), isNot(contains('Icon.heartFill(')));
   });
 
@@ -398,7 +398,7 @@ final class BrandColors extends FiberActionColors {
       theme: mobileTheme(fonts: _fonts, spacing: _spacing, surfaces: _surfaces),
       usage: '''
 Pressable(onTap: () {}, child: const Gap.small()),
-Pressable.card(onTap: () {}, shape: FiberShapeFacet(shape: FiberStates.all(FiberPillShape())), child: const Gap.small()),
+Pressable.card(onTap: () {}, shape: ShapeFacet(shape: States.all(PillShape())), child: const Gap.small()),
 Bounceable(onTap: () {}, child: const Gap.small()),
 Bounceable.card(onLongPress: () {}, isEnabled: false, child: const Gap.small()),
 ''',
@@ -406,18 +406,18 @@ Bounceable.card(onLongPress: () {}, isEnabled: false, child: const Gap.small()),
 
     // Assert
     expect(outcome.compileErrors, isEmpty);
-    final styles = outcome.theme!.stylesOf('FiberSurfaces')!;
+    final styles = outcome.theme!.stylesOf('BaseSurfaces')!;
     expect(styles.code, 'Theme.surfaces');
     expect([for (final getter in styles.getters) getter.name], <String>['pressable', 'bounceable', 'card']);
     final pressable = outcome.code('interaction/pressable.g.dart')!;
     final bounceable = outcome.code('interaction/bounceable.g.dart')!;
-    expect(pressable, contains('FiberSurfaceStyle _stylePressable() => Theme.surfaces.pressable;'));
-    expect(pressable, contains('FiberSurfaceStyle _styleCard() => Theme.surfaces.card;'));
+    expect(pressable, contains('SurfaceStyle _stylePressable() => Theme.surfaces.pressable;'));
+    expect(pressable, contains('SurfaceStyle _styleCard() => Theme.surfaces.card;'));
     expect(pressable, isNot(contains('Pressable.bounceable(')));
-    expect(bounceable, contains('FiberSurfaceStyle _styleBounceable() => Theme.surfaces.bounceable;'));
+    expect(bounceable, contains('SurfaceStyle _styleBounceable() => Theme.surfaces.bounceable;'));
     expect(bounceable, contains('const Bounceable.card({'));
     expect(bounceable, isNot(contains('Bounceable.pressable(')));
-    expect(pressable, contains('    style: _style().merge(\n      FiberSurfaceStyle(\n        sizing: sizing,\n'));
+    expect(pressable, contains('    style: _style().merge(\n      SurfaceStyle(\n        sizing: sizing,\n'));
     expect(pressable, contains('/// The surface a pressable is.'));
   });
 
@@ -426,13 +426,13 @@ Bounceable.card(onLongPress: () {}, isEnabled: false, child: const Gap.small()),
     () async {
       // Arrange
       final whole = mobileTheme(fonts: _fonts, spacing: _spacing, surfaces: _surfaces);
-      final start = whole.indexOf('final class Surfaces extends FiberSurfaces');
+      final start = whole.indexOf('final class Surfaces extends BaseSurfaces');
       final end = whole.indexOf('\n}\n', start) + 3;
       final theme = whole
           .replaceRange(start, end, '')
           .replaceFirst("import 'package:fiber_app/fiber_app.dart';", "import 'names.dart';\nimport 'surfaces.dart';");
       final files = <String, String>{
-        'names.dart': "export 'package:fiber_app/fiber_app.dart' hide FiberSurfaceStyle;\n",
+        'names.dart': "export 'package:fiber_app/fiber_app.dart' hide SurfaceStyle;\n",
         'surfaces.dart':
             "import 'package:fiber_app/fiber_app.dart';\nimport 'package:fiber_app/theme/mobile.dart';\n\n"
             '${whole.substring(start, end)}',
@@ -443,13 +443,13 @@ Bounceable.card(onLongPress: () {}, isEnabled: false, child: const Gap.small()),
         scenario: 'surfaces_in_a_file',
         theme: theme,
         besides: files,
-        usage: 'Pressable(onTap: () {}, sizing: const FiberSizingFacet(width: 40), child: const Gap.small()),',
+        usage: 'Pressable(onTap: () {}, sizing: const SizingFacet(width: 40), child: const Gap.small()),',
       );
 
       // Assert
       expect(outcome.compileErrors, isEmpty);
-      expect(outcome.theme!.stylesOf('FiberSurfaces')!.facets, hasLength(18));
-      expect(outcome.code('interaction/pressable.g.dart'), contains('final FiberSizingFacet? sizing;'));
+      expect(outcome.theme!.stylesOf('BaseSurfaces')!.facets, hasLength(18));
+      expect(outcome.code('interaction/pressable.g.dart'), contains('final SizingFacet? sizing;'));
     },
   );
 
@@ -463,14 +463,14 @@ Bounceable.card(onLongPress: () {}, isEnabled: false, child: const Gap.small()),
 
     // Assert
     expect(outcome.compileErrors, isEmpty);
-    expect(outcome.theme!.stylesOf('FiberSurfaces')!.code, isNull);
+    expect(outcome.theme!.stylesOf('BaseSurfaces')!.code, isNull);
     expect(
       outcome.code('interaction/pressable.g.dart'),
-      contains('FiberSurfaceStyle _stylePressable() => const FiberSurfaceStyle();'),
+      contains('SurfaceStyle _stylePressable() => const SurfaceStyle();'),
     );
     expect(
       outcome.code('interaction/bounceable.g.dart'),
-      contains('FiberSurfaceStyle _styleBounceable() => const FiberSurfaceStyle();'),
+      contains('SurfaceStyle _styleBounceable() => const SurfaceStyle();'),
     );
   });
 
@@ -487,15 +487,15 @@ Bounceable.card(onLongPress: () {}, isEnabled: false, child: const Gap.small()),
       final outcome = await fixture.build(
         scenario: 'facets_$family',
         theme: familyTheme(family: family, fonts: _fonts, spacing: _spacing),
-        usage: 'Pressable(onTap: () {}, sizing: const FiberSizingFacet(height: 40), child: const Gap.small()),',
+        usage: 'Pressable(onTap: () {}, sizing: const SizingFacet(height: 40), child: const Gap.small()),',
       );
 
       // Assert
       expect(outcome.compileErrors, isEmpty, reason: family);
       expect(outcome.theme!.family, family);
-      final facets = outcome.theme!.stylesOf('FiberSurfaces')!.facets;
+      final facets = outcome.theme!.stylesOf('BaseSurfaces')!.facets;
       expect(facets.first.name, 'sizing');
-      expect(facets.first.type, 'FiberSizingFacet');
+      expect(facets.first.type, 'SizingFacet');
       expect(facets, hasLength(18));
       final pressable = outcome.code('interaction/pressable.g.dart')!;
       for (final name in <String>['haptics', 'pointer', 'keyboard']) {

@@ -51,7 +51,7 @@ sealed class ThemedWidget {
   /// primitives of Fiber.
   final String path;
 
-  /// The primitive of Fiber it builds, such as `FiberText`.
+  /// The primitive of Fiber it builds, such as `RawText`.
   final String fiberWidget;
 
   /// Its parameters, in order, after the positional one.
@@ -112,10 +112,10 @@ final class ValueWidget extends ThemedWidget {
 /// constructor, every other getter a named one.
 final class StyledWidget extends ThemedWidget {
   /// The class of the part of the theme that holds the styles, such as
-  /// `FiberSurfaces`.
+  /// `BaseSurfaces`.
   final String part;
 
-  /// The class of the style, such as `FiberSurfaceStyle`, whose `Has`
+  /// The class of the style, such as `SurfaceStyle`, whose `Has`
   /// mixins give the facets.
   final String style;
 

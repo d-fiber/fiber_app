@@ -30,10 +30,10 @@
 import 'dart:async';
 
 import 'package:clock/clock.dart';
-import 'package:fiber_app/src/values/sound/fiber_sound_ref.dart';
-import 'package:fiber_app/src/widgets/interaction/haptics/fiber_haptic_rule.dart';
-import 'package:fiber_app/src/widgets/interaction/haptics/fiber_haptic_trigger.dart';
-import 'package:fiber_app/src/widgets/interaction/haptics/fiber_haptics_facet.dart';
+import 'package:fiber_app/src/values/sound/sound_ref.dart';
+import 'package:fiber_app/src/widgets/interaction/haptics/haptic_rule.dart';
+import 'package:fiber_app/src/widgets/interaction/haptics/haptic_trigger.dart';
+import 'package:fiber_app/src/widgets/interaction/haptics/haptics_facet.dart';
 import 'package:flutter/foundation.dart';
 
 /// Plays the vibrations the haptics of a surface give for each of its triggers.
@@ -44,7 +44,7 @@ import 'package:flutter/foundation.dart';
 ///
 /// ```dart
 /// final haptics = SurfaceHaptics();
-/// haptics.play(FiberHapticTrigger.tap, facet: style.haptics);
+/// haptics.play(HapticTrigger.tap, facet: style.haptics);
 /// ```
 @internal
 final class SurfaceHaptics {
@@ -52,10 +52,10 @@ final class SurfaceHaptics {
   final List<Timer> _beats = <Timer>[];
 
   /// Plays what [facet] gives for [trigger], when it gives anything.
-  void play(FiberHapticTrigger trigger, {required FiberHapticsFacet? facet}) {
+  void play(HapticTrigger trigger, {required HapticsFacet? facet}) {
     if (facet == null) return;
-    FiberHapticRule? rule;
-    for (final candidate in facet.rules ?? const <FiberHapticRule>[]) {
+    HapticRule? rule;
+    for (final candidate in facet.rules ?? const <HapticRule>[]) {
       if (candidate.trigger == trigger) {
         rule = candidate;
         break;
@@ -80,7 +80,7 @@ final class SurfaceHaptics {
       }
     }
     final sound = facet.sound;
-    if (sound is FiberSystemSoundRef) unawaited(sound.sound.play());
+    if (sound is SystemSoundRef) unawaited(sound.sound.play());
   }
 
   /// Stops the beats of a pattern still to play.

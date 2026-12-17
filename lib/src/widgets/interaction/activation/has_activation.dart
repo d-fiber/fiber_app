@@ -27,30 +27,30 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/widgets/interaction/activation/fiber_activation_facet.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_facet_kind.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_facet_mixin.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_style.dart';
+import 'package:fiber_app/src/widgets/interaction/activation/activation_facet.dart';
+import 'package:fiber_app/src/widgets/style/core/facet_kind.dart';
+import 'package:fiber_app/src/widgets/style/core/facet_mixin.dart';
+import 'package:fiber_app/src/widgets/style/core/style.dart';
 import 'package:fiber_parity/fiber_parity.dart';
 
 /// The activation facet of a style: a style that mixes it in lets the app
 /// set its [activation], and its widget takes a `activation:` to change it on one screen.
 ///
 /// ```dart
-/// final class CardStyle extends FiberStyle with HasActivation {
+/// final class CardStyle extends Style with HasActivation {
 ///   @override
-///   final FiberActivationFacet? activation;
+///   final ActivationFacet? activation;
 ///
 ///   const CardStyle({this.activation});
 /// }
 /// ```
-@FiberFacetMixin(FiberFacetKind.activation)
-base mixin HasActivation on FiberStyle {
+@FacetMixin(FacetKind.activation)
+base mixin HasActivation on Style {
   /// The activation of the style, left to the widget when null.
-  FiberActivationFacet? get activation;
+  ActivationFacet? get activation;
 
   @override
-  List<FiberFacetKind> get facets => <FiberFacetKind>[...super.facets, FiberFacetKind.activation];
+  List<FacetKind> get facets => <FacetKind>[...super.facets, FacetKind.activation];
 
   @override
   void props(ParityProps props) {

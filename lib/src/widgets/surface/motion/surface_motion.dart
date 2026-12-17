@@ -30,14 +30,14 @@
 import 'dart:math' as math;
 
 import 'package:fiber_app/src/app/theme/shown_theme.dart';
-import 'package:fiber_app/src/values/motion/fiber_curve.dart';
-import 'package:fiber_app/src/values/motion/fiber_motion_spec.dart';
+import 'package:fiber_app/src/values/motion/easing.dart';
+import 'package:fiber_app/src/values/motion/motion_spec.dart';
 import 'package:flutter/animation.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/physics.dart';
 
 /// How a surface moves to a new value: the time it takes and the curve it follows, worked out from a
-/// [FiberMotionSpec].
+/// [MotionSpec].
 ///
 /// A spec left null moves at once, since Fiber gives no motion of its own; a spring of the theme reads the springs of
 /// the theme on screen; a spring is simulated; a delay waits at the start of the time.
@@ -66,26 +66,26 @@ final class SurfaceMotion {
   static const SurfaceMotion instant = SurfaceMotion(duration: Duration.zero, curve: Curves.linear);
 
   /// The move [spec] describes, at once when null.
-  factory SurfaceMotion.of(FiberMotionSpec? spec) => switch (spec) {
+  factory SurfaceMotion.of(MotionSpec? spec) => switch (spec) {
     null => instant,
-    FiberTimingMotion(:final duration, :final curve, :final delay) => SurfaceMotion._delayed(
+    TimingMotion(:final duration, :final curve, :final delay) => SurfaceMotion._delayed(
       duration ?? Duration.zero,
-      curve ?? FiberCurve.linear,
+      curve ?? Easing.linear,
       delay,
     ),
-    FiberSpringMotion(:final delay) => SurfaceMotion(
+    SpringMotion(:final delay) => SurfaceMotion(
       duration: _springDuration(spec.toSpringDescription()),
       curve: Curves.linear,
       spring: spec.toSpringDescription(),
       delay: delay ?? Duration.zero,
     ),
-    FiberKeyframesMotion(:final duration, :final delay) => SurfaceMotion._delayed(
+    KeyframesMotion(:final duration, :final delay) => SurfaceMotion._delayed(
       duration ?? Duration.zero,
       spec.toCurve(),
       delay,
     ),
-    FiberRepeatMotion(spec: final inner) => SurfaceMotion.of(inner),
-    FiberThemedMotion(:final token) => SurfaceMotion.of(ShownTheme.current.springs.of(token)),
+    RepeatMotion(spec: final inner) => SurfaceMotion.of(inner),
+    ThemedMotion(:final token) => SurfaceMotion.of(ShownTheme.current.springs.of(token)),
   };
 
   /// The same move once the system asks for less motion: none at all, or a plain fade over the same time when
@@ -136,13 +136,11 @@ final class SurfaceMotion {
   }
 }
 
-/// [curve] as a [FiberCurve]: itself when it is one, the same cubic when it is a [Cubic], else a line through 33
+/// [curve] as a [Easing]: itself when it is one, the same cubic when it is a [Cubic], else a line through 33
 /// points of it, close enough to look the same.
 @internal
-FiberCurve fiberCurveOf(Curve curve) => switch (curve) {
-  final FiberCurve fiber => fiber,
-  final Cubic cubic => FiberCurve.cubic(x1: cubic.a, y1: cubic.b, x2: cubic.c, y2: cubic.d),
-  _ => FiberCurve.piecewise(<Offset>[
-    for (var step = 0; step <= 32; step++) Offset(step / 32, curve.transform(step / 32)),
-  ]),
+Easing easingOf(Curve curve) => switch (curve) {
+  final Easing fiber => fiber,
+  final Cubic cubic => Easing.cubic(x1: cubic.a, y1: cubic.b, x2: cubic.c, y2: cubic.d),
+  _ => Easing.piecewise(<Offset>[for (var step = 0; step <= 32; step++) Offset(step / 32, curve.transform(step / 32))]),
 };

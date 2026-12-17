@@ -27,30 +27,30 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/widgets/effect/state_event/fiber_state_event_facet.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_facet_kind.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_facet_mixin.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_style.dart';
+import 'package:fiber_app/src/widgets/effect/state_event/state_event_facet.dart';
+import 'package:fiber_app/src/widgets/style/core/facet_kind.dart';
+import 'package:fiber_app/src/widgets/style/core/facet_mixin.dart';
+import 'package:fiber_app/src/widgets/style/core/style.dart';
 import 'package:fiber_parity/fiber_parity.dart';
 
 /// The state event facet of a style: a style that mixes it in lets the app
 /// set its [stateEvent], and its widget takes a `stateEvent:` to change it on one screen.
 ///
 /// ```dart
-/// final class CardStyle extends FiberStyle with HasStateEvent {
+/// final class CardStyle extends Style with HasStateEvent {
 ///   @override
-///   final FiberStateEventFacet? stateEvent;
+///   final StateEventFacet? stateEvent;
 ///
 ///   const CardStyle({this.stateEvent});
 /// }
 /// ```
-@FiberFacetMixin(FiberFacetKind.stateEvent)
-base mixin HasStateEvent on FiberStyle {
+@FacetMixin(FacetKind.stateEvent)
+base mixin HasStateEvent on Style {
   /// The stateEvent of the style, left to the widget when null.
-  FiberStateEventFacet? get stateEvent;
+  StateEventFacet? get stateEvent;
 
   @override
-  List<FiberFacetKind> get facets => <FiberFacetKind>[...super.facets, FiberFacetKind.stateEvent];
+  List<FacetKind> get facets => <FacetKind>[...super.facets, FacetKind.stateEvent];
 
   @override
   void props(ParityProps props) {

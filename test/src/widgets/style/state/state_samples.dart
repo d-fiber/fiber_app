@@ -29,8 +29,8 @@
 
 import 'package:fiber_app/fiber_app.dart';
 
-/// Values named after their state, given for the states of `FiberState.interactionOrder` from [index] on.
-FiberStateValues<String> valuesFrom(int index) => FiberStateValues<String>(
+/// Values named after their state, given for the states of `StyleState.interactionOrder` from [index] on.
+StateValues<String> valuesFrom(int index) => StateValues<String>(
   normal: 'normal',
   disabled: index <= 0 ? 'disabled' : null,
   readOnly: index <= 1 ? 'readOnly' : null,
@@ -57,29 +57,29 @@ FiberStateValues<String> valuesFrom(int index) => FiberStateValues<String>(
   editMode: index <= 22 ? 'editMode' : null,
 );
 
-/// The interaction values of [valuesFrom] from 0, with the value layers of `FiberState.layerOrder` from [index] on, each
+/// The interaction values of [valuesFrom] from 0, with the value layers of `StyleState.layerOrder` from [index] on, each
 /// named after its layer in every state.
-FiberStates<String> layersFrom(int index) => FiberStates<String>(
+States<String> layersFrom(int index) => States<String>(
   normal: 'normal',
   disabled: 'disabled',
   hovered: 'hovered',
-  error: index <= 0 ? const FiberStateValues<String>.all('error') : null,
-  warning: index <= 1 ? const FiberStateValues<String>.all('warning') : null,
-  success: index <= 2 ? const FiberStateValues<String>.all('success') : null,
-  indeterminate: index <= 3 ? const FiberStateValues<String>.all('indeterminate') : null,
-  checked: index <= 4 ? const FiberStateValues<String>.all('checked') : null,
-  selected: index <= 5 ? const FiberStateValues<String>.all('selected') : null,
-  rangeStart: index <= 6 ? const FiberStateValues<String>.all('rangeStart') : null,
-  rangeEnd: index <= 7 ? const FiberStateValues<String>.all('rangeEnd') : null,
-  inRange: index <= 8 ? const FiberStateValues<String>.all('inRange') : null,
-  current: index <= 9 ? const FiberStateValues<String>.all('current') : null,
-  open: index <= 10 ? const FiberStateValues<String>.all('open') : null,
-  empty: index <= 11 ? const FiberStateValues<String>.all('empty') : null,
-  visited: index <= 12 ? const FiberStateValues<String>.all('visited') : null,
+  error: index <= 0 ? const StateValues<String>.all('error') : null,
+  warning: index <= 1 ? const StateValues<String>.all('warning') : null,
+  success: index <= 2 ? const StateValues<String>.all('success') : null,
+  indeterminate: index <= 3 ? const StateValues<String>.all('indeterminate') : null,
+  checked: index <= 4 ? const StateValues<String>.all('checked') : null,
+  selected: index <= 5 ? const StateValues<String>.all('selected') : null,
+  rangeStart: index <= 6 ? const StateValues<String>.all('rangeStart') : null,
+  rangeEnd: index <= 7 ? const StateValues<String>.all('rangeEnd') : null,
+  inRange: index <= 8 ? const StateValues<String>.all('inRange') : null,
+  current: index <= 9 ? const StateValues<String>.all('current') : null,
+  open: index <= 10 ? const StateValues<String>.all('open') : null,
+  empty: index <= 11 ? const StateValues<String>.all('empty') : null,
+  visited: index <= 12 ? const StateValues<String>.all('visited') : null,
 );
 
 /// [states] with every flag set through `copyWith`.
-FiberActiveStates everyFlagSet(FiberActiveStates states) => states.copyWith(
+ActiveStates everyFlagSet(ActiveStates states) => states.copyWith(
   isDisabled: true,
   isReadOnly: true,
   isLoading: true,
@@ -120,7 +120,7 @@ FiberActiveStates everyFlagSet(FiberActiveStates states) => states.copyWith(
 );
 
 /// [values] with every state named after itself through `copyWith`.
-FiberStateValues<String> valuesNamed(FiberStateValues<String> values) => values.copyWith(
+StateValues<String> valuesNamed(StateValues<String> values) => values.copyWith(
   disabled: () => 'disabled',
   readOnly: () => 'readOnly',
   loading: () => 'loading',
@@ -147,7 +147,7 @@ FiberStateValues<String> valuesNamed(FiberStateValues<String> values) => values.
 );
 
 /// [values] with every state cleared through `copyWith`.
-FiberStateValues<String> valuesCleared(FiberStateValues<String> values) => values.copyWith(
+StateValues<String> valuesCleared(StateValues<String> values) => values.copyWith(
   disabled: () => null,
   readOnly: () => null,
   loading: () => null,
@@ -174,7 +174,7 @@ FiberStateValues<String> valuesCleared(FiberStateValues<String> values) => value
 );
 
 /// [states] with every state and layer named after itself through `copyWith`.
-FiberStates<String> statesNamed(FiberStates<String> states) => states.copyWith(
+States<String> statesNamed(States<String> states) => states.copyWith(
   disabled: () => 'disabled',
   readOnly: () => 'readOnly',
   loading: () => 'loading',
@@ -198,23 +198,23 @@ FiberStates<String> statesNamed(FiberStates<String> states) => states.copyWith(
   windowInactive: () => 'windowInactive',
   keyboardVisible: () => 'keyboardVisible',
   editMode: () => 'editMode',
-  error: () => const FiberStateValues<String>.all('error'),
-  warning: () => const FiberStateValues<String>.all('warning'),
-  success: () => const FiberStateValues<String>.all('success'),
-  indeterminate: () => const FiberStateValues<String>.all('indeterminate'),
-  checked: () => const FiberStateValues<String>.all('checked'),
-  selected: () => const FiberStateValues<String>.all('selected'),
-  rangeStart: () => const FiberStateValues<String>.all('rangeStart'),
-  rangeEnd: () => const FiberStateValues<String>.all('rangeEnd'),
-  inRange: () => const FiberStateValues<String>.all('inRange'),
-  current: () => const FiberStateValues<String>.all('current'),
-  open: () => const FiberStateValues<String>.all('open'),
-  empty: () => const FiberStateValues<String>.all('empty'),
-  visited: () => const FiberStateValues<String>.all('visited'),
+  error: () => const StateValues<String>.all('error'),
+  warning: () => const StateValues<String>.all('warning'),
+  success: () => const StateValues<String>.all('success'),
+  indeterminate: () => const StateValues<String>.all('indeterminate'),
+  checked: () => const StateValues<String>.all('checked'),
+  selected: () => const StateValues<String>.all('selected'),
+  rangeStart: () => const StateValues<String>.all('rangeStart'),
+  rangeEnd: () => const StateValues<String>.all('rangeEnd'),
+  inRange: () => const StateValues<String>.all('inRange'),
+  current: () => const StateValues<String>.all('current'),
+  open: () => const StateValues<String>.all('open'),
+  empty: () => const StateValues<String>.all('empty'),
+  visited: () => const StateValues<String>.all('visited'),
 );
 
 /// [states] with every state, layer, custom layer and variant cleared through `copyWith`.
-FiberStates<String> statesCleared(FiberStates<String> states) => states.copyWith(
+States<String> statesCleared(States<String> states) => states.copyWith(
   disabled: () => null,
   readOnly: () => null,
   loading: () => null,

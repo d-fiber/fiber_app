@@ -27,7 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/app/theme/desktop/fiber_fonts.dart';
+import 'package:fiber_app/src/app/theme/desktop/base_fonts.dart';
 import 'package:fiber_app/src/app/theme/fonts/font_family.dart';
 import 'package:fiber_app/src/app/theme/fonts/theme_font_family.dart';
 import 'package:flutter/foundation.dart';
@@ -35,7 +35,7 @@ import 'package:flutter/foundation.dart';
 /// The fonts of a desktop app that gives no theme: the font of the system,
 /// in which every text that names no style shows.
 @internal
-base class StandardFonts extends FiberFonts {
+base class StandardFonts extends BaseFonts {
   /// The fonts of the standard desktop theme.
   const StandardFonts();
 

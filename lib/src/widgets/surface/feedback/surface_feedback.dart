@@ -31,8 +31,8 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:clock/clock.dart';
-import 'package:fiber_app/src/values/motion/fiber_motion_spec.dart';
-import 'package:fiber_app/src/widgets/effect/feedback/fiber_feedback_effect.dart';
+import 'package:fiber_app/src/values/motion/motion_spec.dart';
+import 'package:fiber_app/src/widgets/effect/feedback/feedback_effect.dart';
 import 'package:fiber_app/src/widgets/surface/motion/surface_motion.dart';
 import 'package:fiber_app/src/widgets/surface/painting/surface_painters.dart';
 import 'package:flutter/animation.dart';
@@ -68,7 +68,7 @@ final class SurfaceFeedback extends ChangeNotifier {
   late final AnimationController _tilt = _controller();
   late final AnimationController _highlight = _controller();
   final List<_Ripple> _ripples = <_Ripple>[];
-  List<FiberFeedbackEffect> _effects = const <FiberFeedbackEffect>[];
+  List<FeedbackEffect> _effects = const <FeedbackEffect>[];
   bool _isMotionReduced = false;
   bool _isPressed = false;
   DateTime? _pressedAt;
@@ -86,10 +86,10 @@ final class SurfaceFeedback extends ChangeNotifier {
   SurfaceFeedback({required this.vsync});
 
   /// Reads [effects], the feedback of the style, and whether the system asks for less motion.
-  void update({required List<FiberFeedbackEffect> effects, required bool isMotionReduced}) {
+  void update({required List<FeedbackEffect> effects, required bool isMotionReduced}) {
     _effects = effects;
     _isMotionReduced = isMotionReduced;
-    final scale = _first<FiberScaleFeedback>();
+    final scale = _first<ScaleFeedback>();
     final scaleMotion = _motionOf(scale?.motion);
     _scale.duration = scaleMotion.duration;
     final curve = scaleMotion.curve;
@@ -105,10 +105,10 @@ final class SurfaceFeedback extends ChangeNotifier {
           ? const AlwaysStoppedAnimation<double>(1)
           : Tween<double>(begin: 1, end: target).animate(_scaleCurve);
     }
-    _opacityCurve = _configure(_opacity, _first<FiberOpacityFeedback>()?.motion);
-    _squishCurve = _configure(_squish, _first<FiberSquishFeedback>()?.motion);
-    _tiltCurve = _configure(_tilt, _first<FiberTiltFeedback>()?.motion);
-    _highlightCurve = _configure(_highlight, _first<FiberHighlightFeedback>()?.motion);
+    _opacityCurve = _configure(_opacity, _first<OpacityFeedback>()?.motion);
+    _squishCurve = _configure(_squish, _first<SquishFeedback>()?.motion);
+    _tiltCurve = _configure(_tilt, _first<TiltFeedback>()?.motion);
+    _highlightCurve = _configure(_highlight, _first<HighlightFeedback>()?.motion);
   }
 
   /// The scale of the surface, its bounce; 1 at rest and when the system asks for less motion.
@@ -118,7 +118,7 @@ final class SurfaceFeedback extends ChangeNotifier {
 
   /// The opacity of the surface, from its fade while it is pressed.
   double get opacity {
-    final effect = _first<FiberOpacityFeedback>();
+    final effect = _first<OpacityFeedback>();
     final target = effect?.opacity;
     if (target == null || _isMotionReduced) return 1;
     return 1 + (target - 1) * _opacityCurve.transform(_opacity.value);
@@ -127,8 +127,8 @@ final class SurfaceFeedback extends ChangeNotifier {
   /// The squish and the tilt of the surface around its center, null when neither moves it.
   Matrix4? get transform {
     if (_isMotionReduced) return null;
-    final squish = _first<FiberSquishFeedback>()?.amount;
-    final tilt = _first<FiberTiltFeedback>()?.maxAngleTurns;
+    final squish = _first<SquishFeedback>()?.amount;
+    final tilt = _first<TiltFeedback>()?.maxAngleTurns;
     final squished = squish == null ? 0.0 : squish * _squishCurve.transform(_squish.value);
     final tilted = tilt == null ? 0.0 : tilt * _tiltCurve.transform(_tilt.value);
     if (squished == 0 && tilted == 0) return null;
@@ -148,15 +148,15 @@ final class SurfaceFeedback extends ChangeNotifier {
     if (_isMotionReduced && _isPressed) {
       for (final effect in _effects) {
         switch (effect) {
-          case FiberRippleFeedback(:final highlightColor, :final color):
+          case RippleFeedback(:final highlightColor, :final color):
             return highlightColor ?? color;
-          case FiberSparkleFeedback(:final color):
+          case SparkleFeedback(:final color):
             return color;
           case _:
         }
       }
     }
-    final effect = _first<FiberHighlightFeedback>();
+    final effect = _first<HighlightFeedback>();
     final color = effect?.color;
     if (color == null) return null;
     final shown = _highlightCurve.transform(_highlight.value);
@@ -165,7 +165,7 @@ final class SurfaceFeedback extends ChangeNotifier {
 
   /// The ripples and the glow.
   List<SurfaceSpot> get spots {
-    final glow = _first<FiberPointerGlowFeedback>();
+    final glow = _first<PointerGlowFeedback>();
     final glowAt = _glowAt;
     return <SurfaceSpot>[
       for (final ripple in _ripples)
@@ -200,7 +200,7 @@ final class SurfaceFeedback extends ChangeNotifier {
     _highlight.forward();
     for (final effect in _effects) {
       switch (effect) {
-        case FiberRippleFeedback():
+        case RippleFeedback():
           _addRipple(
             position: (effect.isCentered ?? false) ? size.center(Offset.zero) : position,
             size: size,
@@ -210,7 +210,7 @@ final class SurfaceFeedback extends ChangeNotifier {
             growth: effect.motion,
             fade: effect.fadeMotion,
           );
-        case FiberSparkleFeedback():
+        case SparkleFeedback():
           _addRipple(
             position: position,
             size: size,
@@ -232,7 +232,7 @@ final class SurfaceFeedback extends ChangeNotifier {
     _opacity.reverse();
     _squish.reverse();
     _tilt.reverse();
-    final minDuration = _first<FiberHighlightFeedback>()?.minDuration;
+    final minDuration = _first<HighlightFeedback>()?.minDuration;
     final pressedAt = _pressedAt;
     final held = pressedAt == null ? Duration.zero : clock.now().difference(pressedAt);
     if (minDuration != null && held < minDuration) {
@@ -259,7 +259,7 @@ final class SurfaceFeedback extends ChangeNotifier {
 
   /// Moves the glow to [position], or hides it when null.
   void hover(Offset? position) {
-    if (_first<FiberPointerGlowFeedback>() == null || position == _glowAt) return;
+    if (_first<PointerGlowFeedback>() == null || position == _glowAt) return;
     _glowAt = position;
     notifyListeners();
   }
@@ -283,12 +283,12 @@ final class SurfaceFeedback extends ChangeNotifier {
   AnimationController _controller() =>
       AnimationController(vsync: vsync, duration: Duration.zero)..addListener(notifyListeners);
 
-  SurfaceMotion _motionOf(FiberMotionSpec? spec) {
+  SurfaceMotion _motionOf(MotionSpec? spec) {
     final motion = SurfaceMotion.of(spec);
     return motion.spring == null ? motion : SurfaceMotion(duration: motion.duration, curve: Curves.easeOut);
   }
 
-  Curve _configure(AnimationController controller, FiberMotionSpec? spec) {
+  Curve _configure(AnimationController controller, MotionSpec? spec) {
     final motion = _motionOf(spec);
     controller.duration = motion.duration;
     return motion.curve;
@@ -300,8 +300,8 @@ final class SurfaceFeedback extends ChangeNotifier {
     required Color? color,
     required double? radius,
     required bool isBounded,
-    required FiberMotionSpec? growth,
-    required FiberMotionSpec? fade,
+    required MotionSpec? growth,
+    required MotionSpec? fade,
   }) {
     if (color == null || color.a <= 0) return;
     final grow = growth == null
@@ -338,7 +338,7 @@ final class SurfaceFeedback extends ChangeNotifier {
     });
   }
 
-  T? _first<T extends FiberFeedbackEffect>() {
+  T? _first<T extends FeedbackEffect>() {
     for (final effect in _effects) {
       if (effect is T) return effect;
     }

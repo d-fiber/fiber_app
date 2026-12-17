@@ -35,8 +35,8 @@
 /// as the app runs on one, and a `ThemeFont` that takes a `Font` for
 /// `macos`, `windows` and `linux`, or one for the three with
 /// `ThemeFont.all`, and never one for a phone. The names are the
-/// same in every theme library, `FiberTheme`, `FiberColors`, `FiberFonts`,
-/// `ThemeFont`, `FiberInteraction` and the others, so a screen reads
+/// same in every theme library, `BaseTheme`, `BaseColors`, `BaseFonts`,
+/// `ThemeFont`, `BaseInteraction` and the others, so a screen reads
 /// `Theme` the same way whatever the devices. `fiber create --family desktop` writes the import,
 /// and records the family in the `pubspec.yaml` of the app, which the lint
 /// `theme_of_project_family` reads.
@@ -45,7 +45,7 @@
 /// import 'package:fiber_app/fiber_app.dart';
 /// import 'package:fiber_app/theme/desktop.dart';
 ///
-/// final class Fonts extends FiberFonts {
+/// final class Fonts extends BaseFonts {
 ///   const Fonts();
 ///
 ///   @override
@@ -58,23 +58,23 @@
 /// }
 /// ```
 ///
-/// It also gives `FiberIcons`, the icons the app draws, each a `ThemeIcon`
+/// It also gives `FamilyIcons`, the icons the app draws, each a `ThemeIcon`
 /// with a Cupertino glyph for macOS, a Fluent glyph for Windows and a Yaru
 /// glyph for Linux, and a scale measured for each; an icon one of the
 /// three cannot draw is not there. The generated `Icon` has one
 /// constructor per icon, such as `Icon.heartFill()`, drawn at the `standard`
-/// size of `FiberIconSizes`, 16, unless the screen gives a size.
+/// size of `BaseIconSizes`, 16, unless the screen gives a size.
 ///
 /// The names of Flutter that a `ThemeChangeAnimation.custom` draws the
 /// change of mode with, such as `ClipRect`, `Align`, `Transform` and
 /// `Curves`, come from `fiber_app.dart`, with the rest of Flutter.
 library;
 
-export 'package:fiber_app/src/app/theme/desktop/fiber_fonts.dart';
-export 'package:fiber_app/src/app/theme/desktop/fiber_icon_sizes.dart';
-export 'package:fiber_app/src/app/theme/desktop/fiber_icons.g.dart';
-export 'package:fiber_app/src/app/theme/desktop/fiber_interaction.dart';
-export 'package:fiber_app/src/app/theme/desktop/fiber_theme.dart';
+export 'package:fiber_app/src/app/theme/desktop/base_fonts.dart';
+export 'package:fiber_app/src/app/theme/desktop/base_icon_sizes.dart';
+export 'package:fiber_app/src/app/theme/desktop/base_interaction.dart';
+export 'package:fiber_app/src/app/theme/desktop/base_theme.dart';
+export 'package:fiber_app/src/app/theme/desktop/family_icons.g.dart';
 export 'package:fiber_app/src/app/theme/desktop/theme_font.dart';
 export 'package:fiber_app/src/app/theme/desktop/theme_icon.dart';
 export 'package:fiber_app/src/app/theme/theme_parts.dart';

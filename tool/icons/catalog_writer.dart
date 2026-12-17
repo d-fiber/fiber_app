@@ -27,7 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-/// Writes the catalogs `FiberIcons` of mobile, desktop and the web from the
+/// Writes the catalogs `FamilyIcons` of mobile, desktop and the web from the
 /// measured glyphs of the icon table.
 library;
 
@@ -112,7 +112,7 @@ enum CatalogFamily {
   const CatalogFamily(this.systems, this.app);
 
   /// The path of the catalog, from the folder of `fiber_app`.
-  String get path => 'lib/src/app/theme/$name/fiber_icons.g.dart';
+  String get path => 'lib/src/app/theme/$name/family_icons.g.dart';
 }
 
 /// The source of the catalog of [family], with [icons].
@@ -155,7 +155,7 @@ String writeCatalog(CatalogFamily family, List<CatalogIcon> icons) {
     ..writeln('///')
     ..writeln('/// An app draws them with its generated `Icon`, such as `Icon.${icons.first.name}()`.')
     ..writeln('@staticIconProvider')
-    ..writeln('abstract final class FiberIcons {');
+    ..writeln('abstract final class FamilyIcons {');
   for (final icon in icons) {
     final arguments = switch (family) {
       CatalogFamily.web => icon.glyphs.single.glyph.code,

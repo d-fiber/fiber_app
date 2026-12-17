@@ -27,30 +27,30 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/widgets/family/system_bars/fiber_system_bars_facet.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_facet_kind.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_facet_mixin.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_style.dart';
+import 'package:fiber_app/src/widgets/family/system_bars/system_bars_facet.dart';
+import 'package:fiber_app/src/widgets/style/core/facet_kind.dart';
+import 'package:fiber_app/src/widgets/style/core/facet_mixin.dart';
+import 'package:fiber_app/src/widgets/style/core/style.dart';
 import 'package:fiber_parity/fiber_parity.dart';
 
 /// The system bars facet of a style: a style that mixes it in lets the app
 /// set its [systemBars], and its widget takes a `systemBars:` to change it on one screen.
 ///
 /// ```dart
-/// final class CardStyle extends FiberStyle with HasSystemBars {
+/// final class CardStyle extends Style with HasSystemBars {
 ///   @override
-///   final FiberSystemBarsFacet? systemBars;
+///   final SystemBarsFacet? systemBars;
 ///
 ///   const CardStyle({this.systemBars});
 /// }
 /// ```
-@FiberFacetMixin(FiberFacetKind.systemBars)
-base mixin HasSystemBars on FiberStyle {
+@FacetMixin(FacetKind.systemBars)
+base mixin HasSystemBars on Style {
   /// The systemBars of the style, left to the widget when null.
-  FiberSystemBarsFacet? get systemBars;
+  SystemBarsFacet? get systemBars;
 
   @override
-  List<FiberFacetKind> get facets => <FiberFacetKind>[...super.facets, FiberFacetKind.systemBars];
+  List<FacetKind> get facets => <FacetKind>[...super.facets, FacetKind.systemBars];
 
   @override
   void props(ParityProps props) {

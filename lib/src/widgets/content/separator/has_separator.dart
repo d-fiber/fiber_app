@@ -27,30 +27,30 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/widgets/content/separator/fiber_separator_facet.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_facet_kind.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_facet_mixin.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_style.dart';
+import 'package:fiber_app/src/widgets/content/separator/separator_facet.dart';
+import 'package:fiber_app/src/widgets/style/core/facet_kind.dart';
+import 'package:fiber_app/src/widgets/style/core/facet_mixin.dart';
+import 'package:fiber_app/src/widgets/style/core/style.dart';
 import 'package:fiber_parity/fiber_parity.dart';
 
 /// The separator facet of a style: a style that mixes it in lets the app
 /// set its [separator], and its widget takes a `separator:` to change it on one screen.
 ///
 /// ```dart
-/// final class CardStyle extends FiberStyle with HasSeparator {
+/// final class CardStyle extends Style with HasSeparator {
 ///   @override
-///   final FiberSeparatorFacet? separator;
+///   final SeparatorFacet? separator;
 ///
 ///   const CardStyle({this.separator});
 /// }
 /// ```
-@FiberFacetMixin(FiberFacetKind.separator)
-base mixin HasSeparator on FiberStyle {
+@FacetMixin(FacetKind.separator)
+base mixin HasSeparator on Style {
   /// The separator of the style, left to the widget when null.
-  FiberSeparatorFacet? get separator;
+  SeparatorFacet? get separator;
 
   @override
-  List<FiberFacetKind> get facets => <FiberFacetKind>[...super.facets, FiberFacetKind.separator];
+  List<FacetKind> get facets => <FacetKind>[...super.facets, FacetKind.separator];
 
   @override
   void props(ParityProps props) {

@@ -27,30 +27,30 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/widgets/interaction/sound/fiber_sound_facet.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_facet_kind.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_facet_mixin.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_style.dart';
+import 'package:fiber_app/src/widgets/interaction/sound/sound_facet.dart';
+import 'package:fiber_app/src/widgets/style/core/facet_kind.dart';
+import 'package:fiber_app/src/widgets/style/core/facet_mixin.dart';
+import 'package:fiber_app/src/widgets/style/core/style.dart';
 import 'package:fiber_parity/fiber_parity.dart';
 
 /// The sound facet of a style: a style that mixes it in lets the app
 /// set its [sound], and its widget takes a `sound:` to change it on one screen.
 ///
 /// ```dart
-/// final class CardStyle extends FiberStyle with HasSound {
+/// final class CardStyle extends Style with HasSound {
 ///   @override
-///   final FiberSoundFacet? sound;
+///   final SoundFacet? sound;
 ///
 ///   const CardStyle({this.sound});
 /// }
 /// ```
-@FiberFacetMixin(FiberFacetKind.sound)
-base mixin HasSound on FiberStyle {
+@FacetMixin(FacetKind.sound)
+base mixin HasSound on Style {
   /// The sound of the style, left to the widget when null.
-  FiberSoundFacet? get sound;
+  SoundFacet? get sound;
 
   @override
-  List<FiberFacetKind> get facets => <FiberFacetKind>[...super.facets, FiberFacetKind.sound];
+  List<FacetKind> get facets => <FacetKind>[...super.facets, FacetKind.sound];
 
   @override
   void props(ParityProps props) {

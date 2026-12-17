@@ -33,7 +33,7 @@ import 'package:flutter/widgets.dart' hide runApp;
 
 Future<void> main() => runApp(widgetsExample());
 
-FiberApp widgetsExample() => FiberApp(
+AppRoot widgetsExample() => AppRoot(
   router: rowsRouter(),
   title: () => 'Fiber widgets',
   builder: (context, child) => ColoredBox(

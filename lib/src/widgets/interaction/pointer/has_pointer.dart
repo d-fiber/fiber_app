@@ -27,30 +27,30 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/widgets/interaction/pointer/fiber_pointer_facet.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_facet_kind.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_facet_mixin.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_style.dart';
+import 'package:fiber_app/src/widgets/interaction/pointer/pointer_facet.dart';
+import 'package:fiber_app/src/widgets/style/core/facet_kind.dart';
+import 'package:fiber_app/src/widgets/style/core/facet_mixin.dart';
+import 'package:fiber_app/src/widgets/style/core/style.dart';
 import 'package:fiber_parity/fiber_parity.dart';
 
 /// The pointer facet of a style: a style that mixes it in lets the app
 /// set its [pointer], and its widget takes a `pointer:` to change it on one screen.
 ///
 /// ```dart
-/// final class CardStyle extends FiberStyle with HasPointer {
+/// final class CardStyle extends Style with HasPointer {
 ///   @override
-///   final FiberPointerFacet? pointer;
+///   final PointerFacet? pointer;
 ///
 ///   const CardStyle({this.pointer});
 /// }
 /// ```
-@FiberFacetMixin(FiberFacetKind.pointer)
-base mixin HasPointer on FiberStyle {
+@FacetMixin(FacetKind.pointer)
+base mixin HasPointer on Style {
   /// The pointer of the style, left to the widget when null.
-  FiberPointerFacet? get pointer;
+  PointerFacet? get pointer;
 
   @override
-  List<FiberFacetKind> get facets => <FiberFacetKind>[...super.facets, FiberFacetKind.pointer];
+  List<FacetKind> get facets => <FacetKind>[...super.facets, FacetKind.pointer];
 
   @override
   void props(ParityProps props) {

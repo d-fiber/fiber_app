@@ -27,30 +27,30 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/widgets/content/foreground/fiber_foreground_facet.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_facet_kind.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_facet_mixin.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_style.dart';
+import 'package:fiber_app/src/widgets/content/foreground/foreground_facet.dart';
+import 'package:fiber_app/src/widgets/style/core/facet_kind.dart';
+import 'package:fiber_app/src/widgets/style/core/facet_mixin.dart';
+import 'package:fiber_app/src/widgets/style/core/style.dart';
 import 'package:fiber_parity/fiber_parity.dart';
 
 /// The foreground facet of a style: a style that mixes it in lets the app
 /// set its [foreground], and its widget takes a `foreground:` to change it on one screen.
 ///
 /// ```dart
-/// final class CardStyle extends FiberStyle with HasForeground {
+/// final class CardStyle extends Style with HasForeground {
 ///   @override
-///   final FiberForegroundFacet? foreground;
+///   final ForegroundFacet? foreground;
 ///
 ///   const CardStyle({this.foreground});
 /// }
 /// ```
-@FiberFacetMixin(FiberFacetKind.foreground)
-base mixin HasForeground on FiberStyle {
+@FacetMixin(FacetKind.foreground)
+base mixin HasForeground on Style {
   /// The foreground of the style, left to the widget when null.
-  FiberForegroundFacet? get foreground;
+  ForegroundFacet? get foreground;
 
   @override
-  List<FiberFacetKind> get facets => <FiberFacetKind>[...super.facets, FiberFacetKind.foreground];
+  List<FacetKind> get facets => <FacetKind>[...super.facets, FacetKind.foreground];
 
   @override
   void props(ParityProps props) {

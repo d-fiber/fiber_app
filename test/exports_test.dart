@@ -524,7 +524,7 @@ void main() {
       'and each family gives the bases of their parts', () {
     // Arrange
     const names = ['Border', 'BorderSide', 'BoxDecoration', 'BoxShadow', 'Cubic', 'DecoratedBox'];
-    const bases = ['FiberBorders', 'FiberShadows', 'FiberOpacities', 'FiberSizes', 'FiberEasings'];
+    const bases = ['BaseBorders', 'BaseShadows', 'BaseOpacities', 'BaseSizes', 'BaseEasings'];
     final surface = File('lib/src/flutter/flutter_surface.dart').readAsStringSync();
     final parts = File('lib/src/app/theme/theme_parts.dart').readAsStringSync();
     final families = [
@@ -541,10 +541,10 @@ void main() {
     // Assert
     expect(shown, containsAll(names));
     expect(exported, bases);
-    expect(families, everyElement(contains('/fiber_icon_sizes.dart')));
+    expect(families, everyElement(contains('/base_icon_sizes.dart')));
   });
 }
 
-/// The file of the class [name], such as `fiber_borders` for `FiberBorders`.
+/// The file of the class [name], such as `fiber_borders` for `BaseBorders`.
 String _fileOf(String name) =>
     name.replaceAllMapped(RegExp('[A-Z]'), (match) => '_${match[0]!.toLowerCase()}').substring(1);

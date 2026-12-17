@@ -77,7 +77,7 @@ const Widget content = SizedBox(key: contentKey, width: 100, height: 40);
 
 /// What the only surface paints now.
 SurfacePaint paintOf(WidgetTester tester) => tester
-    .widgetList<CustomPaint>(find.descendant(of: find.byType(FiberSurface), matching: find.byType(CustomPaint)))
+    .widgetList<CustomPaint>(find.descendant(of: find.byType(Surface), matching: find.byType(CustomPaint)))
     .map((paint) => paint.foregroundPainter)
     .whereType<SurfaceFrontPainter>()
     .first

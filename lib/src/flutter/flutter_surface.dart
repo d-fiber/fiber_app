@@ -41,7 +41,9 @@
 /// two names never meet in a screen. Nor are its `Icon` and `Icons`: the
 /// app draws its own `Icon`, generated into `lib/gen/widgets/icon/icon.g.dart`
 /// from the icons of its family, such as `Icon.checkmark()`, each with the
-/// glyph of the system it runs on.
+/// glyph of the system it runs on. Nor are the widgets Fiber draws itself:
+/// `IconButton`, which the app generates from the buttons of its theme, and
+/// `MaterialApp` with its `ThemeData`, which `AppRoot` replaces.
 ///
 /// ```dart
 /// import 'package:fiber_app/fiber_app.dart';
@@ -64,7 +66,6 @@ export 'package:flutter/services.dart' show LogicalKeyboardKey, SystemSoundType;
 export 'package:material_ui/material_ui.dart'
     show
         BuildContext,
-        MaterialApp,
         State,
         StatefulWidget,
         StatelessWidget,
@@ -155,7 +156,6 @@ export 'package:material_ui/material_ui.dart'
         TextHeightBehavior,
         TextWidthBasis,
         TextAlignVertical,
-        ThemeData,
         AppBar,
         Scaffold,
         CheckboxListTile,
@@ -164,7 +164,6 @@ export 'package:material_ui/material_ui.dart'
         SwitchListTile,
         FilledButton,
         FloatingActionButton,
-        IconButton,
         InputDecoration,
         TextField,
         TextInputType,

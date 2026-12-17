@@ -27,7 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/app/platform/fiber_platform.dart';
+import 'package:fiber_app/src/app/platform/device_platform.dart';
 import 'package:fiber_app/src/app/theme/fonts/font.dart';
 import 'package:fiber_app/src/app/theme/shown_theme.dart';
 import 'package:fiber_parity/fiber_parity.dart';
@@ -69,16 +69,16 @@ final class ThemeFont with Parity {
   /// A style that is [font] on macOS, Windows and Linux.
   const ThemeFont.all(Font font) : macos = font, windows = font, linux = font;
 
-  /// This style on the system `FiberApp` adapts to: [macos] on a Mac,
+  /// This style on the system `AppRoot` adapts to: [macos] on a Mac,
   /// [windows] on Windows, [linux] on Linux.
   ///
   /// Read it in the `build` of a widget, or in a getter the widget reads
-  /// there, so that it follows the theme when `FiberApp` builds the widget
+  /// there, so that it follows the theme when `AppRoot` builds the widget
   /// again.
   TextStyle get style => switch (ShownTheme.current.platform) {
-    FiberPlatform.macos || FiberPlatform.ios => macos,
-    FiberPlatform.windows || FiberPlatform.android => windows,
-    FiberPlatform.linux => linux,
+    DevicePlatform.macos || DevicePlatform.ios => macos,
+    DevicePlatform.windows || DevicePlatform.android => windows,
+    DevicePlatform.linux => linux,
   }.shownStyle;
 
   @override

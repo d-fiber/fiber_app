@@ -27,15 +27,15 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/app/platform/fiber_platform.dart';
-import 'package:fiber_app/src/app/platform/fiber_platform_family.dart';
+import 'package:fiber_app/src/app/platform/device_platform.dart';
+import 'package:fiber_app/src/app/platform/platform_family.dart';
 import 'package:fiber_app/src/app/theme/shown_theme.dart';
 import 'package:flutter/foundation.dart';
 
 /// The sizes of the icons of a theme, in logical pixels, and [standard],
 /// the size of an icon that gives none.
 ///
-/// Each theme library names it `FiberIconSizes`, since a finger, a mouse
+/// Each theme library names it `BaseIconSizes`, since a finger, a mouse
 /// and a page do not read an icon at the same size. The app extends it
 /// with its group of icon sizes in `lib/src/common/theme/sizes.dart`,
 /// where `fiber create` writes a scale from `small` to `large`. Fiber gives
@@ -44,7 +44,7 @@ import 'package:flutter/foundation.dart';
 /// size: the app writes it only to draw every icon at a size of its own,
 /// as a plain getter, with no `@override`.
 abstract base class FamilyIconSizes {
-  final FiberPlatformFamily _family;
+  final PlatformFamily _family;
 
   /// The icon sizes of a family of devices, whose guidelines give
   /// [standard].
@@ -68,12 +68,12 @@ abstract base class FamilyIconSizes {
   /// - A browser: 24, the size of Material Symbols and of Lucide, the icons
   ///   of the web, on every system.
   double get standard => switch (_family) {
-    FiberPlatformFamily.mobile => platform.isApple ? 22 : 24,
-    FiberPlatformFamily.desktop => 16,
-    FiberPlatformFamily.web => 24,
+    PlatformFamily.mobile => platform.isApple ? 22 : 24,
+    PlatformFamily.desktop => 16,
+    PlatformFamily.web => 24,
   };
 
-  /// The system `FiberApp` adapts to, which gives [standard].
+  /// The system `AppRoot` adapts to, which gives [standard].
   @protected
-  FiberPlatform get platform => ShownTheme.current.platform;
+  DevicePlatform get platform => ShownTheme.current.platform;
 }

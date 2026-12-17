@@ -27,30 +27,30 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/widgets/effect/shared_transition/fiber_shared_transition_facet.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_facet_kind.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_facet_mixin.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_style.dart';
+import 'package:fiber_app/src/widgets/effect/shared_transition/shared_transition_facet.dart';
+import 'package:fiber_app/src/widgets/style/core/facet_kind.dart';
+import 'package:fiber_app/src/widgets/style/core/facet_mixin.dart';
+import 'package:fiber_app/src/widgets/style/core/style.dart';
 import 'package:fiber_parity/fiber_parity.dart';
 
 /// The shared transition facet of a style: a style that mixes it in lets the app
 /// set its [sharedTransition], and its widget takes a `sharedTransition:` to change it on one screen.
 ///
 /// ```dart
-/// final class CardStyle extends FiberStyle with HasSharedTransition {
+/// final class CardStyle extends Style with HasSharedTransition {
 ///   @override
-///   final FiberSharedTransitionFacet? sharedTransition;
+///   final SharedTransitionFacet? sharedTransition;
 ///
 ///   const CardStyle({this.sharedTransition});
 /// }
 /// ```
-@FiberFacetMixin(FiberFacetKind.sharedTransition)
-base mixin HasSharedTransition on FiberStyle {
+@FacetMixin(FacetKind.sharedTransition)
+base mixin HasSharedTransition on Style {
   /// The sharedTransition of the style, left to the widget when null.
-  FiberSharedTransitionFacet? get sharedTransition;
+  SharedTransitionFacet? get sharedTransition;
 
   @override
-  List<FiberFacetKind> get facets => <FiberFacetKind>[...super.facets, FiberFacetKind.sharedTransition];
+  List<FacetKind> get facets => <FacetKind>[...super.facets, FacetKind.sharedTransition];
 
   @override
   void props(ParityProps props) {

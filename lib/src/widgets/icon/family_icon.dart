@@ -30,19 +30,19 @@
 import 'package:fiber_app/src/widgets/icon/icon_glyph.dart';
 
 /// An icon with a glyph for each system of a family of devices, which
-/// `FiberIcon` draws.
+/// `RawIcon` draws.
 ///
 /// The theme library of each family gives its own, under the same name
 /// `ThemeIcon`: `ThemeIcon(android:, ios:)` on mobile,
 /// `ThemeIcon(macos:, windows:, linux:)` on desktop, `ThemeIcon.all(glyph)`
-/// on the web. Their catalog `FiberIcons` holds every icon of the family.
+/// on the web. Their catalog `FamilyIcons` holds every icon of the family.
 abstract base class FamilyIcon {
   /// An icon of a family.
   const FamilyIcon();
 
-  /// The glyph of the system `FiberApp` adapts to.
+  /// The glyph of the system `AppRoot` adapts to.
   ///
   /// Read it in the `build` of a widget, so that it follows the system
-  /// when `FiberApp` builds the widget again.
+  /// when `AppRoot` builds the widget again.
   IconGlyph get glyph;
 }

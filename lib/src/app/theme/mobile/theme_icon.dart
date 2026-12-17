@@ -35,7 +35,7 @@ import 'package:fiber_parity/fiber_parity.dart';
 /// An icon drawn with the glyph of Android on Android and the glyph of iOS
 /// on iOS, each with its measured scale.
 ///
-/// `FiberIcons` holds every icon of the catalog of mobile, and the app
+/// `FamilyIcons` holds every icon of the catalog of mobile, and the app
 /// draws them with its generated `Icon`, such as `Icon.heartFill()`. An app
 /// writes one only for an icon of its own font:
 ///

@@ -41,7 +41,7 @@ void main() {
       tester,
     ) async {
       // Arrange
-      const icon = FiberIcons.heart;
+      const icon = FamilyIcons.heart;
 
       // Act
       final glyph = icon.glyph;
@@ -51,10 +51,10 @@ void main() {
     });
   });
 
-  group('FiberIcons of the web', () {
+  group('FamilyIcons of the web', () {
     test('draws every icon with a Lucide glyph', () {
       // Arrange
-      const icons = FiberIcons.values;
+      const icons = FamilyIcons.values;
 
       // Act
       final families = icons.map((icon) => icon.glyph.data.fontFamily).toSet();

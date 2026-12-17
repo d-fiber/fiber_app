@@ -50,11 +50,11 @@ final class ThemeFont with Parity {
   /// A style that is [font] in every browser.
   const ThemeFont.all(this.font);
 
-  /// This style, in the family of the theme `FiberApp` shows unless [font]
+  /// This style, in the family of the theme `AppRoot` shows unless [font]
   /// names its own.
   ///
   /// Read it in the `build` of a widget, or in a getter the widget reads
-  /// there, so that it follows the theme when `FiberApp` builds the widget
+  /// there, so that it follows the theme when `AppRoot` builds the widget
   /// again.
   TextStyle get style => font.shownStyle;
 

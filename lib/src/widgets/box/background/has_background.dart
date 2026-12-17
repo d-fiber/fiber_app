@@ -27,30 +27,30 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/widgets/box/background/fiber_background_facet.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_facet_kind.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_facet_mixin.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_style.dart';
+import 'package:fiber_app/src/widgets/box/background/background_facet.dart';
+import 'package:fiber_app/src/widgets/style/core/facet_kind.dart';
+import 'package:fiber_app/src/widgets/style/core/facet_mixin.dart';
+import 'package:fiber_app/src/widgets/style/core/style.dart';
 import 'package:fiber_parity/fiber_parity.dart';
 
 /// The background facet of a style: a style that mixes it in lets the app
 /// set its [background], and its widget takes a `background:` to change it on one screen.
 ///
 /// ```dart
-/// final class CardStyle extends FiberStyle with HasBackground {
+/// final class CardStyle extends Style with HasBackground {
 ///   @override
-///   final FiberBackgroundFacet? background;
+///   final BackgroundFacet? background;
 ///
 ///   const CardStyle({this.background});
 /// }
 /// ```
-@FiberFacetMixin(FiberFacetKind.background)
-base mixin HasBackground on FiberStyle {
+@FacetMixin(FacetKind.background)
+base mixin HasBackground on Style {
   /// The background of the style, left to the widget when null.
-  FiberBackgroundFacet? get background;
+  BackgroundFacet? get background;
 
   @override
-  List<FiberFacetKind> get facets => <FiberFacetKind>[...super.facets, FiberFacetKind.background];
+  List<FacetKind> get facets => <FacetKind>[...super.facets, FacetKind.background];
 
   @override
   void props(ParityProps props) {

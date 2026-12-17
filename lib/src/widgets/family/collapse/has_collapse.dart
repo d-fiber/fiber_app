@@ -27,30 +27,30 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/widgets/family/collapse/fiber_collapse_facet.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_facet_kind.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_facet_mixin.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_style.dart';
+import 'package:fiber_app/src/widgets/family/collapse/collapse_facet.dart';
+import 'package:fiber_app/src/widgets/style/core/facet_kind.dart';
+import 'package:fiber_app/src/widgets/style/core/facet_mixin.dart';
+import 'package:fiber_app/src/widgets/style/core/style.dart';
 import 'package:fiber_parity/fiber_parity.dart';
 
 /// The collapse facet of a style: a style that mixes it in lets the app
 /// set its [collapse], and its widget takes a `collapse:` to change it on one screen.
 ///
 /// ```dart
-/// final class CardStyle extends FiberStyle with HasCollapse {
+/// final class CardStyle extends Style with HasCollapse {
 ///   @override
-///   final FiberCollapseFacet? collapse;
+///   final CollapseFacet? collapse;
 ///
 ///   const CardStyle({this.collapse});
 /// }
 /// ```
-@FiberFacetMixin(FiberFacetKind.collapse)
-base mixin HasCollapse on FiberStyle {
+@FacetMixin(FacetKind.collapse)
+base mixin HasCollapse on Style {
   /// The collapse of the style, left to the widget when null.
-  FiberCollapseFacet? get collapse;
+  CollapseFacet? get collapse;
 
   @override
-  List<FiberFacetKind> get facets => <FiberFacetKind>[...super.facets, FiberFacetKind.collapse];
+  List<FacetKind> get facets => <FacetKind>[...super.facets, FacetKind.collapse];
 
   @override
   void props(ParityProps props) {

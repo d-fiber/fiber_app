@@ -126,17 +126,17 @@ void main() {
     const plain = ThemeColor(light: _white, dark: _black);
 
     // Act
-    Color at(ThemeColor of, FiberContrast contrast, FiberInterfaceLevel level, {bool isDark = false}) =>
+    Color at(ThemeColor of, Contrast contrast, InterfaceLevel level, {bool isDark = false}) =>
         of.colorFor(isDark: isDark, contrast: contrast, interfaceLevel: level);
 
     // Assert
-    expect(at(color, FiberContrast.standard, FiberInterfaceLevel.base), _white);
-    expect(at(color, FiberContrast.medium, FiberInterfaceLevel.base), red);
-    expect(at(color, FiberContrast.high, FiberInterfaceLevel.base), green);
-    expect(at(color, FiberContrast.standard, FiberInterfaceLevel.elevated, isDark: true), _white);
-    expect(at(color, FiberContrast.high, FiberInterfaceLevel.elevated, isDark: true), green);
-    expect(at(color, FiberContrast.medium, FiberInterfaceLevel.elevated), blue);
-    expect(at(plain, FiberContrast.high, FiberInterfaceLevel.elevated, isDark: true), _black);
+    expect(at(color, Contrast.standard, InterfaceLevel.base), _white);
+    expect(at(color, Contrast.medium, InterfaceLevel.base), red);
+    expect(at(color, Contrast.high, InterfaceLevel.base), green);
+    expect(at(color, Contrast.standard, InterfaceLevel.elevated, isDark: true), _white);
+    expect(at(color, Contrast.high, InterfaceLevel.elevated, isDark: true), green);
+    expect(at(color, Contrast.medium, InterfaceLevel.elevated), blue);
+    expect(at(plain, Contrast.high, InterfaceLevel.elevated, isDark: true), _black);
   });
 
   test('color reads the contrast the app shows and the level of the scope being built', () {
@@ -150,12 +150,12 @@ void main() {
     addTearDown(ShownTheme.current.reset);
 
     // Act
-    ShownTheme.current.contrast = FiberContrast.high;
+    ShownTheme.current.contrast = Contrast.high;
     final high = color.color;
-    ShownTheme.current.contrast = FiberContrast.standard;
+    ShownTheme.current.contrast = Contrast.standard;
     final elevatedDark = ShownTheme.current.runScoped(
       isDark: true,
-      interfaceLevel: FiberInterfaceLevel.elevated,
+      interfaceLevel: InterfaceLevel.elevated,
       build: () => color.color,
     );
 

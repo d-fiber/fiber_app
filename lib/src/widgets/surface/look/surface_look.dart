@@ -29,28 +29,28 @@
 
 import 'dart:ui' show lerpDouble;
 
-import 'package:fiber_app/src/values/color/fiber_fill.dart';
-import 'package:fiber_app/src/values/shadow/fiber_shadow_layers.dart';
-import 'package:fiber_app/src/values/shape/fiber_shape.dart';
-import 'package:fiber_app/src/values/stroke/fiber_border_sides.dart';
+import 'package:fiber_app/src/values/color/fill.dart';
+import 'package:fiber_app/src/values/shadow/shadow_layers.dart';
+import 'package:fiber_app/src/values/shape/shape.dart';
+import 'package:fiber_app/src/values/stroke/stroke_sides.dart';
 import 'package:fiber_app/src/widgets/box/background/has_background.dart';
 import 'package:fiber_app/src/widgets/box/border/has_border.dart';
 import 'package:fiber_app/src/widgets/box/shadow/has_shadow.dart';
 import 'package:fiber_app/src/widgets/box/shape/has_shape.dart';
 import 'package:fiber_app/src/widgets/content/foreground/has_foreground.dart';
 import 'package:fiber_app/src/widgets/content/typography/has_typography.dart';
-import 'package:fiber_app/src/widgets/effect/effects/fiber_backdrop.dart';
-import 'package:fiber_app/src/widgets/effect/effects/fiber_color_adjust.dart';
-import 'package:fiber_app/src/widgets/effect/effects/fiber_image_filter.dart';
-import 'package:fiber_app/src/widgets/effect/effects/fiber_mask.dart';
-import 'package:fiber_app/src/widgets/effect/effects/fiber_transform.dart';
+import 'package:fiber_app/src/widgets/effect/effects/backdrop.dart';
+import 'package:fiber_app/src/widgets/effect/effects/color_adjust.dart';
+import 'package:fiber_app/src/widgets/effect/effects/content_filter.dart';
 import 'package:fiber_app/src/widgets/effect/effects/has_effects.dart';
-import 'package:fiber_app/src/widgets/effect/feedback/fiber_feedback_effect.dart';
+import 'package:fiber_app/src/widgets/effect/effects/mask.dart';
+import 'package:fiber_app/src/widgets/effect/effects/transformation.dart';
+import 'package:fiber_app/src/widgets/effect/feedback/feedback_effect.dart';
 import 'package:fiber_app/src/widgets/effect/feedback/has_feedback.dart';
-import 'package:fiber_app/src/widgets/style/context/fiber_resolve_context.dart';
-import 'package:fiber_app/src/widgets/style/context/fiber_states.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_style.dart';
-import 'package:fiber_app/src/widgets/style/state/fiber_state_values.dart';
+import 'package:fiber_app/src/widgets/style/context/resolve_context.dart';
+import 'package:fiber_app/src/widgets/style/context/states.dart';
+import 'package:fiber_app/src/widgets/style/core/style.dart';
+import 'package:fiber_app/src/widgets/style/state/state_values.dart';
 import 'package:fiber_parity/fiber_parity.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
@@ -61,42 +61,42 @@ import 'package:flutter/painting.dart';
 /// and the transform along the spatial motion, every other value along the motion of effects.
 ///
 /// ```dart
-/// final look = SurfaceLook.of(style, context: FiberResolveContext(states: states), isFocusRingShown: true);
+/// final look = SurfaceLook.of(style, context: ResolveContext(states: states), isFocusRingShown: true);
 /// ```
 @internal
 final class SurfaceLook with Parity {
   /// The outline the surface is cut to, a rectangle when null.
-  final FiberShape? shape;
+  final Shape? shape;
 
   /// The paint of the background.
-  final FiberFill? fill;
+  final Fill? fill;
 
   /// The lines along the outline.
-  final FiberBorderSides? sides;
+  final StrokeSides? sides;
 
   /// The shadows cast outside and inside of the outline.
-  final FiberShadowLayers? shadows;
+  final ShadowLayers? shadows;
 
   /// The opacity of the whole surface.
   final double opacity;
 
   /// The transform of the whole surface.
-  final FiberTransform? transform;
+  final Transformation? transform;
 
   /// The change of colors of the content.
-  final FiberColorAdjust? colorAdjust;
+  final ColorAdjust? colorAdjust;
 
   /// The filter of the content, swapped half way rather than blended.
-  final FiberImageFilter? imageFilter;
+  final ContentFilter? imageFilter;
 
   /// The blur of what lies behind the surface.
-  final FiberBackdrop? backdrop;
+  final Backdrop? backdrop;
 
   /// The mask of the content, swapped half way rather than blended.
-  final FiberMask? mask;
+  final Mask? mask;
 
   /// The shadows of the content.
-  final FiberShadowLayers? contentShadow;
+  final ShadowLayers? contentShadow;
 
   /// The color laid over the content, from the first overlay of the feedback.
   final Color? overlay;
@@ -159,8 +159,8 @@ final class SurfaceLook with Parity {
 
   /// The look of [style] in [context], each facet the style does not declare left out; the focus ring shows when
   /// [isFocusRingShown].
-  factory SurfaceLook.of(FiberStyle style, {required FiberResolveContext context, required bool isFocusRingShown}) {
-    T? read<T extends Object>(FiberStates<T>? states) => states?.resolve(context);
+  factory SurfaceLook.of(Style style, {required ResolveContext context, required bool isFocusRingShown}) {
+    T? read<T extends Object>(States<T>? states) => states?.resolve(context);
     final shape = style is HasShape ? style.shape : null;
     final background = style is HasBackground ? style.background : null;
     final border = style is HasBorder ? style.border : null;
@@ -169,9 +169,9 @@ final class SurfaceLook with Parity {
     final foreground = style is HasForeground ? style.foreground : null;
     final typography = style is HasTypography ? style.typography : null;
     final feedback = style is HasFeedback ? style.feedback : null;
-    FiberStateValues<Color>? overlay;
-    for (final effect in feedback?.effects ?? const <FiberFeedbackEffect>[]) {
-      if (effect is FiberOverlayFeedback) {
+    StateValues<Color>? overlay;
+    for (final effect in feedback?.effects ?? const <FeedbackEffect>[]) {
+      if (effect is OverlayFeedback) {
         overlay = effect.color;
         break;
       }
@@ -209,7 +209,7 @@ final class SurfaceLook with Parity {
     final t = effects;
     final isFirstHalf = t < 0.5;
     return SurfaceLook(
-      shape: FiberShape.lerp(a.shape, b.shape, spatial),
+      shape: Shape.lerp(a.shape, b.shape, spatial),
       fill: _lerpFill(a.fill, b.fill, t),
       sides: _lerpSides(a.sides, b.sides, t),
       shadows: _lerpShadows(a.shadows, b.shadows, t),
@@ -236,27 +236,24 @@ final class SurfaceLook with Parity {
     );
   }
 
-  static FiberFill? _lerpFill(FiberFill? a, FiberFill? b, double t) =>
-      a == null && b == null ? null : FiberFill.lerp(a ?? const FiberFill.none(), b ?? const FiberFill.none(), t);
+  static Fill? _lerpFill(Fill? a, Fill? b, double t) =>
+      a == null && b == null ? null : Fill.lerp(a ?? const Fill.none(), b ?? const Fill.none(), t);
 
-  static FiberBorderSides? _lerpSides(FiberBorderSides? a, FiberBorderSides? b, double t) => a == null && b == null
-      ? null
-      : FiberBorderSides.lerp(a ?? const FiberBorderSides(), b ?? const FiberBorderSides(), t);
+  static StrokeSides? _lerpSides(StrokeSides? a, StrokeSides? b, double t) =>
+      a == null && b == null ? null : StrokeSides.lerp(a ?? const StrokeSides(), b ?? const StrokeSides(), t);
 
-  static FiberShadowLayers? _lerpShadows(FiberShadowLayers? a, FiberShadowLayers? b, double t) => a == null && b == null
-      ? null
-      : FiberShadowLayers.lerp(a ?? const FiberShadowLayers(), b ?? const FiberShadowLayers(), t);
+  static ShadowLayers? _lerpShadows(ShadowLayers? a, ShadowLayers? b, double t) =>
+      a == null && b == null ? null : ShadowLayers.lerp(a ?? const ShadowLayers(), b ?? const ShadowLayers(), t);
 
-  static FiberTransform? _lerpTransform(FiberTransform? a, FiberTransform? b, double t) =>
-      a == null && b == null ? null : FiberTransform.lerp(a ?? const FiberTransform(), b ?? const FiberTransform(), t);
+  static Transformation? _lerpTransform(Transformation? a, Transformation? b, double t) =>
+      a == null && b == null ? null : Transformation.lerp(a ?? const Transformation(), b ?? const Transformation(), t);
 
-  static FiberColorAdjust? _lerpAdjust(FiberColorAdjust? a, FiberColorAdjust? b, double t) => a == null && b == null
-      ? null
-      : FiberColorAdjust.lerp(a ?? const FiberColorAdjust(), b ?? const FiberColorAdjust(), t);
+  static ColorAdjust? _lerpAdjust(ColorAdjust? a, ColorAdjust? b, double t) =>
+      a == null && b == null ? null : ColorAdjust.lerp(a ?? const ColorAdjust(), b ?? const ColorAdjust(), t);
 
-  static FiberBackdrop? _lerpBackdrop(FiberBackdrop? a, FiberBackdrop? b, double t) {
+  static Backdrop? _lerpBackdrop(Backdrop? a, Backdrop? b, double t) {
     if (a == null && b == null) return null;
-    return FiberBackdrop.lerp(a ?? const FiberBackdrop(blurSigma: 0), b ?? const FiberBackdrop(blurSigma: 0), t);
+    return Backdrop.lerp(a ?? const Backdrop(blurSigma: 0), b ?? const Backdrop(blurSigma: 0), t);
   }
 
   static Color? _lerpColor(Color? a, Color? b, double t) {

@@ -27,7 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/app/platform/fiber_platform.dart';
+import 'package:fiber_app/src/app/platform/device_platform.dart';
 import 'package:fiber_app/src/app/theme/shown_theme.dart';
 import 'package:fiber_app/src/widgets/icon/family_icon.dart';
 import 'package:fiber_app/src/widgets/icon/icon_glyph.dart';
@@ -37,7 +37,7 @@ import 'package:fiber_parity/fiber_parity.dart';
 /// macOS on a Mac, of Windows on Windows, of Linux on Linux, each with its
 /// measured scale.
 ///
-/// `FiberIcons` holds every icon of the catalog of desktop, and the app
+/// `FamilyIcons` holds every icon of the catalog of desktop, and the app
 /// draws them with its generated `Icon`, such as `Icon.heartFill()`. An app
 /// writes one only for an icon of its own font:
 ///
@@ -63,9 +63,9 @@ final class ThemeIcon extends FamilyIcon with Parity {
   /// [macos] on a Mac, [windows] on Windows, [linux] on Linux.
   @override
   IconGlyph get glyph => switch (ShownTheme.current.platform) {
-    FiberPlatform.macos || FiberPlatform.ios => macos,
-    FiberPlatform.windows || FiberPlatform.android => windows,
-    FiberPlatform.linux => linux,
+    DevicePlatform.macos || DevicePlatform.ios => macos,
+    DevicePlatform.windows || DevicePlatform.android => windows,
+    DevicePlatform.linux => linux,
   };
 
   @override

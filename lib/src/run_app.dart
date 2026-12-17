@@ -27,8 +27,8 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'package:fiber_app/src/app/app_root.dart';
 import 'package:fiber_app/src/app/app_startup.dart';
-import 'package:fiber_app/src/app/fiber_app.dart';
 import 'package:flutter/widgets.dart' as flutter show runApp;
 import 'package:flutter/widgets.dart' show WidgetsFlutterBinding;
 
@@ -45,7 +45,7 @@ import 'package:flutter/widgets.dart' show WidgetsFlutterBinding;
 /// Future<void> main() async {
 ///   await FiberServices.initialize();
 ///   NetworkImageCache.configure(ttl: const Duration(days: 7));
-///   await runApp(FiberApp(router: router(), title: () => S.common.name, theme: const Theme(), strings: S.delegate));
+///   await runApp(AppRoot(router: router(), title: () => S.common.name, theme: const Theme(), strings: S.delegate));
 /// }
 /// ```
 ///
@@ -77,9 +77,9 @@ import 'package:flutter/widgets.dart' show WidgetsFlutterBinding;
 /// instead, and does not hide it. A later `runApp` starts over from a clean
 /// state.
 ///
-/// A test does not call it: `tester.pumpFiberApp` of `testing.dart` starts
+/// A test does not call it: `tester.pumpAppRoot` of `testing.dart` starts
 /// the app side on services the test started itself.
-Future<void> runApp(FiberApp app) async {
+Future<void> runApp(AppRoot app) async {
   WidgetsFlutterBinding.ensureInitialized();
   await AppStartup.start();
   flutter.runApp(app);

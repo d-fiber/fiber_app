@@ -126,9 +126,7 @@ void main() {
     expect(result.exitCode, 0, reason: '${result.stderr}');
     expect(
       code,
-      contains(
-        "import 'package:fiber_app/fiber_app.dart' show Currency, FiberStringsDelegate, Format, TaggedLanguage;",
-      ),
+      contains("import 'package:fiber_app/fiber_app.dart' show Currency, BaseStringsDelegate, Format, TaggedLanguage;"),
     );
     expect(code, contains('enum Language implements TaggedLanguage {'));
   });
@@ -175,9 +173,7 @@ void main() {
     expect(result.exitCode, 0, reason: '${result.stderr}');
     expect(
       code,
-      contains(
-        "import 'package:fiber_app/fiber_app.dart' show Currency, FiberStringsDelegate, Format, TaggedLanguage;",
-      ),
+      contains("import 'package:fiber_app/fiber_app.dart' show Currency, BaseStringsDelegate, Format, TaggedLanguage;"),
     );
   });
 

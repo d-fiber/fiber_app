@@ -45,7 +45,7 @@ void main() {
     // Assert
     expect(root.loneFiles.single.name, 'itS');
     expect(
-      assetsSourceOf(root: root, runtimeImport: fiberAppLibrary),
+      assetsSourceOf(root: root, runtimeImport: appLibrary),
       contains(r"static const GenAssetJsonFile itS = GenAssetJsonFile('assets/it\'s\$.json');"),
     );
   });

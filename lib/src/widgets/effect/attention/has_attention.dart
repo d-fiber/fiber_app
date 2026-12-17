@@ -27,30 +27,30 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/widgets/effect/attention/fiber_attention_facet.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_facet_kind.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_facet_mixin.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_style.dart';
+import 'package:fiber_app/src/widgets/effect/attention/attention_facet.dart';
+import 'package:fiber_app/src/widgets/style/core/facet_kind.dart';
+import 'package:fiber_app/src/widgets/style/core/facet_mixin.dart';
+import 'package:fiber_app/src/widgets/style/core/style.dart';
 import 'package:fiber_parity/fiber_parity.dart';
 
 /// The attention facet of a style: a style that mixes it in lets the app
 /// set its [attention], and its widget takes a `attention:` to change it on one screen.
 ///
 /// ```dart
-/// final class CardStyle extends FiberStyle with HasAttention {
+/// final class CardStyle extends Style with HasAttention {
 ///   @override
-///   final FiberAttentionFacet? attention;
+///   final AttentionFacet? attention;
 ///
 ///   const CardStyle({this.attention});
 /// }
 /// ```
-@FiberFacetMixin(FiberFacetKind.attention)
-base mixin HasAttention on FiberStyle {
+@FacetMixin(FacetKind.attention)
+base mixin HasAttention on Style {
   /// The attention of the style, left to the widget when null.
-  FiberAttentionFacet? get attention;
+  AttentionFacet? get attention;
 
   @override
-  List<FiberFacetKind> get facets => <FiberFacetKind>[...super.facets, FiberFacetKind.attention];
+  List<FacetKind> get facets => <FacetKind>[...super.facets, FacetKind.attention];
 
   @override
   void props(ParityProps props) {

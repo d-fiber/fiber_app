@@ -29,7 +29,7 @@
 
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
 import 'package:fiber_app/fiber_app.dart';
-import 'package:fiber_app/src/app/theme/mobile/fiber_icons.g.dart' as mobile;
+import 'package:fiber_app/src/app/theme/mobile/family_icons.g.dart' as mobile;
 import 'package:fiber_app/theme/desktop.dart';
 import 'package:flutter/widgets.dart' show IconData;
 import 'package:flutter_test/flutter_test.dart';
@@ -43,16 +43,16 @@ void main() {
       variant: TargetPlatformVariant.desktop(),
       (tester) async {
         // Arrange
-        const icon = FiberIcons.heartFill;
+        const icon = FamilyIcons.heartFill;
 
         // Act
         final glyph = icon.glyph;
 
         // Assert
-        final expected = switch (FiberPlatform.current) {
-          FiberPlatform.macos || FiberPlatform.ios => icon.macos,
-          FiberPlatform.windows || FiberPlatform.android => icon.windows,
-          FiberPlatform.linux => icon.linux,
+        final expected = switch (DevicePlatform.current) {
+          DevicePlatform.macos || DevicePlatform.ios => icon.macos,
+          DevicePlatform.windows || DevicePlatform.android => icon.windows,
+          DevicePlatform.linux => icon.linux,
         };
         expect(glyph, expected);
       },
@@ -60,7 +60,7 @@ void main() {
 
     test('draws the glyph of macOS with the Cupertino glyph of the same name', () {
       // Arrange
-      const icon = FiberIcons.heartFill;
+      const icon = FamilyIcons.heartFill;
 
       // Act
       final data = icon.macos.data;
@@ -70,10 +70,10 @@ void main() {
     });
   });
 
-  group('FiberIcons of desktop', () {
+  group('FamilyIcons of desktop', () {
     test('has a Cupertino, a Fluent and a Yaru glyph for every icon, never one for another', () {
       // Arrange
-      const icons = FiberIcons.values;
+      const icons = FamilyIcons.values;
 
       // Act
       final macos = icons.map((icon) => icon.macos.data.fontFamily).toSet();
@@ -89,10 +89,10 @@ void main() {
 
     test('keeps only icons of the catalog of mobile, with the same Cupertino glyphs', () {
       // Arrange
-      final mobileGlyphs = mobile.FiberIcons.values.map((icon) => icon.ios.data).toSet();
+      final mobileGlyphs = mobile.FamilyIcons.values.map((icon) => icon.ios.data).toSet();
 
       // Act
-      final macos = FiberIcons.values.map((icon) => icon.macos.data).toList();
+      final macos = FamilyIcons.values.map((icon) => icon.macos.data).toList();
 
       // Assert
       expect(mobileGlyphs.containsAll(macos), isTrue);

@@ -40,7 +40,7 @@ enum ValueSource {
   /// The spaces of the spacing, read by a private function each.
   spaces(type: 'double', functionPrefix: '_space'),
 
-  /// The icons of the `FiberIcons` of the family, each a constant.
+  /// The icons of the `FamilyIcons` of the family, each a constant.
   icons(type: 'FamilyIcon', functionPrefix: null);
 
   /// The type of a value.

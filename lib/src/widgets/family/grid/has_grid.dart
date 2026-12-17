@@ -27,30 +27,30 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/widgets/family/grid/fiber_grid_facet.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_facet_kind.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_facet_mixin.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_style.dart';
+import 'package:fiber_app/src/widgets/family/grid/grid_facet.dart';
+import 'package:fiber_app/src/widgets/style/core/facet_kind.dart';
+import 'package:fiber_app/src/widgets/style/core/facet_mixin.dart';
+import 'package:fiber_app/src/widgets/style/core/style.dart';
 import 'package:fiber_parity/fiber_parity.dart';
 
 /// The grid facet of a style: a style that mixes it in lets the app
 /// set its [grid], and its widget takes a `grid:` to change it on one screen.
 ///
 /// ```dart
-/// final class CardStyle extends FiberStyle with HasGrid {
+/// final class CardStyle extends Style with HasGrid {
 ///   @override
-///   final FiberGridFacet? grid;
+///   final GridFacet? grid;
 ///
 ///   const CardStyle({this.grid});
 /// }
 /// ```
-@FiberFacetMixin(FiberFacetKind.grid)
-base mixin HasGrid on FiberStyle {
+@FacetMixin(FacetKind.grid)
+base mixin HasGrid on Style {
   /// The grid of the style, left to the widget when null.
-  FiberGridFacet? get grid;
+  GridFacet? get grid;
 
   @override
-  List<FiberFacetKind> get facets => <FiberFacetKind>[...super.facets, FiberFacetKind.grid];
+  List<FacetKind> get facets => <FacetKind>[...super.facets, FacetKind.grid];
 
   @override
   void props(ParityProps props) {

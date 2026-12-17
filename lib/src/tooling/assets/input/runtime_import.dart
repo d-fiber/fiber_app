@@ -29,17 +29,17 @@
 
 /// The library a Fiber app imports everything from, which exports the
 /// typed assets.
-const String fiberAppLibrary = 'package:fiber_app/fiber_app.dart';
+const String appLibrary = 'package:fiber_app/fiber_app.dart';
 
 /// The library the generated file imports `GenAssetImage` and the other
 /// typed assets from.
 ///
 /// [option] is the value of `--import`, which wins when given, for an app
 /// whose design package re-exports the typed assets. Without it, the
-/// generated file imports [fiberAppLibrary], the one library a Fiber app
+/// generated file imports [appLibrary], the one library a Fiber app
 /// may import:
 ///
 /// ```dart
 /// runtimeImportOf(null); // package:fiber_app/fiber_app.dart
 /// ```
-String runtimeImportOf(String? option) => option ?? fiberAppLibrary;
+String runtimeImportOf(String? option) => option ?? appLibrary;

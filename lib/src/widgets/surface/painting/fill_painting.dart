@@ -30,9 +30,9 @@
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
-import 'package:fiber_app/src/values/color/fiber_fill.dart';
-import 'package:fiber_app/src/values/color/fiber_image_paint.dart';
-import 'package:fiber_app/src/values/color/fiber_pattern_kind.dart';
+import 'package:fiber_app/src/values/color/fill.dart';
+import 'package:fiber_app/src/values/color/image_paint.dart';
+import 'package:fiber_app/src/values/color/pattern_kind.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 
@@ -48,13 +48,13 @@ final class SurfaceImages {
   /// Called once an image is ready to paint.
   final VoidCallback onChanged;
 
-  final Map<FiberImagePaint, DecorationImagePainter> _painters = <FiberImagePaint, DecorationImagePainter>{};
+  final Map<ImagePaint, DecorationImagePainter> _painters = <ImagePaint, DecorationImagePainter>{};
 
   /// No image loaded yet.
   SurfaceImages({required this.onChanged});
 
   /// The painter of [image], loaded on the first call.
-  DecorationImagePainter painterOf(FiberImagePaint image) => _painters.putIfAbsent(
+  DecorationImagePainter painterOf(ImagePaint image) => _painters.putIfAbsent(
     image,
     () => DecorationImage(
       image: image.image,
@@ -92,7 +92,7 @@ final class SurfaceImages {
 @internal
 void paintFill(
   Canvas canvas, {
-  required FiberFill fill,
+  required Fill fill,
   required Path path,
   required Rect rect,
   required TextDirection textDirection,
@@ -102,13 +102,13 @@ void paintFill(
   if (!fill.isVisible || rect.isEmpty) return;
   Paint paint() => Paint()..blendMode = blendMode ?? BlendMode.srcOver;
   switch (fill) {
-    case FiberNoFill():
+    case NoFill():
       return;
-    case FiberColorFill(:final color):
+    case ColorFill(:final color):
       canvas.drawPath(path, paint()..color = color);
-    case FiberGradientFill():
+    case GradientFill():
       canvas.drawPath(path, paint()..shader = fill.resolvedGradient.createShader(rect, textDirection: textDirection));
-    case FiberImageFill(:final image):
+    case ImageFill(:final image):
       canvas
         ..save()
         ..clipPath(path);
@@ -116,7 +116,7 @@ void paintFill(
           .painterOf(image)
           .paint(canvas, rect, path, ImageConfiguration(size: rect.size, textDirection: textDirection));
       canvas.restore();
-    case FiberLayeredFill(:final layers):
+    case LayeredFill(:final layers):
       for (final layer in layers) {
         paintFill(
           canvas,
@@ -128,7 +128,7 @@ void paintFill(
           blendMode: blendMode,
         );
       }
-    case FiberMeshFill(:final mesh):
+    case MeshFill(:final mesh):
       if (!mesh.isComplete) {
         canvas.drawPath(path, paint()..color = mesh.colors.isEmpty ? const Color(0x00000000) : mesh.colors.first);
         return;
@@ -138,7 +138,7 @@ void paintFill(
         ..clipPath(path)
         ..drawVertices(_meshVertices(fill, rect), blendMode ?? BlendMode.srcOver, Paint())
         ..restore();
-    case FiberNoiseFill(:final base):
+    case NoiseFill(:final base):
       if (base != null) {
         paintFill(
           canvas,
@@ -151,9 +151,9 @@ void paintFill(
         );
       }
       _paintNoise(canvas, fill, path, rect);
-    case FiberPatternFill():
+    case PatternFill():
       _paintPattern(canvas, fill, path, rect, blendMode);
-    case FiberShaderFill(:final fallback):
+    case ShaderFill(:final fallback):
       paintFill(
         canvas,
         fill: fallback,
@@ -163,7 +163,7 @@ void paintFill(
         images: images,
         blendMode: blendMode,
       );
-    case FiberBlendedFill(fill: final inner, blendMode: final mode, :final opacity):
+    case BlendedFill(fill: final inner, blendMode: final mode, :final opacity):
       canvas.saveLayer(
         rect,
         Paint()
@@ -178,23 +178,19 @@ void paintFill(
 /// A paint that strokes or fills with [fill]: its color, or a shader over [rect] for a gradient; the first color of
 /// any other fill, so that a line drawn with a pattern or an image still shows.
 @internal
-Paint paintOf(FiberFill fill, {required Rect rect, required TextDirection textDirection}) => switch (fill) {
-  FiberColorFill(:final color) => Paint()..color = color,
-  FiberGradientFill() => Paint()..shader = fill.resolvedGradient.createShader(rect, textDirection: textDirection),
-  FiberLayeredFill(:final layers) when layers.isNotEmpty => paintOf(
-    layers.last,
-    rect: rect,
-    textDirection: textDirection,
-  ),
-  FiberShaderFill(:final fallback) => paintOf(fallback, rect: rect, textDirection: textDirection),
-  FiberBlendedFill(fill: final inner) => paintOf(inner, rect: rect, textDirection: textDirection),
-  FiberPatternFill(:final color) => Paint()..color = color,
-  FiberMeshFill(:final mesh) when mesh.colors.isNotEmpty => Paint()..color = mesh.colors.first,
-  FiberNoiseFill(:final base?) => paintOf(base, rect: rect, textDirection: textDirection),
+Paint paintOf(Fill fill, {required Rect rect, required TextDirection textDirection}) => switch (fill) {
+  ColorFill(:final color) => Paint()..color = color,
+  GradientFill() => Paint()..shader = fill.resolvedGradient.createShader(rect, textDirection: textDirection),
+  LayeredFill(:final layers) when layers.isNotEmpty => paintOf(layers.last, rect: rect, textDirection: textDirection),
+  ShaderFill(:final fallback) => paintOf(fallback, rect: rect, textDirection: textDirection),
+  BlendedFill(fill: final inner) => paintOf(inner, rect: rect, textDirection: textDirection),
+  PatternFill(:final color) => Paint()..color = color,
+  MeshFill(:final mesh) when mesh.colors.isNotEmpty => Paint()..color = mesh.colors.first,
+  NoiseFill(:final base?) => paintOf(base, rect: rect, textDirection: textDirection),
   _ => Paint()..color = const Color(0x00000000),
 };
 
-ui.Vertices _meshVertices(FiberMeshFill fill, Rect rect) {
+ui.Vertices _meshVertices(MeshFill fill, Rect rect) {
   final mesh = fill.mesh;
   final positions = <Offset>[];
   final colors = <Color>[];
@@ -222,7 +218,7 @@ ui.Vertices _meshVertices(FiberMeshFill fill, Rect rect) {
   return ui.Vertices(ui.VertexMode.triangles, positions, colors: colors);
 }
 
-void _paintNoise(Canvas canvas, FiberNoiseFill fill, Path path, Rect rect) {
+void _paintNoise(Canvas canvas, NoiseFill fill, Path path, Rect rect) {
   final opacity = fill.opacity ?? 0;
   if (opacity <= 0) return;
   final grain = math.max<double>(fill.scale ?? 1, 0.5);
@@ -252,7 +248,7 @@ void _paintNoise(Canvas canvas, FiberNoiseFill fill, Path path, Rect rect) {
     ..restore();
 }
 
-void _paintPattern(Canvas canvas, FiberPatternFill fill, Path path, Rect rect, BlendMode? blendMode) {
+void _paintPattern(Canvas canvas, PatternFill fill, Path path, Rect rect, BlendMode? blendMode) {
   final spacing = math.max<double>(fill.spacing ?? 8, 1);
   final thickness = fill.thickness ?? 1;
   canvas
@@ -285,23 +281,23 @@ void _paintPattern(Canvas canvas, FiberPatternFill fill, Path path, Rect rect, B
   }
 
   switch (fill.kind) {
-    case FiberPatternKind.stripes:
+    case PatternKind.stripes:
       lines(turn: 0);
-    case FiberPatternKind.grid:
+    case PatternKind.grid:
       lines(turn: 0);
       lines(turn: 0.25);
-    case FiberPatternKind.hatch:
+    case PatternKind.hatch:
       lines(turn: 0.125);
-    case FiberPatternKind.crossHatch:
+    case PatternKind.crossHatch:
       lines(turn: 0.125);
       lines(turn: -0.125);
-    case FiberPatternKind.dots:
+    case PatternKind.dots:
       for (var y = area.top; y <= area.bottom; y += spacing) {
         for (var x = area.left; x <= area.right; x += spacing) {
           canvas.drawCircle(Offset(x, y), thickness / 2, paint);
         }
       }
-    case FiberPatternKind.checkerboard:
+    case PatternKind.checkerboard:
       var row = 0;
       for (var y = area.top; y <= area.bottom; y += spacing, row++) {
         var column = 0;

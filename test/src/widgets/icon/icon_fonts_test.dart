@@ -27,9 +27,9 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/app/theme/desktop/fiber_icons.g.dart' as desktop;
-import 'package:fiber_app/src/app/theme/mobile/fiber_icons.g.dart' as mobile;
-import 'package:fiber_app/src/app/theme/web/fiber_icons.g.dart' as web;
+import 'package:fiber_app/src/app/theme/desktop/family_icons.g.dart' as desktop;
+import 'package:fiber_app/src/app/theme/mobile/family_icons.g.dart' as mobile;
+import 'package:fiber_app/src/app/theme/web/family_icons.g.dart' as web;
 import 'package:fiber_app/src/widgets/icon/icon_fonts.dart';
 import 'package:flutter/foundation.dart' show LicenseRegistry;
 import 'package:flutter/widgets.dart' show IconData;
@@ -40,13 +40,13 @@ void main() {
     test('keeps a glyph of every font the catalogs draw from', () {
       // Arrange
       final drawn = <IconData>[
-        for (final icon in mobile.FiberIcons.values) ...<IconData>[icon.android.data, icon.ios.data],
-        for (final icon in desktop.FiberIcons.values) ...<IconData>[
+        for (final icon in mobile.FamilyIcons.values) ...<IconData>[icon.android.data, icon.ios.data],
+        for (final icon in desktop.FamilyIcons.values) ...<IconData>[
           icon.macos.data,
           icon.windows.data,
           icon.linux.data,
         ],
-        for (final icon in web.FiberIcons.values) icon.glyph.data,
+        for (final icon in web.FamilyIcons.values) icon.glyph.data,
       ];
 
       // Act

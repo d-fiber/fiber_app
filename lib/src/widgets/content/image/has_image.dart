@@ -27,30 +27,30 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/widgets/content/image/fiber_image_facet.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_facet_kind.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_facet_mixin.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_style.dart';
+import 'package:fiber_app/src/widgets/content/image/image_facet.dart';
+import 'package:fiber_app/src/widgets/style/core/facet_kind.dart';
+import 'package:fiber_app/src/widgets/style/core/facet_mixin.dart';
+import 'package:fiber_app/src/widgets/style/core/style.dart';
 import 'package:fiber_parity/fiber_parity.dart';
 
 /// The image facet of a style: a style that mixes it in lets the app
 /// set its [image], and its widget takes a `image:` to change it on one screen.
 ///
 /// ```dart
-/// final class CardStyle extends FiberStyle with HasImage {
+/// final class CardStyle extends Style with HasImage {
 ///   @override
-///   final FiberImageFacet? image;
+///   final ImageFacet? image;
 ///
 ///   const CardStyle({this.image});
 /// }
 /// ```
-@FiberFacetMixin(FiberFacetKind.image)
-base mixin HasImage on FiberStyle {
+@FacetMixin(FacetKind.image)
+base mixin HasImage on Style {
   /// The image of the style, left to the widget when null.
-  FiberImageFacet? get image;
+  ImageFacet? get image;
 
   @override
-  List<FiberFacetKind> get facets => <FiberFacetKind>[...super.facets, FiberFacetKind.image];
+  List<FacetKind> get facets => <FacetKind>[...super.facets, FacetKind.image];
 
   @override
   void props(ParityProps props) {

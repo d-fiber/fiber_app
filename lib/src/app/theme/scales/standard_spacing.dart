@@ -27,13 +27,13 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/app/theme/scales/fiber_spacing.dart';
+import 'package:fiber_app/src/app/theme/scales/base_spacing.dart';
 import 'package:flutter/foundation.dart';
 
 /// The spaces of the standard theme, the values `fiber create` writes for a
 /// new app.
 @internal
-base class StandardSpacing extends FiberSpacing {
+base class StandardSpacing extends BaseSpacing {
   /// The spaces of the standard theme.
   const StandardSpacing();
 }

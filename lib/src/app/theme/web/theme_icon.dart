@@ -34,7 +34,7 @@ import 'package:fiber_parity/fiber_parity.dart';
 /// An icon drawn with one glyph in every browser, with its measured scale.
 ///
 /// A page has no system icons of its own, so the web draws every icon from
-/// one set, Lucide. `FiberIcons` holds every icon of the catalog of the web,
+/// one set, Lucide. `FamilyIcons` holds every icon of the catalog of the web,
 /// and the app draws them with its generated `Icon`, such as `Icon.heart()`.
 /// An app writes one only for an icon of its own font:
 ///

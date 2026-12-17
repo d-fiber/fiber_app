@@ -29,13 +29,13 @@
 
 import 'package:fiber_app/src/app/theme/fonts/font_family.dart';
 import 'package:fiber_app/src/app/theme/fonts/theme_font_family.dart';
-import 'package:fiber_app/src/app/theme/web/fiber_fonts.dart';
+import 'package:fiber_app/src/app/theme/web/base_fonts.dart';
 import 'package:flutter/foundation.dart';
 
 /// The fonts of a web app that gives no theme: the font of the system,
 /// in which every text that names no style shows.
 @internal
-base class StandardFonts extends FiberFonts {
+base class StandardFonts extends BaseFonts {
   /// The fonts of the standard web theme.
   const StandardFonts();
 

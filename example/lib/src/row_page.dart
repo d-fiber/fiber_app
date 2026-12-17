@@ -37,11 +37,11 @@ final class RowPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final back = switch (FiberPlatformScope.of(context)) {
-      FiberPlatform.macos => '⌘[, or tap here',
-      FiberPlatform.windows || FiberPlatform.linux => 'Alt+←, or tap here',
-      FiberPlatform.android => 'the back gesture, or tap here',
-      FiberPlatform.ios => 'a tap here',
+    final back = switch (PlatformScope.of(context)) {
+      DevicePlatform.macos => '⌘[, or tap here',
+      DevicePlatform.windows || DevicePlatform.linux => 'Alt+←, or tap here',
+      DevicePlatform.android => 'the back gesture, or tap here',
+      DevicePlatform.ios => 'a tap here',
     };
     return Focus(
       autofocus: true,

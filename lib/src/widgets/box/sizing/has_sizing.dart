@@ -27,30 +27,30 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/widgets/box/sizing/fiber_sizing_facet.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_facet_kind.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_facet_mixin.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_style.dart';
+import 'package:fiber_app/src/widgets/box/sizing/sizing_facet.dart';
+import 'package:fiber_app/src/widgets/style/core/facet_kind.dart';
+import 'package:fiber_app/src/widgets/style/core/facet_mixin.dart';
+import 'package:fiber_app/src/widgets/style/core/style.dart';
 import 'package:fiber_parity/fiber_parity.dart';
 
 /// The sizing facet of a style: a style that mixes it in lets the app
 /// set its [sizing], and its widget takes a `sizing:` to change it on one screen.
 ///
 /// ```dart
-/// final class CardStyle extends FiberStyle with HasSizing {
+/// final class CardStyle extends Style with HasSizing {
 ///   @override
-///   final FiberSizingFacet? sizing;
+///   final SizingFacet? sizing;
 ///
 ///   const CardStyle({this.sizing});
 /// }
 /// ```
-@FiberFacetMixin(FiberFacetKind.sizing)
-base mixin HasSizing on FiberStyle {
+@FacetMixin(FacetKind.sizing)
+base mixin HasSizing on Style {
   /// The sizing of the style, left to the widget when null.
-  FiberSizingFacet? get sizing;
+  SizingFacet? get sizing;
 
   @override
-  List<FiberFacetKind> get facets => <FiberFacetKind>[...super.facets, FiberFacetKind.sizing];
+  List<FacetKind> get facets => <FacetKind>[...super.facets, FacetKind.sizing];
 
   @override
   void props(ParityProps props) {

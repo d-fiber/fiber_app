@@ -1,5 +1,5 @@
 name: fiber_app_example
-description: Shows FiberWidgetsApp behaving like a native app on each system.
+description: Shows RootWidgetsApp behaving like a native app on each system.
 publish_to: none
 
 environment:

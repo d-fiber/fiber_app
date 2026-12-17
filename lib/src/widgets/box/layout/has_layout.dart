@@ -27,30 +27,30 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/widgets/box/layout/fiber_layout_facet.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_facet_kind.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_facet_mixin.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_style.dart';
+import 'package:fiber_app/src/widgets/box/layout/layout_facet.dart';
+import 'package:fiber_app/src/widgets/style/core/facet_kind.dart';
+import 'package:fiber_app/src/widgets/style/core/facet_mixin.dart';
+import 'package:fiber_app/src/widgets/style/core/style.dart';
 import 'package:fiber_parity/fiber_parity.dart';
 
 /// The layout facet of a style: a style that mixes it in lets the app
 /// set its [layout], and its widget takes a `layout:` to change it on one screen.
 ///
 /// ```dart
-/// final class CardStyle extends FiberStyle with HasLayout {
+/// final class CardStyle extends Style with HasLayout {
 ///   @override
-///   final FiberLayoutFacet? layout;
+///   final LayoutFacet? layout;
 ///
 ///   const CardStyle({this.layout});
 /// }
 /// ```
-@FiberFacetMixin(FiberFacetKind.layout)
-base mixin HasLayout on FiberStyle {
+@FacetMixin(FacetKind.layout)
+base mixin HasLayout on Style {
   /// The layout of the style, left to the widget when null.
-  FiberLayoutFacet? get layout;
+  LayoutFacet? get layout;
 
   @override
-  List<FiberFacetKind> get facets => <FiberFacetKind>[...super.facets, FiberFacetKind.layout];
+  List<FacetKind> get facets => <FacetKind>[...super.facets, FacetKind.layout];
 
   @override
   void props(ParityProps props) {

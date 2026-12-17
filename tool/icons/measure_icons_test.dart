@@ -28,7 +28,7 @@
 // in legal action.
 
 /// Measures every glyph of the icon table and writes the catalogs
-/// `FiberIcons` of mobile, desktop and the web.
+/// `FamilyIcons` of mobile, desktop and the web.
 ///
 /// A designer gives each glyph its scale by drawing it in a square with a
 /// border and growing it until it touches the border, so that glyphs of

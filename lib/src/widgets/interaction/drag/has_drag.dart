@@ -27,30 +27,30 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/widgets/interaction/drag/fiber_drag_facet.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_facet_kind.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_facet_mixin.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_style.dart';
+import 'package:fiber_app/src/widgets/interaction/drag/drag_facet.dart';
+import 'package:fiber_app/src/widgets/style/core/facet_kind.dart';
+import 'package:fiber_app/src/widgets/style/core/facet_mixin.dart';
+import 'package:fiber_app/src/widgets/style/core/style.dart';
 import 'package:fiber_parity/fiber_parity.dart';
 
 /// The drag facet of a style: a style that mixes it in lets the app
 /// set its [drag], and its widget takes a `drag:` to change it on one screen.
 ///
 /// ```dart
-/// final class CardStyle extends FiberStyle with HasDrag {
+/// final class CardStyle extends Style with HasDrag {
 ///   @override
-///   final FiberDragFacet? drag;
+///   final DragFacet? drag;
 ///
 ///   const CardStyle({this.drag});
 /// }
 /// ```
-@FiberFacetMixin(FiberFacetKind.drag)
-base mixin HasDrag on FiberStyle {
+@FacetMixin(FacetKind.drag)
+base mixin HasDrag on Style {
   /// The drag of the style, left to the widget when null.
-  FiberDragFacet? get drag;
+  DragFacet? get drag;
 
   @override
-  List<FiberFacetKind> get facets => <FiberFacetKind>[...super.facets, FiberFacetKind.drag];
+  List<FacetKind> get facets => <FacetKind>[...super.facets, FacetKind.drag];
 
   @override
   void props(ParityProps props) {

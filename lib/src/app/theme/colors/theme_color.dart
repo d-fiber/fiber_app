@@ -28,8 +28,8 @@
 // in legal action.
 
 import 'package:fiber_app/src/app/theme/shown_theme.dart';
-import 'package:fiber_app/src/app/theme/variants/fiber_contrast.dart';
-import 'package:fiber_app/src/app/theme/variants/fiber_interface_level.dart';
+import 'package:fiber_app/src/app/theme/variants/contrast.dart';
+import 'package:fiber_app/src/app/theme/variants/interface_level.dart';
 import 'package:fiber_parity/fiber_parity.dart';
 import 'package:flutter/painting.dart';
 
@@ -37,7 +37,7 @@ import 'package:flutter/painting.dart';
 ///
 /// A theme declares each of its colors as a getter that gives the [color]
 /// of a constant [ThemeColor]: the screen reads a plain [Color], in the
-/// mode on screen, and `FiberApp` builds the screens again when the mode
+/// mode on screen, and `AppRoot` builds the screens again when the mode
 /// changes.
 ///
 /// ```dart
@@ -67,13 +67,13 @@ final class ThemeColor with Parity {
   /// The color in the dark mode.
   final Color dark;
 
-  /// The colors shown at [FiberContrast.medium], this color when null.
+  /// The colors shown at [Contrast.medium], this color when null.
   final ThemeColor? mediumContrast;
 
-  /// The colors shown at [FiberContrast.high], this color when null.
+  /// The colors shown at [Contrast.high], this color when null.
   final ThemeColor? highContrast;
 
-  /// The colors shown on a surface at [FiberInterfaceLevel.elevated], such
+  /// The colors shown on a surface at [InterfaceLevel.elevated], such
   /// as a sheet, this color when null; they may give their own contrast
   /// colors too.
   final ThemeColor? elevated;
@@ -113,12 +113,12 @@ final class ThemeColor with Parity {
       elevated = null,
       isDynamicAccent = true;
 
-  /// This color as `FiberApp` shows it now: in the light or the dark mode,
+  /// This color as `AppRoot` shows it now: in the light or the dark mode,
   /// at the contrast the user asks for and at the level of the surface
   /// being built.
   ///
   /// Read it in the `build` of a widget, or in a getter the widget reads
-  /// there, so that it follows the mode when `FiberApp` builds the widget
+  /// there, so that it follows the mode when `AppRoot` builds the widget
   /// again.
   Color get color {
     final shown = ShownTheme.current;
@@ -132,17 +132,17 @@ final class ThemeColor with Parity {
   /// contrast, each falling back on the color around it when not given:
   ///
   /// ```dart
-  /// separator.colorFor(isDark: true, contrast: FiberContrast.high, interfaceLevel: FiberInterfaceLevel.base);
+  /// separator.colorFor(isDark: true, contrast: Contrast.high, interfaceLevel: InterfaceLevel.base);
   /// ```
-  Color colorFor({required bool isDark, required FiberContrast contrast, required FiberInterfaceLevel interfaceLevel}) {
+  Color colorFor({required bool isDark, required Contrast contrast, required InterfaceLevel interfaceLevel}) {
     final level = switch (interfaceLevel) {
-      FiberInterfaceLevel.base => this,
-      FiberInterfaceLevel.elevated => elevated ?? this,
+      InterfaceLevel.base => this,
+      InterfaceLevel.elevated => elevated ?? this,
     };
     final pair = switch (contrast) {
-      FiberContrast.standard => level,
-      FiberContrast.medium => level.mediumContrast ?? level,
-      FiberContrast.high => level.highContrast ?? level,
+      Contrast.standard => level,
+      Contrast.medium => level.mediumContrast ?? level,
+      Contrast.high => level.highContrast ?? level,
     };
     return isDark ? pair.dark : pair.light;
   }

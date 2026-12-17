@@ -27,30 +27,30 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/widgets/interaction/keyboard/fiber_keyboard_facet.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_facet_kind.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_facet_mixin.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_style.dart';
+import 'package:fiber_app/src/widgets/interaction/keyboard/keyboard_facet.dart';
+import 'package:fiber_app/src/widgets/style/core/facet_kind.dart';
+import 'package:fiber_app/src/widgets/style/core/facet_mixin.dart';
+import 'package:fiber_app/src/widgets/style/core/style.dart';
 import 'package:fiber_parity/fiber_parity.dart';
 
 /// The keyboard facet of a style: a style that mixes it in lets the app
 /// set its [keyboard], and its widget takes a `keyboard:` to change it on one screen.
 ///
 /// ```dart
-/// final class CardStyle extends FiberStyle with HasKeyboard {
+/// final class CardStyle extends Style with HasKeyboard {
 ///   @override
-///   final FiberKeyboardFacet? keyboard;
+///   final KeyboardFacet? keyboard;
 ///
 ///   const CardStyle({this.keyboard});
 /// }
 /// ```
-@FiberFacetMixin(FiberFacetKind.keyboard)
-base mixin HasKeyboard on FiberStyle {
+@FacetMixin(FacetKind.keyboard)
+base mixin HasKeyboard on Style {
   /// The keyboard of the style, left to the widget when null.
-  FiberKeyboardFacet? get keyboard;
+  KeyboardFacet? get keyboard;
 
   @override
-  List<FiberFacetKind> get facets => <FiberFacetKind>[...super.facets, FiberFacetKind.keyboard];
+  List<FacetKind> get facets => <FacetKind>[...super.facets, FacetKind.keyboard];
 
   @override
   void props(ParityProps props) {

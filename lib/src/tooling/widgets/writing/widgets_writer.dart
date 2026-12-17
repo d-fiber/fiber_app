@@ -79,8 +79,21 @@ const int _docsWidth = 100;
 /// The names Dart gives without an import.
 const List<String> _coreTypes = <String>['String', 'int', 'double', 'num', 'bool', 'Object', 'List'];
 
-/// The names of `fiber_app.dart` that do not start with `Fiber`.
-const List<String> _otherFiberTypes = <String>['FamilyIcon', 'IconAnimation'];
+/// The names of Flutter a generated widget may name, imported from
+/// `package:flutter/widgets.dart`; every other name comes from
+/// `fiber_app.dart`.
+const List<String> _flutterTypes = <String>[
+  'Axis',
+  'BuildContext',
+  'Color',
+  'FocusNode',
+  'StatelessWidget',
+  'TextAlign',
+  'TextDecoration',
+  'TextOverflow',
+  'VoidCallback',
+  'Widget',
+];
 
 /// The barrel that exports [files], in the order of their paths.
 WidgetsFile _barrel(List<WidgetsFile> files) {
@@ -334,10 +347,10 @@ WidgetsFile _file({
     for (final match in RegExp(r'[A-Za-z_]\w*').allMatches(type)) {
       final name = match.group(0) ?? '';
       if (_coreTypes.contains(name)) continue;
-      if (name.startsWith('Fiber') || _otherFiberTypes.contains(name)) {
-        fiber.add(name);
-      } else {
+      if (_flutterTypes.contains(name)) {
         flutter.add(name);
+      } else {
+        fiber.add(name);
       }
     }
   }
@@ -347,7 +360,7 @@ WidgetsFile _file({
   final library = StringBuffer()
     ..writeln(_header)
     ..writeln("import 'package:fiber_app/fiber_app.dart' show ${(fiber.toList()..sort()).join(', ')};");
-  if (isFamilyImported) library.writeln("import '${theme.iconsLibrary}' show FiberIcons;");
+  if (isFamilyImported) library.writeln("import '${theme.iconsLibrary}' show FamilyIcons;");
   library
     ..writeln("import 'package:flutter/widgets.dart' show ${(flutter.toList()..sort()).join(', ')};")
     ..writeln();
@@ -395,7 +408,7 @@ String _fill({required String line, required WidgetsTheme theme, required String
 String _missing(ThemeCode code) => switch (code) {
   ThemeCode.textColor || ThemeCode.linkColor || ThemeCode.separatorColor => 'the color given',
   ThemeCode.separatorThickness => 'the thickness Fiber draws',
-  ThemeCode.iconSize => '`FiberIcon.defaultSize`',
+  ThemeCode.iconSize => '`RawIcon.defaultSize`',
 };
 
 /// The doc comment of the constructor of [value]: its own documentation,

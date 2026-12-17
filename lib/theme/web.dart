@@ -33,8 +33,8 @@
 /// theme, `lib/src/common/theme/`, and no other theme library: its
 /// `ThemeFont.all` takes one `Font` for every browser. The names are the
 /// same in every
-/// theme library, `FiberTheme`, `FiberColors`, `FiberFonts`, `ThemeFont`,
-/// `FiberInteraction` and the others, so a screen reads `Theme` the same
+/// theme library, `BaseTheme`, `BaseColors`, `BaseFonts`, `ThemeFont`,
+/// `BaseInteraction` and the others, so a screen reads `Theme` the same
 /// way whatever the devices. `fiber create --family web` writes the import,
 /// and records the family in the `pubspec.yaml` of the app, which the lint
 /// `theme_of_project_family` reads.
@@ -43,7 +43,7 @@
 /// import 'package:fiber_app/fiber_app.dart';
 /// import 'package:fiber_app/theme/web.dart';
 ///
-/// final class Fonts extends FiberFonts {
+/// final class Fonts extends BaseFonts {
 ///   const Fonts();
 ///
 ///   @override
@@ -56,11 +56,11 @@
 /// }
 /// ```
 ///
-/// It also gives `FiberIcons`, the icons the app draws, each a `ThemeIcon`
+/// It also gives `FamilyIcons`, the icons the app draws, each a `ThemeIcon`
 /// with one Lucide glyph for every browser, and a scale measured for it;
 /// Lucide draws no filled icon, so there is none. The generated `Icon` has
 /// one constructor per icon, such as `Icon.heart()`, drawn at the `standard`
-/// size of `FiberIconSizes`, 24, unless the screen gives a size.
+/// size of `BaseIconSizes`, 24, unless the screen gives a size.
 ///
 /// The names of Flutter that a `ThemeChangeAnimation.custom` draws the
 /// change of mode with, such as `ClipRect`, `Align`, `Transform` and
@@ -68,10 +68,10 @@
 library;
 
 export 'package:fiber_app/src/app/theme/theme_parts.dart';
-export 'package:fiber_app/src/app/theme/web/fiber_fonts.dart';
-export 'package:fiber_app/src/app/theme/web/fiber_icon_sizes.dart';
-export 'package:fiber_app/src/app/theme/web/fiber_icons.g.dart';
-export 'package:fiber_app/src/app/theme/web/fiber_interaction.dart';
-export 'package:fiber_app/src/app/theme/web/fiber_theme.dart';
+export 'package:fiber_app/src/app/theme/web/base_fonts.dart';
+export 'package:fiber_app/src/app/theme/web/base_icon_sizes.dart';
+export 'package:fiber_app/src/app/theme/web/base_interaction.dart';
+export 'package:fiber_app/src/app/theme/web/base_theme.dart';
+export 'package:fiber_app/src/app/theme/web/family_icons.g.dart';
 export 'package:fiber_app/src/app/theme/web/theme_font.dart';
 export 'package:fiber_app/src/app/theme/web/theme_icon.dart';

@@ -27,11 +27,11 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/values/color/fiber_fill.dart';
-import 'package:fiber_app/src/values/shadow/fiber_shadow_layers.dart';
-import 'package:fiber_app/src/values/stroke/fiber_border_sides.dart';
-import 'package:fiber_app/src/widgets/interaction/pointer/fiber_tooltip_style.dart';
-import 'package:fiber_app/src/widgets/interaction/pointer/fiber_tooltip_trigger.dart';
+import 'package:fiber_app/src/values/color/fill.dart';
+import 'package:fiber_app/src/values/shadow/shadow_layers.dart';
+import 'package:fiber_app/src/values/stroke/stroke_sides.dart';
+import 'package:fiber_app/src/widgets/interaction/pointer/tooltip_style.dart';
+import 'package:fiber_app/src/widgets/interaction/pointer/tooltip_trigger.dart';
 import 'package:fiber_app/src/widgets/surface/look/surface_look.dart';
 import 'package:fiber_app/src/widgets/surface/motion/surface_motion.dart';
 import 'package:fiber_app/src/widgets/surface/painting/fill_painting.dart';
@@ -41,7 +41,7 @@ import 'package:flutter/widgets.dart';
 
 /// [child] with [message] shown next to it while the mouse rests on it, drawn by Fiber in [style].
 ///
-/// Only desktop and the web ask for it; with no overlay above [child], such as outside a `FiberApp`, [child] shows
+/// Only desktop and the web ask for it; with no overlay above [child], such as outside a `AppRoot`, [child] shows
 /// alone.
 ///
 /// ```dart
@@ -51,7 +51,7 @@ import 'package:flutter/widgets.dart';
 Widget withSurfaceTooltip(
   BuildContext context, {
   required String message,
-  required FiberTooltipStyle? style,
+  required TooltipStyle? style,
   required Widget child,
 }) {
   if (Overlay.maybeOf(context) == null) return child;
@@ -63,7 +63,7 @@ Widget withSurfaceTooltip(
     touchDelay: style?.showDuration ?? const Duration(milliseconds: 1500),
     dismissDelay: style?.exitDuration ?? const Duration(milliseconds: 100),
     enableTapToDismiss: style?.isDismissedOnTap ?? true,
-    triggerMode: style?.trigger == FiberTooltipTrigger.tap ? TooltipTriggerMode.tap : TooltipTriggerMode.longPress,
+    triggerMode: style?.trigger == TooltipTrigger.tap ? TooltipTriggerMode.tap : TooltipTriggerMode.longPress,
     enableFeedback: false,
     animationStyle: AnimationStyle(duration: motion.duration, curve: motion.curve),
     positionDelegate: (position) => positionDependentBox(
@@ -83,7 +83,7 @@ Widget withSurfaceTooltip(
 
 final class _TooltipBox extends StatefulWidget {
   final String message;
-  final FiberTooltipStyle? style;
+  final TooltipStyle? style;
 
   const _TooltipBox({required this.message, required this.style});
 
@@ -107,9 +107,9 @@ final class _TooltipBoxState extends State<_TooltipBox> {
     final surface = SurfacePaint(
       look: SurfaceLook(
         shape: style?.shape,
-        fill: style?.background ?? const FiberFill.none(),
-        sides: border == null ? null : FiberBorderSides.all(border),
-        shadows: style?.shadow ?? const FiberShadowLayers(),
+        fill: style?.background ?? const Fill.none(),
+        sides: border == null ? null : StrokeSides.all(border),
+        shadows: style?.shadow ?? const ShadowLayers(),
       ),
       textDirection: Directionality.maybeOf(context) ?? TextDirection.ltr,
       images: _images,

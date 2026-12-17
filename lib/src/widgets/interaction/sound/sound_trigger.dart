@@ -1,0 +1,65 @@
+// Copyright (C) 2026 Fiber
+//
+// All rights reserved. This script, including its code and logic, is the
+// exclusive property of Fiber. Redistribution, reproduction,
+// or modification of any part of this script is strictly prohibited
+// without prior written permission from Fiber.
+//
+// Conditions of use:
+// - The code may not be copied, duplicated, or used, in whole or in part,
+//   for any purpose without explicit authorization.
+// - Redistribution of this code, with or without modification, is not
+//   permitted unless expressly agreed upon by Fiber.
+// - The name "Fiber" and any associated branding, logos, or
+//   trademarks may not be used to endorse or promote derived products
+//   or services without prior written approval.
+//
+// Disclaimer:
+// THIS SCRIPT AND ITS CODE ARE PROVIDED "AS IS" WITHOUT WARRANTY OF ANY KIND,
+// EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY,
+// FITNESS FOR A PARTICULAR PURPOSE, OR NON-INFRINGEMENT. IN NO EVENT SHALL
+// Fiber BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+// EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING BUT NOT LIMITED TO LOSS OF USE,
+// DATA, PROFITS, OR BUSINESS INTERRUPTION) ARISING OUT OF OR RELATED TO THE USE
+// OR INABILITY TO USE THIS SCRIPT, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+//
+// Unauthorized copying or reproduction of this script, in whole or in part,
+// is a violation of applicable intellectual property laws and will result
+// in legal action.
+
+/// The moment a widget plays a sound.
+///
+/// ```dart
+/// SoundRule(trigger: SoundTrigger.toggleOn, sound: SoundRef.system(SystemSoundKind.click));
+/// ```
+enum SoundTrigger {
+  /// A tap, and an activation from the keyboard.
+  tap,
+
+  /// The finger going down.
+  pressDown,
+
+  /// The finger lifting.
+  release,
+
+  /// A switch or a checkbox turned on.
+  toggleOn,
+
+  /// A switch or a checkbox turned off.
+  toggleOff,
+
+  /// A step of a value, such as a notch of a slider.
+  valueTick,
+
+  /// The action of the widget ending well.
+  actionSucceeded,
+
+  /// The action of the widget failing.
+  actionFailed,
+
+  /// The widget coming onto the screen, such as a notification.
+  appear,
+
+  /// The widget dismissed, such as a sheet dragged away.
+  dismiss,
+}

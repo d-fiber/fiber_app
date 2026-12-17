@@ -27,13 +27,13 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/app/theme/easings/fiber_easings.dart';
+import 'package:fiber_app/src/app/theme/easings/base_easings.dart';
 import 'package:flutter/foundation.dart';
 
 /// The easings of the standard theme, the values `fiber create` writes for
 /// a new app.
 @internal
-base class StandardEasings extends FiberEasings {
+base class StandardEasings extends BaseEasings {
   /// The easings of the standard theme.
   const StandardEasings();
 }

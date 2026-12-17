@@ -27,30 +27,30 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/widgets/family/window/fiber_window_facet.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_facet_kind.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_facet_mixin.dart';
-import 'package:fiber_app/src/widgets/style/core/fiber_style.dart';
+import 'package:fiber_app/src/widgets/family/window/window_facet.dart';
+import 'package:fiber_app/src/widgets/style/core/facet_kind.dart';
+import 'package:fiber_app/src/widgets/style/core/facet_mixin.dart';
+import 'package:fiber_app/src/widgets/style/core/style.dart';
 import 'package:fiber_parity/fiber_parity.dart';
 
 /// The window facet of a style: a style that mixes it in lets the app
 /// set its [window], and its widget takes a `window:` to change it on one screen.
 ///
 /// ```dart
-/// final class CardStyle extends FiberStyle with HasWindow {
+/// final class CardStyle extends Style with HasWindow {
 ///   @override
-///   final FiberWindowFacet? window;
+///   final WindowFacet? window;
 ///
 ///   const CardStyle({this.window});
 /// }
 /// ```
-@FiberFacetMixin(FiberFacetKind.window)
-base mixin HasWindow on FiberStyle {
+@FacetMixin(FacetKind.window)
+base mixin HasWindow on Style {
   /// The window of the style, left to the widget when null.
-  FiberWindowFacet? get window;
+  WindowFacet? get window;
 
   @override
-  List<FiberFacetKind> get facets => <FiberFacetKind>[...super.facets, FiberFacetKind.window];
+  List<FacetKind> get facets => <FacetKind>[...super.facets, FacetKind.window];
 
   @override
   void props(ParityProps props) {

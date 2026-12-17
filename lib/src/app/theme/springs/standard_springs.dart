@@ -27,33 +27,33 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/app/theme/springs/fiber_springs.dart';
-import 'package:fiber_app/src/values/motion/fiber_motion_spec.dart';
+import 'package:fiber_app/src/app/theme/springs/base_springs.dart';
+import 'package:fiber_app/src/values/motion/motion_spec.dart';
 import 'package:flutter/foundation.dart';
 
 /// The springs of the standard theme, the values `fiber create` writes for
 /// a new app: the standard motion scheme of Material 3, each spring written
 /// as the time it takes to settle and its bounce.
 @internal
-base class StandardSprings extends FiberSprings {
+base class StandardSprings extends BaseSprings {
   /// The springs of the standard theme.
   const StandardSprings();
 
   @override
-  FiberSpringMotion get fastSpatial => const FiberSpringMotion(duration: Duration(milliseconds: 168), bounce: 0.1);
+  SpringMotion get fastSpatial => const SpringMotion(duration: Duration(milliseconds: 168), bounce: 0.1);
 
   @override
-  FiberSpringMotion get defaultSpatial => const FiberSpringMotion(duration: Duration(milliseconds: 237), bounce: 0.1);
+  SpringMotion get defaultSpatial => const SpringMotion(duration: Duration(milliseconds: 237), bounce: 0.1);
 
   @override
-  FiberSpringMotion get slowSpatial => const FiberSpringMotion(duration: Duration(milliseconds: 363), bounce: 0.1);
+  SpringMotion get slowSpatial => const SpringMotion(duration: Duration(milliseconds: 363), bounce: 0.1);
 
   @override
-  FiberSpringMotion get fastEffects => const FiberSpringMotion(duration: Duration(milliseconds: 102), bounce: 0);
+  SpringMotion get fastEffects => const SpringMotion(duration: Duration(milliseconds: 102), bounce: 0);
 
   @override
-  FiberSpringMotion get defaultEffects => const FiberSpringMotion(duration: Duration(milliseconds: 157), bounce: 0);
+  SpringMotion get defaultEffects => const SpringMotion(duration: Duration(milliseconds: 157), bounce: 0);
 
   @override
-  FiberSpringMotion get slowEffects => const FiberSpringMotion(duration: Duration(milliseconds: 222), bounce: 0);
+  SpringMotion get slowEffects => const SpringMotion(duration: Duration(milliseconds: 222), bounce: 0);
 }
