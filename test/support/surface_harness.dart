@@ -29,7 +29,6 @@
 
 import 'package:fiber_app/fiber_app.dart';
 import 'package:fiber_app/src/widgets/surface/painting/surface_painters.dart';
-import 'package:flutter/gestures.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';

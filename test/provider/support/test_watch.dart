@@ -28,7 +28,6 @@
 // in legal action.
 
 import 'package:fiber_app/fiber_app.dart';
-import 'package:flutter/widgets.dart';
 
 /// A shorthand for `ProviderBuilder<T>(select:)` used by the tests and the
 /// fuzz harness: `provider.watch(select, builder)`.

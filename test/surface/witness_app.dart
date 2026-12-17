@@ -190,6 +190,106 @@ final class WitnessView extends StatelessWidget {
   }
 }
 
+const Key _witnessKey = ValueKey<int>(2);
+const EdgeInsetsGeometry _inset = EdgeInsetsDirectional.only(start: 4);
+const BorderRadiusGeometry _radius = BorderRadiusDirectional.all(Radius.circular(4));
+const AlignmentGeometry _alignment = AlignmentDirectional.centerStart;
+const Gradient _gradient = LinearGradient(colors: <Color>[Color(0xFF000000), Color(0xFFFFFFFF)]);
+const List<Gradient> _gradients = <Gradient>[
+  RadialGradient(colors: <Color>[Color(0xFF000000), Color(0xFFFFFFFF)]),
+  SweepGradient(colors: <Color>[Color(0xFF000000), Color(0xFFFFFFFF)]),
+];
+const List<ImageProvider> _images = <ImageProvider>[
+  AssetImage('assets/paper.png'),
+  NetworkImage('https://example.com/paper.png'),
+];
+const List<ShortcutActivator> _shortcuts = <ShortcutActivator>[
+  SingleActivator(LogicalKeyboardKey.keyS, control: true),
+  CharacterActivator('?'),
+];
+
+/// A surface a theme file writes with `fiber_app.dart` alone, setting the Flutter values of a box.
+const FiberSurfaceStyle witnessSurface = FiberSurfaceStyle(
+  sizing: FiberSizingFacet(flexFit: FlexFit.tight, alignSelf: CrossAxisAlignment.center, hitInsets: _inset),
+  spacing: FiberSpacingFacet(
+    padding: _inset,
+    alignment: _alignment,
+    mainAlignment: MainAxisAlignment.center,
+    runAlignment: WrapAlignment.start,
+    textBaseline: TextBaseline.alphabetic,
+  ),
+  background: FiberBackgroundFacet(
+    fill: FiberStates<FiberFill>.all(FiberFill.gradient(_gradient)),
+    blendMode: BlendMode.srcOver,
+  ),
+  border: FiberBorderFacet(
+    sides: FiberStates<FiberBorderSides>.all(
+      FiberBorderSides.all(
+        FiberBorderSide(
+          fill: FiberFill.color(Color(0xFF000000)),
+          width: 1,
+          cap: StrokeCap.round,
+          join: StrokeJoin.round,
+        ),
+      ),
+    ),
+  ),
+  shadow: FiberShadowFacet(
+    layers: FiberStates<FiberShadowLayers>.all(
+      FiberShadowLayers(layers: <FiberShadowLayer>[FiberShadowLayer(blurRadius: 4, blurStyle: BlurStyle.normal)]),
+    ),
+  ),
+  foreground: FiberForegroundFacet(iconShadows: <Shadow>[Shadow(blurRadius: 1)]),
+  typography: FiberTypographyFacet(
+    strut: StrutStyle(height: 1.2),
+    textHeightBehavior: TextHeightBehavior(applyHeightToFirstAscent: false),
+    textWidthBasis: TextWidthBasis.longestLine,
+  ),
+  effects: FiberEffectsFacet(
+    clip: Clip.antiAlias,
+    imageFilter: FiberStates<FiberImageFilter>.all(
+      FiberImageFilter.blur(sigmaX: 1, sigmaY: 1, tileMode: TileMode.decal),
+    ),
+  ),
+  keyboard: FiberKeyboardFacet(shortcuts: _shortcuts),
+  activation: FiberActivationFacet(hitTestBehavior: HitTestBehavior.opaque, dragStartBehavior: DragStartBehavior.down),
+  accessibility: FiberAccessibilityFacet(labelLocale: Locale('fr')),
+);
+
+/// The facets of other widgets, and the values of the styles, that take the other Flutter types.
+const List<Object> witnessFacets = <Object>[
+  _witnessKey,
+  FiberImageFacet(repeat: ImageRepeat.noRepeat, filterQuality: FilterQuality.medium),
+  FiberPlaceholderFacet(radius: _radius),
+  FiberInputFacet(
+    textAlignVertical: TextAlignVertical.center,
+    selectionHeightStyle: BoxHeightStyle.tight,
+    selectionWidthStyle: BoxWidthStyle.tight,
+  ),
+  FiberSystemBarsFacet(statusBarIconBrightness: Brightness.dark),
+  FiberResolveContext(orientation: Orientation.portrait),
+  FiberImagePaint(
+    image: AssetImage('assets/paper.png'),
+    colorFilter: ColorFilter.mode(Color(0xFF000000), BlendMode.srcIn),
+  ),
+  _gradients,
+  _images,
+  SemanticsRole.none,
+  SystemSoundType.click,
+];
+
+/// What the values of the styles give, the way a widget of the app reads them.
+List<Object> witnessConversions() => <Object>[
+  _named<OutlinedBorder>(const FiberRoundedShape(radius: BorderRadius.all(Radius.circular(4))).toBorder()),
+  _named<Matrix4>(const FiberTransform(scale: 2).toMatrix(size: const Size(8, 8), textDirection: TextDirection.ltr)),
+  _named<ImageFilter>(const FiberImageFilter.blur(sigmaX: 1, sigmaY: 1).toImageFilter()),
+  _named<SpringDescription>(const FiberSpringMotion(bounce: 0.2).toSpringDescription()),
+  FiberPointerKind.of(PointerDeviceKind.mouse),
+];
+
+/// [value], named by its type [T].
+T _named<T extends Object>(T value) => value;
+
 /// What still shows of a screen at [progress] of a change of mode, drawn
 /// with the names a `ThemeChangeAnimation.custom` uses.
 final class _WitnessWipe extends StatelessWidget {

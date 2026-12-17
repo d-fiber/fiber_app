@@ -28,7 +28,6 @@
 // in legal action.
 
 import 'package:fiber_app/fiber_app.dart';
-import 'package:flutter/painting.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 final class _BadgeStyle extends FiberStyle with HasShape, HasBackground, HasBorder {

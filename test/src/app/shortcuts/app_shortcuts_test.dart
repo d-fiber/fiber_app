@@ -31,7 +31,6 @@ import 'package:fiber_app/fiber_app.dart';
 import 'package:fiber_app/src/app/shortcuts/app_shortcuts.dart';
 import 'package:fiber_app/src/app/shortcuts/intents/exit_app_intent.dart';
 import 'package:fiber_app/src/app/shortcuts/intents/navigate_back_intent.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
