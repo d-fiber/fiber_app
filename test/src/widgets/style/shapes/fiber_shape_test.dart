@@ -158,7 +158,7 @@ void main() {
       // Assert
       expect(border, shape.toBorder());
       expect(border.hashCode, shape.toBorder().hashCode);
-      expect(border, isNot(shape.toBorder(const BorderSide(width: 1))));
+      expect(border, isNot(shape.toBorder(const BorderSide(width: 2))));
     });
 
     test('the corners of a shape follow the reading direction', () {
