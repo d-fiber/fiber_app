@@ -28,7 +28,7 @@
 // in legal action.
 
 import 'package:fiber_app/src/app/theme/springs/fiber_springs.dart';
-import 'package:fiber_app/src/widgets/style/values/motion/fiber_motion_spec.dart';
+import 'package:fiber_app/src/values/motion/fiber_motion_spec.dart';
 import 'package:flutter/foundation.dart';
 
 /// The springs of the standard theme, the values `fiber create` writes for
