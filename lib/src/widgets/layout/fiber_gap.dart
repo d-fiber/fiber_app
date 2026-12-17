@@ -52,7 +52,7 @@ final class FiberGap extends StatelessWidget {
   final Axis axis;
 
   /// A space of [extent] along [axis].
-  const FiberGap(this.extent, {super.key, this.axis = Axis.vertical});
+  const FiberGap(this.extent, {super.key, Axis? axis}) : axis = axis ?? Axis.vertical;
 
   @override
   Widget build(BuildContext context) => switch (axis) {

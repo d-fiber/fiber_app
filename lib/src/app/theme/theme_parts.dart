@@ -30,8 +30,9 @@
 /// The part of the theme every family of devices shares, which each theme
 /// library exports next to its own `FiberTheme`, `FiberFonts` and
 /// `FiberInteraction`: the colors, the fonts and their families, the
-/// scales, the shadows, the opacities, the sizes, the easings, the layout,
-/// the transitions and the change of mode. The names of Flutter that a
+/// scales, the shadows, the opacities, the sizes, the easings, the springs,
+/// the surfaces, the layout, the transitions and the change of mode, with
+/// the contrasts and levels a `ThemeColor` takes a color for. The names of Flutter that a
 /// `ThemeChangeAnimation.custom` draws the change with, such as `ClipRect`,
 /// `Align` and `Curves`, and those the other parts are written with, such
 /// as `BoxShadow` and `Cubic`, come from `fiber_app.dart`.
@@ -44,6 +45,7 @@ export 'package:fiber_app/src/app/theme/colors/fiber_background_colors.dart';
 export 'package:fiber_app/src/app/theme/colors/fiber_colors.dart';
 export 'package:fiber_app/src/app/theme/colors/fiber_text_colors.dart';
 export 'package:fiber_app/src/app/theme/colors/theme_color.dart';
+export 'package:fiber_app/src/app/theme/components/fiber_surfaces.dart';
 export 'package:fiber_app/src/app/theme/easings/fiber_easings.dart';
 export 'package:fiber_app/src/app/theme/fonts/font.dart';
 export 'package:fiber_app/src/app/theme/fonts/font_family.dart';
@@ -56,4 +58,7 @@ export 'package:fiber_app/src/app/theme/scales/fiber_radii.dart';
 export 'package:fiber_app/src/app/theme/scales/fiber_spacing.dart';
 export 'package:fiber_app/src/app/theme/shadows/fiber_shadows.dart';
 export 'package:fiber_app/src/app/theme/sizes/fiber_sizes.dart';
+export 'package:fiber_app/src/app/theme/springs/fiber_springs.dart';
 export 'package:fiber_app/src/app/theme/transitions/fiber_transitions.dart';
+export 'package:fiber_app/src/app/theme/variants/fiber_contrast.dart';
+export 'package:fiber_app/src/app/theme/variants/fiber_interface_level.dart';

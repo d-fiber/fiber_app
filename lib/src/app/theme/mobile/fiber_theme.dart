@@ -31,6 +31,7 @@ import 'package:fiber_app/src/app/platform/fiber_platform_family.dart';
 import 'package:fiber_app/src/app/theme/colors/standard_colors.dart';
 import 'package:fiber_app/src/app/theme/easings/standard_easings.dart';
 import 'package:fiber_app/src/app/theme/family_theme.dart';
+import 'package:fiber_app/src/app/theme/fiber_family_theme.dart';
 import 'package:fiber_app/src/app/theme/layout/standard_layout.dart';
 import 'package:fiber_app/src/app/theme/mobile/fiber_fonts.dart';
 import 'package:fiber_app/src/app/theme/mobile/fiber_interaction.dart';
@@ -79,6 +80,7 @@ import 'package:fiber_app/src/app/theme/transitions/standard_transitions.dart';
 ///   static const Easings easings = Easings();
 ///   static const Layout layout = Layout();
 ///   static const Transitions transitions = Transitions();
+///   static const Springs springs = Springs();
 ///
 ///   const Theme()
 ///     : super(
@@ -95,6 +97,7 @@ import 'package:fiber_app/src/app/theme/transitions/standard_transitions.dart';
 ///         easings: easings,
 ///         layout: layout,
 ///         transitions: transitions,
+///         springs: springs,
 ///       );
 /// }
 ///
@@ -109,6 +112,7 @@ import 'package:fiber_app/src/app/theme/transitions/standard_transitions.dart';
 /// ```dart
 /// Text(S.home.title, style: Theme.fonts.title1.copyWith(color: Theme.colors.accent));
 /// ```
+@FiberFamilyTheme(FiberPlatformFamily.mobile)
 abstract base class FiberTheme extends FamilyTheme<FiberFonts, FiberInteraction> {
   /// The theme of an app that gives none: the values `fiber create` writes
   /// for a new app, a red brand on a light grey background, in the font of
@@ -118,7 +122,8 @@ abstract base class FiberTheme extends FamilyTheme<FiberFonts, FiberInteraction>
   /// The theme of the app, from its thirteen parts: its [colors], its
   /// [fonts], its [interaction], its [spacing], its [radii], its
   /// [borders], its [shadows], its [opacities], its [sizes], its
-  /// [durations], its [easings], its [layout] and its [transitions].
+  /// [durations], its [easings], its [layout] and its [transitions],
+  /// and its [springs], the springs of Material 3 when not given.
   const FiberTheme({
     required super.colors,
     required super.fonts,
@@ -133,6 +138,7 @@ abstract base class FiberTheme extends FamilyTheme<FiberFonts, FiberInteraction>
     required super.easings,
     required super.layout,
     required super.transitions,
+    super.springs,
   }) : super(FiberPlatformFamily.mobile);
 }
 

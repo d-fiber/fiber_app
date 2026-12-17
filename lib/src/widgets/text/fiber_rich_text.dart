@@ -154,7 +154,7 @@ final class FiberRichText extends StatefulWidget {
   final TextAlign? textAlign;
 
   /// The space between the icon of a piece and its text, in logical
-  /// pixels.
+  /// pixels, 12 unless given.
   final double iconSpacing;
 
   /// [items] in [style].
@@ -165,8 +165,8 @@ final class FiberRichText extends StatefulWidget {
     this.color,
     this.linkColor,
     this.textAlign,
-    this.iconSpacing = 12,
-  });
+    double? iconSpacing,
+  }) : iconSpacing = iconSpacing ?? 12;
 
   @override
   State<FiberRichText> createState() => _FiberRichTextState();

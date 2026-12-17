@@ -28,14 +28,16 @@
 // in legal action.
 
 import 'package:fiber_app/src/widgets/style/states/fiber_active_states.dart';
+import 'package:fiber_app/src/widgets/style/states/fiber_control_size.dart';
+import 'package:fiber_app/src/widgets/style/states/fiber_density.dart';
 import 'package:fiber_app/src/widgets/style/states/fiber_pointer_kind.dart';
 import 'package:fiber_app/src/widgets/style/states/fiber_position.dart';
 import 'package:fiber_app/src/widgets/style/states/fiber_size_class.dart';
 import 'package:fiber_parity/fiber_parity.dart';
 import 'package:flutter/widgets.dart';
 
-/// All a widget knows when it picks the value of a facet: its states, its place among its siblings, the room it has
-/// and the settings of the device.
+/// All a widget knows when it picks the value of a facet: its states, its place among its siblings, the room it has,
+/// the settings of the device and the size and density of its controls.
 ///
 /// The context is read before the states: a `FiberStates` first takes the variant for the context, such as the first
 /// row of a list, then the value for the states:
@@ -86,6 +88,12 @@ final class FiberResolveContext with Parity {
   /// Whether a physical keyboard is connected, which brings the shortcuts and the focus moved by the keys.
   final bool isKeyboardConnected;
 
+  /// The size of the controls the nearest `FiberStyleScope` gives.
+  final FiberControlSize? controlSize;
+
+  /// The density the nearest `FiberStyleScope` gives.
+  final FiberDensity? density;
+
   /// The context given, nothing known for the rest.
   const FiberResolveContext({
     this.states = FiberActiveStates.none,
@@ -99,6 +107,8 @@ final class FiberResolveContext with Parity {
     this.pointerKind,
     this.isMouseConnected = false,
     this.isKeyboardConnected = false,
+    this.controlSize,
+    this.density,
   });
 
   /// This context with those given changed; a function given sets its value, to null too.
@@ -114,6 +124,8 @@ final class FiberResolveContext with Parity {
     FiberPointerKind? Function()? pointerKind,
     bool? isMouseConnected,
     bool? isKeyboardConnected,
+    FiberControlSize? Function()? controlSize,
+    FiberDensity? Function()? density,
   }) => FiberResolveContext(
     states: states ?? this.states,
     position: position == null ? this.position : position(),
@@ -126,6 +138,8 @@ final class FiberResolveContext with Parity {
     pointerKind: pointerKind == null ? this.pointerKind : pointerKind(),
     isMouseConnected: isMouseConnected ?? this.isMouseConnected,
     isKeyboardConnected: isKeyboardConnected ?? this.isKeyboardConnected,
+    controlSize: controlSize == null ? this.controlSize : controlSize(),
+    density: density == null ? this.density : density(),
   );
 
   @override
@@ -140,5 +154,7 @@ final class FiberResolveContext with Parity {
     ..value('isDifferentiatedWithoutColor', isDifferentiatedWithoutColor)
     ..value('pointerKind', pointerKind)
     ..value('isMouseConnected', isMouseConnected)
-    ..value('isKeyboardConnected', isKeyboardConnected);
+    ..value('isKeyboardConnected', isKeyboardConnected)
+    ..value('controlSize', controlSize)
+    ..value('density', density);
 }

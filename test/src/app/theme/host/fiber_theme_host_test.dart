@@ -297,6 +297,22 @@ void main() {
     expect(const _Theme().textStyle.fontFamily, 'Inter');
   });
 
+  testWidgets('shows the high contrast while the system asks for more contrast, and follows it back', (tester) async {
+    // Arrange
+    tester.platformDispatcher.accessibilityFeaturesTestValue = const FakeAccessibilityFeatures(highContrast: true);
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+
+    // Act
+    await _pump(tester);
+    final high = ShownTheme.current.contrast;
+    tester.platformDispatcher.accessibilityFeaturesTestValue = const FakeAccessibilityFeatures();
+    await tester.pumpAndSettle();
+
+    // Assert
+    expect(high, FiberContrast.high);
+    expect(ShownTheme.current.contrast, FiberContrast.standard);
+  });
+
   testWidgets('starts in the dark colors on a dark system', (tester) async {
     // Arrange
     _darkSystem(tester);

@@ -28,8 +28,9 @@
 // in legal action.
 
 import 'package:build/build.dart';
+import 'package:fiber_app/src/tooling/widgets/model/themed_widgets.dart';
 import 'package:fiber_app/src/tooling/widgets/reading/widgets_theme_reader.dart';
-import 'package:fiber_app/src/tooling/widgets/writing/widgets_library_writer.dart';
+import 'package:fiber_app/src/tooling/widgets/writing/widgets_writer.dart';
 
 /// The builder of the widgets of the app: reads its theme in
 /// `lib/src/common/theme/theme.dart` once and writes `lib/gen/widgets/`,

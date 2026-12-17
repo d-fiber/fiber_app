@@ -407,4 +407,112 @@ void main() {
     expect(find.descendant(of: find.byType(FiberPressable), matching: find.byType(MouseRegion)), findsNothing);
     expect(vibrations, <String>['HapticFeedbackType.mediumImpact']);
   }, variant: TargetPlatformVariant.only(TargetPlatform.macOS));
+
+  testWidgets('a style gives the background, the overlay, the shape, the size and the opacity', (tester) async {
+    // Arrange
+    const style = FiberSurfaceStyle(
+      background: FiberBackgroundFacet(fill: FiberStates.all(FiberFill.color(Color(0xFF112233)))),
+      feedback: FiberFeedbackFacet(
+        effects: <FiberFeedbackEffect>[
+          FiberScaleFeedback(scale: 0.9),
+          FiberOverlayFeedback(
+            color: FiberStateValues(normal: _none, pressed: Color(0x33000000)),
+          ),
+        ],
+      ),
+      shape: FiberShapeFacet(shape: FiberStates.all(FiberPillShape())),
+      sizing: FiberSizingFacet(width: 120, height: 50, isMinTargetKept: true),
+      effects: FiberEffectsFacet(opacity: FiberStates(normal: 1, disabled: 0.2)),
+    );
+    await _pump(
+      tester,
+      FiberPressable(
+        onTap: () {},
+        style: style,
+        child: const SizedBox(key: _child, width: 10, height: 10),
+      ),
+    );
+
+    // Act
+    final gesture = await tester.startGesture(tester.getCenter(find.byKey(_child)));
+    await tester.pump(kPressTimeout);
+    final held = _overlayOf(tester);
+    await gesture.up();
+    await tester.pump();
+    await _pump(
+      tester,
+      FiberPressable(
+        onTap: () {},
+        isEnabled: false,
+        style: style,
+        child: const SizedBox(key: _child, width: 10, height: 10),
+      ),
+    );
+
+    // Assert
+    expect(held, const Color(0x33000000));
+    expect(find.descendant(of: find.byType(FiberPressable), matching: find.byType(ClipPath)), findsOneWidget);
+    final background = tester
+        .widgetList<DecoratedBox>(find.descendant(of: find.byType(FiberPressable), matching: find.byType(DecoratedBox)))
+        .firstWhere((box) => box.position == DecorationPosition.background);
+    expect((background.decoration as BoxDecoration).color, const Color(0xFF112233));
+    expect(tester.getSize(find.byType(SizedBox).first).width, 120);
+    expect(tester.widget<Opacity>(find.byType(Opacity)).opacity, 0.2);
+  });
+
+  testWidgets('a style vibrates as its haptics say on a phone, and not at all for a trigger they leave out', (
+    tester,
+  ) async {
+    // Arrange
+    final vibrations = _recordVibrations(tester);
+    const style = FiberSurfaceStyle(
+      haptics: FiberHapticsFacet(
+        rules: <FiberHapticRule>[FiberHapticRule(trigger: FiberHapticTrigger.tap, kind: FiberHapticKind.heavy)],
+      ),
+    );
+    await _pump(
+      tester,
+      FiberPressable(
+        onTap: () {},
+        onLongPress: () {},
+        style: style,
+        child: const SizedBox(key: _child, width: 100, height: 40),
+      ),
+    );
+
+    // Act
+    await tester.tap(find.byKey(_child));
+    await tester.pump(const Duration(milliseconds: 400));
+    await tester.longPress(find.byKey(_child));
+    await tester.pumpAndSettle();
+
+    // Assert
+    expect(vibrations, <String>['HapticFeedbackType.heavyImpact']);
+  }, variant: TargetPlatformVariant.only(TargetPlatform.android));
+
+  testWidgets('a style gives the cursors of its pointer on a computer', (tester) async {
+    // Arrange
+    const style = FiberSurfaceStyle(
+      pointer: FiberPointerFacet(
+        cursor: FiberStates(normal: SystemMouseCursors.grab, disabled: SystemMouseCursors.forbidden),
+      ),
+    );
+    Widget pressable({required bool isEnabled}) => FiberPressable(
+      onTap: () {},
+      isEnabled: isEnabled,
+      style: style,
+      child: const SizedBox(key: _child, width: 100, height: 40),
+    );
+    await _pump(tester, pressable(isEnabled: true));
+
+    // Act
+    final enabled = await _cursorOver(tester);
+    await _pump(tester, pressable(isEnabled: false));
+    await tester.pump();
+    final disabled = RendererBinding.instance.mouseTracker.debugDeviceActiveCursor(1);
+
+    // Assert
+    expect(enabled, SystemMouseCursors.grab);
+    expect(disabled, SystemMouseCursors.forbidden);
+  }, variant: TargetPlatformVariant.only(TargetPlatform.macOS));
 }

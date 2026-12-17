@@ -45,6 +45,8 @@ import 'package:fiber_app/src/app/theme/scales/fiber_spacing.dart';
 import 'package:fiber_app/src/app/theme/shadows/fiber_shadows.dart';
 import 'package:fiber_app/src/app/theme/shown_theme.dart';
 import 'package:fiber_app/src/app/theme/sizes/fiber_sizes.dart';
+import 'package:fiber_app/src/app/theme/springs/fiber_springs.dart';
+import 'package:fiber_app/src/app/theme/springs/standard_springs.dart';
 import 'package:fiber_app/src/app/theme/transitions/fiber_transitions.dart';
 import 'package:flutter/painting.dart';
 
@@ -102,12 +104,14 @@ abstract base class FamilyTheme<F extends FamilyFonts, I extends FamilyInteracti
   // ignore: unused_field
   final FiberLayout _layout;
   final FiberTransitions _transitions;
+  final FiberSprings _springs;
 
   /// The theme of an app, from its `colors`, its `fonts`, its
   /// `interaction`, its `spacing`, its `radii`, its `borders`, its
   /// `shadows`, its `opacities`, its `sizes`, its `durations`, its
   /// `easings`, its `layout` and its `transitions`, for an app of a family
-  /// of devices, whose guidelines give the body text.
+  /// of devices, whose guidelines give the body text, and its `springs`,
+  /// the standard ones when not given.
   const FamilyTheme(
     this._family, {
     required this._colors,
@@ -123,6 +127,7 @@ abstract base class FamilyTheme<F extends FamilyFonts, I extends FamilyInteracti
     required this._easings,
     required this._layout,
     required this._transitions,
+    this._springs = const StandardSprings(),
   });
 
   @override
@@ -155,4 +160,7 @@ abstract base class FamilyTheme<F extends FamilyFonts, I extends FamilyInteracti
 
   @override
   Color get focusedColor => _interaction.focused;
+
+  @override
+  FiberSprings get springs => _springs;
 }

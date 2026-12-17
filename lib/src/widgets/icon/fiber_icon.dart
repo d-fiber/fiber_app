@@ -71,10 +71,15 @@ import 'package:flutter/widgets.dart';
 /// around. When the system asks for less motion, the icon shows its final
 /// state at once, and a repeating pulse does not play.
 final class FiberIcon extends StatefulWidget {
+  /// The size of an icon that gives none, the size Material and iOS draw
+  /// their icons at.
+  static const double defaultSize = 24;
+
   /// The icon to draw.
   final FamilyIcon icon;
 
-  /// The side of the square of the icon, in logical pixels.
+  /// The side of the square of the icon, in logical pixels, [defaultSize]
+  /// unless given.
   final double size;
 
   /// The color of the glyph.
@@ -98,14 +103,14 @@ final class FiberIcon extends StatefulWidget {
   /// [icon], [size] wide, in [color].
   const FiberIcon(
     this.icon, {
-    required this.size,
     required this.color,
+    double? size,
     super.key,
     this.semanticLabel,
     this.isScaleUsed = true,
     this.animation,
     this.animateOn,
-  });
+  }) : size = size ?? defaultSize;
 
   @override
   State<FiberIcon> createState() => _FiberIconState();
