@@ -27,10 +27,10 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'package:fiber_app/src/widgets/style/context/fiber_resolve_context.dart';
 import 'package:fiber_app/src/widgets/style/core/fiber_part.dart';
 import 'package:fiber_app/src/widgets/style/core/fiber_style.dart';
-import 'package:fiber_app/src/widgets/style/states/fiber_active_states.dart';
-import 'package:fiber_app/src/widgets/style/states/fiber_resolve_context.dart';
+import 'package:fiber_app/src/widgets/style/state/fiber_active_states.dart';
 import 'package:fiber_parity/fiber_parity.dart';
 
 /// The style of a widget made of parts, such as a text field with its container, its placeholder and its helper text:

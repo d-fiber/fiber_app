@@ -28,15 +28,15 @@
 // in legal action.
 
 import 'package:fiber_app/src/app/theme/shown_theme.dart';
-import 'package:fiber_app/src/widgets/style/shapes/fiber_shape.dart';
-import 'package:fiber_app/src/widgets/style/states/fiber_active_states.dart';
-import 'package:fiber_app/src/widgets/style/states/fiber_resolve_context.dart';
-import 'package:fiber_app/src/widgets/style/states/fiber_state_values.dart';
-import 'package:fiber_app/src/widgets/style/values/fiber_feedback_effect.dart';
-import 'package:fiber_app/src/widgets/style/values/fiber_fill.dart';
-import 'package:fiber_app/src/widgets/style/values/fiber_haptic_kind.dart';
-import 'package:fiber_app/src/widgets/style/values/fiber_haptic_rule.dart';
-import 'package:fiber_app/src/widgets/style/values/fiber_haptic_trigger.dart';
+import 'package:fiber_app/src/widgets/style/context/fiber_resolve_context.dart';
+import 'package:fiber_app/src/widgets/style/effect/feedback/fiber_feedback_effect.dart';
+import 'package:fiber_app/src/widgets/style/interaction/haptics/fiber_haptic_rule.dart';
+import 'package:fiber_app/src/widgets/style/interaction/haptics/fiber_haptic_trigger.dart';
+import 'package:fiber_app/src/widgets/style/state/fiber_active_states.dart';
+import 'package:fiber_app/src/widgets/style/state/fiber_state_values.dart';
+import 'package:fiber_app/src/widgets/style/values/color/fiber_fill.dart';
+import 'package:fiber_app/src/widgets/style/values/haptic/fiber_haptic_kind.dart';
+import 'package:fiber_app/src/widgets/style/values/shape/fiber_shape.dart';
 import 'package:fiber_app/src/widgets/surface/fiber_surface_style.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
