@@ -27,12 +27,19 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/app/theme/shown_theme.dart';
+import 'package:fiber_app/src/values/haptic/fiber_haptic_kind.dart';
 import 'package:fiber_app/src/values/motion/fiber_motion_spec.dart';
+import 'package:fiber_app/src/widgets/effect/effects/fiber_effects_facet.dart';
 import 'package:fiber_app/src/widgets/effect/feedback/fiber_feedback_effect.dart';
-import 'package:fiber_app/src/widgets/interaction/fiber_pressable.dart';
-import 'package:fiber_app/src/widgets/interaction/styled_surface.dart';
+import 'package:fiber_app/src/widgets/effect/feedback/fiber_feedback_facet.dart';
+import 'package:fiber_app/src/widgets/interaction/haptics/fiber_haptic_rule.dart';
+import 'package:fiber_app/src/widgets/interaction/haptics/fiber_haptic_trigger.dart';
+import 'package:fiber_app/src/widgets/interaction/haptics/fiber_haptics_facet.dart';
+import 'package:fiber_app/src/widgets/interaction/pointer/fiber_pointer_facet.dart';
+import 'package:fiber_app/src/widgets/style/context/fiber_states.dart';
+import 'package:fiber_app/src/widgets/surface/fiber_surface.dart';
 import 'package:fiber_app/src/widgets/surface/fiber_surface_style.dart';
+import 'package:fiber_app/src/widgets/surface/motion/surface_motion.dart';
 import 'package:flutter/widgets.dart';
 
 /// A child that shrinks while it is pressed and springs back when it is
@@ -64,24 +71,23 @@ import 'package:flutter/widgets.dart';
 /// It answers like a `FiberPressable` with no color: a phone vibrates
 /// briefly, the mouse of a computer or a browser shows [cursor] over it, a
 /// hand by default, and [disabledCursor] over a disabled one, the keyboard
-/// runs [onTap] with Enter or Space and a screen reader reads a button. The press only shows when
-/// [onTap], [onTapDown], [onTapUp] or [onTapCancel] is set; with
-/// [onLongPress] alone, the child bounces once the press is long enough.
+/// runs [onTap] with Enter or Space and a screen reader reads a button.
 /// Inside a list, a drag that starts on the child cancels the press, so a
 /// scroll never runs it. When the system asks for less motion, the child
 /// keeps its size and the actions still run. With [isEnabled] false, it
 /// is drawn at [disabledOpacity] and does not react.
 ///
-/// A [style] gives the same values from the theme: the first scale of its
-/// feedback gives the [scale], and its timing or spring the [duration] and
-/// the [curve], and the rest of the style is drawn as a `FiberPressable`
-/// draws it. The generated `Bounceable` passes the surfaces of the theme
-/// this way:
+/// It is a `FiberSurface` whose style is made of these parameters, with
+/// [style] merged over them: the first scale of its feedback gives the
+/// [scale], and its timing or spring the [duration] and the [curve], each
+/// left null keeping the parameter, and every other facet of [style] is
+/// drawn. The generated `Bounceable` passes the surfaces of the theme this
+/// way:
 ///
 /// ```dart
 /// FiberBounceable(style: Theme.surfaces.bounceable, onTap: provider.open, child: cover);
 /// ```
-final class FiberBounceable extends StatefulWidget {
+final class FiberBounceable extends StatelessWidget {
   /// The widget that shrinks and springs back.
   final Widget child;
 
@@ -156,129 +162,51 @@ final class FiberBounceable extends StatefulWidget {
     this.style,
   });
 
-  /// Whether a tap callback is set, which turns the press on.
-  bool get _hasTapCallback => onTap != null || onTapDown != null || onTapUp != null || onTapCancel != null;
-
-  @override
-  State<FiberBounceable> createState() => _FiberBounceableState();
-}
-
-/// The press of a [FiberBounceable], and the actions that drive it.
-///
-/// Each action calls the callback of the widget first, then moves the
-/// child, so that a callback that reads the state of the screen sees it
-/// before the child starts to move.
-final class _FiberBounceableState extends State<FiberBounceable> with SingleTickerProviderStateMixin {
-  /// How far the child is pressed, from 0 at rest to 1 fully pressed.
-  late final AnimationController _press = AnimationController(vsync: this, duration: _duration);
-
-  /// [_press] along the curve of the widget, flipped on the way back.
-  late final CurvedAnimation _curvedPress = CurvedAnimation(
-    parent: _press,
-    curve: _curve,
-    reverseCurve: _curve.flipped,
+  /// The bounce of these parameters.
+  FiberScaleFeedback get _bounce => FiberScaleFeedback(
+    scale: scale,
+    motion: FiberMotionSpec.timing(duration: duration, curve: fiberCurveOf(curve)),
   );
 
-  /// The bounce the style gives, null without one.
-  FiberScaleFeedback? get _feedback => switch (widget.style) {
-    final style? => StyledSurface(style).scale,
-    null => null,
-  };
-
-  /// The motion of the bounce, a spring of the theme read from it.
-  FiberMotionSpec? get _motion => switch (_feedback?.motion) {
-    final FiberThemedMotion themed => ShownTheme.current.springs.of(themed.token),
-    final motion => motion,
-  };
-
-  Duration get _duration => switch (_motion) {
-    FiberTimingMotion(:final duration?) => duration,
-    FiberSpringMotion(:final duration?) => duration,
-    _ => widget.duration,
-  };
-
-  Curve get _curve => switch (_motion) {
-    FiberTimingMotion(:final curve?) => curve,
-    _ => widget.curve,
-  };
-
-  double get _scale => _feedback?.scale ?? widget.scale;
-
-  @override
-  void didUpdateWidget(FiberBounceable oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    _press.duration = _duration;
-    final curve = _curve;
-    if (curve != _curvedPress.curve) {
-      _curvedPress
-        ..curve = curve
-        ..reverseCurve = curve.flipped;
-    }
-  }
-
-  @override
-  void dispose() {
-    _curvedPress.dispose();
-    _press.dispose();
-    super.dispose();
-  }
-
-  /// Shrinks the child and springs it back, for a gesture that ends with
-  /// no held press to release.
-  ///
-  /// The spring back waits for the shrink to end; when another press
-  /// moves the child first, it never runs and leaves that press in charge.
-  void _bounce() {
-    _press.forward().then((_) => _press.reverse());
-  }
-
-  void _onTapDown() {
-    widget.onTapDown?.call();
-    _press.forward();
-  }
-
-  void _onTapUp() {
-    widget.onTapUp?.call();
-    _press.reverse();
-  }
-
-  void _onTapCancel() {
-    widget.onTapCancel?.call();
-    _press.reverse();
-  }
-
-  void _onTap() {
-    widget.onTap?.call();
-    _bounce();
-  }
-
-  void _onLongPress() {
-    widget.onLongPress?.call();
-    _bounce();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final hasTapCallback = widget._hasTapCallback;
-    final isMotionReduced = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
-    return FiberPressable(
-      onTap: hasTapCallback ? _onTap : null,
-      onTapDown: hasTapCallback ? _onTapDown : null,
-      onTapUp: hasTapCallback ? _onTapUp : null,
-      onTapCancel: hasTapCallback ? _onTapCancel : null,
-      onLongPress: widget.onLongPress == null ? null : _onLongPress,
-      isEnabled: widget.isEnabled,
-      disabledOpacity: widget.disabledOpacity,
-      isHapticFeedbackOn: widget.isHapticFeedbackOn,
-      cursor: widget.cursor,
-      disabledCursor: widget.disabledCursor,
-      style: widget.style,
-      child: ScaleTransition(
-        scale: isMotionReduced
-            ? const AlwaysStoppedAnimation<double>(1)
-            : Tween<double>(begin: 1, end: _scale).animate(_curvedPress),
-        child: widget.child,
+  /// The style these parameters make, [style] merged over it; the first scale of the feedback of [style] keeps
+  /// [scale] and the pace of these parameters for what it leaves null.
+  FiberSurfaceStyle get _style {
+    final bounce = _bounce;
+    final merged = FiberSurfaceStyle(
+      feedback: FiberFeedbackFacet(effects: <FiberFeedbackEffect>[bounce]),
+      effects: FiberEffectsFacet(opacity: FiberStates<double>(normal: 1, disabled: disabledOpacity)),
+      haptics: FiberHapticsFacet(
+        rules: isHapticFeedbackOn
+            ? const <FiberHapticRule>[
+                FiberHapticRule(trigger: FiberHapticTrigger.tap, kind: FiberHapticKind.medium),
+                FiberHapticRule(trigger: FiberHapticTrigger.longPress, kind: FiberHapticKind.medium),
+              ]
+            : const <FiberHapticRule>[],
       ),
-    );
+      pointer: FiberPointerFacet(
+        cursor: FiberStates<MouseCursor>(normal: cursor, disabled: disabledCursor),
+      ),
+    ).merge(style);
+    final effects = List<FiberFeedbackEffect>.of(merged.feedback?.effects ?? const <FiberFeedbackEffect>[]);
+    final index = effects.indexWhere((effect) => effect is FiberScaleFeedback);
+    if (index < 0) {
+      effects.insert(0, bounce);
+    } else {
+      final given = effects[index] as FiberScaleFeedback;
+      effects[index] = FiberScaleFeedback(scale: given.scale ?? bounce.scale, motion: given.motion ?? bounce.motion);
+    }
+    return merged.copyWith(feedback: () => FiberFeedbackFacet(effects: effects));
   }
+
+  @override
+  Widget build(BuildContext context) => FiberSurface(
+    style: _style,
+    onTap: onTap,
+    onLongPress: onLongPress,
+    onTapDown: onTapDown,
+    onTapUp: onTapUp,
+    onTapCancel: onTapCancel,
+    isEnabled: isEnabled,
+    child: child,
+  );
 }

@@ -1,3 +1,11 @@
+## 1.2.0
+
+* Adds `FiberSurface`, the widget that draws every facet of a `FiberSurfaceStyle`. That covers the size, the safe area, the shape, every kind of `FiberFill`, the border with its stroke styles and rings, the focus ring, the outer and inner shadows, the foreground and the text, the transform, the filters, the color change, the mask, the backdrop and the shimmer. It also covers the effects of feedback, its haptics, the cursor, the tooltip, the keys, the activation and what a screen reader says. Each value follows the states of the surface, among them pressed, hovered, focused from the keyboard, selected, disabled, loading and error. It moves to a new state along the springs or timings of `FiberMotionFacet`, and jumps or fades when the system asks for less motion.
+* Some facets draw an approximation until Fiber draws them in full, each tracked by an issue. A sparkle shows as a ripple. A mesh is drawn as flat triangles. A shader fill draws its fallback. A sound of the app's assets plays nothing.
+* Some values are read by the widgets that hold several children, not by a surface: the slots, the gap and the alignment of a layout, `zIndex`, the default and cancel actions, and the escape and traversal policies.
+* The cursor and the tooltip only show on desktop and the web, and a mobile surface adds no mouse region. Haptics only play on mobile.
+* `FiberPressable` and `FiberBounceable` keep their parameters and now draw through `FiberSurface`, so every facet of the `style` they take is drawn. A `style` whose feedback leaves the scale or its motion null keeps the `scale`, `duration` and `curve` of a `FiberBounceable`. An overlay of the `style` replaces the pressed, hovered and focused colors of a `FiberPressable`.
+
 ## 1.1.2
 
 * Raises the constraints of the dependencies to their latest versions: `fiber_app_lints` 1.2.0, `fiber_env` 1.0.1, `fiber_lint` 1.0.2, `fiber_log` 1.1.1, `fiber_observable` 1.0.1, `fiber_parity` 1.0.1, `analyzer` 14.8, `build_runner` 2.17.2 (still below 2.18, whose internals `fiber build` reads), `dart_style`, `flutter_svg`, `flutter_lucide`, `glob`, `intl`, `meta`, `clock`, `fake_async` and `yaml_edit`. The plugin named in `lints.yaml` follows `fiber_app_lints` 1.2.0.
