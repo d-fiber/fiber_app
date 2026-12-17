@@ -113,8 +113,17 @@ final class WidgetsFixture {
   /// Writes [theme] as `lib/<scenario>/theme.dart`, reads it, writes
   /// the files of `lib/gen/widgets/` into `lib/<scenario>/`, in their
   /// tree, and checks them with [usage], a body that uses the generated
-  /// widgets through the barrel `widgets.g.dart`.
-  Future<WidgetsOutcome> build({required String scenario, required String theme, String? usage}) async {
+  /// widgets through the barrel `widgets.g.dart`. [besides], by name, are
+  /// written beside the theme, such as a `surfaces.dart` it imports.
+  Future<WidgetsOutcome> build({
+    required String scenario,
+    required String theme,
+    String? usage,
+    Map<String, String> besides = const <String, String>{},
+  }) async {
+    for (final MapEntry(key: name, value: content) in besides.entries) {
+      _write(relative: 'lib/$scenario/$name', content: content);
+    }
     final themePath = _write(relative: 'lib/$scenario/theme.dart', content: theme);
     await _context.applyPendingFileChanges();
     final result = await _context.currentSession.getResolvedLibrary(themePath);

@@ -421,6 +421,38 @@ Bounceable.card(onLongPress: () {}, isEnabled: false, child: const Gap.small()),
     expect(pressable, contains('/// The surface a pressable is.'));
   });
 
+  test(
+    'finds the facets of the surfaces through a file of the app when the theme does not import fiber_app.dart',
+    () async {
+      // Arrange
+      final whole = mobileTheme(fonts: _fonts, spacing: _spacing, surfaces: _surfaces);
+      final start = whole.indexOf('final class Surfaces extends FiberSurfaces');
+      final end = whole.indexOf('\n}\n', start) + 3;
+      final theme = whole
+          .replaceRange(start, end, '')
+          .replaceFirst("import 'package:fiber_app/fiber_app.dart';", "import 'names.dart';\nimport 'surfaces.dart';");
+      final files = <String, String>{
+        'names.dart': "export 'package:fiber_app/fiber_app.dart' hide FiberSurfaceStyle;\n",
+        'surfaces.dart':
+            "import 'package:fiber_app/fiber_app.dart';\nimport 'package:fiber_app/theme/mobile.dart';\n\n"
+            '${whole.substring(start, end)}',
+      };
+
+      // Act
+      final outcome = await fixture.build(
+        scenario: 'surfaces_in_a_file',
+        theme: theme,
+        besides: files,
+        usage: 'Pressable(onTap: () {}, sizing: const FiberSizingFacet(width: 40), child: const Gap.small()),',
+      );
+
+      // Assert
+      expect(outcome.compileErrors, isEmpty);
+      expect(outcome.theme!.stylesOf('FiberSurfaces')!.facets, hasLength(18));
+      expect(outcome.code('interaction/pressable.g.dart'), contains('final FiberSizingFacet? sizing;'));
+    },
+  );
+
   test('a theme without surfaces gives Pressable and Bounceable a style with no facet', () async {
     // Act
     final outcome = await fixture.build(

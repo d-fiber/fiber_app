@@ -1,3 +1,7 @@
+## 1.1.1
+
+* The builder `fiber_app|widgets` finds `FiberSurfaceStyle` through the files of the app `theme.dart` imports, such as `surfaces.dart` or `colors.dart`, which import `fiber_app.dart`: the `Pressable` and the `Bounceable` of an app whose `theme.dart` imports only the theme library of its family now take one parameter per facet, as 1.1.0 says.
+
 ## 1.1.0
 
 * Adds the styles of the widgets: `FiberStyle`, made of the facets its `Has` mixins declare, 42 kinds of `FiberFacetKind` (from `sizing`, `shape`, `background` and `border` to `feedback`, `haptics`, `pointer`, `keyboard`, `accessibility`, `scroll`, `overlay`, `input`, `window` and `systemBars`), each held by its `Fiber...Facet` with `copyWith`, `merge` and, for what moves, `lerp`, and the families of devices each kind is written for. `FiberComposedStyle` and `FiberPart` hold the styles of the parts of a widget, each part resolved with the states of the widget too.
