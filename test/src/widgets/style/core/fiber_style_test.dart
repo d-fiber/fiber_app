@@ -110,6 +110,82 @@ final class _EveryStyle extends FiberStyle
   });
 }
 
+final class _EveryContentStyle extends FiberStyle
+    with
+        HasForeground,
+        HasTypography,
+        HasFeedback,
+        HasHaptics,
+        HasMotion,
+        HasPointer,
+        HasKeyboard,
+        HasActivation,
+        HasAccessibility,
+        HasSound,
+        HasSymbol,
+        HasAttention,
+        HasStateEvent,
+        HasSharedTransition {
+  @override
+  final FiberForegroundFacet? foreground;
+
+  @override
+  final FiberTypographyFacet? typography;
+
+  @override
+  final FiberFeedbackFacet? feedback;
+
+  @override
+  final FiberHapticsFacet? haptics;
+
+  @override
+  final FiberMotionFacet? motion;
+
+  @override
+  final FiberPointerFacet? pointer;
+
+  @override
+  final FiberKeyboardFacet? keyboard;
+
+  @override
+  final FiberActivationFacet? activation;
+
+  @override
+  final FiberAccessibilityFacet? accessibility;
+
+  @override
+  final FiberSoundFacet? sound;
+
+  @override
+  final FiberSymbolFacet? symbol;
+
+  @override
+  final FiberAttentionFacet? attention;
+
+  @override
+  final FiberStateEventFacet? stateEvent;
+
+  @override
+  final FiberSharedTransitionFacet? sharedTransition;
+
+  const _EveryContentStyle({
+    this.foreground,
+    this.typography,
+    this.feedback,
+    this.haptics,
+    this.motion,
+    this.pointer,
+    this.keyboard,
+    this.activation,
+    this.accessibility,
+    this.sound,
+    this.symbol,
+    this.attention,
+    this.stateEvent,
+    this.sharedTransition,
+  });
+}
+
 enum _GalleryPart { tile, caption }
 
 final class _GalleryStyle extends FiberComposedStyle<_GalleryPart> with HasGrid {
@@ -209,15 +285,18 @@ void main() {
     expect(const FiberPart<_GalleryPart>(name: _GalleryPart.caption, style: _BadgeStyle()), isNot(part));
   });
 
-  test('the box facets are written for every family of devices', () {
+  test('the pointer and the keyboard are left out on mobile, the haptics on the web, the rest written everywhere', () {
     // Arrange
     const kinds = FiberFacetKind.values;
 
     // Act
-    final everywhere = kinds.where((kind) => FiberPlatformFamily.values.every(kind.isWrittenFor)).toList();
+    List<FiberFacetKind> leftOut(FiberPlatformFamily family) =>
+        kinds.where((kind) => !kind.isWrittenFor(family)).toList();
 
     // Assert
-    expect(everywhere, kinds);
+    expect(leftOut(FiberPlatformFamily.mobile), <FiberFacetKind>[FiberFacetKind.pointer, FiberFacetKind.keyboard]);
+    expect(leftOut(FiberPlatformFamily.desktop), isEmpty);
+    expect(leftOut(FiberPlatformFamily.web), <FiberFacetKind>[FiberFacetKind.haptics]);
   });
 
   test('each kind is named after its parameter, with no two alike', () {
@@ -232,7 +311,8 @@ void main() {
     expect(names.toSet(), hasLength(kinds.length));
     expect(kinds.map((kind) => kind.name), <String>[
       'sizing', 'spacing', 'layout', 'shape', 'background', 'border', 'focusRing', 'shadow', 'effects', 'grid', //
-      'table', 'placeholder',
+      'table', 'placeholder', 'foreground', 'typography', 'feedback', 'haptics', 'motion', 'pointer', 'keyboard', //
+      'activation', 'accessibility', 'sound', 'symbol', 'attention', 'stateEvent', 'sharedTransition',
     ]);
   });
 
@@ -268,7 +348,7 @@ void main() {
     final facets = style.facets;
 
     // Assert
-    expect(facets, FiberFacetKind.values);
+    expect(facets, FiberFacetKind.values.take(12));
     expect(
       style,
       const _EveryStyle(
@@ -299,5 +379,50 @@ void main() {
     // Assert
     expect(style.parts, isEmpty);
     expect(style.grid, grid);
+  });
+  test('a style with every content and interaction facet declares them all, in the order of the kinds', () {
+    // Arrange
+    const style = _EveryContentStyle(
+      foreground: FiberForegroundFacet(),
+      typography: FiberTypographyFacet(),
+      feedback: FiberFeedbackFacet(),
+      haptics: FiberHapticsFacet(),
+      motion: FiberMotionFacet(),
+      pointer: FiberPointerFacet(),
+      keyboard: FiberKeyboardFacet(),
+      activation: FiberActivationFacet(),
+      accessibility: FiberAccessibilityFacet(),
+      sound: FiberSoundFacet(),
+      symbol: FiberSymbolFacet(),
+      attention: FiberAttentionFacet(),
+      stateEvent: FiberStateEventFacet(),
+      sharedTransition: FiberSharedTransitionFacet(),
+    );
+
+    // Act
+    final facets = style.facets;
+
+    // Assert
+    expect(facets, FiberFacetKind.values.skip(12).take(14));
+    expect(
+      style,
+      const _EveryContentStyle(
+        foreground: FiberForegroundFacet(),
+        typography: FiberTypographyFacet(),
+        feedback: FiberFeedbackFacet(),
+        haptics: FiberHapticsFacet(),
+        motion: FiberMotionFacet(),
+        pointer: FiberPointerFacet(),
+        keyboard: FiberKeyboardFacet(),
+        activation: FiberActivationFacet(),
+        accessibility: FiberAccessibilityFacet(),
+        sound: FiberSoundFacet(),
+        symbol: FiberSymbolFacet(),
+        attention: FiberAttentionFacet(),
+        stateEvent: FiberStateEventFacet(),
+        sharedTransition: FiberSharedTransitionFacet(),
+      ),
+    );
+    expect(style, isNot(const _EveryContentStyle()));
   });
 }

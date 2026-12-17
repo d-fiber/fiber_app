@@ -252,6 +252,243 @@ enum FiberFacetKind {
     'placeholder',
     families: FiberPlatformFamily.values,
     fields: <String>['isRedacted', 'lineHeightRatio', 'radius', 'fill', 'shimmer', 'isLastLineShortened'],
+  ),
+
+  /// The colors of the content of a widget, its text and its icons, per state, and the look of its icons.
+  ///
+  /// Held by `FiberForegroundFacet`, set through the mixin `HasForeground`.
+  foreground(
+    'foreground',
+    families: FiberPlatformFamily.values,
+    fields: <String>[
+      'color',
+      'iconColor',
+      'iconSize',
+      'opacity',
+      'iconFill',
+      'iconWeight',
+      'iconGrade',
+      'iconOpticalSize',
+      'iconShadows',
+      'isIconTextScaled',
+      'loaderColor',
+      'secondaryColor',
+      'tertiaryColor',
+      'blendMode',
+      'iconRenderingMode',
+      'iconPalette',
+      'isIconMirroredInRtl',
+    ],
+  ),
+
+  /// The text of a widget: its style per state, how it lines up, wraps, cuts and fits, and how far it grows with
+  ///
+  /// Held by `FiberTypographyFacet`, set through the mixin `HasTypography`.
+  typography(
+    'typography',
+    families: FiberPlatformFamily.values,
+    fields: <String>[
+      'style',
+      'textAlign',
+      'maxLines',
+      'overflow',
+      'isSoftWrapped',
+      'minTextScale',
+      'maxTextScale',
+      'strut',
+      'textHeightBehavior',
+      'textWidthBasis',
+      'textCase',
+      'textWrap',
+      'hyphens',
+      'wordBreak',
+      'ellipsis',
+      'autoSize',
+      'stroke',
+      'fill',
+      'decorationOffset',
+      'textIndent',
+      'initialLetterLines',
+      'paragraphSpacing',
+      'trim',
+      'isSelectable',
+      'selectionColor',
+      'whiteSpace',
+      'fontFallback',
+      'boldTextWeight',
+      'scriptVariants',
+    ],
+  ),
+
+  /// The feedback a widget draws while it is touched, as a list of effects that combine; an empty list draws
+  ///
+  /// Held by `FiberFeedbackFacet`, set through the mixin `HasFeedback`.
+  feedback('feedback', families: FiberPlatformFamily.values, fields: <String>['effects']),
+
+  /// How a widget makes the device vibrate, on a phone and on the trackpad of a Mac.
+  ///
+  /// Held by `FiberHapticsFacet`, set through the mixin `HasHaptics`.
+  haptics(
+    'haptics',
+    families: <FiberPlatformFamily>[FiberPlatformFamily.mobile, FiberPlatformFamily.desktop],
+    fields: <String>['rules', 'sound', 'minInterval', 'pattern'],
+  ),
+
+  /// How a widget moves: from one state to the next, as it comes and goes, as its content changes.
+  ///
+  /// Held by `FiberMotionFacet`, set through the mixin `HasMotion`.
+  motion(
+    'motion',
+    families: FiberPlatformFamily.values,
+    fields: <String>[
+      'spatial',
+      'effects',
+      'appear',
+      'disappear',
+      'contentSwap',
+      'sizeChange',
+      'contentSwapKind',
+      'reducedMotion',
+      'stagger',
+      'appearFrom',
+      'disappearTo',
+      'isEssential',
+      'progressMotion',
+      'pathMotion',
+    ],
+  ),
+
+  /// How a widget answers the mouse, on a computer and in a browser: its cursor and its tooltip.
+  ///
+  /// Held by `FiberPointerFacet`, set through the mixin `HasPointer`.
+  pointer(
+    'pointer',
+    families: <FiberPlatformFamily>[FiberPlatformFamily.desktop, FiberPlatformFamily.web],
+    fields: <String>['cursor', 'tooltip', 'isOpaque', 'isContextMenuEnabled'],
+  ),
+
+  /// How a widget answers the keyboard, on a computer and in a browser: its shortcuts and its focus.
+  ///
+  /// Held by `FiberKeyboardFacet`, set through the mixin `HasKeyboard`.
+  keyboard(
+    'keyboard',
+    families: <FiberPlatformFamily>[FiberPlatformFamily.desktop, FiberPlatformFamily.web],
+    fields: <String>[
+      'shortcuts',
+      'focusOrder',
+      'isFocusable',
+      'isAutofocused',
+      'isSkippedInTraversal',
+      'activationKeys',
+      'isEscapeDismissing',
+      'areDescendantsFocusable',
+      'traversalPolicy',
+      'isDirectionalNavigation',
+      'isFocusWrapped',
+      'accessKey',
+      'isDefaultAction',
+      'isCancelAction',
+      'focusScrollPadding',
+    ],
+  ),
+
+  /// How a widget turns touches into actions: what it answers, when, how often, and what it does while its
+  ///
+  /// Held by `FiberActivationFacet`, set through the mixin `HasActivation`.
+  activation(
+    'activation',
+    families: FiberPlatformFamily.values,
+    fields: <String>[
+      'hitTestBehavior',
+      'asyncPolicy',
+      'loadingDelay',
+      'minLoadingDuration',
+      'longPressDuration',
+      'doubleTapTimeout',
+      'isDoubleTapWaited',
+      'isPressCancelledOnDrag',
+      'dragStartBehavior',
+      'isExcludedFromSemantics',
+      'pressDelay',
+      'repeatWhileHeld',
+      'pointerPassThrough',
+      'triggerPhase',
+      'minTapInterval',
+      'allowedPointerKinds',
+      'touchSlop',
+      'isExclusiveTouch',
+      'allowedInteraction',
+    ],
+  ),
+
+  /// What a screen reader says about a widget and how it moves through it.
+  ///
+  /// Held by `FiberAccessibilityFacet`, set through the mixin `HasAccessibility`.
+  accessibility(
+    'accessibility',
+    families: FiberPlatformFamily.values,
+    fields: <String>[
+      'label',
+      'hint',
+      'value',
+      'tooltip',
+      'role',
+      'headingLevel',
+      'isLiveRegion',
+      'sortKey',
+      'isContainer',
+      'isExcludingChildren',
+      'isMergingChildren',
+      'isHidden',
+      'identifier',
+      'tapHint',
+      'longPressHint',
+      'liveRegionPoliteness',
+      'labelLocale',
+      'isSpelledOut',
+      'traversalParent',
+      'traversalChild',
+      'isAccessibilityFocusBlocked',
+      'controls',
+      'isLargeContentViewerShown',
+    ],
+  ),
+
+  /// The sounds a widget plays, such as a click on a toggle.
+  ///
+  /// Held by `FiberSoundFacet`, set through the mixin `HasSound`.
+  sound('sound', families: FiberPlatformFamily.values, fields: <String>['rules', 'volume', 'isSilentModeRespected']),
+
+  /// How the icons of a widget move and which form they take.
+  ///
+  /// Held by `FiberSymbolFacet`, set through the mixin `HasSymbol`.
+  symbol(
+    'symbol',
+    families: FiberPlatformFamily.values,
+    fields: <String>['effect', 'effectTrigger', 'repeatCount', 'variant'],
+  ),
+
+  /// A motion that draws the eye to a widget, such as the ping of a new badge.
+  ///
+  /// Held by `FiberAttentionFacet`, set through the mixin `HasAttention`.
+  attention(
+    'attention',
+    families: FiberPlatformFamily.values,
+    fields: <String>['kind', 'interval', 'repeatCount', 'stopAfter', 'isEssential'],
+  ),
+
+  /// What a widget plays once on an event, such as a field that shakes on an error or a check mark when an
+  ///
+  /// Held by `FiberStateEventFacet`, set through the mixin `HasStateEvent`.
+  stateEvent('stateEvent', families: FiberPlatformFamily.values, fields: <String>['rules']),
+
+  /// How a widget flies from one place to another when the screen changes, such as a card that opens into its
+  ///
+  /// Held by `FiberSharedTransitionFacet`, set through the mixin `HasSharedTransition`.
+  sharedTransition(
+    'sharedTransition',
+    families: FiberPlatformFamily.values,
+    fields: <String>['id', 'motion', 'isContentMorphed', 'isPlaceholderKept', 'flightZIndex', 'flightClip'],
   );
 
   /// The name of the field of a style that holds the facet, and of the
