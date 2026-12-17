@@ -290,7 +290,7 @@ void main() {
     await _pump(tester, bounceable(const FiberMotionSpec.themed(FiberSpringToken.slowSpatial)));
 
     // Act
-    final themed = tester.state<State<FiberBounceable>>(find.byType(FiberBounceable));
+    final themed = tester.state<State<FiberSurface>>(find.byType(FiberSurface));
     final gesture = await tester.startGesture(tester.getCenter(find.byKey(_child)));
     await tester.pump(kPressTimeout);
     await tester.pumpAndSettle();

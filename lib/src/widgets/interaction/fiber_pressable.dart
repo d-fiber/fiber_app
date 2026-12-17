@@ -27,16 +27,23 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'dart:async';
-
-import 'package:fiber_app/src/app/platform/fiber_platform_family.dart';
-import 'package:fiber_app/src/app/theme/shown_theme.dart';
+import 'package:fiber_app/src/values/color/fiber_fill.dart';
+import 'package:fiber_app/src/values/haptic/fiber_haptic_kind.dart';
+import 'package:fiber_app/src/values/shape/fiber_shape.dart';
+import 'package:fiber_app/src/widgets/box/background/fiber_background_facet.dart';
+import 'package:fiber_app/src/widgets/box/shape/fiber_shape_facet.dart';
+import 'package:fiber_app/src/widgets/box/sizing/fiber_sizing_facet.dart';
+import 'package:fiber_app/src/widgets/effect/effects/fiber_effects_facet.dart';
+import 'package:fiber_app/src/widgets/effect/feedback/fiber_feedback_effect.dart';
+import 'package:fiber_app/src/widgets/effect/feedback/fiber_feedback_facet.dart';
+import 'package:fiber_app/src/widgets/interaction/haptics/fiber_haptic_rule.dart';
 import 'package:fiber_app/src/widgets/interaction/haptics/fiber_haptic_trigger.dart';
-import 'package:fiber_app/src/widgets/interaction/styled_surface.dart';
-import 'package:fiber_app/src/widgets/pointer/click_cursor.dart';
-import 'package:fiber_app/src/widgets/style/state/fiber_active_states.dart';
+import 'package:fiber_app/src/widgets/interaction/haptics/fiber_haptics_facet.dart';
+import 'package:fiber_app/src/widgets/interaction/pointer/fiber_pointer_facet.dart';
+import 'package:fiber_app/src/widgets/style/context/fiber_states.dart';
+import 'package:fiber_app/src/widgets/style/state/fiber_state_values.dart';
+import 'package:fiber_app/src/widgets/surface/fiber_surface.dart';
 import 'package:fiber_app/src/widgets/surface/fiber_surface_style.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 /// A surface that answers a tap, a double tap and a long press, such as a
@@ -78,17 +85,17 @@ import 'package:flutter/widgets.dart';
 /// disabled surface is drawn at [disabledOpacity] and the keyboard skips
 /// it.
 ///
-/// A [style] gives the same values from the theme: the color of its
-/// background, the colors of the first overlay of its feedback, its shape,
-/// its width and height, the smallest target of the system when its sizing
-/// keeps it, its opacity once disabled, its haptics and its cursors each win
-/// over the parameter they replace when the style sets them. The generated
-/// `Pressable` passes the surfaces of the theme this way:
+/// It is a `FiberSurface` whose style is made of these parameters, with
+/// [style] merged over them: every facet of [style] is drawn, and a facet it
+/// sets, such as its background, its overlay, its shape, its size, its
+/// opacity once disabled, its haptics or its cursors, wins over the
+/// parameter it replaces. The generated `Pressable` passes the surfaces of
+/// the theme this way:
 ///
 /// ```dart
 /// FiberPressable(style: Theme.surfaces.card, onTap: provider.open, child: row);
 /// ```
-final class FiberPressable extends StatefulWidget {
+final class FiberPressable extends StatelessWidget {
   /// The content, drawn over [color] and under the color of the state.
   final Widget child;
 
@@ -190,212 +197,56 @@ final class FiberPressable extends StatefulWidget {
     this.style,
   });
 
-  /// Whether an action is given, which turns the surface into a button.
-  bool get _hasAction =>
-      onTap != null ||
-      onDoubleTap != null ||
-      onLongPress != null ||
-      onTapDown != null ||
-      onTapUp != null ||
-      onTapCancel != null;
-
-  @override
-  State<FiberPressable> createState() => _FiberPressableState();
-}
-
-/// The state of a [FiberPressable]: whether it is pressed, hovered or
-/// focused, which picks the color laid over it.
-///
-/// On a computer and in a browser, it follows the mouse and the keyboard
-/// with one detector, which also sets the cursor. A phone has no mouse: the
-/// surface only follows the focus of a keyboard there, with no cursor at
-/// all.
-final class _FiberPressableState extends State<FiberPressable> {
-  bool _isPressed = false;
-  bool _isHovered = false;
-  bool _isFocused = false;
-
-  /// Whether the keyboard drives the focus, so that a focused surface
-  /// shows it; a touch hides it again.
-  bool _isKeyboardFocus = FocusManager.instance.highlightMode == FocusHighlightMode.traditional;
-
-  bool get _isActive => widget.isEnabled && widget._hasAction;
-
-  StyledSurface? get _styled => switch (widget.style) {
-    final style? => StyledSurface(style),
-    null => null,
-  };
-
-  @override
-  void initState() {
-    super.initState();
-    FocusManager.instance.addHighlightModeListener(_followHighlightMode);
-  }
-
-  @override
-  void dispose() {
-    FocusManager.instance.removeHighlightModeListener(_followHighlightMode);
-    super.dispose();
-  }
-
-  void _followHighlightMode(FocusHighlightMode mode) =>
-      _show(() => _isKeyboardFocus = mode == FocusHighlightMode.traditional);
-
-  @override
-  void didUpdateWidget(FiberPressable oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (!_isActive) {
-      _isPressed = false;
-      _isHovered = false;
-    }
-  }
-
-  /// The color laid over the child: pressed first, then focused, then
-  /// hovered, from the overlay of the style when it has one.
-  Color get _overlay {
-    if (!_isActive) return const Color(0x00000000);
-    final isFocused = _isFocused && _isKeyboardFocus;
-    if (_styled?.overlay != null) {
-      final states = FiberActiveStates(isPressed: _isPressed, isFocusVisible: isFocused, isHovered: _isHovered);
-      return _styled?.overlayIn(states) ?? const Color(0x00000000);
-    }
-    if (_isPressed) return widget.pressedColor;
-    if (isFocused) return widget.focusedColor;
-    if (_isHovered) return widget.hoveredColor;
-    return const Color(0x00000000);
-  }
-
-  void _setPressed(bool isPressed) {
-    if (_isPressed != isPressed) setState(() => _isPressed = isPressed);
-  }
-
-  /// Applies [change] to the hover or the focus, which the surface reports
-  /// as it gains or loses them.
-  void _show(VoidCallback change) {
-    if (mounted) setState(change);
-  }
-
-  /// Makes a phone vibrate for [trigger], as the haptics of the style say,
-  /// or briefly when the surface asks for it.
-  void _vibrate(FiberHapticTrigger trigger) {
-    if (ShownTheme.current.family != FiberPlatformFamily.mobile) return;
-    final styled = _styled;
-    if (styled != null && styled.hasHaptics) {
-      unawaited(styled.hapticFor(trigger)?.play());
-      return;
-    }
-    if (widget.isHapticFeedbackOn) HapticFeedback.mediumImpact();
-  }
-
-  void _onTapDown(TapDownDetails _) {
-    widget.onTapDown?.call();
-    _setPressed(true);
-  }
-
-  void _onTapUp(TapUpDetails _) {
-    widget.onTapUp?.call();
-    _setPressed(false);
-  }
-
-  void _onTapCancel() {
-    widget.onTapCancel?.call();
-    _setPressed(false);
-  }
-
-  void _onTap() {
-    _vibrate(FiberHapticTrigger.tap);
-    widget.onTap?.call();
-  }
-
-  void _onDoubleTap() {
-    _vibrate(FiberHapticTrigger.doubleTap);
-    widget.onDoubleTap?.call();
-  }
-
-  void _onLongPress() {
-    _vibrate(FiberHapticTrigger.longPress);
-    widget.onLongPress?.call();
-  }
-
-  /// The cursor over the surface: [FiberPressable.cursor] while it
-  /// answers, [FiberPressable.disabledCursor] while it is disabled, and the
-  /// one of the widgets under it when it has no action.
-  MouseCursor get _cursor {
-    if (_isActive) return _styled?.cursor(isDisabled: false) ?? widget.cursor;
-    return widget._hasAction ? _styled?.cursor(isDisabled: true) ?? widget.disabledCursor : MouseCursor.defer;
-  }
-
-  void _activate() {
-    if (widget.onTap != null) _onTap();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final isActive = _isActive;
-    final styled = _styled;
-    final minSize = styled?.minSize ?? widget.minSize;
-    final content = DecoratedBox(
-      decoration: BoxDecoration(color: styled?.color ?? widget.color),
-      child: DecoratedBox(
-        position: DecorationPosition.foreground,
-        decoration: BoxDecoration(color: _overlay),
-        child: ConstrainedBox(
-          constraints: BoxConstraints(minWidth: minSize, minHeight: minSize),
-          child: Center(
-            widthFactor: 1,
-            heightFactor: 1,
-            child: SizedBox(
-              width: styled?.width ?? widget.width,
-              height: styled?.height ?? widget.height,
-              child: widget.child,
-            ),
-          ),
-        ),
+  /// The style these parameters make, [style] merged over it; the overlay of these colors stays when the feedback of
+  /// [style] has none.
+  FiberSurfaceStyle get _style {
+    final color = this.color;
+    final overlay = FiberOverlayFeedback(
+      color: FiberStateValues<Color>(
+        normal: const Color(0x00000000),
+        pressed: pressedColor,
+        hovered: hoveredColor,
+        focusVisible: focusedColor,
       ),
     );
-    final surface = switch (styled?.shape) {
-      final shape? => ClipPath(
-        clipper: ShapeBorderClipper(shape: shape.toBorder(), textDirection: Directionality.maybeOf(context)),
-        child: content,
+    final merged = FiberSurfaceStyle(
+      background: color == null ? null : FiberBackgroundFacet(fill: FiberStates<FiberFill>.all(FiberFill.color(color))),
+      feedback: FiberFeedbackFacet(effects: <FiberFeedbackEffect>[overlay]),
+      sizing: FiberSizingFacet(width: width, height: height, minWidth: minSize, minHeight: minSize),
+      shape: radius > 0
+          ? FiberShapeFacet(
+              shape: FiberStates<FiberShape>.all(FiberRoundedShape(radius: BorderRadius.circular(radius))),
+            )
+          : null,
+      effects: FiberEffectsFacet(opacity: FiberStates<double>(normal: 1, disabled: disabledOpacity)),
+      haptics: FiberHapticsFacet(
+        rules: isHapticFeedbackOn
+            ? const <FiberHapticRule>[
+                FiberHapticRule(trigger: FiberHapticTrigger.tap, kind: FiberHapticKind.medium),
+                FiberHapticRule(trigger: FiberHapticTrigger.doubleTap, kind: FiberHapticKind.medium),
+                FiberHapticRule(trigger: FiberHapticTrigger.longPress, kind: FiberHapticKind.medium),
+              ]
+            : const <FiberHapticRule>[],
       ),
-      null => ClipRRect(borderRadius: BorderRadius.circular(widget.radius), child: content),
-    };
-    final gestures = GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTapDown: isActive ? _onTapDown : null,
-      onTapUp: isActive ? _onTapUp : null,
-      onTapCancel: isActive ? _onTapCancel : null,
-      onTap: isActive && widget.onTap != null ? _onTap : null,
-      onDoubleTap: isActive && widget.onDoubleTap != null ? _onDoubleTap : null,
-      onLongPress: isActive && widget.onLongPress != null ? _onLongPress : null,
-      child: Opacity(opacity: widget.isEnabled ? 1 : styled?.disabledOpacity ?? widget.disabledOpacity, child: surface),
-    );
-    final actions = <Type, Action<Intent>>{
-      ActivateIntent: CallbackAction<ActivateIntent>(onInvoke: (_) => _activate()),
-      ButtonActivateIntent: CallbackAction<ButtonActivateIntent>(onInvoke: (_) => _activate()),
-    };
-    return Semantics(
-      button: widget._hasAction,
-      enabled: widget._hasAction ? widget.isEnabled : null,
-      child: switch (isClickCursorShown) {
-        false => Actions(
-          actions: actions,
-          child: Focus(
-            canRequestFocus: isActive,
-            skipTraversal: !isActive,
-            onFocusChange: (isFocused) => _show(() => _isFocused = isFocused),
-            child: gestures,
-          ),
-        ),
-        true => FocusableActionDetector(
-          enabled: isActive,
-          mouseCursor: _cursor,
-          actions: actions,
-          onShowHoverHighlight: (isHovered) => _show(() => _isHovered = isHovered),
-          onShowFocusHighlight: (isFocused) => _show(() => _isFocused = isFocused),
-          child: gestures,
-        ),
-      },
-    );
+      pointer: FiberPointerFacet(
+        cursor: FiberStates<MouseCursor>(normal: cursor, disabled: disabledCursor),
+      ),
+    ).merge(style);
+    final effects = merged.feedback?.effects ?? const <FiberFeedbackEffect>[];
+    if (effects.any((effect) => effect is FiberOverlayFeedback)) return merged;
+    return merged.copyWith(feedback: () => FiberFeedbackFacet(effects: <FiberFeedbackEffect>[overlay, ...effects]));
   }
+
+  @override
+  Widget build(BuildContext context) => FiberSurface(
+    style: _style,
+    onTap: onTap,
+    onDoubleTap: onDoubleTap,
+    onLongPress: onLongPress,
+    onTapDown: onTapDown,
+    onTapUp: onTapUp,
+    onTapCancel: onTapCancel,
+    isEnabled: isEnabled,
+    child: child,
+  );
 }

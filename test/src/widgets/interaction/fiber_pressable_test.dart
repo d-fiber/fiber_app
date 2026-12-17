@@ -28,6 +28,7 @@
 // in legal action.
 
 import 'package:fiber_app/fiber_app.dart';
+import 'package:fiber_app/src/widgets/surface/painting/surface_painters.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
@@ -87,14 +88,16 @@ FiberPressable _pressable({
   child: const ColoredBox(key: _child, color: Color(0xFFFFFFFF), child: SizedBox(width: 100, height: 40)),
 );
 
+/// What the only pressable paints.
+SurfacePaint _paintOf(WidgetTester tester) => tester
+    .widgetList<CustomPaint>(find.descendant(of: find.byType(FiberPressable), matching: find.byType(CustomPaint)))
+    .map((paint) => paint.foregroundPainter)
+    .whereType<SurfaceFrontPainter>()
+    .first
+    .surface;
+
 /// The color laid over the child of the only pressable.
-Color? _overlayOf(WidgetTester tester) {
-  final boxes = tester.widgetList<DecoratedBox>(
-    find.descendant(of: find.byType(FiberPressable), matching: find.byType(DecoratedBox)),
-  );
-  final overlay = boxes.firstWhere((box) => box.position == DecorationPosition.foreground);
-  return (overlay.decoration as BoxDecoration).color;
-}
+Color? _overlayOf(WidgetTester tester) => _paintOf(tester).look.overlay ?? _none;
 
 /// The cursor the mouse shows once it moved over the child.
 Future<MouseCursor?> _cursorOver(WidgetTester tester) async {
@@ -452,10 +455,7 @@ void main() {
     // Assert
     expect(held, const Color(0x33000000));
     expect(find.descendant(of: find.byType(FiberPressable), matching: find.byType(ClipPath)), findsOneWidget);
-    final background = tester
-        .widgetList<DecoratedBox>(find.descendant(of: find.byType(FiberPressable), matching: find.byType(DecoratedBox)))
-        .firstWhere((box) => box.position == DecorationPosition.background);
-    expect((background.decoration as BoxDecoration).color, const Color(0xFF112233));
+    expect(_paintOf(tester).look.fill, const FiberFill.color(Color(0xFF112233)));
     expect(tester.getSize(find.byType(SizedBox).first).width, 120);
     expect(tester.widget<Opacity>(find.byType(Opacity)).opacity, 0.2);
   });

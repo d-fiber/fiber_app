@@ -479,6 +479,7 @@ export 'package:fiber_app/src/widgets/style/state/fiber_custom_state.dart';
 export 'package:fiber_app/src/widgets/style/state/fiber_state.dart';
 export 'package:fiber_app/src/widgets/style/state/fiber_state_event.dart';
 export 'package:fiber_app/src/widgets/style/state/fiber_state_values.dart';
+export 'package:fiber_app/src/widgets/surface/fiber_surface.dart';
 export 'package:fiber_app/src/widgets/surface/fiber_surface_style.dart';
 export 'package:fiber_app/src/widgets/text/fiber_link_text.dart';
 export 'package:fiber_app/src/widgets/text/fiber_read_more.dart';
