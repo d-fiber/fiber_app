@@ -50,16 +50,16 @@ final class FiberSeparator extends StatelessWidget {
   /// The color of the line.
   final Color color;
 
-  /// The thickness of the line, in logical pixels.
+  /// The thickness of the line, in logical pixels, 1 unless given.
   final double thickness;
 
   /// The empty space on each side of the line, in logical pixels.
   final double space;
 
-  /// The space left empty before the start of the line.
+  /// The space left empty before the start of the line, none unless given.
   final double indent;
 
-  /// The space left empty after the end of the line.
+  /// The space left empty after the end of the line, none unless given.
   final double endIndent;
 
   /// The direction of the list the line splits: down a column by default,
@@ -70,12 +70,15 @@ final class FiberSeparator extends StatelessWidget {
   const FiberSeparator({
     required this.color,
     super.key,
-    this.thickness = 1,
+    double? thickness,
     this.space = 0,
-    this.indent = 0,
-    this.endIndent = 0,
-    this.axis = Axis.vertical,
-  });
+    double? indent,
+    double? endIndent,
+    Axis? axis,
+  }) : thickness = thickness ?? 1,
+       indent = indent ?? 0,
+       endIndent = endIndent ?? 0,
+       axis = axis ?? Axis.vertical;
 
   @override
   Widget build(BuildContext context) => switch (axis) {

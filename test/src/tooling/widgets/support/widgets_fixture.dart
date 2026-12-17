@@ -37,7 +37,7 @@ import 'package:analyzer/diagnostic/diagnostic.dart';
 import 'package:fiber_app/src/tooling/widgets/model/widgets_file.dart';
 import 'package:fiber_app/src/tooling/widgets/model/widgets_theme.dart';
 import 'package:fiber_app/src/tooling/widgets/reading/widgets_theme_reader.dart';
-import 'package:fiber_app/src/tooling/widgets/writing/widgets_library_writer.dart';
+import 'package:fiber_app/src/tooling/widgets/writing/widgets_writer.dart';
 import 'package:path/path.dart' as p;
 
 /// What the builder of the widgets made of the theme of one scenario.
@@ -129,8 +129,7 @@ final class WidgetsFixture {
             relative: 'lib/$scenario/usage.dart',
             content: [
               "import 'package:fiber_app/fiber_app.dart';",
-              if (read.iconsLibrary case final family? when usage.contains('FiberIcons'))
-                "import '$family' show FiberIcons;",
+              if (usage.contains('FiberIcons')) "import '${read.iconsLibrary}' show FiberIcons;",
               "import 'widgets.g.dart';",
               '',
               'List<Widget> use() => [',
@@ -172,7 +171,8 @@ final class WidgetsFixture {
 /// A theme library of the mobile family: its [colors] (the families of
 /// `Colors`), its [fonts], its [spacing], its [borders], its [sizes], its
 /// [opacities], its [durations] and its [easings] (the getters of `Fonts`,
-/// `Spacing`, `Borders`, `Sizes`, `Opacities`, `Durations` and `Easings`).
+/// `Spacing`, `Borders`, `Sizes`, `Opacities`, `Durations` and `Easings`),
+/// and its [surfaces], the getters of a `Surfaces` part, none when null.
 String mobileTheme({
   required String fonts,
   required String spacing,
@@ -182,6 +182,7 @@ String mobileTheme({
   String opacities = '',
   String durations = '',
   String easings = '',
+  String? surfaces,
 }) =>
     '''
 import 'package:fiber_app/fiber_app.dart';
@@ -201,7 +202,7 @@ final class Theme extends FiberTheme {
   static const Easings easings = Easings();
   static const Layout layout = Layout();
   static const Transitions transitions = Transitions();
-
+${surfaces == null ? '' : '  static const Surfaces surfaces = Surfaces();\n'}
   const Theme()
     : super(
         colors: colors,
@@ -338,6 +339,7 @@ final class Layout extends FiberLayout {
   EdgeInsets get content => const EdgeInsets.all(10);
 }
 
+${surfaces == null ? '' : 'final class Surfaces extends FiberSurfaces {\n  const Surfaces();\n\n$surfaces\n}\n'}
 final class Transitions extends FiberTransitions {
   const Transitions();
 
@@ -347,24 +349,13 @@ final class Transitions extends FiberTransitions {
 ''';
 
 /// A theme library like [mobileTheme] that imports the theme library of
-/// [family], such as `desktop`.
-String familyTheme({required String family, required String fonts, required String spacing}) =>
-    mobileTheme(fonts: fonts, spacing: spacing).replaceFirst('theme/mobile.dart', 'theme/$family.dart');
-
-/// [theme], a theme library of [mobileTheme], with no static field for
-/// its interaction: `Theme` gives `FiberTheme` one of its own.
-String withoutInteractionField(String theme) => theme
-    .replaceFirst('  static const Interaction interaction = Interaction();\n', '')
-    .replaceFirst('interaction: interaction,', 'interaction: const Interaction(),');
-
-/// The `Opacities` of the standard theme: the fading of a disabled control.
-const String standardOpacities = '  double get disabled => 0.38;';
-
-/// The `Durations` of the standard theme that `Bounceable` reads.
-const String standardDurations = '  Duration get fastest => const Duration(milliseconds: 100);';
-
-/// The `Easings` of the standard theme that `Bounceable` reads.
-const String standardEasings = '  Curve get enter => const Cubic(0, 0, 0, 1);';
+/// [family], such as `desktop`, with [surfaces] when given.
+String familyTheme({required String family, required String fonts, required String spacing, String? surfaces}) =>
+    mobileTheme(
+      fonts: fonts,
+      spacing: spacing,
+      surfaces: surfaces,
+    ).replaceFirst('theme/mobile.dart', 'theme/$family.dart');
 
 /// The widths of `Borders` of [mobileTheme]: a thin and a thick one.
 const String defaultBorders = '''

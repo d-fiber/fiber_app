@@ -39,6 +39,7 @@ import 'package:fiber_app/src/app/theme/host/last_touch.dart';
 import 'package:fiber_app/src/app/theme/host/material_theme.dart';
 import 'package:fiber_app/src/app/theme/host/rebuild_tree.dart';
 import 'package:fiber_app/src/app/theme/shown_theme.dart';
+import 'package:fiber_app/src/app/theme/variants/fiber_contrast.dart';
 import 'package:fiber_app/src/app/widgets_app/fiber_scroll_behavior.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/rendering.dart';
@@ -46,9 +47,9 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart' show Theme, ThemeData;
 
-/// Shows [theme] in the light or the dark mode of the system, and in the
-/// language of the app, and builds every widget below it again when either
-/// changes.
+/// Shows [theme] in the light or the dark mode of the system, at the
+/// contrast the system asks for, and in the language of the app, and builds
+/// every widget below it again when one of them changes.
 ///
 /// The screens read the theme and the strings with no `BuildContext`, such
 /// as `Theme.colors.text.primary` and `S.common.tasks`, so nothing tells
@@ -122,8 +123,14 @@ final class _FiberThemeHostState extends State<FiberThemeHost>
     super.didChangeDependencies();
     final platform = FiberPlatformScope.of(context);
     final locale = Localizations.maybeLocaleOf(context);
-    final isChanged = platform != ShownTheme.current.adaptedPlatform || (_locale != null && locale != _locale);
-    ShownTheme.current.adaptedPlatform = platform;
+    final contrast = (MediaQuery.maybeHighContrastOf(context) ?? false) ? FiberContrast.high : FiberContrast.standard;
+    final isChanged =
+        platform != ShownTheme.current.adaptedPlatform ||
+        contrast != ShownTheme.current.contrast ||
+        (_locale != null && locale != _locale);
+    ShownTheme.current
+      ..adaptedPlatform = platform
+      ..contrast = contrast;
     _locale = locale;
     if (isChanged) _rebuildAll();
   }

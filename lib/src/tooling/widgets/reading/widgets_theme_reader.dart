@@ -27,9 +27,14 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'package:analyzer/dart/constant/value.dart';
 import 'package:analyzer/dart/element/element.dart';
 import 'package:analyzer/dart/element/type.dart';
+import 'package:fiber_app/src/tooling/widgets/model/facet_parameter.dart';
+import 'package:fiber_app/src/tooling/widgets/model/theme_styles.dart';
 import 'package:fiber_app/src/tooling/widgets/model/theme_value.dart';
+import 'package:fiber_app/src/tooling/widgets/model/themed_widget.dart';
+import 'package:fiber_app/src/tooling/widgets/model/themed_widgets.dart';
 import 'package:fiber_app/src/tooling/widgets/model/widgets_theme.dart';
 import 'package:source_gen/source_gen.dart';
 
@@ -37,24 +42,23 @@ import 'package:source_gen/source_gen.dart';
 /// `lib/src/common/theme/theme.dart`, into the [WidgetsTheme] its widgets
 /// are generated from.
 ///
-/// The parts are found by their type, not by their name: the static field
-/// whose class extends `FiberFonts` gives the styles of `Text`, the one
-/// that extends `FiberSpacing` the spaces of `Gap` and `Separator`, the
-/// one that extends `FiberColors` their colors, the first width of the one
-/// that extends `FiberBorders` the thickness of `Separator`, and the
-/// `standard` of the group of the one that extends `FiberSizes` the size of
-/// `Icon`. Every public getter of a part counts, those of the app and those it inherits from Fiber, each
-/// with the first documentation found from the app up to Fiber. The one
-/// that extends `FiberInteraction` gives the colors of `Pressable`, the
-/// `disabled` of the one that extends `FiberOpacities` the fading of a
-/// disabled `Pressable` and `Bounceable`, and the `fastest` of the one that
-/// extends `FiberDurations` and the `enter` of the one that extends
-/// `FiberEasings` the pace of `Bounceable`, each only when the theme has
-/// it.
+/// The family of the app is read on the `FiberTheme` the theme extends,
+/// which Fiber marks with `@FiberFamilyTheme`. The parts are found by their
+/// type, not by their name: the static field whose class extends `FiberFonts`
+/// gives the styles of `Text`, the one that extends `FiberSpacing` the spaces
+/// of `Gap` and `Separator`, the one that extends `FiberColors` their colors,
+/// the first width of the one that extends `FiberBorders` the thickness of
+/// `Separator`, the `standard` of the group of the one that extends
+/// `FiberSizes` the size of `Icon`, and the one that extends `FiberSurfaces`
+/// the styles of `Pressable` and `Bounceable`. Every public getter of a part
+/// counts, those of the app and those it inherits from Fiber, each with the
+/// first documentation found from the app up to Fiber.
 ///
-/// The icons come from the theme library of the family the theme imports,
-/// such as `package:fiber_app/theme/mobile.dart`: every constant of its
-/// `FiberIcons`, the icons each system of the family draws.
+/// The facets of a style, such as `FiberSurfaceStyle`, are read on its `Has`
+/// mixins, each marked with `@FiberFacetMixin` and the kind of facet it adds,
+/// which names the parameter and the families it is written for. The icons
+/// are every constant of the `FiberIcons` of the theme library of the
+/// family.
 ///
 /// ```dart
 /// final theme = readWidgetsTheme(await buildStep.resolver.libraryFor(themeId));
@@ -62,7 +66,8 @@ import 'package:source_gen/source_gen.dart';
 WidgetsTheme? readWidgetsTheme(LibraryElement library) {
   final theme = _themeClassOf(library);
   final themeName = theme?.name;
-  if (theme == null || themeName == null) return null;
+  final family = theme == null ? null : _familyOf(theme);
+  if (theme == null || themeName == null || family == null) return null;
   final fonts = _partOf(theme: theme, checker: _fonts);
   final spacing = _partOf(theme: theme, checker: _spacing);
   final colors = _partOf(theme: theme, checker: _colors);
@@ -72,93 +77,128 @@ WidgetsTheme? readWidgetsTheme(LibraryElement library) {
   final textColor = colorAt(const <String>['text', 'primary']);
   final brandColor = colorAt(const <String>['action', 'primary']);
   if (textColor == null || brandColor == null) return null;
-  final family = _familyLibraryOf(library);
+  final familyLibrary = Uri.parse('package:fiber_app/theme/$family.dart');
   return WidgetsTheme(
     library: library.uri,
     themeClass: themeName,
+    family: family,
     fontsCode: '$themeName.${fonts.name}',
     fonts: _valuesOf(type: fonts.type, isWanted: _isTextStyle),
     spacingCode: '$themeName.${spacing.name}',
     spaces: _valuesOf(type: spacing.type, isWanted: (type) => type.isDartCoreDouble),
+    iconsLibrary: familyLibrary,
+    icons: _iconsOf(library: library, family: family),
     textColor: textColor,
     linkColor: colorAt(const <String>['action', 'link']) ?? brandColor,
     separatorColor: colorAt(const <String>['outline', 'separator']),
     separatorThickness: _thinnestBorderOf(theme: theme, themeName: themeName),
-    iconsLibrary: family?.uri,
-    icons: family == null ? const <ThemeValue>[] : _iconsOf(family),
     iconSize: _iconSizeOf(theme: theme, themeName: themeName, library: library),
-    interactionCode: switch (_partOf(theme: theme, checker: _interaction)) {
-      final interaction? => '$themeName.${interaction.name}',
-      null => null,
-    },
-    disabledOpacity: _valueCode(
-      theme: theme,
-      themeName: themeName,
-      library: library,
-      checker: _opacities,
-      name: 'disabled',
-      isWanted: (type) => type.isDartCoreDouble,
-    ),
-    pressDuration: _valueCode(
-      theme: theme,
-      themeName: themeName,
-      library: library,
-      checker: _durations,
-      name: 'fastest',
-      isWanted: (type) => _isNamed(type: type, name: 'Duration', library: 'dart:core'),
-    ),
-    pressEasing: _valueCode(
-      theme: theme,
-      themeName: themeName,
-      library: library,
-      checker: _easings,
-      name: 'enter',
-      isWanted: (type) => _isNamed(type: type, name: 'Curve', library: 'package:flutter/'),
-    ),
+    styles: <ThemeStyles>[
+      for (final part in _styledParts) _stylesOf(theme: theme, themeName: themeName, library: library, widget: part),
+    ],
   );
 }
 
-/// The code of the getter [name] of the part of the theme that [checker]
-/// accepts, such as `Theme.opacities.disabled`, or `null` when the theme
-/// has no such part, or the part no such getter of a type [isWanted]
-/// accepts.
-String? _valueCode({
+/// One styled widget for each part of the theme, the first built on it.
+List<StyledWidget> get _styledParts {
+  final parts = <StyledWidget>[];
+  for (final widget in themedWidgets) {
+    if (widget is StyledWidget && parts.every((part) => part.part != widget.part)) parts.add(widget);
+  }
+  return parts;
+}
+
+/// The styles of the part of [theme] that [widget] is built on, with the
+/// facets of its style class, found in the libraries [library] imports.
+ThemeStyles _stylesOf({
   required ClassElement theme,
   required String themeName,
   required LibraryElement library,
-  required TypeChecker checker,
-  required String name,
-  required bool Function(DartType type) isWanted,
+  required StyledWidget widget,
 }) {
-  final part = _partOf(theme: theme, checker: checker);
-  if (part == null) return null;
-  final getter = part.type.element.lookUpGetter(name: name, library: library);
-  if (getter == null || getter.isStatic || _isHidden(getter) || !isWanted(getter.returnType)) return null;
-  return '$themeName.${part.name}.$name';
+  final part = _partOf(
+    theme: theme,
+    checker: TypeChecker.typeNamedLiterally(widget.part, inPackage: 'fiber_app'),
+  );
+  return ThemeStyles(
+    part: widget.part,
+    style: widget.style,
+    code: part == null ? null : '$themeName.${part.name}',
+    getters: part == null
+        ? const <ThemeValue>[]
+        : _valuesOf(type: part.type, isWanted: (type) => type is InterfaceType && type.element.name == widget.style),
+    facets: switch (_importedClass(library: library, name: widget.style)) {
+      final style? => _facetsOf(style),
+      null => const <FacetParameter>[],
+    },
+  );
 }
 
-/// The libraries of Fiber that give the theme of a family.
-const List<String> _familyLibraries = <String>[
-  'package:fiber_app/theme/desktop.dart',
-  'package:fiber_app/theme/mobile.dart',
-  'package:fiber_app/theme/web.dart',
-];
-
-/// The theme library of a family that [library] imports, `null` when it
-/// imports none.
-LibraryElement? _familyLibraryOf(LibraryElement library) {
+/// The class [name] exported by a library [library] imports, null when none
+/// does.
+InterfaceElement? _importedClass({required LibraryElement library, required String name}) {
   for (final import in library.firstFragment.libraryImports) {
-    final imported = import.importedLibrary;
-    if (imported != null && _familyLibraries.contains('${imported.uri}')) return imported;
+    final element = import.importedLibrary?.exportNamespace.get2(name);
+    if (element is InterfaceElement) return element;
   }
   return null;
 }
 
-/// The constants of the `FiberIcons` that [family] exports, in the order
-/// they are written, each with its documentation.
-List<ThemeValue> _iconsOf(LibraryElement family) {
-  final icons = family.exportNamespace.get2('FiberIcons');
-  if (icons is! ClassElement) return const <ThemeValue>[];
+/// The facets of [style], one for each of its mixins marked with
+/// `@FiberFacetMixin`, in the order of the mixins.
+List<FacetParameter> _facetsOf(InterfaceElement style) => <FacetParameter>[
+  for (final mixin in style.mixins)
+    if (_facetOf(mixin) case final facet?) facet,
+];
+
+/// The facet the mixin [mixin] adds, null when it is not marked.
+FacetParameter? _facetOf(InterfaceType mixin) {
+  for (final annotation in mixin.element.metadata.annotations) {
+    final value = annotation.computeConstantValue();
+    if (value?.type?.element?.name != 'FiberFacetMixin') continue;
+    final kind = value?.getField('kind');
+    final name = kind?.getField('parameterName')?.toStringValue();
+    final families = kind?.getField('families')?.toListValue();
+    final getter = name == null ? null : mixin.element.getGetter(name);
+    final type = getter?.returnType;
+    if (name == null || families == null || type is! InterfaceType) return null;
+    return FacetParameter(
+      name: name,
+      type: type.element.name ?? '',
+      families: <String>[
+        for (final family in families)
+          if (_enumName(family) case final familyName?) familyName,
+      ],
+    );
+  }
+  return null;
+}
+
+/// The name of the enum value [value], such as `mobile`.
+String? _enumName(DartObject value) => value.getField('_name')?.toStringValue();
+
+/// The family the `FiberTheme` of [theme] is marked for, such as `mobile`,
+/// null when no class it extends is marked.
+String? _familyOf(ClassElement theme) {
+  for (InterfaceElement? element = theme; element != null; element = element.supertype?.element) {
+    for (final annotation in element.metadata.annotations) {
+      final value = annotation.computeConstantValue();
+      if (value?.type?.element?.name != 'FiberFamilyTheme') continue;
+      return switch (value?.getField('family')) {
+        final family? => _enumName(family),
+        null => null,
+      };
+    }
+  }
+  return null;
+}
+
+/// The constants of the `FiberIcons` of [family], found in the theme library
+/// of the family [library] imports, in the order they are written, each
+/// with its documentation.
+List<ThemeValue> _iconsOf({required LibraryElement library, required String family}) {
+  final icons = _importedClass(library: library, name: 'FiberIcons');
+  if (icons is! ClassElement || !'${icons.library.uri}'.contains('/theme/$family/')) return const <ThemeValue>[];
   return <ThemeValue>[
     for (final field in icons.fields)
       if (field.isStatic && field.isConst && field.type.element?.name == 'ThemeIcon')
@@ -182,10 +222,6 @@ const TypeChecker _colors = TypeChecker.typeNamedLiterally('FiberColors', inPack
 const TypeChecker _borders = TypeChecker.typeNamedLiterally('FiberBorders', inPackage: 'fiber_app');
 const TypeChecker _sizes = TypeChecker.typeNamedLiterally('FiberSizes', inPackage: 'fiber_app');
 const TypeChecker _iconSizes = TypeChecker.typeNamedLiterally('FamilyIconSizes', inPackage: 'fiber_app');
-const TypeChecker _interaction = TypeChecker.typeNamedLiterally('FamilyInteraction', inPackage: 'fiber_app');
-const TypeChecker _opacities = TypeChecker.typeNamedLiterally('FiberOpacities', inPackage: 'fiber_app');
-const TypeChecker _durations = TypeChecker.typeNamedLiterally('FiberDurations', inPackage: 'fiber_app');
-const TypeChecker _easings = TypeChecker.typeNamedLiterally('FiberEasings', inPackage: 'fiber_app');
 
 /// The code of the first width of the borders of [theme], the thinnest,
 /// such as `Theme.borders.thin`, or `null` when the theme has no borders

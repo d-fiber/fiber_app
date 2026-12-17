@@ -239,4 +239,67 @@ void main() {
     // Assert
     expect(find.descendant(of: find.byType(FiberBounceable), matching: find.byType(MouseRegion)), findsNothing);
   }, variant: TargetPlatformVariant.mobile());
+
+  testWidgets('a style gives the scale and the pace of its first scale feedback', (tester) async {
+    // Arrange
+    const style = FiberSurfaceStyle(
+      feedback: FiberFeedbackFacet(
+        effects: <FiberFeedbackEffect>[
+          FiberScaleFeedback(
+            scale: 0.5,
+            motion: FiberMotionSpec.timing(duration: Duration(milliseconds: 200), curve: FiberCurve.linear),
+          ),
+        ],
+      ),
+    );
+    await _pump(
+      tester,
+      FiberBounceable(
+        onTap: () {},
+        isHapticFeedbackOn: false,
+        style: style,
+        child: const ColoredBox(key: _child, color: Color(0xFF000000), child: SizedBox.square(dimension: 100)),
+      ),
+    );
+
+    // Act
+    final gesture = await tester.startGesture(tester.getCenter(find.byKey(_child)));
+    await tester.pump(kPressTimeout);
+    await tester.pump(const Duration(milliseconds: 100));
+    final halfway = _scaleOf(tester);
+    await tester.pumpAndSettle();
+    final bottom = _scaleOf(tester);
+    await gesture.up();
+    await tester.pumpAndSettle();
+
+    // Assert
+    expect(halfway, closeTo(0.75, 0.05));
+    expect(bottom, 0.5);
+  });
+
+  testWidgets('a spring of the theme or a spring of its own gives the time of the bounce', (tester) async {
+    // Arrange
+    FiberBounceable bounceable(FiberMotionSpec motion) => FiberBounceable(
+      onTap: () {},
+      isHapticFeedbackOn: false,
+      style: FiberSurfaceStyle(
+        feedback: FiberFeedbackFacet(effects: <FiberFeedbackEffect>[FiberScaleFeedback(motion: motion)]),
+      ),
+      child: const ColoredBox(key: _child, color: Color(0xFF000000), child: SizedBox.square(dimension: 100)),
+    );
+    await _pump(tester, bounceable(const FiberMotionSpec.themed(FiberSpringToken.slowSpatial)));
+
+    // Act
+    final themed = tester.state<State<FiberBounceable>>(find.byType(FiberBounceable));
+    final gesture = await tester.startGesture(tester.getCenter(find.byKey(_child)));
+    await tester.pump(kPressTimeout);
+    await tester.pumpAndSettle();
+    await gesture.up();
+    await tester.pumpAndSettle();
+    await _pump(tester, bounceable(const FiberMotionSpec.spring(duration: Duration(milliseconds: 300))));
+
+    // Assert
+    expect(themed.mounted, isTrue);
+    expect(_scaleOf(tester), 1);
+  });
 }

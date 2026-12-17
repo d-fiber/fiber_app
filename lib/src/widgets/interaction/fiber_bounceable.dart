@@ -27,7 +27,12 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'package:fiber_app/src/app/theme/shown_theme.dart';
 import 'package:fiber_app/src/widgets/interaction/fiber_pressable.dart';
+import 'package:fiber_app/src/widgets/interaction/styled_surface.dart';
+import 'package:fiber_app/src/widgets/style/values/fiber_feedback_effect.dart';
+import 'package:fiber_app/src/widgets/style/values/fiber_motion_spec.dart';
+import 'package:fiber_app/src/widgets/surface/fiber_surface_style.dart';
 import 'package:flutter/widgets.dart';
 
 /// A child that shrinks while it is pressed and springs back when it is
@@ -66,6 +71,16 @@ import 'package:flutter/widgets.dart';
 /// scroll never runs it. When the system asks for less motion, the child
 /// keeps its size and the actions still run. With [isEnabled] false, it
 /// is drawn at [disabledOpacity] and does not react.
+///
+/// A [style] gives the same values from the theme: the first scale of its
+/// feedback gives the [scale], and its timing or spring the [duration] and
+/// the [curve], and the rest of the style is drawn as a `FiberPressable`
+/// draws it. The generated `Bounceable` passes the surfaces of the theme
+/// this way:
+///
+/// ```dart
+/// FiberBounceable(style: Theme.surfaces.bounceable, onTap: provider.open, child: cover);
+/// ```
 final class FiberBounceable extends StatefulWidget {
   /// The widget that shrinks and springs back.
   final Widget child;
@@ -117,6 +132,10 @@ final class FiberBounceable extends StatefulWidget {
   /// a browser, such as [SystemMouseCursors.forbidden]; a phone shows none.
   final MouseCursor disabledCursor;
 
+  /// The look and the bounce of the child, whose facets win over the
+  /// parameters above when they set a value; none when null.
+  final FiberSurfaceStyle? style;
+
   /// A [child] that bounces when it is pressed.
   const FiberBounceable({
     required this.child,
@@ -134,6 +153,7 @@ final class FiberBounceable extends StatefulWidget {
     this.isHapticFeedbackOn = true,
     this.cursor = SystemMouseCursors.click,
     this.disabledCursor = SystemMouseCursors.basic,
+    this.style,
   });
 
   /// Whether a tap callback is set, which turns the press on.
@@ -150,23 +170,49 @@ final class FiberBounceable extends StatefulWidget {
 /// before the child starts to move.
 final class _FiberBounceableState extends State<FiberBounceable> with SingleTickerProviderStateMixin {
   /// How far the child is pressed, from 0 at rest to 1 fully pressed.
-  late final AnimationController _press = AnimationController(vsync: this, duration: widget.duration);
+  late final AnimationController _press = AnimationController(vsync: this, duration: _duration);
 
   /// [_press] along the curve of the widget, flipped on the way back.
   late final CurvedAnimation _curvedPress = CurvedAnimation(
     parent: _press,
-    curve: widget.curve,
-    reverseCurve: widget.curve.flipped,
+    curve: _curve,
+    reverseCurve: _curve.flipped,
   );
+
+  /// The bounce the style gives, null without one.
+  FiberScaleFeedback? get _feedback => switch (widget.style) {
+    final style? => StyledSurface(style).scale,
+    null => null,
+  };
+
+  /// The motion of the bounce, a spring of the theme read from it.
+  FiberMotionSpec? get _motion => switch (_feedback?.motion) {
+    final FiberThemedMotion themed => ShownTheme.current.springs.of(themed.token),
+    final motion => motion,
+  };
+
+  Duration get _duration => switch (_motion) {
+    FiberTimingMotion(:final duration?) => duration,
+    FiberSpringMotion(:final duration?) => duration,
+    _ => widget.duration,
+  };
+
+  Curve get _curve => switch (_motion) {
+    FiberTimingMotion(:final curve?) => curve,
+    _ => widget.curve,
+  };
+
+  double get _scale => _feedback?.scale ?? widget.scale;
 
   @override
   void didUpdateWidget(FiberBounceable oldWidget) {
     super.didUpdateWidget(oldWidget);
-    _press.duration = widget.duration;
-    if (widget.curve != oldWidget.curve) {
+    _press.duration = _duration;
+    final curve = _curve;
+    if (curve != _curvedPress.curve) {
       _curvedPress
-        ..curve = widget.curve
-        ..reverseCurve = widget.curve.flipped;
+        ..curve = curve
+        ..reverseCurve = curve.flipped;
     }
   }
 
@@ -226,10 +272,11 @@ final class _FiberBounceableState extends State<FiberBounceable> with SingleTick
       isHapticFeedbackOn: widget.isHapticFeedbackOn,
       cursor: widget.cursor,
       disabledCursor: widget.disabledCursor,
+      style: widget.style,
       child: ScaleTransition(
         scale: isMotionReduced
             ? const AlwaysStoppedAnimation<double>(1)
-            : Tween<double>(begin: 1, end: widget.scale).animate(_curvedPress),
+            : Tween<double>(begin: 1, end: _scale).animate(_curvedPress),
         child: widget.child,
       ),
     );

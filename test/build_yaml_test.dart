@@ -31,6 +31,8 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:fiber_app/src/tooling/widgets/builders/widgets_builder.dart';
+import 'package:fiber_app/src/tooling/widgets/model/themed_widgets.dart';
+import 'package:fiber_app/src/tooling/widgets/writing/build_yaml_outputs.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:yaml/yaml.dart';
 
@@ -93,6 +95,40 @@ void main() {
     expect(widgets['build_to'], 'source');
     expect(widgets['build_extensions'], WidgetsBuilder().buildExtensions);
     expect((widgets['build_extensions'] as YamlMap)[r'$lib$'], contains('gen/widgets/text/text.g.dart'));
+  });
+
+  test('the outputs of the widgets in build.yaml are those of the list of the widgets', () {
+    // Arrange
+    final yaml = File('build.yaml').readAsStringSync();
+
+    // Act
+    final rewritten = withWidgetsOutputs(yaml);
+
+    // Assert
+    expect(rewritten, yaml, reason: 'run dart run tool/build_yaml.dart');
+    final widgets = _builders('build.yaml')['widgets'] as YamlMap;
+    expect((widgets['build_extensions'] as YamlMap)[r'$lib$'], [
+      for (final path in widgetsFilePaths) 'gen/widgets/$path',
+    ]);
+  });
+
+  test('a build.yaml whose outputs drifted is written again, and one without the widgets is refused', () {
+    // Arrange
+    const drifted = r'''
+builders:
+  widgets:
+    import: "package:fiber_app/builder.dart"
+    build_extensions: {"$lib$": ["gen/widgets/old.g.dart"]}
+    auto_apply: dependents
+''';
+
+    // Act
+    final rewritten = withWidgetsOutputs(drifted);
+
+    // Assert
+    expect(rewritten, contains('"gen/widgets/text/text.g.dart"]}\n    auto_apply: dependents'));
+    expect(rewritten, isNot(contains('old.g.dart')));
+    expect(() => withWidgetsOutputs('builders:\n'), throwsFormatException);
   });
 
   test('the collector runs before the routes of this package', () {

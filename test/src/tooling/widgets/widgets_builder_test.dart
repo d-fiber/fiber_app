@@ -35,7 +35,7 @@ library;
 import 'package:fiber_app/src/app/theme/desktop/fiber_icons.g.dart' as desktop;
 import 'package:fiber_app/src/app/theme/mobile/fiber_icons.g.dart' as mobile;
 import 'package:fiber_app/src/app/theme/web/fiber_icons.g.dart' as web;
-import 'package:fiber_app/src/tooling/widgets/writing/widgets_library_writer.dart';
+import 'package:fiber_app/src/tooling/widgets/model/themed_widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/widgets_fixture.dart';
@@ -52,6 +52,17 @@ const String _spacing = '''
   double get small => 12;
 
   double get large => 24;
+''';
+
+const String _surfaces = '''
+  /// The surface a pressable is.
+  FiberSurfaceStyle get pressable => const FiberSurfaceStyle(sizing: FiberSizingFacet(isMinTargetKept: true));
+
+  FiberSurfaceStyle get bounceable => const FiberSurfaceStyle(
+    feedback: FiberFeedbackFacet(effects: <FiberFeedbackEffect>[FiberScaleFeedback(scale: 0.96)]),
+  );
+
+  FiberSurfaceStyle get card => const FiberSurfaceStyle(effects: FiberEffectsFacet(opacity: FiberStates.all(1)));
 ''';
 
 void main() {
@@ -364,167 +375,123 @@ final class BrandColors extends FiberActionColors {
     expect(outcome.code('layout/separator.g.dart'), contains('thickness: thickness ?? Theme.borders.thin,'));
   });
 
-  test('a theme without borders nor icon sizes keeps a line of 1 and icons of 24', () async {
+  test('a theme without borders nor icon sizes leaves the line and the icon to Fiber', () async {
     // Act
     final outcome = await fixture.build(
       scenario: 'no_borders',
       theme: mobileTheme(fonts: _fonts, spacing: _spacing, borders: '', sizes: ''),
-      usage: 'const Separator.small(), const Icon.add(size: 16),',
+      usage: 'const Separator.small(), const Icon.add(size: 16), const Icon.heart(),',
     );
 
     // Assert
     expect(outcome.compileErrors, isEmpty);
     expect(outcome.theme!.separatorThickness, isNull);
     expect(outcome.theme!.iconSize, isNull);
-    expect(outcome.code('icon/icon.g.dart'), contains('static const double defaultSize = 24;'));
+    expect(outcome.code('icon/icon.g.dart'), contains('    size: size,\n'));
+    expect(outcome.code('layout/separator.g.dart'), contains('    thickness: thickness,\n'));
   });
 
-  test('a Pressable lays the colors of the interaction and fades in the disabled opacity of the theme', () async {
+  test('a theme with surfaces gives Pressable and Bounceable one constructor per surface', () async {
     // Act
     final outcome = await fixture.build(
-      scenario: 'pressable',
-      theme: mobileTheme(fonts: _fonts, spacing: _spacing, opacities: standardOpacities),
+      scenario: 'surfaces',
+      theme: mobileTheme(fonts: _fonts, spacing: _spacing, surfaces: _surfaces),
       usage: '''
 Pressable(onTap: () {}, child: const Gap.small()),
-Pressable(onLongPress: () {}, onDoubleTap: () {}, radius: 12, isEnabled: false, color: Color(0xFF000000), child: const Gap.small()),
+Pressable.card(onTap: () {}, shape: FiberShapeFacet(shape: FiberStates.all(FiberPillShape())), child: const Gap.small()),
+Bounceable(onTap: () {}, child: const Gap.small()),
+Bounceable.card(onLongPress: () {}, isEnabled: false, child: const Gap.small()),
 ''',
     );
 
     // Assert
     expect(outcome.compileErrors, isEmpty);
-    expect(outcome.theme!.interactionCode, 'Theme.interaction');
-    expect(outcome.theme!.disabledOpacity, 'Theme.opacities.disabled');
-    final pressable = outcome.code('interaction/pressable.g.dart');
-    expect(pressable, contains("import 'package:fiber_app/fiber_app.dart' show FiberPressable;"));
-    expect(pressable, contains('    pressedColor: Theme.interaction.pressed,\n'));
-    expect(pressable, contains('    hoveredColor: Theme.interaction.hovered,\n'));
-    expect(pressable, contains('    focusedColor: Theme.interaction.focused,\n'));
-    expect(pressable, contains('    minSize: Theme.interaction.minTarget,\n'));
-    expect(pressable, contains('    disabledOpacity: Theme.opacities.disabled,\n'));
+    final styles = outcome.theme!.stylesOf('FiberSurfaces')!;
+    expect(styles.code, 'Theme.surfaces');
+    expect([for (final getter in styles.getters) getter.name], <String>['pressable', 'bounceable', 'card']);
+    final pressable = outcome.code('interaction/pressable.g.dart')!;
+    final bounceable = outcome.code('interaction/bounceable.g.dart')!;
+    expect(pressable, contains('FiberSurfaceStyle _stylePressable() => Theme.surfaces.pressable;'));
+    expect(pressable, contains('FiberSurfaceStyle _styleCard() => Theme.surfaces.card;'));
+    expect(pressable, isNot(contains('Pressable.bounceable(')));
+    expect(bounceable, contains('FiberSurfaceStyle _styleBounceable() => Theme.surfaces.bounceable;'));
+    expect(bounceable, contains('const Bounceable.card({'));
+    expect(bounceable, isNot(contains('Bounceable.pressable(')));
+    expect(pressable, contains('    style: _style().merge(\n      FiberSurfaceStyle(\n        sizing: sizing,\n'));
+    expect(pressable, contains('/// The surface a pressable is.'));
   });
 
-  test('a theme without an interaction field nor a disabled opacity gives a Pressable no color', () async {
+  test('a theme without surfaces gives Pressable and Bounceable a style with no facet', () async {
     // Act
     final outcome = await fixture.build(
-      scenario: 'pressable_bare',
-      theme: withoutInteractionField(mobileTheme(fonts: _fonts, spacing: _spacing)),
-      usage: 'Pressable(onTap: () {}, child: const Gap.small()),',
+      scenario: 'no_surfaces',
+      theme: mobileTheme(fonts: _fonts, spacing: _spacing),
+      usage: 'Pressable(onTap: () {}, child: const Gap.small()), const Bounceable(child: Gap.small()),',
     );
 
     // Assert
     expect(outcome.compileErrors, isEmpty);
-    expect(outcome.theme!.interactionCode, isNull);
-    expect(outcome.theme!.disabledOpacity, isNull);
-    final pressable = outcome.code('interaction/pressable.g.dart');
-    expect(pressable, isNot(contains('Theme.interaction')));
-    expect(pressable, isNot(contains('disabledOpacity')));
-    expect(pressable, contains('half opacity'));
+    expect(outcome.theme!.stylesOf('FiberSurfaces')!.code, isNull);
+    expect(
+      outcome.code('interaction/pressable.g.dart'),
+      contains('FiberSurfaceStyle _stylePressable() => const FiberSurfaceStyle();'),
+    );
+    expect(
+      outcome.code('interaction/bounceable.g.dart'),
+      contains('FiberSurfaceStyle _styleBounceable() => const FiberSurfaceStyle();'),
+    );
   });
 
-  test('a desktop or web theme gives Pressable and Bounceable the cursors of the mouse', () async {
-    for (final family in <String>['desktop', 'web']) {
+  test('each family gets the facets written for it, read on the mixins of the style', () async {
+    // Arrange
+    final expected = <String, List<String>>{
+      'mobile': <String>['haptics'],
+      'desktop': <String>['haptics', 'pointer', 'keyboard'],
+      'web': <String>['pointer', 'keyboard'],
+    };
+
+    for (final family in expected.keys) {
       // Act
       final outcome = await fixture.build(
-        scenario: 'cursor_$family',
+        scenario: 'facets_$family',
         theme: familyTheme(family: family, fonts: _fonts, spacing: _spacing),
-        usage: '''
-Pressable(onTap: () {}, disabledCursor: SystemMouseCursors.forbidden, child: const Gap.small()),
-Bounceable(onTap: () {}, cursor: SystemMouseCursors.basic, child: const Gap.small()),
-''',
+        usage: 'Pressable(onTap: () {}, sizing: const FiberSizingFacet(height: 40), child: const Gap.small()),',
       );
 
       // Assert
       expect(outcome.compileErrors, isEmpty, reason: family);
-      for (final path in <String>['interaction/pressable.g.dart', 'interaction/bounceable.g.dart']) {
-        final code = outcome.code(path);
-        expect(code, contains('    this.cursor = SystemMouseCursors.click,\n'), reason: path);
-        expect(code, contains('    this.disabledCursor = SystemMouseCursors.basic,\n'), reason: path);
-        expect(code, contains('    disabledCursor: disabledCursor,\n'), reason: path);
+      expect(outcome.theme!.family, family);
+      final facets = outcome.theme!.stylesOf('FiberSurfaces')!.facets;
+      expect(facets.first.name, 'sizing');
+      expect(facets.first.type, 'FiberSizingFacet');
+      expect(facets, hasLength(18));
+      final pressable = outcome.code('interaction/pressable.g.dart')!;
+      for (final name in <String>['haptics', 'pointer', 'keyboard']) {
+        final isWritten = expected[family]!.contains(name);
+        expect(pressable.contains('    this.$name,\n'), isWritten, reason: '$family $name');
       }
     }
   });
 
-  test('a mobile theme gives Pressable and Bounceable no cursor', () async {
-    // Act
-    final outcome = await fixture.build(
-      scenario: 'cursor_mobile',
-      theme: mobileTheme(fonts: _fonts, spacing: _spacing),
-      usage: 'Pressable(onTap: () {}, child: const Gap.small()), Bounceable(onTap: () {}, child: const Gap.small()),',
-    );
+  test('the generated code writes no value of design, in any family', () async {
+    for (final family in <String>['mobile', 'desktop', 'web']) {
+      // Act
+      final outcome = await fixture.build(
+        scenario: 'literals_$family',
+        theme: familyTheme(family: family, fonts: _fonts, spacing: _spacing, surfaces: _surfaces),
+      );
 
-    // Assert
-    expect(outcome.compileErrors, isEmpty);
-    for (final path in <String>['interaction/pressable.g.dart', 'interaction/bounceable.g.dart']) {
-      expect(outcome.code(path), isNot(contains('Cursor')), reason: path);
+      // Assert
+      for (final file in outcome.files) {
+        final code = [
+          for (final line in file.code.split('\n'))
+            if (!line.trimLeft().startsWith('//')) line,
+        ].join('\n');
+        expect(code, isNot(matches(RegExp(r'(?<![\w.])\d+(\.\d+)?(?![\w])'))), reason: '$family ${file.path}');
+        expect(code, isNot(contains('Duration(')), reason: '$family ${file.path}');
+        expect(code, isNot(contains('Color(')), reason: '$family ${file.path}');
+      }
     }
-  });
-
-  test('a Bounceable moves at the fastest duration and the enter easing of the theme', () async {
-    // Act
-    final outcome = await fixture.build(
-      scenario: 'bounceable',
-      theme: mobileTheme(
-        fonts: _fonts,
-        spacing: _spacing,
-        opacities: standardOpacities,
-        durations: standardDurations,
-        easings: standardEasings,
-      ),
-      usage: '''
-Bounceable(onTap: () {}, child: const Gap.small()),
-Bounceable(onTapDown: () {}, duration: Duration(seconds: 1), curve: Curves.linear, scale: 0.9, child: const Gap.small()),
-''',
-    );
-
-    // Assert
-    expect(outcome.compileErrors, isEmpty);
-    expect(outcome.theme!.pressDuration, 'Theme.durations.fastest');
-    expect(outcome.theme!.pressEasing, 'Theme.easings.enter');
-    final bounceable = outcome.code('interaction/bounceable.g.dart');
-    expect(bounceable, contains('    duration: duration ?? Theme.durations.fastest,\n'));
-    expect(bounceable, contains('    curve: curve ?? Theme.easings.enter,\n'));
-    expect(bounceable, contains('    disabledOpacity: Theme.opacities.disabled,\n'));
-    expect(bounceable, isNot(contains('Curves')));
-  });
-
-  test('a theme without those durations nor easings gives a Bounceable the pace of Fiber', () async {
-    // Act
-    final outcome = await fixture.build(
-      scenario: 'bounceable_bare',
-      theme: mobileTheme(
-        fonts: _fonts,
-        spacing: _spacing,
-        durations: '  Duration get slow => const Duration(milliseconds: 500);',
-        easings: '  Curve get enter => Curves.linear;\n\n  double get fastest => 1;',
-      ),
-      usage: 'const Bounceable(child: Gap.small()), Bounceable(onLongPress: () {}, child: const Gap.small()),',
-    );
-
-    // Assert
-    expect(outcome.compileErrors, isEmpty);
-    expect(outcome.theme!.pressDuration, isNull);
-    expect(outcome.theme!.pressEasing, 'Theme.easings.enter');
-    final bounceable = outcome.code('interaction/bounceable.g.dart');
-    expect(bounceable, contains('    this.duration = const Duration(milliseconds: 100),\n'));
-    expect(bounceable, contains('    duration: duration,\n'));
-    expect(bounceable, isNot(contains('disabledOpacity')));
-  });
-
-  test('a theme without easings gives a Bounceable a decelerating curve', () async {
-    // Act
-    final outcome = await fixture.build(
-      scenario: 'bounceable_no_easing',
-      theme: mobileTheme(fonts: _fonts, spacing: _spacing, durations: standardDurations),
-      usage: 'Bounceable(onTap: () {}, child: const Gap.small()),',
-    );
-
-    // Assert
-    expect(outcome.compileErrors, isEmpty);
-    expect(outcome.theme!.pressEasing, isNull);
-    final bounceable = outcome.code('interaction/bounceable.g.dart');
-    expect(bounceable, contains("import 'package:flutter/widgets.dart' show BuildContext, Curve, Curves,"));
-    expect(bounceable, contains('    this.curve = Curves.decelerate,\n'));
-    expect(bounceable, contains('    duration: duration ?? Theme.durations.fastest,\n'));
   });
 
   test('a library without a theme class writes nothing', () async {

@@ -106,4 +106,89 @@ void main() {
     expect(other, isNot(color));
     expect(color.toString(), allOf(contains('light:'), contains('dark:')));
   });
+
+  test('gives the colors of the contrast and of the level asked, each falling back on the color around it', () {
+    // Arrange
+    const red = Color(0xFFFF0000);
+    const green = Color(0xFF00FF00);
+    const blue = Color(0xFF0000FF);
+    const color = ThemeColor(
+      light: _white,
+      dark: _black,
+      mediumContrast: ThemeColor(light: red, dark: red),
+      highContrast: ThemeColor(light: green, dark: green),
+      elevated: ThemeColor(
+        light: blue,
+        dark: _white,
+        highContrast: ThemeColor(light: red, dark: green),
+      ),
+    );
+    const plain = ThemeColor(light: _white, dark: _black);
+
+    // Act
+    Color at(ThemeColor of, FiberContrast contrast, FiberInterfaceLevel level, {bool isDark = false}) =>
+        of.colorFor(isDark: isDark, contrast: contrast, interfaceLevel: level);
+
+    // Assert
+    expect(at(color, FiberContrast.standard, FiberInterfaceLevel.base), _white);
+    expect(at(color, FiberContrast.medium, FiberInterfaceLevel.base), red);
+    expect(at(color, FiberContrast.high, FiberInterfaceLevel.base), green);
+    expect(at(color, FiberContrast.standard, FiberInterfaceLevel.elevated, isDark: true), _white);
+    expect(at(color, FiberContrast.high, FiberInterfaceLevel.elevated, isDark: true), green);
+    expect(at(color, FiberContrast.medium, FiberInterfaceLevel.elevated), blue);
+    expect(at(plain, FiberContrast.high, FiberInterfaceLevel.elevated, isDark: true), _black);
+  });
+
+  test('color reads the contrast the app shows and the level of the scope being built', () {
+    // Arrange
+    const color = ThemeColor(
+      light: _white,
+      dark: _black,
+      highContrast: ThemeColor(light: Color(0xFF111111), dark: Color(0xFF222222)),
+      elevated: ThemeColor(light: Color(0xFF333333), dark: Color(0xFF444444)),
+    );
+    addTearDown(ShownTheme.current.reset);
+
+    // Act
+    ShownTheme.current.contrast = FiberContrast.high;
+    final high = color.color;
+    ShownTheme.current.contrast = FiberContrast.standard;
+    final elevatedDark = ShownTheme.current.runScoped(
+      isDark: true,
+      interfaceLevel: FiberInterfaceLevel.elevated,
+      build: () => color.color,
+    );
+
+    // Assert
+    expect(high, const Color(0xFF111111));
+    expect(elevatedDark, const Color(0xFF444444));
+    expect(color.color, _white);
+  });
+
+  test('withOpacity fades the colors of every contrast and level, and a dynamic accent stays one', () {
+    // Arrange
+    const color = ThemeColor(
+      light: _white,
+      dark: _black,
+      mediumContrast: ThemeColor(light: _white, dark: _black),
+      highContrast: ThemeColor(light: _white, dark: _black),
+      elevated: ThemeColor(light: _white, dark: _black),
+    );
+    const accent = ThemeColor.dynamicAccent(light: _white, dark: _black);
+
+    // Act
+    final faded = color.withOpacity(0.5);
+    final fadedAccent = accent.withOpacity(0.5);
+
+    // Assert
+    expect(faded.highContrast?.light.a, closeTo(0.5, 0.01));
+    expect(faded.mediumContrast?.dark.a, closeTo(0.5, 0.01));
+    expect(faded.elevated?.light.a, closeTo(0.5, 0.01));
+    expect(accent.isDynamicAccent, isTrue);
+    expect(accent.color, _white);
+    expect(fadedAccent.isDynamicAccent, isTrue);
+    expect(fadedAccent.light.a, closeTo(0.5, 0.01));
+    expect(color.isDynamicAccent, isFalse);
+    expect(accent, isNot(const ThemeColor(light: _white, dark: _black)));
+  });
 }

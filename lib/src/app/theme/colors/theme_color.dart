@@ -28,6 +28,8 @@
 // in legal action.
 
 import 'package:fiber_app/src/app/theme/shown_theme.dart';
+import 'package:fiber_app/src/app/theme/variants/fiber_contrast.dart';
+import 'package:fiber_app/src/app/theme/variants/fiber_interface_level.dart';
 import 'package:fiber_parity/fiber_parity.dart';
 import 'package:flutter/painting.dart';
 
@@ -43,6 +45,21 @@ import 'package:flutter/painting.dart';
 ///
 /// Icon(Icons.star, color: Theme.colors.accent);
 /// ```
+///
+/// A color may also change with the contrast the user asks the system for,
+/// and with the level of the surface it is drawn on: [mediumContrast],
+/// [highContrast] and [elevated] each give a pair of their own, and a pair
+/// left out keeps this one, so that a theme writes only the colors that
+/// need to change:
+///
+/// ```dart
+/// Color get separator => const ThemeColor(
+///   light: Color(0x6696969C),
+///   dark: Color(0x6696969C),
+///   highContrast: ThemeColor(light: Color(0xFF3C3C43), dark: Color(0xFFEBEBF5)),
+///   elevated: ThemeColor(light: Color(0x6696969C), dark: Color(0x80A0A0A8)),
+/// ).color;
+/// ```
 final class ThemeColor with Parity {
   /// The color in the light mode.
   final Color light;
@@ -50,22 +67,88 @@ final class ThemeColor with Parity {
   /// The color in the dark mode.
   final Color dark;
 
-  /// A color that changes with the mode.
-  const ThemeColor({required this.light, required this.dark});
+  /// The colors shown at [FiberContrast.medium], this color when null.
+  final ThemeColor? mediumContrast;
+
+  /// The colors shown at [FiberContrast.high], this color when null.
+  final ThemeColor? highContrast;
+
+  /// The colors shown on a surface at [FiberInterfaceLevel.elevated], such
+  /// as a sheet, this color when null; they may give their own contrast
+  /// colors too.
+  final ThemeColor? elevated;
+
+  /// Whether the color follows the accent the user picks in the system,
+  /// [light] and [dark] being shown when the system gives none.
+  final bool isDynamicAccent;
+
+  /// A color that changes with the mode, and with the contrast and the
+  /// level of its surface when given colors for them.
+  const ThemeColor({required this.light, required this.dark, this.mediumContrast, this.highContrast, this.elevated})
+    : isDynamicAccent = false;
 
   /// A color that stays [color] in both modes, such as the white of a text
   /// on a button.
-  const ThemeColor.both(Color color) : light = color, dark = color;
+  const ThemeColor.both(Color color)
+    : light = color,
+      dark = color,
+      mediumContrast = null,
+      highContrast = null,
+      elevated = null,
+      isDynamicAccent = false;
 
-  /// This color in the mode `FiberApp` shows: [light] in the light mode,
-  /// [dark] in the dark mode.
+  /// The accent color the user picks in the system, such as the accent of
+  /// macOS and Windows or the colors of Material You, or [light] and [dark]
+  /// where the system gives none.
+  ///
+  /// Until Fiber reads the accent of each system, it shows [light] and
+  /// [dark].
+  ///
+  /// ```dart
+  /// Color get primary => const ThemeColor.dynamicAccent(light: Color(0xFFFA062B), dark: Color(0xFFFF4D67)).color;
+  /// ```
+  const ThemeColor.dynamicAccent({required this.light, required this.dark})
+    : mediumContrast = null,
+      highContrast = null,
+      elevated = null,
+      isDynamicAccent = true;
+
+  /// This color as `FiberApp` shows it now: in the light or the dark mode,
+  /// at the contrast the user asks for and at the level of the surface
+  /// being built.
   ///
   /// Read it in the `build` of a widget, or in a getter the widget reads
   /// there, so that it follows the mode when `FiberApp` builds the widget
   /// again.
-  Color get color => ShownTheme.current.isDark ? dark : light;
+  Color get color {
+    final shown = ShownTheme.current;
+    return colorFor(isDark: shown.isDark, contrast: shown.contrast, interfaceLevel: shown.interfaceLevel);
+  }
 
-  /// This color with [opacity] times its own opacity, in both modes.
+  /// This color in the dark mode when [isDark], the light one otherwise, at
+  /// [contrast] and on a surface at [interfaceLevel].
+  ///
+  /// An [elevated] color is looked up first, then the color of the
+  /// contrast, each falling back on the color around it when not given:
+  ///
+  /// ```dart
+  /// separator.colorFor(isDark: true, contrast: FiberContrast.high, interfaceLevel: FiberInterfaceLevel.base);
+  /// ```
+  Color colorFor({required bool isDark, required FiberContrast contrast, required FiberInterfaceLevel interfaceLevel}) {
+    final level = switch (interfaceLevel) {
+      FiberInterfaceLevel.base => this,
+      FiberInterfaceLevel.elevated => elevated ?? this,
+    };
+    final pair = switch (contrast) {
+      FiberContrast.standard => level,
+      FiberContrast.medium => level.mediumContrast ?? level,
+      FiberContrast.high => level.highContrast ?? level,
+    };
+    return isDark ? pair.dark : pair.light;
+  }
+
+  /// This color with [opacity] times its own opacity, in both modes, at
+  /// every contrast and every level.
   ///
   /// The theme writes its softer colors this way, such as a secondary text
   /// at 60% of the main one:
@@ -73,15 +156,27 @@ final class ThemeColor with Parity {
   /// ```dart
   /// const ThemeColor(light: Color(0xFF111827), dark: Color(0xFFF9FAFB)).withOpacity(0.6).color;
   /// ```
-  ThemeColor withOpacity(double opacity) => ThemeColor(
-    light: _faded(color: light, opacity: opacity),
-    dark: _faded(color: dark, opacity: opacity),
-  );
+  ThemeColor withOpacity(double opacity) => isDynamicAccent
+      ? ThemeColor.dynamicAccent(
+          light: _faded(color: light, opacity: opacity),
+          dark: _faded(color: dark, opacity: opacity),
+        )
+      : ThemeColor(
+          light: _faded(color: light, opacity: opacity),
+          dark: _faded(color: dark, opacity: opacity),
+          mediumContrast: mediumContrast?.withOpacity(opacity),
+          highContrast: highContrast?.withOpacity(opacity),
+          elevated: elevated?.withOpacity(opacity),
+        );
 
   @override
   void props(ParityProps props) => props
     ..value('light', light)
-    ..value('dark', dark);
+    ..value('dark', dark)
+    ..value('mediumContrast', mediumContrast)
+    ..value('highContrast', highContrast)
+    ..value('elevated', elevated)
+    ..value('isDynamicAccent', isDynamicAccent);
 
   static Color _faded({required Color color, required double opacity}) => color.withValues(alpha: color.a * opacity);
 }

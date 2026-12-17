@@ -32,11 +32,15 @@ import 'package:fiber_app/src/app/platform/fiber_platform_family.dart';
 import 'package:fiber_app/src/app/theme/fiber_app_theme.dart';
 import 'package:fiber_app/src/app/theme/fonts/font_family.dart';
 import 'package:fiber_app/src/app/theme/fonts/theme_font_family.dart';
+import 'package:fiber_app/src/app/theme/springs/fiber_springs.dart';
+import 'package:fiber_app/src/app/theme/springs/standard_springs.dart';
+import 'package:fiber_app/src/app/theme/variants/fiber_contrast.dart';
+import 'package:fiber_app/src/app/theme/variants/fiber_interface_level.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 
-/// What `FiberApp` shows now: the light or the dark mode, the system it
-/// adapts to and its theme.
+/// What `FiberApp` shows now: the light or the dark mode, the contrast, the
+/// level of the surface being built, the system it adapts to and its theme.
 ///
 /// The values of a theme are read without a `BuildContext`, such as
 /// `Theme.colors.text.primary`, so they read the mode and the system
@@ -48,16 +52,32 @@ final class ShownTheme {
   /// What `FiberApp` shows now.
   static final ShownTheme current = ShownTheme._();
 
-  ShownTheme._();
+  bool _isDark = false;
+  bool? _scopedDark;
+  FiberInterfaceLevel? _scopedInterfaceLevel;
 
-  /// Whether the app shows the dark colors.
-  bool isDark = false;
+  /// The contrast the user asks the system for.
+  FiberContrast contrast = FiberContrast.standard;
 
   /// The system `FiberApp` adapts to, or null outside a `FiberApp`.
   FiberPlatform? adaptedPlatform;
 
   /// The theme `FiberApp` shows, or null outside a `FiberApp`.
   FiberAppTheme? theme;
+
+  ShownTheme._();
+
+  /// Whether the app shows the dark colors, those of the nearest
+  /// `FiberBrightnessScope` while its subtree is built.
+  bool get isDark => _scopedDark ?? _isDark;
+
+  /// Shows the dark colors of the system when [isDark], the light ones
+  /// otherwise.
+  set isDark(bool isDark) => _isDark = isDark;
+
+  /// The level of the surface being built: [FiberInterfaceLevel.base] for a
+  /// screen, [FiberInterfaceLevel.elevated] inside what opens over it.
+  FiberInterfaceLevel get interfaceLevel => _scopedInterfaceLevel ?? FiberInterfaceLevel.base;
 
   /// The system the theme adapts to.
   FiberPlatform get platform => adaptedPlatform ?? FiberPlatform.current;
@@ -74,9 +94,35 @@ final class ShownTheme {
   /// system outside a `FiberApp`.
   ThemeFontFamily get fontFamily => theme?.fontFamily ?? FontFamily.system;
 
+  /// The springs of the theme on screen, those `fiber create` writes
+  /// outside a `FiberApp` or for a theme that gives none.
+  FiberSprings get springs => theme?.springs ?? const StandardSprings();
+
+  /// Runs [build] with the dark colors when [isDark] is true, the light ones
+  /// when it is false, and on a surface at [interfaceLevel] when given, then
+  /// shows again what was shown before.
+  ///
+  /// A scope calls it around the build of its subtree, so that the colors
+  /// read there follow the scope.
+  T runScoped<T>({required T Function() build, bool? isDark, FiberInterfaceLevel? interfaceLevel}) {
+    final dark = _scopedDark;
+    final level = _scopedInterfaceLevel;
+    _scopedDark = isDark ?? dark;
+    _scopedInterfaceLevel = interfaceLevel ?? level;
+    try {
+      return build();
+    } finally {
+      _scopedDark = dark;
+      _scopedInterfaceLevel = level;
+    }
+  }
+
   /// Forgets the app, when its `FiberApp` leaves the screen.
   void reset() {
-    isDark = false;
+    _isDark = false;
+    _scopedDark = null;
+    _scopedInterfaceLevel = null;
+    contrast = FiberContrast.standard;
     adaptedPlatform = null;
     theme = null;
   }

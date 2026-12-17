@@ -27,6 +27,8 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'package:fiber_app/src/widgets/style/states/fiber_control_size.dart';
+import 'package:fiber_app/src/widgets/style/states/fiber_density.dart';
 import 'package:fiber_app/src/widgets/style/states/fiber_pointer_kind.dart';
 import 'package:fiber_app/src/widgets/style/states/fiber_position_match.dart';
 import 'package:fiber_app/src/widgets/style/states/fiber_resolve_context.dart';
@@ -77,6 +79,12 @@ final class FiberContextCondition with Parity {
   /// Whether a physical keyboard must be, or must not be, connected.
   final bool? isKeyboardConnected;
 
+  /// The sizes of controls, one of which the nearest `FiberStyleScope` must give.
+  final List<FiberControlSize>? controlSizes;
+
+  /// The densities, one of which the nearest `FiberStyleScope` must give.
+  final List<FiberDensity>? densities;
+
   /// A condition on the fields given, any context for the others.
   const FiberContextCondition({
     this.positions,
@@ -89,6 +97,8 @@ final class FiberContextCondition with Parity {
     this.pointerKinds,
     this.isMouseConnected,
     this.isKeyboardConnected,
+    this.controlSizes,
+    this.densities,
   });
 
   /// Whether [context] meets every field set.
@@ -102,7 +112,9 @@ final class FiberContextCondition with Parity {
       (isDifferentiatedWithoutColor == null || isDifferentiatedWithoutColor == context.isDifferentiatedWithoutColor) &&
       _isMetBy(pointerKinds, context.pointerKind) &&
       (isMouseConnected == null || isMouseConnected == context.isMouseConnected) &&
-      (isKeyboardConnected == null || isKeyboardConnected == context.isKeyboardConnected);
+      (isKeyboardConnected == null || isKeyboardConnected == context.isKeyboardConnected) &&
+      _isMetBy(controlSizes, context.controlSize) &&
+      _isMetBy(densities, context.density);
 
   /// This condition with those given changed; a function given sets its value, to null too.
   FiberContextCondition copyWith({
@@ -116,6 +128,8 @@ final class FiberContextCondition with Parity {
     List<FiberPointerKind>? Function()? pointerKinds,
     bool? Function()? isMouseConnected,
     bool? Function()? isKeyboardConnected,
+    List<FiberControlSize>? Function()? controlSizes,
+    List<FiberDensity>? Function()? densities,
   }) => FiberContextCondition(
     positions: positions == null ? this.positions : positions(),
     windowClasses: windowClasses == null ? this.windowClasses : windowClasses(),
@@ -129,6 +143,8 @@ final class FiberContextCondition with Parity {
     pointerKinds: pointerKinds == null ? this.pointerKinds : pointerKinds(),
     isMouseConnected: isMouseConnected == null ? this.isMouseConnected : isMouseConnected(),
     isKeyboardConnected: isKeyboardConnected == null ? this.isKeyboardConnected : isKeyboardConnected(),
+    controlSizes: controlSizes == null ? this.controlSizes : controlSizes(),
+    densities: densities == null ? this.densities : densities(),
   );
 
   @override
@@ -142,7 +158,9 @@ final class FiberContextCondition with Parity {
     ..value('isDifferentiatedWithoutColor', isDifferentiatedWithoutColor)
     ..value('pointerKinds', pointerKinds)
     ..value('isMouseConnected', isMouseConnected)
-    ..value('isKeyboardConnected', isKeyboardConnected);
+    ..value('isKeyboardConnected', isKeyboardConnected)
+    ..value('controlSizes', controlSizes)
+    ..value('densities', densities);
 
   bool _isPositionMet(FiberResolveContext context) {
     final positions = this.positions;

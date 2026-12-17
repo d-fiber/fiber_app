@@ -30,6 +30,7 @@
 import 'package:fiber_app/src/app/platform/fiber_platform_family.dart';
 import 'package:fiber_app/src/app/theme/change/theme_change_animation.dart';
 import 'package:fiber_app/src/app/theme/fonts/theme_font_family.dart';
+import 'package:fiber_app/src/app/theme/springs/fiber_springs.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 
@@ -92,4 +93,8 @@ abstract base class FiberAppTheme {
   /// The color laid over a widget of Material that has the focus.
   @internal
   Color get focusedColor;
+
+  /// The springs the widgets move with when a style names one.
+  @internal
+  FiberSprings get springs;
 }

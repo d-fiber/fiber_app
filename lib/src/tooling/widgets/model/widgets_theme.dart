@@ -27,7 +27,10 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'package:fiber_app/src/tooling/widgets/model/theme_code.dart';
+import 'package:fiber_app/src/tooling/widgets/model/theme_styles.dart';
 import 'package:fiber_app/src/tooling/widgets/model/theme_value.dart';
+import 'package:fiber_app/src/tooling/widgets/model/value_source.dart';
 
 /// What the widgets of the app are generated from: the names of its theme,
 /// read in `lib/src/common/theme/theme.dart`.
@@ -39,21 +42,19 @@ import 'package:fiber_app/src/tooling/widgets/model/theme_value.dart';
 /// final theme = WidgetsTheme(
 ///   library: Uri.parse('package:app/src/common/theme/theme.dart'),
 ///   themeClass: 'Theme',
+///   family: 'mobile',
 ///   fontsCode: 'Theme.fonts',
 ///   fonts: [ThemeValue(name: 'title1', docs: [])],
 ///   spacingCode: 'Theme.spacing',
 ///   spaces: [ThemeValue(name: 'small', docs: [])],
+///   iconsLibrary: Uri.parse('package:fiber_app/theme/mobile.dart'),
+///   icons: [ThemeValue(name: 'add', docs: [])],
 ///   textColor: 'Theme.colors.text.primary',
 ///   linkColor: 'Theme.colors.action.link',
 ///   separatorColor: 'Theme.colors.outline.separator',
 ///   separatorThickness: 'Theme.borders.thin',
-///   iconsLibrary: Uri.parse('package:fiber_app/theme/mobile.dart'),
-///   icons: [ThemeValue(name: 'add', docs: [])],
 ///   iconSize: 'Theme.sizes.icon.standard',
-///   interactionCode: 'Theme.interaction',
-///   disabledOpacity: 'Theme.opacities.disabled',
-///   pressDuration: 'Theme.durations.fastest',
-///   pressEasing: 'Theme.easings.enter',
+///   styles: [],
 /// );
 /// ```
 final class WidgetsTheme {
@@ -63,10 +64,14 @@ final class WidgetsTheme {
   /// The name of the theme class of the app, such as `Theme`.
   final String themeClass;
 
+  /// The family of devices the theme is made for, `mobile`, `desktop` or
+  /// `web`, read on the `FiberTheme` it extends.
+  final String family;
+
   /// The code that reads the fonts, such as `Theme.fonts`.
   final String fontsCode;
 
-  /// Every style of text of the fonts, one `Text` constructor each.
+  /// Every style of text of the fonts, one constructor each.
   final List<ThemeValue> fonts;
 
   /// The code that reads the spaces, such as `Theme.spacing`.
@@ -76,6 +81,14 @@ final class WidgetsTheme {
   /// constructor each.
   final List<ThemeValue> spaces;
 
+  /// The theme library of the family of the app, such as
+  /// `package:fiber_app/theme/mobile.dart`, which gives its `FiberIcons`.
+  final Uri iconsLibrary;
+
+  /// Every icon of the `FiberIcons` of [iconsLibrary], one `Icon`
+  /// constructor each.
+  final List<ThemeValue> icons;
+
   /// The code of the color of a text that gives none.
   final String textColor;
 
@@ -83,69 +96,74 @@ final class WidgetsTheme {
   /// action, and of the button that opens a long text.
   final String linkColor;
 
-  /// The code of the color of a separator that gives none, `null` when the
+  /// The code of the color of a separator that gives none, null when the
   /// theme has none: each `Separator` then asks for its color.
   final String? separatorColor;
 
   /// The code of the thickness of a separator that gives none, the first
-  /// width of the borders, the thinnest; `null` when the theme has no
-  /// borders: each `Separator` then draws a line of 1.
+  /// width of the borders, the thinnest; null when the theme has no
+  /// borders: the line is then as thick as Fiber draws it.
   final String? separatorThickness;
 
-  /// The theme library of the family of the app, such as
-  /// `package:fiber_app/theme/mobile.dart`, which gives its `FiberIcons`;
-  /// `null` when the theme imports none.
-  final Uri? iconsLibrary;
-
-  /// Every icon of the `FiberIcons` of [iconsLibrary], one `Icon`
-  /// constructor each.
-  final List<ThemeValue> icons;
-
   /// The code of the size of an icon that gives none, the `standard` of
-  /// the group of icon sizes of the theme, which follows the system the
-  /// app runs on; `null` when the theme has none: each `Icon` then draws
-  /// at 24.
+  /// the group of icon sizes of the theme; null when the theme has none:
+  /// the icon is then as large as Fiber draws it.
   final String? iconSize;
 
-  /// The code that reads the interaction, such as `Theme.interaction`,
-  /// whose colors `Pressable` lays over its child and whose smallest
-  /// target it keeps; `null` when the theme has none: `Pressable` then
-  /// lays no color.
-  final String? interactionCode;
-
-  /// The code of the opacity of a disabled `Pressable` and `Bounceable`,
-  /// such as `Theme.opacities.disabled`; `null` when the theme has none:
-  /// they then fade to half.
-  final String? disabledOpacity;
-
-  /// The code of the time a `Bounceable` takes to shrink, such as
-  /// `Theme.durations.fastest`; `null` when the theme has none: it then
-  /// takes 100 milliseconds.
-  final String? pressDuration;
-
-  /// The code of the curve a `Bounceable` shrinks along, such as
-  /// `Theme.easings.enter`; `null` when the theme has none: it then
-  /// decelerates.
-  final String? pressEasing;
+  /// The styles of the parts the styled widgets are built on, one for each
+  /// part, whether the theme has it or not.
+  final List<ThemeStyles> styles;
 
   /// The names of a theme.
   const WidgetsTheme({
     required this.library,
     required this.themeClass,
+    required this.family,
     required this.fontsCode,
     required this.fonts,
     required this.spacingCode,
     required this.spaces,
+    required this.iconsLibrary,
+    required this.icons,
     required this.textColor,
     required this.linkColor,
     required this.separatorColor,
     required this.separatorThickness,
-    required this.iconsLibrary,
-    required this.icons,
     required this.iconSize,
-    required this.interactionCode,
-    required this.disabledOpacity,
-    required this.pressDuration,
-    required this.pressEasing,
+    required this.styles,
   });
+
+  /// The code of [code] in this theme, null when the theme lacks it.
+  String? codeOf(ThemeCode code) => switch (code) {
+    ThemeCode.textColor => textColor,
+    ThemeCode.linkColor => linkColor,
+    ThemeCode.separatorColor => separatorColor,
+    ThemeCode.separatorThickness => separatorThickness,
+    ThemeCode.iconSize => iconSize,
+  };
+
+  /// The values of [source].
+  List<ThemeValue> valuesOf(ValueSource source) => switch (source) {
+    ValueSource.fonts => fonts,
+    ValueSource.spaces => spaces,
+    ValueSource.icons => icons,
+  };
+
+  /// The code that reads the part of [source], such as `Theme.fonts`.
+  String partCodeOf(ValueSource source) => switch (source) {
+    ValueSource.fonts => fontsCode,
+    ValueSource.spaces => spacingCode,
+    ValueSource.icons => 'FiberIcons',
+  };
+
+  /// The styles of the part whose Fiber class is [part], null when no
+  /// styled widget is built on it.
+  ThemeStyles? stylesOf(String part) {
+    for (final entry in styles) {
+      if (entry.part == part) {
+        return entry;
+      }
+    }
+    return null;
+  }
 }
