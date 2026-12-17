@@ -32,7 +32,7 @@ import 'package:fiber_provider_devtools/src/controller/timeline/timeline_kind.da
 import 'package:fiber_provider_devtools/src/model/ids/notifier_id.dart';
 import 'package:fiber_provider_devtools/src/model/stats/notifier_info.dart';
 import 'package:fiber_provider_devtools/src/views/widgets/labeled_checkbox.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The filters of the timeline, its pause and clear buttons, and how many
 /// events are shown.

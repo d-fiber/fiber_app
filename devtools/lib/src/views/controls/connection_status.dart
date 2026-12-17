@@ -28,7 +28,7 @@
 // in legal action.
 
 import 'package:fiber_provider_devtools/src/controller/provider_controller.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// How the extension sees the app, as the controls bar shows it.
 enum ConnectionStatus {

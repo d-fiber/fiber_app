@@ -19,4 +19,4 @@ Call `ProviderDebug.enable()` in `main`, run the app in debug mode with `flutter
 
 The Provider DevTools documentation describes each view of the tab and how to find useless rebuilds and notifies.
 
-For maintainers, fiber_provider_devtools internals describes how the tab is built. Unlike `fiber_app`, its libraries import `package:flutter/material.dart` on purpose: `devtools_app_shared` and `devtools_extensions` 0.5, which the tab is built on, give their theme and widgets with the Material types of Flutter, not those of `material_ui`, so the tab moves to `material_ui` with their 0.6 ([#19](https://github.com/d-fiber/fiber_app/issues/19)). The changes are in [CHANGELOG.md](CHANGELOG.md).
+For maintainers, fiber_provider_devtools internals describes how the tab is built. The changes are in [CHANGELOG.md](CHANGELOG.md).

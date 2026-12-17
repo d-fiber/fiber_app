@@ -30,7 +30,7 @@
 import 'package:devtools_extensions/devtools_extensions.dart';
 import 'package:fiber_provider_devtools/src/service/vm/vm_provider_service.dart';
 import 'package:fiber_provider_devtools/src/views/app/provider_dev_tools_body.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The extension connected to the app that DevTools inspects.
 ///

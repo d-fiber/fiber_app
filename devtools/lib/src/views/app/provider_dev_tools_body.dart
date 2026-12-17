@@ -30,7 +30,7 @@
 import 'package:fiber_provider_devtools/src/controller/provider_controller.dart';
 import 'package:fiber_provider_devtools/src/service/provider_service.dart';
 import 'package:fiber_provider_devtools/src/views/app/provider_screen.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The whole extension for a [service]: creates the controller, shows the
 /// screen, and disposes the controller with it.

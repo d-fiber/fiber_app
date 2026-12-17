@@ -32,8 +32,8 @@ import 'dart:async';
 import 'package:fiber_provider_devtools/src/service/offline/fake_provider_service.dart';
 import 'package:fiber_provider_devtools/src/service/offline/recorded_session.dart';
 import 'package:fiber_provider_devtools/src/views/app/provider_dev_tools_body.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The extension without an app: it replays the recorded session of
 /// `assets/recorded/session.json` in a loop.

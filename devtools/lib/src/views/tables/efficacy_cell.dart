@@ -29,7 +29,7 @@
 
 import 'package:fiber_provider_devtools/src/model/stats/consumer_info.dart';
 import 'package:fiber_provider_devtools/src/model/stats/efficacy.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The efficacy verdict of a builder: an icon, the first runtime hint or the
 /// verdict, and every hint in a tooltip.

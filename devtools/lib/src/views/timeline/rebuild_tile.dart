@@ -32,7 +32,7 @@ import 'package:fiber_provider_devtools/src/model/stats/notifier_info.dart';
 import 'package:fiber_provider_devtools/src/views/style/style_tokens.dart';
 import 'package:fiber_provider_devtools/src/views/timeline/timeline_tile_frame.dart';
 import 'package:fiber_provider_devtools/src/views/widgets/reason_chip.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A row of the timeline for one build of a `ProviderBuilder`: its label,
 /// reason, notifier, the changes of the selected value and the origin of the
