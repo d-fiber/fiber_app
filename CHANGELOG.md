@@ -1,8 +1,37 @@
-## 2.1.0
+## 3.0.0
+
+2.1.0 was tagged but never published: its changes ship here, under a major version, because they remove names that apps of 2.x use.
 
 ### Breaking changes
 
-* `fiber_app.dart` no longer exports `FilledButton` and `FloatingActionButton`, the buttons of Material that Fiber now draws itself: an app writes its own `Button` and `IconButton`, generated from the buttons of its theme. A package that still needs them imports `package:material_ui/material_ui.dart`.
+* `fiber_app.dart` no longer exports `FilledButton` and `FloatingActionButton`, the buttons of Material that Fiber now draws itself. An app writes its own `Button` and `IconButton`, generated from the buttons of its theme.
+* `fiber_app.dart` now exports `ButtonStyle`, the style of a Fiber button: a file that also imports all of `package:material_ui/material_ui.dart` sees two `ButtonStyle` and imports the names it needs from Material with `show`.
+
+### Migration
+
+1. Add the buttons part of the theme, `lib/src/common/theme/buttons.dart`, and hold it in the theme with `static const Buttons buttons = Buttons();`:
+
+   ```dart
+   final class Buttons extends BaseButtons {
+     const Buttons();
+
+     ButtonStyle get primary => ButtonStyle(/* every facet written out */);
+
+     IconButtonStyle get filled => IconButtonStyle(/* every facet written out */);
+   }
+   ```
+
+2. Run `dart run fiber_app:build`: it writes `Button` and `IconButton` into `lib/gen/widgets/button/`, one constructor per getter.
+3. Replace the Material buttons:
+
+   | Before | After |
+   | --- | --- |
+   | `FilledButton(onPressed: save, child: Text(S.task.save))` | `Button.primary(S.task.save, onTap: save)` |
+   | `FloatingActionButton(onPressed: add, child: Icon.add())` | `IconButton.filled(icon: Icon.add(), tooltip: S.task.add, onTap: add)` |
+   | `find.byType(FilledButton)` in a test | `find.byType(Button)` |
+   | `find.byType(FloatingActionButton)` in a test | `find.byType(IconButton)` |
+
+   A screen that keeps a Material button imports it with `import 'package:material_ui/material_ui.dart' show FilledButton;`.
 
 ### Changes
 
