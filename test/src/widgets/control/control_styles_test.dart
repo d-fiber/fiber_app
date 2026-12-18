@@ -106,4 +106,45 @@ void main() {
     expect(checkbox.merge(const CheckboxStyle(track: ControlPartStyle())).parts, hasLength(2));
     expect(radio.merge(radio), radio);
   });
+
+  test('the part styles and a segment copy and merge field by field', () {
+    // Arrange
+    const part = ControlPartStyle(sizing: SizingFacet(width: 10), shape: ShapeFacet());
+    const segment = SegmentStyle(spacing: SpacingFacet(gap: 4), feedback: FeedbackFacet());
+    const divider = DividerPartStyle(separator: SeparatorFacet(thickness: 1));
+    const day = Segment(label: 'Day', tooltip: 'Today');
+    const frame = SegmentedControlStyle(sizing: SizingFacet(height: 32), segment: segment);
+
+    // Act
+    final parts = <Object>[
+      part.merge(const ControlPartStyle(border: BorderFacet())).copyWith(shadow: () => const ShadowFacet()),
+      segment
+          .merge(const SegmentStyle(typography: TypographyFacet(maxLines: 1)))
+          .copyWith(foreground: () => const ForegroundFacet()),
+      divider.merge(const DividerPartStyle(separator: SeparatorFacet(indent: 2))).copyWith(),
+      day.merge(const Segment(label: 'Days')).copyWith(icon: () => null),
+      frame.merge(const SegmentedControlStyle(divider: divider)).copyWith(sizing: () => null),
+    ];
+
+    // Assert
+    expect(parts, <Object>[
+      const ControlPartStyle(
+        sizing: SizingFacet(width: 10),
+        shape: ShapeFacet(),
+        border: BorderFacet(),
+        shadow: ShadowFacet(),
+      ),
+      const SegmentStyle(
+        spacing: SpacingFacet(gap: 4),
+        typography: TypographyFacet(maxLines: 1),
+        foreground: ForegroundFacet(),
+        feedback: FeedbackFacet(),
+      ),
+      const DividerPartStyle(separator: SeparatorFacet(thickness: 1, indent: 2)),
+      const Segment(label: 'Days', tooltip: 'Today'),
+      const SegmentedControlStyle(segment: segment, divider: divider),
+    ]);
+    expect(divider.merge(null), divider);
+    expect(day.copyWith(label: 'Night').label, 'Night');
+  });
 }
