@@ -9,6 +9,7 @@ analyzer:
     strict-inference: true
     strict-raw-types: true
   errors:
+    avoid_types_on_closure_parameters: warning
     included_file_warning: ignore
 linter:
   rules:
@@ -41,8 +42,6 @@ linter:
     no_default_cases: false
 
     prefer_asserts_with_message: false
-
-    avoid_types_on_closure_parameters: false
 
     diagnostic_describe_all_properties: false
 
