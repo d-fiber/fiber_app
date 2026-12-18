@@ -33,7 +33,7 @@ import 'package:fiber_app/src/app/theme/mobile/base_theme.dart' as mobile;
 import 'package:fiber_app/src/app/theme/web/base_theme.dart' as web;
 import 'package:fiber_app/testing.dart';
 import 'package:flutter/foundation.dart' show TargetPlatform;
-import 'package:flutter/widgets.dart' show BuildContext, Builder, ScrollBehavior, ScrollConfiguration, WidgetState;
+import 'package:flutter/widgets.dart' show Builder, ScrollBehavior, ScrollConfiguration, WidgetState;
 import 'package:material_ui/material_ui.dart' show Text, Theme, ThemeData;
 
 /// What the pages below `AppRoot` read of the theme: the theme of
@@ -52,7 +52,7 @@ Future<_Read> _pump(WidgetTester tester, {AppTheme? theme}) async {
         path: '/home',
         view: Text,
         build: (_) => Builder(
-          builder: (BuildContext context) {
+          builder: (context) {
             read
               ..material = Theme.of(context)
               ..scroll = ScrollConfiguration.of(context);
