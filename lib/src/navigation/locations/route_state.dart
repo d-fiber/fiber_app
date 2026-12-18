@@ -28,8 +28,8 @@
 // in legal action.
 
 import 'package:fiber_app/src/navigation/locations/route_folder.dart';
+import 'package:fiber_app/src/navigation/locations/route_pattern.dart';
 import 'package:fiber_app/src/navigation/locations/url_decoding.dart';
-import 'package:fiber_app/src/navigation/matching/route_pattern.dart';
 import 'package:flutter/foundation.dart';
 
 /// A screen of the stack, or the location a navigation goes to: its URL,

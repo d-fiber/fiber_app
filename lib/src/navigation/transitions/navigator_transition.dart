@@ -27,10 +27,10 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/navigation/pages/entry_route_page.dart';
 import 'package:fiber_app/src/navigation/transitions/routes/apple_system_entry_route.dart';
 import 'package:fiber_app/src/navigation/transitions/routes/cupertino_entry_route.dart';
 import 'package:fiber_app/src/navigation/transitions/routes/custom_entry_route.dart';
+import 'package:fiber_app/src/navigation/transitions/routes/entry_route_page.dart';
 import 'package:fiber_app/src/navigation/transitions/routes/fade_entry_route.dart';
 import 'package:fiber_app/src/navigation/transitions/routes/instant_entry_route.dart';
 import 'package:fiber_app/src/navigation/transitions/routes/material_entry_route.dart';

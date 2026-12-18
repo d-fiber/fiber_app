@@ -27,9 +27,9 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'package:fiber_app/src/navigation/errors/app_router_error.dart';
 import 'package:fiber_app/src/navigation/locations/route_state.dart';
 import 'package:fiber_app/src/navigation/matching/route_matcher.dart';
-import 'package:fiber_app/src/navigation/router/app_router_error.dart';
 import 'package:flutter/foundation.dart';
 
 /// Sends a navigation elsewhere: returns the location to open instead of
