@@ -28,10 +28,10 @@
 // in legal action.
 
 import 'package:fiber_app/src/testing/model_test/find_notifier_model_failure.dart';
-import 'package:fiber_app/src/testing/model_test/model_test_result.dart';
-import 'package:fiber_app/src/testing/model_test/notifier_action.dart';
-import 'package:fiber_app/src/testing/model_test/notifier_invariant.dart';
-import 'package:fiber_app/src/testing/model_test/notifier_snapshot.dart';
+import 'package:fiber_app/src/testing/model_test/run/model_test_result.dart';
+import 'package:fiber_app/src/testing/model_test/spec/notifier_action.dart';
+import 'package:fiber_app/src/testing/model_test/spec/notifier_invariant.dart';
+import 'package:fiber_app/src/testing/model_test/spec/notifier_snapshot.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 

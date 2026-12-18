@@ -27,7 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/media/assets/data/gen_asset_csv_delimiter.dart';
+import 'package:fiber_app/src/media/assets/reading/gen_asset_csv_delimiter.dart';
 
 /// The rows of the CSV [text], each a list of its cells, its cells split
 /// by [delimiter].

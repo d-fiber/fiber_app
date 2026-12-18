@@ -31,12 +31,12 @@ import 'package:fiber_app/src/tooling/shared/command/change_approval.dart';
 import 'package:fiber_app/src/tooling/shared/command/command_name.dart';
 import 'package:fiber_app/src/tooling/shared/console/command_console.dart';
 import 'package:fiber_app/src/tooling/shared/files/dart_files.dart';
-import 'package:fiber_app/src/tooling/strings/code/package_file_writer.dart';
 import 'package:fiber_app/src/tooling/strings/command/csv_command.dart';
 import 'package:fiber_app/src/tooling/strings/csv/strings_csv.dart';
 import 'package:fiber_app/src/tooling/strings/errors/command_failure.dart';
 import 'package:fiber_app/src/tooling/strings/options/string_option.dart';
 import 'package:fiber_app/src/tooling/strings/options/string_options.dart';
+import 'package:fiber_app/src/tooling/strings/output/package_file_writer.dart';
 import 'package:fiber_app_lints/strings.dart';
 import 'package:path/path.dart' as p;
 

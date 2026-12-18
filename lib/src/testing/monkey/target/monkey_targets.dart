@@ -27,8 +27,8 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/testing/monkey/monkey_weights.dart';
-import 'package:fiber_app/src/testing/monkey/target/monkey_target_filter.dart';
+import 'package:fiber_app/src/testing/monkey/settings/monkey_target_filter.dart';
+import 'package:fiber_app/src/testing/monkey/settings/monkey_weights.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';

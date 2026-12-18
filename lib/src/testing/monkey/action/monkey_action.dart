@@ -32,7 +32,7 @@ import 'dart:math' as math;
 
 import 'package:fiber_app/src/testing/common/failure_text.dart';
 import 'package:fiber_app/src/testing/monkey/action/monkey_action_context.dart';
-import 'package:fiber_app/src/testing/monkey/monkey_weights.dart';
+import 'package:fiber_app/src/testing/monkey/settings/monkey_weights.dart';
 import 'package:fiber_app/src/testing/monkey/target/monkey_targets.dart';
 import 'package:fiber_app/src/testing/monkey/target/target_description.dart';
 import 'package:fiber_app/src/testing/monkey/target/target_position.dart';

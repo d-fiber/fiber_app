@@ -28,7 +28,7 @@
 // in legal action.
 
 import 'package:fiber_app/src/state/debug/trace/stack_frames.dart' show debugNotifyOrigin;
-import 'package:fiber_app/src/testing/model_test/notifier_snapshot.dart';
+import 'package:fiber_app/src/testing/model_test/spec/notifier_snapshot.dart';
 import 'package:flutter/foundation.dart';
 
 /// Watches the notifies of a notifier and keeps the origin of each one

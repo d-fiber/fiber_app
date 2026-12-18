@@ -30,12 +30,12 @@
 import 'dart:math' as math;
 
 import 'package:fiber_app/src/testing/common/random_seed.dart';
-import 'package:fiber_app/src/testing/model_test/model_test_failure.dart';
-import 'package:fiber_app/src/testing/model_test/model_test_result.dart';
 import 'package:fiber_app/src/testing/model_test/run/model_outcome.dart';
 import 'package:fiber_app/src/testing/model_test/run/model_run_failure.dart';
 import 'package:fiber_app/src/testing/model_test/run/model_runner.dart';
-import 'package:fiber_app/src/testing/model_test/step/model_shrinker.dart';
+import 'package:fiber_app/src/testing/model_test/run/model_shrinker.dart';
+import 'package:fiber_app/src/testing/model_test/run/model_test_failure.dart';
+import 'package:fiber_app/src/testing/model_test/run/model_test_result.dart';
 import 'package:fiber_app/src/testing/model_test/step/step_source.dart';
 import 'package:flutter/foundation.dart';
 

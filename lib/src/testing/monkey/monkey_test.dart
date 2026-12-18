@@ -32,7 +32,7 @@ import 'package:fiber_app/src/testing/common/random_seed.dart';
 import 'package:fiber_app/src/testing/monkey/monkey.dart';
 import 'package:fiber_app/src/testing/monkey/monkey_observer.dart';
 import 'package:fiber_app/src/testing/monkey/monkey_report.dart';
-import 'package:fiber_app/src/testing/monkey/monkey_weights.dart';
+import 'package:fiber_app/src/testing/monkey/settings/monkey_weights.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 

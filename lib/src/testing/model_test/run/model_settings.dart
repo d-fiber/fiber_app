@@ -27,9 +27,9 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/testing/model_test/notifier_action.dart';
-import 'package:fiber_app/src/testing/model_test/notifier_invariant.dart';
-import 'package:fiber_app/src/testing/model_test/notifier_snapshot.dart';
+import 'package:fiber_app/src/testing/model_test/spec/notifier_action.dart';
+import 'package:fiber_app/src/testing/model_test/spec/notifier_invariant.dart';
+import 'package:fiber_app/src/testing/model_test/spec/notifier_snapshot.dart';
 import 'package:flutter/foundation.dart';
 
 /// The settings of the runs of one `notifierModelTest`, read by each run

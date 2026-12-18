@@ -29,11 +29,11 @@
 
 import 'package:fiber_app/fiber_app.dart';
 import 'package:fiber_app/src/navigation/matching/route_matcher.dart';
+import 'package:fiber_app/src/tooling/navigator/builders/routes_library_writer.dart';
 import 'package:fiber_app/src/tooling/navigator/model/dart_code.dart';
 import 'package:fiber_app/src/tooling/navigator/model/url_value_kind.dart';
 import 'package:fiber_app/src/tooling/navigator/model/view_declaration.dart';
 import 'package:fiber_app/src/tooling/navigator/model/view_parameter.dart';
-import 'package:fiber_app/src/tooling/navigator/writing/routes_library_writer.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
