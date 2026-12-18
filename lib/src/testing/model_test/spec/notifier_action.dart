@@ -29,7 +29,7 @@
 
 import 'dart:async';
 
-import 'package:fiber_app/src/testing/model_test/model_random.dart';
+import 'package:fiber_app/src/testing/model_test/spec/model_random.dart';
 import 'package:flutter/foundation.dart';
 
 /// One action of `notifierModelTest`: [run] calls methods of the notifier

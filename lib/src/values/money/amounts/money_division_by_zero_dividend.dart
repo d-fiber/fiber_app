@@ -28,7 +28,7 @@
 // in legal action.
 
 import 'package:fiber_app/src/values/money/amounts/money.dart';
-import 'package:fiber_app/src/values/money/errors/money_error.dart';
+import 'package:fiber_app/src/values/money/amounts/money_error.dart';
 
 /// The amount a [MoneyDivisionByZeroError] reports, as a [Money].
 extension MoneyDivisionByZeroDividendExtension on MoneyDivisionByZeroError {

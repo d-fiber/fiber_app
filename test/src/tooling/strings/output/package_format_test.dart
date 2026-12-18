@@ -29,7 +29,7 @@
 
 import 'dart:io';
 
-import 'package:fiber_app/src/tooling/strings/code/package_format.dart';
+import 'package:fiber_app/src/tooling/strings/output/package_format.dart';
 import 'package:fiber_app_lints/strings.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;

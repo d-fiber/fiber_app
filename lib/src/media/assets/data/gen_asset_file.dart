@@ -29,10 +29,10 @@
 
 import 'package:fiber_app/src/media/assets/asset_at_path.dart';
 import 'package:fiber_app/src/media/assets/data/gen_asset_content.dart';
-import 'package:fiber_app/src/media/assets/data/gen_asset_csv_delimiter.dart';
 import 'package:fiber_app/src/media/assets/errors/gen_asset_exception.dart';
 import 'package:fiber_app/src/media/assets/reading/asset_text.dart';
 import 'package:fiber_app/src/media/assets/reading/csv_rows.dart';
+import 'package:fiber_app/src/media/assets/reading/gen_asset_csv_delimiter.dart';
 import 'package:fiber_parity/fiber_parity.dart';
 import 'package:flutter/services.dart';
 

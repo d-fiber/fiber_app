@@ -27,7 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/testing/model_test/model_test_failure.dart';
+import 'package:fiber_app/src/testing/model_test/run/model_test_failure.dart';
 import 'package:flutter/foundation.dart';
 
 /// The result of `findNotifierModelFailure` and `runNotifierModelTest`.

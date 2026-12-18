@@ -30,10 +30,10 @@
 import 'dart:io';
 
 import 'package:fiber_app/src/tooling/shared/files/project_path.dart';
-import 'package:fiber_app/src/tooling/strings/code/package_file_writer.dart';
-import 'package:fiber_app/src/tooling/strings/code/package_format.dart';
 import 'package:fiber_app/src/tooling/strings/csv/csv_decoding.dart';
 import 'package:fiber_app/src/tooling/strings/errors/command_failure.dart';
+import 'package:fiber_app/src/tooling/strings/output/package_file_writer.dart';
+import 'package:fiber_app/src/tooling/strings/output/package_format.dart';
 import 'package:fiber_app_lints/strings.dart';
 import 'package:path/path.dart' as p;
 

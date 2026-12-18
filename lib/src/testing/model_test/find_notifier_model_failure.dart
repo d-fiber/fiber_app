@@ -28,14 +28,14 @@
 // in legal action.
 
 import 'package:fiber_app/src/testing/common/random_seed.dart';
-import 'package:fiber_app/src/testing/model_test/model_test_result.dart';
-import 'package:fiber_app/src/testing/model_test/notifier_action.dart';
-import 'package:fiber_app/src/testing/model_test/notifier_invariant.dart';
-import 'package:fiber_app/src/testing/model_test/notifier_snapshot.dart';
 import 'package:fiber_app/src/testing/model_test/run/model_failure_search.dart';
 import 'package:fiber_app/src/testing/model_test/run/model_run_mode.dart';
 import 'package:fiber_app/src/testing/model_test/run/model_runner.dart';
 import 'package:fiber_app/src/testing/model_test/run/model_settings.dart';
+import 'package:fiber_app/src/testing/model_test/run/model_test_result.dart';
+import 'package:fiber_app/src/testing/model_test/spec/notifier_action.dart';
+import 'package:fiber_app/src/testing/model_test/spec/notifier_invariant.dart';
+import 'package:fiber_app/src/testing/model_test/spec/notifier_snapshot.dart';
 import 'package:flutter/foundation.dart';
 
 /// Runs a model test like `runNotifierModelTest`, but returns the failure in

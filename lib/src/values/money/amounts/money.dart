@@ -35,9 +35,9 @@ import 'package:fiber_app/src/values/kit_common/arithmetic/rounding_mode.dart';
 import 'package:fiber_app/src/values/kit_common/arithmetic/safe_integer.dart';
 import 'package:fiber_app/src/values/kit_common/comparison/ordered.dart';
 import 'package:fiber_app/src/values/kit_common/errors/share_error.dart';
+import 'package:fiber_app/src/values/money/amounts/money_error.dart';
 import 'package:fiber_app/src/values/money/amounts/money_text.dart';
 import 'package:fiber_app/src/values/money/currency/currency.g.dart';
-import 'package:fiber_app/src/values/money/errors/money_error.dart';
 import 'package:meta/meta.dart';
 
 /// An amount of money in one [Currency], counted in whole minor units: cents

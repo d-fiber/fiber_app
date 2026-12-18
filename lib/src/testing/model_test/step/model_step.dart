@@ -27,7 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/testing/model_test/notifier_action.dart';
+import 'package:fiber_app/src/testing/model_test/spec/notifier_action.dart';
 import 'package:flutter/foundation.dart';
 
 /// One step of a model test run, as replayed while shrinking: the action

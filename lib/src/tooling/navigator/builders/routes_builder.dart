@@ -30,8 +30,8 @@
 import 'dart:convert';
 
 import 'package:build/build.dart';
+import 'package:fiber_app/src/tooling/navigator/builders/routes_library_writer.dart';
 import 'package:fiber_app/src/tooling/navigator/model/view_declaration.dart';
-import 'package:fiber_app/src/tooling/navigator/writing/routes_library_writer.dart';
 import 'package:glob/glob.dart';
 
 /// The second pass of the builder: gathers the views every library saved
