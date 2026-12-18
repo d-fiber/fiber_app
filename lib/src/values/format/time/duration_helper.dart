@@ -27,10 +27,10 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'package:fiber_app/src/values/format/cldr/format_style.dart';
+import 'package:fiber_app/src/values/format/cldr/measure_unit.dart';
 import 'package:fiber_app/src/values/format/errors/format_error.dart';
-import 'package:fiber_app/src/values/format/format_style.dart';
 import 'package:fiber_app/src/values/format/language/format_language.dart';
-import 'package:fiber_app/src/values/format/units/measure_unit.dart';
 import 'package:meta/meta.dart';
 
 /// Durations written as a clock, or in words as the language of the app

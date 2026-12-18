@@ -32,9 +32,9 @@ import 'package:fiber_app/src/tooling/format/source/list_pattern_parts.dart';
 import 'package:fiber_app/src/tooling/format/source/plural_patterns.dart';
 import 'package:fiber_app/src/tooling/format/source/relative_field.dart';
 import 'package:fiber_app/src/tooling/shared/cldr/json_values.dart';
-import 'package:fiber_app/src/values/format/format_style.dart';
-import 'package:fiber_app/src/values/format/time/time_unit.dart';
-import 'package:fiber_app/src/values/format/units/measure_unit.dart';
+import 'package:fiber_app/src/values/format/cldr/format_style.dart';
+import 'package:fiber_app/src/values/format/cldr/measure_unit.dart';
+import 'package:fiber_app/src/values/format/cldr/time_unit.dart';
 import 'package:meta/meta.dart';
 
 /// The data of one CLDR folder the generator writes, such as `pt` or

@@ -28,8 +28,8 @@
 // in legal action.
 
 import 'package:fiber_app/fiber_app.dart';
+import 'package:fiber_app/src/app/theme/core/shown_theme.dart';
 import 'package:fiber_app/src/app/theme/scales/standard_durations.dart';
-import 'package:fiber_app/src/app/theme/shown_theme.dart';
 import 'package:fiber_app/src/app/theme/web/standard_fonts.dart';
 import 'package:fiber_app/theme/web.dart';
 import 'package:flutter_test/flutter_test.dart';

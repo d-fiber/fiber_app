@@ -28,11 +28,11 @@
 // in legal action.
 
 import 'package:fiber_app/src/app/platform/platform_family.dart';
-import 'package:fiber_app/src/app/theme/app_theme.dart';
 import 'package:fiber_app/src/app/theme/change/theme_change_animation.dart';
 import 'package:fiber_app/src/app/theme/colors/base_colors.dart';
+import 'package:fiber_app/src/app/theme/core/app_theme.dart';
+import 'package:fiber_app/src/app/theme/core/shown_theme.dart';
 import 'package:fiber_app/src/app/theme/easings/base_easings.dart';
-import 'package:fiber_app/src/app/theme/fonts/default_font.dart';
 import 'package:fiber_app/src/app/theme/fonts/family_fonts.dart';
 import 'package:fiber_app/src/app/theme/fonts/theme_font_family.dart';
 import 'package:fiber_app/src/app/theme/interaction/family_interaction.dart';
@@ -43,11 +43,11 @@ import 'package:fiber_app/src/app/theme/scales/base_durations.dart';
 import 'package:fiber_app/src/app/theme/scales/base_radii.dart';
 import 'package:fiber_app/src/app/theme/scales/base_spacing.dart';
 import 'package:fiber_app/src/app/theme/shadows/base_shadows.dart';
-import 'package:fiber_app/src/app/theme/shown_theme.dart';
 import 'package:fiber_app/src/app/theme/sizes/base_sizes.dart';
 import 'package:fiber_app/src/app/theme/springs/base_springs.dart';
 import 'package:fiber_app/src/app/theme/springs/standard_springs.dart';
 import 'package:fiber_app/src/app/theme/transitions/base_transitions.dart';
+import 'package:fiber_app/src/app/theme/typography/default_font.dart';
 import 'package:flutter/painting.dart';
 
 /// The look of an app made for one family of devices, from its thirteen

@@ -27,12 +27,12 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/state/consumer/build_context_dirty.dart';
 import 'package:fiber_app/src/state/consumer/consumer_state.dart';
 import 'package:fiber_app/src/state/debug/hooks/consumer_debug_hooks.dart';
-import 'package:fiber_app/src/state/debug/hooks/debug_build.dart';
-import 'package:fiber_app/src/state/debug/overlay/rebuild_overlay_kind.dart';
+import 'package:fiber_app/src/state/debug/records/debug_build.dart';
+import 'package:fiber_app/src/state/debug/records/rebuild_overlay_kind.dart';
 import 'package:fiber_app/src/state/debug/service/service_extensions.dart';
+import 'package:fiber_app/src/state/debug/support/build_context_dirty.dart';
 import 'package:fiber_app/src/state/select/provider_selector.dart';
 import 'package:fiber_app/src/state/select/snapshot/snapshot.dart';
 import 'package:flutter/foundation.dart';

@@ -29,11 +29,11 @@
 
 import 'package:fiber_app/src/state/debug/support/debug_listeners.dart';
 import 'package:fiber_app/src/state/debug/trace/stack_frames.dart';
-import 'package:fiber_app/src/state/notifier/hooks/notifier_hook.dart';
-import 'package:fiber_app/src/state/notifier/lifecycle/notify_after_dispose_warning.dart';
-import 'package:fiber_app/src/state/notifier/lifecycle/report_lifecycle_error.dart';
-import 'package:fiber_app/src/state/notifier/resources/notifier_resources.dart';
-import 'package:fiber_app/src/state/notifier/resources/select_listener.dart';
+import 'package:fiber_app/src/state/notifier/notifier_hook.dart';
+import 'package:fiber_app/src/state/notifier/notifier_resources.dart';
+import 'package:fiber_app/src/state/notifier/notify_after_dispose_warning.dart';
+import 'package:fiber_app/src/state/notifier/report_lifecycle_error.dart';
+import 'package:fiber_app/src/state/notifier/select_listener.dart';
 import 'package:fiber_app/src/state/select/versioned.dart';
 import 'package:fiber_log/write.dart' show LogGroups, LogWriter;
 import 'package:flutter/foundation.dart';

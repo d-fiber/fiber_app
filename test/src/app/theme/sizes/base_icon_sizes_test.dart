@@ -28,9 +28,9 @@
 // in legal action.
 
 import 'package:fiber_app/src/app/platform/device_platform.dart';
+import 'package:fiber_app/src/app/theme/core/shown_theme.dart';
 import 'package:fiber_app/src/app/theme/desktop/base_icon_sizes.dart' as desktop;
 import 'package:fiber_app/src/app/theme/mobile/base_icon_sizes.dart' as mobile;
-import 'package:fiber_app/src/app/theme/shown_theme.dart';
 import 'package:fiber_app/src/app/theme/sizes/family_icon_sizes.dart';
 import 'package:fiber_app/src/app/theme/web/base_icon_sizes.dart' as web;
 import 'package:flutter_test/flutter_test.dart';

@@ -27,20 +27,21 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'package:fiber_app/src/state/debug/control/debug_protocol.dart';
 import 'package:fiber_app/src/state/debug/control/debug_settings.dart';
-import 'package:fiber_app/src/state/debug/control/tracking_control.dart';
-import 'package:fiber_app/src/state/debug/explain/rebuild_explanation.dart';
-import 'package:fiber_app/src/state/debug/explain/rebuild_reason.dart';
 import 'package:fiber_app/src/state/debug/overlay/rebuild_overlay_entry.dart';
-import 'package:fiber_app/src/state/debug/overlay/render_update_color.dart';
+import 'package:fiber_app/src/state/debug/records/render_update_color.dart';
 import 'package:fiber_app/src/state/debug/registry/debug_registry.dart';
-import 'package:fiber_app/src/state/debug/service/debug_protocol.dart';
 import 'package:fiber_app/src/state/debug/service/service_extensions.dart';
+import 'package:fiber_app/src/state/debug/service/tracking_control.dart';
 import 'package:fiber_app/src/state/debug/stats/notifier_stats.dart';
 import 'package:fiber_app/src/state/debug/stats/provider_stats.dart';
+import 'package:fiber_app/src/state/debug/stats/rebuild_explanation.dart';
+import 'package:fiber_app/src/state/debug/stats/rebuild_reason.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
-export 'package:fiber_app/src/state/debug/service/debug_protocol.dart' show debugProviderPostEvent;
+
+export 'package:fiber_app/src/state/debug/control/debug_protocol.dart' show debugProviderPostEvent;
 export 'package:fiber_app/src/state/debug/service/service_extensions.dart'
     show debugExplainRebuildsExtension, debugRebuildOverlayExtension;
 

@@ -29,7 +29,7 @@
 
 import 'package:fiber_app/src/state/consumer/render/render_binding_state.dart';
 import 'package:fiber_app/src/state/debug/hooks/render_debug_hooks.dart';
-import 'package:fiber_app/src/state/debug/overlay/rebuild_overlay_kind.dart';
+import 'package:fiber_app/src/state/debug/records/rebuild_overlay_kind.dart';
 import 'package:fiber_app/src/state/select/provider_selector.dart';
 import 'package:fiber_app/src/state/select/snapshot/snapshot.dart';
 import 'package:flutter/foundation.dart';

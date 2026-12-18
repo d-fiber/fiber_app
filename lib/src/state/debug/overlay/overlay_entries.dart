@@ -27,10 +27,10 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/state/debug/overlay/debug_overlay_target.dart';
-import 'package:fiber_app/src/state/debug/overlay/overlay_events.dart';
 import 'package:fiber_app/src/state/debug/overlay/overlay_geometry.dart';
 import 'package:fiber_app/src/state/debug/overlay/rebuild_overlay_entry.dart';
+import 'package:fiber_app/src/state/debug/records/debug_overlay_target.dart';
+import 'package:fiber_app/src/state/debug/records/overlay_events.dart';
 import 'package:fiber_app/src/state/debug/registry/debug_registry.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';

@@ -30,10 +30,10 @@
 import 'dart:convert';
 import 'dart:developer' as developer;
 
+import 'package:fiber_app/src/state/debug/control/debug_protocol.dart';
 import 'package:fiber_app/src/state/debug/control/debug_settings.dart';
-import 'package:fiber_app/src/state/debug/control/tracking_control.dart';
 import 'package:fiber_app/src/state/debug/registry/debug_registry.dart';
-import 'package:fiber_app/src/state/debug/service/debug_protocol.dart';
+import 'package:fiber_app/src/state/debug/service/tracking_control.dart';
 import 'package:flutter/foundation.dart';
 
 bool _isRegistered = false;

@@ -27,35 +27,25 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'dart:async';
-
-import 'package:fiber_app/src/state/notifier/resources/select_listener.dart';
+import 'package:fiber_app/src/state/debug/registry/debug_registry.dart';
+import 'package:fiber_app/src/state/debug/stats/rebuild_explanation.dart';
+import 'package:fiber_app/src/state/debug/support/debug_listeners.dart';
 import 'package:flutter/foundation.dart';
 
-/// What a `ProviderNotifier` holds and releases when it is disposed: stored
-/// stream subscriptions and `listenTo` listeners.
-@internal
-final class NotifierResources {
-  /// The subscriptions registered with `.store(notifier)`.
-  final List<StreamSubscription<Object?>> subscriptions = [];
-
-  /// The listeners added by `listenTo`, not removed yet.
-  final List<SelectListener<ChangeNotifier, Object?>> listeners = [];
-
-  /// Removes [listener] from its source and from [listeners]. Does nothing
-  /// the second time.
-  void removeListener(SelectListener<ChangeNotifier, Object?> listener) {
-    if (listener.isRemoved) return;
-    listener.remove();
-    listeners.remove(listener);
-  }
-
-  /// Removes the listeners and cancels the subscriptions.
-  void release() {
-    listeners.toList(growable: false).forEach(removeListener);
-    for (final subscription in subscriptions) {
-      unawaited(subscription.cancel());
-    }
-    subscriptions.clear();
-  }
+/// Calls [listener] with the explanation of each tracked build, until the
+/// returned function is called.
+///
+/// Use it in a tool that collects the rebuilds of a session, as the test
+/// helpers of `package:fiber_app/testing.dart` do. Does nothing outside
+/// debug mode.
+///
+/// ```dart
+/// final remove = debugAddRebuildListener((explanation) {
+///   rebuilds.add(explanation);
+/// });
+/// addTearDown(remove);
+/// ```
+VoidCallback debugAddRebuildListener(void Function(RebuildExplanation explanation) listener) {
+  if (!kDebugMode) return DebugListeners.doNothing;
+  return debugRegistry.rebuildLog.listeners.add(listener);
 }

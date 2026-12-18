@@ -27,10 +27,10 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'package:fiber_app/src/state/propagation/scope/create.dart';
 import 'package:fiber_app/src/state/propagation/scope/notifier_scope.dart';
 import 'package:fiber_app/src/state/propagation/scope/notifier_source.dart';
-import 'package:fiber_app/src/state/scope/create.dart';
-import 'package:fiber_app/src/state/scope/provider_setup_error.dart';
+import 'package:fiber_app/src/state/propagation/scope/provider_setup_error.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 

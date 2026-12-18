@@ -29,6 +29,7 @@
 
 import 'package:fiber_app/src/app/platform/platform_family.dart';
 import 'package:fiber_app/src/app/theme/colors/standard_colors.dart';
+import 'package:fiber_app/src/app/theme/core/theme_family.dart';
 import 'package:fiber_app/src/app/theme/desktop/base_fonts.dart';
 import 'package:fiber_app/src/app/theme/desktop/base_interaction.dart';
 import 'package:fiber_app/src/app/theme/desktop/standard_fonts.dart';
@@ -43,7 +44,6 @@ import 'package:fiber_app/src/app/theme/scales/standard_radii.dart';
 import 'package:fiber_app/src/app/theme/scales/standard_spacing.dart';
 import 'package:fiber_app/src/app/theme/shadows/standard_shadows.dart';
 import 'package:fiber_app/src/app/theme/sizes/standard_sizes.dart';
-import 'package:fiber_app/src/app/theme/theme_family.dart';
 import 'package:fiber_app/src/app/theme/transitions/standard_transitions.dart';
 
 /// The look of the app, for macOS, Windows and Linux computers: its colors in

@@ -28,8 +28,8 @@
 // in legal action.
 
 import 'package:fiber_app/src/values/format/cldr/by_style.dart';
+import 'package:fiber_app/src/values/format/cldr/measure_unit.dart';
 import 'package:fiber_app/src/values/format/cldr/plural_forms.dart';
-import 'package:fiber_app/src/values/format/units/measure_unit.dart';
 import 'package:meta/meta.dart';
 
 /// The unit patterns of one language, for each [MeasureUnit] in the three

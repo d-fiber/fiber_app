@@ -27,7 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/state/scope/create.dart';
+import 'package:fiber_app/src/state/propagation/scope/create.dart';
 import 'package:flutter/foundation.dart';
 
 /// Where the notifier of a scope comes from: created by the scope, or given

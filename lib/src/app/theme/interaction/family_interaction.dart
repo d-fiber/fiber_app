@@ -29,7 +29,7 @@
 
 import 'package:fiber_app/src/app/platform/device_platform.dart';
 import 'package:fiber_app/src/app/platform/platform_family.dart';
-import 'package:fiber_app/src/app/theme/shown_theme.dart';
+import 'package:fiber_app/src/app/theme/core/shown_theme.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 

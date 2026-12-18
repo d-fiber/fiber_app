@@ -32,13 +32,13 @@ import 'dart:ui' as ui;
 
 import 'package:fiber_app/src/app/platform/follows_system.dart';
 import 'package:fiber_app/src/app/platform/platform_scope.dart';
-import 'package:fiber_app/src/app/theme/app_theme.dart';
 import 'package:fiber_app/src/app/theme/change/theme_change_animation.dart';
 import 'package:fiber_app/src/app/theme/change/theme_change_overlay.dart';
+import 'package:fiber_app/src/app/theme/core/app_theme.dart';
+import 'package:fiber_app/src/app/theme/core/shown_theme.dart';
 import 'package:fiber_app/src/app/theme/host/last_touch.dart';
 import 'package:fiber_app/src/app/theme/host/material_theme.dart';
 import 'package:fiber_app/src/app/theme/host/rebuild_tree.dart';
-import 'package:fiber_app/src/app/theme/shown_theme.dart';
 import 'package:fiber_app/src/app/theme/variants/contrast.dart';
 import 'package:fiber_app/src/app/widgets_app/platform_scroll_behavior.dart';
 import 'package:flutter/foundation.dart';

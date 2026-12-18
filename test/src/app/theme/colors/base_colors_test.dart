@@ -29,7 +29,7 @@
 
 import 'package:fiber_app/fiber_app.dart';
 import 'package:fiber_app/src/app/theme/colors/standard_colors.dart';
-import 'package:fiber_app/src/app/theme/shown_theme.dart';
+import 'package:fiber_app/src/app/theme/core/shown_theme.dart';
 import 'package:fiber_app/theme/mobile.dart';
 import 'package:flutter_test/flutter_test.dart';
 

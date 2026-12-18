@@ -27,9 +27,9 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/state/debug/explain/rebuild_reason.dart';
 import 'package:fiber_app/src/state/debug/stats/consumer_stats.dart';
 import 'package:fiber_app/src/state/debug/stats/notifier_stats.dart';
+import 'package:fiber_app/src/state/debug/stats/rebuild_reason.dart';
 import 'package:flutter/foundation.dart';
 
 /// A snapshot of all the debug stats, see `ProviderDebug.stats`.

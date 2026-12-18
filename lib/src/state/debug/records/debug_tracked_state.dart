@@ -27,25 +27,23 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/state/debug/explain/rebuild_explanation.dart';
-import 'package:fiber_app/src/state/debug/registry/debug_registry.dart';
-import 'package:fiber_app/src/state/debug/support/debug_listeners.dart';
+import 'package:fiber_app/src/state/debug/records/rebuild_overlay_kind.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
 
-/// Calls [listener] with the explanation of each tracked build, until the
-/// returned function is called.
+/// The state of a `ProviderBuilder`, a `ProviderOpacity` or a `ProviderPaint`, as
+/// the tracking sees it.
 ///
-/// Use it in a tool that collects the rebuilds of a session, as the test
-/// helpers of `package:fiber_app/testing.dart` do. Does nothing outside
-/// debug mode.
-///
-/// ```dart
-/// final remove = debugAddRebuildListener((explanation) {
-///   rebuilds.add(explanation);
-/// });
-/// addTearDown(remove);
-/// ```
-VoidCallback debugAddRebuildListener(void Function(RebuildExplanation explanation) listener) {
-  if (!kDebugMode) return DebugListeners.doNothing;
-  return debugRegistry.rebuildLog.listeners.add(listener);
+/// The tracking reads it to adopt the widgets built before it was enabled,
+/// without depending on the widgets.
+@internal
+abstract interface class DebugTrackedState {
+  /// The kind of widget it belongs to.
+  RebuildOverlayKind get debugOverlayKind;
+
+  /// The `debugLabel` of a `ProviderBuilder`, `null` for the other widgets.
+  String? get debugLabel;
+
+  /// The `child` of a `ProviderBuilder`, `null` for the other widgets.
+  Widget? get debugChild;
 }

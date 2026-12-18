@@ -27,10 +27,10 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/state/debug/explain/rebuild_explanation.dart' show RebuildExplanation;
-import 'package:fiber_app/src/state/debug/explain/rebuild_listener.dart';
 import 'package:fiber_app/src/state/debug/provider_debug.dart' show ProviderDebug;
+import 'package:fiber_app/src/state/debug/registry/rebuild_listener.dart';
 import 'package:fiber_app/src/state/debug/stats/debug_consumer_id.dart' show DebugConsumerId;
+import 'package:fiber_app/src/state/debug/stats/rebuild_explanation.dart' show RebuildExplanation;
 import 'package:fiber_app/src/testing/budget/budget_report.dart';
 import 'package:fiber_app/src/testing/budget/frame_counter.dart';
 import 'package:fiber_app/src/testing/budget/widget_build_counter.dart';

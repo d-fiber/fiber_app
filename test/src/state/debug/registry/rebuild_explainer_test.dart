@@ -28,7 +28,7 @@
 // in legal action.
 
 import 'package:fiber_app/fiber_app.dart';
-import 'package:fiber_app/src/state/debug/service/debug_protocol.dart' show debugProviderPostEvent;
+import 'package:fiber_app/src/state/debug/control/debug_protocol.dart' show debugProviderPostEvent;
 import 'package:fiber_app/testing.dart';
 import 'package:flutter/widgets.dart';
 

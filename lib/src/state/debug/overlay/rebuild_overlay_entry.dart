@@ -27,9 +27,9 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/state/debug/explain/rebuild_explanation.dart';
-import 'package:fiber_app/src/state/debug/explain/rebuild_reason.dart';
-import 'package:fiber_app/src/state/debug/overlay/rebuild_overlay_kind.dart';
+import 'package:fiber_app/src/state/debug/records/rebuild_overlay_kind.dart';
+import 'package:fiber_app/src/state/debug/stats/rebuild_explanation.dart';
+import 'package:fiber_app/src/state/debug/stats/rebuild_reason.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 
