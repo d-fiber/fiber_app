@@ -35,7 +35,7 @@
 /// `route_value_parsing.dart` read them back.
 library;
 
-import 'package:fiber_app/src/navigation/router/app_router_error.dart';
+import 'package:fiber_app/src/navigation/errors/app_router_error.dart';
 
 /// [value] as URL text: its name for an enum, ISO 8601 for a date, its
 /// microseconds for a `Duration`, `null` for `null`.
