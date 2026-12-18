@@ -30,7 +30,9 @@
 import 'package:fiber_app/src/tooling/strings/command/generate_strings_command.dart';
 
 /// Writes the strings of a CSV file as Dart getters, so the app reads each
-/// translated text by name.
+/// translated text by name. A text that writes variables, such as
+/// `{i_tasks} New task`, becomes a method that takes them:
+/// `S.add.title(3)`.
 ///
 /// ```sh
 /// dart run fiber_app:strings lib/src/common/strings/strings.csv

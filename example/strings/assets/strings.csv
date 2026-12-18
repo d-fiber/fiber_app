@@ -5,3 +5,6 @@ home;next;Get started;Commencer
 home;hint;"Pick a language; the texts change at once.";"Choisissez une langue ; les textes changent tout de suite."
 home;english_only;Written in English only.;
 home;phone_language;Phone language;Langue du téléphone
+home;new_tasks;{i_tasks} New tasks;{i_tasks} nouvelles tâches
+home;greeting;Hello {s_name}, {i_tasks} tasks left;{i_tasks} tâches restent, {s_name}
+home;counts;{li_counts} tasks;{li_counts} tâches

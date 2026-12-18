@@ -1,3 +1,11 @@
+## 3.1.0
+
+* `dart run fiber_app:strings` reads typed variables in the texts of the CSV file, written `{<type>_<name>}`: `s` for `String`, `i` for `int`, `d` for `double`, `ls` for `List<String>`, `li` for `List<int>` and `ld` for `List<double>`. `add;title;{i_tasks} New task;{i_tasks} Nouvelle tâche` gives `String title(int tasks)`, which the code calls as `S.add.title(3)`; two variables or more give named and required parameters (`S.add.summary(tasks: 2, owner: 'Ana')`). A list shows its values separated by a comma and a space: `{li_counts} tasks` with `[5, 4, 3]` shows `5, 4, 3 tasks`. Any other brace, such as `{name}`, stays plain text.
+* The commands refuse a CSV file whose variable has an unknown prefix, a reserved name or two types, or whose languages do not write the same variables, naming the file, the line, the string, the language and the variable.
+* `strings_unused`, `strings_clean` and `strings_common` read the call `S.add.title(3)` as a use of `add.title`, and `strings_common` renames it with its arguments kept.
+* Reports a type written on a closure parameter as a warning in `core_lints.yaml` (`avoid_types_on_closure_parameters`): write `(context) => ...`, not `(BuildContext context) => ...`.
+* Requires `fiber_app_lints` 2.3.0, which `lints.yaml` turns on.
+
 ## 3.0.0
 
 2.1.0 was tagged but never published: its changes ship here, under a major version, because they remove names that apps of 2.x use.

@@ -35,8 +35,9 @@ import 'package:fiber_app/src/tooling/strings/options/string_option.dart';
 import 'package:fiber_app/src/tooling/strings/options/string_options.dart';
 
 /// The `generate` command: writes the strings of a CSV file as Dart
-/// getters, in `lib/gen/app/strings.g.dart` unless `--output` names another
-/// file.
+/// getters, or methods for the texts that write variables
+/// (`{i_tasks} New task`), in `lib/gen/app/strings.g.dart` unless
+/// `--output` names another file.
 ///
 /// `dart run fiber_app:strings` runs it.
 ///
