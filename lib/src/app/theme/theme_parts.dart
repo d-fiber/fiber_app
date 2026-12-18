@@ -45,6 +45,7 @@ export 'package:fiber_app/src/app/theme/colors/base_background_colors.dart';
 export 'package:fiber_app/src/app/theme/colors/base_colors.dart';
 export 'package:fiber_app/src/app/theme/colors/base_text_colors.dart';
 export 'package:fiber_app/src/app/theme/colors/theme_color.dart';
+export 'package:fiber_app/src/app/theme/components/base_buttons.dart';
 export 'package:fiber_app/src/app/theme/components/base_surfaces.dart';
 export 'package:fiber_app/src/app/theme/easings/base_easings.dart';
 export 'package:fiber_app/src/app/theme/fonts/font_family.dart';

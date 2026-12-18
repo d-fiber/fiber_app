@@ -49,7 +49,7 @@ enum ReadMoreAlignment {
 /// ```dart
 /// ReadMore.fade(
 ///   more: S.common.readMore,
-///   button: ({required isOpen, required toggle}) => FilledButton(onPressed: toggle, child: label),
+///   button: ({required isOpen, required toggle}) => Button.text(S.common.readMore, onTap: toggle),
 /// );
 /// ```
 typedef ReadMoreButton = Widget Function({required bool isOpen, required VoidCallback toggle});

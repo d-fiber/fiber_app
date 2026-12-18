@@ -110,8 +110,8 @@ final class WidgetsTheme {
   /// the icon is then as large as Fiber draws it.
   final String? iconSize;
 
-  /// The styles of the parts the styled widgets are built on, one for each
-  /// part, whether the theme has it or not.
+  /// The styles the styled widgets are built on, one for each style class
+  /// of a part, whether the theme has the part or not.
   final List<ThemeStyles> styles;
 
   /// The names of a theme.
@@ -156,11 +156,11 @@ final class WidgetsTheme {
     ValueSource.icons => 'FamilyIcons',
   };
 
-  /// The styles of the part whose Fiber class is [part], null when no
-  /// styled widget is built on it.
-  ThemeStyles? stylesOf(String part) {
+  /// The styles of the style class [style], such as `ButtonStyle`,
+  /// null when no styled widget is built on it.
+  ThemeStyles? stylesOf(String style) {
     for (final entry in styles) {
-      if (entry.part == part) {
+      if (entry.style == style) {
         return entry;
       }
     }

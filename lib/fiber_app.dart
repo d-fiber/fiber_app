@@ -288,6 +288,10 @@ export 'package:fiber_app/src/widgets/box/spacing/has_spacing.dart';
 export 'package:fiber_app/src/widgets/box/spacing/inset_kind.dart';
 export 'package:fiber_app/src/widgets/box/spacing/safe_area_mode.dart';
 export 'package:fiber_app/src/widgets/box/spacing/spacing_facet.dart';
+export 'package:fiber_app/src/widgets/button/button_style.dart';
+export 'package:fiber_app/src/widgets/button/icon_button_style.dart';
+export 'package:fiber_app/src/widgets/button/raw_button.dart';
+export 'package:fiber_app/src/widgets/button/raw_icon_button.dart';
 export 'package:fiber_app/src/widgets/content/foreground/foreground_facet.dart';
 export 'package:fiber_app/src/widgets/content/foreground/has_foreground.dart';
 export 'package:fiber_app/src/widgets/content/foreground/icon_rendering_mode.dart';
@@ -455,6 +459,7 @@ export 'package:fiber_app/src/widgets/interaction/swipe_actions/swipe_actions_fa
 export 'package:fiber_app/src/widgets/interaction/swipe_actions/swipe_reveal.dart';
 export 'package:fiber_app/src/widgets/layout/raw_gap.dart';
 export 'package:fiber_app/src/widgets/layout/raw_separator.dart';
+export 'package:fiber_app/src/widgets/loader/spinner.dart' show Spinner;
 export 'package:fiber_app/src/widgets/style/context/context_condition.dart';
 export 'package:fiber_app/src/widgets/style/context/context_variant.dart';
 export 'package:fiber_app/src/widgets/style/context/control_size.dart';

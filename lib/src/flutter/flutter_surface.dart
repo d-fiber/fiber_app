@@ -42,7 +42,9 @@
 /// app draws its own `Icon`, generated into `lib/gen/widgets/icon/icon.g.dart`
 /// from the icons of its family, such as `Icon.checkmark()`, each with the
 /// glyph of the system it runs on. Nor are the widgets Fiber draws itself:
-/// `IconButton`, which the app generates from the buttons of its theme, and
+/// the buttons, `FilledButton`, `FloatingActionButton` and `IconButton`,
+/// which the app writes as its own `Button` and `IconButton`, generated from
+/// the buttons of its theme, such as `Button.primary(S.task.save)`, and
 /// `MaterialApp` with its `ThemeData`, which `AppRoot` replaces.
 ///
 /// ```dart
@@ -162,8 +164,6 @@ export 'package:material_ui/material_ui.dart'
         ListTile,
         ListTileControlAffinity,
         SwitchListTile,
-        FilledButton,
-        FloatingActionButton,
         InputDecoration,
         TextField,
         TextInputType,

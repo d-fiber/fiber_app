@@ -65,6 +65,16 @@ const String _surfaces = '''
   SurfaceStyle get card => const SurfaceStyle(effects: EffectsFacet(opacity: States.all(1)));
 ''';
 
+const String _buttons = '''
+  /// The button of the main action of a screen.
+  ButtonStyle get primary => const ButtonStyle(sizing: SizingFacet(isMinTargetKept: true));
+
+  ButtonStyle get secondary => primary.copyWith(background: () => null);
+
+  /// The button that closes a sheet.
+  IconButtonStyle get close => const IconButtonStyle(shape: ShapeFacet(shape: States.all(CircleShape())));
+''';
+
 void main() {
   late WidgetsFixture fixture;
 
@@ -123,7 +133,7 @@ LinkText.title1('Help', onTap: () {}, isEnabled: false, color: Color(0xFF000000)
     // Act
     final outcome = await fixture.build(
       scenario: 'tree',
-      theme: mobileTheme(fonts: _fonts, spacing: _spacing),
+      theme: mobileTheme(fonts: _fonts, spacing: _spacing, buttons: _buttons),
       usage: "const Text.body1('Body'), const Gap.small(), const Separator.large(),",
     );
 
@@ -131,6 +141,8 @@ LinkText.title1('Help', onTap: () {}, isEnabled: false, color: Color(0xFF000000)
     expect(outcome.compileErrors, isEmpty);
     expect(outcome.paths, <String>[
       'widgets.g.dart',
+      'button/button.g.dart',
+      'button/icon_button.g.dart',
       'icon/icon.g.dart',
       'interaction/bounceable.g.dart',
       'interaction/pressable.g.dart',
@@ -144,6 +156,8 @@ LinkText.title1('Help', onTap: () {}, isEnabled: false, color: Color(0xFF000000)
     expect(
       outcome.code('widgets.g.dart'),
       contains(
+        "export 'button/button.g.dart';\n"
+        "export 'button/icon_button.g.dart';\n"
         "export 'icon/icon.g.dart';\n"
         "export 'interaction/bounceable.g.dart';\n"
         "export 'interaction/pressable.g.dart';\n"
@@ -406,7 +420,7 @@ Bounceable.card(onLongPress: () {}, isEnabled: false, child: const Gap.small()),
 
     // Assert
     expect(outcome.compileErrors, isEmpty);
-    final styles = outcome.theme!.stylesOf('BaseSurfaces')!;
+    final styles = outcome.theme!.stylesOf('SurfaceStyle')!;
     expect(styles.code, 'Theme.surfaces');
     expect([for (final getter in styles.getters) getter.name], <String>['pressable', 'bounceable', 'card']);
     final pressable = outcome.code('interaction/pressable.g.dart')!;
@@ -448,7 +462,7 @@ Bounceable.card(onLongPress: () {}, isEnabled: false, child: const Gap.small()),
 
       // Assert
       expect(outcome.compileErrors, isEmpty);
-      expect(outcome.theme!.stylesOf('BaseSurfaces')!.facets, hasLength(18));
+      expect(outcome.theme!.stylesOf('SurfaceStyle')!.facets, hasLength(18));
       expect(outcome.code('interaction/pressable.g.dart'), contains('final SizingFacet? sizing;'));
     },
   );
@@ -463,7 +477,7 @@ Bounceable.card(onLongPress: () {}, isEnabled: false, child: const Gap.small()),
 
     // Assert
     expect(outcome.compileErrors, isEmpty);
-    expect(outcome.theme!.stylesOf('BaseSurfaces')!.code, isNull);
+    expect(outcome.theme!.stylesOf('SurfaceStyle')!.code, isNull);
     expect(
       outcome.code('interaction/pressable.g.dart'),
       contains('SurfaceStyle _stylePressable() => const SurfaceStyle();'),
@@ -493,7 +507,7 @@ Bounceable.card(onLongPress: () {}, isEnabled: false, child: const Gap.small()),
       // Assert
       expect(outcome.compileErrors, isEmpty, reason: family);
       expect(outcome.theme!.family, family);
-      final facets = outcome.theme!.stylesOf('BaseSurfaces')!.facets;
+      final facets = outcome.theme!.stylesOf('SurfaceStyle')!.facets;
       expect(facets.first.name, 'sizing');
       expect(facets.first.type, 'SizingFacet');
       expect(facets, hasLength(18));
@@ -505,12 +519,84 @@ Bounceable.card(onLongPress: () {}, isEnabled: false, child: const Gap.small()),
     }
   });
 
+  test(
+    'a theme with buttons gives Button one constructor per button style and IconButton one per icon button style',
+    () async {
+      // Act
+      final outcome = await fixture.build(
+        scenario: 'buttons',
+        theme: mobileTheme(fonts: _fonts, spacing: _spacing, buttons: _buttons),
+        usage: '''
+Button.primary('Save', onTap: () async {}, leading: const Gap.small(), sizing: const SizingFacet(isExpanded: true)),
+Button.secondary('Cancel', onTap: () {}, isEnabled: false),
+IconButton.close(icon: const Gap.small(), tooltip: 'Close', onTap: () {}, isLoading: true),
+''',
+      );
+
+      // Assert
+      expect(outcome.compileErrors, isEmpty);
+      expect(outcome.paths.take(3), <String>['widgets.g.dart', 'button/button.g.dart', 'button/icon_button.g.dart']);
+      final buttons = outcome.theme!.stylesOf('ButtonStyle')!;
+      expect(buttons.code, 'Theme.buttons');
+      expect([for (final getter in buttons.getters) getter.name], <String>['primary', 'secondary']);
+      expect(
+        [for (final getter in outcome.theme!.stylesOf('IconButtonStyle')!.getters) getter.name],
+        <String>['close'],
+      );
+      final button = outcome.code('button/button.g.dart')!;
+      expect(button, contains("import 'dart:async' show FutureOr;"));
+      expect(button, contains('const Button.primary(\n    this.label, {'));
+      expect(button, contains('ButtonStyle _stylePrimary() => Theme.buttons.primary;'));
+      expect(button, contains('/// The button of the main action of a screen.'));
+      expect(button, contains('final IndicatorFacet? indicator;'));
+      expect(button, contains('final String? tooltip;'));
+      expect(button, isNot(contains('Button.close(')));
+      expect(button, isNot(contains('const Button({')));
+      final icon = outcome.code('button/icon_button.g.dart')!;
+      expect(icon, contains('const IconButton.close({\n    required this.icon,'));
+      expect(icon, contains('final String? tooltip;'));
+      expect(icon, isNot(contains('final LayoutFacet? layout;')));
+      expect(icon, isNot(contains('final TypographyFacet? typography;')));
+    },
+  );
+
+  test('a theme without buttons writes no Button and no IconButton', () async {
+    // Act
+    final outcome = await fixture.build(
+      scenario: 'no_buttons',
+      theme: mobileTheme(fonts: _fonts, spacing: _spacing),
+    );
+
+    // Assert
+    expect(outcome.paths, isNot(contains('button/button.g.dart')));
+    expect(outcome.paths, isNot(contains('button/icon_button.g.dart')));
+    expect(outcome.theme!.stylesOf('ButtonStyle')!.code, isNull);
+  });
+
+  test('a button takes a tooltip in every family, and the facets of its family', () async {
+    for (final family in <String>['mobile', 'desktop', 'web']) {
+      // Act
+      final outcome = await fixture.build(
+        scenario: 'buttons_$family',
+        theme: familyTheme(family: family, fonts: _fonts, spacing: _spacing, buttons: _buttons),
+        usage: "Button.primary('Save', onTap: () {}),",
+      );
+
+      // Assert
+      expect(outcome.compileErrors, isEmpty, reason: family);
+      final button = outcome.code('button/button.g.dart')!;
+      expect(button, contains('final String? tooltip;'), reason: family);
+      expect(button.contains('    this.pointer,\n'), family != 'mobile', reason: family);
+      expect(button.contains('    this.haptics,\n'), family != 'web', reason: family);
+    }
+  });
+
   test('the generated code writes no value of design, in any family', () async {
     for (final family in <String>['mobile', 'desktop', 'web']) {
       // Act
       final outcome = await fixture.build(
         scenario: 'literals_$family',
-        theme: familyTheme(family: family, fonts: _fonts, spacing: _spacing, surfaces: _surfaces),
+        theme: familyTheme(family: family, fonts: _fonts, spacing: _spacing, surfaces: _surfaces, buttons: _buttons),
       );
 
       // Assert

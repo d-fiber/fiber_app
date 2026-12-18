@@ -109,7 +109,9 @@ final class ValueWidget extends ThemedWidget {
 /// A widget with one constant constructor per style of a part of the theme,
 /// and one parameter per facet of the style, such as `Pressable(...)` and
 /// `Pressable.card(...)`: the getter named [widgetGetter] gives the unnamed
-/// constructor, every other getter a named one.
+/// constructor, every other getter a named one. A widget with no
+/// [widgetGetter], such as `Button`, has only named constructors, and is
+/// written only when its part has a style for it.
 final class StyledWidget extends ThemedWidget {
   /// The class of the part of the theme that holds the styles, such as
   /// `BaseSurfaces`.
@@ -119,12 +121,18 @@ final class StyledWidget extends ThemedWidget {
   /// mixins give the facets.
   final String style;
 
-  /// The name of the getter of the part that gives the unnamed constructor.
-  final String widgetGetter;
+  /// The name of the getter of the part that gives the unnamed constructor,
+  /// null when the widget has none.
+  final String? widgetGetter;
 
   /// The getters of the part that give no named constructor, those of the
   /// other widgets on the same part.
   final List<String> reservedGetters;
+
+  /// The positional parameter of each constructor, passed as the positional
+  /// argument of the primitive, such as the label of a button; null when
+  /// there is none.
+  final WidgetParameter? positional;
 
   /// A widget built from the styles of [part].
   const StyledWidget({
@@ -138,5 +146,6 @@ final class StyledWidget extends ThemedWidget {
     required this.style,
     required this.widgetGetter,
     required this.reservedGetters,
+    this.positional,
   });
 }

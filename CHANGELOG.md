@@ -1,3 +1,16 @@
+## 2.1.0
+
+### Breaking changes
+
+* `fiber_app.dart` no longer exports `FilledButton` and `FloatingActionButton`, the buttons of Material that Fiber now draws itself: an app writes its own `Button` and `IconButton`, generated from the buttons of its theme. A package that still needs them imports `package:material_ui/material_ui.dart`.
+
+### Changes
+
+* Adds `ButtonStyle` and `IconButtonStyle`, written from `fiber_app_spec`: the facets of a surface and the indicator of a loader, without the layout and the typography of a label for an icon button.
+* Adds `RawButton` and `RawIconButton`, which draw every facet of their style. An action that returns a future blocks the next taps and shows a loader, after the `loadingDelay` and for at least the `minLoadingDuration` of the activation facet; its error is not caught. The layout facet places the label between the `leading` and `trailing` slots, hides it when the button is too narrow, and puts the loader in place of the content, in a slot or over it, while the button keeps its width.
+* Adds `Spinner`, the loader a button shows, drawn by Fiber in every kind of `LoaderKind`, in the size and color of the icons around it.
+* Adds `BaseButtons`, the part of the theme an app extends with its buttons. The builder `fiber_app|widgets` writes `Button` from its `ButtonStyle` getters and `IconButton` from its `IconButtonStyle` getters, one constructor each, such as `Button.primary(S.task.save, onTap: provider.save)` and `IconButton.plain(icon: Icon.checkmark(), tooltip: S.task.done)`, into `lib/gen/widgets/button/`.
+
 ## 2.0.0
 
 ### Breaking changes

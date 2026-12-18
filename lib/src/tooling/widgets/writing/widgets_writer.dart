@@ -44,15 +44,16 @@ import 'package:fiber_app/src/tooling/widgets/model/widgets_theme.dart';
 /// `widgets.g.dart` that exports them, so that a screen imports one line.
 ///
 /// A widget built on values, such as `Text`, is written when its part has a
-/// value, and gets one constructor per value; a widget built on styles, such
-/// as `Pressable`, is always written, with one constructor per style of its
-/// part and one parameter per facet of its style written for the family of
-/// the theme. Each constructor is constant: it keeps the function that reads
-/// its value, and the widget reads the theme as it builds, so that a change
-/// of mode or of value shows at once. Each file declares its own functions,
-/// private to it, so that the app sees no name but its widgets. No value of
-/// design is written: a parameter left null takes the value of the theme or
-/// the one Fiber works out.
+/// value, and gets one constructor per value; a widget built on styles gets
+/// one constructor per style of its part and one parameter per facet of its
+/// style written for the family of the theme. One with an unnamed
+/// constructor, such as `Pressable`, is always written; one without, such as
+/// `Button`, when its part has a style for it. Each constructor is constant:
+/// it keeps the function that reads its value, and the widget reads the
+/// theme as it builds, so that a change of mode or of value shows at once.
+/// Each file declares its own functions, private to it, so that the app sees
+/// no name but its widgets. No value of design is written: a parameter left
+/// null takes the value of the theme or the one Fiber works out.
 ///
 /// ```dart
 /// writeWidgets(theme); // [WidgetsFile(path: 'widgets.g.dart', ...), WidgetsFile(path: 'icon/icon.g.dart', ...), ...]
@@ -77,7 +78,20 @@ const String _header =
 const int _docsWidth = 100;
 
 /// The names Dart gives without an import.
-const List<String> _coreTypes = <String>['String', 'int', 'double', 'num', 'bool', 'Object', 'List'];
+const List<String> _coreTypes = <String>[
+  'String',
+  'int',
+  'double',
+  'num',
+  'bool',
+  'Object',
+  'List',
+  'void',
+  'Function',
+];
+
+/// The names of `dart:async` a parameter may take.
+const List<String> _asyncTypes = <String>['FutureOr'];
 
 /// The names of Flutter a generated widget may name, imported from
 /// `package:flutter/widgets.dart`; every other name comes from
@@ -175,10 +189,11 @@ WidgetsFile? _valueFile({required ValueWidget widget, required WidgetsTheme them
 }
 
 /// The file of [widget], one constructor per style of its part and one
-/// parameter per facet of its style written for the family of [theme].
-WidgetsFile _styledFile({required StyledWidget widget, required WidgetsTheme theme}) {
+/// parameter per facet of its style written for the family of [theme]; null
+/// when the widget has no unnamed constructor and its part no style for it.
+WidgetsFile? _styledFile({required StyledWidget widget, required WidgetsTheme theme}) {
   final styles =
-      theme.stylesOf(widget.part) ??
+      theme.stylesOf(widget.style) ??
       ThemeStyles(
         part: widget.part,
         style: widget.style,
@@ -190,19 +205,26 @@ WidgetsFile _styledFile({required StyledWidget widget, required WidgetsTheme the
     for (final facet in styles.facets)
       if (facet.isWrittenFor(theme.family)) facet,
   ];
+  final positional = switch (widget.positional) {
+    final parameter? => _Parameter.of(parameter: parameter, theme: theme),
+    null => null,
+  };
   final parameters = <_Parameter>[
     for (final parameter in widget.parameters) _Parameter.of(parameter: parameter, theme: theme),
   ];
-  final partCode = styles.code ?? 'the surfaces of the theme';
-  final unnamed = styles.getterNamed(widget.widgetGetter);
+  final partCode = styles.code ?? 'the styles of the theme';
+  final widgetGetter = widget.widgetGetter;
+  final unnamed = widgetGetter == null ? null : styles.getterNamed(widgetGetter);
   final getters = <ThemeValue>[
-    unnamed ?? ThemeValue(name: widget.widgetGetter, docs: const <String>[]),
+    if (widgetGetter != null) unnamed ?? ThemeValue(name: widgetGetter, docs: const <String>[]),
     for (final getter in styles.getters)
-      if (getter.name != widget.widgetGetter && !widget.reservedGetters.contains(getter.name)) getter,
+      if (getter.name != widgetGetter && !widget.reservedGetters.contains(getter.name)) getter,
   ];
+  if (getters.isEmpty) return null;
   final body = StringBuffer()
-    ..write(_classDocs(lines: widget.docs, theme: theme, value: widget.widgetGetter, partCode: partCode))
+    ..write(_classDocs(lines: widget.docs, theme: theme, value: getters.first.name, partCode: partCode))
     ..writeln('final class ${widget.name} extends StatelessWidget {');
+  if (positional != null) body.write(_field(positional));
   for (final parameter in parameters) {
     body.write(_field(parameter));
   }
@@ -221,11 +243,11 @@ WidgetsFile _styledFile({required StyledWidget widget, required WidgetsTheme the
     ..writeln('  final ${widget.style} Function() _style;')
     ..writeln();
   for (final getter in getters) {
-    final name = getter.name == widget.widgetGetter ? widget.name : '${widget.name}.${getter.name}';
+    final name = getter.name == widgetGetter ? widget.name : '${widget.name}.${getter.name}';
     final last = _fill(line: widget.constructorDocs, theme: theme, value: getter.name, partCode: partCode);
     body
       ..write(_constructorDocs(value: getter, last: last))
-      ..writeln('  const $name({')
+      ..writeln('  const $name(${positional == null ? '' : 'this.${positional.name}, '}{')
       ..write(_constructorParameters(parameters));
     for (final facet in facets) {
       body.writeln('    this.${facet.name},');
@@ -236,6 +258,7 @@ WidgetsFile _styledFile({required StyledWidget widget, required WidgetsTheme the
   }
   final merged = [for (final facet in facets) '${facet.name}: ${facet.name}'].join(', ');
   final arguments = <String>[
+    if (positional != null) positional.name,
     'style: _style().merge(${widget.style}($merged))',
     for (final parameter in parameters)
       if (parameter.name != 'child') parameter.argument,
@@ -247,7 +270,7 @@ WidgetsFile _styledFile({required StyledWidget widget, required WidgetsTheme the
     ..writeln('}')
     ..writeln();
   for (final getter in getters) {
-    final code = identical(getter, getters.first) && unnamed == null
+    final code = identical(getter, getters.first) && widgetGetter != null && unnamed == null
         ? 'const ${widget.style}()'
         : '${styles.code}.${getter.name}';
     body
@@ -260,6 +283,7 @@ WidgetsFile _styledFile({required StyledWidget widget, required WidgetsTheme the
     fiberWidget: widget.fiberWidget,
     types: <String>[
       widget.style,
+      ?positional?.type,
       for (final facet in facets) facet.type,
       for (final parameter in parameters) parameter.type,
     ],
@@ -343,10 +367,15 @@ WidgetsFile _file({
 }) {
   final fiber = <String>{fiberWidget};
   final flutter = <String>{'BuildContext', 'StatelessWidget', 'Widget'};
+  final async = <String>{};
   for (final type in types) {
     for (final match in RegExp(r'[A-Za-z_]\w*').allMatches(type)) {
       final name = match.group(0) ?? '';
       if (_coreTypes.contains(name)) continue;
+      if (_asyncTypes.contains(name)) {
+        async.add(name);
+        continue;
+      }
       if (_flutterTypes.contains(name)) {
         flutter.add(name);
       } else {
@@ -357,9 +386,13 @@ WidgetsFile _file({
   final readsTheme = body
       .split('\n')
       .any((line) => !line.trimLeft().startsWith('///') && line.contains('${theme.themeClass}.'));
-  final library = StringBuffer()
-    ..writeln(_header)
-    ..writeln("import 'package:fiber_app/fiber_app.dart' show ${(fiber.toList()..sort()).join(', ')};");
+  final library = StringBuffer()..writeln(_header);
+  if (async.isNotEmpty) {
+    library
+      ..writeln("import 'dart:async' show ${(async.toList()..sort()).join(', ')};")
+      ..writeln();
+  }
+  library.writeln("import 'package:fiber_app/fiber_app.dart' show ${(fiber.toList()..sort()).join(', ')};");
   if (isFamilyImported) library.writeln("import '${theme.iconsLibrary}' show FamilyIcons;");
   library
     ..writeln("import 'package:flutter/widgets.dart' show ${(flutter.toList()..sort()).join(', ')};")
