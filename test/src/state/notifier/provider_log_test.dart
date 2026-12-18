@@ -109,7 +109,7 @@ void main() {
           '''
 ${_provider('log.cart.paid(items: 3);')}
 
-@LogMessages(tag: 'cart')
+@Log(tag: 'cart')
 abstract final class CartLogs {
   @InfoLog('Cart paid: {items} items.')
   void paid({required int items});

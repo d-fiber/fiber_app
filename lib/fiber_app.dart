@@ -57,7 +57,7 @@
 /// those of the log messages and of the `@Env` classes.
 ///
 /// Once `main` started the services, then the `AppRoot` below, a
-/// provider logs the messages of its `@LogMessages` groups with its `log`
+/// provider logs the messages of its `@Log` groups with its `log`
 /// getter, and `AnalytikaApp` records the screens and the taps, with
 /// nothing to set up, as soon as a service called `Analytika.initialize()`.
 /// A provider is the only part of the app that writes logs: a view calls
@@ -76,7 +76,7 @@
 ///   await runApp(AppRoot(router: router(), title: () => S.app.title, strings: S.delegate));
 /// }
 ///
-/// // In a provider, CartLogs being a `@LogMessages(tag: 'cart')` group.
+/// // In a provider, CartLogs being a `@Log(tag: 'cart')` group.
 /// log.cart.opened();
 ///
 /// // In a view.
@@ -494,7 +494,7 @@ export 'package:fiber_app_analytika/fiber_app_analytika.dart';
 export 'package:fiber_app_network_media/fiber_app_network_media.dart';
 export 'package:fiber_env/fiber_env.dart';
 export 'package:fiber_log/write.dart'
-    show DebugLog, ErrorLog, FatalLog, InfoLog, LogGroupWriter, LogGroups, LogMessages, TraceLog, WarningLog;
+    show DebugLog, ErrorLog, FatalLog, InfoLog, Log, LogGroupWriter, LogGroups, TraceLog, WarningLog;
 export 'package:fiber_observable/fiber_observable.dart';
 export 'package:fiber_parity/fiber_parity.dart';
 export 'package:flutter/painting.dart' show Color, FontWeight;

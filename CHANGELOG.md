@@ -1,3 +1,15 @@
+## 4.0.0
+
+### Breaking changes
+
+* Re-exports the annotation `Log` of fiber_log 2.0.0 instead of `LogMessages`: a group of log messages of a provider is now declared with `@Log(tag: 'cart')`. Replace each `@LogMessages(` with `@Log(` and run `dart run build_runner build`.
+* Re-exports fiber_observable 2.0.0, where the read-only view of an observable is `observable()` instead of `toObservable()`.
+
+### Changes
+
+* The `log` builder of `build.yaml` takes the factory `logBuilder` of fiber_log 2.0.0.
+* Requires `fiber_log` 2.0.0, `fiber_observable` 2.0.0, `fiber_app_analytika` 1.0.2 and `fiber_app_network_media` 1.0.2 or later, their latest versions.
+
 ## 3.1.0
 
 * `dart run fiber_app:strings` reads typed variables in the texts of the CSV file, written `{<type>_<name>}`: `s` for `String`, `i` for `int`, `d` for `double`, `ls` for `List<String>`, `li` for `List<int>` and `ld` for `List<double>`. `add;title;{i_tasks} New task;{i_tasks} Nouvelle tâche` gives `String title(int tasks)`, which the code calls as `S.add.title(3)`; two variables or more give named and required parameters (`S.add.summary(tasks: 2, owner: 'Ana')`). A list shows its values separated by a comma and a space: `{li_counts} tasks` with `[5, 4, 3]` shows `5, 4, 3 tasks`. Any other brace, such as `{name}`, stays plain text.
