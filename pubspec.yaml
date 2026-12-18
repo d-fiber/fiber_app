@@ -49,6 +49,7 @@ dependencies:
 
 dev_dependencies:
   collection: ^1.19.1
+  fiber_app_spec: ^1.0.0
   sqlite3: ^3.9.3
 
 flutter:
