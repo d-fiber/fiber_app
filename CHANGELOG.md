@@ -35,6 +35,7 @@
 
 ### Changes
 
+* Requires `fiber_lint` 1.2.2 or later, its latest version.
 * Adds `ButtonStyle` and `IconButtonStyle`, written from `fiber_app_spec`: the facets of a surface and the indicator of a loader, without the layout and the typography of a label for an icon button.
 * Adds `RawButton` and `RawIconButton`, which draw every facet of their style. An action that returns a future blocks the next taps and shows a loader, after the `loadingDelay` and for at least the `minLoadingDuration` of the activation facet; its error is not caught. The layout facet places the label between the `leading` and `trailing` slots, hides it when the button is too narrow, and puts the loader in place of the content, in a slot or over it, while the button keeps its width.
 * Adds `Spinner`, the loader a button shows, drawn by Fiber in every kind of `LoaderKind`, in the size and color of the icons around it.
