@@ -2,7 +2,7 @@ name: fiber_app
 description: >-
   The app side of a Fiber app in one dependency: provider, navigator, typed
   assets and strings, format, theme, widgets and the test kit.
-version: 2.1.0
+version: 3.0.0
 repository: https://github.com/d-fiber/fiber_app
 
 environment:
@@ -22,7 +22,7 @@ dependencies:
   fiber_app_lints: ^2.0.0
   fiber_app_network_media: ^1.0.0
   fiber_env: ^1.0.1
-  fiber_lint: ^1.0.2
+  fiber_lint: ^1.2.2
   fiber_log: ^1.1.1
   fiber_observable: ^1.0.1
   fiber_parity: ^1.0.1
