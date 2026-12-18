@@ -41,6 +41,7 @@
 * `Surface` takes `isChecked`, which picks the `checked` layer of its facets and is read as checked or on; a checkable surface that is indeterminate is read as mixed.
 * The generator of the styles writes a composed style: the enum of its parts, a field per part, and `copyWith`, `merge` and `parts` over them. The generated widget of a composed style takes one parameter per part, merged over the style of the theme.
 * The build reads the names of the types of a parameter only, not the names of the parameters of a function type, such as `isOn` in `void Function(bool isOn)?`.
+* Requires `fiber_app_spec` 1.2.0, which describes the controls, and `fiber_app_lints` 2.5.0, which `lints.yaml` turns on and which knows the four parts of the controls.
 
 ## 4.0.0
 
