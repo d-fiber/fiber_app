@@ -28,7 +28,7 @@ Screens and their state, routes, texts, assets, dates and prices, the analytics 
 
 - **The state of each screen.** `ProviderNotifier`, `Provider` and `ProviderBuilder` with `select`, and a debug mode that explains each rebuild.
 - **Typed routes.** `@NavigatorView` screens with typed parameters and results, redirects, transitions and deep links, generated into one router.
-- **Typed assets and texts.** `dart run fiber_app:assets` and `dart run fiber_app:strings` write a getter for each file and each text, and the `*_unused` and `*_clean` commands find and remove what nothing reads.
+- **Typed assets and texts.** `dart run fiber_app:assets` and `dart run fiber_app:strings` write a getter for each file and each text, a method for a text with typed variables (`{i_tasks} New task`), and the `*_unused` and `*_clean` commands find and remove what nothing reads.
 - **Dates, money and measures.** `Format` in the language of the app, exact `Money` in minor units, and measures such as `Length` and `Temperature` with their units.
 - **Rules while you type.** The lints of [fiber_app_lints](https://pub.dev/packages/fiber_app_lints) keep the imports, the theme and the providers in line, with quick fixes.
 

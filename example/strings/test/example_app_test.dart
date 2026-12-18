@@ -93,4 +93,23 @@ void main() {
     expect(find.text('Suivant'), findsOne);
     expect(find.text('Written in English only.'), findsOne);
   });
+
+  testWidgets('a text with variables shows the values it is given', (tester) async {
+    await tester.pumpWidget(const ExampleApp());
+
+    expect(find.text('3 New tasks'), findsOne);
+    expect(find.text('Hello Ana, 2 tasks left'), findsOne);
+    expect(find.text('5, 4, 3 tasks'), findsOne);
+  });
+
+  testWidgets('each language places the variables where it needs them', (tester) async {
+    await tester.pumpWidget(const ExampleApp());
+
+    await tester.tap(find.text('fr'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('3 nouvelles tâches'), findsOne);
+    expect(find.text('2 tâches restent, Ana'), findsOne);
+    expect(find.text('5, 4, 3 tâches'), findsOne);
+  });
 }

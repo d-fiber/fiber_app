@@ -47,6 +47,9 @@ final class HomePage extends StatelessWidget {
           Text(S.home.next),
           Text(S.common.next),
           Text(S.home.englishOnly),
+          Text(S.home.newTasks(3)),
+          Text(S.home.greeting(name: 'Ana', tasks: 2)),
+          Text(S.home.counts(const [5, 4, 3])),
           TextButton(onPressed: () => onLanguageChosen(null), child: Text(S.home.phoneLanguage)),
           for (final language in S.languages)
             TextButton(onPressed: () => onLanguageChosen(language), child: Text(language.tag)),

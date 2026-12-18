@@ -44,7 +44,8 @@ final class S {
   static const List<Language> languages = Language.values;
 
   /// Gives the language of the app to the strings, and rebuilds the
-  /// widgets that call [S.of] when it changes.
+  /// widgets that call [S.of] when it changes. The `MaterialApp` and the
+  /// `GlobalMaterialLocalizations` are those of `package:material_ui`.
   ///
   /// ```dart
   /// MaterialApp(
@@ -226,5 +227,23 @@ final class _Home {
   String get phoneLanguage => switch (_language ?? S.current) {
     Language.fr => 'Langue du téléphone',
     _ => 'Phone language',
+  };
+
+  /// {i_tasks} New tasks
+  String newTasks(int tasks) => switch (_language ?? S.current) {
+    Language.fr => '$tasks nouvelles tâches',
+    _ => '$tasks New tasks',
+  };
+
+  /// Hello {s_name}, {i_tasks} tasks left
+  String greeting({required String name, required int tasks}) => switch (_language ?? S.current) {
+    Language.fr => '$tasks tâches restent, $name',
+    _ => 'Hello $name, $tasks tasks left',
+  };
+
+  /// {li_counts} tasks
+  String counts(List<int> counts) => switch (_language ?? S.current) {
+    Language.fr => '${counts.join(', ')} tâches',
+    _ => '${counts.join(', ')} tasks',
   };
 }
