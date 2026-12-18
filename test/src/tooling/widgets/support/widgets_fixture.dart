@@ -181,7 +181,8 @@ final class WidgetsFixture {
 /// `Colors`), its [fonts], its [spacing], its [borders], its [sizes], its
 /// [opacities], its [durations] and its [easings] (the getters of `Fonts`,
 /// `Spacing`, `Borders`, `Sizes`, `Opacities`, `Durations` and `Easings`),
-/// and its [surfaces], the getters of a `Surfaces` part, none when null.
+/// its [surfaces], the getters of a `Surfaces` part, and its [buttons], the
+/// getters of a `Buttons` part, none when null.
 String mobileTheme({
   required String fonts,
   required String spacing,
@@ -192,6 +193,7 @@ String mobileTheme({
   String durations = '',
   String easings = '',
   String? surfaces,
+  String? buttons,
 }) =>
     '''
 import 'package:fiber_app/fiber_app.dart';
@@ -211,7 +213,7 @@ final class Theme extends BaseTheme {
   static const Easings easings = Easings();
   static const Layout layout = Layout();
   static const Transitions transitions = Transitions();
-${surfaces == null ? '' : '  static const Surfaces surfaces = Surfaces();\n'}
+${surfaces == null ? '' : '  static const Surfaces surfaces = Surfaces();\n'}${buttons == null ? '' : '  static const Buttons buttons = Buttons();\n'}
   const Theme()
     : super(
         colors: colors,
@@ -349,6 +351,7 @@ final class Layout extends BaseLayout {
 }
 
 ${surfaces == null ? '' : 'final class Surfaces extends BaseSurfaces {\n  const Surfaces();\n\n$surfaces\n}\n'}
+${buttons == null ? '' : 'final class Buttons extends BaseButtons {\n  const Buttons();\n\n$buttons\n}\n'}
 final class Transitions extends BaseTransitions {
   const Transitions();
 
@@ -358,13 +361,19 @@ final class Transitions extends BaseTransitions {
 ''';
 
 /// A theme library like [mobileTheme] that imports the theme library of
-/// [family], such as `desktop`, with [surfaces] when given.
-String familyTheme({required String family, required String fonts, required String spacing, String? surfaces}) =>
-    mobileTheme(
-      fonts: fonts,
-      spacing: spacing,
-      surfaces: surfaces,
-    ).replaceFirst('theme/mobile.dart', 'theme/$family.dart');
+/// [family], such as `desktop`, with [surfaces] and [buttons] when given.
+String familyTheme({
+  required String family,
+  required String fonts,
+  required String spacing,
+  String? surfaces,
+  String? buttons,
+}) => mobileTheme(
+  fonts: fonts,
+  spacing: spacing,
+  surfaces: surfaces,
+  buttons: buttons,
+).replaceFirst('theme/mobile.dart', 'theme/$family.dart');
 
 /// The widths of `Borders` of [mobileTheme]: a thin and a thick one.
 const String defaultBorders = '''

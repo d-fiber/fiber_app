@@ -49,8 +49,10 @@ import 'package:source_gen/source_gen.dart';
 /// of `Gap` and `Separator`, the one that extends `BaseColors` their colors,
 /// the first width of the one that extends `BaseBorders` the thickness of
 /// `Separator`, the `standard` of the group of the one that extends
-/// `BaseSizes` the size of `Icon`, and the one that extends `BaseSurfaces`
-/// the styles of `Pressable` and `Bounceable`. Every public getter of a part
+/// `BaseSizes` the size of `Icon`, the one that extends `BaseSurfaces`
+/// the styles of `Pressable` and `Bounceable`, and the one that extends
+/// `BaseButtons` those of `Button` and `IconButton`, each getter going to
+/// the widget its type is the style of. Every public getter of a part
 /// counts, those of the app and those it inherits from Fiber, each with the
 /// first documentation found from the app up to Fiber.
 ///
@@ -99,11 +101,12 @@ WidgetsTheme? readWidgetsTheme(LibraryElement library) {
   );
 }
 
-/// One styled widget for each part of the theme, the first built on it.
+/// One styled widget for each style class of a part of the theme, the
+/// first built on it.
 List<StyledWidget> get _styledParts {
   final parts = <StyledWidget>[];
   for (final widget in themedWidgets) {
-    if (widget is StyledWidget && parts.every((part) => part.part != widget.part)) parts.add(widget);
+    if (widget is StyledWidget && parts.every((part) => part.style != widget.style)) parts.add(widget);
   }
   return parts;
 }

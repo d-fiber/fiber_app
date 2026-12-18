@@ -180,19 +180,17 @@ final class WitnessView extends StatelessWidget {
                   title: const RawText('Sync', style: _style),
                 ),
                 Center(
-                  child: FilledButton(
-                    onPressed: onPressed,
-                    child: const RawText('Save', style: _style),
-                  ),
+                  child: RawButton('Save', style: const ButtonStyle(), onTap: onPressed),
                 ),
               ],
             ),
           ),
         ],
       ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: onPressed,
-        child: const RawIcon(FamilyIcons.add, size: 24, color: Color(0xFFFFFFFF)),
+      floatingActionButton: RawIconButton(
+        icon: const RawIcon(FamilyIcons.add, size: 24, color: Color(0xFFFFFFFF)),
+        style: const IconButtonStyle(),
+        onTap: onPressed,
       ),
     );
   }

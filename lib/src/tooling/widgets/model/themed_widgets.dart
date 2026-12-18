@@ -39,6 +39,8 @@ const String widgetsBarrelPath = 'widgets.g.dart';
 /// their paths: the one list the builder, its outputs in `build.yaml` and
 /// the writer agree on.
 const List<ThemedWidget> themedWidgets = <ThemedWidget>[
+  _button,
+  _iconButton,
   _icon,
   _bounceable,
   _pressable,
@@ -52,6 +54,122 @@ const List<ThemedWidget> themedWidgets = <ThemedWidget>[
 /// The paths in `lib/gen/widgets/` of every file the build may write, the
 /// barrel first: the outputs the builder declares.
 List<String> get widgetsFilePaths => <String>[widgetsBarrelPath, for (final widget in themedWidgets) widget.path];
+
+const List<WidgetParameter> _buttonParameters = <WidgetParameter>[
+  WidgetParameter(
+    name: 'onTap',
+    type: 'FutureOr<void> Function()?',
+    docs:
+        'Called on a tap, and when the keyboard activates the button; a future blocks the next taps, as the '
+        'activation facet says, and shows the loader until it ends.',
+  ),
+  WidgetParameter(
+    name: 'onLongPress',
+    type: 'FutureOr<void> Function()?',
+    docs: 'Called on a long press; a future shows the loader until it ends.',
+  ),
+  WidgetParameter(
+    name: 'isEnabled',
+    type: 'bool',
+    docs: 'Whether the button answers; a disabled one takes the `disabled` values of its facets.',
+    flagDefault: 'true',
+  ),
+  WidgetParameter(
+    name: 'isLoading',
+    type: 'bool',
+    docs: 'Whether the button shows its loader, whatever its actions do, such as while a form sends.',
+    flagDefault: 'false',
+  ),
+  WidgetParameter(
+    name: 'isSelected',
+    type: 'bool',
+    docs: 'Whether the button is selected, which picks the `selected` layer of its facets.',
+    flagDefault: 'false',
+  ),
+  WidgetParameter(name: 'focusNode', type: 'FocusNode?', docs: 'The focus of the button, one of its own when null.'),
+];
+
+const WidgetParameter _loader = WidgetParameter(
+  name: 'loader',
+  type: 'Widget?',
+  docs:
+      'The widget shown while the action runs: a Spinner drawn from the indicator facet of the style, in the loader '
+      'color of its foreground, when null.',
+);
+
+const StyledWidget _button = StyledWidget(
+  name: 'Button',
+  path: 'button/button.g.dart',
+  fiberWidget: 'RawButton',
+  part: 'BaseButtons',
+  style: 'ButtonStyle',
+  widgetGetter: null,
+  reservedGetters: <String>[],
+  positional: WidgetParameter(
+    name: 'label',
+    type: 'String',
+    docs: 'The text of the button, which a screen reader reads even when the layout hides it.',
+    isRequired: true,
+  ),
+  docs: <String>[
+    'A button with a label in a style of {part}, one constructor for each:',
+    '',
+    '```dart',
+    'Button.{first}(S.task.save, onTap: provider.save);',
+    '```',
+    '',
+    'When [onTap] returns a future, the button shows its loader and ignores the next taps until the future ends, as',
+    'the activation of the style says. Each facet given, such as `sizing:`, is merged over the style of the theme on',
+    'this screen only. A style added to the buttons of the theme gets its constructor at the next build, and a style',
+    'removed loses it.',
+  ],
+  constructorDocs: 'A button in the style `{value}` of the theme.',
+  parameters: <WidgetParameter>[
+    WidgetParameter(name: 'leading', type: 'Widget?', docs: 'The widget before the label, such as an icon.'),
+    WidgetParameter(name: 'trailing', type: 'Widget?', docs: 'The widget after the label, such as a chevron.'),
+    _loader,
+    WidgetParameter(
+      name: 'tooltip',
+      type: 'String?',
+      docs: 'A text shown next to the button while the mouse rests on it, on a computer and in a browser only.',
+    ),
+    ..._buttonParameters,
+  ],
+);
+
+const StyledWidget _iconButton = StyledWidget(
+  name: 'IconButton',
+  path: 'button/icon_button.g.dart',
+  fiberWidget: 'RawIconButton',
+  part: 'BaseButtons',
+  style: 'IconButtonStyle',
+  widgetGetter: null,
+  reservedGetters: <String>[],
+  docs: <String>[
+    'A button that shows an icon alone, in a style of {part}, one constructor for each:',
+    '',
+    '```dart',
+    'IconButton.{first}(icon: Icon.checkmark(), tooltip: S.task.done, onTap: provider.complete);',
+    '```',
+    '',
+    'The [tooltip] says what the button does: a screen reader reads it, and it shows next to the button while the',
+    'mouse rests on it on a computer and in a browser. Each facet given, such as `sizing:`, is merged over the style',
+    'of the theme on this screen only.',
+  ],
+  constructorDocs: 'An icon button in the style `{value}` of the theme.',
+  parameters: <WidgetParameter>[
+    WidgetParameter(name: 'icon', type: 'Widget', docs: 'The icon of the button.', isRequired: true),
+    _loader,
+    WidgetParameter(
+      name: 'tooltip',
+      type: 'String?',
+      docs:
+          'What the button does: a screen reader reads it on every device, and it shows next to the button while '
+          'the mouse rests on it, on a computer and in a browser.',
+    ),
+    ..._buttonParameters,
+  ],
+);
 
 const ValueWidget _icon = ValueWidget(
   name: 'Icon',
