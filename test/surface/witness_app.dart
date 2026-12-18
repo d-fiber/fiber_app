@@ -170,7 +170,7 @@ final class WitnessView extends StatelessWidget {
                 ),
                 RawCheckbox(isChecked: true, onChanged: (isChecked) {}, style: const CheckboxStyle()),
                 RawSwitch(isOn: false, onChanged: (isOn) {}, style: const SwitchStyle()),
-                RawRadio(isSelected: true, onSelected: () {}, style: const RadioStyle()),
+                RawRadioButton(isSelected: true, onSelected: () {}, style: const RadioStyle()),
                 RawSegmentedControl(
                   segments: const <Segment>[
                     Segment(label: 'Day'),

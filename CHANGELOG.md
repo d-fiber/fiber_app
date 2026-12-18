@@ -4,7 +4,6 @@
 
 * `fiber_app.dart` no longer exports `CheckboxListTile`, `SwitchListTile` and `ListTileControlAffinity`, the controls of Material that Fiber now draws itself. An app writes its own `Switch`, `Checkbox`, `Radio` and `SegmentedControl`, generated from the controls of its theme.
 * `FacetKind.haptics` is written for the mobile family only, since Windows and Linux have no haptics: a desktop or a web style no longer takes `haptics`, and the generated widgets of a desktop or a web app lose their `haptics:` parameter.
-* `RawRadio` is also the name of a widget of Flutter: a file that imports both `package:flutter/widgets.dart` and `fiber_app.dart`, such as a test, hides one of them.
 
 ### Migration
 
@@ -36,7 +35,7 @@
 
 ### Changes
 
-* Adds `RawSwitch`, `RawCheckbox`, `RawRadio` and `RawSegmentedControl`, with the value `Segment`. A switch slides its thumb on a tap, a drag or the keyboard; a checkbox draws its mark along its path, with the dash of a mixed value; a radio button grows its dot; a segmented control slides its thumb under the selected segment and follows the arrow keys. Each plays the haptics of its style on a phone, `toggleOn` and `toggleOff` or `select`, and the system sounds of its sound facet, and is read by a screen reader as a toggle, a checkbox or a radio button.
+* Adds `RawSwitch`, `RawCheckbox`, `RawRadioButton` and `RawSegmentedControl`, with the value `Segment`. A switch slides its thumb on a tap, a drag or the keyboard; a checkbox draws its mark along its path, with the dash of a mixed value; a radio button grows its dot; a segmented control slides its thumb under the selected segment and follows the arrow keys. Each plays the haptics of its style on a phone, `toggleOn` and `toggleOff` or `select`, and the system sounds of its sound facet, and is read by a screen reader as a toggle, a checkbox or a radio button.
 * Adds their styles, written from `fiber_app_spec`, composed of parts: `SwitchStyle` (track, thumb, mark), `CheckboxStyle` and `RadioStyle` (track, mark), drawn with `ControlPartStyle`, and `SegmentedControlStyle` (segment, thumb, divider), drawn with `SegmentStyle`, `ControlPartStyle` and `DividerPartStyle`. The indicator facet gives the sizes and the mark; the parts give the outlines, the fills, the borders and the shadows.
 * Adds `BaseSwitches`, `BaseCheckboxes`, `BaseRadios` and `BaseSegmentedControls`, the parts of the theme the generated controls are built on.
 * `Surface` takes `isChecked`, which picks the `checked` layer of its facets and is read as checked or on; a checkable surface that is indeterminate is read as mixed.

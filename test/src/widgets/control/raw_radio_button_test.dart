@@ -30,7 +30,7 @@
 import 'package:fiber_app/fiber_app.dart';
 import 'package:fiber_app/src/widgets/control/control_part.dart';
 import 'package:fiber_app/src/widgets/control/mark_painter.dart';
-import 'package:flutter/widgets.dart' hide RawRadio, Text;
+import 'package:flutter/widgets.dart' hide Text;
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../../support/shown_family.dart';
@@ -53,17 +53,17 @@ double _scaleOf(WidgetTester tester) => tester
 void main() {
   testWidgets('shows the dot of its mark part once selected, grown in by its spatial motion', (tester) async {
     // Arrange
-    await pumpSurface(tester, RawRadio(isSelected: false, onSelected: () {}, style: _style));
+    await pumpSurface(tester, RawRadioButton(isSelected: false, onSelected: () {}, style: _style));
     final unselected = _scaleOf(tester);
 
     // Act
-    await pumpSurface(tester, RawRadio(isSelected: true, onSelected: () {}, style: _style));
+    await pumpSurface(tester, RawRadioButton(isSelected: true, onSelected: () {}, style: _style));
     await tester.pump(const Duration(milliseconds: 100));
     final halfway = _scaleOf(tester);
     await tester.pumpAndSettle();
 
     // Assert
-    expect(tester.getSize(find.byType(RawRadio)), const Size(24, 24));
+    expect(tester.getSize(find.byType(RawRadioButton)), const Size(24, 24));
     expect(unselected, 0);
     expect(halfway, inExclusiveRange(0, 1));
     expect(_scaleOf(tester), 1);
@@ -73,14 +73,17 @@ void main() {
   testWidgets('a tap picks the choice once, and a selected one does not call again', (tester) async {
     // Arrange
     var picks = 0;
-    await pumpSurface(tester, RawRadio(isSelected: false, onSelected: () => picks++, style: _style));
+    await pumpSurface(tester, RawRadioButton(isSelected: false, onSelected: () => picks++, style: _style));
 
     // Act
-    await tester.tap(find.byType(RawRadio));
-    await pumpSurface(tester, RawRadio(isSelected: true, onSelected: () => picks++, style: _style));
-    await tester.tap(find.byType(RawRadio));
-    await pumpSurface(tester, RawRadio(isSelected: false, onSelected: () => picks++, style: _style, isEnabled: false));
-    await tester.tap(find.byType(RawRadio));
+    await tester.tap(find.byType(RawRadioButton));
+    await pumpSurface(tester, RawRadioButton(isSelected: true, onSelected: () => picks++, style: _style));
+    await tester.tap(find.byType(RawRadioButton));
+    await pumpSurface(
+      tester,
+      RawRadioButton(isSelected: false, onSelected: () => picks++, style: _style, isEnabled: false),
+    );
+    await tester.tap(find.byType(RawRadioButton));
 
     // Assert
     expect(picks, 1);
@@ -90,7 +93,7 @@ void main() {
     // Act
     await pumpSurface(
       tester,
-      RawRadio(
+      RawRadioButton(
         isSelected: true,
         onSelected: () {},
         style: const RadioStyle(
@@ -107,7 +110,7 @@ void main() {
         .single;
     expect(painter.mark, Mark.check);
     expect(painter.color, const Color(0xFF123456));
-    expect(tester.getSize(find.byType(RawRadio)), RawRadio.defaultSize);
+    expect(tester.getSize(find.byType(RawRadioButton)), RawRadioButton.defaultSize);
   });
 
   testWidgets('is read as a checked radio button of a group', (tester) async {
@@ -115,7 +118,10 @@ void main() {
     final semantics = tester.ensureSemantics();
 
     // Act
-    await pumpSurface(tester, RawRadio(isSelected: true, onSelected: () {}, style: _style, semanticLabel: 'By date'));
+    await pumpSurface(
+      tester,
+      RawRadioButton(isSelected: true, onSelected: () {}, style: _style, semanticLabel: 'By date'),
+    );
 
     // Assert
     expect(
@@ -129,10 +135,10 @@ void main() {
     // Arrange
     showFamily(PlatformFamily.mobile);
     final calls = recordPlatformCalls(tester);
-    await pumpSurface(tester, RawRadio(isSelected: false, onSelected: () {}, style: _style));
+    await pumpSurface(tester, RawRadioButton(isSelected: false, onSelected: () {}, style: _style));
 
     // Act
-    await tester.tap(find.byType(RawRadio));
+    await tester.tap(find.byType(RawRadioButton));
     await tester.pump();
 
     // Assert

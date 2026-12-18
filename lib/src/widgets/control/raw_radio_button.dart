@@ -57,7 +57,7 @@ import 'package:flutter/widgets.dart';
 /// style gives the size of the ring and the kind of mark, a dot unless it says otherwise; the track gives the ring its
 /// outline and the mark gives the dot its size, outline and fill. The mark grows in as the spatial motion of the style
 /// says. While selected, the radio button and its parts take the `selected` layer of their facets.
-final class RawRadio extends StatefulWidget {
+final class RawRadioButton extends StatefulWidget {
   /// Whether this choice is the selected one.
   final bool isSelected;
 
@@ -77,7 +77,7 @@ final class RawRadio extends StatefulWidget {
   final FocusNode? focusNode;
 
   /// A radio button that shows [isSelected] in [style].
-  const RawRadio({
+  const RawRadioButton({
     required this.isSelected,
     required this.onSelected,
     required this.style,
@@ -91,17 +91,17 @@ final class RawRadio extends StatefulWidget {
   static const Size defaultSize = Size(22, 22);
 
   @override
-  State<RawRadio> createState() => _RawRadioState();
+  State<RawRadioButton> createState() => _RawRadioButtonState();
 }
 
-final class _RawRadioState extends State<RawRadio> with SingleTickerProviderStateMixin {
+final class _RawRadioButtonState extends State<RawRadioButton> with SingleTickerProviderStateMixin {
   late final ControlMotion _scale = ControlMotion(vsync: this, value: widget.isSelected ? 1 : 0);
   final ControlFeedback _feedback = ControlFeedback();
 
   bool get _isActive => widget.isEnabled && widget.onSelected != null;
 
   @override
-  void didUpdateWidget(RawRadio oldWidget) {
+  void didUpdateWidget(RawRadioButton oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.isSelected == widget.isSelected) return;
     _scale.moveTo(
@@ -133,7 +133,7 @@ final class _RawRadioState extends State<RawRadio> with SingleTickerProviderStat
         indicator?.trackSize ??
         (trackSizing?.width != null && trackSizing?.height != null
             ? Size(trackSizing!.width!, trackSizing.height!)
-            : RawRadio.defaultSize);
+            : RawRadioButton.defaultSize);
     final mark = indicator?.mark ?? Mark.dot;
     final Widget markWidget;
     if (mark == Mark.dot && style.mark != null) {

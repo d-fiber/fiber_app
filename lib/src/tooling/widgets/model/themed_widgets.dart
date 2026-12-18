@@ -285,7 +285,7 @@ const StyledWidget _checkbox = StyledWidget(
 const StyledWidget _radio = StyledWidget(
   name: 'Radio',
   path: 'control/radio.g.dart',
-  fiberWidget: 'RawRadio',
+  fiberWidget: 'RawRadioButton',
   part: 'BaseRadios',
   style: 'RadioStyle',
   widgetGetter: null,

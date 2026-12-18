@@ -324,7 +324,7 @@ export 'package:fiber_app/src/widgets/control/control_part_style.dart';
 export 'package:fiber_app/src/widgets/control/divider_part_style.dart';
 export 'package:fiber_app/src/widgets/control/radio_style.dart';
 export 'package:fiber_app/src/widgets/control/raw_checkbox.dart';
-export 'package:fiber_app/src/widgets/control/raw_radio.dart';
+export 'package:fiber_app/src/widgets/control/raw_radio_button.dart';
 export 'package:fiber_app/src/widgets/control/raw_segmented_control.dart';
 export 'package:fiber_app/src/widgets/control/raw_switch.dart';
 export 'package:fiber_app/src/widgets/control/segment.dart';

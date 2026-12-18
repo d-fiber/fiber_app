@@ -152,7 +152,6 @@ final class _RawSegmentedControlState extends State<RawSegmentedControl> with Si
     final style = widget.style;
     final segments = widget.segments;
     final count = segments.length;
-    final segmentStyle = style.segment;
     final row = Row(
       children: <Widget>[for (var index = 0; index < count; index++) Expanded(child: _segment(index, segments[index]))],
     );

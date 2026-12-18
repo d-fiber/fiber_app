@@ -143,8 +143,7 @@ final class StyleClassSource {
         ..writeln('@override')
         ..writeln('List<Part<$partEnum>> get parts => <Part<$partEnum>>[')
         ..writeAll(<String>[
-          for (final part in parts)
-            'if (${part.name} case final ${part.name}?) ${_partOf(partEnum, part.name)},\n',
+          for (final part in parts) 'if (${part.name} case final ${part.name}?) ${_partOf(partEnum, part.name)},\n',
         ])
         ..writeln('];');
     }

@@ -31,7 +31,6 @@ import 'dart:ui';
 
 import 'package:fiber_app/fiber_app.dart';
 import 'package:fiber_app/src/widgets/control/mark_painter.dart';
-import 'package:fiber_parity/fiber_parity.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 const Size _size = Size(20, 20);
