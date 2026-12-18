@@ -27,19 +27,35 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/app/platform/platform_family.dart';
-import 'package:fiber_app/src/app/theme/app_theme.dart';
-import 'package:fiber_app/src/app/theme/desktop/base_theme.dart' as desktop;
-import 'package:fiber_app/src/app/theme/mobile/base_theme.dart' as mobile;
-import 'package:fiber_app/src/app/theme/web/base_theme.dart' as web;
+import 'dart:async';
+
+import 'package:fiber_app/src/state/notifier/select_listener.dart';
 import 'package:flutter/foundation.dart';
 
-/// The theme `AppRoot` shows when it is given none: the standard theme of
-/// [family], a red brand on a light grey background in the font of the
-/// system.
+/// What a `ProviderNotifier` holds and releases when it is disposed: stored
+/// stream subscriptions and `listenTo` listeners.
 @internal
-AppTheme standardThemeOf(PlatformFamily family) => switch (family) {
-  PlatformFamily.mobile => mobile.BaseTheme.standard,
-  PlatformFamily.desktop => desktop.BaseTheme.standard,
-  PlatformFamily.web => web.BaseTheme.standard,
-};
+final class NotifierResources {
+  /// The subscriptions registered with `.store(notifier)`.
+  final List<StreamSubscription<Object?>> subscriptions = [];
+
+  /// The listeners added by `listenTo`, not removed yet.
+  final List<SelectListener<ChangeNotifier, Object?>> listeners = [];
+
+  /// Removes [listener] from its source and from [listeners]. Does nothing
+  /// the second time.
+  void removeListener(SelectListener<ChangeNotifier, Object?> listener) {
+    if (listener.isRemoved) return;
+    listener.remove();
+    listeners.remove(listener);
+  }
+
+  /// Removes the listeners and cancels the subscriptions.
+  void release() {
+    listeners.toList(growable: false).forEach(removeListener);
+    for (final subscription in subscriptions) {
+      unawaited(subscription.cancel());
+    }
+    subscriptions.clear();
+  }
+}

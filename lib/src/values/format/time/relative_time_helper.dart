@@ -27,10 +27,10 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/values/format/format_style.dart';
+import 'package:fiber_app/src/values/format/cldr/format_style.dart';
+import 'package:fiber_app/src/values/format/cldr/time_unit.dart';
 import 'package:fiber_app/src/values/format/language/format_language.dart';
 import 'package:fiber_app/src/values/format/time/relative_numeric.dart';
-import 'package:fiber_app/src/values/format/time/time_unit.dart';
 import 'package:meta/meta.dart';
 
 /// How far a moment is from now, in words: `il y a 5 minutes`, `in 2 days`,

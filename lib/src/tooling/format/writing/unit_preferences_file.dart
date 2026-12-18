@@ -32,7 +32,7 @@ import 'package:fiber_app/src/tooling/format/source/cldr_unit_key.dart';
 import 'package:fiber_app/src/tooling/format/writing/region_preference.dart';
 import 'package:fiber_app/src/tooling/shared/cldr/json_values.dart';
 import 'package:fiber_app/src/tooling/shared/code/generated_header.dart';
-import 'package:fiber_app/src/values/format/units/measure_unit.dart';
+import 'package:fiber_app/src/values/format/cldr/measure_unit.dart';
 import 'package:meta/meta.dart';
 
 /// The content of `unit_preferences.g.dart`: one list of regions for each

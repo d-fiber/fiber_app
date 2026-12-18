@@ -30,7 +30,7 @@
 import 'package:fiber_app/src/app/theme/colors/base_action_colors.dart';
 import 'package:fiber_app/src/app/theme/colors/base_background_colors.dart';
 import 'package:fiber_app/src/app/theme/colors/base_text_colors.dart';
-import 'package:fiber_app/src/app/theme/shown_theme.dart';
+import 'package:fiber_app/src/app/theme/core/shown_theme.dart';
 import 'package:flutter/widgets.dart';
 
 /// The colors of a theme, in families, each read by its role rather than

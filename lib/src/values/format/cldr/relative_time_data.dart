@@ -29,7 +29,7 @@
 
 import 'package:fiber_app/src/values/format/cldr/by_style.dart';
 import 'package:fiber_app/src/values/format/cldr/relative_unit.dart';
-import 'package:fiber_app/src/values/format/time/time_unit.dart';
+import 'package:fiber_app/src/values/format/cldr/time_unit.dart';
 import 'package:meta/meta.dart';
 
 /// The relative times of one language, for each [TimeUnit] in the three

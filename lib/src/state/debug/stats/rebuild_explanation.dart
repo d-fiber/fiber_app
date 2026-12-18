@@ -27,9 +27,9 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/state/debug/explain/rebuild_reason.dart';
 import 'package:fiber_app/src/state/debug/stats/debug_consumer_id.dart';
 import 'package:fiber_app/src/state/debug/stats/debug_notifier_id.dart';
+import 'package:fiber_app/src/state/debug/stats/rebuild_reason.dart';
 import 'package:flutter/foundation.dart';
 
 /// Why a `ProviderBuilder` rebuilt, see `ProviderDebug.isExplainingRebuilds`.

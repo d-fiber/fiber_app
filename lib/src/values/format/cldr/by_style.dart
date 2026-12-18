@@ -27,7 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/values/format/format_style.dart';
+import 'package:fiber_app/src/values/format/cldr/format_style.dart';
 import 'package:meta/meta.dart';
 
 /// One piece of language data in the three widths of Unicode CLDR, the long

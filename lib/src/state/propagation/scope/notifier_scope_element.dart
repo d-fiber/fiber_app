@@ -28,11 +28,11 @@
 // in legal action.
 
 import 'package:fiber_app/src/state/notifier/hooks/notifier_hooks.dart';
-import 'package:fiber_app/src/state/notifier/lifecycle/report_lifecycle_error.dart';
+import 'package:fiber_app/src/state/notifier/report_lifecycle_error.dart';
+import 'package:fiber_app/src/state/propagation/scope/create.dart';
 import 'package:fiber_app/src/state/propagation/scope/notifier_source.dart';
 import 'package:fiber_app/src/state/propagation/scope/notifier_source_holder.dart';
-import 'package:fiber_app/src/state/scope/create.dart';
-import 'package:fiber_app/src/state/scope/provider_setup_error.dart';
+import 'package:fiber_app/src/state/propagation/scope/provider_setup_error.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 

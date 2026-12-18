@@ -29,7 +29,7 @@
 
 import 'dart:math' as math;
 
-import 'package:fiber_app/src/app/theme/shown_theme.dart';
+import 'package:fiber_app/src/app/theme/core/shown_theme.dart';
 import 'package:fiber_app/src/values/motion/easing.dart';
 import 'package:fiber_app/src/values/motion/motion_spec.dart';
 import 'package:flutter/animation.dart';

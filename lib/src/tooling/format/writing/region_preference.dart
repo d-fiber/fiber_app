@@ -27,7 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/values/format/units/measure_unit.dart';
+import 'package:fiber_app/src/values/format/cldr/measure_unit.dart';
 import 'package:meta/meta.dart';
 
 /// A list of regions `unit_preferences.g.dart` declares: the regions whose

@@ -29,7 +29,7 @@
 
 import 'dart:async';
 
-import 'package:fiber_app/src/state/debug/explain/rebuild_explanation.dart' show RebuildExplanation;
+import 'package:fiber_app/src/state/debug/stats/rebuild_explanation.dart' show RebuildExplanation;
 import 'package:fiber_app/src/testing/budget/budget_meter.dart';
 import 'package:fiber_app/src/testing/common/frame_pumping.dart';
 import 'package:flutter/foundation.dart';

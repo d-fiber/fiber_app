@@ -27,8 +27,8 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/state/consumer/build_context_dirty.dart';
-import 'package:fiber_app/src/state/debug/hooks/debug_tracked_state.dart';
+import 'package:fiber_app/src/state/debug/records/debug_tracked_state.dart';
+import 'package:fiber_app/src/state/debug/support/build_context_dirty.dart';
 import 'package:fiber_app/src/state/propagation/dispatch/dispatcher.dart';
 import 'package:fiber_app/src/state/propagation/dispatch/dispatcher_member.dart';
 import 'package:fiber_app/src/state/propagation/lookup/notifier_lookup.dart';

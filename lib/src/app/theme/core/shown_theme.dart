@@ -29,7 +29,7 @@
 
 import 'package:fiber_app/src/app/platform/device_platform.dart';
 import 'package:fiber_app/src/app/platform/platform_family.dart';
-import 'package:fiber_app/src/app/theme/app_theme.dart';
+import 'package:fiber_app/src/app/theme/core/app_theme.dart';
 import 'package:fiber_app/src/app/theme/fonts/font_family.dart';
 import 'package:fiber_app/src/app/theme/fonts/theme_font_family.dart';
 import 'package:fiber_app/src/app/theme/springs/base_springs.dart';

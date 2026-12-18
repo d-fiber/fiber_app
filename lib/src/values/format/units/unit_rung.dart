@@ -27,8 +27,8 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'package:fiber_app/src/values/format/cldr/measure_unit.dart';
 import 'package:fiber_app/src/values/format/numbers/decimal_digits.dart';
-import 'package:fiber_app/src/values/format/units/measure_unit.dart';
 import 'package:meta/meta.dart';
 
 /// One rung of a ladder of units, such as the milliliter, the liter and the

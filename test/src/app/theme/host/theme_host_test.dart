@@ -29,9 +29,9 @@
 
 import 'package:fiber_app/fiber_app.dart';
 import 'package:fiber_app/src/app/theme/change/theme_change_overlay.dart';
+import 'package:fiber_app/src/app/theme/core/shown_theme.dart';
 import 'package:fiber_app/src/app/theme/mobile/standard_fonts.dart';
 import 'package:fiber_app/src/app/theme/scales/standard_durations.dart';
-import 'package:fiber_app/src/app/theme/shown_theme.dart';
 import 'package:fiber_app/testing.dart';
 import 'package:fiber_app/theme/mobile.dart';
 import 'package:flutter/foundation.dart' show TargetPlatform;

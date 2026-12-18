@@ -27,8 +27,8 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/state/notifier/lifecycle/report_lifecycle_error.dart';
 import 'package:fiber_app/src/state/notifier/provider_notifier.dart';
+import 'package:fiber_app/src/state/notifier/report_lifecycle_error.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';

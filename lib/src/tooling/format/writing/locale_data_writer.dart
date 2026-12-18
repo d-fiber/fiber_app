@@ -34,10 +34,10 @@ import 'package:fiber_app/src/tooling/format/source/relative_field.dart';
 import 'package:fiber_app/src/tooling/format/writing/constant_kind.dart';
 import 'package:fiber_app/src/tooling/format/writing/shared_constants.dart';
 import 'package:fiber_app/src/tooling/shared/code/dart_string_literal.dart';
+import 'package:fiber_app/src/values/format/cldr/format_style.dart';
+import 'package:fiber_app/src/values/format/cldr/measure_unit.dart';
 import 'package:fiber_app/src/values/format/cldr/plural_category.dart';
-import 'package:fiber_app/src/values/format/format_style.dart';
-import 'package:fiber_app/src/values/format/time/time_unit.dart';
-import 'package:fiber_app/src/values/format/units/measure_unit.dart';
+import 'package:fiber_app/src/values/format/cldr/time_unit.dart';
 import 'package:meta/meta.dart';
 
 /// Writes the relative times, the unit words and the unit lists of one

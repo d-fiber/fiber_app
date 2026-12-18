@@ -28,8 +28,8 @@
 // in legal action.
 
 import 'package:fiber_app/src/app/platform/platform_family.dart';
-import 'package:fiber_app/src/app/theme/shown_theme.dart';
-import 'package:fiber_app/src/app/theme/standard_theme.dart';
+import 'package:fiber_app/src/app/theme/core/shown_theme.dart';
+import 'package:fiber_app/src/app/theme/standard/standard_theme.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Shows the standard theme of [family], as the `AppRoot` of an app of

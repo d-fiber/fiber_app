@@ -32,7 +32,7 @@ import 'dart:ui' show ImageFilter, LocaleStringAttribute, SpellOutStringAttribut
 
 import 'package:clock/clock.dart';
 import 'package:fiber_app/src/app/platform/platform_family.dart';
-import 'package:fiber_app/src/app/theme/shown_theme.dart';
+import 'package:fiber_app/src/app/theme/core/shown_theme.dart';
 import 'package:fiber_app/src/values/color/fill.dart';
 import 'package:fiber_app/src/values/geometry/edge.dart';
 import 'package:fiber_app/src/widgets/box/background/has_background.dart';
