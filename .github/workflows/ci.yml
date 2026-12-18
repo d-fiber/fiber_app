@@ -35,6 +35,8 @@ jobs:
       - run: dart format --page-width 120 --set-exit-if-changed .
       - name: Analyze, the example of the diagnostics of the lints aside
         run: dart analyze --fatal-infos bin lib test tool devtools example/lib example/test example/assets example/navigator example/strings
+      - name: Check the styles against fiber_app_spec
+        run: dart run tool/generate_styles.dart --check
 
   test:
     name: Test (Flutter ${{ matrix.version || matrix.channel }})
