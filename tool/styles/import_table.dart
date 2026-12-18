@@ -96,7 +96,7 @@ final class ImportTable {
     final own = packageOf(file);
     final uris = <String>{...extra};
     for (final name in names) {
-      if (FiberAppTypes.builtIn.contains(name)) continue;
+      if (DartCoreTypes.builtIn.contains(name)) continue;
       uris.add(libraries[name] ?? 'package:flutter/widgets.dart');
     }
     uris.remove(own);
@@ -110,7 +110,7 @@ final class ImportTable {
 }
 
 /// The names of the types every Dart file knows without an import.
-abstract final class FiberAppTypes {
+abstract final class DartCoreTypes {
   /// The built-in types of Dart.
   static const List<String> builtIn = <String>[
     'bool',
