@@ -30,7 +30,7 @@
 import 'package:fiber_app/fiber_app.dart';
 import 'package:fiber_app/src/state/notifier/lifecycle/notifier_lifecycle_listener.dart';
 import 'package:fiber_app/src/state/notifier/resources/debug_live_subscriptions.dart';
-import 'package:fiber_log/fiber_log.dart' show Log, LogTag;
+import 'package:fiber_log/fiber_log.dart' show LogTag, Logan;
 import 'package:fiber_log/testing.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -67,7 +67,7 @@ final class _Follower extends ProviderNotifier<_CountState> {
       );
 }
 
-@LogMessages(tag: 'cart')
+@Log(tag: 'cart')
 abstract final class _CartLogs {
   @InfoLog('Cart {action}.')
   void changed({required String action});
@@ -114,7 +114,7 @@ void main() {
       TestWidgetsFlutterBinding.ensureInitialized();
       return startLogForTest(database: sqlite3.openInMemory());
     });
-    tearDown(Log.dispose);
+    tearDown(Logan.dispose);
 
     test('a provider writes the message of a group with its log getter', () {
       // Arrange
@@ -125,7 +125,7 @@ void main() {
       cart.pay();
 
       // Assert
-      final entry = Log.logs.ofCurrentRun.value.single;
+      final entry = Logan.logs.ofCurrentRun.value.single;
       expect(entry.message, 'Cart paid.');
       expect(entry.tag, const LogTag('cart'));
       expect(entry.data, {'action': 'paid'});

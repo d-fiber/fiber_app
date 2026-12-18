@@ -104,13 +104,13 @@ abstract class ProviderNotifier<T> with ChangeNotifier {
   /// Writes the logs of this provider, the only part of the app that can.
   ///
   /// It offers only the groups of log messages of the app: each event is
-  /// declared once in a `@LogMessages` group, with its severity, its text,
+  /// declared once in a `@Log` group, with its severity, its text,
   /// its values and the tag of its feature, and `fiber build` writes the
   /// getter of the group. There is no free text to write, so an event keeps
   /// one wording and its values stay in the data of the entry:
   ///
   /// ```dart
-  /// @LogMessages(tag: 'cart')
+  /// @Log(tag: 'cart')
   /// abstract final class CartLogs {
   ///   @InfoLog('Cart paid: {items} items.')
   ///   void paid({required int items});

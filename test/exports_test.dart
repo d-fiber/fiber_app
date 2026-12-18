@@ -33,7 +33,7 @@ import 'package:fiber_app/fiber_app.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
-@LogMessages(tag: 'cart')
+@Log(tag: 'cart')
 abstract final class _CartLogs {
   @InfoLog('Cart {action}.')
   void changed({required String action});
@@ -142,7 +142,7 @@ void main() {
     // Assert
     const expected =
         "export 'package:fiber_log/write.dart' show DebugLog, ErrorLog, "
-        'FatalLog, InfoLog, LogGroupWriter, LogGroups, LogMessages, '
+        'FatalLog, InfoLog, Log, LogGroupWriter, LogGroups, '
         'TraceLog, WarningLog;';
     expect(logExports, [expected]);
   });
