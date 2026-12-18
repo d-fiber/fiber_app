@@ -42,7 +42,8 @@ import 'package:fiber_app/src/app/platform/platform_family.dart';
 /// FacetKind.border.fields; // ['sides', 'isPaintedOverContent']
 /// ```
 enum FacetKind {
-  /// The size of a widget: exact, bounded, hugging its content, filling its row, or kept to the smallest
+  /// The size of a widget: exact, bounded, hugging its content, filling its row, or kept to the smallest target a
+  /// finger or a mouse hits.
   ///
   /// Held by `SizingFacet`, set through the mixin `HasSizing`.
   sizing(
@@ -183,7 +184,8 @@ enum FacetKind {
   /// Held by `ShadowFacet`, set through the mixin `HasShadow`.
   shadow('shadow', families: PlatformFamily.values, fields: <String>['layers', 'isKnockedOut']),
 
-  /// The effects drawn over a widget, per state: its opacity, a change of size or turn, filters, a mask, the
+  /// The effects drawn over a widget, per state: its opacity, a change of size or turn, filters, a mask, the frosted
+  /// glass behind it, how it cuts its content and a shimmer.
   ///
   /// Held by `EffectsFacet`, set through the mixin `HasEffects`.
   effects(
@@ -245,7 +247,7 @@ enum FacetKind {
     ],
   ),
 
-  /// The placeholder a widget turns into while its content loads: its text turns into bars, its pictures into
+  /// The placeholder a widget turns into while its content loads: its text turns into bars, its pictures into blocks.
   ///
   /// Held by `PlaceholderFacet`, set through the mixin `HasPlaceholder`.
   placeholder(
@@ -281,7 +283,8 @@ enum FacetKind {
     ],
   ),
 
-  /// The text of a widget: its style per state, how it lines up, wraps, cuts and fits, and how far it grows with
+  /// The text of a widget: its style per state, how it lines up, wraps, cuts and fits, and how far it grows with the
+  /// size of the text the user picked.
   ///
   /// Held by `TypographyFacet`, set through the mixin `HasTypography`.
   typography(
@@ -320,7 +323,7 @@ enum FacetKind {
     ],
   ),
 
-  /// The feedback a widget draws while it is touched, as a list of effects that combine; an empty list draws
+  /// The feedback a widget draws while it is touched, as a list of effects that combine; an empty list draws none.
   ///
   /// Held by `FeedbackFacet`, set through the mixin `HasFeedback`.
   feedback('feedback', families: PlatformFamily.values, fields: <String>['effects']),
@@ -392,7 +395,7 @@ enum FacetKind {
     ],
   ),
 
-  /// How a widget turns touches into actions: what it answers, when, how often, and what it does while its
+  /// How a widget turns touches into actions: what it answers, when, how often, and what it does while its action runs.
   ///
   /// Held by `ActivationFacet`, set through the mixin `HasActivation`.
   activation(
@@ -477,12 +480,13 @@ enum FacetKind {
     fields: <String>['kind', 'interval', 'repeatCount', 'stopAfter', 'isEssential'],
   ),
 
-  /// What a widget plays once on an event, such as a field that shakes on an error or a check mark when an
+  /// What a widget plays once on an event, such as a field that shakes on an error or a check mark when an action ends
+  /// well.
   ///
   /// Held by `StateEventFacet`, set through the mixin `HasStateEvent`.
   stateEvent('stateEvent', families: PlatformFamily.values, fields: <String>['rules']),
 
-  /// How a widget flies from one place to another when the screen changes, such as a card that opens into its
+  /// How a widget flies from one place to another when the screen changes, such as a card that opens into its page.
   ///
   /// Held by `SharedTransitionFacet`, set through the mixin `HasSharedTransition`.
   sharedTransition(
@@ -521,7 +525,8 @@ enum FacetKind {
     ],
   ),
 
-  /// How a widget changes as the content scrolls: a parallax, a fade across the viewport, a bar that pins,
+  /// How a widget changes as the content scrolls: a parallax, a fade across the viewport, a bar that pins, shrinks or
+  /// hides.
   ///
   /// Held by `ScrollEffectFacet`, set through the mixin `HasScrollEffect`.
   scrollEffect(
@@ -555,7 +560,7 @@ enum FacetKind {
     ],
   ),
 
-  /// How an overlay shows: a dialog, a menu, a toast or a sheet, its veil, its place, its motion and how it
+  /// How an overlay shows: a dialog, a menu, a toast or a sheet, its veil, its place, its motion and how it closes.
   ///
   /// Held by `OverlayFacet`, set through the mixin `HasOverlay`.
   overlay(
@@ -734,7 +739,8 @@ enum FacetKind {
     ],
   ),
 
-  /// How a widget is dragged: the directions, the points it settles on, the look while it is lifted, the handle of
+  /// How a widget is dragged: the directions, the points it settles on, the look while it is lifted, the handle of a
+  /// sheet.
   ///
   /// Held by `DragFacet`, set through the mixin `HasDrag`.
   drag(
@@ -784,7 +790,7 @@ enum FacetKind {
     fields: <String>['liftScale', 'background', 'previewShape', 'motion', 'isMenuAttached'],
   ),
 
-  /// How a section folds and unfolds: its chevron, what opens it, and whether its content stays while it is
+  /// How a section folds and unfolds: its chevron, what opens it, and whether its content stays while it is folded.
   ///
   /// Held by `CollapseFacet`, set through the mixin `HasCollapse`.
   collapse(
