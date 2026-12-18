@@ -41,6 +41,10 @@ const String widgetsBarrelPath = 'widgets.g.dart';
 const List<ThemedWidget> themedWidgets = <ThemedWidget>[
   _button,
   _iconButton,
+  _checkbox,
+  _radio,
+  _segmentedControl,
+  _switch,
   _icon,
   _bounceable,
   _pressable,
@@ -168,6 +172,223 @@ const StyledWidget _iconButton = StyledWidget(
           'the mouse rests on it, on a computer and in a browser.',
     ),
     ..._buttonParameters,
+  ],
+);
+
+const String _mergedFacets =
+    'Each facet or part given, such as `track:`, is merged over the style of the theme on this screen only.';
+
+const StyledWidget _switch = StyledWidget(
+  name: 'Switch',
+  path: 'control/switch.g.dart',
+  fiberWidget: 'RawSwitch',
+  part: 'BaseSwitches',
+  style: 'SwitchStyle',
+  widgetGetter: null,
+  reservedGetters: <String>[],
+  docs: <String>[
+    'A switch that turns a setting on or off, in a style of {part}, one constructor for each:',
+    '',
+    '```dart',
+    'Switch.{first}(isOn: state.isDone, onChanged: provider.setDone, semanticLabel: S.task.done);',
+    '```',
+    '',
+    'A tap, a drag of the thumb or the keyboard calls [onChanged] with the new value, and the switch shows [isOn]',
+    'until the screen gives it the new one. $_mergedFacets',
+  ],
+  constructorDocs: 'A switch in the style `{value}` of the theme.',
+  parameters: <WidgetParameter>[
+    WidgetParameter(
+      name: 'isOn',
+      type: 'bool',
+      docs: 'Whether the switch is on, which picks the `checked` layer of its facets.',
+      isRequired: true,
+    ),
+    WidgetParameter(
+      name: 'onChanged',
+      type: 'void Function(bool isOn)?',
+      docs: 'Called with the new value; the switch does not answer when null.',
+      isRequired: true,
+    ),
+    WidgetParameter(
+      name: 'isEnabled',
+      type: 'bool',
+      docs: 'Whether the switch answers; a disabled one takes the `disabled` values of its facets.',
+      flagDefault: 'true',
+    ),
+    WidgetParameter(
+      name: 'semanticLabel',
+      type: 'String?',
+      docs: 'What a screen reader says of the switch, such as the setting it changes.',
+    ),
+    WidgetParameter(name: 'focusNode', type: 'FocusNode?', docs: 'The focus of the switch, one of its own when null.'),
+  ],
+);
+
+const StyledWidget _checkbox = StyledWidget(
+  name: 'Checkbox',
+  path: 'control/checkbox.g.dart',
+  fiberWidget: 'RawCheckbox',
+  part: 'BaseCheckboxes',
+  style: 'CheckboxStyle',
+  widgetGetter: null,
+  reservedGetters: <String>[],
+  docs: <String>[
+    'A checkbox that checks or unchecks an item, in a style of {part}, one constructor for each:',
+    '',
+    '```dart',
+    'Checkbox.{first}(isChecked: task.isDone, onChanged: (isDone) => provider.setDone(task, isDone));',
+    '```',
+    '',
+    'A tap or the keyboard calls [onChanged] with the new value; a mixed checkbox, [isIndeterminate], is checked by a',
+    'tap. $_mergedFacets',
+  ],
+  constructorDocs: 'A checkbox in the style `{value}` of the theme.',
+  parameters: <WidgetParameter>[
+    WidgetParameter(
+      name: 'isChecked',
+      type: 'bool',
+      docs: 'Whether the checkbox is checked, which picks the `checked` layer of its facets.',
+      isRequired: true,
+    ),
+    WidgetParameter(
+      name: 'onChanged',
+      type: 'void Function(bool isChecked)?',
+      docs: 'Called with the new value; the checkbox does not answer when null.',
+      isRequired: true,
+    ),
+    WidgetParameter(
+      name: 'isIndeterminate',
+      type: 'bool',
+      docs: 'Whether the checkbox shows a mixed value, such as a group where some items are checked.',
+      flagDefault: 'false',
+    ),
+    WidgetParameter(
+      name: 'isEnabled',
+      type: 'bool',
+      docs: 'Whether the checkbox answers; a disabled one takes the `disabled` values of its facets.',
+      flagDefault: 'true',
+    ),
+    WidgetParameter(
+      name: 'semanticLabel',
+      type: 'String?',
+      docs: 'What a screen reader says of the checkbox, such as the setting it changes.',
+    ),
+    WidgetParameter(
+      name: 'focusNode',
+      type: 'FocusNode?',
+      docs: 'The focus of the checkbox, one of its own when null.',
+    ),
+  ],
+);
+
+const StyledWidget _radio = StyledWidget(
+  name: 'Radio',
+  path: 'control/radio.g.dart',
+  fiberWidget: 'RawRadio',
+  part: 'BaseRadios',
+  style: 'RadioStyle',
+  widgetGetter: null,
+  reservedGetters: <String>[],
+  docs: <String>[
+    'A radio button, one choice among several, in a style of {part}, one constructor for each:',
+    '',
+    '```dart',
+    'Radio.{first}(isSelected: state.sort == Sort.date, onSelected: () => provider.sortBy(Sort.date));',
+    '```',
+    '',
+    'The screen that holds the choices knows which one is selected. $_mergedFacets',
+  ],
+  constructorDocs: 'A radio button in the style `{value}` of the theme.',
+  parameters: <WidgetParameter>[
+    WidgetParameter(
+      name: 'isSelected',
+      type: 'bool',
+      docs: 'Whether this choice is the selected one, which picks the `selected` layer of its facets.',
+      isRequired: true,
+    ),
+    WidgetParameter(
+      name: 'onSelected',
+      type: 'void Function()?',
+      docs: 'Called when the user picks this choice; the radio button does not answer when null.',
+      isRequired: true,
+    ),
+    WidgetParameter(
+      name: 'isEnabled',
+      type: 'bool',
+      docs: 'Whether the radio button answers; a disabled one takes the `disabled` values of its facets.',
+      flagDefault: 'true',
+    ),
+    WidgetParameter(
+      name: 'semanticLabel',
+      type: 'String?',
+      docs: 'What a screen reader says of the radio button, such as the setting it changes.',
+    ),
+    WidgetParameter(
+      name: 'focusNode',
+      type: 'FocusNode?',
+      docs: 'The focus of the radio button, one of its own when null.',
+    ),
+  ],
+);
+
+const StyledWidget _segmentedControl = StyledWidget(
+  name: 'SegmentedControl',
+  path: 'control/segmented_control.g.dart',
+  fiberWidget: 'RawSegmentedControl',
+  part: 'BaseSegmentedControls',
+  style: 'SegmentedControlStyle',
+  widgetGetter: null,
+  reservedGetters: <String>[],
+  docs: <String>[
+    'A row of segments, one of them selected, in a style of {part}, one constructor for each:',
+    '',
+    '```dart',
+    'SegmentedControl.{first}(',
+    '  segments: <Segment>[Segment(label: S.tasks.all), Segment(label: S.tasks.done)],',
+    '  selectedIndex: state.filter.index,',
+    '  onSelected: provider.filterAt,',
+    ');',
+    '```',
+    '',
+    'The thumb slides to the segment picked, and the arrow keys move along the segments. $_mergedFacets',
+  ],
+  constructorDocs: 'A segmented control in the style `{value}` of the theme.',
+  parameters: <WidgetParameter>[
+    WidgetParameter(
+      name: 'segments',
+      type: 'List<Segment>',
+      docs: 'The segments, in their order, each with its label.',
+      isRequired: true,
+    ),
+    WidgetParameter(
+      name: 'selectedIndex',
+      type: 'int',
+      docs: 'The index of the selected segment in [segments].',
+      isRequired: true,
+    ),
+    WidgetParameter(
+      name: 'onSelected',
+      type: 'void Function(int index)?',
+      docs: 'Called with the index of the segment the user picks; the control does not answer when null.',
+      isRequired: true,
+    ),
+    WidgetParameter(
+      name: 'isEnabled',
+      type: 'bool',
+      docs: 'Whether the segmented control answers; a disabled one takes the `disabled` values of its facets.',
+      flagDefault: 'true',
+    ),
+    WidgetParameter(
+      name: 'semanticLabel',
+      type: 'String?',
+      docs: 'What a screen reader says of the segmented control, such as the setting it changes.',
+    ),
+    WidgetParameter(
+      name: 'focusNode',
+      type: 'FocusNode?',
+      docs: 'The focus of the segmented control, one of its own when null.',
+    ),
   ],
 );
 

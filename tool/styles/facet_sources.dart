@@ -47,6 +47,12 @@ abstract final class CoreFiles {
   /// The file of `Style`, the base of every style.
   static const String style = 'package:fiber_app/src/widgets/style/core/style.dart';
 
+  /// The library of `ComposedStyle`, the base of every style made of parts.
+  static const String composedStyle = 'package:fiber_app/src/widgets/style/core/composed_style.dart';
+
+  /// The library of `Part`, which a composed style lists its parts with.
+  static const String part = 'package:fiber_app/src/widgets/style/core/part.dart';
+
   /// The file of `PlatformFamily`.
   static const String platformFamily = 'package:fiber_app/src/app/platform/platform_family.dart';
 

@@ -369,7 +369,7 @@ WidgetsFile _file({
   final flutter = <String>{'BuildContext', 'StatelessWidget', 'Widget'};
   final async = <String>{};
   for (final type in types) {
-    for (final match in RegExp(r'[A-Za-z_]\w*').allMatches(type)) {
+    for (final match in RegExp(r'(?<!\w)[A-Z]\w*').allMatches(type)) {
       final name = match.group(0) ?? '';
       if (_coreTypes.contains(name)) continue;
       if (_asyncTypes.contains(name)) {

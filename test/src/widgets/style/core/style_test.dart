@@ -370,21 +370,18 @@ void main() {
     expect(const Part<_GalleryPart>(name: _GalleryPart.caption, style: _BadgeStyle()), isNot(part));
   });
 
-  test(
-    'the pointer, the keyboard and the window are left out on mobile, the haptics and the system bars on the web',
-    () {
-      // Arrange
-      const kinds = FacetKind.values;
+  test('the pointer, the keyboard and the window are left out on mobile, the haptics on desktop and on the web', () {
+    // Arrange
+    const kinds = FacetKind.values;
 
-      // Act
-      List<FacetKind> leftOut(PlatformFamily family) => kinds.where((kind) => !kind.isWrittenFor(family)).toList();
+    // Act
+    List<FacetKind> leftOut(PlatformFamily family) => kinds.where((kind) => !kind.isWrittenFor(family)).toList();
 
-      // Assert
-      expect(leftOut(PlatformFamily.mobile), <FacetKind>[FacetKind.pointer, FacetKind.keyboard, FacetKind.window]);
-      expect(leftOut(PlatformFamily.desktop), <FacetKind>[FacetKind.systemBars]);
-      expect(leftOut(PlatformFamily.web), <FacetKind>[FacetKind.haptics, FacetKind.window, FacetKind.systemBars]);
-    },
-  );
+    // Assert
+    expect(leftOut(PlatformFamily.mobile), <FacetKind>[FacetKind.pointer, FacetKind.keyboard, FacetKind.window]);
+    expect(leftOut(PlatformFamily.desktop), <FacetKind>[FacetKind.haptics, FacetKind.systemBars]);
+    expect(leftOut(PlatformFamily.web), <FacetKind>[FacetKind.haptics, FacetKind.window, FacetKind.systemBars]);
+  });
 
   test('each kind is named after its parameter, with no two alike', () {
     // Arrange

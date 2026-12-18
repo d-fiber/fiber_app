@@ -33,10 +33,14 @@ library;
 import 'package:fiber_app_spec/fiber_app_spec.dart';
 
 import 'doc_comment.dart';
+import 'facet_sources.dart';
 import 'written_file.dart';
 
 /// Writes a style: a class that extends `Style` and holds one facet per mixin `Has…`, in the order of the
 /// description.
+///
+/// A composed style, one with parts, extends `ComposedStyle` instead, after the enum of its parts: `SwitchStyle`
+/// gets `SwitchPart`, holds one style per part after its facets, merges each part, and lists the parts it sets.
 final class StyleClassSource {
   /// The style.
   final StyleSpec style;
@@ -50,12 +54,35 @@ final class StyleClassSource {
   /// The class of [style], whose facets are [facets].
   const StyleClassSource(this.style, {required this.facets, required this.written});
 
+  /// The name of the enum of the parts of a composed style: `SwitchPart` for `SwitchStyle`.
+  static String partEnumOf(StyleSpec style) =>
+      '${style.name.endsWith('Style') ? style.name.substring(0, style.name.length - 'Style'.length) : style.name}Part';
+
   /// The declaration of the class, without the imports.
   String get declaration {
     final name = style.name;
-    final buffer = StringBuffer()
+    final parts = style.parts;
+    final partEnum = partEnumOf(style);
+    final buffer = StringBuffer();
+    if (style.isComposed) {
+      buffer
+        ..write(DocComment.kept(written.docOf(partEnum), DocComment.wrap('The parts of a [$name].', indent: 0)).source)
+        ..writeln('enum $partEnum {');
+      for (final part in parts) {
+        buffer
+          ..write(DocComment.summarized(part.doc, written: written.docOf('$partEnum.${part.name}'), indent: 2).source)
+          ..writeln('${part.name},')
+          ..writeln();
+      }
+      buffer
+        ..writeln('}')
+        ..writeln();
+    }
+    final base = style.isComposed ? 'ComposedStyle<$partEnum>' : 'Style';
+    final mixins = facets.isEmpty ? '' : ' with ${facets.map((facet) => facet.mixin).join(', ')}';
+    buffer
       ..write(DocComment.summarized(style.doc, written: written.docOf(name), indent: 0).source)
-      ..writeln('final class $name extends Style with ${facets.map((facet) => facet.mixin).join(', ')} {');
+      ..writeln('final class $name extends $base$mixins {');
     for (final facet in facets) {
       buffer
         ..write(DocComment.kept(written.docOf('$name.${facet.name}'), const <String>[]).source)
@@ -63,14 +90,24 @@ final class StyleClassSource {
         ..writeln('final ${facet.className}? ${facet.name};')
         ..writeln();
     }
+    for (final part in parts) {
+      buffer
+        ..write(DocComment.summarized(part.doc, written: written.docOf('$name.${part.name}'), indent: 2).source)
+        ..writeln('final ${part.style}? ${part.name};')
+        ..writeln();
+    }
+    final members = <String>[for (final facet in facets) facet.name, for (final part in parts) part.name];
     buffer
       ..write(
-        DocComment.kept(written.docOf('$name.new'), const <String>[
-          'A style with the facets given, every other left unset.',
+        DocComment.kept(written.docOf('$name.new'), <String>[
+          if (style.isComposed)
+            'A style with the facets and the parts given, every other left unset.'
+          else
+            'A style with the facets given, every other left unset.',
         ]).source,
       )
       ..writeln('const $name({')
-      ..writeAll(<String>[for (final facet in facets) 'this.${facet.name},\n'])
+      ..writeAll(<String>[for (final member in members) 'this.$member,\n'])
       ..writeln('});')
       ..writeln()
       ..write(
@@ -79,11 +116,12 @@ final class StyleClassSource {
         ]).source,
       )
       ..writeln('$name copyWith({')
-      ..writeAll(<String>[for (final facet in facets) '${facet.className}? Function()? ${facet.name},\n'])
-      ..writeln('}) => $name(')
       ..writeAll(<String>[
-        for (final facet in facets) '${facet.name}: ${facet.name} == null ? this.${facet.name} : ${facet.name}(),\n',
+        for (final facet in facets) '${facet.className}? Function()? ${facet.name},\n',
+        for (final part in parts) '${part.style}? Function()? ${part.name},\n',
       ])
+      ..writeln('}) => $name(')
+      ..writeAll(<String>[for (final member in members) '$member: $member == null ? this.$member : $member(),\n'])
       ..writeln(');')
       ..writeln()
       ..write(
@@ -97,18 +135,34 @@ final class StyleClassSource {
         ).source,
       )
       ..writeln('$name merge($name? other) => other == null ? this : $name(')
-      ..writeAll(<String>[
-        for (final facet in facets)
-          '${facet.name}: ${facet.name}?.merge(other.${facet.name}) ?? other.${facet.name},\n',
-      ])
-      ..writeln(');')
-      ..writeln('}');
+      ..writeAll(<String>[for (final member in members) '$member: $member?.merge(other.$member) ?? other.$member,\n'])
+      ..writeln(');');
+    if (style.isComposed) {
+      buffer
+        ..writeln()
+        ..writeln('@override')
+        ..writeln('List<Part<$partEnum>> get parts => <Part<$partEnum>>[')
+        ..writeAll(<String>[
+          for (final part in parts)
+            'if (${part.name} case final ${part.name}?) ${_partOf(partEnum, part.name)},\n',
+        ])
+        ..writeln('];');
+    }
+    buffer.writeln('}');
     return buffer.toString();
   }
+
+  static String _partOf(String partEnum, String name) => 'Part<$partEnum>(name: $partEnum.$name, style: $name)';
 
   /// The names of the types the style names.
   List<String> get typeNames => <String>[
     for (final facet in facets) ...<String>[facet.className, facet.mixin],
+    for (final part in style.parts) part.style,
+  ];
+
+  /// The files of fiber_app the style imports whatever its facets: its base class, and for a composed style `Part`.
+  List<String> get coreImports => <String>[
+    if (style.isComposed) ...<String>[CoreFiles.composedStyle, CoreFiles.part] else CoreFiles.style,
   ];
 }
 

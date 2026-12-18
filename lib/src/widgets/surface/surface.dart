@@ -170,6 +170,9 @@ final class Surface extends StatefulWidget {
   /// Whether the surface is selected, which picks the `selected` layer of its facets.
   final bool isSelected;
 
+  /// Whether the surface is checked, such as a switch turned on, which picks the `checked` layer of its facets.
+  final bool isChecked;
+
   /// Whether the surface shows an error, which picks the `error` layer of its facets.
   final bool isError;
 
@@ -210,6 +213,7 @@ final class Surface extends StatefulWidget {
     this.isEnabled = true,
     this.isLoading = false,
     this.isSelected = false,
+    this.isChecked = false,
     this.isError = false,
     this.isIndeterminate = false,
     this.isOpen = false,
@@ -344,6 +348,7 @@ final class _SurfaceState extends State<Surface> with TickerProviderStateMixin {
       isFocusVisible: _isFocused && _isKeyboardFocus,
       isFocusWithin: _isFocusWithin,
       isSelected: widget.isSelected,
+      isChecked: widget.isChecked,
       isError: widget.isError,
       isIndeterminate: widget.isIndeterminate,
       isOpen: widget.isOpen,
@@ -1167,8 +1172,9 @@ final class _SurfaceState extends State<Surface> with TickerProviderStateMixin {
       slider: (role?.isSlider ?? false) ? true : null,
       keyboardKey: (role?.isKeyboardKey ?? false) ? true : null,
       inMutuallyExclusiveGroup: (role?.isInMutuallyExclusiveGroup ?? false) ? true : null,
-      checked: (role?.isCheckable ?? false) ? widget.isSelected : null,
-      toggled: (role?.isToggle ?? false) ? widget.isSelected : null,
+      checked: (role?.isCheckable ?? false) ? !widget.isIndeterminate && (widget.isChecked || widget.isSelected) : null,
+      mixed: (role?.isCheckable ?? false) && widget.isIndeterminate ? true : null,
+      toggled: (role?.isToggle ?? false) ? widget.isChecked || widget.isSelected : null,
       role: role?.semanticsRole,
       headingLevel: accessibility?.headingLevel,
       liveRegion: accessibility?.isLiveRegion,

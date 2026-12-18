@@ -45,7 +45,12 @@
 /// the buttons, `FilledButton`, `FloatingActionButton` and `IconButton`,
 /// which the app writes as its own `Button` and `IconButton`, generated from
 /// the buttons of its theme, such as `Button.primary(S.task.save)`, and
-/// `MaterialApp` with its `ThemeData`, which `AppRoot` replaces.
+/// `MaterialApp` with its `ThemeData`, which `AppRoot` replaces, and the
+/// controls, `CheckboxListTile` and `SwitchListTile` with their
+/// `ListTileControlAffinity`, which the app writes as its own `Switch`,
+/// `Checkbox`, `Radio` and `SegmentedControl`, generated from the controls of
+/// its theme, such as `Switch.standard(isOn: state.isDone, onChanged:
+/// provider.setDone)`, next to its own `Text` in a row.
 ///
 /// ```dart
 /// import 'package:fiber_app/fiber_app.dart';
@@ -160,10 +165,7 @@ export 'package:material_ui/material_ui.dart'
         TextAlignVertical,
         AppBar,
         Scaffold,
-        CheckboxListTile,
         ListTile,
-        ListTileControlAffinity,
-        SwitchListTile,
         InputDecoration,
         TextField,
         TextInputType,
