@@ -27,7 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-/// The switchs of a theme, one getter each, which the generated `Switch` takes: each `SwitchStyle` getter gives a
+/// The switches of a theme, one getter each, which the generated `Switch` takes: each `SwitchStyle` getter gives a
 /// constructor of `Switch`, such as `Switch.standard(isOn: state.isDone, onChanged: provider.setDone)`.
 ///
 /// Fiber reads none of them, so it asks for none: the app writes `lib/src/common/theme/switches.dart`, which
@@ -53,6 +53,6 @@
 /// }
 /// ```
 abstract base class BaseSwitches {
-  /// The switchs of a theme.
+  /// The switches of a theme.
   const BaseSwitches();
 }

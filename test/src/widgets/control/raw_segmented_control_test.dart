@@ -29,7 +29,6 @@
 
 import 'package:fiber_app/fiber_app.dart';
 import 'package:fiber_app/src/widgets/control/control_part.dart';
-import 'package:flutter/widgets.dart' hide Text;
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../../support/shown_family.dart';
