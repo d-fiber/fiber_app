@@ -1,3 +1,9 @@
+## 5.1.1
+
+### Changes
+
+* `lints.yaml` turns on `fiber_app_lints` 2.5.1, and the package requires it: it follows `fiber_lint` 1.2.8, whose fix command no longer writes two members of the same name in one pass.
+
 ## 5.1.0
 
 ### Changes
