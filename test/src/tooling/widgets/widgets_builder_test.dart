@@ -32,6 +32,8 @@
 @Timeout(Duration(minutes: 2))
 library;
 
+import 'dart:io';
+
 import 'package:fiber_app/src/app/theme/desktop/family_icons.g.dart' as desktop;
 import 'package:fiber_app/src/app/theme/mobile/family_icons.g.dart' as mobile;
 import 'package:fiber_app/src/app/theme/web/family_icons.g.dart' as web;
@@ -528,6 +530,36 @@ Bounceable.card(onLongPress: () {}, isEnabled: false, child: const Gap.small()),
     expect(outcome.code('control/segmented_control.g.dart'), contains('final DividerPartStyle? divider;'));
     expect(outcome.code('control/checkbox.g.dart'), contains('this.isIndeterminate = false,'));
     expect(outcome.code('control/radio.g.dart'), contains('required this.onSelected,'));
+  });
+
+  test('every widget of the migration table of 5.0.0 compiles with fiber_app.dart and the generated widgets', () async {
+    // Arrange
+    final changelog = File('CHANGELOG.md').readAsStringSync();
+    final release = changelog.substring(changelog.indexOf('## 5.0.0'), changelog.indexOf('## 4.0.0'));
+    final cells = <String>[
+      for (final match in RegExp(r'^ *\| `[^`]+` \| `([^`]+)` \|$', multiLine: true).allMatches(release))
+        if (!match.group(1)!.startsWith('find.')) match.group(1)!,
+    ];
+
+    // Act
+    final outcome = await fixture.build(
+      scenario: 'migration',
+      theme: mobileTheme(fonts: _fonts, spacing: _spacing, controls: _controls),
+      prelude: [
+        'const bool isOn = true;',
+        'const bool isDone = false;',
+        'void set(bool value) {}',
+        'abstract final class S {',
+        "  static const String title = 'Title';",
+        '}',
+        '',
+      ].join('\n'),
+      usage: '${cells.join(',\n')},',
+    );
+
+    // Assert
+    expect(cells, hasLength(2));
+    expect(outcome.compileErrors, isEmpty, reason: outcome.compileErrors.join('\n'));
   });
 
   test('each family gets the facets written for it, read on the mixins of the style', () async {

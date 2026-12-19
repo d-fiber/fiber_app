@@ -2,7 +2,7 @@ name: fiber_app
 description: >-
   The app side of a Fiber app in one dependency: provider, navigator, typed
   assets and strings, format, theme, widgets and the test kit.
-version: 5.0.0
+version: 5.0.1
 repository: https://github.com/d-fiber/fiber_app
 
 environment:
@@ -22,16 +22,16 @@ dependencies:
   fiber_app_lints: ^2.5.0
   fiber_app_network_media: ^1.0.2
   fiber_env: ^1.0.1
-  fiber_lint: ^1.2.2
+  fiber_lint: ^1.2.6
   fiber_log: ^2.0.0
-  fiber_observable: ^2.0.0
+  fiber_observable: ^2.1.0
   fiber_parity: ^1.0.1
   fluentui_system_icons: ^1.1.273
   flutter:
     sdk: flutter
   flutter_localizations:
     sdk: flutter
-  flutter_lucide: ^1.92.0
+  flutter_lucide: ^1.94.0
   flutter_svg: ^2.6.0
   flutter_test:
     sdk: flutter
@@ -49,7 +49,7 @@ dependencies:
 
 dev_dependencies:
   collection: ^1.19.1
-  fiber_app_spec: ^1.2.0
+  fiber_app_spec: ^1.2.2
   sqlite3: ^3.9.3
 
 flutter:

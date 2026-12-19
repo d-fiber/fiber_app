@@ -113,12 +113,14 @@ final class WidgetsFixture {
   /// Writes [theme] as `lib/<scenario>/theme.dart`, reads it, writes
   /// the files of `lib/gen/widgets/` into `lib/<scenario>/`, in their
   /// tree, and checks them with [usage], a body that uses the generated
-  /// widgets through the barrel `widgets.g.dart`. [besides], by name, are
+  /// widgets through the barrel `widgets.g.dart`, after the declarations
+  /// of [prelude]. [besides], by name, are
   /// written beside the theme, such as a `surfaces.dart` it imports.
   Future<WidgetsOutcome> build({
     required String scenario,
     required String theme,
     String? usage,
+    String prelude = '',
     Map<String, String> besides = const <String, String>{},
   }) async {
     for (final MapEntry(key: name, value: content) in besides.entries) {
@@ -141,6 +143,7 @@ final class WidgetsFixture {
               if (usage.contains('FamilyIcons')) "import '${read.iconsLibrary}' show FamilyIcons;",
               "import 'widgets.g.dart';",
               '',
+              prelude,
               'List<Widget> use() => [',
               usage,
               '];',
