@@ -5,6 +5,8 @@ analyzer:
     - build/**
     - web/**
     - macos/**
+    - android/**
+    - ios/**
 
 linter:
   rules:

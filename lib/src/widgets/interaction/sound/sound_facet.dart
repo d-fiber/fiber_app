@@ -46,7 +46,8 @@ final class SoundFacet with Parity {
 
   /// Whether the sounds stay quiet while the device is set to silent.
   ///
-  /// Until Fiber reads the silent mode of the system, the sounds play anyway.
+  /// Unset, they stay quiet. It holds for the sound files of the app on iOS
+  /// and Android; a system sound follows the silent mode of the system.
   final bool? isSilentModeRespected;
 
   /// Each value left unset unless given.

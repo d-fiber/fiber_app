@@ -1,3 +1,13 @@
+## 5.1.0
+
+### Changes
+
+* fiber_app is a plugin for Android and iOS. On those devices, every `HapticKind` plays as the system plays it (iOS impact, selection and notification feedback, Core Haptics and the canvas feedback of iOS 17.5; the haptic constants of Android, with those of Android 11 and 14 when the device has them), and the closest kind the system has when it lacks one. Elsewhere, and in tests, the vibrations of Flutter play as before.
+* `SoundRef.play` plays a sound: a sound file of the assets of the app (`SoundRef.asset`) plays on iOS, Android and in a browser, at the volume of the `SoundFacet`. On a desktop it still plays nothing.
+* `SoundFacet.isSilentModeRespected` is read on iOS and Android, and is true when unset: a sound file stays quiet while the device is set to silent, unless it is false.
+* The example has a "Haptics and sounds" screen that plays each kind and a sound file.
+* Requires the latest `fiber_lint` (1.2.8), `fiber_log` (2.0.2), `fiber_app_analytika` (1.0.3) and `fiber_app_network_media` (1.0.3).
+
 ## 5.0.1
 
 ### Fixed

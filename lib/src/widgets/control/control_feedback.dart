@@ -31,7 +31,6 @@ import 'dart:async';
 
 import 'package:fiber_app/src/app/platform/platform_family.dart';
 import 'package:fiber_app/src/app/theme/core/shown_theme.dart';
-import 'package:fiber_app/src/values/sound/sound_ref.dart';
 import 'package:fiber_app/src/widgets/interaction/accessibility/accessibility_facet.dart';
 import 'package:fiber_app/src/widgets/interaction/accessibility/has_accessibility.dart';
 import 'package:fiber_app/src/widgets/interaction/accessibility/semantic_role.dart';
@@ -44,8 +43,8 @@ import 'package:fiber_app/src/widgets/style/core/style.dart';
 import 'package:fiber_app/src/widgets/surface/feedback/surface_haptics.dart';
 import 'package:meta/meta.dart';
 
-/// What a control plays as its value changes: the haptics of its style on a phone, and the system sounds of its
-/// sound facet everywhere.
+/// What a control plays as its value changes: the haptics of its style on a phone, and the sounds of its sound facet
+/// everywhere.
 ///
 /// ```dart
 /// feedback.play(style, haptic: HapticTrigger.toggleOn, sound: SoundTrigger.toggleOn);
@@ -65,13 +64,15 @@ final class ControlFeedback {
         },
       );
     }
-    final rules = switch (style) {
-      final HasSound style => style.sound?.rules,
+    final facet = switch (style) {
+      final HasSound style => style.sound,
       _ => null,
     };
-    for (final rule in rules ?? const <SoundRule>[]) {
+    for (final rule in facet?.rules ?? const <SoundRule>[]) {
       if (rule.trigger != sound) continue;
-      if (rule.sound case final SystemSoundRef system) unawaited(system.sound.play());
+      unawaited(
+        rule.sound.play(volume: facet?.volume ?? 1, isSilentModeRespected: facet?.isSilentModeRespected ?? true),
+      );
       return;
     }
   }

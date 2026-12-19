@@ -40,7 +40,7 @@ final class RowsPage extends StatelessWidget {
       child: ListView.builder(
         itemCount: 60,
         itemBuilder: (context, row) => GestureDetector(
-          onTap: () => AppRouter.of(context).push<void>(location: '/rows/$row'),
+          onTap: () => AppRouter.of(context).push<void>(location: row == 1 ? '/feedback' : '/rows/$row'),
           child: Container(
             height: 56,
             padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -52,7 +52,11 @@ final class RowsPage extends StatelessWidget {
                   child: Container(width: 24, height: 24, color: const Color(0xFF3F51B5)),
                 ),
                 const SizedBox(width: 16),
-                Text(row == 0 ? 'Behaves like ${platform.name}' : 'Row $row'),
+                Text(switch (row) {
+                  0 => 'Behaves like ${platform.name}',
+                  1 => 'Haptics and sounds',
+                  _ => 'Row $row',
+                }),
               ],
             ),
           ),
