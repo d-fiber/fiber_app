@@ -6,7 +6,7 @@
 * `SoundRef.play` plays a sound: a sound file of the assets of the app (`SoundRef.asset`) plays on iOS, Android and in a browser, at the volume of the `SoundFacet`. On a desktop it still plays nothing.
 * `SoundFacet.isSilentModeRespected` is read on iOS and Android, and is true when unset: a sound file stays quiet while the device is set to silent, unless it is false.
 * The example has a "Haptics and sounds" screen that plays each kind and a sound file.
-* Requires the latest `fiber_lint` (1.2.7), `fiber_log` (2.0.2), `fiber_app_analytika` (1.0.3) and `fiber_app_network_media` (1.0.3).
+* Requires the latest `fiber_lint` (1.2.8), `fiber_log` (2.0.2), `fiber_app_analytika` (1.0.3) and `fiber_app_network_media` (1.0.3).
 
 ## 5.0.1
 
