@@ -168,16 +168,17 @@ final class WitnessView extends StatelessWidget {
                   key: ValueKey<int>(1),
                   title: RawText('Tile', style: _style),
                 ),
-                CheckboxListTile(
-                  value: true,
-                  onChanged: (value) {},
-                  controlAffinity: ListTileControlAffinity.leading,
-                  title: const RawText('Done', style: _style),
-                ),
-                SwitchListTile(
-                  value: false,
-                  onChanged: (value) {},
-                  title: const RawText('Sync', style: _style),
+                RawCheckbox(isChecked: true, onChanged: (isChecked) {}, style: const CheckboxStyle()),
+                RawSwitch(isOn: false, onChanged: (isOn) {}, style: const SwitchStyle()),
+                RawRadioButton(isSelected: true, onSelected: () {}, style: const RadioStyle()),
+                RawSegmentedControl(
+                  segments: const <Segment>[
+                    Segment(label: 'Day'),
+                    Segment(label: 'Week'),
+                  ],
+                  selectedIndex: 0,
+                  onSelected: (index) {},
+                  style: const SegmentedControlStyle(),
                 ),
                 Center(
                   child: RawButton('Save', style: const ButtonStyle(), onTap: onPressed),

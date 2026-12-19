@@ -110,7 +110,7 @@ final class StyleFiles {
         style.file,
         source.declaration,
         names: source.typeNames,
-        extra: const <String>[CoreFiles.style],
+        extra: source.coreImports,
       );
     }
     for (final value in spec.enums) {

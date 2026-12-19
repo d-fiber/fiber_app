@@ -75,6 +75,13 @@ const String _buttons = '''
   IconButtonStyle get close => const IconButtonStyle(shape: ShapeFacet(shape: States.all(CircleShape())));
 ''';
 
+const Map<String, String> _controls = <String, String>{
+  'Switches': '  SwitchStyle get standard => const SwitchStyle();',
+  'Checkboxes': '  CheckboxStyle get standard => const CheckboxStyle();',
+  'Radios': '  RadioStyle get standard => const RadioStyle();',
+  'SegmentedControls': '  SegmentedControlStyle get standard => const SegmentedControlStyle();',
+};
+
 void main() {
   late WidgetsFixture fixture;
 
@@ -133,7 +140,7 @@ LinkText.title1('Help', onTap: () {}, isEnabled: false, color: Color(0xFF000000)
     // Act
     final outcome = await fixture.build(
       scenario: 'tree',
-      theme: mobileTheme(fonts: _fonts, spacing: _spacing, buttons: _buttons),
+      theme: mobileTheme(fonts: _fonts, spacing: _spacing, buttons: _buttons, controls: _controls),
       usage: "const Text.body1('Body'), const Gap.small(), const Separator.large(),",
     );
 
@@ -143,6 +150,10 @@ LinkText.title1('Help', onTap: () {}, isEnabled: false, color: Color(0xFF000000)
       'widgets.g.dart',
       'button/button.g.dart',
       'button/icon_button.g.dart',
+      'control/checkbox.g.dart',
+      'control/radio.g.dart',
+      'control/segmented_control.g.dart',
+      'control/switch.g.dart',
       'icon/icon.g.dart',
       'interaction/bounceable.g.dart',
       'interaction/pressable.g.dart',
@@ -158,6 +169,10 @@ LinkText.title1('Help', onTap: () {}, isEnabled: false, color: Color(0xFF000000)
       contains(
         "export 'button/button.g.dart';\n"
         "export 'button/icon_button.g.dart';\n"
+        "export 'control/checkbox.g.dart';\n"
+        "export 'control/radio.g.dart';\n"
+        "export 'control/segmented_control.g.dart';\n"
+        "export 'control/switch.g.dart';\n"
         "export 'icon/icon.g.dart';\n"
         "export 'interaction/bounceable.g.dart';\n"
         "export 'interaction/pressable.g.dart';\n"
@@ -488,11 +503,38 @@ Bounceable.card(onLongPress: () {}, isEnabled: false, child: const Gap.small()),
     );
   });
 
+  test('writes one constructor per control of the theme, with a parameter per part of its style', () async {
+    // Act
+    final outcome = await fixture.build(
+      scenario: 'controls',
+      theme: mobileTheme(fonts: _fonts, spacing: _spacing, controls: _controls),
+      usage:
+          'Switch.standard(isOn: true, onChanged: (isOn) {}, track: const ControlPartStyle()), '
+          'Checkbox.standard(isChecked: false, onChanged: null, isIndeterminate: true), '
+          'Radio.standard(isSelected: true, onSelected: () {}), '
+          "SegmentedControl.standard(segments: const <Segment>[Segment(label: 'Day')], selectedIndex: 0, "
+          'onSelected: (index) {}, divider: const DividerPartStyle()),',
+    );
+
+    // Assert
+    expect(outcome.compileErrors, isEmpty, reason: outcome.compileErrors.join('\n'));
+    final toggle = outcome.code('control/switch.g.dart')!;
+    expect(toggle, contains('const Switch.standard({'));
+    expect(toggle, contains('final ControlPartStyle? track;'));
+    expect(toggle, contains('final ControlPartStyle? thumb;'));
+    expect(toggle, contains('final HapticsFacet? haptics;'));
+    expect(toggle, isNot(contains('final PointerFacet? pointer;')));
+    expect(toggle, contains('RawSwitch('));
+    expect(outcome.code('control/segmented_control.g.dart'), contains('final DividerPartStyle? divider;'));
+    expect(outcome.code('control/checkbox.g.dart'), contains('this.isIndeterminate = false,'));
+    expect(outcome.code('control/radio.g.dart'), contains('required this.onSelected,'));
+  });
+
   test('each family gets the facets written for it, read on the mixins of the style', () async {
     // Arrange
     final expected = <String, List<String>>{
       'mobile': <String>['haptics'],
-      'desktop': <String>['haptics', 'pointer', 'keyboard'],
+      'desktop': <String>['pointer', 'keyboard'],
       'web': <String>['pointer', 'keyboard'],
     };
 
@@ -587,7 +629,7 @@ IconButton.close(icon: const Gap.small(), tooltip: 'Close', onTap: () {}, isLoad
       final button = outcome.code('button/button.g.dart')!;
       expect(button, contains('final String? tooltip;'), reason: family);
       expect(button.contains('    this.pointer,\n'), family != 'mobile', reason: family);
-      expect(button.contains('    this.haptics,\n'), family != 'web', reason: family);
+      expect(button.contains('    this.haptics,\n'), family == 'mobile', reason: family);
     }
   });
 

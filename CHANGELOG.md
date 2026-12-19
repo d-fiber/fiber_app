@@ -1,3 +1,48 @@
+## 5.0.0
+
+### Breaking changes
+
+* `fiber_app.dart` no longer exports `CheckboxListTile`, `SwitchListTile` and `ListTileControlAffinity`, the controls of Material that Fiber now draws itself. An app writes its own `Switch`, `Checkbox`, `Radio` and `SegmentedControl`, generated from the controls of its theme.
+* `FacetKind.haptics` is written for the mobile family only, since Windows and Linux have no haptics: a desktop or a web style no longer takes `haptics`, and the generated widgets of a desktop or a web app lose their `haptics:` parameter.
+
+### Migration
+
+1. Add the four parts of the controls to the theme, `lib/src/common/theme/{switches,checkboxes,radios,segmented_controls}.dart`, and hold them in the theme:
+
+   ```dart
+   final class Switches extends BaseSwitches {
+     const Switches();
+
+     SwitchStyle get standard => SwitchStyle(/* every facet and part written out */);
+   }
+
+   static const Switches switches = Switches();
+   static const Checkboxes checkboxes = Checkboxes();
+   static const Radios radios = Radios();
+   static const SegmentedControls segmentedControls = SegmentedControls();
+   ```
+
+2. Run `dart run fiber_app:build`: it writes `Switch`, `Checkbox`, `Radio` and `SegmentedControl` into `lib/gen/widgets/control/`, one constructor per getter.
+3. Replace the Material controls, the title next to the control in a row:
+
+   | Before | After |
+   | --- | --- |
+   | `SwitchListTile(value: isOn, onChanged: set, title: Text(S.title))` | `Row(children: [Expanded(child: Text.body1(S.title)), Switch.standard(isOn: isOn, onChanged: set, semanticLabel: S.title)])` |
+   | `CheckboxListTile(value: isDone, onChanged: (value) => set(value!), title: Text(S.title))` | `Row(children: [Checkbox.standard(isChecked: isDone, onChanged: set, semanticLabel: S.title), Text.body1(S.title)])` |
+   | `find.byType(SwitchListTile)` in a test | `find.byType(Switch)` |
+
+4. Remove the `haptics:` of the desktop and the web styles of the theme.
+
+### Changes
+
+* Adds `RawSwitch`, `RawCheckbox`, `RawRadioButton` and `RawSegmentedControl`, with the value `Segment`. A switch slides its thumb on a tap, a drag or the keyboard; a checkbox draws its mark along its path, with the dash of a mixed value; a radio button grows its dot; a segmented control slides its thumb under the selected segment and follows the arrow keys. Each plays the haptics of its style on a phone, `toggleOn` and `toggleOff` or `select`, and the system sounds of its sound facet, and is read by a screen reader as a toggle, a checkbox or a radio button.
+* Adds their styles, written from `fiber_app_spec`, composed of parts: `SwitchStyle` (track, thumb, mark), `CheckboxStyle` and `RadioStyle` (track, mark), drawn with `ControlPartStyle`, and `SegmentedControlStyle` (segment, thumb, divider), drawn with `SegmentStyle`, `ControlPartStyle` and `DividerPartStyle`. The indicator facet gives the sizes and the mark; the parts give the outlines, the fills, the borders and the shadows.
+* Adds `BaseSwitches`, `BaseCheckboxes`, `BaseRadios` and `BaseSegmentedControls`, the parts of the theme the generated controls are built on.
+* `Surface` takes `isChecked`, which picks the `checked` layer of its facets and is read as checked or on; a checkable surface that is indeterminate is read as mixed.
+* The generator of the styles writes a composed style: the enum of its parts, a field per part, and `copyWith`, `merge` and `parts` over them. The generated widget of a composed style takes one parameter per part, merged over the style of the theme.
+* The build reads the names of the types of a parameter only, not the names of the parameters of a function type, such as `isOn` in `void Function(bool isOn)?`.
+* Requires `fiber_app_spec` 1.2.0, which describes the controls, and `fiber_app_lints` 2.5.0, which `lints.yaml` turns on and which knows the four parts of the controls.
+
 ## 4.0.0
 
 ### Breaking changes

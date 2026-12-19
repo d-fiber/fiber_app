@@ -165,11 +165,28 @@ String? _packageOf(LibraryElement library) {
 }
 
 /// The facets of [style], one for each of its mixins marked with
-/// `@FacetMixin`, in the order of the mixins.
+/// `@FacetMixin`, in the order of the mixins, then the parts of a composed
+/// style, such as the `track` of a `SwitchStyle`, each a style of its own
+/// written for every family.
 List<FacetParameter> _facetsOf(InterfaceElement style) => <FacetParameter>[
   for (final mixin in style.mixins)
     if (_facetOf(mixin) case final facet?) facet,
+  for (final field in style.fields)
+    if (_stylePartOf(field) case final part?) part,
 ];
+
+/// The part [field] holds, null when it holds no style.
+FacetParameter? _stylePartOf(FieldElement field) {
+  final type = field.type;
+  if (field.isStatic || type is! InterfaceType) return null;
+  final isStyle = type.allSupertypes.any((supertype) => supertype.element.name == 'Style');
+  if (!isStyle) return null;
+  return FacetParameter(
+    name: field.name ?? '',
+    type: type.element.name ?? '',
+    families: const <String>['mobile', 'desktop', 'web'],
+  );
+}
 
 /// The facet the mixin [mixin] adds, null when it is not marked.
 FacetParameter? _facetOf(InterfaceType mixin) {

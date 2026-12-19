@@ -32,7 +32,7 @@ import 'package:fiber_app/src/widgets/interaction/haptics/haptic_pattern.dart';
 import 'package:fiber_app/src/widgets/interaction/haptics/haptic_rule.dart';
 import 'package:fiber_parity/fiber_parity.dart';
 
-/// How a widget makes the device vibrate, on a phone and on the trackpad of a Mac.
+/// How a widget makes a phone vibrate.
 ///
 /// Fiber plays the exact kind where the system has it, and the nearest one elsewhere:
 ///

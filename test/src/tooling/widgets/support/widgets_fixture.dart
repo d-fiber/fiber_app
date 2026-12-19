@@ -182,7 +182,8 @@ final class WidgetsFixture {
 /// [opacities], its [durations] and its [easings] (the getters of `Fonts`,
 /// `Spacing`, `Borders`, `Sizes`, `Opacities`, `Durations` and `Easings`),
 /// its [surfaces], the getters of a `Surfaces` part, and its [buttons], the
-/// getters of a `Buttons` part, none when null.
+/// getters of a `Buttons` part, none when null, and its [controls], the
+/// getters of more parts by the name of their class, such as `Switches`.
 String mobileTheme({
   required String fonts,
   required String spacing,
@@ -194,6 +195,7 @@ String mobileTheme({
   String easings = '',
   String? surfaces,
   String? buttons,
+  Map<String, String> controls = const <String, String>{},
 }) =>
     '''
 import 'package:fiber_app/fiber_app.dart';
@@ -213,7 +215,7 @@ final class Theme extends BaseTheme {
   static const Easings easings = Easings();
   static const Layout layout = Layout();
   static const Transitions transitions = Transitions();
-${surfaces == null ? '' : '  static const Surfaces surfaces = Surfaces();\n'}${buttons == null ? '' : '  static const Buttons buttons = Buttons();\n'}
+${surfaces == null ? '' : '  static const Surfaces surfaces = Surfaces();\n'}${buttons == null ? '' : '  static const Buttons buttons = Buttons();\n'}${controls.keys.map((name) => '  static const $name ${name[0].toLowerCase()}${name.substring(1)} = $name();\n').join()}
   const Theme()
     : super(
         colors: colors,
@@ -352,6 +354,7 @@ final class Layout extends BaseLayout {
 
 ${surfaces == null ? '' : 'final class Surfaces extends BaseSurfaces {\n  const Surfaces();\n\n$surfaces\n}\n'}
 ${buttons == null ? '' : 'final class Buttons extends BaseButtons {\n  const Buttons();\n\n$buttons\n}\n'}
+${controls.entries.map((part) => 'final class ${part.key} extends Base${part.key} {\n  const ${part.key}();\n\n${part.value}\n}\n').join()}
 final class Transitions extends BaseTransitions {
   const Transitions();
 

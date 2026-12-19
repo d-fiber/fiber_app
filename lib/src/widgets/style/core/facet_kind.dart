@@ -328,12 +328,12 @@ enum FacetKind {
   /// Held by `FeedbackFacet`, set through the mixin `HasFeedback`.
   feedback('feedback', families: PlatformFamily.values, fields: <String>['effects']),
 
-  /// How a widget makes the device vibrate, on a phone and on the trackpad of a Mac.
+  /// How a widget makes a phone vibrate.
   ///
   /// Held by `HapticsFacet`, set through the mixin `HasHaptics`.
   haptics(
     'haptics',
-    families: <PlatformFamily>[PlatformFamily.mobile, PlatformFamily.desktop],
+    families: <PlatformFamily>[PlatformFamily.mobile],
     fields: <String>['rules', 'sound', 'minInterval', 'pattern'],
   ),
 
