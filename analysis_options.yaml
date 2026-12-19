@@ -3,6 +3,8 @@ include: lib/core_lints.yaml
 analyzer:
   exclude:
     - build/**
+    - android/**
+    - ios/**
 
 linter:
   rules:

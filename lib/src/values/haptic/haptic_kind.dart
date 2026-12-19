@@ -27,15 +27,18 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'package:fiber_app/src/platform/feedback/feedback_api.g.dart';
+import 'package:fiber_app/src/platform/feedback/native_feedback.dart';
 import 'package:flutter/services.dart';
 
 /// How a device vibrates for a widget, from the lightest tick to the
 /// pattern of an error.
 ///
-/// The list holds every kind Apple and Android systems know. Flutter plays a
-/// few of them; [play] plays the nearest one it has, and the haptic channel
-/// of Fiber plays the exact kind once it is in place, so a style written
-/// today keeps its meaning:
+/// The list holds every kind Apple and Android systems know. On iOS and
+/// Android, [play] plays the kind as the system does, and the closest one
+/// the system has when it lacks it, such as an Android kind on an iPhone or
+/// a kind of Android 14 on an older Android. Elsewhere it plays the nearest
+/// vibration Flutter has:
 ///
 /// ```dart
 /// HapticRule(trigger: HapticTrigger.toggleOn, kind: HapticKind.toggleOn);
@@ -50,10 +53,10 @@ enum HapticKind {
   /// A heavy tap.
   heavy(_Played.heavy),
 
-  /// A soft, cushioned tap. Until Fiber plays it, a light tap.
+  /// A soft, cushioned tap.
   soft(_Played.light),
 
-  /// A hard, short tap. Until Fiber plays it, a heavy tap.
+  /// A hard, short tap.
   rigid(_Played.heavy),
 
   /// The tick of a value that changes, such as a wheel that turns.
@@ -71,84 +74,67 @@ enum HapticKind {
   /// A plain vibration.
   vibrate(_Played.vibrate),
 
-  /// A choice confirmed, as Android plays it. Until Fiber plays it, the
-  /// pattern of success.
+  /// A choice confirmed, as Android plays it.
   confirm(_Played.success),
 
-  /// A choice refused, as Android plays it. Until Fiber plays it, the
-  /// pattern of an error.
+  /// A choice refused, as Android plays it.
   reject(_Played.error),
 
-  /// The start of a gesture, as Android plays it. Until Fiber plays it, a
-  /// light tap.
+  /// The start of a gesture, as Android plays it.
   gestureStart(_Played.light),
 
-  /// The end of a gesture, as Android plays it. Until Fiber plays it, a light
-  /// tap.
+  /// The end of a gesture, as Android plays it.
   gestureEnd(_Played.light),
 
-  /// A step of a value moved by a drag, as Android plays it. Until Fiber
-  /// plays it, the tick of a selection.
+  /// A step of a value moved by a drag, as Android plays it.
   segmentTick(_Played.selection),
 
-  /// A small step of a value moved quickly, as Android plays it. Until Fiber
-  /// plays it, the tick of a selection.
+  /// A small step of a value moved quickly, as Android plays it.
   segmentFrequentTick(_Played.selection),
 
-  /// A switch turned on, as Android plays it. Until Fiber plays it, a medium
-  /// tap.
+  /// A switch turned on, as Android plays it.
   toggleOn(_Played.medium),
 
-  /// A switch turned off, as Android plays it. Until Fiber plays it, a light
-  /// tap.
+  /// A switch turned off, as Android plays it.
   toggleOff(_Played.light),
 
-  /// The start of a drag, as Android plays it. Until Fiber plays it, a medium
-  /// tap.
+  /// The start of a drag, as Android plays it.
   dragStart(_Played.medium),
 
-  /// A menu opened by a long press, as Android plays it. Until Fiber plays
-  /// it, a heavy tap.
+  /// A menu opened by a long press, as Android plays it.
   contextClick(_Played.heavy),
 
-  /// A key of the keyboard on screen, as Android plays it. Until Fiber plays
-  /// it, a light tap.
+  /// A key of the keyboard on screen, as Android plays it.
   keyboardTap(_Played.light),
 
-  /// The tick of a clock or a timer, as Android plays it. Until Fiber plays
-  /// it, the tick of a selection.
+  /// The tick of a clock or a timer, as Android plays it.
   clockTick(_Played.selection),
 
-  /// A handle of a text selection that moves, as Android plays it. Until
-  /// Fiber plays it, the tick of a selection.
+  /// A handle of a text selection that moves, as Android plays it.
   textHandleMove(_Played.selection),
 
-  /// Something that snaps into line with a guide, as Apple systems play it.
-  /// Until Fiber plays it, the tick of a selection.
+  /// Something that snaps into line with a guide, as Apple systems play
+  /// it.
   alignment(_Played.selection),
 
   /// A change of level, such as a pressure that deepens, as Apple systems
-  /// play it. Until Fiber plays it, a medium tap.
+  /// play it.
   levelChange(_Played.medium),
 
-  /// A value that goes up, as Apple systems play it. Until Fiber plays it,
-  /// the tick of a selection.
+  /// A value that goes up, as Apple systems play it.
   increase(_Played.selection),
 
-  /// A value that goes down, as Apple systems play it. Until Fiber plays it,
-  /// the tick of a selection.
+  /// A value that goes down, as Apple systems play it.
   decrease(_Played.selection),
 
-  /// Something that starts, such as a recording, as Apple systems play it.
-  /// Until Fiber plays it, a medium tap.
+  /// Something that starts, such as a recording, as Apple systems play
+  /// it.
   start(_Played.medium),
 
-  /// Something that stops, as Apple systems play it. Until Fiber plays it, a
-  /// medium tap.
+  /// Something that stops, as Apple systems play it.
   stop(_Played.medium),
 
-  /// A path drawn to its end, as Apple systems play it. Until Fiber plays it,
-  /// the pattern of success.
+  /// A path drawn to its end, as Apple systems play it.
   pathComplete(_Played.success);
 
   final _Played _played;
@@ -156,7 +142,10 @@ enum HapticKind {
   const HapticKind(this._played);
 
   /// Makes the device vibrate this way, or the nearest way it can.
-  Future<void> play() => switch (_played) {
+  Future<void> play() =>
+      playNativeHaptic(haptic: NativeHaptic.values.byName(name), fallback: _playFlutter) ?? _playFlutter();
+
+  Future<void> _playFlutter() => switch (_played) {
     _Played.light => HapticFeedback.lightImpact(),
     _Played.medium => HapticFeedback.mediumImpact(),
     _Played.heavy => HapticFeedback.heavyImpact(),

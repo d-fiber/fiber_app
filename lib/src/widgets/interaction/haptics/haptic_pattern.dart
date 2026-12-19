@@ -32,7 +32,7 @@ import 'package:fiber_parity/fiber_parity.dart';
 
 /// A haptic signature of the app: beats played one after the other.
 ///
-/// Until the haptic channel of Fiber plays it, each beat plays the nearest vibration Flutter has, at its time:
+/// Each beat plays its kind at its time, as `HapticKind.play` does:
 ///
 /// ```dart
 /// HapticPattern(events: <HapticEvent>[

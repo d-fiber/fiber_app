@@ -28,12 +28,14 @@
 // in legal action.
 
 import 'package:fiber_app/fiber_app.dart';
+import 'package:fiber_app_example/src/feedback_page.dart';
 import 'package:fiber_app_example/src/row_page.dart';
 import 'package:fiber_app_example/src/rows_page.dart';
 
 AppRouter rowsRouter() => AppRouter(
   routes: <ViewRoute>[
     ViewRoute(path: '/', view: RowsPage, build: (_) => const RowsPage()),
+    ViewRoute(path: '/feedback', view: FeedbackPage, build: (_) => const FeedbackPage()),
     ViewRoute(
       path: '/rows/:row',
       view: RowPage,

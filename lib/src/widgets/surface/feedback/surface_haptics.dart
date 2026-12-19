@@ -30,7 +30,6 @@
 import 'dart:async';
 
 import 'package:clock/clock.dart';
-import 'package:fiber_app/src/values/sound/sound_ref.dart';
 import 'package:fiber_app/src/widgets/interaction/haptics/haptic_rule.dart';
 import 'package:fiber_app/src/widgets/interaction/haptics/haptic_trigger.dart';
 import 'package:fiber_app/src/widgets/interaction/haptics/haptics_facet.dart';
@@ -39,8 +38,8 @@ import 'package:flutter/foundation.dart';
 /// Plays the vibrations the haptics of a surface give for each of its triggers.
 ///
 /// The surface asks only on mobile. A trigger the rules leave out plays nothing; two vibrations closer than
-/// `minInterval` play once; a pattern plays in place of the kind of the rule, each beat at its time; the sound of the
-/// system plays with the vibration, while a sound of the app plays nothing until Fiber plays the files of an app.
+/// `minInterval` play once; a pattern plays in place of the kind of the rule, each beat at its time; the sound plays
+/// with the vibration, quiet in silent mode.
 ///
 /// ```dart
 /// final haptics = SurfaceHaptics();
@@ -80,7 +79,7 @@ final class SurfaceHaptics {
       }
     }
     final sound = facet.sound;
-    if (sound is SystemSoundRef) unawaited(sound.sound.play());
+    if (sound != null) unawaited(sound.play());
   }
 
   /// Stops the beats of a pattern still to play.

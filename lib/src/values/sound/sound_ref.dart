@@ -27,6 +27,9 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'package:fiber_app/src/platform/feedback/feedback_api.g.dart';
+import 'package:fiber_app/src/platform/feedback/feedback_device.dart';
+import 'package:fiber_app/src/platform/feedback/native_feedback.dart';
 import 'package:fiber_app/src/values/sound/system_sound_kind.dart';
 import 'package:fiber_parity/fiber_parity.dart';
 
@@ -45,6 +48,11 @@ sealed class SoundRef with Parity {
 
   /// The sound file of the app at [path], declared in its assets.
   const factory SoundRef.asset(String path) = AssetSoundRef;
+
+  /// Plays the sound at [volume], from 0 to 1. While the device is set to
+  /// silent, it stays quiet when [isSilentModeRespected] is true, and plays
+  /// anyway when it is false.
+  Future<void> play({double volume = 1, bool isSilentModeRespected = true});
 }
 
 /// A sound of the system.
@@ -54,6 +62,11 @@ final class SystemSoundRef extends SoundRef {
 
   /// The system [sound].
   const SystemSoundRef(this.sound);
+
+  /// Plays the sound as the system does: at the volume of the system, and
+  /// quiet in silent mode on the systems that have one, whatever is given.
+  @override
+  Future<void> play({double volume = 1, bool isSilentModeRespected = true}) => sound.play();
 
   @override
   void props(ParityProps props) => props.value('sound', sound);
@@ -66,6 +79,17 @@ final class AssetSoundRef extends SoundRef {
 
   /// The sound at [path].
   const AssetSoundRef(this.path);
+
+  /// Plays the file on iOS, Android and in a browser, where silent mode does
+  /// not exist. On a desktop it plays nothing yet.
+  ///
+  /// On iOS, a sound that plays in silent mode sets the audio session of the
+  /// app to playback, mixed with the sounds of other apps, unless the app
+  /// already set one that plays through the silent switch.
+  @override
+  Future<void> play({double volume = 1, bool isSilentModeRespected = true}) =>
+      playNativeSound(SoundMessage(asset: path, volume: volume, isSilentModeRespected: isSilentModeRespected)) ??
+      playBrowserSound(asset: path, volume: volume);
 
   @override
   void props(ParityProps props) => props.value('path', path);

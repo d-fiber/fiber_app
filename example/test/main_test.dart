@@ -63,6 +63,24 @@ void main() {
       skip: kIsWeb,
     );
 
+    testWidgets('plays a haptic of the list of haptics and sounds', (tester) async {
+      final calls = <String>[];
+      tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
+        if (call.method == 'HapticFeedback.vibrate') calls.add('${call.arguments}');
+        return null;
+      });
+      addTearDown(() => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, null));
+      await tester.pumpAppRoot(widgetsExample());
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Haptics and sounds'));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Haptic heavy'));
+      await tester.pump();
+
+      expect(calls, <String>['HapticFeedbackType.heavyImpact']);
+    }, variant: TargetPlatformVariant.only(TargetPlatform.android));
+
     testWidgets('goes back with a tap on iOS', (tester) async {
       await tester.pumpAppRoot(widgetsExample());
       await tester.pumpAndSettle();
