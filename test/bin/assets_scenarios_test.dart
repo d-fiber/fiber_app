@@ -27,45 +27,63 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-@Timeout(Duration(minutes: 5))
+@Timeout(Duration(minutes: 2))
 library;
 
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
 
 import '../support/bin_runner.dart';
-import '../support/local_overrides.dart';
+import '../support/sdk_tools.dart' show dartTool;
 
-/// Runs [command] in [folder] with the Flutter SDK of the PATH, as a
-/// developer would in an app that depends on fiber_app.
-Future<ProcessResult> _run({required List<String> command, required String folder}) =>
-    Process.run(command.first, command.sublist(1), workingDirectory: folder);
+/// Runs `dart run fiber_app:<script>` with [arguments] in [app], through
+/// [runBin]: the script of this package, with the packages it resolves,
+/// started without the build hooks `dart run` would run for every package
+/// of the app first, which download or compile native libraries and once
+/// held a continuous integration for more than five minutes.
+Future<ProcessResult> _runScript({
+  required String script,
+  List<String> arguments = const <String>[],
+  required String app,
+}) => runBin(script: script, arguments: arguments, app: app);
 
-/// A temporary Flutter app that depends on this fiber_app by path, its
-/// packages fetched, holding [files] with their texts.
-Future<String> _appWithFiberApp(Map<String, String> files) async {
-  final app = appWith({
+/// Runs `dart analyze` with [arguments] in [folder], with the Dart SDK of
+/// the Flutter SDK that runs the tests.
+Future<ProcessResult> _analyze({required List<String> arguments, required String folder}) =>
+    Process.run(dartTool, ['analyze', ...arguments], workingDirectory: folder);
+
+/// A temporary Flutter app named `shop` that depends on this fiber_app,
+/// holding [files] with their texts. Its packages are those this package
+/// resolves, written to its `.dart_tool/package_config.json`, with no
+/// `pub get` and no network.
+String _appWithFiberApp(Map<String, String> files) {
+  final config = File('.dart_tool/package_config.json').absolute;
+  final json = jsonDecode(config.readAsStringSync()) as Map<String, Object?>;
+  final packages = <Map<String, Object?>>[
+    for (final package in (json['packages']! as List<Object?>).cast<Map<String, Object?>>())
+      if (package['name'] != 'shop') {...package, 'rootUri': '${config.uri.resolve('${package['rootUri']}')}'},
+    <String, Object?>{'name': 'shop', 'rootUri': '../', 'packageUri': 'lib/', 'languageVersion': '3.13'},
+  ];
+  return appWith({
     'pubspec.yaml':
         'name: shop\nenvironment:\n  sdk: ">=3.13.0 <4.0.0"\n'
         'dependencies:\n  flutter:\n    sdk: flutter\n'
         '  fiber_app:\n    path: ${Directory.current.path}\n',
-    ...localOverrides(),
+    '.dart_tool/package_config.json': jsonEncode(<String, Object?>{'configVersion': 2, 'packages': packages}),
     ...files,
   });
-  final get = await _run(command: ['flutter', 'pub', 'get', '--offline'], folder: app);
-  expect(get.exitCode, 0, reason: '${get.stdout}${get.stderr}');
-  return app;
 }
 
 void main() {
   test('dart run fiber_app:assets groups the files of one name', () async {
     // Arrange
-    final app = await _appWithFiberApp({'assets/images/logo.png': '', 'assets/images/logo.svg': ''});
+    final app = _appWithFiberApp({'assets/images/logo.png': '', 'assets/images/logo.svg': ''});
 
     // Act
-    final result = await _run(command: ['dart', 'run', 'fiber_app:assets'], folder: app);
+    final result = await _runScript(script: 'assets', app: app);
 
     // Assert
     expect(result.exitCode, 0, reason: '${result.stderr}');
@@ -81,14 +99,14 @@ void main() {
 
   test('dart run fiber_app:assets_clean renames the getter it changes', () async {
     // Arrange
-    final app = await _appWithFiberApp({
+    final app = _appWithFiberApp({
       'assets/images/logo.png': '',
       'assets/images/logo.svg': '',
       'lib/main.dart': 'final logo = Assets.images.logo.png;\n',
     });
 
     // Act
-    final result = await _run(command: ['dart', 'run', 'fiber_app:assets_clean', '--yes'], folder: app);
+    final result = await _runScript(script: 'assets_clean', arguments: ['--yes'], app: app);
 
     // Assert
     expect(result.exitCode, 0, reason: '${result.stderr}');
@@ -98,7 +116,7 @@ void main() {
 
   test('the typed assets it writes compile in an app of fiber_app', () async {
     // Arrange
-    final app = await _appWithFiberApp({
+    final app = _appWithFiberApp({
       'assets/images/logo.png': '',
       'assets/images/logo.svg': '<svg xmlns="http://www.w3.org/2000/svg"/>',
       'assets/data/products.json': '[]',
@@ -121,8 +139,8 @@ void main() {
     });
 
     // Act
-    final generate = await _run(command: ['dart', 'run', 'fiber_app:assets'], folder: app);
-    final analysis = await _run(command: ['dart', 'analyze', '--fatal-infos', 'lib'], folder: app);
+    final generate = await _runScript(script: 'assets', app: app);
+    final analysis = await _analyze(arguments: ['--fatal-infos', 'lib'], folder: app);
 
     // Assert
     expect(generate.exitCode, 0, reason: '${generate.stderr}');
@@ -135,10 +153,10 @@ void main() {
 
   test('dart run fiber_app:assets stops on a name collision', () async {
     // Arrange
-    final app = await _appWithFiberApp({'assets/logo_dark.png': '', 'assets/logo-dark.png': ''});
+    final app = _appWithFiberApp({'assets/logo_dark.png': '', 'assets/logo-dark.png': ''});
 
     // Act
-    final result = await _run(command: ['dart', 'run', 'fiber_app:assets'], folder: app);
+    final result = await _runScript(script: 'assets', app: app);
 
     // Assert
     expect(result.exitCode, 65);
