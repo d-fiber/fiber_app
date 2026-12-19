@@ -87,6 +87,7 @@ export 'package:material_ui/material_ui.dart'
         Center,
         ClipRRect,
         Column,
+        Row,
         EdgeInsets,
         EdgeInsetsDirectional,
         EdgeInsetsGeometry,
