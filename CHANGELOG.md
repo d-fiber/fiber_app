@@ -1,3 +1,9 @@
+## 5.1.2
+
+### Changes
+
+* The documentation of `SoundFacet.isSilentModeRespected` follows `fiber_app_spec` 1.3.0, which now says that an unset value stays quiet, and for which sounds it holds. The styles are checked against `fiber_app_spec` 1.3.0.
+
 ## 5.1.1
 
 ### Changes
