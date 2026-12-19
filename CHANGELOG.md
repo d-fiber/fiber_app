@@ -1,3 +1,14 @@
+## 5.0.1
+
+### Fixed
+
+* `fiber_app.dart` exports `Row`, which the migration table of 5.0.0 writes around a control and its title, such as `Row(children: [Expanded(child: Text.body1(S.title)), Switch.standard(...)])`: without it, that code did not compile in an app, since an app does not import Flutter. A test now builds every widget of that table with `fiber_app.dart` and the generated widgets alone.
+* The documentation of `BaseSwitches` says "switches".
+
+### Changes
+
+* Requires the latest `fiber_lint` (1.2.6), `fiber_observable` (2.1.0) and `flutter_lucide` (1.94.0), and checks itself against `fiber_app_spec` 1.2.2.
+
 ## 5.0.0
 
 ### Breaking changes

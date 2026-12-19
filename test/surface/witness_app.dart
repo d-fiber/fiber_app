@@ -144,7 +144,12 @@ final class WitnessView extends StatelessWidget {
           ),
           _WitnessWipe(progress: _curve.transform(0.5)),
           const RawGap(8, axis: Axis.horizontal),
-          const RawText('Total', style: TextStyle(fontSize: 12)),
+          const Row(
+            children: [
+              Expanded(child: RawText('Total', style: TextStyle(fontSize: 12))),
+              RawText('3', style: TextStyle(fontSize: 12)),
+            ],
+          ),
           const RawSeparator(color: Color(0xFF999999)),
           RawPressable(
             onTap: onPressed,
