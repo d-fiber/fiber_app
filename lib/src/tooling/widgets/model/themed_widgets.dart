@@ -363,8 +363,8 @@ const StyledWidget _segmentedControl = StyledWidget(
     ),
     WidgetParameter(
       name: 'selectedIndex',
-      type: 'int',
-      docs: 'The index of the selected segment in [segments].',
+      type: 'int?',
+      docs: 'The index of the selected segment in [segments], or null for a row of actions with none selected.',
       isRequired: true,
     ),
     WidgetParameter(

@@ -60,12 +60,15 @@ import 'package:flutter/widgets.dart';
 /// one. The frame takes the sizing, the spacing, the outline and the fill of the style; the segments their part, in
 /// the `selected` layer for the selected one; the thumb glides under the selected segment as the spatial motion of
 /// the style says; the dividers draw the lines between the segments.
+///
+/// With no [selectedIndex], no segment is selected and no thumb shows: the control is a row of actions, each tap
+/// calling [onSelected], such as a row of quick replies.
 final class RawSegmentedControl extends StatefulWidget {
   /// The segments, in their order.
   final List<Segment> segments;
 
-  /// The index of the selected segment in [segments].
-  final int selectedIndex;
+  /// The index of the selected segment in [segments], or null when none is selected.
+  final int? selectedIndex;
 
   /// Called with the index of the segment the user picks; the control does not answer when null.
   final void Function(int index)? onSelected;
@@ -99,7 +102,7 @@ final class RawSegmentedControl extends StatefulWidget {
 }
 
 final class _RawSegmentedControlState extends State<RawSegmentedControl> with SingleTickerProviderStateMixin {
-  late final ControlMotion _position = ControlMotion(vsync: this, value: widget.selectedIndex.toDouble());
+  late final ControlMotion _position = ControlMotion(vsync: this, value: (widget.selectedIndex ?? 0).toDouble());
   final ControlFeedback _feedback = ControlFeedback();
   final List<FocusNode> _nodes = <FocusNode>[];
 
@@ -108,9 +111,11 @@ final class _RawSegmentedControlState extends State<RawSegmentedControl> with Si
   @override
   void didUpdateWidget(RawSegmentedControl oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.selectedIndex == widget.selectedIndex) return;
+    final selected = widget.selectedIndex;
+    if (oldWidget.selectedIndex == selected || selected == null) return;
+    if (oldWidget.selectedIndex == null) return _position.jumpTo(selected.toDouble());
     _position.moveTo(
-      widget.selectedIndex.toDouble(),
+      selected.toDouble(),
       spec: widget.style.motion?.spatial,
       isReduced: MediaQuery.maybeDisableAnimationsOf(context) ?? false,
     );
@@ -141,7 +146,9 @@ final class _RawSegmentedControlState extends State<RawSegmentedControl> with Si
 
   void _step(int delta) {
     final isRtl = Directionality.maybeOf(context) == TextDirection.rtl;
-    final index = widget.selectedIndex + (isRtl ? -delta : delta);
+    final step = isRtl ? -delta : delta;
+    final selected = widget.selectedIndex;
+    final index = selected == null ? (step > 0 ? 0 : widget.segments.length - 1) : selected + step;
     if (index < 0 || index >= widget.segments.length) return;
     _select(index);
     _nodeAt(index).requestFocus();
@@ -158,7 +165,7 @@ final class _RawSegmentedControlState extends State<RawSegmentedControl> with Si
     final content = IntrinsicWidth(
       child: Stack(
         children: <Widget>[
-          if (count > 0)
+          if (count > 0 && widget.selectedIndex != null)
             Positioned.fill(
               child: ListenableBuilder(
                 listenable: _position.listenable,

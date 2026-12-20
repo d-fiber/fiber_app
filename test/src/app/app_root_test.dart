@@ -156,14 +156,14 @@ final class _GreetingState extends State<_Greeting> {
 }
 
 /// An app whose page greets in the language of [_StringsDelegate].
-AppRoot _greetingApp() {
+AppRoot _greetingApp({Observable<Locale?>? locale}) {
   _greetings.clear();
   final router = AppRouter(
     initialLocation: '/home',
     routes: [ViewRoute(path: '/home', view: _Greeting, build: (_) => const _Greeting())],
   );
   addTearDown(router.dispose);
-  return AppRoot(router: router, title: _title, strings: const _StringsDelegate());
+  return AppRoot(router: router, title: _title, strings: const _StringsDelegate(), locale: locale);
 }
 
 /// Sets the languages of the device to [locales] until the end of the test.
@@ -698,6 +698,40 @@ void main() {
       expect(find.text('Bonjour'), findsOneWidget);
       expect(_greetings, <State<_Greeting>>[state]);
       expect(state.mounted, isTrue);
+    });
+
+    testWidgets('shows the language the user chose, then follows the device again', (tester) async {
+      // Arrange
+      _deviceSpeaks(tester, const <Locale>[Locale('en')]);
+      final chosen = ObservableObjectOrNull<Locale>();
+      await tester.pumpWidget(_greetingApp(locale: chosen));
+      await tester.pumpAndSettle();
+      final state = _greetings.single;
+
+      // Act
+      chosen.value = const Locale('fr');
+      await tester.pumpAndSettle();
+      final shownWhenChosen = find.text('Bonjour').evaluate().length;
+      chosen.value = null;
+      await tester.pumpAndSettle();
+
+      // Assert
+      expect(shownWhenChosen, 1);
+      expect(find.text('Hello'), findsOneWidget);
+      expect(_greetings, <State<_Greeting>>[state]);
+    });
+
+    testWidgets('starts in the language the user chose before', (tester) async {
+      // Arrange
+      _deviceSpeaks(tester, const <Locale>[Locale('en')]);
+      final chosen = ObservableObjectOrNull<Locale>(value: const Locale('fr'));
+
+      // Act
+      await tester.pumpWidget(_greetingApp(locale: chosen));
+      await tester.pumpAndSettle();
+
+      // Assert
+      expect(find.text('Bonjour'), findsOneWidget);
     });
 
     testWidgets('keeps a phone upright unless told otherwise', (tester) async {

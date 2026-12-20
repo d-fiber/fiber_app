@@ -55,7 +55,7 @@ const SegmentedControlStyle _style = SegmentedControlStyle(
   ),
 );
 
-Widget _control({required int selectedIndex, void Function(int index)? onSelected, bool isEnabled = true}) => SizedBox(
+Widget _control({required int? selectedIndex, void Function(int index)? onSelected, bool isEnabled = true}) => SizedBox(
   width: 300,
   child: RawSegmentedControl(
     segments: _segments,
@@ -70,6 +70,34 @@ Widget _control({required int selectedIndex, void Function(int index)? onSelecte
 Finder get _thumb => find.byType(ControlPart);
 
 void main() {
+  testWidgets('with no selected index, shows no thumb and calls onSelected for every tap', (tester) async {
+    // Arrange
+    final picked = <int>[];
+    await pumpSurface(tester, _control(selectedIndex: null, onSelected: picked.add));
+
+    // Act
+    await tester.tap(find.text('Week'));
+    await tester.tap(find.text('Week'));
+    await tester.tap(find.text('Day'));
+    await tester.pump();
+
+    // Assert
+    expect(_thumb, findsNothing);
+    expect(picked, <int>[1, 1, 0]);
+  });
+
+  testWidgets('shows the thumb at once on the segment given after none', (tester) async {
+    // Arrange
+    await pumpSurface(tester, _control(selectedIndex: null, onSelected: (index) {}));
+
+    // Act
+    await pumpSurface(tester, _control(selectedIndex: 2, onSelected: (index) {}));
+    await tester.pump();
+
+    // Assert
+    expect(tester.getCenter(_thumb).dx, tester.getCenter(find.text('Month')).dx);
+  });
+
   testWidgets('gives each segment the same width, its label and its icon apart by the gap', (tester) async {
     // Act
     await pumpSurface(tester, _control(selectedIndex: 0, onSelected: (index) {}));

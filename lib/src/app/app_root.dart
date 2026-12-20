@@ -39,6 +39,7 @@ import 'package:fiber_app/src/app/theme/standard/standard_theme.dart';
 import 'package:fiber_app/src/app/widgets_app/root_widgets_app.dart';
 import 'package:fiber_app/src/navigation/router/app_router.dart';
 import 'package:fiber_app_analytika/fiber_app_analytika.dart';
+import 'package:fiber_observable/fiber_observable.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
@@ -79,7 +80,8 @@ import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
 ///   says, such as a circle that grows from the last touch, in its
 ///   duration, or at once when the system asks for less motion;
 /// - the language of the device, among the languages of [strings], or
-///   the first of them when the device speaks none;
+///   the first of them when the device speaks none, unless [locale] gives
+///   the language the user chose;
 /// - on a phone, the [orientation] of the screens.
 ///
 /// It shows [theme] behind every page: its background, and its body style
@@ -131,6 +133,19 @@ final class AppRoot extends StatefulWidget {
   /// when the strings have it, else their first one.
   final BaseStringsDelegate<Object?>? strings;
 
+  /// The language the user chose in the app, or none to follow the
+  /// language of the device.
+  ///
+  /// It is read from a service, and the app shows the new language as soon
+  /// as the value changes; `null` follows the device again:
+  ///
+  /// ```dart
+  /// locale: Services.languages.language.language.map(
+  ///   (language) => language.locale,
+  /// ),
+  /// ```
+  final Observable<Locale?>? locale;
+
   /// The look of the app, such as the `Theme` of
   /// `lib/src/common/theme/theme.dart`, or the standard theme of the family
   /// the app runs in when none is given.
@@ -152,6 +167,7 @@ final class AppRoot extends StatefulWidget {
     required this.router,
     required this.title,
     this.strings,
+    this.locale,
     this.theme,
     this.orientation = ScreenOrientation.portrait,
     this.builder,
@@ -162,16 +178,27 @@ final class AppRoot extends StatefulWidget {
 }
 
 final class _AppRootState extends State<AppRoot> {
+  Locale? _locale;
+  StreamSubscription<Locale?>? _localeSubscription;
+
   @override
   void initState() {
     super.initState();
     _turn();
+    _listenToLocale();
   }
 
   @override
   void didUpdateWidget(AppRoot oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (widget.orientation != oldWidget.orientation) _turn();
+    if (!identical(widget.locale, oldWidget.locale)) _listenToLocale();
+  }
+
+  @override
+  void dispose() {
+    unawaited(_localeSubscription?.cancel());
+    super.dispose();
   }
 
   @override
@@ -188,14 +215,27 @@ final class _AppRootState extends State<AppRoot> {
   /// Flutter in each of them.
   Localization _localization() {
     final strings = widget.strings;
-    if (strings == null) return const Localization(delegates: GlobalMaterialLocalizations.delegates);
+    if (strings == null) return Localization(locale: _locale, delegates: GlobalMaterialLocalizations.delegates);
     return Localization(
+      locale: _locale,
       supportedLocales: strings.supportedLocales,
       delegates: <LocalizationsDelegate<Object?>>[strings, ...GlobalMaterialLocalizations.delegates],
     );
   }
 
   /// Asks a phone for the [AppRoot.orientation] of the app.
+  void _listenToLocale() {
+    unawaited(_localeSubscription?.cancel());
+    final locale = widget.locale;
+    _locale = locale?.value;
+    _localeSubscription = locale?.stream.listen(_showLocale);
+  }
+
+  void _showLocale(Locale? locale) {
+    if (locale == _locale) return;
+    setState(() => _locale = locale);
+  }
+
   void _turn() {
     if (PlatformFamily.current != PlatformFamily.mobile) return;
     unawaited(SystemChrome.setPreferredOrientations(widget.orientation.deviceOrientations));
