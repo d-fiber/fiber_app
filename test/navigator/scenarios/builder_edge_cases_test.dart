@@ -37,6 +37,7 @@ import 'package:fiber_app/src/navigation/matching/route_matcher.dart';
 import 'package:fiber_app/src/tooling/navigator/builders/routes_library_writer.dart';
 import 'package:fiber_app/src/tooling/navigator/errors/routes_refusal.dart';
 import 'package:fiber_app/src/tooling/navigator/model/view_declaration.dart';
+import 'package:fiber_app/src/tooling/navigator/naming/name_cases.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/view_fixture.dart';
@@ -340,13 +341,13 @@ void main() {
       final outcome = await fixture.build(scenario: 'dollar_view', files: files);
 
       // Assert
-      expect(outcome.error, contains('lowerCamelCase'));
+      expect(outcome.error, contains('must be a snake_case name'));
     });
 
     for (final name in ['routeLocation', 'routeSegment', 'encodeRouteValue']) {
       test('a view named $name is refused', () async {
         // Arrange
-        final files = {'item_view.dart': simpleView(className: 'ItemView', name: name)};
+        final files = {'item_view.dart': simpleView(className: 'ItemView', name: name.snakeCase)};
 
         // Act
         final outcome = await fixture.build(scenario: 'helper_view_$name', files: files);

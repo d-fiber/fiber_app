@@ -104,7 +104,7 @@ final class ViewNameTakenRefusal extends RoutesRefusal {
   /// [folder].
   ViewNameTakenRefusal({required ViewDeclaration view, required MemberHolder holder, required ViewFolder folder})
     : super(
-        '${view.description} and $holder share the name "${view.name}" in '
+        '${view.description} and $holder share the name "${view.memberName}" in '
         'context.navigator${folder.navigatorPath}: rename the view.',
       );
 }

@@ -64,8 +64,13 @@ import 'package:fiber_app/src/navigation/transitions/navigator_transition.dart';
 /// context.navigator.store(storeId: StoreId('42'), tab: 2);
 /// ```
 final class NavigatorView {
-  /// The name of the method that opens this screen, in lowerCamelCase
-  /// (`store`), also its segment of the path (`/store`).
+  /// The name of this screen, in snake_case: lowercase letters and digits,
+  /// in words joined by one underscore, starting with a letter, like the
+  /// name of a job. The method that opens it is the same name in
+  /// lowerCamelCase, and its segment of the path the same name in
+  /// kebab-case: `cart_review` opens with `context.navigator.cartReview()`
+  /// at `/cart-review`. The build stops on any other name, and
+  /// `dart run fiber_app:fix` rewrites a name written in camelCase.
   final String name;
 
   /// Whether the app starts on this screen when its URL says nothing else.

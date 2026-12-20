@@ -29,6 +29,8 @@
 
 import 'package:analyzer/dart/element/element.dart';
 import 'package:fiber_app/src/tooling/navigator/errors/view_class_problem.dart';
+import 'package:fiber_app/src/tooling/navigator/naming/identifier_problem.dart';
+import 'package:fiber_app/src/tooling/navigator/naming/name_cases.dart';
 import 'package:source_gen/source_gen.dart';
 
 /// A class marked `@NavigatorView` that the builder cannot turn into a
@@ -42,17 +44,26 @@ sealed class ViewRefusal extends InvalidGenerationSource {
   ViewRefusal({required String message, required Element view}) : super(message, element: view);
 }
 
-/// The `name` of the annotation is not lowerCamelCase: it would not name
-/// the method of `context.navigator`.
+/// The `name` of the annotation is not in snake_case, or its
+/// lowerCamelCase form would not name the method of `context.navigator`.
+///
+/// The message gives the name to write when the builder can tell it:
+/// `cartReview` asks for `cart_review`.
 final class InvalidViewNameRefusal extends ViewRefusal {
   /// The refusal of [view], whose annotation says [name].
   InvalidViewNameRefusal({required ClassElement view, required String name})
-    : super(
-        message:
-            '@NavigatorView(name: "$name") must be a lowerCamelCase name: it '
-            'becomes the method context.navigator.$name().',
-        view: view,
-      );
+    : super(message: _messageOf(name), view: view);
+
+  /// The message for [name]: the name to write, and the method it gives.
+  static String _messageOf(String name) {
+    final fixed = name.snakeCase;
+    final problem = IdentifierProblem.of(fixed.camelCase);
+    final advice = fixed.isSnakeCase && problem == null
+        ? "write @NavigatorView(name: '$fixed'), which becomes the method context.navigator.${fixed.camelCase}()"
+        : "write lowercase letters, digits and underscores, starting with a letter, such as 'cart_review'"
+              '${problem == null ? '' : " ('${fixed.camelCase}' ${problem.description})"}';
+    return "@NavigatorView(name: '$name') must be a snake_case name: $advice.";
+  }
 }
 
 /// The declaration is not a public, concrete, non-generic widget class,

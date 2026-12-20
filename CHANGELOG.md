@@ -1,3 +1,23 @@
+## 6.0.0
+
+### Breaking changes
+
+* The `name` of a `@NavigatorView` is written in snake_case, like the name of a `@Job` of fiber_services: lowercase letters and digits, in words joined by one underscore, starting with a letter, such as `@NavigatorView(name: 'cart_review')`. The build writes it in lowerCamelCase wherever it becomes code (`context.navigator.cartReview()`, `AppLocations.cartReview()`) and in kebab-case in the path (`/cart-review`). It stops on any other name, such as `'cartReview'`, and the message gives the name to write: `@NavigatorView(name: 'cartReview') must be a snake_case name: write @NavigatorView(name: 'cart_review'), which becomes the method context.navigator.cartReview().` A name whose lowerCamelCase form is a reserved word of Dart, such as `'switch'`, is refused too.
+
+### Migration
+
+Run `dart run fiber_app:fix`, then `dart run fiber_app:build`. The fix of `navigator_view_name_format` writes each name in snake_case with the same words, so nothing else changes: the generated methods and locations, the paths, the deep links and the names of the screens that Analytika records stay the same.
+
+| Before | After | Method and path, unchanged |
+| --- | --- | --- |
+| `@NavigatorView(name: 'addTask')` | `@NavigatorView(name: 'add_task')` | `context.navigator.tasks.addTask()`, `/tasks/add-task` |
+| `@NavigatorView(name: 'stepV2')` | `@NavigatorView(name: 'step_v2')` | `context.navigator.stepV2()`, `/step-v2` |
+| `@NavigatorView(name: 'settings')` | `@NavigatorView(name: 'settings')` | `context.navigator.settings()`, `/settings` |
+
+### Changes
+
+* `lints.yaml` turns on `fiber_app_lints` 2.7.0, and the package requires it: it adds `navigator_view_name_format`, whose quick fix `dart run fiber_app:fix` applies, and `navigator_view_annotation` suggests a name in snake_case.
+
 ## 5.1.3
 
 ### Changes

@@ -28,7 +28,7 @@
 // in legal action.
 
 /// The spellings the builder gives a name written in the app: a folder
-/// (`shop_cart`) or the `name` of a view (`shopCart`).
+/// (`shop_cart`) or the `name` of a view (`shop_cart`).
 ///
 /// A name is first cut into words on `_`, `-` and the capitals of
 /// camelCase, so `shop_cart`, `shop-cart` and `shopCart` spell the same
@@ -36,10 +36,19 @@
 ///
 /// ```dart
 /// 'shop_cart'.camelCase;  // shopCart
-/// 'shopCart'.kebabCase;   // shop-cart
+/// 'shop_cart'.kebabCase;  // shop-cart
 /// 'shop_cart'.pascalCase; // ShopCart
+/// 'shopCart'.snakeCase;   // shop_cart
 /// ```
 extension NameCasesExtension on String {
+  /// Whether this name is in snake_case, starting with a letter, as the
+  /// `name` of a view is written: lowercase letters and digits, in words
+  /// joined by one underscore.
+  bool get isSnakeCase => _snakeCase.hasMatch(this);
+
+  /// This name in snake_case: `shopCart` gives `shop_cart`.
+  String get snakeCase => _words.join('_');
+
   /// This name as a segment of a path: `shopCart` gives `shop-cart`.
   String get kebabCase => _words.join('-');
 
@@ -63,6 +72,9 @@ extension NameCasesExtension on String {
 /// A lower case letter or a digit followed by a capital, where camelCase
 /// starts a new word.
 final RegExp _camelHump = RegExp('([a-z0-9])([A-Z])');
+
+/// A name in snake_case, starting with a letter.
+final RegExp _snakeCase = RegExp(r'^[a-z][a-z0-9]*(?:_[a-z0-9]+)*$');
 
 /// The characters between two words: `_` and `-`.
 final RegExp _separators = RegExp('[_-]+');

@@ -60,7 +60,7 @@ abstract base class FolderClassesWriter {
       writeSubfolderMember(subfolder: subfolder, parent: folder);
     }
     for (final view in folder.otherViews) {
-      writeViewMethod(view: view, folder: folder, name: view.name);
+      writeViewMethod(view: view, folder: folder, name: view.memberName);
     }
     buffer
       ..writeln('}')
