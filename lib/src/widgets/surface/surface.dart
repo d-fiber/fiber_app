@@ -105,7 +105,7 @@ import 'package:flutter/widgets.dart';
 ///
 /// ```dart
 /// Surface(
-///   style: Theme.surfaces.card,
+///   style: const Surfaces().card,
 ///   onTap: provider.open,
 ///   child: TaskRow(task: task),
 /// );

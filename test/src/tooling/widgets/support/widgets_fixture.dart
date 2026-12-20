@@ -33,6 +33,7 @@ import 'dart:io';
 import 'package:analyzer/dart/analysis/analysis_context.dart';
 import 'package:analyzer/dart/analysis/analysis_context_collection.dart';
 import 'package:analyzer/dart/analysis/results.dart';
+import 'package:analyzer/dart/element/element.dart';
 import 'package:analyzer/diagnostic/diagnostic.dart';
 import 'package:fiber_app/src/tooling/widgets/model/widgets_file.dart';
 import 'package:fiber_app/src/tooling/widgets/model/widgets_theme.dart';
@@ -115,22 +116,35 @@ final class WidgetsFixture {
   /// tree, and checks them with [usage], a body that uses the generated
   /// widgets through the barrel `widgets.g.dart`, after the declarations
   /// of [prelude]. [besides], by name, are
-  /// written beside the theme, such as a `surfaces.dart` it imports.
+  /// written beside the theme, such as a `surfaces.dart` it imports, and
+  /// [styles], by name, in `gen/widgets/styles/` of the scenario, as fiber
+  /// forge generates them, such as a `buttons.g.dart`.
   Future<WidgetsOutcome> build({
     required String scenario,
     required String theme,
     String? usage,
     String prelude = '',
     Map<String, String> besides = const <String, String>{},
+    Map<String, String> styles = const <String, String>{},
   }) async {
     for (final MapEntry(key: name, value: content) in besides.entries) {
       _write(relative: 'lib/$scenario/$name', content: content);
     }
+    final stylePaths = <String>[
+      for (final MapEntry(key: name, value: content) in styles.entries)
+        _write(relative: 'lib/$scenario/gen/widgets/styles/$name', content: content),
+    ];
     final themePath = _write(relative: 'lib/$scenario/theme.dart', content: theme);
     await _context.applyPendingFileChanges();
     final result = await _context.currentSession.getResolvedLibrary(themePath);
     if (result is! ResolvedLibraryResult) throw StateError('$result');
-    final read = readWidgetsTheme(result.element);
+    final styleLibraries = <LibraryElement>[];
+    for (final path in stylePaths) {
+      final style = await _context.currentSession.getResolvedLibrary(path);
+      if (style is! ResolvedLibraryResult) throw StateError('$style');
+      styleLibraries.add(style.element);
+    }
+    final read = readWidgetsTheme(result.element, styles: styleLibraries);
     if (read == null) return const WidgetsOutcome(theme: null, files: [], compileErrors: []);
     final files = writeWidgets(read);
     final generated = [for (final file in files) _write(relative: 'lib/$scenario/${file.path}', content: file.code)];

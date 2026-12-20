@@ -30,9 +30,9 @@
 /// The checkboxs of a theme, one getter each, which the generated `Checkbox` takes: each `CheckboxStyle` getter gives a
 /// constructor of `Checkbox`, such as `Checkbox.standard(isChecked: task.isDone, onChanged: provider.setDone)`.
 ///
-/// Fiber reads none of them, so it asks for none: the app writes `lib/src/common/theme/checkboxes.dart`, which
-/// `fiber create` fills with every value written out, and `Theme` holds it as `static const Checkboxes checkboxes =
-/// Checkboxes();`, which it does not give to `BaseTheme`. Another checkbox is one more getter, and a variant of another one
+/// Fiber reads none of them, so it asks for none: fiber forge generates `lib/gen/widgets/styles/checkboxes.g.dart` from
+/// the values of the theme, every value written out, and the generated widgets read it there; `Theme` does not hold
+/// it. Another checkbox is one more getter, and a variant of another one
 /// is written with `copyWith`. Each getter is read as the checkbox builds, so that a change of mode shows at once:
 ///
 /// ```dart

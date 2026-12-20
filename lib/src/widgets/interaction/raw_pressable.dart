@@ -93,7 +93,7 @@ import 'package:flutter/widgets.dart';
 /// the theme this way:
 ///
 /// ```dart
-/// RawPressable(style: Theme.surfaces.card, onTap: provider.open, child: row);
+/// RawPressable(style: const Surfaces().card, onTap: provider.open, child: row);
 /// ```
 final class RawPressable extends StatelessWidget {
   /// The content, drawn over [color] and under the color of the state.

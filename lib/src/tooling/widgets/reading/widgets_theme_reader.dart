@@ -65,7 +65,7 @@ import 'package:source_gen/source_gen.dart';
 /// ```dart
 /// final theme = readWidgetsTheme(await buildStep.resolver.libraryFor(themeId));
 /// ```
-WidgetsTheme? readWidgetsTheme(LibraryElement library) {
+WidgetsTheme? readWidgetsTheme(LibraryElement library, {List<LibraryElement> styles = const <LibraryElement>[]}) {
   final theme = _themeClassOf(library);
   final themeName = theme?.name;
   final family = theme == null ? null : _familyOf(theme);
@@ -96,7 +96,8 @@ WidgetsTheme? readWidgetsTheme(LibraryElement library) {
     separatorThickness: _thinnestBorderOf(theme: theme, themeName: themeName),
     iconSize: _iconSizeOf(theme: theme, themeName: themeName, library: library),
     styles: <ThemeStyles>[
-      for (final part in _styledParts) _stylesOf(theme: theme, themeName: themeName, library: library, widget: part),
+      for (final part in _styledParts)
+        _stylesOf(theme: theme, themeName: themeName, library: library, styles: styles, widget: part),
     ],
   );
 }
@@ -111,29 +112,48 @@ List<StyledWidget> get _styledParts {
   return parts;
 }
 
-/// The styles of the part of [theme] that [widget] is built on, with the
-/// facets of its style class, found in the libraries [library] imports.
+/// The styles of the part [widget] is built on, with the facets of its
+/// style class: the class of [styles], the libraries fiber forge generates
+/// in `lib/gen/widgets/styles/`, that extends the part, or else the static
+/// field of [theme] that holds it, as a theme written before the styles
+/// were generated does.
 ThemeStyles _stylesOf({
   required ClassElement theme,
   required String themeName,
   required LibraryElement library,
+  required List<LibraryElement> styles,
   required StyledWidget widget,
 }) {
-  final part = _partOf(
-    theme: theme,
-    checker: TypeChecker.typeNamedLiterally(widget.part, inPackage: 'fiber_app'),
-  );
+  final checker = TypeChecker.typeNamedLiterally(widget.part, inPackage: 'fiber_app');
+  bool isStyle(DartType type) => type is InterfaceType && type.element.name == widget.style;
+  final facets = switch (_importedClass(library: library, name: widget.style) ??
+      styles.map((style) => _importedClass(library: style, name: widget.style)).nonNulls.firstOrNull) {
+    final style? => _facetsOf(style),
+    null => const <FacetParameter>[],
+  };
+  for (final style in styles) {
+    for (final element in style.classes) {
+      final name = element.name;
+      if (name == null || element.isAbstract || !checker.isAssignableFrom(element)) continue;
+      return ThemeStyles(
+        part: widget.part,
+        style: widget.style,
+        code: 'const $name()',
+        library: style.uri,
+        className: name,
+        getters: _valuesOf(type: element.thisType, isWanted: isStyle),
+        facets: facets,
+      );
+    }
+  }
+  final part = _partOf(theme: theme, checker: checker);
   return ThemeStyles(
     part: widget.part,
     style: widget.style,
     code: part == null ? null : '$themeName.${part.name}',
-    getters: part == null
-        ? const <ThemeValue>[]
-        : _valuesOf(type: part.type, isWanted: (type) => type is InterfaceType && type.element.name == widget.style),
-    facets: switch (_importedClass(library: library, name: widget.style)) {
-      final style? => _facetsOf(style),
-      null => const <FacetParameter>[],
-    },
+    className: part?.type.element.name,
+    getters: part == null ? const <ThemeValue>[] : _valuesOf(type: part.type, isWanted: isStyle),
+    facets: facets,
   );
 }
 

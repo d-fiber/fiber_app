@@ -31,9 +31,9 @@
 /// `ButtonStyle` getter gives a constructor of `Button`, such as `Button.primary(...)`, and a
 /// `IconButtonStyle` getter one of `IconButton`, such as `IconButton.plain(...)`.
 ///
-/// Fiber reads none of them, so it asks for none: the app writes `lib/src/common/theme/buttons.dart`, which
-/// `fiber create` fills with every value written out, and `Theme` holds it as `static const Buttons buttons =
-/// Buttons();`, which it does not give to `BaseTheme`. A text button or a glass button is one more getter, and a
+/// Fiber reads none of them, so it asks for none: fiber forge generates `lib/gen/widgets/styles/buttons.g.dart` from
+/// the values of the theme, every value written out, and the generated widgets read it there; `Theme` does not hold
+/// it. A text button or a glass button is one more getter, and a
 /// variant of another one is written with `copyWith`. Each getter is read as the button builds, so that a change of
 /// mode shows at once:
 ///

@@ -31,11 +31,11 @@ import 'package:fiber_app/src/tooling/widgets/model/facet_parameter.dart';
 import 'package:fiber_app/src/tooling/widgets/model/theme_value.dart';
 
 /// The styles a part of the theme gives the widgets built on it, such as the
-/// surfaces of `Theme.surfaces` for `Pressable` and `Bounceable`, and the
-/// facets of their style class.
+/// surfaces of `lib/gen/widgets/styles/surfaces.g.dart` for `Pressable` and
+/// `Bounceable`, and the facets of their style class.
 ///
 /// ```dart
-/// const ThemeStyles(part: 'BaseSurfaces', style: 'SurfaceStyle', code: 'Theme.surfaces', getters: [], facets: []);
+/// const ThemeStyles(part: 'BaseSurfaces', style: 'SurfaceStyle', code: 'const Surfaces()', getters: [], facets: []);
 /// ```
 final class ThemeStyles {
   /// The class of Fiber the part extends, such as `BaseSurfaces`.
@@ -44,9 +44,20 @@ final class ThemeStyles {
   /// The class of the styles, such as `SurfaceStyle`.
   final String style;
 
-  /// The code that reads the part, such as `Theme.surfaces`, null when the
-  /// theme has no such part.
+  /// The code that reads the part, such as `const Surfaces()` for the
+  /// styles generated in `lib/gen/widgets/styles/`, or `Theme.surfaces`
+  /// for a theme that still holds them, null when the theme has no such
+  /// part.
   final String? code;
+
+  /// The library that declares the part, imported by the widgets that read
+  /// it, such as `package:app/gen/widgets/styles/surfaces.g.dart`, null
+  /// when `Theme` holds the part.
+  final Uri? library;
+
+  /// The class of the part, such as `Surfaces`, null when the theme has no
+  /// such part.
+  final String? className;
 
   /// The getters of the part that give a style.
   final List<ThemeValue> getters;
@@ -62,7 +73,14 @@ final class ThemeStyles {
     required this.code,
     required this.getters,
     required this.facets,
+    this.library,
+    this.className,
   });
+
+  /// How the docs of a widget name the part: its class when it is
+  /// generated in `lib/gen/widgets/styles/`, such as `Surfaces`, else
+  /// [code].
+  String? get label => library == null ? code : className;
 
   /// The getter named [name], null when the part has none.
   ThemeValue? getterNamed(String name) {
