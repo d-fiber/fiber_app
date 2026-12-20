@@ -9,7 +9,7 @@ analyzer:
     unnecessary_const: warning
 
 plugins:
-  fiber_app_lints: ^2.7.0
+  fiber_app_lints: ^2.10.0
 
 linter:
   rules:

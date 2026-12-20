@@ -3,10 +3,12 @@
 ### Breaking changes
 
 * The `name` of a `@NavigatorView` is written in snake_case, like the name of a `@Job` of fiber_services: lowercase letters and digits, in words joined by one underscore, starting with a letter, such as `@NavigatorView(name: 'cart_review')`. The build writes it in lowerCamelCase wherever it becomes code (`context.navigator.cartReview()`, `AppLocations.cartReview()`) and in kebab-case in the path (`/cart-review`). It stops on any other name, such as `'cartReview'`, and the message gives the name to write: `@NavigatorView(name: 'cartReview') must be a snake_case name: write @NavigatorView(name: 'cart_review'), which becomes the method context.navigator.cartReview().` A name whose lowerCamelCase form is a reserved word of Dart, such as `'switch'`, is refused too.
+* The groups and the ids of `lib/src/common/strings/strings.csv` are written in snake_case: `auth;sign_in;Sign in`, not `auth;signIn;Sign in` nor `auth;sign-in;Sign in`. `dart run fiber_app:strings` and the other commands of the strings stop on any other key, and the message gives the key to write. The getters stay the same: `signIn` and `sign_in` both give `S.auth.signIn`.
+* The `tag` and the `name` of a `@Log` group are written in snake_case, as `fiber_log` 3.0.0 requires, which the package now uses: `@Log(tag: 'task_list')`. The getters on `log` stay the same; the entries written before keep their old tag.
 
 ### Migration
 
-Run `dart run fiber_app:fix`, then `dart run fiber_app:build`. The fix of `navigator_view_name_format` writes each name in snake_case with the same words, so nothing else changes: the generated methods and locations, the paths, the deep links and the names of the screens that Analytika records stay the same.
+Run `dart run fiber_app:fix`, then `dart run fiber_app:build`. The fix first writes the keys of `strings.csv` in snake_case, then applies the quick fixes, among them `log_name_format`, which writes the tags and the names of the `@Log` groups in snake_case. The fix of `navigator_view_name_format` writes each name in snake_case with the same words, so nothing else changes: the generated methods and locations, the paths, the deep links and the names of the screens that Analytika records stay the same.
 
 | Before | After | Method and path, unchanged |
 | --- | --- | --- |
@@ -16,7 +18,7 @@ Run `dart run fiber_app:fix`, then `dart run fiber_app:build`. The fix of `navig
 
 ### Changes
 
-* `lints.yaml` turns on `fiber_app_lints` 2.7.0, and the package requires it: it adds `navigator_view_name_format`, whose quick fix `dart run fiber_app:fix` applies, and `navigator_view_annotation` suggests a name in snake_case.
+* `lints.yaml` turns on `fiber_app_lints` 2.10.0, and the package requires it: it adds `navigator_view_name_format`, whose quick fix `dart run fiber_app:fix` applies, and `navigator_view_annotation` suggests a name in snake_case; `log_name_format`, with a quick fix, for the `@Log` groups; and `analytika_id_name_format`, without one, since the analytics keep what they recorded under an `AnalytikaId` and a new id starts a new series.
 
 ## 5.1.3
 
