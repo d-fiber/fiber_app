@@ -1,3 +1,20 @@
+## 6.1.0
+
+### Changes
+
+* Adds helpers for any value, exported by `package:fiber_app/fiber_app.dart`, so that a getter reads in one line:
+  * Scope: `let`, `also`, `takeIf` and `takeUnless`; `let` on a value that may be `null` works without `?.` and keeps the rest of the chain, as in `task.let((task) => task.title).orEmpty`.
+  * Values that may be `null`: `orEmpty` on a `String?` or a `List<T>?`, `orZero` on an `int?` or a `double?`, `isNullOrEmpty`, `isNotNullOrEmpty`, `isNullOrBlank`, `isNotNullOrBlank`, `orIfBlank(fallback)` and `nullIfBlank`; `isBlank` and `isNotBlank` on a `String`. Blank means what `trim` removes, the spaces of every script included.
+  * Text, counted in characters as a reader sees them, so an emoji is never cut: `capitalized`, `truncated(max:)` and `initials()`.
+  * Lists, as new lists: `separatedBy(separator)`, `distinctBy`, `groupedBy`, `chunked(size)`, `sumBy`, and on a `List` `updatedWhere(test:, change:)`, `toggled(item)`, `sortedBy` and `sortedByDescending`, which keep the order of equal keys.
+  * Dates, in the zone of the date and counted in calendar days: `startOfDay`, `endOfDay`, `isSameDay`, `isToday`, `isYesterday`, `startOfWeek()` (Monday unless `firstDay:` says otherwise) and `daysUntil`.
+  * `Duration.clock`, the text `Format.duration.clock` writes, which now calls it.
+  * `visibleIf(isShown)` on a widget.
+* Adds `ExtensionError` and its cases, `InvalidChunkSizeError`, `InvalidMaxError` and `InvalidWeekdayError`.
+* After `?.`, wrap the chain before a helper: `task?.title.orEmpty` is `null` when `task` is, while `(task?.title).orEmpty` is `''`.
+* The warnings of `fiber_app_lints` that `lints.yaml` already turns on now find these helpers: `use_or_empty`, `use_or_zero`, `use_null_or_empty_check`, `use_blank_check`, `null_aware_helper_chain` and `unnecessary_null_helper` rewrite `?? ''`, `== null || .isEmpty`, `.trim().isEmpty` and their kin, through `dart run fiber_app:fix`.
+* Requires `characters` 1.4.1.
+
 ## 6.0.0
 
 ### Breaking changes
