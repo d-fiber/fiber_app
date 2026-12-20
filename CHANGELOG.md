@@ -1,3 +1,9 @@
+## 5.1.3
+
+### Changes
+
+* `lints.yaml` turns on `fiber_app_lints` 2.6.0, and the package requires it: its `jobs_write_in_app` reports an app that writes the jobs of fiber_services, which a screen leaves to the service that owns the job.
+
 ## 5.1.2
 
 ### Changes
