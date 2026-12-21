@@ -27,7 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/fiber_app.dart';
+import 'package:fiber_app/mobile.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 const List<String> _amounts = ['2.5', '3.5', '2.4', '2.6', '-2.5', '-3.5', '-2.4', '-2.6'];

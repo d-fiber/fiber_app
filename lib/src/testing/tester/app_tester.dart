@@ -27,11 +27,12 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/app/app_root.dart';
 import 'package:fiber_app/src/app/app_startup.dart';
+import 'package:fiber_app/src/app/root/family_root.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-/// Starts a `AppRoot` in a widget test, as `runApp` starts it in `main`.
+/// Starts the root of an app, its `App`, `Desktop` or `Web`, in a widget
+/// test, as `runApp` starts it in `main`.
 extension AppTesterExtension on WidgetTester {
   /// Starts the app side of [app] as `runApp` does, then shows [app], and
   /// undoes the start at the end of the test.
@@ -54,10 +55,10 @@ extension AppTesterExtension on WidgetTester {
   ///     dispose: () async => tester.runAsync(FiberServices.dispose),
   ///   ),
   /// );
-  /// await tester.pumpAppRoot(AppRoot(router: router(), title: () => S.common.name, strings: S.delegate));
+  /// await tester.pumpApp(App(router: router(), title: () => S.common.name, strings: S.delegate));
   /// await tester.pumpAndSettle();
   /// ```
-  Future<void> pumpAppRoot(AppRoot app) async {
+  Future<void> pumpApp(FamilyRoot app) async {
     await runAsync(AppStartup.start);
     addTearDown(() => runAsync(AppStartup.dispose));
     await pumpWidget(app);

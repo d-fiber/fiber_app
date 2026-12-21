@@ -35,7 +35,7 @@
 /// the contrasts and levels a `ThemeColor` takes a color for. The names of Flutter that a
 /// `ThemeChangeAnimation.custom` draws the change with, such as `ClipRect`,
 /// `Align` and `Curves`, and those the other parts are written with, such
-/// as `BoxShadow` and `Cubic`, come from `fiber_app.dart`.
+/// as `BoxShadow` and `Cubic`, come from the library of the family, such as `mobile.dart`.
 library;
 
 export 'package:fiber_app/src/app/theme/change/theme_change_animation.dart';
@@ -45,12 +45,6 @@ export 'package:fiber_app/src/app/theme/colors/base_background_colors.dart';
 export 'package:fiber_app/src/app/theme/colors/base_colors.dart';
 export 'package:fiber_app/src/app/theme/colors/base_text_colors.dart';
 export 'package:fiber_app/src/app/theme/colors/theme_color.dart';
-export 'package:fiber_app/src/app/theme/components/base_buttons.dart';
-export 'package:fiber_app/src/app/theme/components/base_checkboxes.dart';
-export 'package:fiber_app/src/app/theme/components/base_radios.dart';
-export 'package:fiber_app/src/app/theme/components/base_segmented_controls.dart';
-export 'package:fiber_app/src/app/theme/components/base_surfaces.dart';
-export 'package:fiber_app/src/app/theme/components/base_switches.dart';
 export 'package:fiber_app/src/app/theme/easings/base_easings.dart';
 export 'package:fiber_app/src/app/theme/fonts/font_family.dart';
 export 'package:fiber_app/src/app/theme/fonts/theme_font_family.dart';

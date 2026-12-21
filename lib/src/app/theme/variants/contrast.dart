@@ -30,7 +30,7 @@
 /// How strongly the colors of the theme stand apart, which the user picks in the settings of the system.
 ///
 /// A `ThemeColor` gives a color for [medium] and [high] when the app wants one, and keeps its own color otherwise.
-/// `AppRoot` shows [high] while the system asks for more contrast, such as the Increase Contrast of iOS or the
+/// The root of the app shows [high] while the system asks for more contrast, such as the Increase Contrast of iOS or the
 /// `prefers-contrast: more` of a browser, and [standard] the rest of the time:
 ///
 /// ```dart

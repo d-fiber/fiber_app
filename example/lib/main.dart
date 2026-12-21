@@ -27,13 +27,13 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/fiber_app.dart';
+import 'package:fiber_app/mobile.dart';
 import 'package:fiber_app_example/src/rows_router.dart';
 import 'package:flutter/widgets.dart' hide runApp;
 
 Future<void> main() => runApp(widgetsExample());
 
-AppRoot widgetsExample() => AppRoot(
+App widgetsExample() => App(
   router: rowsRouter(),
   title: () => 'Fiber widgets',
   builder: (context, child) => ColoredBox(

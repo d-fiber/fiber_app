@@ -27,8 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/theme/web.dart';
-import 'package:flutter/painting.dart';
+import 'package:fiber_app/web.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 const Font _body = Font(size: 16, weight: FontWeight.w400, height: 24 / 16, letterSpacing: 0);

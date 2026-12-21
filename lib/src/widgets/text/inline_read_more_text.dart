@@ -116,13 +116,17 @@ final class _InlineReadMoreTextState extends State<InlineReadMoreText> {
         return withClickCursor(
           GestureDetector(
             onTap: _toggle,
-            child: AnimatedCrossFade(
-              firstChild: _withButton(text: cutText, button: widget.readMore.more),
-              secondChild: _withButton(text: widget.text, button: widget.readMore.less),
-              crossFadeState: _isOpen ? CrossFadeState.showSecond : CrossFadeState.showFirst,
-              duration: widget.readMore.duration,
-              sizeCurve: Curves.ease,
-            ),
+            child: (MediaQuery.maybeDisableAnimationsOf(context) ?? false)
+                ? _isOpen
+                      ? _withButton(text: widget.text, button: widget.readMore.less)
+                      : _withButton(text: cutText, button: widget.readMore.more)
+                : AnimatedCrossFade(
+                    firstChild: _withButton(text: cutText, button: widget.readMore.more),
+                    secondChild: _withButton(text: widget.text, button: widget.readMore.less),
+                    crossFadeState: _isOpen ? CrossFadeState.showSecond : CrossFadeState.showFirst,
+                    duration: widget.readMore.duration,
+                    sizeCurve: Curves.ease,
+                  ),
           ),
           isEnabled: true,
         );

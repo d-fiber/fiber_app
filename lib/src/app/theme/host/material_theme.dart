@@ -31,7 +31,7 @@ import 'package:fiber_app/src/app/theme/core/app_theme.dart';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// The theme the widgets of Material read below `AppRoot`, made from
+/// The theme the widgets of Material read below the root of the app, made from
 /// [theme] in the dark mode when [isDark], the light one otherwise.
 ///
 /// Its colors come from the brand, its pages from the background of

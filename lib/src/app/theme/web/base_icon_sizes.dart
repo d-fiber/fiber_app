@@ -31,7 +31,7 @@ import 'package:fiber_app/src/app/platform/platform_family.dart';
 import 'package:fiber_app/src/app/theme/sizes/family_icon_sizes.dart';
 
 /// The sizes of the icons of the app, which its group of icon sizes
-/// extends in `lib/src/common/theme/sizes.dart`.
+/// extends in `lib/gen/theme/sizes.g.dart`.
 ///
 /// Fiber gives `standard`, the size of an icon that gives none, 24 in
 /// every browser, the size of the icons of the web. The app writes its own

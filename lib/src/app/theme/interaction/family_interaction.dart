@@ -37,7 +37,7 @@ import 'package:flutter/painting.dart';
 /// colors laid over them when they are pressed, hovered or focused, and the
 /// thickness of the scroll bars.
 ///
-/// Each theme library names it `BaseInteraction`, since a finger, a mouse
+/// Each family library names it `BaseInteraction`, since a finger, a mouse
 /// and a page do not ask for the same. Fiber asks for no value: the colors
 /// are transparent and the scroll bars follow the guidelines of the system
 /// the app runs on until the app writes its own, as plain getters with no
@@ -52,7 +52,7 @@ abstract base class FamilyInteraction {
   /// [minTarget] and [isPointerUsed].
   const FamilyInteraction(this._family);
 
-  /// The thickness of a scroll bar, in logical pixels: `AppRoot` draws the
+  /// The thickness of a scroll bar, in logical pixels: the root of the app draws the
   /// scroll bars of the lists of a computer at it, and gives it to the
   /// `Scrollbar` of Material.
   ///
@@ -84,22 +84,22 @@ abstract base class FamilyInteraction {
   @nonVirtual
   bool get isPointerUsed => _family.isPointerUsed;
 
-  /// The color laid over a control while it is pressed, which `AppRoot`
+  /// The color laid over a control while it is pressed, which the root of the app
   /// gives the widgets of Material as their highlight and their splash:
   /// none unless the app writes its own.
   Color get pressed => const Color(0x00000000);
 
   /// The color laid over a control while the mouse is over it, which
-  /// `AppRoot` gives the widgets of Material as their hover color: none
+  /// The root of the app gives the widgets of Material as their hover color: none
   /// unless the app writes its own.
   Color get hovered => const Color(0x00000000);
 
   /// The color laid over a control that has the focus of the keyboard,
-  /// which `AppRoot` gives the widgets of Material as their focus color:
+  /// which the root of the app gives the widgets of Material as their focus color:
   /// none unless the app writes its own.
   Color get focused => const Color(0x00000000);
 
-  /// The system `AppRoot` adapts to, which gives [minTarget] and
+  /// The system the root of the app adapts to, which gives [minTarget] and
   /// [scrollbarThickness].
   @protected
   DevicePlatform get platform => ShownTheme.current.platform;

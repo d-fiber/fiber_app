@@ -29,7 +29,7 @@
 
 import 'dart:async';
 
-import 'package:fiber_app/fiber_app.dart';
+import 'package:fiber_app/mobile.dart';
 import 'package:flutter/widgets.dart' hide Text;
 import 'package:flutter_test/flutter_test.dart';
 
@@ -61,7 +61,7 @@ void main() {
       final label = tester.getRect(find.text('Save'));
       expect(tester.getTopRight(find.byKey(_leadingKey)).dx, label.left - 8);
       expect(tester.getTopLeft(find.byKey(_trailingKey)).dx, label.right + 8);
-      expect(find.byType(Spinner), findsNothing);
+      expect(find.byType(RawSpinner), findsNothing);
     });
 
     testWidgets('writes the label in the case of the typography', (tester) async {
@@ -362,9 +362,9 @@ void main() {
       // Act
       await tester.tap(find.text('Save'));
       await tester.pump();
-      final isShownAtOnce = find.byType(Spinner).evaluate().isNotEmpty;
+      final isShownAtOnce = find.byType(RawSpinner).evaluate().isNotEmpty;
       await tester.pump(const Duration(milliseconds: 100));
-      final isShownAfterDelay = find.byType(Spinner).evaluate().isNotEmpty;
+      final isShownAfterDelay = find.byType(RawSpinner).evaluate().isNotEmpty;
       await tester.tap(find.byType(RawButton));
       done.complete();
       await tester.pump();
@@ -374,7 +374,7 @@ void main() {
       expect(taps, 1);
       expect(isShownAtOnce, isFalse);
       expect(isShownAfterDelay, isTrue);
-      expect(find.byType(Spinner), findsNothing);
+      expect(find.byType(RawSpinner), findsNothing);
     });
 
     testWidgets('a disabled button and a button without action answer nothing', (tester) async {
@@ -421,7 +421,7 @@ void main() {
       await pumpSurface(tester, RawButton('Save the task', style: _plain, isLoading: true, onTap: () {}));
 
       // Assert
-      expect(find.byType(Spinner), findsOneWidget);
+      expect(find.byType(RawSpinner), findsOneWidget);
       expect(tester.getSize(find.byType(RawButton)).width, width);
     });
 
@@ -436,7 +436,7 @@ void main() {
       );
 
       // Assert
-      final spinner = tester.widget<Spinner>(find.byType(Spinner));
+      final spinner = tester.widget<RawSpinner>(find.byType(RawSpinner));
       expect(spinner.kind, LoaderKind.dots);
       expect(spinner.size, 18);
       expect(spinner.strokeWidth, 3);
@@ -458,7 +458,7 @@ void main() {
 
       // Assert
       expect(find.byKey(_trailingKey), findsOneWidget);
-      expect(find.byType(Spinner), findsNothing);
+      expect(find.byType(RawSpinner), findsNothing);
     });
 
     testWidgets('sits in a slot or over the content as the layout places it', (tester) async {
@@ -471,7 +471,7 @@ void main() {
         await _pumpLoading(tester, _layout(LayoutFacet(loaderPlacement: placement)), leading: _leading);
 
         // Assert
-        expect(find.byType(Spinner), findsOneWidget, reason: '$placement');
+        expect(find.byType(RawSpinner), findsOneWidget, reason: '$placement');
         expect(find.text('Save'), findsOneWidget, reason: '$placement');
       }
     });
@@ -539,7 +539,7 @@ void main() {
         );
 
         // Assert
-        expect(find.byType(Spinner), findsOneWidget, reason: '$kind');
+        expect(find.byType(RawSpinner), findsOneWidget, reason: '$kind');
         final isSliding = kind.name.startsWith('slide') || kind == ContentSwap.push;
         expect(find.byType(ClipRect).evaluate().isNotEmpty, isSliding, reason: '$kind');
         await tester.pump(const Duration(milliseconds: 200));
@@ -628,7 +628,7 @@ void main() {
       );
 
       // Assert
-      expect(find.byType(Spinner), findsOneWidget);
+      expect(find.byType(RawSpinner), findsOneWidget);
       expect(tester.getSize(find.byType(RawIconButton)), size);
     });
   });

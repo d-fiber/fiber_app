@@ -48,7 +48,7 @@ import 'package:flutter/widgets.dart';
 /// - touch, a stylus and a trackpad drag a list, a mouse does not, it uses
 ///   its wheel.
 ///
-/// `AppRoot` gives the pages one at the `scrollbarThickness` of the
+/// The root of the app gives the pages one at the `scrollbarThickness` of the
 /// interaction of its theme.
 ///
 /// ```dart

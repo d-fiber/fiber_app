@@ -44,7 +44,8 @@ final class AssetsInput {
   final AssetFolder assets;
 
   /// The library the generated file imports the typed assets from: the
-  /// one of `--import`, else `package:fiber_app/fiber_app.dart`.
+  /// one of `--import`, else the library of the family of the app, such as
+  /// `package:fiber_app/mobile.dart`.
   final String runtimeImport;
 
   /// Creates the input of a command from what it has read.

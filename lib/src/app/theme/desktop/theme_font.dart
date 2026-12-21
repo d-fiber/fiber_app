@@ -69,11 +69,11 @@ final class ThemeFont with Parity {
   /// A style that is [font] on macOS, Windows and Linux.
   const ThemeFont.all(Font font) : macos = font, windows = font, linux = font;
 
-  /// This style on the system `AppRoot` adapts to: [macos] on a Mac,
+  /// This style on the system `Desktop` adapts to: [macos] on a Mac,
   /// [windows] on Windows, [linux] on Linux.
   ///
   /// Read it in the `build` of a widget, or in a getter the widget reads
-  /// there, so that it follows the theme when `AppRoot` builds the widget
+  /// there, so that it follows the theme when `Desktop` builds the widget
   /// again.
   TextStyle get style => switch (ShownTheme.current.platform) {
     DevicePlatform.macos || DevicePlatform.ios => macos,

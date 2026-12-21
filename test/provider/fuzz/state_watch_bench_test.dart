@@ -30,7 +30,7 @@
 // ignore_for_file: avoid_print, do_not_use_environment
 
 import 'package:collection/collection.dart';
-import 'package:fiber_app/fiber_app.dart';
+import 'package:fiber_app/mobile.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';

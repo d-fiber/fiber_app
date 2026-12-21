@@ -34,7 +34,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 
 /// The body text of each system, as its guidelines give it, which
-/// `AppRoot` gives every text that names no style: a `Text` with no style,
+/// The root of the app gives every text that names no style: a `Text` with no style,
 /// the texts of the widgets of Flutter and the fields.
 ///
 /// The app names no style for these texts, so Fiber picks the one each
@@ -69,7 +69,7 @@ final class DefaultFont {
   const DefaultFont._();
 
   /// The body text of [family] on [platform], in the family of the theme
-  /// `AppRoot` shows.
+  /// the root of the app shows.
   static TextStyle of(PlatformFamily family, {required DevicePlatform platform}) => switch (family) {
     PlatformFamily.mobile => platform.isApple ? _ios : _android,
     PlatformFamily.desktop => switch (platform) {

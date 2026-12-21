@@ -37,13 +37,13 @@ import 'package:fiber_app_lints/assets.dart';
 /// group of files that share a name, each folder followed by its groups.
 ///
 /// The typed assets, such as `GenAssetImage`, come from [runtimeImport]:
-/// `package:fiber_app/fiber_app.dart` in a Fiber app, and a JSON read into
+/// `package:fiber_app/mobile.dart` in a mobile Fiber app, and a JSON read into
 /// a model from the library the pubspec names for it.
 ///
 /// ```dart
 /// final source = assetsSourceOf(
 ///   root: readAssetTree(project: '.', root: 'assets'),
-///   runtimeImport: 'package:fiber_app/fiber_app.dart',
+///   runtimeImport: 'package:fiber_app/mobile.dart',
 /// );
 /// ```
 String assetsSourceOf({required AssetFolder root, required String runtimeImport}) {

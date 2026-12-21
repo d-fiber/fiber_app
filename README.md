@@ -18,7 +18,7 @@
   <a href="https://github.com/d-fiber/fiber_services">fiber_services</a>
 </p>
 
-Screens and their state, routes, texts, assets, dates and prices, the analytics of the screens, and the tools that generate, check and test them. Your app imports `package:fiber_app/fiber_app.dart` and nothing else, not even `package:flutter`. It always comes with its sibling, [fiber_services](https://github.com/d-fiber/fiber_services), and `main` starts the services before the app.
+Screens and their state, routes, texts, assets, dates and prices, the analytics of the screens, and the tools that generate, check and test them. Your app imports the library of its family of devices, `package:fiber_app/mobile.dart`, `package:fiber_app/desktop.dart` or `package:fiber_app/web.dart`, and nothing else, not even `package:flutter`. It always comes with its sibling, [fiber_services](https://github.com/d-fiber/fiber_services), and `main` starts the services before the app.
 
 |             | Android | iOS   | Linux | macOS  | Web | Windows |
 |-------------|---------|-------|-------|--------|-----|---------|
@@ -47,7 +47,7 @@ include: package:fiber_app/lints.yaml
 ## Quick start
 
 ```dart
-import 'package:fiber_app/fiber_app.dart';
+import 'package:fiber_app/mobile.dart';
 import 'package:services/services.dart';
 
 import 'gen/app/routes.g.dart';
@@ -55,9 +55,11 @@ import 'gen/app/strings.g.dart';
 
 Future<void> main() async {
   await FiberServices.initialize();
-  await runApp(AppRoot(router: router(), title: () => S.app.title, strings: S.delegate));
+  await runApp(App(router: router(), title: () => S.app.title, strings: S.delegate));
 }
 ```
+
+A computer app imports `package:fiber_app/desktop.dart` and starts a `Desktop`, a web app imports `package:fiber_app/web.dart` and starts a `Web`, with the same parameters; only `App` takes the `orientation` of a phone.
 
 `fiber_app` never starts your services and draws nothing on its own: the root widget behaves like the system it runs on and leaves the look to your screens.
 

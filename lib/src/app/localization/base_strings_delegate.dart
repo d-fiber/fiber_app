@@ -29,21 +29,21 @@
 
 import 'package:flutter/widgets.dart';
 
-/// The texts of an app, in every language it is written in, as `AppRoot`
+/// The texts of an app, in every language it is written in, as the root of the app
 /// takes them: the `S.delegate` the strings tool generates.
 ///
 /// A `LocalizationsDelegate` alone does not say which languages it has.
-/// This one does, with [supportedLocales], so `AppRoot` takes the strings
+/// This one does, with [supportedLocales], so the root of the app takes the strings
 /// in one value: it shows the language of the device when the strings have
 /// it, the first of [supportedLocales] otherwise, and follows the device
 /// when its language changes.
 ///
 /// ```dart
-/// AppRoot(router: router(), title: () => S.app.title, theme: const Theme(), strings: S.delegate);
+/// App(router: router(), title: () => S.app.title, theme: const Theme(), strings: S.delegate);
 /// ```
 ///
 /// The strings tool writes the delegate: an app never extends it by hand,
-/// except a test that gives `AppRoot` texts of its own.
+/// except a test that gives the root of the app texts of its own.
 abstract base class BaseStringsDelegate<T> extends LocalizationsDelegate<T> {
   /// The texts of an app.
   const BaseStringsDelegate();

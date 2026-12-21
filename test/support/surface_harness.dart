@@ -27,7 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/fiber_app.dart';
+import 'package:fiber_app/mobile.dart';
 import 'package:fiber_app/src/widgets/surface/painting/surface_painters.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
@@ -77,7 +77,7 @@ const Widget content = SizedBox(key: contentKey, width: 100, height: 40);
 
 /// What the only surface paints now.
 SurfacePaint paintOf(WidgetTester tester) => tester
-    .widgetList<CustomPaint>(find.descendant(of: find.byType(Surface), matching: find.byType(CustomPaint)))
+    .widgetList<CustomPaint>(find.descendant(of: find.byType(RawSurface), matching: find.byType(CustomPaint)))
     .map((paint) => paint.foregroundPainter)
     .whereType<SurfaceFrontPainter>()
     .first

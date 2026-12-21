@@ -29,7 +29,7 @@
 
 import 'dart:async';
 
-import 'package:fiber_app/fiber_app.dart';
+import 'package:fiber_app/mobile.dart';
 
 /// A debounced search: [applied] follows [query] 300 ms later.
 final class DebouncedSearchVM extends ProviderNotifier<List<String>> {

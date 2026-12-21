@@ -72,7 +72,7 @@ void main() {
 
     // Act
     final problems = _differences(
-      real: _declarationsOf(File('${lib.path}/fiber_app.dart')),
+      real: _declarationsOf(File('${lib.path}/src/common_api.dart')),
       stub: _publicDeclarations(stubUnit),
     );
 

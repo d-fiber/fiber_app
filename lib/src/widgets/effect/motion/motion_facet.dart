@@ -30,6 +30,7 @@
 import 'package:fiber_app/src/values/motion/motion_spec.dart';
 import 'package:fiber_app/src/values/motion/transition_values.dart';
 import 'package:fiber_app/src/widgets/effect/motion/content_swap.dart';
+import 'package:fiber_app/src/widgets/effect/motion/property_motion.dart';
 import 'package:fiber_app/src/widgets/effect/motion/reduced_motion.dart';
 import 'package:fiber_parity/fiber_parity.dart';
 
@@ -50,6 +51,10 @@ final class MotionFacet with Parity {
 
   /// How the colors and the opacity move from one state to the next.
   final MotionSpec? effects;
+
+  /// How some looks move on their own time, such as the background faster than the border; a look left out moves with
+  /// its channel.
+  final List<PropertyMotion>? properties;
 
   /// How the widget comes onto the screen.
   final MotionSpec? appear;
@@ -91,6 +96,7 @@ final class MotionFacet with Parity {
   const MotionFacet({
     this.spatial,
     this.effects,
+    this.properties,
     this.appear,
     this.disappear,
     this.contentSwap,
@@ -109,6 +115,7 @@ final class MotionFacet with Parity {
   MotionFacet copyWith({
     MotionSpec? Function()? spatial,
     MotionSpec? Function()? effects,
+    List<PropertyMotion>? Function()? properties,
     MotionSpec? Function()? appear,
     MotionSpec? Function()? disappear,
     MotionSpec? Function()? contentSwap,
@@ -124,6 +131,7 @@ final class MotionFacet with Parity {
   }) => MotionFacet(
     spatial: spatial == null ? this.spatial : spatial(),
     effects: effects == null ? this.effects : effects(),
+    properties: properties == null ? this.properties : properties(),
     appear: appear == null ? this.appear : appear(),
     disappear: disappear == null ? this.disappear : disappear(),
     contentSwap: contentSwap == null ? this.contentSwap : contentSwap(),
@@ -144,6 +152,7 @@ final class MotionFacet with Parity {
       : MotionFacet(
           spatial: other.spatial ?? spatial,
           effects: other.effects ?? effects,
+          properties: other.properties ?? properties,
           appear: other.appear ?? appear,
           disappear: other.disappear ?? disappear,
           contentSwap: other.contentSwap ?? contentSwap,
@@ -162,6 +171,7 @@ final class MotionFacet with Parity {
   void props(ParityProps props) => props
     ..value('spatial', spatial)
     ..value('effects', effects)
+    ..value('properties', properties)
     ..value('appear', appear)
     ..value('disappear', disappear)
     ..value('contentSwap', contentSwap)

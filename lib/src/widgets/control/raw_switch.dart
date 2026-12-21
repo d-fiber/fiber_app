@@ -36,7 +36,7 @@ import 'package:fiber_app/src/widgets/interaction/haptics/haptic_trigger.dart';
 import 'package:fiber_app/src/widgets/interaction/sound/sound_trigger.dart';
 import 'package:fiber_app/src/widgets/style/context/resolve_context.dart';
 import 'package:fiber_app/src/widgets/style/state/active_states.dart';
-import 'package:fiber_app/src/widgets/surface/surface.dart';
+import 'package:fiber_app/src/widgets/surface/raw_surface.dart';
 import 'package:flutter/widgets.dart';
 
 /// A switch that turns a setting on or off, drawn from its [style], that slides its thumb, vibrates and answers the
@@ -213,7 +213,7 @@ final class _RawSwitchState extends State<RawSwitch> with SingleTickerProviderSt
         ],
       ),
     );
-    return Surface(
+    return RawSurface(
       style: style.copyWith(
         accessibility: () => controlAccessibilityOf(style, role: SemanticRole.toggle, label: widget.semanticLabel),
       ),

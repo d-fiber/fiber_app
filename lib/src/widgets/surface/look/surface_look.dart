@@ -32,6 +32,7 @@ import 'dart:ui' show lerpDouble;
 import 'package:fiber_app/src/values/color/fill.dart';
 import 'package:fiber_app/src/values/shadow/shadow_layers.dart';
 import 'package:fiber_app/src/values/shape/shape.dart';
+import 'package:fiber_app/src/values/stroke/stroke_side.dart';
 import 'package:fiber_app/src/values/stroke/stroke_sides.dart';
 import 'package:fiber_app/src/widgets/box/background/has_background.dart';
 import 'package:fiber_app/src/widgets/box/border/has_border.dart';
@@ -47,6 +48,7 @@ import 'package:fiber_app/src/widgets/effect/effects/mask.dart';
 import 'package:fiber_app/src/widgets/effect/effects/transformation.dart';
 import 'package:fiber_app/src/widgets/effect/feedback/feedback_effect.dart';
 import 'package:fiber_app/src/widgets/effect/feedback/has_feedback.dart';
+import 'package:fiber_app/src/widgets/effect/motion/animated_property.dart';
 import 'package:fiber_app/src/widgets/style/context/resolve_context.dart';
 import 'package:fiber_app/src/widgets/style/context/states.dart';
 import 'package:fiber_app/src/widgets/style/core/style.dart';
@@ -203,26 +205,38 @@ final class SurfaceLook with Parity {
   }
 
   /// The look between [a] and [b]: the shape and the transform at [spatial], every other value at [effects], each
-  /// from 0, [a], to 1, [b].
-  factory SurfaceLook.lerp(SurfaceLook a, SurfaceLook b, {required double spatial, required double effects}) {
-    if (a == b || (spatial >= 1 && effects >= 1)) return b;
+  /// from 0, [a], to 1, [b]; a look of [properties], which moves on its own time, at its own progress.
+  factory SurfaceLook.lerp(
+    SurfaceLook a,
+    SurfaceLook b, {
+    required double spatial,
+    required double effects,
+    Map<AnimatedProperty, double> properties = const <AnimatedProperty, double>{},
+  }) {
+    if (a == b || (spatial >= 1 && effects >= 1 && properties.values.every((progress) => progress >= 1))) return b;
     final t = effects;
     final isFirstHalf = t < 0.5;
+    final foreground = properties[AnimatedProperty.foreground] ?? t;
     return SurfaceLook(
-      shape: Shape.lerp(a.shape, b.shape, spatial),
-      fill: _lerpFill(a.fill, b.fill, t),
-      sides: _lerpSides(a.sides, b.sides, t),
-      shadows: _lerpShadows(a.shadows, b.shadows, t),
-      opacity: lerpDouble(a.opacity, b.opacity, t) ?? b.opacity,
-      transform: _lerpTransform(a.transform, b.transform, spatial),
+      shape: Shape.lerp(a.shape, b.shape, properties[AnimatedProperty.shape] ?? spatial),
+      fill: _lerpFill(a.fill, b.fill, properties[AnimatedProperty.fill] ?? t),
+      sides: _lerpSides(
+        a.sides,
+        b.sides,
+        color: properties[AnimatedProperty.borderColor] ?? t,
+        width: properties[AnimatedProperty.borderWidth] ?? t,
+      ),
+      shadows: _lerpShadows(a.shadows, b.shadows, properties[AnimatedProperty.shadow] ?? t),
+      opacity: lerpDouble(a.opacity, b.opacity, properties[AnimatedProperty.opacity] ?? t) ?? b.opacity,
+      transform: _lerpTransform(a.transform, b.transform, properties[AnimatedProperty.transform] ?? spatial),
       colorAdjust: _lerpAdjust(a.colorAdjust, b.colorAdjust, t),
       imageFilter: isFirstHalf ? a.imageFilter : b.imageFilter,
       backdrop: _lerpBackdrop(a.backdrop, b.backdrop, t),
       mask: isFirstHalf ? a.mask : b.mask,
       contentShadow: _lerpShadows(a.contentShadow, b.contentShadow, t),
       overlay: _lerpColor(a.overlay, b.overlay, t),
-      foregroundColor: _lerpColor(a.foregroundColor, b.foregroundColor, t),
-      iconColor: _lerpColor(a.iconColor, b.iconColor, t),
+      foregroundColor: _lerpColor(a.foregroundColor, b.foregroundColor, foreground),
+      iconColor: _lerpColor(a.iconColor, b.iconColor, foreground),
       iconSize: _lerpNullable(a.iconSize, b.iconSize, t),
       contentOpacity: lerpDouble(a.contentOpacity, b.contentOpacity, t) ?? b.contentOpacity,
       iconFill: _lerpNullable(a.iconFill, b.iconFill, t),
@@ -230,8 +244,8 @@ final class SurfaceLook with Parity {
       iconGrade: _lerpNullable(a.iconGrade, b.iconGrade, t),
       iconOpticalSize: _lerpNullable(a.iconOpticalSize, b.iconOpticalSize, t),
       textStyle: a.textStyle == null || b.textStyle == null
-          ? (isFirstHalf ? a.textStyle : b.textStyle)
-          : TextStyle.lerp(a.textStyle, b.textStyle, t),
+          ? (foreground < 0.5 ? a.textStyle : b.textStyle)
+          : TextStyle.lerp(a.textStyle, b.textStyle, foreground),
       focusRing: lerpDouble(a.focusRing, b.focusRing, t) ?? b.focusRing,
     );
   }
@@ -239,8 +253,22 @@ final class SurfaceLook with Parity {
   static Fill? _lerpFill(Fill? a, Fill? b, double t) =>
       a == null && b == null ? null : Fill.lerp(a ?? const Fill.none(), b ?? const Fill.none(), t);
 
-  static StrokeSides? _lerpSides(StrokeSides? a, StrokeSides? b, double t) =>
-      a == null && b == null ? null : StrokeSides.lerp(a ?? const StrokeSides(), b ?? const StrokeSides(), t);
+  /// The sides between [a] and [b], their colors at [color] and their widths at [width].
+  static StrokeSides? _lerpSides(StrokeSides? a, StrokeSides? b, {required double color, required double width}) {
+    if (a == null && b == null) return null;
+    final from = a ?? const StrokeSides();
+    final to = b ?? const StrokeSides();
+    final colored = StrokeSides.lerp(from, to, color);
+    if (color == width) return colored;
+    final sized = StrokeSides.lerp(from, to, width);
+    StrokeSide? side(StrokeSide? paint, StrokeSide? size) => paint?.copyWith(width: () => size?.width);
+    return StrokeSides(
+      top: side(colored.top, sized.top),
+      bottom: side(colored.bottom, sized.bottom),
+      start: side(colored.start, sized.start),
+      end: side(colored.end, sized.end),
+    );
+  }
 
   static ShadowLayers? _lerpShadows(ShadowLayers? a, ShadowLayers? b, double t) =>
       a == null && b == null ? null : ShadowLayers.lerp(a ?? const ShadowLayers(), b ?? const ShadowLayers(), t);

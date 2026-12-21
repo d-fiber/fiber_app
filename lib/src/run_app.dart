@@ -27,12 +27,13 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/app/app_root.dart';
 import 'package:fiber_app/src/app/app_startup.dart';
+import 'package:fiber_app/src/app/root/family_root.dart';
 import 'package:flutter/widgets.dart' as flutter show runApp;
 import 'package:flutter/widgets.dart' show WidgetsFlutterBinding;
 
-/// Starts the app side, then shows [app].
+/// Starts the app side, then shows [app], the `App`, `Desktop` or `Web`
+/// root of the family the app is made for.
 ///
 /// The services start first, in `main`: `FiberServices.initialize`, which
 /// the build of the services package generates, makes sure the binding of
@@ -45,7 +46,7 @@ import 'package:flutter/widgets.dart' show WidgetsFlutterBinding;
 /// Future<void> main() async {
 ///   await FiberServices.initialize();
 ///   NetworkImageCache.configure(ttl: const Duration(days: 7));
-///   await runApp(AppRoot(router: router(), title: () => S.common.name, theme: const Theme(), strings: S.delegate));
+///   await runApp(App(router: router(), title: () => S.common.name, theme: const Theme(), strings: S.delegate));
 /// }
 /// ```
 ///
@@ -77,9 +78,9 @@ import 'package:flutter/widgets.dart' show WidgetsFlutterBinding;
 /// instead, and does not hide it. A later `runApp` starts over from a clean
 /// state.
 ///
-/// A test does not call it: `tester.pumpAppRoot` of `testing.dart` starts
+/// A test does not call it: `tester.pumpApp` of `testing.dart` starts
 /// the app side on services the test started itself.
-Future<void> runApp(AppRoot app) async {
+Future<void> runApp(FamilyRoot app) async {
   WidgetsFlutterBinding.ensureInitialized();
   await AppStartup.start();
   flutter.runApp(app);

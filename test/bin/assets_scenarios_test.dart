@@ -125,7 +125,7 @@ void main() {
       'assets/legal/terms.md': '# Terms\n',
       'assets/videos/intro.mp4': '',
       'lib/use.dart':
-          "import 'package:fiber_app/fiber_app.dart';\n\n"
+          "import 'package:fiber_app/mobile.dart';\n\n"
           "import 'gen/app/assets.g.dart';\n\n"
           'Widget logo() => Assets.images.logo.png.image(fit: BoxFit.contain);\n'
           'Widget icon() => Assets.images.logo.svg.svg(height: 24);\n'
@@ -146,7 +146,7 @@ void main() {
     expect(generate.exitCode, 0, reason: '${generate.stderr}');
     expect(
       File(p.join(app, 'lib/gen/app/assets.g.dart')).readAsStringSync(),
-      contains("import 'package:fiber_app/fiber_app.dart';"),
+      contains("import 'package:fiber_app/mobile.dart';"),
     );
     expect(analysis.stdout, contains('No issues found'), reason: '${analysis.stdout}');
   });

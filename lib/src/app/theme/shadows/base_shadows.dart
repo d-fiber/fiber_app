@@ -32,7 +32,7 @@
 /// it for its `boxShadow`.
 ///
 /// Fiber reads no shadow itself, so it asks for none: every shadow is the
-/// app's own getter in `lib/src/common/theme/shadows.dart`, which
+/// app's own getter in `lib/gen/theme/shadows.g.dart`, which
 /// `fiber create` fills with one shadow for each height, from a card that
 /// barely leaves the page to an overlay above it. A shadow takes its color
 /// from the shadow colors of the theme, so that it follows the light and

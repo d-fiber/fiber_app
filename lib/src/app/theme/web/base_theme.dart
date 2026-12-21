@@ -53,13 +53,13 @@ import 'package:fiber_app/src/app/theme/web/standard_interaction.dart';
 /// pace and the easings of its animations, the layout of its screens and its
 /// transitions.
 ///
-/// `fiber create` writes it in `lib/src/common/theme/`, one file for each
+/// `fiber create` writes it in `lib/gen/theme/`, one file for each
 /// part, each the app's own class with every base value written out, so
 /// that the app changes the values it wants and adds those it needs.
 /// `theme.dart` declares `Theme`, which holds every part as a constant, so
 /// that any code reads the theme with no `BuildContext`, typed with the
 /// classes of the app. It gives every part to this constructor the same
-/// way, so that `AppRoot` holds the whole theme of the app: `AppRoot`
+/// way, so that `Web` holds the whole theme of the app: `Web`
 /// paints the background and the body text with the colors and the fonts,
 /// draws the scroll bars and gives the widgets of Material the colors of
 /// the interaction, and plays the change of mode of the transitions. Every
@@ -102,12 +102,12 @@ import 'package:fiber_app/src/app/theme/web/standard_interaction.dart';
 ///       );
 /// }
 ///
-/// AppRoot(router: router(), title: () => S.app.title, theme: const Theme());
+/// Web(router: router(), title: () => S.app.title, theme: const Theme());
 /// ```
 ///
-/// `AppRoot` adapts it alone: it follows the light or dark mode of the
+/// `Web` adapts it alone: it follows the light or dark mode of the
 /// system and gives the fonts and the sizes of the browser the app runs
-/// in. A screen reads it in its `build`, and `AppRoot` builds every widget
+/// in. A screen reads it in its `build`, and `Web` builds every widget
 /// again, keeping their state, when the mode changes:
 ///
 /// ```dart

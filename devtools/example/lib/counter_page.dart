@@ -27,7 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/fiber_app.dart';
+import 'package:fiber_app/mobile.dart';
 import 'package:material_ui/material_ui.dart' show FloatingActionButton, Icon, IconButton, Icons, Text, Theme;
 import 'package:provider_devtools_example/counter_view_model.dart';
 

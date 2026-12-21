@@ -41,7 +41,7 @@ import 'package:flutter/widgets.dart';
 
 /// [child] with [message] shown next to it while the mouse rests on it, drawn by Fiber in [style].
 ///
-/// Only desktop and the web ask for it; with no overlay above [child], such as outside a `AppRoot`, [child] shows
+/// Only desktop and the web ask for it; with no overlay above [child], such as outside the root of the app, [child] shows
 /// alone.
 ///
 /// ```dart

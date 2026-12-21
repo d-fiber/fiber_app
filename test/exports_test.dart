@@ -29,7 +29,8 @@
 
 import 'dart:io';
 
-import 'package:fiber_app/fiber_app.dart';
+import 'package:fiber_app/mobile.dart';
+import 'package:fiber_app/strings.dart' as strings;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -132,7 +133,7 @@ void main() {
 
   test('of log, the library exports the log messages and nothing else', () {
     // Arrange
-    final library = File('lib/fiber_app.dart').readAsStringSync();
+    final library = File('lib/src/common_api.dart').readAsStringSync();
 
     // Act
     final logExports = RegExp("export 'package:fiber_log/[^;]*;")
@@ -162,7 +163,7 @@ void main() {
 
   test('of analytika, the library exports only the app package', () {
     // Arrange
-    final library = File('lib/fiber_app.dart').readAsStringSync();
+    final library = File('lib/src/common_api.dart').readAsStringSync();
 
     // Act
     final analytikaExports = RegExp("export 'package:fiber_(app_|services_)?analytika/[^;]*;")
@@ -176,7 +177,7 @@ void main() {
   test('the app side of the analytics comes from fiber_app_analytika, not '
       'from lib/src', () {
     // Arrange
-    final library = File('lib/fiber_app.dart').readAsLinesSync();
+    final library = File('lib/src/common_api.dart').readAsLinesSync();
     final pubspec = File('pubspec.yaml').readAsStringSync();
 
     // Act
@@ -377,7 +378,7 @@ void main() {
 
   test('navigation and the typed assets come from lib/src, not tooling', () {
     // Arrange
-    final app = File('lib/fiber_app.dart').readAsLinesSync();
+    final app = File('lib/src/common_api.dart').readAsLinesSync();
 
     // Act
     final navigator = app.where((line) => line.startsWith("export 'package:fiber_app/src/navigation/"));
@@ -395,7 +396,7 @@ void main() {
     // Arrange
     const provider = "export 'package:fiber_app/src/state/";
     const kit = "export 'package:fiber_app/src/testing/";
-    final app = File('lib/fiber_app.dart').readAsLinesSync();
+    final app = File('lib/src/common_api.dart').readAsLinesSync();
     final testing = File('lib/testing.dart').readAsLinesSync();
 
     // Act
@@ -416,7 +417,7 @@ void main() {
   test('the kits come from lib/src, not their tools', () {
     // Arrange
     const folders = ['values/format', 'values/measure', 'values/money'];
-    final app = File('lib/fiber_app.dart').readAsStringSync();
+    final app = File('lib/src/common_api.dart').readAsStringSync();
     final exports = RegExp("export 'package:fiber_app/src/([a-z_]+/[a-z_]+)/([^']+)'")
         .allMatches(app)
         .where((match) => [...folders, 'values/kit_common'].contains(match[1]));
@@ -442,7 +443,7 @@ void main() {
 
   test('network_image comes from fiber_app_network_media as a whole', () {
     // Arrange
-    final app = File('lib/fiber_app.dart').readAsLinesSync();
+    final app = File('lib/src/common_api.dart').readAsLinesSync();
     final testing = File('lib/testing.dart').readAsLinesSync();
 
     // Act
@@ -483,8 +484,8 @@ void main() {
     expect(types, hasLength(15));
   });
 
-  test('the names a change of mode is drawn with come from fiber_app.dart, '
-      'not from the theme libraries', () {
+  test('the names a change of mode is drawn with come from the Flutter surface, '
+      'not from the theme exports', () {
     // Arrange
     const names = [
       'Align',
@@ -504,8 +505,7 @@ void main() {
     ];
     final surface = File('lib/src/flutter/flutter_surface.dart').readAsStringSync();
     final themes = [
-      for (final path in ['lib/theme/mobile.dart', 'lib/theme/desktop.dart', 'lib/theme/web.dart'])
-        File(path).readAsLinesSync(),
+      for (final path in ['lib/mobile.dart', 'lib/desktop.dart', 'lib/web.dart']) File(path).readAsLinesSync(),
       File('lib/src/app/theme/theme_parts.dart').readAsLinesSync(),
     ];
 
@@ -520,7 +520,7 @@ void main() {
     expect(flutterExports, isEmpty);
   });
 
-  test('the names the shadows, the borders and the easings are drawn with come from fiber_app.dart, '
+  test('the names the shadows, the borders and the easings are drawn with come from the Flutter surface, '
       'and each family gives the bases of their parts', () {
     // Arrange
     const names = ['Border', 'BorderSide', 'BoxDecoration', 'BoxShadow', 'Cubic', 'DecoratedBox'];
@@ -528,7 +528,7 @@ void main() {
     final surface = File('lib/src/flutter/flutter_surface.dart').readAsStringSync();
     final parts = File('lib/src/app/theme/theme_parts.dart').readAsStringSync();
     final families = [
-      for (final family in ['mobile', 'desktop', 'web']) File('lib/theme/$family.dart').readAsStringSync(),
+      for (final family in ['mobile', 'desktop', 'web']) File('lib/$family.dart').readAsStringSync(),
     ];
 
     // Act
@@ -542,6 +542,60 @@ void main() {
     expect(shown, containsAll(names));
     expect(exported, bases);
     expect(families, everyElement(contains('/base_icon_sizes.dart')));
+  });
+
+  test('each family library gives the common API, its own root and its own theme, and nothing of another family', () {
+    // Arrange
+    const roots = <String, String>{'mobile': 'app', 'desktop': 'desktop', 'web': 'web'};
+
+    // Act
+    final exports = <String, List<String>>{
+      for (final family in roots.keys)
+        family: File('lib/$family.dart').readAsLinesSync().where((line) => line.startsWith('export ')).toList(),
+    };
+
+    // Assert
+    for (final MapEntry(key: family, value: lines) in exports.entries) {
+      expect(lines, contains("export 'package:fiber_app/src/common_api.dart';"));
+      expect(lines, contains("export 'package:fiber_app/src/app/root/${roots[family]}.dart';"));
+      expect(lines, contains("export 'package:fiber_app/src/app/theme/$family/base_theme.dart';"));
+      for (final other in roots.keys.where((other) => other != family)) {
+        expect(
+          lines.where((line) => line.contains('/theme/$other/') || line.endsWith("/root/${roots[other]}.dart';")),
+          isEmpty,
+        );
+      }
+    }
+  });
+
+  test('the common API gives no root and no theme of a family', () {
+    // Act
+    final lines = File('lib/src/common_api.dart').readAsLinesSync().where((line) => line.startsWith('export '));
+
+    // Assert
+    expect(
+      lines.where((line) => line.contains('/app/root/') || RegExp('/theme/(mobile|desktop|web)/').hasMatch(line)),
+      isEmpty,
+    );
+  });
+
+  test('the strings library gives what the generated strings read, whatever the family', () {
+    // Act
+    final library = File('lib/strings.dart').readAsLinesSync().where((line) => line.startsWith('export ')).join('\n');
+
+    // Assert
+    for (final name in const <String>['BaseStringsDelegate', 'Format', 'TaggedLanguage', 'Currency']) {
+      expect(library, contains('show $name;'));
+    }
+    expect(library, isNot(contains('/theme/')));
+  });
+
+  test('the strings library gives the same names as the family libraries', () {
+    // Act
+    const currency = strings.Currency.chf;
+
+    // Assert
+    expect(currency, same(Currency.chf));
   });
 }
 

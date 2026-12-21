@@ -28,8 +28,7 @@
 // in legal action.
 
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
-import 'package:fiber_app/fiber_app.dart';
-import 'package:fiber_app/theme/mobile.dart';
+import 'package:fiber_app/mobile.dart';
 import 'package:flutter/widgets.dart' show IconData;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart' show Icons;

@@ -51,7 +51,11 @@ void main() {
             uri.startsWith('package:flutter') ||
             uri.startsWith('dart:ui') ||
             uri.contains('/src/media/') ||
-            uri == 'package:fiber_app/fiber_app.dart',
+            const <String>[
+              'package:fiber_app/mobile.dart',
+              'package:fiber_app/desktop.dart',
+              'package:fiber_app/web.dart',
+            ].contains(uri),
       ),
       isEmpty,
     );

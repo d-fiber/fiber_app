@@ -27,7 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/fiber_app.dart';
+import 'package:fiber_app/mobile.dart';
 
 /// A few values written by each helper of `Format`, in the language of the
 /// app, every time measured from a fixed moment.

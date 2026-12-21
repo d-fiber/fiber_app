@@ -31,7 +31,7 @@
 /// the icons, the height of the controls, the avatars, and the groups the
 /// app adds.
 ///
-/// Each group is a class of the app in `lib/src/common/theme/sizes.dart`,
+/// Each group is a class of the app in `lib/gen/theme/sizes.g.dart`,
 /// given by a getter of `Sizes` named after it, the way `Colors` gives its
 /// groups of colors, so that a screen reads `Theme.sizes.control.medium`.
 /// Fiber asks for no group: it only reads, through the `Icon` the build

@@ -27,10 +27,9 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/fiber_app.dart';
+import 'package:fiber_app/mobile.dart';
 import 'package:fiber_app/src/app/theme/core/shown_theme.dart';
 import 'package:fiber_app/src/app/theme/host/rebuild_tree.dart';
-import 'package:fiber_app/theme/mobile.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 const ThemeColor _color = ThemeColor(light: Color(0xFFFFFFFF), dark: Color(0xFF000000));

@@ -28,7 +28,7 @@
 // in legal action.
 
 import 'package:app_lints_example/provider_counter.dart';
-import 'package:fiber_app/fiber_app.dart';
+import 'package:fiber_app/mobile.dart';
 import 'package:flutter/widgets.dart' show Text;
 
 final class PreferProviderSelectDemo extends StatelessWidget {

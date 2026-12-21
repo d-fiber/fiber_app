@@ -29,7 +29,7 @@
 
 import 'dart:async';
 
-import 'package:fiber_app/fiber_app.dart';
+import 'package:fiber_app/mobile.dart';
 import 'package:fiber_app/testing.dart';
 import 'package:flutter/foundation.dart';
 

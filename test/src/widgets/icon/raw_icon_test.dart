@@ -29,10 +29,9 @@
 
 import 'dart:io' show Platform;
 
-import 'package:fiber_app/fiber_app.dart';
+import 'package:fiber_app/mobile.dart';
 import 'package:fiber_app/src/app/theme/desktop/family_icons.g.dart' as desktop;
 import 'package:fiber_app/src/app/theme/mobile/family_icons.g.dart' as mobile;
-import 'package:fiber_app/src/app/theme/mobile/theme_icon.dart';
 import 'package:fiber_app/src/app/theme/web/family_icons.g.dart' as web;
 import 'package:flutter/foundation.dart' show TargetPlatform, defaultTargetPlatform;
 import 'package:flutter/widgets.dart' show Center, Directionality, Size, TextDirection, Transform;

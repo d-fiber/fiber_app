@@ -35,7 +35,7 @@ import 'package:flutter/services.dart';
 void main() {
   group('widgetsExample', () {
     testWidgets('names the system it behaves like', (tester) async {
-      await tester.pumpAppRoot(widgetsExample());
+      await tester.pumpApp(widgetsExample());
       await tester.pumpAndSettle();
 
       expect(find.text('Behaves like linux'), findsOneWidget);
@@ -44,7 +44,7 @@ void main() {
     testWidgets(
       'opens a row and goes back with Command+[ on macOS',
       (tester) async {
-        await tester.pumpAppRoot(widgetsExample());
+        await tester.pumpApp(widgetsExample());
         await tester.pumpAndSettle();
         await tester.tap(find.text('Row 3'));
         await tester.pumpAndSettle();
@@ -70,7 +70,7 @@ void main() {
         return null;
       });
       addTearDown(() => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, null));
-      await tester.pumpAppRoot(widgetsExample());
+      await tester.pumpApp(widgetsExample());
       await tester.pumpAndSettle();
       await tester.tap(find.text('Haptics and sounds'));
       await tester.pumpAndSettle();
@@ -82,7 +82,7 @@ void main() {
     }, variant: TargetPlatformVariant.only(TargetPlatform.android));
 
     testWidgets('goes back with a tap on iOS', (tester) async {
-      await tester.pumpAppRoot(widgetsExample());
+      await tester.pumpApp(widgetsExample());
       await tester.pumpAndSettle();
       await tester.tap(find.text('Row 2'));
       await tester.pumpAndSettle();

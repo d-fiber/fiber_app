@@ -27,11 +27,10 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/fiber_app.dart';
 import 'package:fiber_app/src/app/theme/core/shown_theme.dart';
 import 'package:fiber_app/src/app/theme/scales/standard_durations.dart';
 import 'package:fiber_app/src/app/theme/web/standard_fonts.dart';
-import 'package:fiber_app/theme/web.dart';
+import 'package:fiber_app/web.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../../../support/theme_values.dart';
@@ -120,7 +119,7 @@ final class _Theme extends BaseTheme {
       );
 }
 
-/// Shows [_Theme] in the dark mode when [isDark], on [platform], as `AppRoot` would.
+/// Shows [_Theme] in the dark mode when [isDark], on [platform], as `App` would.
 void _show({required bool isDark, required DevicePlatform platform}) {
   ShownTheme.current
     ..isDark = isDark
@@ -182,7 +181,7 @@ void main() {
       expect(title.fontFamily, 'Lora');
     });
 
-    test('writes a style in the font of the system outside a AppRoot', () {
+    test('writes a style in the font of the system outside a App', () {
       // Act
       final body = const ThemeFont.all(Font(size: 14, weight: FontWeight.w400, height: null, letterSpacing: 0)).style;
 

@@ -29,7 +29,7 @@
 
 import 'dart:math';
 
-import 'package:fiber_app/fiber_app.dart';
+import 'package:fiber_app/mobile.dart';
 
 /// [numerator] divided by [denominator] and brought to a whole number by
 /// [rounding], computed from the floor of the quotient and twice the

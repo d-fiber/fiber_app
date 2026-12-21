@@ -27,7 +27,9 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-/// The part of Flutter a Fiber app sees, through `fiber_app.dart` alone.
+/// The part of Flutter a Fiber app sees, through the library of its family
+/// alone, `package:fiber_app/mobile.dart`, `package:fiber_app/desktop.dart`
+/// or `package:fiber_app/web.dart`.
 ///
 /// An app never imports `package:flutter`: `fiber_imports_only` reports it.
 /// It reads Flutter here, where every name is chosen, so what a screen may
@@ -45,7 +47,7 @@
 /// the buttons, `FilledButton`, `FloatingActionButton` and `IconButton`,
 /// which the app writes as its own `Button` and `IconButton`, generated from
 /// the buttons of its theme, such as `Button.primary(S.task.save)`, and
-/// `MaterialApp` with its `ThemeData`, which `AppRoot` replaces, and the
+/// `MaterialApp` with its `ThemeData`, which the root of the app replaces, and the
 /// controls, `CheckboxListTile` and `SwitchListTile` with their
 /// `ListTileControlAffinity`, which the app writes as its own `Switch`,
 /// `Checkbox`, `Radio` and `SegmentedControl`, generated from the controls of
@@ -53,7 +55,7 @@
 /// provider.setDone)`, next to its own `Text` in a row.
 ///
 /// ```dart
-/// import 'package:fiber_app/fiber_app.dart';
+/// import 'package:fiber_app/mobile.dart';
 ///
 /// final class HelloView extends StatelessWidget {
 ///   const HelloView({super.key});
@@ -141,6 +143,7 @@ export 'package:material_ui/material_ui.dart'
         CharacterActivator,
         Expanded,
         ListView,
+        NeverScrollableScrollPhysics,
         Axis,
         MainAxisSize,
         MainAxisAlignment,

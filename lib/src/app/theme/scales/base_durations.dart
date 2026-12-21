@@ -31,7 +31,7 @@
 ///
 /// Fiber reads no duration itself, so it asks for none: the change of mode
 /// carries its own, in the transitions of the theme. Every duration is the
-/// app's own getter in `lib/src/common/theme/durations.dart`, which
+/// app's own getter in `lib/gen/theme/durations.g.dart`, which
 /// `fiber create` fills with a scale from `instant` to `slowest`, named
 /// after the place of each step, not after its length. The app changes,
 /// renames, adds or removes a duration there:

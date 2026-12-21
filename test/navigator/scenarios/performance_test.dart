@@ -27,7 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/fiber_app.dart';
+import 'package:fiber_app/mobile.dart';
 import 'package:fiber_app/src/navigation/matching/route_matcher.dart';
 import 'package:fiber_app/src/tooling/navigator/builders/routes_library_writer.dart';
 import 'package:fiber_app/src/tooling/navigator/model/dart_code.dart';

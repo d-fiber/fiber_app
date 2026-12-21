@@ -27,10 +27,9 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/fiber_app.dart';
-import 'package:fiber_app/theme/mobile.dart';
+import 'package:fiber_app/mobile.dart';
 
-/// An app written with `fiber_app.dart` alone, as an app of Fiber is: it
+/// An app written with `mobile.dart` alone, as an app of Fiber is: it
 /// names every part of Flutter that `flutter_surface.dart` exports, the way
 /// a screen uses it.
 ///
@@ -42,7 +41,7 @@ final class WitnessApp extends StatefulWidget {
   const WitnessApp({super.key});
 
   /// How a `main` starts a Fiber app.
-  static const Future<void> Function(AppRoot app) start = runApp;
+  static const Future<void> Function(App app) start = runApp;
 
   /// The texts of Material an app with Material widgets adds to its own.
   static const delegates = GlobalMaterialLocalizations.delegates;
@@ -67,7 +66,7 @@ final class _WitnessAppState extends State<WitnessApp> {
   );
 
   @override
-  Widget build(BuildContext context) => AppRoot(router: _router, title: () => 'Witness');
+  Widget build(BuildContext context) => App(router: _router, title: () => 'Witness');
 
   @override
   void dispose() {
@@ -168,6 +167,7 @@ final class WitnessView extends StatelessWidget {
           Expanded(
             child: ListView(
               controller: scroll,
+              physics: const NeverScrollableScrollPhysics(),
               children: [
                 const ListTile(
                   key: ValueKey<int>(1),
@@ -220,7 +220,7 @@ const List<ShortcutActivator> _shortcuts = <ShortcutActivator>[
   CharacterActivator('?'),
 ];
 
-/// A surface a theme file writes with `fiber_app.dart` alone, setting the Flutter values of a box.
+/// A surface a theme file writes with `mobile.dart` alone, setting the Flutter values of a box.
 const SurfaceStyle witnessSurface = SurfaceStyle(
   sizing: SizingFacet(flexFit: FlexFit.tight, alignSelf: CrossAxisAlignment.center, hitInsets: _inset),
   spacing: SpacingFacet(

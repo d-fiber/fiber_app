@@ -31,7 +31,7 @@
 /// items, inside a card.
 ///
 /// Fiber reads no space itself, so it asks for none: every space is the
-/// app's own `double` getter in `lib/src/common/theme/spacing.dart`, which
+/// app's own `double` getter in `lib/gen/theme/spacing.g.dart`, which
 /// `fiber create` fills with a scale named after the place of each step,
 /// from `none` to `massive`, not after its value, so that an app that
 /// wants a `medium` of 20 changes the value and keeps the name. The app

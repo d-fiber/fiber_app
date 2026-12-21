@@ -27,7 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/fiber_app.dart';
+import 'package:fiber_app/mobile.dart';
 import 'package:fiber_app/src/widgets/control/control_part.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -178,7 +178,7 @@ void main() {
     // Assert
     expect(find.semantics.byLabel('Period'), findsOne);
     expect(
-      tester.getSemantics(find.ancestor(of: find.text('Week'), matching: find.byType(Surface)).first),
+      tester.getSemantics(find.ancestor(of: find.text('Week'), matching: find.byType(RawSurface)).first),
       isSemantics(label: 'Week', hasCheckedState: true, isChecked: true, isInMutuallyExclusiveGroup: true),
     );
     semantics.dispose();

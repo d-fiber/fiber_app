@@ -27,10 +27,9 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/fiber_app.dart';
+import 'package:fiber_app/mobile.dart';
 import 'package:fiber_app/src/app/theme/core/shown_theme.dart';
 import 'package:fiber_app/src/app/theme/springs/standard_springs.dart';
-import 'package:fiber_app/theme/mobile.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 final class _Springs extends StandardSprings {

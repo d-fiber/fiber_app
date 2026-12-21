@@ -44,6 +44,9 @@ import 'package:fiber_parity/fiber_parity.dart';
 ///   const CardStyle({this.window});
 /// }
 /// ```
+@Deprecated(
+  'The window is a setting of the app: set it in the window section of app. fiber_app will remove this facet in a later major version.',
+)
 @FacetMixin(FacetKind.window)
 base mixin HasWindow on Style {
   /// The window of the style, left to the widget when null.

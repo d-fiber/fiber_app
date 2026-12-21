@@ -37,7 +37,7 @@ import 'package:fiber_app/src/widgets/interaction/accessibility/accessibility_fa
 import 'package:fiber_app/src/widgets/interaction/accessibility/semantic_role.dart';
 import 'package:fiber_app/src/widgets/interaction/haptics/haptic_trigger.dart';
 import 'package:fiber_app/src/widgets/interaction/sound/sound_trigger.dart';
-import 'package:fiber_app/src/widgets/surface/surface.dart';
+import 'package:fiber_app/src/widgets/surface/raw_surface.dart';
 import 'package:fiber_app/src/widgets/surface/surface_style.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
@@ -190,7 +190,7 @@ final class _RawSegmentedControlState extends State<RawSegmentedControl> with Si
         ],
       ),
     );
-    return Surface(
+    return RawSurface(
       style: SurfaceStyle(
         sizing: style.sizing,
         spacing: style.spacing,
@@ -226,7 +226,7 @@ final class _RawSegmentedControlState extends State<RawSegmentedControl> with Si
     final isSelected = index == widget.selectedIndex;
     final icon = segment.icon;
     final gap = part?.spacing?.gap ?? 0;
-    return Surface(
+    return RawSurface(
       style: SurfaceStyle(
         spacing: part?.spacing,
         typography: part?.typography,

@@ -84,7 +84,7 @@ final class _AppPackage {
 /// A provider of the app whose method `write` runs [body].
 String _provider(String body) =>
     '''
-import 'package:fiber_app/fiber_app.dart';
+import 'package:fiber_app/mobile.dart';
 
 final class CartProvider extends ProviderNotifier<int> {
   CartProvider() : super(0);
@@ -161,7 +161,7 @@ log.trace(message: 'Cart read.');
     final errors = await app.errorsOf(
       name: 'own_writer',
       code: '''
-import 'package:fiber_app/fiber_app.dart';
+import 'package:fiber_app/mobile.dart';
 
 void write() => const LogWriter().info(message: 'Cart paid.');
 ''',

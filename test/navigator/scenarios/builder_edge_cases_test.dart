@@ -32,7 +32,7 @@
 @Timeout(Duration(minutes: 2))
 library;
 
-import 'package:fiber_app/fiber_app.dart';
+import 'package:fiber_app/mobile.dart';
 import 'package:fiber_app/src/navigation/matching/route_matcher.dart';
 import 'package:fiber_app/src/tooling/navigator/builders/routes_library_writer.dart';
 import 'package:fiber_app/src/tooling/navigator/errors/routes_refusal.dart';
@@ -493,7 +493,7 @@ final class ItemView extends StatelessWidget {
       final files = {
         'shop/shop.dart':
             "import 'package:flutter/widgets.dart';\n"
-            "import 'package:fiber_app/fiber_app.dart';\n\n"
+            "import 'package:fiber_app/mobile.dart';\n\n"
             "part 'cart/cart_part.dart';\n",
         'shop/cart/cart_part.dart':
             "part of '../shop.dart';\n\n"
@@ -605,6 +605,20 @@ final class ItemView extends StatelessWidget {
       expect(outcome.compileErrors, isEmpty);
       expect(outcome.code, isNot(contains('/old/')));
       expect(outcome.views.single.path.pattern, '/fresh/item');
+    });
+  });
+
+  group('imports', () {
+    test('the routes import the library of the family they are given', () {
+      // Arrange
+      final views = [_declaration(className: 'AView', name: 'a', folders: <String>[])];
+
+      // Act
+      final code = writeRoutes(views, entryLibrary: 'package:fiber_app/desktop.dart');
+
+      // Assert
+      expect(code, contains("import 'package:fiber_app/desktop.dart';"));
+      expect(code, isNot(contains("import 'package:fiber_app/mobile.dart';")));
     });
   });
 }

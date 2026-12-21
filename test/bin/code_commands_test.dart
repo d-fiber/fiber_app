@@ -45,7 +45,7 @@ const String _view = 'lib/src/features/tasks/tasks_view.dart';
 /// A view that imports the badge without building it, and a constant the
 /// badge alone reads.
 const String _viewCode = '''
-import 'package:fiber_app/fiber_app.dart';
+import 'package:fiber_app/mobile.dart';
 
 import 'widgets/task_badge.dart';
 
@@ -59,7 +59,7 @@ final class TasksView extends StatelessWidget {
 
 /// A widget nobody builds, which reads the constant of the view.
 const String _badgeCode = '''
-import 'package:fiber_app/fiber_app.dart';
+import 'package:fiber_app/mobile.dart';
 
 import '../tasks_view.dart';
 
@@ -162,7 +162,7 @@ void main() {
       expect(Directory(p.join(app, p.dirname(_badge))).existsSync(), isFalse);
       expect(
         File(p.join(app, _view)).readAsStringSync(),
-        "import 'package:fiber_app/fiber_app.dart';\n\n"
+        "import 'package:fiber_app/mobile.dart';\n\n"
         "@NavigatorView(name: 'tasks', isInitial: true)\n"
         'final class TasksView extends StatelessWidget {\n'
         '  const TasksView();\n'

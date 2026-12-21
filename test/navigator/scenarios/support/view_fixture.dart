@@ -168,7 +168,7 @@ final class ViewFixture {
 /// A view file of a scenario: the imports, then [body].
 String viewFile({required String body, List<String> imports = const []}) => [
   "import 'package:flutter/widgets.dart';",
-  "import 'package:fiber_app/fiber_app.dart';",
+  "import 'package:fiber_app/mobile.dart';",
   for (final import in imports) "import '$import';",
   '',
   body,

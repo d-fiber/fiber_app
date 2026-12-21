@@ -66,7 +66,7 @@ final class AppStartupStep {
 }
 
 /// The start of the app side, which `runApp` runs, and its undoing, which
-/// `tester.pumpAppRoot` runs at the end of a test.
+/// `tester.pumpApp` runs at the end of a test.
 ///
 /// It stands apart from the widget so that `runApp` and the test kit
 /// share one state without importing each other.
@@ -114,7 +114,7 @@ abstract final class AppStartup {
   /// - Makes `Format` write in the language of the device, and
   ///   `Currency.current` give the currency of its region, until the
   ///   `S.delegate` of strings gives both the language of the app. The
-  ///   delegate loads with the first frame of a `AppRoot`, which is always
+  ///   delegate loads with the first frame of the root of the app, which is always
   ///   built after this start, so the language of the app always comes last.
   /// - Makes every `AppRouter` report its screens to the logs and the
   ///   analytics, the ones created before included, since a router reads
@@ -213,7 +213,7 @@ abstract final class AppStartup {
   ///
   /// It needs no check of what came before: [start] runs once until
   /// [dispose], before the first frame, and the strings delegate gives the
-  /// language of the app again each time a `AppRoot` builds its first
+  /// language of the app again each time the root of the app builds its first
   /// frame, so it always replaces this one.
   static void _followDeviceLocale() {
     final binding = WidgetsBinding.instance;
@@ -224,7 +224,7 @@ abstract final class AppStartup {
 
   /// Leaves the language of `Format` and the locale of `Currency` as they
   /// are: there is none to go back to, and the strings delegate replaces
-  /// them with the first frame of a `AppRoot`.
+  /// them with the first frame of the root of the app.
   static Future<void> _keepLocale() async {}
 
   static void _addScreenObservers() => _screenObservers.forEach(AppRouter.defaultObservers.add);

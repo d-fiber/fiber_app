@@ -28,7 +28,7 @@
 // in legal action.
 
 import 'package:assets_example/gen/app/assets.g.dart';
-import 'package:fiber_app/fiber_app.dart' hide runApp;
+import 'package:fiber_app/mobile.dart' hide runApp;
 import 'package:material_ui/material_ui.dart';
 
 Future<void> main() async {

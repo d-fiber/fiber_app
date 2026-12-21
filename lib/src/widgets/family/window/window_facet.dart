@@ -40,6 +40,9 @@ import 'package:flutter/widgets.dart';
 /// ```
 ///
 /// Until Fiber talks to the window of the system, the window keeps its plain background and its title bar.
+@Deprecated(
+  'The window is a setting of the app: set it in the window section of app. fiber_app will remove this facet in a later major version.',
+)
 final class WindowFacet with Parity {
   /// What the background of the window is made of.
   final WindowMaterial? material;

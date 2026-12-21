@@ -28,7 +28,7 @@
 // in legal action.
 
 import 'package:app_lints_example/counter_state.dart';
-import 'package:fiber_app/fiber_app.dart';
+import 'package:fiber_app/mobile.dart';
 import 'package:flutter/foundation.dart';
 
 final class UnremovedListenerDemo extends ProviderNotifier<CounterState> {

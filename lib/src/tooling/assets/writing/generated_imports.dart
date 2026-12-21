@@ -37,7 +37,7 @@ import 'package:fiber_app_lints/assets.dart';
 /// from the library the pubspec names, imported with a prefix (`models1`)
 /// so that its names never clash with those of the other imports.
 final class GeneratedImports {
-  /// The library of the typed assets (`package:fiber_app/fiber_app.dart`).
+  /// The library of the typed assets (`package:fiber_app/mobile.dart` in a mobile app).
   final String runtimeImport;
 
   /// The prefix of each library of a model, by URI.

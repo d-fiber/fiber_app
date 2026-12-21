@@ -27,7 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/fiber_app.dart';
+import 'package:fiber_app/mobile.dart';
 import 'package:fiber_app/src/widgets/surface/render/surface_render.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/rendering.dart';
@@ -73,7 +73,7 @@ void main() {
       );
 
       // Act
-      await pumpSurface(tester, const Surface(style: style, child: content));
+      await pumpSurface(tester, const RawSurface(style: style, child: content));
 
       // Assert
       expect(
@@ -87,7 +87,7 @@ void main() {
 
     testWidgets('takes the values of the states it is in, the selected layer over the others', (tester) async {
       // Arrange
-      await pumpSurface(tester, Surface(style: _states, onTap: () {}, child: content));
+      await pumpSurface(tester, RawSurface(style: _states, onTap: () {}, child: content));
 
       // Act
       final rest = paintOf(tester).look.fill;
@@ -95,9 +95,9 @@ void main() {
       await tester.pump(kPressTimeout);
       final pressed = paintOf(tester).look.fill;
       await gesture.up();
-      await pumpSurface(tester, Surface(style: _states, isSelected: true, onTap: () {}, child: content));
+      await pumpSurface(tester, RawSurface(style: _states, isSelected: true, onTap: () {}, child: content));
       final selected = paintOf(tester).look.fill;
-      await pumpSurface(tester, Surface(style: _states, isEnabled: false, onTap: () {}, child: content));
+      await pumpSurface(tester, RawSurface(style: _states, isEnabled: false, onTap: () {}, child: content));
       final disabled = paintOf(tester).look.fill;
 
       // Assert
@@ -120,10 +120,10 @@ void main() {
           effects: MotionSpec.timing(duration: Duration(milliseconds: 200), curve: Easing.linear),
         ),
       );
-      await pumpSurface(tester, const Surface(style: style, child: content));
+      await pumpSurface(tester, const RawSurface(style: style, child: content));
 
       // Act
-      await pumpSurface(tester, const Surface(style: style, isSelected: true, child: content));
+      await pumpSurface(tester, const RawSurface(style: style, isSelected: true, child: content));
       await tester.pump(const Duration(milliseconds: 100));
       final halfway = paintOf(tester).look.fill;
       await tester.pumpAndSettle();
@@ -160,26 +160,26 @@ void main() {
       const media = MediaQueryData(size: Size(400, 600), disableAnimations: true);
       await pumpSurface(
         tester,
-        Surface(style: style(ReducedMotion.jump), child: content),
+        RawSurface(style: style(ReducedMotion.jump), child: content),
         media: media,
       );
 
       // Act
       await pumpSurface(
         tester,
-        Surface(style: style(ReducedMotion.jump), isSelected: true, child: content),
+        RawSurface(style: style(ReducedMotion.jump), isSelected: true, child: content),
         media: media,
       );
       final jumped = paintOf(tester).look;
       await pumpSurface(
         tester,
-        Surface(style: style(ReducedMotion.fade), child: content),
+        RawSurface(style: style(ReducedMotion.fade), child: content),
         media: media,
       );
       await tester.pumpAndSettle();
       await pumpSurface(
         tester,
-        Surface(style: style(ReducedMotion.fade), isSelected: true, child: content),
+        RawSurface(style: style(ReducedMotion.fade), isSelected: true, child: content),
         media: media,
       );
       await tester.pump(const Duration(milliseconds: 100));
@@ -212,8 +212,8 @@ void main() {
 
       for (final spec in specs) {
         // Act
-        await pumpSurface(tester, Surface(style: style(spec), child: content));
-        await pumpSurface(tester, Surface(style: style(spec), isSelected: true, child: content));
+        await pumpSurface(tester, RawSurface(style: style(spec), child: content));
+        await pumpSurface(tester, RawSurface(style: style(spec), isSelected: true, child: content));
         await tester.pump(const Duration(milliseconds: 1));
         await tester.pumpAndSettle();
 
@@ -230,7 +230,7 @@ void main() {
         // Arrange
         showFamily(family);
         final hovers = <bool>[];
-        await pumpSurface(tester, Surface(style: _states, onTap: () {}, onHoverChanged: hovers.add, child: content));
+        await pumpSurface(tester, RawSurface(style: _states, onTap: () {}, onHoverChanged: hovers.add, child: content));
 
         // Act
         final cursor = await cursorOver(tester);
@@ -245,11 +245,14 @@ void main() {
     testWidgets('shows the wait cursor while it loads and the arrow once disabled, on a computer', (tester) async {
       // Arrange
       showFamily(PlatformFamily.desktop);
-      await pumpSurface(tester, Surface(style: const SurfaceStyle(), isLoading: true, onTap: () {}, child: content));
+      await pumpSurface(tester, RawSurface(style: const SurfaceStyle(), isLoading: true, onTap: () {}, child: content));
 
       // Act
       final loading = await cursorOver(tester);
-      await pumpSurface(tester, Surface(style: const SurfaceStyle(), isEnabled: false, onTap: () {}, child: content));
+      await pumpSurface(
+        tester,
+        RawSurface(style: const SurfaceStyle(), isEnabled: false, onTap: () {}, child: content),
+      );
       await tester.pump();
       final disabled = RendererBinding.instance.mouseTracker.debugDeviceActiveCursor(1);
 
@@ -263,10 +266,10 @@ void main() {
       showFamily(PlatformFamily.mobile);
 
       // Act
-      await pumpSurface(tester, Surface(style: const SurfaceStyle(), onTap: () {}, tooltip: 'Save', child: content));
+      await pumpSurface(tester, RawSurface(style: const SurfaceStyle(), onTap: () {}, tooltip: 'Save', child: content));
 
       // Assert
-      expect(find.descendant(of: find.byType(Surface), matching: find.byType(MouseRegion)), findsNothing);
+      expect(find.descendant(of: find.byType(RawSurface), matching: find.byType(MouseRegion)), findsNothing);
       expect(find.byType(RawTooltip), findsNothing);
     });
 
@@ -278,7 +281,10 @@ void main() {
       const style = SurfaceStyle(
         focusRing: FocusRingFacet(color: _blue, width: 2, offset: 2, innerColor: _green, blurRadius: 2),
       );
-      await pumpSurface(tester, Surface(style: style, onTap: () => taps++, onFocusChanged: focus.add, child: content));
+      await pumpSurface(
+        tester,
+        RawSurface(style: style, onTap: () => taps++, onFocusChanged: focus.add, child: content),
+      );
 
       // Act
       await tester.sendKeyEvent(LogicalKeyboardKey.tab);
@@ -308,7 +314,7 @@ void main() {
       );
       await pumpSurface(
         tester,
-        Surface(
+        RawSurface(
           style: style,
           child: Focus(focusNode: inside, child: content),
         ),
@@ -332,7 +338,7 @@ void main() {
           accessKey: 'p',
         ),
       );
-      await pumpSurface(tester, Surface(style: style, onTap: () => taps++, child: content));
+      await pumpSurface(tester, RawSurface(style: style, onTap: () => taps++, child: content));
 
       // Act
       await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
@@ -342,7 +348,7 @@ void main() {
       await tester.sendKeyEvent(LogicalKeyboardKey.keyP, character: 'p');
       await tester.sendKeyUpEvent(LogicalKeyboardKey.altLeft);
       await tester.sendKeyEvent(LogicalKeyboardKey.keyQ);
-      await pumpSurface(tester, Surface(style: const SurfaceStyle(), onTap: () => taps++, child: content));
+      await pumpSurface(tester, RawSurface(style: const SurfaceStyle(), onTap: () => taps++, child: content));
       await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
       await tester.sendKeyEvent(LogicalKeyboardKey.keyS);
       await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
@@ -365,7 +371,7 @@ void main() {
           focusScrollPadding: EdgeInsets.all(8),
         ),
       );
-      await pumpSurface(tester, Surface(style: style, onTap: () => taps++, child: content));
+      await pumpSurface(tester, RawSurface(style: style, onTap: () => taps++, child: content));
       await tester.pump();
 
       // Act
@@ -395,7 +401,7 @@ void main() {
           ),
         ),
       );
-      await pumpSurface(tester, Surface(style: style, onTap: () {}, tooltip: 'Save', child: content));
+      await pumpSurface(tester, RawSurface(style: style, onTap: () {}, tooltip: 'Save', child: content));
 
       // Act
       await cursorOver(tester);
@@ -412,7 +418,7 @@ void main() {
       const style = SurfaceStyle(
         feedback: FeedbackFacet(effects: <FeedbackEffect>[PointerGlowFeedback(color: _blue, radius: 30)]),
       );
-      await pumpSurface(tester, Surface(style: style, onTap: () {}, child: content));
+      await pumpSurface(tester, RawSurface(style: style, onTap: () {}, child: content));
 
       // Act
       await cursorOver(tester);
@@ -436,7 +442,7 @@ void main() {
           ],
         ),
       );
-      await pumpSurface(tester, Surface(style: style, onTap: () {}, child: content));
+      await pumpSurface(tester, RawSurface(style: style, onTap: () {}, child: content));
       final corner = tester.getTopLeft(find.byKey(contentKey));
 
       // Act
@@ -469,7 +475,7 @@ void main() {
           ],
         ),
       );
-      await pumpSurface(tester, Surface(style: style, onTap: () {}, child: content));
+      await pumpSurface(tester, RawSurface(style: style, onTap: () {}, child: content));
 
       // Act
       final gesture = await tester.startGesture(tester.getCenter(find.byKey(contentKey)));
@@ -498,7 +504,7 @@ void main() {
           ],
         ),
       );
-      await pumpSurface(tester, Surface(style: style, onTap: () {}, child: content));
+      await pumpSurface(tester, RawSurface(style: style, onTap: () {}, child: content));
 
       // Act
       final gesture = await tester.startGesture(tester.getTopLeft(find.byKey(contentKey)) + const Offset(1, 1));
@@ -528,7 +534,7 @@ void main() {
           ],
         ),
       );
-      await pumpSurface(tester, Surface(style: style, onTap: () {}, child: content));
+      await pumpSurface(tester, RawSurface(style: style, onTap: () {}, child: content));
       double scale() => tester.widget<ScaleTransition>(find.byType(ScaleTransition)).scale.value;
 
       // Act
@@ -565,7 +571,7 @@ void main() {
       var taps = 0;
       await pumpSurface(
         tester,
-        Surface(style: style, onTap: () => taps++, child: content),
+        RawSurface(style: style, onTap: () => taps++, child: content),
         media: const MediaQueryData(size: Size(400, 600), disableAnimations: true),
       );
 
@@ -590,7 +596,7 @@ void main() {
       const style = SurfaceStyle(
         feedback: FeedbackFacet(effects: <FeedbackEffect>[SparkleFeedback(color: _blue)]),
       );
-      await pumpSurface(tester, Surface(style: style, onTap: () {}, child: content));
+      await pumpSurface(tester, RawSurface(style: style, onTap: () {}, child: content));
 
       // Act
       final gesture = await tester.startGesture(tester.getCenter(find.byKey(contentKey)));
@@ -623,7 +629,7 @@ void main() {
       // Arrange
       showFamily(PlatformFamily.mobile);
       final calls = recordPlatformCalls(tester);
-      await pumpSurface(tester, Surface(style: haptics, onTap: () {}, onLongPress: () {}, child: content));
+      await pumpSurface(tester, RawSurface(style: haptics, onTap: () {}, onLongPress: () {}, child: content));
 
       // Act
       await tester.tap(find.byKey(contentKey));
@@ -646,7 +652,7 @@ void main() {
       // Arrange
       showFamily(PlatformFamily.desktop);
       final calls = recordPlatformCalls(tester);
-      await pumpSurface(tester, Surface(style: haptics, onTap: () {}, child: content));
+      await pumpSurface(tester, RawSurface(style: haptics, onTap: () {}, child: content));
 
       // Act
       await tester.tap(find.byKey(contentKey));
@@ -671,7 +677,7 @@ void main() {
           ),
         ),
       );
-      await pumpSurface(tester, Surface(style: style, onTap: () {}, child: content));
+      await pumpSurface(tester, RawSurface(style: style, onTap: () {}, child: content));
 
       // Act
       await tester.tap(find.byKey(contentKey));
@@ -690,7 +696,7 @@ void main() {
       // Arrange
       var presses = 0;
       const style = SurfaceStyle(activation: ActivationFacet(longPressDuration: Duration(seconds: 2)));
-      await pumpSurface(tester, Surface(style: style, onLongPress: () => presses++, child: content));
+      await pumpSurface(tester, RawSurface(style: style, onLongPress: () => presses++, child: content));
 
       // Act
       final gesture = await tester.startGesture(tester.getCenter(find.byKey(contentKey)));
@@ -710,7 +716,7 @@ void main() {
       const style = SurfaceStyle(activation: ActivationFacet(doubleTapTimeout: Duration(milliseconds: 200)));
       await pumpSurface(
         tester,
-        Surface(style: style, onTap: () => calls.add('tap'), onDoubleTap: () => calls.add('double'), child: content),
+        RawSurface(style: style, onTap: () => calls.add('tap'), onDoubleTap: () => calls.add('double'), child: content),
       );
 
       // Act
@@ -731,7 +737,7 @@ void main() {
       const style = SurfaceStyle(activation: ActivationFacet(isDoubleTapWaited: false));
       await pumpSurface(
         tester,
-        Surface(style: style, onTap: () => calls.add('tap'), onDoubleTap: () => calls.add('double'), child: content),
+        RawSurface(style: style, onTap: () => calls.add('tap'), onDoubleTap: () => calls.add('double'), child: content),
       );
 
       // Act
@@ -757,7 +763,7 @@ void main() {
       final pressed = <bool>[];
       await pumpSurface(
         tester,
-        Surface(style: style, onTap: () => calls.add('tap'), onPressedChanged: pressed.add, child: content),
+        RawSurface(style: style, onTap: () => calls.add('tap'), onPressedChanged: pressed.add, child: content),
       );
 
       // Act
@@ -783,7 +789,7 @@ void main() {
           repeatWhileHeld: RepeatWhileHeld(delay: Duration(milliseconds: 300), interval: Duration(milliseconds: 100)),
         ),
       );
-      await pumpSurface(tester, Surface(style: style, onTap: () => taps++, child: content));
+      await pumpSurface(tester, RawSurface(style: style, onTap: () => taps++, child: content));
 
       // Act
       final gesture = await tester.startGesture(tester.getCenter(find.byKey(contentKey)));
@@ -803,7 +809,7 @@ void main() {
     testWidgets('lets touches through or stops them as its pass-through says', (tester) async {
       // Arrange
       var taps = 0;
-      Widget surface(PointerPassThrough passThrough) => Surface(
+      Widget surface(PointerPassThrough passThrough) => RawSurface(
         style: SurfaceStyle(activation: ActivationFacet(pointerPassThrough: passThrough)),
         onTap: () => taps++,
         child: content,
@@ -837,7 +843,7 @@ void main() {
         tester,
         Padding(
           padding: const EdgeInsets.all(40),
-          child: Surface(style: style, onTap: () => taps++, child: content),
+          child: RawSurface(style: style, onTap: () => taps++, child: content),
         ),
       );
       final rect = tester.getRect(find.byKey(contentKey));

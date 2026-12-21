@@ -44,7 +44,7 @@ library;
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:fiber_app/fiber_app.dart';
+import 'package:fiber_app/mobile.dart';
 // ignore: implementation_imports
 import 'package:fiber_app/src/state/debug/provider_debug.dart'
     show debugExplainRebuildsExtension, debugProviderPostEvent, debugRebuildOverlayExtension;

@@ -27,12 +27,11 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/fiber_app.dart';
+import 'package:fiber_app/mobile.dart';
 import 'package:fiber_app/src/app/theme/core/shown_theme.dart';
 import 'package:fiber_app/src/app/theme/mobile/standard_fonts.dart';
 import 'package:fiber_app/src/app/theme/scales/standard_durations.dart';
 import 'package:fiber_app/testing.dart';
-import 'package:fiber_app/theme/mobile.dart';
 import 'package:flutter/foundation.dart' show TargetPlatform, debugDefaultTargetPlatformOverride;
 import 'package:flutter/widgets.dart' show Brightness, Builder, DefaultTextStyle, Text;
 
@@ -126,7 +125,7 @@ final class _Theme extends BaseTheme {
       );
 }
 
-/// Shows [_Theme] in the dark mode when [isDark], on [platform], as `AppRoot` would.
+/// Shows [_Theme] in the dark mode when [isDark], on [platform], as `App` would.
 void _show({required bool isDark, required DevicePlatform platform}) {
   ShownTheme.current
     ..isDark = isDark
@@ -177,7 +176,7 @@ void main() {
       expect(_Theme.fonts.price.fontSize, 20);
     });
 
-    test('reads the theme in the light mode outside a AppRoot', () {
+    test('reads the theme in the light mode outside a App', () {
       // Act
       const colors = _Theme.colors;
 
@@ -186,13 +185,13 @@ void main() {
       expect(colors.accent, _accent.light);
     });
 
-    testWidgets('AppRoot shows a red brand on a light grey background when the app gives no theme', (tester) async {
+    testWidgets('App shows a red brand on a light grey background when the app gives no theme', (tester) async {
       // Arrange
       TextStyle? style;
 
       // Act
-      await tester.pumpAppRoot(
-        AppRoot(
+      await tester.pumpApp(
+        App(
           router: _router(read: (context) => style = DefaultTextStyle.of(context).style),
           title: () => 'Home',
         ),
@@ -204,14 +203,14 @@ void main() {
       expect(style?.fontFamily, isNull);
     });
 
-    testWidgets('AppRoot adapts the values read without a context to the system', (tester) async {
+    testWidgets('App adapts the values read without a context to the system', (tester) async {
       // Arrange
       double? target;
       double? price;
 
       // Act
-      await tester.pumpAppRoot(
-        AppRoot(
+      await tester.pumpApp(
+        App(
           router: _router(
             read: (_) {
               target = _Theme.interaction.minTarget;
@@ -324,7 +323,7 @@ void main() {
       expect(sizes, <double>[28, 34, 34, 28, 28]);
     });
 
-    test('follows the system the app runs on outside a AppRoot', () {
+    test('follows the system the app runs on outside a App', () {
       // Arrange
       debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
       addTearDown(() => debugDefaultTargetPlatformOverride = null);
@@ -338,13 +337,13 @@ void main() {
       expect(title.fontFamily, isNull);
     });
 
-    testWidgets('AppRoot shows the font of the system it runs on', (tester) async {
+    testWidgets('App shows the font of the system it runs on', (tester) async {
       // Arrange
       double? size;
 
       // Act
-      await tester.pumpAppRoot(
-        AppRoot(
+      await tester.pumpApp(
+        App(
           router: _router(read: (_) => size = _Theme.fonts.title1.fontSize),
           title: () => 'Home',
           theme: const _Theme(),
@@ -356,15 +355,15 @@ void main() {
       expect(size, debugDefaultTargetPlatformOverride == TargetPlatform.iOS ? 34 : 28);
     }, variant: const TargetPlatformVariant(<TargetPlatform>{TargetPlatform.android, TargetPlatform.iOS}));
 
-    testWidgets('AppRoot writes the styles again in the family of a new theme', (tester) async {
+    testWidgets('App writes the styles again in the family of a new theme', (tester) async {
       // Arrange
       final families = <String?>[];
       final router = _router(read: (_) => families.add(_Theme.fonts.price.fontFamily));
-      await tester.pumpAppRoot(AppRoot(router: router, title: () => 'Home', theme: const _Theme()));
+      await tester.pumpApp(App(router: router, title: () => 'Home', theme: const _Theme()));
       await tester.pumpAndSettle();
 
       // Act
-      await tester.pumpWidget(AppRoot(router: router, title: () => 'Home', theme: const _LoraTheme()));
+      await tester.pumpWidget(App(router: router, title: () => 'Home', theme: const _LoraTheme()));
       await tester.pumpAndSettle();
 
       // Assert

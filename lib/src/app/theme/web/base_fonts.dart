@@ -39,7 +39,7 @@ import 'package:fiber_app/src/app/theme/web/theme_font.dart';
 ///
 /// Fiber asks for the `family` only, which it reads itself. Every style
 /// is the app's own getter, with no `@override`, in
-/// `lib/src/common/theme/fonts.dart`, which `fiber create` fills with a
+/// `lib/gen/theme/fonts.g.dart`, which `fiber create` fills with a
 /// scale from `caption2`, 10 pixels, to `display`, with a strong and a
 /// stronger weight for the regular texts. The app changes, renames, adds
 /// or removes a style there, and its `Text` follows at the next build, one

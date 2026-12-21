@@ -32,7 +32,7 @@
 /// control.
 ///
 /// Fiber reads no width itself, so it asks for none: every width is the
-/// app's own getter in `lib/src/common/theme/borders.dart`, which
+/// app's own getter in `lib/gen/theme/borders.g.dart`, which
 /// `fiber create` fills with a scale from `thin` to `thick` and the width
 /// of the ring of focus, so that the app changes the weight of its lines in
 /// one file. The `Separator` the build generates draws its line in the

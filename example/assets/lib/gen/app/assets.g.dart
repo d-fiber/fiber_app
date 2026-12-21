@@ -5,7 +5,7 @@
 
 // ignore_for_file: type=lint
 
-import 'package:fiber_app/fiber_app.dart';
+import 'package:fiber_app/mobile.dart';
 
 /// The assets of the app, by folder: each file gives a typed asset
 /// that does what its kind of file is for.

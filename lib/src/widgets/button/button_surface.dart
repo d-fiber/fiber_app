@@ -34,12 +34,12 @@ import 'package:fiber_app/src/widgets/content/foreground/has_foreground.dart';
 import 'package:fiber_app/src/widgets/family/indicator/has_indicator.dart';
 import 'package:fiber_app/src/widgets/interaction/activation/activation_facet.dart';
 import 'package:fiber_app/src/widgets/interaction/activation/has_activation.dart';
-import 'package:fiber_app/src/widgets/loader/spinner.dart';
+import 'package:fiber_app/src/widgets/loader/raw_spinner.dart';
 import 'package:fiber_app/src/widgets/style/context/resolve_context.dart';
 import 'package:fiber_app/src/widgets/style/context/size_class.dart';
 import 'package:fiber_app/src/widgets/style/core/style.dart';
 import 'package:fiber_app/src/widgets/style/state/active_states.dart';
-import 'package:fiber_app/src/widgets/surface/surface.dart';
+import 'package:fiber_app/src/widgets/surface/raw_surface.dart';
 import 'package:flutter/widgets.dart';
 import 'package:meta/meta.dart';
 
@@ -164,7 +164,7 @@ final class _ButtonSurfaceState extends State<ButtonSurface> {
     );
     final onTap = widget.onTap;
     final onLongPress = widget.onLongPress;
-    return Surface(
+    return RawSurface(
       style: widget.style,
       onTap: onTap == null ? null : () => _runner.run(onTap, activation: _activation),
       onLongPress: onLongPress == null ? null : () => _runner.run(onLongPress, activation: _activation),
@@ -193,7 +193,7 @@ Widget buttonSpinnerOf(Style style, {required ResolveContext context}) {
     final HasForeground style => style.foreground?.loaderColor?.resolve(context),
     _ => null,
   };
-  return Spinner(
+  return RawSpinner(
     kind: indicator?.loaderKind,
     size: indicator?.size,
     strokeWidth: indicator?.strokeWidth,

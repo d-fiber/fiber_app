@@ -68,9 +68,12 @@ final class CleanThemeCommand extends ThemeCommand {
   /// The command, run by [name].
   const CleanThemeCommand([super.name = const CommandName('fiber_app:theme_clean')]);
 
-  /// Whether fiber forge writes the theme of the app in [package], which a
-  /// line of [forgeNotice] at the top of its `theme.dart` says.
+  /// Whether the theme of the app in [package] is generated: a
+  /// `lib/gen/theme/theme.g.dart`, which the Fiber CLI and fiber forge
+  /// write, or a `theme.dart` of the former `lib/src/common/theme/` with a
+  /// line of [forgeNotice] at its top.
   static bool isWrittenByForge(String package) {
+    if (File(p.join(package, 'lib', 'gen', 'theme', 'theme.g.dart')).existsSync()) return true;
     final theme = File(p.join(package, 'lib', 'src', 'common', 'theme', 'theme.dart'));
     return theme.existsSync() && theme.readAsLinesSync().take(3).any((line) => line.startsWith(forgeNotice));
   }

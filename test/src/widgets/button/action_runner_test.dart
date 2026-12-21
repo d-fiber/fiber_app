@@ -30,7 +30,7 @@
 import 'dart:async';
 
 import 'package:fake_async/fake_async.dart';
-import 'package:fiber_app/fiber_app.dart';
+import 'package:fiber_app/mobile.dart';
 import 'package:fiber_app/src/widgets/button/action_runner.dart';
 import 'package:flutter_test/flutter_test.dart';
 

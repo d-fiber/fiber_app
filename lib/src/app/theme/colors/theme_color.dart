@@ -37,7 +37,7 @@ import 'package:flutter/painting.dart';
 ///
 /// A theme declares each of its colors as a getter that gives the [color]
 /// of a constant [ThemeColor]: the screen reads a plain [Color], in the
-/// mode on screen, and `AppRoot` builds the screens again when the mode
+/// mode on screen, and the root of the app builds the screens again when the mode
 /// changes.
 ///
 /// ```dart
@@ -113,12 +113,12 @@ final class ThemeColor with Parity {
       elevated = null,
       isDynamicAccent = true;
 
-  /// This color as `AppRoot` shows it now: in the light or the dark mode,
+  /// This color as the root of the app shows it now: in the light or the dark mode,
   /// at the contrast the user asks for and at the level of the surface
   /// being built.
   ///
   /// Read it in the `build` of a widget, or in a getter the widget reads
-  /// there, so that it follows the mode when `AppRoot` builds the widget
+  /// there, so that it follows the mode when the root of the app builds the widget
   /// again.
   Color get color {
     final shown = ShownTheme.current;

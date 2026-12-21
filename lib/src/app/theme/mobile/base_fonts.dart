@@ -39,7 +39,7 @@ import 'package:fiber_app/src/app/theme/mobile/theme_font.dart';
 ///
 /// Fiber asks for the `family` only, which it reads itself. Every style
 /// is the app's own getter, with no `@override`, in
-/// `lib/src/common/theme/fonts.dart`, which `fiber create` fills with the
+/// `lib/gen/theme/fonts.g.dart`, which `fiber create` fills with the
 /// scale of a phone, from `display` down to `caption2`, so that the whole
 /// scale reads in one file. The family is `FontFamily.system`, a font of
 /// Google Fonts such as `FontFamily.inter`, or a font the app ships in
