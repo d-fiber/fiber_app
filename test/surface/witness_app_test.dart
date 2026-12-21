@@ -47,7 +47,7 @@ void main() {
 
     // Assert
     expect(witnessSurface.activation?.dragStartBehavior, isNotNull);
-    expect(witnessFacets, hasLength(11));
+    expect(witnessFacets, hasLength(12));
     expect(conversions, hasLength(5));
   });
 }

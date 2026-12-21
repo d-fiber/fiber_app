@@ -64,7 +64,7 @@
 /// ```
 library;
 
-export 'dart:ui' show BoxHeightStyle, BoxWidthStyle, ImageFilter, SemanticsRole;
+export 'dart:ui' show AppLifecycleState, BoxHeightStyle, BoxWidthStyle, ImageFilter, SemanticsRole;
 
 export 'package:fiber_app/src/run_app.dart' show runApp;
 export 'package:flutter/foundation.dart' show listEquals;

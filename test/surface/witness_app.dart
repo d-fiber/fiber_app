@@ -274,6 +274,7 @@ const List<Object> witnessFacets = <Object>[
   _gradients,
   _images,
   SemanticsRole.none,
+  AppLifecycleState.resumed,
   SystemSoundType.click,
 ];
 

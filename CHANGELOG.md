@@ -1,3 +1,11 @@
+## 6.2.0
+
+### Changes
+
+* `AppRoot` takes a `locale`, an `Observable<Locale?>` such as the language a service keeps: the app shows the language the user chose as soon as it changes, among the languages of `strings`, and follows the language of the device again when the value is `null`.
+* `fiber_app.dart` exports `AppLifecycleState`, so that the `lifeCycle` hook of a provider can be written with its type: `void lifeCycle({required BuildContext context, required AppLifecycleState lifecycle})`.
+* `SegmentedControl` and `RawSegmentedControl` take a `selectedIndex` that may be `null`: no segment is selected and no thumb shows, so the control is a row of actions whose every tap calls `onSelected`. The `SegmentedControl` of an app takes it once `lib/gen/widgets` is generated again.
+
 ## 6.1.0
 
 ### Changes
