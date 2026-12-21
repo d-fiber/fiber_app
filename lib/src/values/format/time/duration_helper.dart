@@ -31,6 +31,7 @@ import 'package:fiber_app/src/values/format/cldr/format_style.dart';
 import 'package:fiber_app/src/values/format/cldr/measure_unit.dart';
 import 'package:fiber_app/src/values/format/errors/format_error.dart';
 import 'package:fiber_app/src/values/format/language/format_language.dart';
+import 'package:fiber_app/src/values/measure/time/duration_clock.dart';
 import 'package:meta/meta.dart';
 
 /// Durations written as a clock, or in words as the language of the app
@@ -59,14 +60,7 @@ final class DurationHelper {
   /// The duration as a clock shows it: `05:09` under an hour, `1:05:09`
   /// past it, the hours counting on past a day (`48:03:00`), and a minus
   /// sign first when it is negative by a second or more.
-  String clock(Duration duration) {
-    final sign = duration.inSeconds < 0 ? '-' : '';
-    final hours = duration.inHours.abs();
-    final minutes = _two(duration.inMinutes.remainder(Duration.minutesPerHour).abs());
-    final seconds = _two(duration.inSeconds.remainder(Duration.secondsPerMinute).abs());
-    if (hours == 0) return '$sign$minutes:$seconds';
-    return '$sign$hours:$minutes:$seconds';
-  }
+  String clock(Duration duration) => duration.clock;
 
   /// The duration in [style], its [maxUnits] largest units that are not
   /// zero among days, hours, minutes and seconds, joined as the language
@@ -116,8 +110,6 @@ final class DurationHelper {
   /// The duration with symbols only: `1h 5min` in French, `1h 5m` in English.
   String narrow({required Duration duration, int maxUnits = 2}) =>
       format(duration: duration, style: .narrow, maxUnits: maxUnits);
-
-  static String _two(int value) => value.toString().padLeft(2, '0');
 }
 
 /// How many whole units of one kind a duration holds once the larger units
