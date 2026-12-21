@@ -49,7 +49,8 @@
 /// `RawPressable` and `RawBounceable`, which take their style from outside:
 /// fiber forge writes the app's `Text`, `Icon`, `Pressable` and the other
 /// widgets on them into `lib/gen/widgets/`, from the design of the project
-/// (`<name>.forge`). This package also declares the builders of the routes,
+/// (`<name>.forge`). `RawPresence` and `RawPresenceList` play the coming and
+/// the going of a widget and of the rows of a list. This package also declares the builders of the routes,
 /// `fiber_app|views` and `fiber_app|routes`, so that an app that depends on
 /// it gets `lib/gen/app/routes.g.dart` with nothing to set up, and those of
 /// the log messages and of the `@Env` classes.

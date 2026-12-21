@@ -427,6 +427,8 @@ export 'package:fiber_app/src/widgets/layout/raw_gap.dart';
 export 'package:fiber_app/src/widgets/layout/raw_separator.dart';
 export 'package:fiber_app/src/widgets/layout/visible_if.dart';
 export 'package:fiber_app/src/widgets/loader/raw_spinner.dart' show RawSpinner;
+export 'package:fiber_app/src/widgets/presence/raw_presence.dart' show RawPresence;
+export 'package:fiber_app/src/widgets/presence/raw_presence_list.dart';
 export 'package:fiber_app/src/widgets/style/context/context_condition.dart';
 export 'package:fiber_app/src/widgets/style/context/context_variant.dart';
 export 'package:fiber_app/src/widgets/style/context/control_size.dart';
