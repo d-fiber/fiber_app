@@ -21,7 +21,7 @@
 * The libraries of the families export `NeverScrollableScrollPhysics`.
 * Adds `package:fiber_app/strings.dart`, which gives what the generated strings of an app read, `BaseStringsDelegate`, `Format`, `TaggedLanguage` and `Currency`, the same for every family; `fiber_app_lints` 3.1.0 writes its import.
 * The generated routes and typed assets import the library of the family the `pubspec.yaml` of the app names under `fiber: family:`, `package:fiber_app/mobile.dart` when it names none.
-* Requires `fiber_app_spec` 1.5.0 and `fiber_app_lints` 3.0.0, whose rules read the theme in `lib/gen/theme`.
+* Requires `fiber_app_spec` 1.5.0 and `fiber_app_lints` 3.1.0, whose rules read the theme in `lib/gen/theme`.
 
 ## 6.2.1
 
