@@ -37,7 +37,7 @@ import 'package:flutter/widgets.dart';
 ///
 /// It has no look of its own: the app builds its `Text` on it, one
 /// constructor per style of its `Fonts`, generated into
-/// `lib/gen/widgets/text/text.g.dart` by `fiber build`. A
+/// `lib/gen/widgets/text/text.g.dart` by fiber forge, from the design of the project. A
 /// screen writes `Text.title1(S.home.title)`, and reaches `RawText` only for a
 /// style the theme has no name for:
 ///

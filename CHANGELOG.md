@@ -3,8 +3,8 @@
 ### Breaking changes
 
 * Every widget of fiber_app that the app builds its own widgets on is now a raw widget: `Surface` becomes `RawSurface` and `Spinner` becomes `RawSpinner`. `dart fix --apply` renames them where they are not built with `const`; write `RawSurface` and `RawSpinner` by hand where they are.
-* The `widgets` builder is removed: `dart run fiber_app:build` no longer writes `lib/gen/widgets`. `fiber build` of the Fiber CLI writes the widgets of the app from its catalogue, one file per widget with a private style of its own, and `lib/gen/widgets/styles` is gone.
-* The parts of styles are removed from the theme: `BaseSurfaces`, `BaseButtons`, `BaseSwitches`, `BaseCheckboxes`, `BaseRadios` and `BaseSegmentedControls`. The catalogue of the Fiber CLI gives the looks of the widgets, and a project changes them in fiber forge.
+* The `widgets` builder is removed: `dart run fiber_app:build` no longer writes `lib/gen/widgets`. fiber forge writes the widgets of the app into `lib/gen/widgets` from the design of the project (`<name>.forge`), one file per widget with a private style of its own, and `lib/gen/widgets/styles` is gone.
+* The parts of styles are removed from the theme: `BaseSurfaces`, `BaseButtons`, `BaseSwitches`, `BaseCheckboxes`, `BaseRadios` and `BaseSegmentedControls`. The design of the project in fiber forge gives the looks of the widgets.
 * The theme of an app lives in `lib/gen/theme`, written by fiber forge: `theme_clean` refuses an app whose `lib/gen/theme/theme.g.dart` exists, as it refuses a theme with the notice of fiber forge.
 
 ### Changes

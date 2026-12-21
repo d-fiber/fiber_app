@@ -34,7 +34,7 @@ import 'package:flutter/widgets.dart';
 ///
 /// It has no look of its own: the app builds its `Separator` on it, one
 /// constructor per space of its `Spacing`, generated into
-/// `lib/gen/widgets/layout/separator.g.dart` by `fiber build`,
+/// `lib/gen/widgets/layout/separator.g.dart` by fiber forge, from the design of the project,
 /// in the separator color of its theme:
 ///
 /// ```dart

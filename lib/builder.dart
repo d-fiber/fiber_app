@@ -31,7 +31,7 @@
 /// `dart run fiber_app:build`, it writes `lib/gen/app/routes.g.dart` from
 /// the `@NavigatorView` screens. The theme in `lib/gen/theme/` and the
 /// widgets in `lib/gen/widgets/` are written by the Fiber CLI and Fiber
-/// Forge, from the widget catalogue and the design of the app.
+/// Forge, from the design of the app (`<name>.forge`).
 ///
 /// An app never imports this library: `build.yaml` names its builders,
 /// `fiber_app|views` and `fiber_app|routes`.

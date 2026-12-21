@@ -54,7 +54,7 @@ import 'package:flutter/widgets.dart';
 ///
 /// It has no pace of its own: the app builds its `Bounceable` on it,
 /// generated into `lib/gen/widgets/interaction/bounceable.g.dart` by
-/// `dart run fiber_app:build`, which moves at the `fastest` duration and
+/// fiber forge, from the design of the project, which moves at the `fastest` duration and
 /// the `enter` easing of its theme and fades in its `disabled` opacity, so
 /// that a screen writes:
 ///

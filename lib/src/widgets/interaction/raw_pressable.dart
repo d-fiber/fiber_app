@@ -52,7 +52,7 @@ import 'package:flutter/widgets.dart';
 ///
 /// It has no look of its own: the app builds its `Pressable` on it,
 /// generated into `lib/gen/widgets/interaction/pressable.g.dart` by
-/// `dart run fiber_app:build`, which lays the `pressed`, `hovered` and
+/// fiber forge, from the design of the project, which lays the `pressed`, `hovered` and
 /// `focused` colors of the interaction of its theme, fades in its
 /// `disabled` opacity and keeps the smallest target of the system, so
 /// that a screen writes:

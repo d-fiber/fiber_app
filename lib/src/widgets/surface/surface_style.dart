@@ -68,9 +68,9 @@ import 'package:fiber_app/src/widgets/style/core/style.dart';
 /// The style of a bare surface, such as a card, a row of a list or a tile: every facet a surface draws, from its
 /// size to its feedback, its cursor and what a screen reader says of it.
 ///
-/// `fiber build` writes the generated `Pressable` and `Bounceable` of the app from the catalogue of the Fiber CLI, each
-/// with the surfaces of its variants in a private style of its own file: `Pressable.card(...)` draws the surface the
-/// catalogue names `card`. A facet left null is not drawn, or keeps what Fiber works out for the system the app runs on:
+/// fiber forge writes the generated `Pressable` and `Bounceable` of the app from the design of the project
+/// (`<name>.forge`), each with the surfaces of its variants in a private style of its own file: `Pressable.card(...)`
+/// draws the surface the design names `card`. A facet left null is not drawn, or keeps what Fiber works out for the system the app runs on:
 ///
 /// ```dart
 /// SurfaceStyle get card => SurfaceStyle(

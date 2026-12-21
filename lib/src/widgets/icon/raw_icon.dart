@@ -39,7 +39,7 @@ import 'package:flutter/widgets.dart';
 ///
 /// It has no look of its own: the app builds its `Icon` on it, one
 /// constructor per icon of the catalog of its family, generated into
-/// `lib/gen/widgets/icon/icon.g.dart` by `fiber build`. A
+/// `lib/gen/widgets/icon/icon.g.dart` by fiber forge, from the design of the project. A
 /// screen writes `Icon.heartFill()`, and reaches `RawIcon` only for a size
 /// or an icon the generated widget does not give:
 ///

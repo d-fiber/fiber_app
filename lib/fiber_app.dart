@@ -44,9 +44,9 @@
 /// whose `get()` decodes them), and the widgets with no look of their own,
 /// `RawText`, `RawRichText`, `RawLinkText`, `RawGap`,
 /// `RawSeparator`, `RawIcon`, `RawPressable` and `RawBounceable`,
-/// which take their style from outside: `fiber build` writes the app's
+/// which take their style from outside: fiber forge writes the app's
 /// `Text`, `Icon`, `Pressable` and the other widgets on them into
-/// `lib/gen/widgets/`, from the catalogue of the Fiber CLI. This package
+/// `lib/gen/widgets/`, from the design of the project (`<name>.forge`). This package
 /// also declares the builders of the routes, `fiber_app|views` and
 /// `fiber_app|routes`, so that an app that depends on it gets
 /// `lib/gen/app/routes.g.dart` with nothing to set up, and
