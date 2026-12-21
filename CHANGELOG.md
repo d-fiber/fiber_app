@@ -15,7 +15,7 @@
 * `WindowFacet`, `SystemBarsFacet`, their mixins and their `FacetKind` are deprecated: set the window and the system bars in the `app` section of the theme.
 * `dart run fiber_app:build` writes the strings of the app from `lib/src/common/strings/strings.csv` before it runs the builders.
 * `fiber_app.dart` exports `NeverScrollableScrollPhysics`.
-* Requires `fiber_app_spec` 1.5.0.
+* Requires `fiber_app_spec` 1.5.0 and `fiber_app_lints` 3.0.0, whose rules read the theme in `lib/gen/theme`.
 
 ## 6.2.1
 
