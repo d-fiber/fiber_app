@@ -35,7 +35,7 @@
 /// the contrasts and levels a `ThemeColor` takes a color for. The names of Flutter that a
 /// `ThemeChangeAnimation.custom` draws the change with, such as `ClipRect`,
 /// `Align` and `Curves`, and those the other parts are written with, such
-/// as `BoxShadow` and `Cubic`, come from `fiber_app.dart`.
+/// as `BoxShadow` and `Cubic`, come from the library of the family, such as `mobile.dart`.
 library;
 
 export 'package:fiber_app/src/app/theme/change/theme_change_animation.dart';

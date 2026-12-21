@@ -27,7 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/fiber_app.dart';
+import 'package:fiber_app/mobile.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// A language of the app, as the `Language` enum of strings gives it.

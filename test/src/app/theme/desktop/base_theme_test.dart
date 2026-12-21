@@ -27,12 +27,11 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/fiber_app.dart';
+import 'package:fiber_app/desktop.dart';
 import 'package:fiber_app/src/app/theme/core/shown_theme.dart';
 import 'package:fiber_app/src/app/theme/desktop/standard_fonts.dart';
 import 'package:fiber_app/src/app/theme/scales/standard_durations.dart';
 import 'package:fiber_app/testing.dart';
-import 'package:fiber_app/theme/desktop.dart';
 import 'package:flutter/foundation.dart' show TargetPlatform;
 import 'package:flutter/widgets.dart' show Builder, DefaultTextStyle, Text;
 
@@ -117,7 +116,7 @@ final class _Theme extends BaseTheme {
       );
 }
 
-/// Shows [_Theme] in the dark mode when [isDark], on [platform], as `AppRoot` would.
+/// Shows [_Theme] in the dark mode when [isDark], on [platform], as `App` would.
 void _show({required bool isDark, required DevicePlatform platform}) {
   ShownTheme.current
     ..isDark = isDark
@@ -142,7 +141,7 @@ void main() {
       expect(_Theme.fonts.title1Strong.fontWeight, FontWeight.w700);
     });
 
-    testWidgets('AppRoot shows the standard desktop theme when it is given none on a computer', (tester) async {
+    testWidgets('App shows the standard desktop theme when it is given none on a computer', (tester) async {
       // Arrange
       TextStyle? style;
       double? target;
@@ -167,7 +166,7 @@ void main() {
       addTearDown(router.dispose);
 
       // Act
-      await tester.pumpAppRoot(AppRoot(router: router, title: () => 'Home'));
+      await tester.pumpApp(Desktop(router: router, title: () => 'Home'));
       await tester.pumpAndSettle();
 
       // Assert

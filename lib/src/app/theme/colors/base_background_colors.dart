@@ -31,7 +31,7 @@ import 'package:flutter/painting.dart';
 
 /// The colors behind the screens and their sections.
 ///
-/// Fiber asks for [primary] only, which `AppRoot` paints behind every
+/// Fiber asks for [primary] only, which the root of the app paints behind every
 /// page. The other backgrounds are the app's own getters:
 ///
 /// ```dart
@@ -48,7 +48,7 @@ abstract base class BaseBackgroundColors {
   /// The colors of the backgrounds.
   const BaseBackgroundColors();
 
-  /// The color behind a whole screen, which `AppRoot` paints behind every
+  /// The color behind a whole screen, which the root of the app paints behind every
   /// page.
   Color get primary;
 }

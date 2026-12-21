@@ -27,19 +27,23 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-/// The library a Fiber app imports everything from, which exports the
-/// typed assets.
-const String appLibrary = 'package:fiber_app/fiber_app.dart';
+import 'package:fiber_app/src/tooling/shared/project/entry_library.dart';
+
+/// The library a mobile Fiber app imports everything from, which exports
+/// the typed assets, as the libraries of the other families do.
+const String appLibrary = 'package:fiber_app/mobile.dart';
 
 /// The library the generated file imports `GenAssetImage` and the other
 /// typed assets from.
 ///
 /// [option] is the value of `--import`, which wins when given, for an app
 /// whose design package re-exports the typed assets. Without it, the
-/// generated file imports [appLibrary], the one library a Fiber app
-/// may import:
+/// generated file imports the library of the family [pubspec], the text of
+/// the `pubspec.yaml` of the app, names under `fiber: family:`, the one
+/// library a Fiber app may import, [appLibrary] when it names none:
 ///
 /// ```dart
-/// runtimeImportOf(null); // package:fiber_app/fiber_app.dart
+/// runtimeImportOf(null, pubspec: 'name: shop\nfiber:\n  family: web\n'); // package:fiber_app/web.dart
+/// runtimeImportOf(null); // package:fiber_app/mobile.dart
 /// ```
-String runtimeImportOf(String? option) => option ?? appLibrary;
+String runtimeImportOf(String? option, {String? pubspec}) => option ?? entryLibraryOf(pubspec);

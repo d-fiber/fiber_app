@@ -35,10 +35,10 @@
 /// `expectRebuildProfile`, `expectBudget`, `notifierModelTest` and
 /// `monkeyTest`, `startNetworkImageCacheForTest`, which starts the cache of
 /// `NetworkImageView` on a fake client and a folder of the test, and
-/// `tester.pumpAppRoot`, which starts a `AppRoot` as `runApp` does:
+/// `tester.pumpApp`, which starts the root of the app as `runApp` does:
 ///
 /// ```dart
-/// import 'package:fiber_app/fiber_app.dart';
+/// import 'package:fiber_app/mobile.dart';
 /// import 'package:fiber_app/testing.dart';
 ///
 /// void main() {

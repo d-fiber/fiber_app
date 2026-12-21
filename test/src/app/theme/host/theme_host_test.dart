@@ -27,13 +27,12 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/fiber_app.dart';
+import 'package:fiber_app/mobile.dart';
 import 'package:fiber_app/src/app/theme/change/theme_change_overlay.dart';
 import 'package:fiber_app/src/app/theme/core/shown_theme.dart';
 import 'package:fiber_app/src/app/theme/mobile/standard_fonts.dart';
 import 'package:fiber_app/src/app/theme/scales/standard_durations.dart';
 import 'package:fiber_app/testing.dart';
-import 'package:fiber_app/theme/mobile.dart';
 import 'package:flutter/foundation.dart' show TargetPlatform;
 import 'package:flutter/widgets.dart'
     show
@@ -237,7 +236,7 @@ final List<Color> _accents = <Color>[];
 final List<State<_Page>> _states = <State<_Page>>[];
 
 /// A page that reads the theme with no context, and is built from a
-/// constant, which nothing but `AppRoot` builds again.
+/// constant, which nothing but `App` builds again.
 final class _Page extends StatefulWidget {
   const _Page();
 
@@ -272,7 +271,7 @@ Future<void> _pump(WidgetTester tester, {BaseTheme theme = const _Theme()}) asyn
   _accents.clear();
   _frames.clear();
   _states.clear();
-  await tester.pumpAppRoot(AppRoot(router: _router(), title: () => 'Home', theme: theme));
+  await tester.pumpApp(App(router: _router(), title: () => 'Home', theme: theme));
   await tester.pumpAndSettle();
 }
 
@@ -287,7 +286,7 @@ final Finder _oldScreen = find.byType(ThemeChangeOverlay);
 Color? _shownAccent(WidgetTester tester) => tester.widget<Text>(find.text('home')).style?.color;
 
 void main() {
-  testWidgets('shows the theme of AppRoot in the light mode of the system', (tester) async {
+  testWidgets('shows the theme of App in the light mode of the system', (tester) async {
     // Act
     await _pump(tester);
 
@@ -541,11 +540,11 @@ void main() {
     expect(_Theme.interaction.minTarget, 44);
   }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
 
-  testWidgets('the builder of AppRoot reads the theme and follows the mode', (tester) async {
+  testWidgets('the builder of App reads the theme and follows the mode', (tester) async {
     // Arrange
     final seen = <Color>[];
-    await tester.pumpAppRoot(
-      AppRoot(
+    await tester.pumpApp(
+      App(
         router: _router(),
         title: () => 'Home',
         theme: const _InstantTheme(),
@@ -566,7 +565,7 @@ void main() {
     expect(seen.last, _brand.dark);
   });
 
-  testWidgets('shows the theme in the light mode again once AppRoot is gone', (tester) async {
+  testWidgets('shows the theme in the light mode again once App is gone', (tester) async {
     // Arrange
     _darkSystem(tester);
     await _pump(tester);

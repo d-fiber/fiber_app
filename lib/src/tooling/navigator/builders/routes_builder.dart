@@ -32,13 +32,15 @@ import 'dart:convert';
 import 'package:build/build.dart';
 import 'package:fiber_app/src/tooling/navigator/builders/routes_library_writer.dart';
 import 'package:fiber_app/src/tooling/navigator/model/view_declaration.dart';
+import 'package:fiber_app/src/tooling/shared/project/entry_library.dart';
 import 'package:glob/glob.dart';
 
 /// The second pass of the builder: gathers the views every library saved
 /// in the first pass, and writes `lib/gen/app/routes.g.dart`.
 ///
 /// It writes nothing for an app without views, and a file written by an
-/// earlier build goes away.
+/// earlier build goes away. The file imports the library of fiber_app of
+/// the family the `pubspec.yaml` of the app names under `fiber: family:`.
 final class RoutesBuilder implements Builder {
   static final Glob _savedViews = Glob('lib/**.view.json');
   static const String _output = 'lib/gen/app/routes.g.dart';
@@ -55,7 +57,10 @@ final class RoutesBuilder implements Builder {
       views.addAll(await _viewsIn(asset: asset, buildStep: buildStep));
     }
     if (views.isEmpty) return;
-    await buildStep.writeAsString(AssetId(buildStep.inputId.package, _output), writeRoutes(views));
+    final package = buildStep.inputId.package;
+    final pubspec = AssetId(package, 'pubspec.yaml');
+    final yaml = await buildStep.canRead(pubspec) ? await buildStep.readAsString(pubspec) : null;
+    await buildStep.writeAsString(AssetId(package, _output), writeRoutes(views, entryLibrary: entryLibraryOf(yaml)));
   }
 
   /// The views saved in [asset] by the first pass.

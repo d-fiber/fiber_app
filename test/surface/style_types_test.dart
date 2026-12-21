@@ -57,29 +57,33 @@ const List<String> _styleFolders = <String>[
   'values/stroke',
 ];
 
-/// The libraries whose types an app reaches only through `fiber_app.dart`.
+/// The libraries whose types an app reaches only through the library of its family.
 const List<String> _flutterLibraries = <String>['package:flutter/', 'dart:ui', 'package:vector_math/'];
 
 void main() {
-  test('every Flutter type the public API of the styles takes or gives comes from fiber_app.dart', () async {
-    // Arrange
-    final api = await _StyleApi.read();
+  test(
+    'every Flutter type the public API of the styles takes or gives comes from the libraries of the families',
+    () async {
+      // Arrange
+      final api = await _StyleApi.read();
 
-    // Act
-    final missing = api.flutterTypes.entries
-        .where((entry) => api.exported(entry.key.name!) != entry.key)
-        .map((entry) => '${entry.key.name} (${entry.key.library.uri}), in ${entry.value}')
-        .toList();
+      // Act
+      final missing = api.flutterTypes.entries
+          .where((entry) => api.exported(entry.key.name!) != entry.key)
+          .map((entry) => '${entry.key.name} (${entry.key.library.uri}), in ${entry.value}')
+          .toList();
 
-    // Assert
-    expect(api.flutterTypes, isNotEmpty);
-    expect(missing, isEmpty);
-  }, timeout: const Timeout(Duration(minutes: 5)));
+      // Assert
+      expect(api.flutterTypes, isNotEmpty);
+      expect(missing, isEmpty);
+    },
+    timeout: const Timeout(Duration(minutes: 5)),
+  );
 }
 
 /// The public API of the styles, resolved by the analyzer from the sources of fiber_app.
 final class _StyleApi {
-  /// What `fiber_app.dart` exports under a name, if anything.
+  /// What `mobile.dart`, whose common API every family library shares, exports under a name, if anything.
   final Element? Function(String name) exported;
 
   /// Each Flutter type the API names, with the first file that names it.
@@ -98,7 +102,7 @@ final class _StyleApi {
       includedPaths: <String>[lib],
       sdkPath: sdk,
     ).contextFor(lib).currentSession;
-    final app = await session.getResolvedLibrary(p.join(lib, 'fiber_app.dart'));
+    final app = await session.getResolvedLibrary(p.join(lib, 'mobile.dart'));
     if (app is! ResolvedLibraryResult) throw StateError('$app');
     final types = <InterfaceElement, String>{};
     for (final folder in _styleFolders) {

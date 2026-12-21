@@ -35,7 +35,7 @@ import 'package:flutter/foundation.dart';
 /// The sizes of the icons of a theme, in logical pixels, and [standard],
 /// the size of an icon that gives none.
 ///
-/// Each theme library names it `BaseIconSizes`, since a finger, a mouse
+/// Each family library names it `BaseIconSizes`, since a finger, a mouse
 /// and a page do not read an icon at the same size. The app extends it
 /// with its group of icon sizes in `lib/gen/theme/sizes.g.dart`,
 /// where `fiber create` writes a scale from `small` to `large`. Fiber gives
@@ -73,7 +73,7 @@ abstract base class FamilyIconSizes {
     PlatformFamily.web => 24,
   };
 
-  /// The system `AppRoot` adapts to, which gives [standard].
+  /// The system the root of the app adapts to, which gives [standard].
   @protected
   DevicePlatform get platform => ShownTheme.current.platform;
 }

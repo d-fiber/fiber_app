@@ -39,17 +39,17 @@ import 'package:fiber_app/src/app/theme/variants/interface_level.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 
-/// What `AppRoot` shows now: the light or the dark mode, the contrast, the
+/// What the root of the app shows now: the light or the dark mode, the contrast, the
 /// level of the surface being built, the system it adapts to and its theme.
 ///
 /// The values of a theme are read without a `BuildContext`, such as
 /// `Theme.colors.text.primary`, so they read the mode and the system
-/// here. `AppRoot` writes them, and builds every widget again when they
-/// change. Outside a `AppRoot`, the theme shows in the light mode, on the
+/// here. The root of the app writes them, and builds every widget again when they
+/// change. Outside the root of the app, the theme shows in the light mode, on the
 /// system the app runs on.
 @internal
 final class ShownTheme {
-  /// What `AppRoot` shows now.
+  /// What the root of the app shows now.
   static final ShownTheme current = ShownTheme._();
 
   bool _isDark = false;
@@ -59,10 +59,10 @@ final class ShownTheme {
   /// The contrast the user asks the system for.
   Contrast contrast = Contrast.standard;
 
-  /// The system `AppRoot` adapts to, or null outside a `AppRoot`.
+  /// The system the root of the app adapts to, or null outside the root of the app.
   DevicePlatform? adaptedPlatform;
 
-  /// The theme `AppRoot` shows, or null outside a `AppRoot`.
+  /// The theme the root of the app shows, or null outside the root of the app.
   AppTheme? theme;
 
   ShownTheme._();
@@ -83,19 +83,19 @@ final class ShownTheme {
   DevicePlatform get platform => adaptedPlatform ?? DevicePlatform.current;
 
   /// The family of devices of the theme on screen, the family the app runs
-  /// in outside a `AppRoot`.
+  /// in outside the root of the app.
   PlatformFamily get family => theme?.family ?? PlatformFamily.current;
 
   /// The color of the brand of the theme on screen, the red of the
-  /// standard theme outside a `AppRoot`.
+  /// standard theme outside the root of the app.
   Color get brand => theme?.brand ?? const Color(0xFFFA062B);
 
   /// The family of the fonts of the theme on screen, the font of the
-  /// system outside a `AppRoot`.
+  /// system outside the root of the app.
   ThemeFontFamily get fontFamily => theme?.fontFamily ?? FontFamily.system;
 
   /// The springs of the theme on screen, those `fiber create` writes
-  /// outside a `AppRoot` or for a theme that gives none.
+  /// outside the root of the app or for a theme that gives none.
   BaseSprings get springs => theme?.springs ?? const StandardSprings();
 
   /// Runs [build] with the dark colors when [isDark] is true, the light ones
@@ -117,7 +117,7 @@ final class ShownTheme {
     }
   }
 
-  /// Forgets the app, when its `AppRoot` leaves the screen.
+  /// Forgets the app, when its root leaves the screen.
   void reset() {
     _isDark = false;
     _scopedDark = null;

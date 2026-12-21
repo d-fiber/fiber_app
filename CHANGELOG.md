@@ -6,6 +6,10 @@
 * The `widgets` builder is removed: `dart run fiber_app:build` no longer writes `lib/gen/widgets`. fiber forge writes the widgets of the app into `lib/gen/widgets` from the design of the project (`<name>.forge`), one file per widget with a private style of its own, and `lib/gen/widgets/styles` is gone.
 * The parts of styles are removed from the theme: `BaseSurfaces`, `BaseButtons`, `BaseSwitches`, `BaseCheckboxes`, `BaseRadios` and `BaseSegmentedControls`. The design of the project in fiber forge gives the looks of the widgets.
 * The theme of an app lives in `lib/gen/theme`, written by fiber forge: `theme_clean` refuses an app whose `lib/gen/theme/theme.g.dart` exists, as it refuses a theme with the notice of fiber forge.
+* One library per family of devices: `package:fiber_app/mobile.dart`, `package:fiber_app/desktop.dart` and `package:fiber_app/web.dart`. Each gives everything `fiber_app.dart` gave, plus the root and the theme of its family only, so a mobile app sees neither the root nor the theme of a computer or a browser. `package:fiber_app/fiber_app.dart` and `package:fiber_app/theme/mobile.dart`, `package:fiber_app/theme/desktop.dart` and `package:fiber_app/theme/web.dart` are gone.
+* `AppRoot` is replaced by one root per family, with the same parameters: `App` for a mobile app, `Desktop` for a computer app and `Web` for a web app. The `theme` of each takes only a theme of its family, the `BaseTheme` of its library, and shows the standard theme of that family when none is given. Only `App` takes `orientation`, and only `mobile.dart` gives `ScreenOrientation`. `runApp` takes the root of any family.
+* `tester.pumpAppRoot` of `testing.dart` becomes `tester.pumpApp`; `dart fix --apply` renames it.
+* `fiber migrate` moves an app to them, since the new names depend on the family of the app: it replaces `import 'package:fiber_app/fiber_app.dart';` and `import 'package:fiber_app/theme/<family>.dart';` with `import 'package:fiber_app/<family>.dart';`, the family written under `fiber: family:` in the `pubspec.yaml` of the app, and renames `AppRoot` to `App`, `Desktop` or `Web` by that family.
 
 ### Changes
 
@@ -14,7 +18,9 @@
 * Follows the setting of the system that asks for less motion in more widgets: `RawSpinner` turns twice slower, or stops when `isEssential` is `false`, and the read-more of `RawText` opens and closes at once.
 * `WindowFacet`, `SystemBarsFacet`, their mixins and their `FacetKind` are deprecated: set the window and the system bars in the `app` section of the theme.
 * `dart run fiber_app:build` writes the strings of the app from `lib/src/common/strings/strings.csv` before it runs the builders.
-* `fiber_app.dart` exports `NeverScrollableScrollPhysics`.
+* The libraries of the families export `NeverScrollableScrollPhysics`.
+* Adds `package:fiber_app/strings.dart`, which gives what the generated strings of an app read, `BaseStringsDelegate`, `Format`, `TaggedLanguage` and `Currency`, the same for every family; `fiber_app_lints` 3.1.0 writes its import.
+* The generated routes and typed assets import the library of the family the `pubspec.yaml` of the app names under `fiber: family:`, `package:fiber_app/mobile.dart` when it names none.
 * Requires `fiber_app_spec` 1.5.0 and `fiber_app_lints` 3.0.0, whose rules read the theme in `lib/gen/theme`.
 
 ## 6.2.1

@@ -32,16 +32,16 @@ import 'package:flutter/services.dart';
 
 /// The ways the screens of a phone app may turn when the phone turns.
 ///
-/// `AppRoot` asks the system for them on Android and iOS, the mobile
+/// `App` asks the system for them on Android and iOS, the mobile
 /// family, where a phone app shows upright unless told otherwise. A
-/// computer or a browser has a window, not an orientation, so the other
-/// families ignore it.
+/// computer or a browser has a window, not an orientation, so `Desktop`
+/// and `Web` take none, and only `package:fiber_app/mobile.dart` gives it.
 ///
 /// ```dart
-/// AppRoot(router: router(), title: () => S.app.title, orientation: ScreenOrientation.any);
+/// App(router: router(), title: () => S.app.title, orientation: ScreenOrientation.any);
 /// ```
 enum ScreenOrientation {
-  /// Upright only, the default of `AppRoot`.
+  /// Upright only, the default of `App`.
   portrait(<DeviceOrientation>[DeviceOrientation.portraitUp]),
 
   /// Sideways only, either way, such as a game.

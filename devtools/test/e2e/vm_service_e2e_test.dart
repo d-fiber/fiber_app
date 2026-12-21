@@ -38,7 +38,7 @@ import 'dart:async';
 import 'dart:developer' as developer;
 
 import 'package:devtools_app_shared/service.dart';
-import 'package:fiber_app/fiber_app.dart';
+import 'package:fiber_app/mobile.dart';
 import 'package:fiber_provider_devtools/src/model/events/provider_event.dart';
 import 'package:fiber_provider_devtools/src/model/events/rebuild_time_source.dart';
 import 'package:fiber_provider_devtools/src/model/reasons/rebuild_reason_kind.dart';

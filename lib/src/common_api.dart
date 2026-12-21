@@ -26,68 +26,16 @@
 // Unauthorized copying or reproduction of this script, in whole or in part,
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
-
-/// The runtime of a Fiber app in one dependency.
-///
-/// An app imports this library in its views and its providers, and nothing
-/// else: no `package:flutter`, no other package of Fiber. It brings the part
-/// of Flutter an app may use, chosen in `src/flutter/flutter_surface.dart`,
-/// and the runtime: `provider` (MVVM state), `navigator` (routes generated
-/// from the views), `format` (dates, numbers, prices and measures,
-/// with `money` and `measure`), the log messages of `log` (the logs), the
-/// app side of the analytics (`AnalytikaApp`, which records the screens,
-/// taps and scrolls, and the `Tracked` widgets that name them),
-/// `env` (the `@Env` constants read from a `.env` file), `observable`,
-/// `parity` (the value equality of the state and the models), `network_image` (the images
-/// of URLs, kept with their blurhash), and the typed assets of
-/// `lib/gen/app/assets.g.dart` (`GenAssetImage`, `GenAssetSvg` and the files
-/// whose `get()` decodes them), and the widgets with no look of their own,
-/// `RawText`, `RawRichText`, `RawLinkText`, `RawGap`,
-/// `RawSeparator`, `RawIcon`, `RawPressable` and `RawBounceable`,
-/// which take their style from outside: fiber forge writes the app's
-/// `Text`, `Icon`, `Pressable` and the other widgets on them into
-/// `lib/gen/widgets/`, from the design of the project (`<name>.forge`). This package
-/// also declares the builders of the routes, `fiber_app|views` and
-/// `fiber_app|routes`, so that an app that depends on it gets
-/// `lib/gen/app/routes.g.dart` with nothing to set up, and
-/// those of the log messages and of the `@Env` classes.
-///
-/// Once `main` started the services, then the `AppRoot` below, a
-/// provider logs the messages of its `@Log` groups with its `log`
-/// getter, and `AnalytikaApp` records the screens and the taps, with
-/// nothing to set up, as soon as a service called `Analytika.initialize()`.
-/// A provider is the only part of the app that writes logs: a view calls
-/// its provider, which decides what is worth an entry. The app can only
-/// write logs and record what the user does: reading, sending and clearing
-/// the logs, turning the analytics on, the custom events and the reports
-/// belong to the services, so no view can read or delete what the user
-/// did. A provider that wants an event recorded calls a service, which
-/// writes it with its `analytika` getter. The device (network, battery, window...)
-/// belongs to the services too: a service reads it through its `daemon`
-/// getter and hands the screen what it shows.
-///
-/// ```dart
-/// Future<void> main() async {
-///   await FiberServices.initialize();
-///   await runApp(AppRoot(router: router(), title: () => S.app.title, strings: S.delegate));
-/// }
-///
-/// // In a provider, CartLogs being a `@Log(tag: 'cart')` group.
-/// log.cart.opened();
-///
-/// // In a view.
-/// Tracked(id: const AnalytikaId('pay'), child: payButton);
-/// ```
+/// What `package:fiber_app/mobile.dart`, `package:fiber_app/desktop.dart`
+/// and `package:fiber_app/web.dart` all give: everything an app uses but
+/// its root widget and its theme, which belong to its family.
 library;
 
-export 'package:fiber_app/fiber_app.dart';
-export 'package:fiber_app/src/app/app_root.dart';
 export 'package:fiber_app/src/app/localization/base_strings_delegate.dart';
 export 'package:fiber_app/src/app/localization/localization.dart';
 export 'package:fiber_app/src/app/platform/device_platform.dart';
 export 'package:fiber_app/src/app/platform/platform_family.dart';
 export 'package:fiber_app/src/app/platform/platform_scope.dart';
-export 'package:fiber_app/src/app/platform/screen_orientation.dart';
 export 'package:fiber_app/src/app/theme/core/app_theme.dart';
 export 'package:fiber_app/src/app/theme/scope/brightness_scope.dart';
 export 'package:fiber_app/src/app/widgets_app/platform_scroll_behavior.dart';

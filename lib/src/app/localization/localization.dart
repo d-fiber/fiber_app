@@ -37,7 +37,7 @@ import 'package:flutter/widgets.dart';
 /// [supportedLocales] is never picked, and a language of
 /// [supportedLocales] without its texts in [delegates] shows the texts of
 /// another. Held in one value, the languages of the app are given in one
-/// place, to `AppRoot` or to `RootWidgetsApp`.
+/// place, to the root of the app, `App`, `Desktop` or `Web`, or to `RootWidgetsApp`.
 ///
 /// When [locale] is null, the app picks the first language of the device
 /// it supports, or the first of [supportedLocales] when it supports none,
@@ -47,7 +47,7 @@ import 'package:flutter/widgets.dart';
 /// nothing more.
 ///
 /// ```dart
-/// AppRoot(
+/// App(
 ///   router: router,
 ///   localization: Localization(
 ///     supportedLocales: S.delegate.supportedLocales,

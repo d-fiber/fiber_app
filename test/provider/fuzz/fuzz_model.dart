@@ -31,7 +31,7 @@
 
 import 'dart:math';
 
-import 'package:fiber_app/fiber_app.dart';
+import 'package:fiber_app/mobile.dart';
 
 enum Mood { calm, busy, angry }
 

@@ -43,7 +43,7 @@ import 'scenario_project.dart';
 /// The widget test the generated app runs: every kind of typed asset, read
 /// through `Assets` from the bundle of the app.
 const String _appTest = '''
-import 'package:fiber_app/fiber_app.dart';
+import 'package:fiber_app/mobile.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shop/gen/app/assets.g.dart';
@@ -184,7 +184,7 @@ void main() {
     // Assert
     expect(pubGet.exitCode, 0, reason: '${pubGet.stderr}');
     expect(generate.exitCode, 0, reason: '${generate.stderr}');
-    expect(app.read('lib/gen/app/assets.g.dart'), contains("import 'package:fiber_app/fiber_app.dart';"));
+    expect(app.read('lib/gen/app/assets.g.dart'), contains("import 'package:fiber_app/mobile.dart';"));
     expect(analysis.exitCode, 0, reason: '${analysis.stdout}');
     expect(tests.exitCode, 0, reason: '${tests.stdout}${tests.stderr}');
   });

@@ -27,7 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/fiber_app.dart';
+import 'package:fiber_app/mobile.dart';
 import 'package:fiber_app/src/widgets/control/control_part.dart';
 import 'package:fiber_app/src/widgets/control/mark_painter.dart';
 import 'package:flutter/widgets.dart' hide Text;

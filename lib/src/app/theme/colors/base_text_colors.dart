@@ -31,7 +31,7 @@ import 'package:flutter/painting.dart';
 
 /// The colors of the texts.
 ///
-/// Fiber asks for [primary] only: `AppRoot` and the `Text` of the app
+/// Fiber asks for [primary] only: the root of the app and the `Text` of the app
 /// write every text in it unless told otherwise. The other colors are the
 /// app's own getters:
 ///

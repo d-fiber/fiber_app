@@ -34,7 +34,7 @@ import 'package:fiber_app/src/app/theme/mobile/base_theme.dart' as mobile;
 import 'package:fiber_app/src/app/theme/web/base_theme.dart' as web;
 import 'package:flutter/foundation.dart';
 
-/// The theme `AppRoot` shows when it is given none: the standard theme of
+/// The theme the root of the app shows when it is given none: the standard theme of
 /// [family], a red brand on a light grey background in the font of the
 /// system.
 @internal

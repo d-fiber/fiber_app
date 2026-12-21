@@ -27,7 +27,6 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/fiber_app.dart';
 import 'package:fiber_app/src/app/theme/colors/standard_colors.dart';
 import 'package:fiber_app/src/app/theme/core/shown_theme.dart';
 import 'package:fiber_app/src/app/theme/layout/standard_layout.dart';
@@ -37,7 +36,7 @@ import 'package:fiber_app/src/app/theme/scales/standard_spacing.dart';
 import 'package:fiber_app/src/app/theme/transitions/standard_transitions.dart';
 import 'package:fiber_app/src/app/theme/web/standard_fonts.dart';
 import 'package:fiber_app/src/app/theme/web/standard_interaction.dart';
-import 'package:fiber_app/theme/web.dart';
+import 'package:fiber_app/web.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../../../support/theme_values.dart';

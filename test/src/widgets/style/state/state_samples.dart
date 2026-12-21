@@ -27,7 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/fiber_app.dart';
+import 'package:fiber_app/mobile.dart';
 
 /// Values named after their state, given for the states of `StyleState.interactionOrder` from [index] on.
 StateValues<String> valuesFrom(int index) => StateValues<String>(

@@ -29,7 +29,7 @@
 
 import 'dart:ui' as ui;
 
-import 'package:fiber_app/fiber_app.dart';
+import 'package:fiber_app/mobile.dart';
 import 'package:fiber_app/src/values/shape/shape_geometry.dart';
 import 'package:fiber_app/src/values/shape/svg_path_parser.dart';
 import 'package:flutter/widgets.dart';

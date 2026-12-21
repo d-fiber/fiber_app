@@ -28,7 +28,7 @@
 // in legal action.
 
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoLocalizations;
-import 'package:fiber_app/fiber_app.dart';
+import 'package:fiber_app/mobile.dart';
 import 'package:fiber_app/src/app/app_startup.dart';
 import 'package:fiber_app/src/app/theme/core/shown_theme.dart';
 import 'package:fiber_app/testing.dart';
@@ -100,7 +100,7 @@ final class _German {
   const _German();
 }
 
-AppRoot _app({AppRouter? router}) => AppRoot(router: router ?? _router(), title: _title);
+App _app({AppRouter? router}) => App(router: router ?? _router(), title: _title);
 
 /// The language [_StringsDelegate] last loaded, which [_hello] reads with
 /// no context, as the generated `S` reads its strings.
@@ -136,7 +136,7 @@ final class _StringsDelegate extends BaseStringsDelegate<_Strings> {
 final List<State<_Greeting>> _greetings = <State<_Greeting>>[];
 
 /// A page that reads the strings with no context, built from a constant
-/// that nothing but `AppRoot` builds again.
+/// that nothing but `App` builds again.
 final class _Greeting extends StatefulWidget {
   const _Greeting();
 
@@ -156,14 +156,14 @@ final class _GreetingState extends State<_Greeting> {
 }
 
 /// An app whose page greets in the language of [_StringsDelegate].
-AppRoot _greetingApp({Observable<Locale?>? locale}) {
+App _greetingApp({Observable<Locale?>? locale}) {
   _greetings.clear();
   final router = AppRouter(
     initialLocation: '/home',
     routes: [ViewRoute(path: '/home', view: _Greeting, build: (_) => const _Greeting())],
   );
   addTearDown(router.dispose);
-  return AppRoot(router: router, title: _title, strings: const _StringsDelegate(), locale: locale);
+  return App(router: router, title: _title, strings: const _StringsDelegate(), locale: locale);
 }
 
 /// Sets the languages of the device to [locales] until the end of the test.
@@ -174,7 +174,7 @@ void _deviceSpeaks(WidgetTester tester, List<Locale> locales) {
 
 /// Runs [app] as `main` does, inside the real time a start awaits, then
 /// draws its first frame.
-Future<void> _run(WidgetTester tester, AppRoot app) async {
+Future<void> _run(WidgetTester tester, App app) async {
   addTearDown(() => tester.runAsync(AppStartup.dispose));
   await tester.runAsync(() => runApp(app));
   await tester.pump();
@@ -347,7 +347,7 @@ void main() {
       // Arrange
       tester.platformDispatcher.localeTestValue = const Locale('fr', 'FR');
       addTearDown(tester.platformDispatcher.clearLocaleTestValue);
-      final app = AppRoot(router: _router(), title: _title, strings: const _GermanDelegate());
+      final app = App(router: _router(), title: _title, strings: const _GermanDelegate());
       addTearDown(() => Format.set(() => tester.platformDispatcher.locale.toLanguageTag()));
 
       // Act
@@ -570,7 +570,7 @@ void main() {
     });
   });
 
-  group('AppRoot', () {
+  group('App', () {
     testWidgets('gives every parameter to RootWidgetsApp', (tester) async {
       // Arrange
       var isBuilt = false;
@@ -580,7 +580,7 @@ void main() {
       }
 
       final router = _router();
-      final app = AppRoot(router: router, title: _title, strings: const _StringsDelegate(), builder: builder);
+      final app = App(router: router, title: _title, strings: const _StringsDelegate(), builder: builder);
 
       // Act
       await tester.pumpWidget(app);
@@ -610,7 +610,7 @@ void main() {
     testWidgets('gives the widgets of material_ui its theme and their texts', (tester) async {
       // Act
       await tester.pumpWidget(
-        AppRoot(
+        App(
           router: _router(page: const _MaterialPage()),
           title: _title,
         ),
@@ -630,7 +630,7 @@ void main() {
     testWidgets('gives the widgets of cupertino_ui their texts', (tester) async {
       // Act
       await tester.pumpWidget(
-        AppRoot(
+        App(
           router: _router(page: const _MaterialPage()),
           title: _title,
         ),
@@ -647,7 +647,7 @@ void main() {
 
       // Act
       await tester.pumpWidget(
-        AppRoot(
+        App(
           router: _router(page: const _MaterialPage()),
           title: _title,
           strings: const _StringsDelegate(),
@@ -752,7 +752,7 @@ void main() {
       final calls = _orientationCalls(tester);
 
       // Act
-      await tester.pumpWidget(AppRoot(router: _router(), title: _title, orientation: ScreenOrientation.any));
+      await tester.pumpWidget(App(router: _router(), title: _title, orientation: ScreenOrientation.any));
 
       // Assert
       expect(calls, <Object?>[<String>[]]);
@@ -768,6 +768,49 @@ void main() {
       // Assert
       expect(calls, isEmpty);
     }, variant: TargetPlatformVariant.only(TargetPlatform.macOS));
+
+    testWidgets('shows the standard mobile theme when given none', (tester) async {
+      // Act
+      await tester.pumpWidget(_app());
+
+      // Assert
+      expect(ShownTheme.current.theme, same(BaseTheme.standard));
+      expect(ShownTheme.current.family, PlatformFamily.mobile);
+    });
+
+    testWidgets('shows the standard mobile theme on a computer too', (tester) async {
+      // Act
+      await tester.pumpWidget(_app());
+
+      // Assert
+      expect(ShownTheme.current.theme, same(BaseTheme.standard));
+      expect(ShownTheme.current.family, PlatformFamily.mobile);
+    }, variant: TargetPlatformVariant.only(TargetPlatform.macOS));
+
+    testWidgets('shows the mobile theme it is given', (tester) async {
+      // Arrange
+      const theme = BaseTheme.standard;
+
+      // Act
+      await tester.pumpWidget(App(router: _router(), title: _title, theme: theme));
+
+      // Assert
+      expect(ShownTheme.current.theme, same(theme));
+      expect(ShownTheme.current.theme, isA<BaseTheme>());
+    });
+
+    testWidgets('asks a phone for a new orientation when it changes', (tester) async {
+      // Arrange
+      final calls = _orientationCalls(tester);
+      final router = _router();
+      await tester.pumpWidget(App(router: router, title: _title));
+
+      // Act
+      await tester.pumpWidget(App(router: router, title: _title, orientation: ScreenOrientation.landscape));
+
+      // Assert
+      expect(calls.last, <String>['DeviceOrientation.landscapeLeft', 'DeviceOrientation.landscapeRight']);
+    });
 
     testWidgets('puts its pages under an AnalytikaRoot', (tester) async {
       // Act

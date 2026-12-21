@@ -37,7 +37,7 @@ import 'package:flutter/painting.dart';
 /// A style of text: its size, its weight, the height of its lines and the
 /// space between its letters.
 ///
-/// A `Font` only describes letters: the `ThemeFont` of the theme library
+/// A `Font` only describes letters: the `ThemeFont` of the library of the family
 /// of the app says on which system each `Font` shows. Every value is
 /// written, the regular weight and a letter spacing of 0 included, so a
 /// style reads whole where it is declared and its change shows in the
@@ -81,7 +81,7 @@ final class Font with Parity {
       Font(size: size, weight: strongerWeight(weight), height: height, letterSpacing: letterSpacing, family: family);
 
   /// The text style of this font, in its own family or else in the family
-  /// of the theme `AppRoot` shows.
+  /// of the theme the root of the app shows.
   @internal
   TextStyle get shownStyle => (family ?? ShownTheme.current.fontFamily).styled(
     TextStyle(fontSize: size, fontWeight: weight, height: height, letterSpacing: letterSpacing),

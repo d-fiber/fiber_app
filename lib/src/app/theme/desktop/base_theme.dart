@@ -59,7 +59,7 @@ import 'package:fiber_app/src/app/theme/transitions/standard_transitions.dart';
 /// `theme.dart` declares `Theme`, which holds every part as a constant, so
 /// that any code reads the theme with no `BuildContext`, typed with the
 /// classes of the app. It gives every part to this constructor the same
-/// way, so that `AppRoot` holds the whole theme of the app: `AppRoot`
+/// way, so that `Desktop` holds the whole theme of the app: `Desktop`
 /// paints the background and the body text with the colors and the fonts,
 /// draws the scroll bars and gives the widgets of Material the colors of
 /// the interaction, and plays the change of mode of the transitions. Every
@@ -102,12 +102,12 @@ import 'package:fiber_app/src/app/theme/transitions/standard_transitions.dart';
 ///       );
 /// }
 ///
-/// AppRoot(router: router(), title: () => S.app.title, theme: const Theme());
+/// Desktop(router: router(), title: () => S.app.title, theme: const Theme());
 /// ```
 ///
-/// `AppRoot` adapts it alone: it follows the light or dark mode of the
+/// `Desktop` adapts it alone: it follows the light or dark mode of the
 /// system and gives the fonts and the sizes of the system the app runs on.
-/// A screen reads it in its `build`, and `AppRoot` builds every widget
+/// A screen reads it in its `build`, and `Desktop` builds every widget
 /// again, keeping their state, when the mode changes:
 ///
 /// ```dart

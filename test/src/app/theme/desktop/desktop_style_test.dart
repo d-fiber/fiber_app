@@ -26,9 +26,8 @@
 // Unauthorized copying or reproduction of this script, in whole or in part,
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
-import 'package:fiber_app/src/app/platform/device_platform.dart';
+import 'package:fiber_app/desktop.dart';
 import 'package:fiber_app/src/app/theme/core/shown_theme.dart';
-import 'package:fiber_app/theme/desktop.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 const DesktopStyle<String> _style = DesktopStyle<String>(macos: _macos, windows: _windows, linux: _linux);

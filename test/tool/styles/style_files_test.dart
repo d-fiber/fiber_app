@@ -66,7 +66,10 @@ void main() {
         'lib/src/widgets/surface/surface_style.dart',
       ]),
     );
-    expect(files['lib/fiber_app.dart'], contains("export 'package:fiber_app/src/widgets/box/sizing/has_sizing.dart';"));
+    expect(
+      files['lib/src/common_api.dart'],
+      contains("export 'package:fiber_app/src/widgets/box/sizing/has_sizing.dart';"),
+    );
   });
 
   test('a composed style extends ComposedStyle after the enum of its parts, and merges and lists each part', () {

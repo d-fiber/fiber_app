@@ -44,7 +44,8 @@ import 'package:fiber_app/src/tooling/shared/code/dart_source_formatter.dart';
 import 'package:fiber_app/src/tooling/shared/code/generated_header.dart';
 
 /// The source of `lib/gen/app/routes.g.dart` for the views [found], in any
-/// order, formatted.
+/// order, formatted, importing [entryLibrary], the library of fiber_app of
+/// the family of the app, `package:fiber_app/mobile.dart` unless given.
 ///
 /// The file holds the routes, the location the app starts on, the
 /// `router` function, `context.navigator` (one class per folder, with the
@@ -55,7 +56,7 @@ import 'package:fiber_app/src/tooling/shared/code/generated_header.dart';
 /// two of them open the same path or share a name in a folder, a folder
 /// cannot name a member or a class, or the initial view is not unique or
 /// has path parameters.
-String writeRoutes(List<ViewDeclaration> found) {
+String writeRoutes(List<ViewDeclaration> found, {String entryLibrary = 'package:fiber_app/mobile.dart'}) {
   final views = [...found]..sort(byPath);
   checkUniquePaths(views);
   final root = RootViewFolder.of(views);
@@ -70,7 +71,7 @@ String writeRoutes(List<ViewDeclaration> found) {
     ..writeln('// ignore_for_file: type=lint')
     ..writeln()
     ..writeln("import 'package:flutter/widgets.dart';")
-    ..writeln("import 'package:fiber_app/fiber_app.dart';")
+    ..writeln("import '$entryLibrary';")
     ..writeln()
     ..write(imports.directives)
     ..writeln()

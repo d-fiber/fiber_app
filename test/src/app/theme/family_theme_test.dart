@@ -27,7 +27,9 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/fiber_app.dart';
+import 'package:fiber_app/mobile.dart';
+import 'package:fiber_app/src/app/root/desktop.dart';
+import 'package:fiber_app/src/app/root/web.dart';
 import 'package:fiber_app/src/app/theme/desktop/base_theme.dart' as desktop;
 import 'package:fiber_app/src/app/theme/mobile/base_theme.dart' as mobile;
 import 'package:fiber_app/src/app/theme/web/base_theme.dart' as web;
@@ -36,7 +38,7 @@ import 'package:flutter/foundation.dart' show TargetPlatform;
 import 'package:flutter/widgets.dart' show Builder, ScrollBehavior, ScrollConfiguration, WidgetState;
 import 'package:material_ui/material_ui.dart' show Text, Theme, ThemeData;
 
-/// What the pages below `AppRoot` read of the theme: the theme of
+/// What the pages below `App` read of the theme: the theme of
 /// Material and the behavior of the lists.
 final class _Read {
   ThemeData? material;
@@ -63,7 +65,12 @@ Future<_Read> _pump(WidgetTester tester, {AppTheme? theme}) async {
     ],
   );
   addTearDown(router.dispose);
-  await tester.pumpAppRoot(AppRoot(router: router, title: () => 'Home', theme: theme));
+  await tester.pumpApp(switch (theme) {
+    final desktop.BaseTheme theme => Desktop(router: router, title: () => 'Home', theme: theme),
+    final web.BaseTheme theme => Web(router: router, title: () => 'Home', theme: theme),
+    final mobile.BaseTheme theme => App(router: router, title: () => 'Home', theme: theme),
+    _ => App(router: router, title: () => 'Home'),
+  });
   await tester.pumpAndSettle();
   return read;
 }

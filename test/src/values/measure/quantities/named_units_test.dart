@@ -29,7 +29,7 @@
 
 import 'dart:math' as math;
 
-import 'package:fiber_app/fiber_app.dart';
+import 'package:fiber_app/mobile.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 Matcher _near(double expected) => closeTo(expected, expected.abs() * 1e-9 + 1e-12);

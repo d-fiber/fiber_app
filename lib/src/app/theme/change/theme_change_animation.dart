@@ -38,7 +38,7 @@ typedef ThemeChangeBuilder = Widget Function(ThemeChangeFrame frame);
 /// How the app moves from the light mode to the dark mode, or back, when
 /// the system switches.
 ///
-/// `AppRoot` takes a picture of the screen in the old mode, shows the new
+/// The root of the app takes a picture of the screen in the old mode, shows the new
 /// mode beneath it at once, then takes the picture away as this says, in
 /// its [duration]. Nothing moves when the system asks for less motion or
 /// when [duration] is zero, whatever the animation. The app picks it as the

@@ -35,8 +35,8 @@ import 'package:flutter/foundation.dart';
 ///
 /// A project is made for one family, chosen when `fiber create` asks for
 /// it and kept under `fiber: family:` in the `pubspec.yaml` of the app: its
-/// theme comes from the theme library of that family, such as
-/// `package:fiber_app/theme/mobile.dart`, and adapts to each system of the
+/// theme comes from the library of that family, such as
+/// `package:fiber_app/mobile.dart`, and adapts to each system of the
 /// family, such as the fonts of Android and of iOS. A Fiber capability
 /// ships for a family only when it works on every system of it.
 ///

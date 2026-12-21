@@ -34,7 +34,7 @@ import 'package:fiber_app/src/app/theme/core/shown_theme.dart';
 ///
 /// The widgets the Fiber CLI generates into `lib/gen/widgets/` give each
 /// style that differs between the three systems through it, so one build
-/// serves all three and follows the system `AppRoot` adapts to, as
+/// serves all three and follows the system `Desktop` adapts to, as
 /// `ThemeFont` does for the styles of text:
 ///
 /// ```dart
@@ -55,11 +55,11 @@ final class DesktopStyle<T> {
   /// [linux] on Linux.
   const DesktopStyle({required this.macos, required this.windows, required this.linux});
 
-  /// The value on the system `AppRoot` adapts to: built by [macos] on a Mac,
+  /// The value on the system `Desktop` adapts to: built by [macos] on a Mac,
   /// by [windows] on Windows, by [linux] on Linux.
   ///
   /// Read it in the `build` of a widget, so that it follows the system when
-  /// `AppRoot` builds the widget again.
+  /// `Desktop` builds the widget again.
   T get current => switch (ShownTheme.current.platform) {
     DevicePlatform.macos || DevicePlatform.ios => macos,
     DevicePlatform.windows || DevicePlatform.android => windows,

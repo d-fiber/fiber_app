@@ -26,7 +26,6 @@
 // Unauthorized copying or reproduction of this script, in whole or in part,
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
-
 import 'dart:async';
 
 import 'package:fiber_app/src/app/localization/base_strings_delegate.dart';
@@ -40,69 +39,23 @@ import 'package:fiber_app/src/app/widgets_app/root_widgets_app.dart';
 import 'package:fiber_app/src/navigation/router/app_router.dart';
 import 'package:fiber_app_analytika/fiber_app_analytika.dart';
 import 'package:fiber_observable/fiber_observable.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
 
-/// The root of a Fiber app, which Fiber's `runApp` starts, then shows.
+/// What `App`, `Desktop` and `Web` share: the root of a Fiber app, which
+/// Fiber's `runApp` starts, then shows.
 ///
-/// A Fiber app starts in an order that matters: its services first, in
-/// `main`, which open the database, the logs and the analytics, then the
-/// app side, which `runApp` starts: `AnalytikaApp`, the observers that
-/// report every screen, the cache of the images. Then the first frame,
-/// whose screens read the services.
-///
-/// It builds a [RootWidgetsApp], the root that behaves like the system it
-/// runs on, inside an `AnalytikaRoot` that follows the sections, the
-/// scroll and the errors of each screen, so `main` holds nothing else:
-///
-/// ```dart
-/// Future<void> main() async {
-///   await FiberServices.initialize();
-///   await runApp(AppRoot(router: router(), title: () => S.common.name, theme: const Theme(), strings: S.delegate));
-/// }
-/// ```
-///
-/// It takes only what the screens need. What the app side records and
-/// keeps is set in `main`, before `runApp`, and every value has a default:
-///
-/// - `NetworkImageCache.configure` sets how long the images are kept;
-/// - `ProviderDebug.enable` follows the providers in the DevTools of a
-///   debug build.
-///
-/// The app follows the system it runs on: a test or a preview shows
-/// another one with `debugDefaultTargetPlatformOverride`.
-///
-/// It follows the device by itself, with nothing to wire in `main`:
-///
-/// - the light or dark mode of the system, in [theme]: the screen in the
-///   old mode leaves as the `themeChange` of the transitions of the theme
-///   says, such as a circle that grows from the last touch, in its
-///   duration, or at once when the system asks for less motion;
-/// - the language of the device, among the languages of [strings], or
-///   the first of them when the device speaks none, unless [locale] gives
-///   the language the user chose;
-/// - on a phone, the [orientation] of the screens.
-///
-/// It shows [theme] behind every page: its background, and its body style
-/// and main text color for every text, and its scroll bars on a computer,
-/// and gives the fonts and the sizes of the system the app runs on, within
-/// the family of the theme. A widget
-/// reads the theme and the strings with no `BuildContext`, such as
-/// `Theme.colors.accent` and `S.common.tasks`: when the mode, the system
-/// or the language changes, `AppRoot` builds every widget below it again,
-/// each keeping its state, so that each reads the new values.
-///
-/// `RootWidgetsApp` brings no design of Material, but the widgets of
-/// Material and Cupertino work below it: `AppRoot` gives them their texts
-/// in every language Flutter knows, and a theme of Material made from the
-/// colors and the interaction of [theme], which follows the mode.
-final class AppRoot extends StatefulWidget {
+/// Each family gives the type of its theme and what only it needs, and this
+/// root does the rest the same way for the three.
+@internal
+abstract base class FamilyRoot extends StatefulWidget {
   /// The router of the app, which gives the pages, such as the one the
   /// generated `router()` creates.
   ///
   /// The app owns it, and creates it once: in the function that builds
-  /// the `AppRoot`, which `main` calls once, or in a top-level
+  /// the root, which `main` calls once, or in a top-level
   /// `final appRouter = router();`. Either way it lives as long as the
   /// app, and nothing disposes it. It reads the observers of the logs and
   /// the analytics when it first shows, so it can be created before
@@ -146,38 +99,33 @@ final class AppRoot extends StatefulWidget {
   /// ```
   final Observable<Locale?>? locale;
 
-  /// The look of the app, such as the `Theme` of
-  /// `lib/gen/theme/theme.g.dart`, or the standard theme of the family
-  /// the app runs in when none is given.
-  final AppTheme? theme;
-
-  /// The ways the screens turn on a phone, upright only unless given.
-  final ScreenOrientation orientation;
-
-  /// Wraps every page, below the localizations and the [theme]: a banner
+  /// Wraps every page, below the localizations and the theme: a banner
   /// that shows the network is down.
   ///
   /// It is built again when the mode or the language changes, so it reads
   /// the theme and the strings: `Theme.colors.feedback.error`.
   final TransitionBuilder? builder;
 
-  /// The app whose pages come from [router], named by [title].
-  const AppRoot({
-    super.key,
-    required this.router,
-    required this.title,
-    this.strings,
-    this.locale,
-    this.theme,
-    this.orientation = ScreenOrientation.portrait,
-    this.builder,
-  });
+  /// The root whose pages come from [router], named by [title].
+  const FamilyRoot({super.key, required this.router, required this.title, this.strings, this.locale, this.builder});
+
+  /// The look of the app, or none for the standard theme of [family].
+  AppTheme? get theme;
+
+  /// The family of devices the app is made for.
+  @internal
+  PlatformFamily get family;
+
+  /// The ways the screens turn on a phone, or none to leave them to the
+  /// system.
+  @internal
+  ScreenOrientation? get phoneOrientation => null;
 
   @override
-  State<AppRoot> createState() => _AppRootState();
+  State<FamilyRoot> createState() => _FamilyRootState();
 }
 
-final class _AppRootState extends State<AppRoot> {
+final class _FamilyRootState extends State<FamilyRoot> {
   Locale? _locale;
   StreamSubscription<Locale?>? _localeSubscription;
 
@@ -189,9 +137,9 @@ final class _AppRootState extends State<AppRoot> {
   }
 
   @override
-  void didUpdateWidget(AppRoot oldWidget) {
+  void didUpdateWidget(FamilyRoot oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (widget.orientation != oldWidget.orientation) _turn();
+    if (widget.phoneOrientation != oldWidget.phoneOrientation) _turn();
     if (!identical(widget.locale, oldWidget.locale)) _listenToLocale();
   }
 
@@ -211,8 +159,8 @@ final class _AppRootState extends State<AppRoot> {
     ),
   );
 
-  /// The languages of [AppRoot.strings], with the texts of the widgets of
-  /// Flutter in each of them.
+  /// The languages of [FamilyRoot.strings], with the texts of the widgets
+  /// of Flutter in each of them.
   Localization _localization() {
     final strings = widget.strings;
     if (strings == null) return Localization(locale: _locale, delegates: GlobalMaterialLocalizations.delegates);
@@ -223,7 +171,6 @@ final class _AppRootState extends State<AppRoot> {
     );
   }
 
-  /// Asks a phone for the [AppRoot.orientation] of the app.
   void _listenToLocale() {
     unawaited(_localeSubscription?.cancel());
     final locale = widget.locale;
@@ -236,14 +183,16 @@ final class _AppRootState extends State<AppRoot> {
     setState(() => _locale = locale);
   }
 
+  /// Asks a phone for the [FamilyRoot.phoneOrientation] of the app.
   void _turn() {
-    if (PlatformFamily.current != PlatformFamily.mobile) return;
-    unawaited(SystemChrome.setPreferredOrientations(widget.orientation.deviceOrientations));
+    final orientation = widget.phoneOrientation;
+    if (orientation == null || PlatformFamily.current != PlatformFamily.mobile) return;
+    unawaited(SystemChrome.setPreferredOrientations(orientation.deviceOrientations));
   }
 
-  /// The pages in [AppRoot.theme], wrapped by [AppRoot.builder].
+  /// The pages in [FamilyRoot.theme], wrapped by [FamilyRoot.builder].
   Widget _themed(BuildContext context, Widget? child) => ThemeHost(
-    theme: widget.theme ?? standardThemeOf(PlatformFamily.current),
+    theme: widget.theme ?? standardThemeOf(widget.family),
     child: Builder(builder: (context) => widget.builder?.call(context, child) ?? child ?? const SizedBox.shrink()),
   );
 }

@@ -64,7 +64,7 @@ AssetsInput readAssetsInput({required List<String> arguments, required String pr
     project: project,
     options: options,
     assets: assets,
-    runtimeImport: runtimeImportOf(options.runtimeImport),
+    runtimeImport: runtimeImportOf(options.runtimeImport, pubspec: _pubspecOf(project)),
   );
 }
 
@@ -96,6 +96,13 @@ void _checkPubspec({required String project, required CommandAccess access}) {
   } else if (access.isPubspecNeeded) {
     throw PubspecNotFound(project: p.normalize(p.absolute(project)), parent: _parentWithPubspec(project));
   }
+}
+
+/// The text of the pubspec of the app at [project], or `null` when it has
+/// none.
+String? _pubspecOf(String project) {
+  final pubspec = pubspecFileOf(project);
+  return pubspec.existsSync() ? pubspec.readAsStringSync() : null;
 }
 
 /// Throws a [ForeignOutput] when [output] exists in the app at [project]

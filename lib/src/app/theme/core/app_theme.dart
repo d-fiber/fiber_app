@@ -34,20 +34,21 @@ import 'package:fiber_app/src/app/theme/springs/base_springs.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 
-/// The theme `AppRoot` takes: the `BaseTheme` of the theme library of the
+/// The theme the root of the app takes: the `BaseTheme` of the library of the family of the
 /// app, such as the `Theme` of `lib/gen/theme/theme.g.dart`.
 ///
 /// An app never extends it. It extends the `BaseTheme` of the library of
-/// its family, `package:fiber_app/theme/mobile.dart`,
-/// `package:fiber_app/theme/desktop.dart` or
-/// `package:fiber_app/theme/web.dart`, which `fiber create` imports, so
-/// that it only sees the fonts and the sizes of its own devices:
+/// its family, `package:fiber_app/mobile.dart`,
+/// `package:fiber_app/desktop.dart` or `package:fiber_app/web.dart`, which
+/// `fiber create` imports, so that it only sees the fonts and the sizes of
+/// its own devices, and the root of that family, `App`, `Desktop` or `Web`,
+/// only takes a theme of it:
 ///
 /// ```dart
-/// AppRoot(router: router(), title: () => S.app.title, theme: const Theme());
+/// App(router: router(), title: () => S.app.title, theme: const Theme());
 /// ```
 abstract base class AppTheme {
-  /// A theme, for the `BaseTheme` of each theme library.
+  /// A theme, for the `BaseTheme` of each family library.
   @internal
   const AppTheme();
 
@@ -69,7 +70,7 @@ abstract base class AppTheme {
   @internal
   ThemeFontFamily get fontFamily;
 
-  /// The color `AppRoot` paints behind every page.
+  /// The color the root of the app paints behind every page.
   @internal
   Color get pageColor;
 
@@ -78,7 +79,7 @@ abstract base class AppTheme {
   @internal
   Color get brand;
 
-  /// The thickness of the scroll bars `AppRoot` draws.
+  /// The thickness of the scroll bars the root of the app draws.
   @internal
   double get scrollbarThickness;
 

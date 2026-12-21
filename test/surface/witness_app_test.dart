@@ -32,7 +32,7 @@ import 'package:fiber_app/testing.dart' show expect, find, findsOneWidget, hasLe
 import 'witness_app.dart';
 
 void main() {
-  testWidgets('an app written with fiber_app.dart alone runs', (tester) async {
+  testWidgets('an app written with mobile.dart alone runs', (tester) async {
     // Act
     await tester.pumpWidget(const WitnessApp());
 
@@ -41,7 +41,7 @@ void main() {
     expect(find.text('Same'), findsOneWidget);
   });
 
-  test('a theme file sets the Flutter values of every facet with fiber_app.dart alone', () {
+  test('a theme file sets the Flutter values of every facet with mobile.dart alone', () {
     // Act
     final conversions = witnessConversions();
 

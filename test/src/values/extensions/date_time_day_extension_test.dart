@@ -28,7 +28,7 @@
 // in legal action.
 
 import 'package:clock/clock.dart';
-import 'package:fiber_app/fiber_app.dart';
+import 'package:fiber_app/mobile.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

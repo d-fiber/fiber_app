@@ -66,7 +66,7 @@ import 'package:material_ui/material_ui.dart' show Theme, ThemeData;
 /// of the theme says, in its duration. It switches at once when that takes
 /// no time or when the system asks for less motion.
 ///
-/// `AppRoot` puts it below the localizations, where it can read the
+/// The root of the app puts it below the localizations, where it can read the
 /// language and the wish for less motion. It paints the background of the
 /// theme behind [child], writes its texts in the body style and the main
 /// text color of the theme, draws the scroll bars of a computer at the

@@ -30,12 +30,12 @@
 import 'package:fiber_app/src/app/platform/platform_family.dart';
 import 'package:flutter/foundation.dart';
 
-/// Marks the `BaseTheme` of a theme library with the family of devices it
+/// Marks the `BaseTheme` of a family library with the family of devices it
 /// is made for, which the build of the widgets of the app reads to write
 /// each widget for that family only: the cursor of the mouse on desktop
 /// and the web, the vibrations on mobile.
 ///
-/// Fiber marks the `BaseTheme` of each of its theme libraries; an app
+/// Fiber marks the `BaseTheme` of each of its family libraries; an app
 /// extends one and has no need to write it.
 ///
 /// ```dart

@@ -4,7 +4,7 @@
 // ignore_for_file: type=lint
 
 import 'package:flutter/widgets.dart';
-import 'package:fiber_app/fiber_app.dart';
+import 'package:fiber_app/mobile.dart';
 
 import 'package:navigator_example/color_view.dart' as _i0;
 import 'package:navigator_example/counter_view.dart' as _i1;

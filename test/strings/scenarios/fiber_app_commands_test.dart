@@ -64,7 +64,7 @@ void main() {
           '    path: $_fiberApp\n',
       'assets/strings.csv': _csv,
       'lib/main.dart':
-          "import 'package:fiber_app/fiber_app.dart';\n"
+          "import 'package:fiber_app/mobile.dart';\n"
           "import 'package:shop/gen/app/strings.g.dart';\n"
           '\n'
           'final label = S.common.next;\n'

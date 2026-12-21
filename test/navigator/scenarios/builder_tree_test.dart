@@ -366,7 +366,7 @@ void main() {
       final files = {
         'screens.dart':
             "import 'package:flutter/widgets.dart';\n"
-            "import 'package:fiber_app/fiber_app.dart';\n\n"
+            "import 'package:fiber_app/mobile.dart';\n\n"
             "part 'screens_part.dart';\n",
         'screens_part.dart':
             "part of 'screens.dart';\n\n"

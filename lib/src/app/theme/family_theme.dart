@@ -55,10 +55,10 @@ import 'package:flutter/painting.dart';
 /// its borders, its shadows, its opacities, its sizes, its durations, its
 /// easings, its layout and its transitions.
 ///
-/// Each theme library names it `BaseTheme`. The app declares every part
+/// Each family library names it `BaseTheme`. The app declares every part
 /// of its theme as a constant of its `Theme`, which the screens read, and
 /// gives every one of them to this constructor the same way, so that the
-/// theme `AppRoot` holds is the whole theme of the app. `AppRoot` reads
+/// theme the root of the app holds is the whole theme of the app. The root of the app reads
 /// the parts it draws with: the background and the body text, the colors
 /// and the scroll bars of the interaction, and the change of mode of the
 /// transitions. It draws nothing with the other parts, which only the
@@ -76,31 +76,31 @@ abstract base class FamilyTheme<F extends FamilyFonts, I extends FamilyInteracti
   final BaseColors _colors;
   final F _fonts;
   final I _interaction;
-  // Held so that the theme holds every part, given the same way as the others; AppRoot draws nothing with it.
+  // Held so that the theme holds every part, given the same way as the others; the root of the app draws nothing with it.
   // ignore: unused_field
   final BaseSpacing _spacing;
-  // Held so that the theme holds every part, given the same way as the others; AppRoot draws nothing with it.
+  // Held so that the theme holds every part, given the same way as the others; the root of the app draws nothing with it.
   // ignore: unused_field
   final BaseRadii _radii;
-  // Held so that the theme holds every part, given the same way as the others; AppRoot draws nothing with it.
+  // Held so that the theme holds every part, given the same way as the others; the root of the app draws nothing with it.
   // ignore: unused_field
   final BaseBorders _borders;
-  // Held so that the theme holds every part, given the same way as the others; AppRoot draws nothing with it.
+  // Held so that the theme holds every part, given the same way as the others; the root of the app draws nothing with it.
   // ignore: unused_field
   final BaseShadows _shadows;
-  // Held so that the theme holds every part, given the same way as the others; AppRoot draws nothing with it.
+  // Held so that the theme holds every part, given the same way as the others; the root of the app draws nothing with it.
   // ignore: unused_field
   final BaseOpacities _opacities;
-  // Held so that the theme holds every part, given the same way as the others; AppRoot draws nothing with it.
+  // Held so that the theme holds every part, given the same way as the others; the root of the app draws nothing with it.
   // ignore: unused_field
   final BaseSizes _sizes;
-  // Held so that the theme holds every part, given the same way as the others; AppRoot draws nothing with it.
+  // Held so that the theme holds every part, given the same way as the others; the root of the app draws nothing with it.
   // ignore: unused_field
   final BaseDurations _durations;
-  // Held so that the theme holds every part, given the same way as the others; AppRoot draws nothing with it.
+  // Held so that the theme holds every part, given the same way as the others; the root of the app draws nothing with it.
   // ignore: unused_field
   final BaseEasings _easings;
-  // Held so that the theme holds every part, given the same way as the others; AppRoot draws nothing with it.
+  // Held so that the theme holds every part, given the same way as the others; the root of the app draws nothing with it.
   // ignore: unused_field
   final BaseLayout _layout;
   final BaseTransitions _transitions;

@@ -33,7 +33,7 @@ import 'package:fiber_app/src/app/theme/core/shown_theme.dart';
 ///
 /// The widgets the Fiber CLI generates into `lib/gen/widgets/` give each
 /// style that differs between the two systems through it, so one build
-/// serves both and follows the system `AppRoot` adapts to, as
+/// serves both and follows the system `App` adapts to, as
 /// `ThemeFont` does for the styles of text:
 ///
 /// ```dart
@@ -49,10 +49,10 @@ final class MobileStyle<T> {
   /// A value built by [android] on Android and by [ios] on iOS.
   const MobileStyle({required this.android, required this.ios});
 
-  /// The value on the system `AppRoot` adapts to: built by [ios] on iPhones
+  /// The value on the system `App` adapts to: built by [ios] on iPhones
   /// and iPads, by [android] elsewhere.
   ///
   /// Read it in the `build` of a widget, so that it follows the system when
-  /// `AppRoot` builds the widget again.
+  /// `App` builds the widget again.
   T get current => (ShownTheme.current.platform.isApple ? ios : android)();
 }

@@ -170,7 +170,7 @@ void main() {
     expect(
       code,
       contains(
-        "import 'package:fiber_app/fiber_app.dart';\n"
+        "import 'package:fiber_app/mobile.dart';\n"
         "import 'package:services/services.dart' as models1;\n"
         "import 'package:shop/src/product.dart' as models2;\n",
       ),

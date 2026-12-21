@@ -32,7 +32,7 @@ library;
 
 import 'dart:ui_web' as ui_web;
 
-import 'package:fiber_app/fiber_app.dart';
+import 'package:fiber_app/mobile.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 final class _Visitor {

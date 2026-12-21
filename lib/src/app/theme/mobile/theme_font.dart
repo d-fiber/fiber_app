@@ -63,11 +63,11 @@ final class ThemeFont with Parity {
   /// A style that is [font] on Android and on iOS.
   const ThemeFont.all(Font font) : android = font, ios = font;
 
-  /// This style on the system `AppRoot` adapts to: [ios] on iPhones and
+  /// This style on the system `App` adapts to: [ios] on iPhones and
   /// iPads, [android] elsewhere.
   ///
   /// Read it in the `build` of a widget, or in a getter the widget reads
-  /// there, so that it follows the theme when `AppRoot` builds the widget
+  /// there, so that it follows the theme when `App` builds the widget
   /// again.
   TextStyle get style => (ShownTheme.current.platform.isApple ? ios : android).shownStyle;
 
