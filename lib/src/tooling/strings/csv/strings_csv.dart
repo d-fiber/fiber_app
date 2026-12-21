@@ -62,13 +62,15 @@ final class StringsCsv {
   /// `lib/src/common/strings/strings.csv` while the file is still at the
   /// former one. Throws an [UnreadableCsvFile] when the file cannot be
   /// read, and a [MistakeInCsvFile] when it is not UTF-8 or breaks a rule
-  /// of the CSV file of the strings.
+  /// of the CSV file of the strings, a group or an id not written in
+  /// snake_case included, which `dart run fiber_app:fix` rewrites.
   static Future<StringsCsv> read({required String project, required String path}) async {
     if (_formerPlaceOf(project: project, path: path) case final former?) {
       throw CsvAtFormerPlace(former);
     }
     try {
       final text = decodeCsv(await File(pathInProject(project: project, path: path)).readAsBytes());
+      requireKeysInSnakeCase(text);
       return StringsCsv._(path: path, project: project, text: text, table: StringTable.parse(text));
     } on FileSystemException catch (error) {
       throw UnreadableCsvFile(path: path, reason: error.message);

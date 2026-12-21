@@ -55,6 +55,20 @@ String _appWith(Map<String, String> files) {
 }
 
 void main() {
+  test('a strings file whose keys are not in snake_case is refused with the form to write', () async {
+    // Arrange
+    final app = _appWith({'lib/src/common/strings/strings.csv': 'group;id;en\nauth;signIn;Sign in\n'});
+
+    // Act
+    Future<void> read() => StringsCsv.read(project: app, path: 'lib/src/common/strings/strings.csv');
+
+    // Assert
+    await expectLater(
+      read,
+      throwsA(isA<MistakeInCsvFile>().having((error) => error.mistake.message, 'message', contains('"sign_in"'))),
+    );
+  });
+
   test('reads the CSV file at its place in the app', () async {
     // Arrange
     final app = _appWith({'lib/src/common/strings/strings.csv': _csv});

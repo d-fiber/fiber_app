@@ -29,16 +29,23 @@
 
 import 'dart:io';
 
+import 'package:fiber_app/src/tooling/strings/csv/string_keys_migration.dart';
 import 'package:fiber_app_lints/fiber_app_lints.dart';
+import 'package:fiber_app_lints/strings.dart';
 import 'package:fiber_lint/fiber_lint.dart';
 import 'package:fiber_lint/fixer.dart';
 
 /// Applies the quick fixes of the Fiber lint rules to the app package, or to
-/// the files and folders given:
+/// the files and folders given, after writing the groups and the ids of its
+/// strings file in snake_case:
 ///
 /// ```sh
 /// dart run fiber_app:fix
 /// dart run fiber_app:fix lib/tasks
 /// ```
-Future<void> main(List<String> arguments) async =>
-    exitCode = await runFixCommand(arguments: arguments, lints: <Lint>[...commonLints, ...appLints]);
+Future<void> main(List<String> arguments) async {
+  if (StringKeysMigration(Directory.current).run()) {
+    stdout.writeln('The groups and the ids of ${StringsLocation.path} are now written in snake_case.');
+  }
+  exitCode = await runFixCommand(arguments: arguments, lints: <Lint>[...commonLints, ...appLints]);
+}
