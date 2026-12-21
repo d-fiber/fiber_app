@@ -1,3 +1,30 @@
+## 6.0.0
+
+### Breaking changes
+
+* The `name` of a `@NavigatorView` is written in snake_case, like the name of a `@Job` of fiber_services: lowercase letters and digits, in words joined by one underscore, starting with a letter, such as `@NavigatorView(name: 'cart_review')`. The build writes it in lowerCamelCase wherever it becomes code (`context.navigator.cartReview()`, `AppLocations.cartReview()`) and in kebab-case in the path (`/cart-review`). It stops on any other name, such as `'cartReview'`, and the message gives the name to write: `@NavigatorView(name: 'cartReview') must be a snake_case name: write @NavigatorView(name: 'cart_review'), which becomes the method context.navigator.cartReview().` A name whose lowerCamelCase form is a reserved word of Dart, such as `'switch'`, is refused too.
+* The groups and the ids of `lib/src/common/strings/strings.csv` are written in snake_case: `auth;sign_in;Sign in`, not `auth;signIn;Sign in` nor `auth;sign-in;Sign in`. `dart run fiber_app:strings` and the other commands of the strings stop on any other key, and the message gives the key to write. The getters stay the same: `signIn` and `sign_in` both give `S.auth.signIn`.
+* The `tag` and the `name` of a `@Log` group are written in snake_case, as `fiber_log` 3.0.0 requires, which the package now uses: `@Log(tag: 'task_list')`. The getters on `log` stay the same; the entries written before keep their old tag.
+* The `create1`, `create2`... fields of `ProviderMulti2` to `ProviderMulti6` are nullable: they are null for a scope built with the new `withContext` constructor. Calls of the default constructor do not change; code that reads these fields adds a `!` or a null check.
+* Re-exports `fiber_observable` 3.0.0, where `ObservableBoolean` and `ObservableBooleanOrNull` set their value with `set(true)` and `set(false)`: `setTrue()` and `setFalse()` are gone. `dart fix --apply` rewrites the calls.
+
+### Migration
+
+Run `dart fix --apply` for `set(true)` and `set(false)`, then `dart run fiber_app:fix`, then `dart run fiber_app:build`. The fix first writes the keys of `strings.csv` in snake_case, then applies the quick fixes, among them `log_name_format`, which writes the tags and the names of the `@Log` groups in snake_case. The fix of `navigator_view_name_format` writes each name in snake_case with the same words, so nothing else changes: the generated methods and locations, the paths, the deep links and the names of the screens that Analytika records stay the same.
+
+| Before | After | Method and path, unchanged |
+| --- | --- | --- |
+| `@NavigatorView(name: 'addTask')` | `@NavigatorView(name: 'add_task')` | `context.navigator.tasks.addTask()`, `/tasks/add-task` |
+| `@NavigatorView(name: 'stepV2')` | `@NavigatorView(name: 'step_v2')` | `context.navigator.stepV2()`, `/step-v2` |
+| `@NavigatorView(name: 'settings')` | `@NavigatorView(name: 'settings')` | `context.navigator.settings()`, `/settings` |
+
+### Changes
+
+* `lints.yaml` turns on `fiber_app_lints` 2.14.0, and the package requires it: it adds `navigator_view_name_format`, whose quick fix `dart run fiber_app:fix` applies, and `navigator_view_annotation` suggests a name in snake_case; `log_name_format`, with a quick fix, for the `@Log` groups; and `analytika_id_name_format`, without one, since the analytics keep what they recorded under an `AnalytikaId` and a new id starts a new series; the notify checks of 2.12.0 (`duplicate_notify`, `notify_in_loop`, `notify_in_dispose`, `listener_feedback_loop`), the provider and widget checks of 2.13.0 (`provider_depends_on_provider`, `provider_domain_logic`, `duplicate_widget_across_features`, `displayed_enum_literal`, `lazy_list_for_dynamic_data`), and `events_in_app` of 2.14.0.
+* `lints.yaml` turns off the `one_member_abstracts` of Dart, which `one_member_abstracts_outside_logs` of `fiber_app_lints` replaces: a group of log messages annotated with `@Log` may hold one message.
+* Each `ProviderMultiN` has a `withContext` constructor whose `create` functions take the context of their scope: a notifier reads the ones created before it, `create2: (context) => CartSummaryProvider(context.read<CartProvider>())`, and can listen to them. The default constructor is unchanged.
+* Requires the latest `fiber_observable` (3.0.0), `fiber_log` (3.1.0), `fiber_lint` (1.2.9), `fiber_app_analytika` (1.1.0) and `fiber_app_network_media` (1.1.0).
+
 ## 5.2.0
 
 ### Changes

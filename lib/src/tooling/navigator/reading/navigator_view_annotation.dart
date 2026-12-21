@@ -34,7 +34,8 @@ import 'package:source_gen/source_gen.dart';
 /// The builder cannot create a `NavigatorView`, which imports Flutter, so
 /// it reads each field of the constant by its name.
 extension type const NavigatorViewAnnotation(ConstantReader _constant) {
-  /// The name of the view, also the name of its method.
+  /// The name of the view, in snake_case: its method is the same name in
+  /// lowerCamelCase.
   String get name => _constant.read('name').stringValue;
 
   /// Whether the app starts on the view.

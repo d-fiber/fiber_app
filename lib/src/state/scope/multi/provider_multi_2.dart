@@ -51,20 +51,56 @@ import 'package:flutter/widgets.dart';
 /// Each notifier can also be read lower in the tree with
 /// `context.read<P1>()`. The two types must be different.
 final class ProviderMulti2<P1 extends ChangeNotifier, P2 extends ChangeNotifier> extends ProviderMulti {
-  /// Creates notifier 1, once.
-  final P1 Function() create1;
+  /// Creates notifier 1, once, or null when the screen is built with
+  /// [ProviderMulti2.withContext].
+  final P1 Function()? create1;
 
-  /// Creates notifier 2, once.
-  final P2 Function() create2;
+  final P1 Function(BuildContext context)? _create1WithContext;
+
+  /// Creates notifier 2, once, or null when the screen is built with
+  /// [ProviderMulti2.withContext].
+  final P2 Function()? create2;
+
+  final P2 Function(BuildContext context)? _create2WithContext;
 
   /// Builds the screen once. Never rebuilt by `notifyListeners()`.
   final Widget Function(BuildContext context, P1 provider1, P2 provider2) builder;
 
   /// The notifiers created by the `create` functions, given to [builder].
-  const ProviderMulti2({super.key, required this.create1, required this.create2, required this.builder});
+  const ProviderMulti2({
+    super.key,
+    required P1 Function() this.create1,
+    required P2 Function() this.create2,
+    required this.builder,
+  }) : _create1WithContext = null,
+       _create2WithContext = null;
+
+  /// The notifiers created by `create` functions that take the context
+  /// of their scope: each one reads the notifiers created before it, so a
+  /// notifier can depend on another one and listen to it.
+  ///
+  /// ```dart
+  /// ProviderMulti2.withContext(
+  ///   create1: (_) => Provider1(),
+  ///   create2: (context) => Provider2(context.read<Provider1>()),
+  ///   builder: (context, provider1, provider2) => ...,
+  /// );
+  /// ```
+  const ProviderMulti2.withContext({
+    super.key,
+    required P1 Function(BuildContext context) create1,
+    required P2 Function(BuildContext context) create2,
+    required this.builder,
+  }) : create1 = null,
+       create2 = null,
+       _create1WithContext = create1,
+       _create2WithContext = create2;
 
   @override
-  List<ProviderMultiSlot<ChangeNotifier>> get slots => [ProviderMultiSlot<P1>(create1), ProviderMultiSlot<P2>(create2)];
+  List<ProviderMultiSlot<ChangeNotifier>> get slots => [
+    ProviderMultiSlot<P1>(_create1WithContext ?? (_) => create1!()),
+    ProviderMultiSlot<P2>(_create2WithContext ?? (_) => create2!()),
+  ];
 
   @override
   Widget buildScreen(BuildContext context) => builder(context, findNotifier<P1>(context), findNotifier<P2>(context));

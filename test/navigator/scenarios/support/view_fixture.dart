@@ -36,6 +36,7 @@ import 'package:analyzer/dart/analysis/results.dart';
 import 'package:analyzer/diagnostic/diagnostic.dart';
 import 'package:fiber_app/src/tooling/navigator/builders/routes_library_writer.dart';
 import 'package:fiber_app/src/tooling/navigator/model/view_declaration.dart';
+import 'package:fiber_app/src/tooling/navigator/naming/name_cases.dart';
 import 'package:fiber_app/src/tooling/navigator/reading/view_reader.dart';
 import 'package:path/path.dart' as p;
 import 'package:source_gen/source_gen.dart';
@@ -173,8 +174,8 @@ String viewFile({required String body, List<String> imports = const []}) => [
   body,
 ].join('\n');
 
-/// A view [className] named [name] (its class name without `View` when
-/// `null`) whose constructor takes [parameters]
+/// A view [className] named [name] (its class name without `View`, in
+/// snake_case, when `null`) whose constructor takes [parameters]
 /// (`required this.id`) and declares [fields] (`final int id;`).
 String simpleView({
   required String className,
@@ -199,7 +200,7 @@ final class $className extends StatelessWidget {
   imports: imports,
 );
 
-String _lowerFirst(String text) => text.substring(0, 1).toLowerCase() + text.substring(1).replaceAll('View', '');
+String _lowerFirst(String text) => text.replaceAll('View', '').snakeCase;
 
 /// A library of scenario [scenario] that runs [body] against its generated
 /// code, with [imports] of its own.

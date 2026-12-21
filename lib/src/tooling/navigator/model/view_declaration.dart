@@ -52,8 +52,7 @@ final class ViewDeclaration {
   /// The library that declares it (`package:app/shop/product_view.dart`).
   final Uri library;
 
-  /// The name given in `@NavigatorView`, the name of its method in
-  /// `context.navigator`.
+  /// The name given in `@NavigatorView`, in snake_case (`cart_review`).
   final String name;
 
   /// Whether the app starts on this view.
@@ -75,7 +74,11 @@ final class ViewDeclaration {
   /// Whether it is the main view of its folder: named like the folder
   /// (`store` in `lib/store/`), it opens at the path of the folder and with
   /// a call of the folder (`context.navigator.store()`).
-  late final bool isMain = folders.isNotEmpty && folders.last.camelCase == name;
+  late final bool isMain = folders.isNotEmpty && folders.last.camelCase == memberName;
+
+  /// The name of its method in `context.navigator` and in `AppLocations`:
+  /// [name] in lowerCamelCase, `cartReview` for `cart_review`.
+  late final String memberName = name.camelCase;
 
   /// The path that opens it: `/shop/product/:id`.
   late final ViewPath path = ViewPath([

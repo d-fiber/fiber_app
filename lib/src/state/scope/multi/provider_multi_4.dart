@@ -59,17 +59,29 @@ final class ProviderMulti4<
   P4 extends ChangeNotifier
 >
     extends ProviderMulti {
-  /// Creates notifier 1, once.
-  final P1 Function() create1;
+  /// Creates notifier 1, once, or null when the screen is built with
+  /// [ProviderMulti4.withContext].
+  final P1 Function()? create1;
 
-  /// Creates notifier 2, once.
-  final P2 Function() create2;
+  final P1 Function(BuildContext context)? _create1WithContext;
 
-  /// Creates notifier 3, once.
-  final P3 Function() create3;
+  /// Creates notifier 2, once, or null when the screen is built with
+  /// [ProviderMulti4.withContext].
+  final P2 Function()? create2;
 
-  /// Creates notifier 4, once.
-  final P4 Function() create4;
+  final P2 Function(BuildContext context)? _create2WithContext;
+
+  /// Creates notifier 3, once, or null when the screen is built with
+  /// [ProviderMulti4.withContext].
+  final P3 Function()? create3;
+
+  final P3 Function(BuildContext context)? _create3WithContext;
+
+  /// Creates notifier 4, once, or null when the screen is built with
+  /// [ProviderMulti4.withContext].
+  final P4 Function()? create4;
+
+  final P4 Function(BuildContext context)? _create4WithContext;
 
   /// Builds the screen once. Never rebuilt by `notifyListeners()`.
   final Widget Function(BuildContext context, P1 provider1, P2 provider2, P3 provider3, P4 provider4) builder;
@@ -77,19 +89,51 @@ final class ProviderMulti4<
   /// The notifiers created by the `create` functions, given to [builder].
   const ProviderMulti4({
     super.key,
-    required this.create1,
-    required this.create2,
-    required this.create3,
-    required this.create4,
+    required P1 Function() this.create1,
+    required P2 Function() this.create2,
+    required P3 Function() this.create3,
+    required P4 Function() this.create4,
     required this.builder,
-  });
+  }) : _create1WithContext = null,
+       _create2WithContext = null,
+       _create3WithContext = null,
+       _create4WithContext = null;
+
+  /// The notifiers created by `create` functions that take the context
+  /// of their scope: each one reads the notifiers created before it, so a
+  /// notifier can depend on another one and listen to it.
+  ///
+  /// ```dart
+  /// ProviderMulti4.withContext(
+  ///   create1: (_) => Provider1(),
+  ///   create2: (context) => Provider2(context.read<Provider1>()),
+  ///   create3: (context) => Provider3(context.read<Provider2>()),
+  ///   create4: (context) => Provider4(context.read<Provider3>()),
+  ///   builder: (context, provider1, provider2, provider3, provider4) => ...,
+  /// );
+  /// ```
+  const ProviderMulti4.withContext({
+    super.key,
+    required P1 Function(BuildContext context) create1,
+    required P2 Function(BuildContext context) create2,
+    required P3 Function(BuildContext context) create3,
+    required P4 Function(BuildContext context) create4,
+    required this.builder,
+  }) : create1 = null,
+       create2 = null,
+       create3 = null,
+       create4 = null,
+       _create1WithContext = create1,
+       _create2WithContext = create2,
+       _create3WithContext = create3,
+       _create4WithContext = create4;
 
   @override
   List<ProviderMultiSlot<ChangeNotifier>> get slots => [
-    ProviderMultiSlot<P1>(create1),
-    ProviderMultiSlot<P2>(create2),
-    ProviderMultiSlot<P3>(create3),
-    ProviderMultiSlot<P4>(create4),
+    ProviderMultiSlot<P1>(_create1WithContext ?? (_) => create1!()),
+    ProviderMultiSlot<P2>(_create2WithContext ?? (_) => create2!()),
+    ProviderMultiSlot<P3>(_create3WithContext ?? (_) => create3!()),
+    ProviderMultiSlot<P4>(_create4WithContext ?? (_) => create4!()),
   ];
 
   @override

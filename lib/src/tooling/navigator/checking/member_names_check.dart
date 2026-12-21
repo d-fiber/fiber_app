@@ -59,10 +59,10 @@ void checkMemberNames(ViewFolder folder) {
     }
   }
   for (final view in folder.otherViews) {
-    if (holders[view.name] case final holder?) {
+    if (holders[view.memberName] case final holder?) {
       throw ViewNameTakenRefusal(view: view, holder: holder, folder: folder);
     }
-    holders[view.name] = ViewMember(view);
+    holders[view.memberName] = ViewMember(view);
   }
   folder.subfolders.forEach(checkMemberNames);
 }

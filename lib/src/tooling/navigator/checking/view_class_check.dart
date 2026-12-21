@@ -55,12 +55,13 @@ ClassElement viewClassOf(Element view) {
   return view;
 }
 
-/// Checks that [name], given to the `@NavigatorView` of [view], is a
-/// lowerCamelCase name, which becomes its method in `context.navigator`.
+/// Checks that [name], given to the `@NavigatorView` of [view], is in
+/// snake_case and that its lowerCamelCase form, which becomes its method
+/// in `context.navigator`, is a name Dart accepts.
 ///
 /// Throws an [InvalidViewNameRefusal] otherwise.
 void checkViewName({required ClassElement view, required String name}) {
-  if (IdentifierProblem.of(name) != null || name != name.camelCase) {
+  if (!name.isSnakeCase || IdentifierProblem.of(name.camelCase) != null) {
     throw InvalidViewNameRefusal(view: view, name: name);
   }
 }

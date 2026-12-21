@@ -35,13 +35,14 @@ import 'package:flutter/widgets.dart';
 /// that owns it.
 ///
 /// ```dart
-/// final slot = ProviderMultiSlot<CartVM>(CartVM.new);
+/// final slot = ProviderMultiSlot<CartVM>((_) => CartVM());
 /// slot.wrap(child); // a ProviderStateNotifier<CartVM> around child
 /// ```
 @internal
 final class ProviderMultiSlot<P extends ChangeNotifier> {
-  /// Creates the notifier, once, when the scope first builds.
-  final P Function() create;
+  /// Creates the notifier, once, when the scope first builds, from the
+  /// context of the scope, below the notifiers created before it.
+  final P Function(BuildContext context) create;
 
   /// The slot of the notifier that [create] makes, once.
   const ProviderMultiSlot(this.create);
@@ -51,5 +52,5 @@ final class ProviderMultiSlot<P extends ChangeNotifier> {
 
   /// The scope that creates the notifier, owns it and exposes it to
   /// [child].
-  Widget wrap(Widget child) => ProviderStateNotifier<P>(create: (_) => create(), child: child);
+  Widget wrap(Widget child) => ProviderStateNotifier<P>(create: create, child: child);
 }

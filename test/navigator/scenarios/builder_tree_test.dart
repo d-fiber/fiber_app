@@ -245,7 +245,18 @@ void main() {
       expect(outcome.error, contains('same path'));
     });
 
-    for (final name in ['', 'Product', 'product-view', 'class', 'productURL']) {
+    for (final name in [
+      '',
+      'Product',
+      'product-view',
+      'class',
+      'productURL',
+      'productView',
+      'product__view',
+      'product_',
+      '2fa',
+      'do_',
+    ]) {
       test('the name "$name" is refused', () async {
         // Arrange
         final files = {'item_view.dart': simpleView(className: 'ItemView', name: name)};
@@ -254,11 +265,59 @@ void main() {
         final outcome = await fixture.build(scenario: 'bad_name_${name.hashCode}', files: files);
 
         // Assert
-        expect(outcome.error, contains('lowerCamelCase'));
+        expect(outcome.error, contains('must be a snake_case name'));
       });
     }
 
-    for (final name in ['runtimeType', 'noSuchMethod', 'toString', 'pop', 'call']) {
+    test('a name in camelCase is refused with its snake_case form', () async {
+      // Arrange
+      final files = {'item_view.dart': simpleView(className: 'ItemView', name: 'productURL')};
+
+      // Act
+      final outcome = await fixture.build(scenario: 'camel_name', files: files);
+
+      // Assert
+      expect(
+        outcome.error,
+        contains(
+          "@NavigatorView(name: 'productURL') must be a snake_case name: write "
+          "@NavigatorView(name: 'product_url'), which becomes the method context.navigator.productUrl().",
+        ),
+      );
+    });
+
+    test('a name that gives a reserved word is refused without a fix to write', () async {
+      // Arrange
+      final files = {'item_view.dart': simpleView(className: 'ItemView', name: 'switch')};
+
+      // Act
+      final outcome = await fixture.build(scenario: 'reserved_name', files: files);
+
+      // Assert
+      expect(outcome.error, contains("such as 'cart_review' ('switch' is a reserved word of Dart)"));
+    });
+
+    test('a name in snake_case becomes a method in lowerCamelCase', () async {
+      // Arrange
+      final files = {'shop/cart_review_view.dart': simpleView(className: 'CartReviewView', name: 'cart_review')};
+
+      // Act
+      final outcome = await fixture.build(
+        scenario: 'snake_name',
+        files: files,
+        usage: usageOf(
+          scenario: 'snake_name',
+          body: 'context.navigator.shop.cartReview(); AppLocations.shop.cartReview();',
+        ),
+      );
+
+      // Assert
+      expect(outcome.views.single.memberName, 'cartReview');
+      expect(outcome.views.single.path.pattern, '/shop/cart-review');
+      expect(outcome.compileErrors, isEmpty);
+    });
+
+    for (final name in ['runtime_type', 'no_such_method', 'to_string', 'pop', 'call']) {
       test('the name "$name" taken by the generated classes is refused', () async {
         // Arrange
         final files = {'item_view.dart': simpleView(className: 'ItemView', name: name)};
@@ -273,7 +332,7 @@ void main() {
 
     test('a name with a digit gives a kebab path', () async {
       // Arrange
-      final files = {'item_view.dart': simpleView(className: 'ItemView', name: 'stepV2')};
+      final files = {'item_view.dart': simpleView(className: 'ItemView', name: 'step_v2')};
 
       // Act
       final outcome = await fixture.build(scenario: 'digit_name', files: files);
