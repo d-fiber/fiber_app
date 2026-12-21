@@ -42,7 +42,7 @@ import 'package:fiber_app/src/widgets/interaction/haptics/haptics_facet.dart';
 import 'package:fiber_app/src/widgets/interaction/pointer/pointer_facet.dart';
 import 'package:fiber_app/src/widgets/style/context/states.dart';
 import 'package:fiber_app/src/widgets/style/state/state_values.dart';
-import 'package:fiber_app/src/widgets/surface/surface.dart';
+import 'package:fiber_app/src/widgets/surface/raw_surface.dart';
 import 'package:fiber_app/src/widgets/surface/surface_style.dart';
 import 'package:flutter/widgets.dart';
 
@@ -85,7 +85,7 @@ import 'package:flutter/widgets.dart';
 /// disabled surface is drawn at [disabledOpacity] and the keyboard skips
 /// it.
 ///
-/// It is a `Surface` whose style is made of these parameters, with
+/// It is a `RawSurface` whose style is made of these parameters, with
 /// [style] merged over them: every facet of [style] is drawn, and a facet it
 /// sets, such as its background, its overlay, its shape, its size, its
 /// opacity once disabled, its haptics or its cursors, wins over the
@@ -236,7 +236,7 @@ final class RawPressable extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) => Surface(
+  Widget build(BuildContext context) => RawSurface(
     style: _style,
     onTap: onTap,
     onDoubleTap: onDoubleTap,

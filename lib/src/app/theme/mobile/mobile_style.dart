@@ -26,25 +26,33 @@
 // Unauthorized copying or reproduction of this script, in whole or in part,
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
+import 'package:fiber_app/src/app/theme/core/shown_theme.dart';
 
-/// The radio buttons of a theme, one getter each, which the generated `Radio` takes: each `RadioStyle` getter gives a
-/// constructor of `Radio`, such as `Radio.standard(isSelected: state.sort == Sort.date, onSelected: provider.sortByDate)`.
+/// A value of a generated widget of a mobile app, written for Android and
+/// for iOS, such as the style of a switch.
 ///
-/// Fiber reads none of them, so it asks for none: fiber forge generates `lib/gen/widgets/styles/radios.g.dart` from
-/// the values of the theme, every value written out, and the generated widgets read it there; `Theme` does not hold
-/// it. Another radio button is one more getter, and a variant of another one
-/// is written with `copyWith`. Each getter is read as the radio button builds, so that a change of mode shows at once:
+/// The widgets the Fiber CLI generates into `lib/gen/widgets/` give each
+/// style that differs between the two systems through it, so one build
+/// serves both and follows the system `AppRoot` adapts to, as
+/// `ThemeFont` does for the styles of text:
 ///
 /// ```dart
-/// final class Radios extends BaseRadios {
-///   const Radios();
-///
-///   RadioStyle get standard => RadioStyle(
-///     mark: ControlPartStyle(background: BackgroundFacet(fill: States.all(Fill.color(Theme.colors.action.primary)))),
-///   );
-/// }
+/// static SwitchStyle standard() => MobileStyle<SwitchStyle>(ios: _iosStandard, android: _androidStandard).current;
 /// ```
-abstract base class BaseRadios {
-  /// The radio buttons of a theme.
-  const BaseRadios();
+final class MobileStyle<T> {
+  /// Builds the value on Android phones and tablets.
+  final T Function() android;
+
+  /// Builds the value on iPhones and iPads.
+  final T Function() ios;
+
+  /// A value built by [android] on Android and by [ios] on iOS.
+  const MobileStyle({required this.android, required this.ios});
+
+  /// The value on the system `AppRoot` adapts to: built by [ios] on iPhones
+  /// and iPads, by [android] elsewhere.
+  ///
+  /// Read it in the `build` of a widget, so that it follows the system when
+  /// `AppRoot` builds the widget again.
+  T get current => (ShownTheme.current.platform.isApple ? ios : android)();
 }

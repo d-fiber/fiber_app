@@ -43,7 +43,7 @@ typedef ThemeChangeBuilder = Widget Function(ThemeChangeFrame frame);
 /// its [duration]. Nothing moves when the system asks for less motion or
 /// when [duration] is zero, whatever the animation. The app picks it as the
 /// `themeChange` of its `Transitions`, in
-/// `lib/src/common/theme/transitions.dart`: a growing circle, a fade, or a
+/// `lib/gen/theme/transitions.g.dart`: a growing circle, a fade, or a
 /// change it draws itself, each with its duration, written out so that the
 /// pace of the change is read where the change is picked.
 ///

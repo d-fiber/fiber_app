@@ -35,7 +35,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 
 /// The theme `AppRoot` takes: the `BaseTheme` of the theme library of the
-/// app, such as the `Theme` of `lib/src/common/theme/theme.dart`.
+/// app, such as the `Theme` of `lib/gen/theme/theme.g.dart`.
 ///
 /// An app never extends it. It extends the `BaseTheme` of the library of
 /// its family, `package:fiber_app/theme/mobile.dart`,

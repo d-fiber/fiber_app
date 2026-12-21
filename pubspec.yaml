@@ -2,7 +2,7 @@ name: fiber_app
 description: >-
   The app side of a Fiber app in one dependency: provider, navigator, typed
   assets and strings, format, theme, widgets and the test kit.
-version: 6.2.0
+version: 7.0.0
 repository: https://github.com/d-fiber/fiber_app
 
 environment:
@@ -51,7 +51,7 @@ dependencies:
 
 dev_dependencies:
   collection: ^1.19.1
-  fiber_app_spec: ^1.4.0
+  fiber_app_spec: ^1.5.0
   pigeon: ^31.1.0
   sqlite3: ^3.9.3
 
@@ -92,3 +92,4 @@ hooks:
   user_defines:
     sqlite3:
       source: sqlite3mc
+

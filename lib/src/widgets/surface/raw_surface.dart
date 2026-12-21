@@ -62,6 +62,7 @@ import 'package:fiber_app/src/widgets/effect/feedback/feedback_effect.dart';
 import 'package:fiber_app/src/widgets/effect/feedback/has_feedback.dart';
 import 'package:fiber_app/src/widgets/effect/motion/has_motion.dart';
 import 'package:fiber_app/src/widgets/effect/motion/motion_facet.dart';
+import 'package:fiber_app/src/widgets/effect/motion/property_motion.dart';
 import 'package:fiber_app/src/widgets/effect/motion/reduced_motion.dart';
 import 'package:fiber_app/src/widgets/interaction/accessibility/accessibility_facet.dart';
 import 'package:fiber_app/src/widgets/interaction/accessibility/has_accessibility.dart';
@@ -85,6 +86,7 @@ import 'package:fiber_app/src/widgets/style/state/active_states.dart';
 import 'package:fiber_app/src/widgets/surface/feedback/surface_feedback.dart';
 import 'package:fiber_app/src/widgets/surface/feedback/surface_haptics.dart';
 import 'package:fiber_app/src/widgets/surface/look/surface_look.dart';
+import 'package:fiber_app/src/widgets/surface/motion/property_motions.dart';
 import 'package:fiber_app/src/widgets/surface/motion/surface_motion.dart';
 import 'package:fiber_app/src/widgets/surface/painting/fill_painting.dart';
 import 'package:fiber_app/src/widgets/surface/painting/surface_painters.dart';
@@ -104,7 +106,7 @@ import 'package:flutter/widgets.dart';
 /// its cursor and tooltip, its keys and what a screen reader says of it:
 ///
 /// ```dart
-/// Surface(
+/// RawSurface(
 ///   style: const Surfaces().card,
 ///   onTap: provider.open,
 ///   child: TaskRow(task: task),
@@ -126,7 +128,7 @@ import 'package:flutter/widgets.dart';
 /// The highlight, the ripples and the glow of the feedback are laid over the content, cut to the outline. Facets that
 /// only a widget made of several children reads, such as the gaps and the slots of the layout, are read by those
 /// widgets, such as the buttons of Fiber.
-final class Surface extends StatefulWidget {
+final class RawSurface extends StatefulWidget {
   /// The content, drawn over the background and under the border, unless the border goes under it.
   final Widget child;
 
@@ -197,7 +199,7 @@ final class Surface extends StatefulWidget {
   final String? tooltip;
 
   /// A surface around [child] in [style].
-  const Surface({
+  const RawSurface({
     required this.child,
     required this.style,
     super.key,
@@ -233,12 +235,12 @@ final class Surface extends StatefulWidget {
       onTapCancel != null;
 
   @override
-  State<Surface> createState() => _SurfaceState();
+  State<RawSurface> createState() => _RawSurfaceState();
 }
 
-/// The state of a [Surface]: whether it is pressed, hovered or focused, the look it shows and moves toward, and
+/// The state of a [RawSurface]: whether it is pressed, hovered or focused, the look it shows and moves toward, and
 /// its feedback.
-final class _SurfaceState extends State<Surface> with TickerProviderStateMixin {
+final class _RawSurfaceState extends State<RawSurface> with TickerProviderStateMixin {
   bool _isPressed = false;
   bool _isHovered = false;
   bool _isFocused = false;
@@ -252,6 +254,8 @@ final class _SurfaceState extends State<Surface> with TickerProviderStateMixin {
   AnimationController? _shimmer;
   SurfaceMotion _spatialMotion = SurfaceMotion.instant;
   SurfaceMotion _effectsMotion = SurfaceMotion.instant;
+  late final PropertyMotions _properties = PropertyMotions(this);
+  ActiveStates _movedStates = ActiveStates.none;
   SurfaceLook? _from;
   SurfaceLook? _to;
   late final SurfaceFeedback _feedback = SurfaceFeedback(vsync: this);
@@ -334,7 +338,7 @@ final class _SurfaceState extends State<Surface> with TickerProviderStateMixin {
 
   bool get _isActive => widget.isEnabled && !widget.isLoading && widget._hasAction;
 
-  FocusNode get _focusNode => widget.focusNode ?? (_ownFocusNode ??= FocusNode(debugLabel: 'Surface'));
+  FocusNode get _focusNode => widget.focusNode ?? (_ownFocusNode ??= FocusNode(debugLabel: 'RawSurface'));
 
   /// The states the surface is in now.
   ActiveStates get _states {
@@ -374,7 +378,7 @@ final class _SurfaceState extends State<Surface> with TickerProviderStateMixin {
   }
 
   @override
-  void didUpdateWidget(Surface oldWidget) {
+  void didUpdateWidget(RawSurface oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (!_isActive) {
       _isPressed = false;
@@ -397,6 +401,7 @@ final class _SurfaceState extends State<Surface> with TickerProviderStateMixin {
     _shimmer?.dispose();
     _spatial.dispose();
     _effects.dispose();
+    _properties.dispose();
     _ownFocusNode?.dispose();
     super.dispose();
   }
@@ -622,6 +627,9 @@ final class _SurfaceState extends State<Surface> with TickerProviderStateMixin {
   /// Moves toward [target], along the motion of the style, or at once when the system asks for less motion.
   void _moveTo(SurfaceLook target, {required bool isMotionReduced}) {
     final previous = _to;
+    final states = _states;
+    final movedStates = _movedStates;
+    _movedStates = states;
     if (previous == null) {
       _from = target;
       _to = target;
@@ -638,6 +646,13 @@ final class _SurfaceState extends State<Surface> with TickerProviderStateMixin {
     _effectsMotion = isMotionReduced ? effects.reduced(isFaded: isFaded) : effects;
     _spatialMotion.run(_spatial);
     _effectsMotion.run(_effects);
+    _properties.move(
+      motions: motion?.properties ?? const <PropertyMotion>[],
+      from: movedStates,
+      to: states,
+      isMotionReduced: isMotionReduced,
+      isFaded: isFaded,
+    );
   }
 
   SurfaceLook get _current {
@@ -649,6 +664,7 @@ final class _SurfaceState extends State<Surface> with TickerProviderStateMixin {
       to,
       spatial: _spatialMotion.progressOf(_spatial),
       effects: _effectsMotion.progressOf(_effects),
+      properties: _properties.progress,
     );
   }
 
@@ -694,7 +710,7 @@ final class _SurfaceState extends State<Surface> with TickerProviderStateMixin {
     _syncShimmer(isMotionReduced: isMotionReduced);
     final shimmer = _shimmer;
     final visual = ListenableBuilder(
-      listenable: Listenable.merge(<Listenable>[_spatial, _effects, _feedback, ?shimmer]),
+      listenable: Listenable.merge(<Listenable>[_spatial, _effects, ..._properties.listenables, _feedback, ?shimmer]),
       builder: (context, content) => _visual(content!, direction: direction),
       child: widget.child,
     );

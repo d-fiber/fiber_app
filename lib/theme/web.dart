@@ -30,7 +30,7 @@
 /// The theme of a web app, for Chromium, Firefox and Safari.
 ///
 /// An app made for browsers imports this library in the files of its
-/// theme, `lib/src/common/theme/`, and no other theme library: its
+/// theme, `lib/gen/theme/`, and no other theme library: its
 /// `ThemeFont.all` takes one `Font` for every browser. The names are the
 /// same in every
 /// theme library, `BaseTheme`, `BaseColors`, `BaseFonts`, `ThemeFont`,

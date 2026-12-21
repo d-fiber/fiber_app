@@ -134,7 +134,7 @@ void main() {
 
     // Assert
     expect(
-      tester.getSemantics(find.byType(Surface).first),
+      tester.getSemantics(find.byType(RawSurface).first),
       isSemantics(label: 'Done', hasCheckedState: true, isChecked: true),
     );
     semantics.dispose();
@@ -152,7 +152,7 @@ void main() {
 
     // Assert
     expect(
-      tester.getSemantics(find.byType(Surface).first),
+      tester.getSemantics(find.byType(RawSurface).first),
       isSemantics(hasCheckedState: true, isCheckStateMixed: true),
     );
     semantics.dispose();

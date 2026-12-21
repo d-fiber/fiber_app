@@ -58,7 +58,7 @@ SurfaceStyle _bordered(StrokeSides sides, {Shape? shape}) => SurfaceStyle(
 );
 
 RenderObject _painted(WidgetTester tester) =>
-    tester.renderObject(find.descendant(of: find.byType(Surface), matching: find.byType(CustomPaint)).first);
+    tester.renderObject(find.descendant(of: find.byType(RawSurface), matching: find.byType(CustomPaint)).first);
 
 void main() {
   group('fills', () {
@@ -67,7 +67,7 @@ void main() {
       final style = _filled(const Fill.color(_red));
 
       // Act
-      await pumpSurface(tester, Surface(style: style, child: content));
+      await pumpSurface(tester, RawSurface(style: style, child: content));
 
       // Assert
       expect(_painted(tester), paints..path(color: _red));
@@ -78,7 +78,7 @@ void main() {
       final style = _filled(const Fill.gradient(LinearGradient(colors: <Color>[_red, _blue])));
 
       // Act
-      await pumpSurface(tester, Surface(style: style, child: content));
+      await pumpSurface(tester, RawSurface(style: style, child: content));
 
       // Assert
       expect(
@@ -110,7 +110,7 @@ void main() {
 
       for (final fill in fills) {
         // Act
-        await pumpSurface(tester, Surface(style: _filled(fill), child: content));
+        await pumpSurface(tester, RawSurface(style: _filled(fill), child: content));
 
         // Assert
         expect(tester.takeException(), isNull);
@@ -126,7 +126,7 @@ void main() {
       await tester.runAsync(() async {
         await pumpSurface(
           tester,
-          Surface(
+          RawSurface(
             style: _filled(image, shape: const OvalShape()),
             child: content,
           ),
@@ -164,7 +164,7 @@ void main() {
       );
 
       // Act
-      await pumpSurface(tester, const Surface(style: style, child: content));
+      await pumpSurface(tester, const RawSurface(style: style, child: content));
 
       // Assert
       expect(find.byType(BackdropFilter), findsOneWidget);
@@ -190,7 +190,7 @@ void main() {
             // Act
             await pumpSurface(
               tester,
-              Surface(
+              RawSurface(
                 style: _bordered(
                   StrokeSides.all(
                     StrokeSide(
@@ -230,7 +230,7 @@ void main() {
       );
 
       // Act
-      await pumpSurface(tester, Surface(style: style, child: content));
+      await pumpSurface(tester, RawSurface(style: style, child: content));
 
       // Assert
       expect(_painted(tester), paints..path(color: _blue, style: PaintingStyle.stroke));
@@ -261,7 +261,7 @@ void main() {
         // Act
         await pumpSurface(
           tester,
-          Surface(
+          RawSurface(
             style: _bordered(side, shape: const RoundedShape(radius: BorderRadius.all(Radius.circular(4)))),
             child: content,
           ),
@@ -285,9 +285,9 @@ void main() {
       );
 
       // Act
-      await pumpSurface(tester, const Surface(style: style, child: content));
+      await pumpSurface(tester, const RawSurface(style: style, child: content));
       final front = tester
-          .widgetList<CustomPaint>(find.descendant(of: find.byType(Surface), matching: find.byType(CustomPaint)))
+          .widgetList<CustomPaint>(find.descendant(of: find.byType(RawSurface), matching: find.byType(CustomPaint)))
           .first;
 
       // Assert
@@ -321,7 +321,7 @@ void main() {
       );
 
       // Act
-      await pumpSurface(tester, const Surface(style: style, child: content));
+      await pumpSurface(tester, const RawSurface(style: style, child: content));
 
       // Assert
       expect(tester.takeException(), isNull);
@@ -346,7 +346,7 @@ void main() {
 
       for (final mode in ShimmerMode.values) {
         // Act
-        await pumpSurface(tester, Surface(style: style(mode), child: content));
+        await pumpSurface(tester, RawSurface(style: style(mode), child: content));
         await tester.pump(const Duration(milliseconds: 100));
 
         // Assert
@@ -387,7 +387,7 @@ void main() {
       // Act
       await pumpSurface(
         tester,
-        const Surface(
+        const RawSurface(
           style: style,
           child: Text('Hi', key: contentKey),
         ),

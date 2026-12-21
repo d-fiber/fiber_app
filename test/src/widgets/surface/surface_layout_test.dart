@@ -42,12 +42,12 @@ void main() {
       // Act
       await pumpSurface(
         tester,
-        const Surface(style: style, child: content),
+        const RawSurface(style: style, child: content),
         media: const MediaQueryData(size: Size(400, 600), textScaler: TextScaler.linear(2)),
       );
 
       // Assert
-      expect(tester.getSize(find.byType(Surface)), const Size(240, 100));
+      expect(tester.getSize(find.byType(RawSurface)), const Size(240, 100));
     });
 
     testWidgets('fills, hugs, keeps a ratio, stays within its bounds and its least target', (tester) async {
@@ -67,14 +67,14 @@ void main() {
         // Act
         await pumpSurface(
           tester,
-          Surface(
+          RawSurface(
             style: SurfaceStyle(sizing: entry.key),
             child: content,
           ),
         );
 
         // Assert
-        expect(tester.getSize(find.byType(Surface)), entry.value, reason: '${entry.key}');
+        expect(tester.getSize(find.byType(RawSurface)), entry.value, reason: '${entry.key}');
       }
     });
 
@@ -86,7 +86,7 @@ void main() {
         // Act
         await pumpSurface(
           tester,
-          Surface(
+          RawSurface(
             style: SurfaceStyle(sizing: SizingFacet(intrinsicWidth: intrinsic, baseline: 20)),
             child: const Text('Hello', key: contentKey),
           ),
@@ -109,7 +109,7 @@ void main() {
           width: 300,
           child: Row(
             children: <Widget>[
-              Surface(style: style, child: content),
+              RawSurface(style: style, child: content),
               SizedBox(width: 100),
             ],
           ),
@@ -117,7 +117,7 @@ void main() {
       );
 
       // Assert
-      expect(tester.getSize(find.byType(Surface)).width, 200);
+      expect(tester.getSize(find.byType(RawSurface)).width, 200);
     });
   });
 
@@ -130,11 +130,11 @@ void main() {
       );
 
       // Act
-      await pumpSurface(tester, const Surface(style: style, child: content));
+      await pumpSurface(tester, const RawSurface(style: style, child: content));
 
       // Assert
-      expect(tester.getSize(find.byType(Surface)), const Size(210, 110));
-      final surface = tester.getRect(find.byType(Surface));
+      expect(tester.getSize(find.byType(RawSurface)), const Size(210, 110));
+      final surface = tester.getRect(find.byType(RawSurface));
       expect(tester.getBottomRight(find.byKey(contentKey)), surface.bottomRight - const Offset(15, 15));
     });
 
@@ -170,7 +170,7 @@ void main() {
         // Act
         await pumpSurface(
           tester,
-          Surface(
+          RawSurface(
             style: SurfaceStyle(spacing: entry.key),
             child: content,
           ),
@@ -178,7 +178,7 @@ void main() {
         );
 
         // Assert
-        expect(tester.getSize(find.byType(Surface)), entry.value, reason: '${entry.key}');
+        expect(tester.getSize(find.byType(RawSurface)), entry.value, reason: '${entry.key}');
       }
     });
   });
@@ -209,7 +209,7 @@ void main() {
       // Act
       await pumpSurface(
         tester,
-        const Surface(
+        const RawSurface(
           style: style,
           child: Text('Hi', key: contentKey),
         ),
@@ -254,9 +254,9 @@ void main() {
       // Act
       await pumpSurface(
         tester,
-        Surface(style: style, isSelected: true, onTap: () => taps++, onLongPress: () {}, child: content),
+        RawSurface(style: style, isSelected: true, onTap: () => taps++, onLongPress: () {}, child: content),
       );
-      final node = tester.getSemantics(find.byType(Surface));
+      final node = tester.getSemantics(find.byType(RawSurface));
       tester.semantics.tap(find.semantics.byLabel('Wi-Fi'));
       await tester.pump(const Duration(milliseconds: 500));
 
@@ -302,7 +302,7 @@ void main() {
         // Act
         await pumpSurface(
           tester,
-          Surface(
+          RawSurface(
             style: SurfaceStyle(accessibility: accessibility),
             isSelected: true,
             onTap: () {},

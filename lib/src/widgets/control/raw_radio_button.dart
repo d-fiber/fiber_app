@@ -40,7 +40,7 @@ import 'package:fiber_app/src/widgets/interaction/sound/sound_trigger.dart';
 import 'package:fiber_app/src/widgets/style/context/resolve_context.dart';
 import 'package:fiber_app/src/widgets/style/context/states.dart';
 import 'package:fiber_app/src/widgets/style/state/active_states.dart';
-import 'package:fiber_app/src/widgets/surface/surface.dart';
+import 'package:fiber_app/src/widgets/surface/raw_surface.dart';
 import 'package:flutter/widgets.dart';
 
 /// A radio button, one choice among several, drawn from its [style]; the screen that holds the choices knows which
@@ -166,7 +166,7 @@ final class _RawRadioButtonState extends State<RawRadioButton> with SingleTicker
         ),
       );
     }
-    return Surface(
+    return RawSurface(
       style: style.copyWith(
         accessibility: () => controlAccessibilityOf(style, role: SemanticRole.radio, label: widget.semanticLabel),
       ),

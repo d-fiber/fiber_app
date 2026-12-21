@@ -37,7 +37,7 @@ import 'package:fiber_app/src/app/theme/interaction/family_interaction.dart';
 /// Fiber asks for no value: each one has a default, colors that lay
 /// nothing and the scroll bars of the system, which the app replaces with
 /// a plain getter of its own, with no `@override`, in
-/// `lib/src/common/theme/interaction.dart`. `fiber create` writes there
+/// `lib/gen/theme/interaction.g.dart`. `fiber create` writes there
 /// the color of the brand faded and the thickness of the scroll bars. A
 /// finger does not hover, so the hovered color only shows with the pointer
 /// of a tablet. The app changes a value there, and adds its own as new

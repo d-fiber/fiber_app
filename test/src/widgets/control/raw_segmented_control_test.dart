@@ -178,7 +178,7 @@ void main() {
     // Assert
     expect(find.semantics.byLabel('Period'), findsOne);
     expect(
-      tester.getSemantics(find.ancestor(of: find.text('Week'), matching: find.byType(Surface)).first),
+      tester.getSemantics(find.ancestor(of: find.text('Week'), matching: find.byType(RawSurface)).first),
       isSemantics(label: 'Week', hasCheckedState: true, isChecked: true, isInMutuallyExclusiveGroup: true),
     );
     semantics.dispose();

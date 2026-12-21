@@ -30,7 +30,7 @@
 /// The theme of a desktop app, for macOS, Windows and Linux computers.
 ///
 /// An app made for computers imports this library in the files of its
-/// theme, `lib/src/common/theme/`, and no other theme library: it only sees
+/// theme, `lib/gen/theme/`, and no other theme library: it only sees
 /// the sizes made for a mouse, which Fiber fits to macOS, Windows or Linux
 /// as the app runs on one, and a `ThemeFont` that takes a `Font` for
 /// `macos`, `windows` and `linux`, or one for the three with
@@ -74,6 +74,7 @@ export 'package:fiber_app/src/app/theme/desktop/base_fonts.dart';
 export 'package:fiber_app/src/app/theme/desktop/base_icon_sizes.dart';
 export 'package:fiber_app/src/app/theme/desktop/base_interaction.dart';
 export 'package:fiber_app/src/app/theme/desktop/base_theme.dart';
+export 'package:fiber_app/src/app/theme/desktop/desktop_style.dart';
 export 'package:fiber_app/src/app/theme/desktop/family_icons.g.dart';
 export 'package:fiber_app/src/app/theme/desktop/theme_font.dart';
 export 'package:fiber_app/src/app/theme/desktop/theme_icon.dart';

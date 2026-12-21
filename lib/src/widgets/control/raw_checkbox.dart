@@ -39,7 +39,7 @@ import 'package:fiber_app/src/widgets/interaction/haptics/haptic_trigger.dart';
 import 'package:fiber_app/src/widgets/interaction/sound/sound_trigger.dart';
 import 'package:fiber_app/src/widgets/style/context/resolve_context.dart';
 import 'package:fiber_app/src/widgets/style/state/active_states.dart';
-import 'package:fiber_app/src/widgets/surface/surface.dart';
+import 'package:fiber_app/src/widgets/surface/raw_surface.dart';
 import 'package:flutter/widgets.dart';
 
 /// A checkbox that checks or unchecks an item, drawn from its [style], with the dash of a mixed value.
@@ -162,7 +162,7 @@ final class _RawCheckboxState extends State<RawCheckbox> with SingleTickerProvid
         ? Size(markSizing!.width!, markSizing.height!)
         : size;
     final mark = widget.isIndeterminate ? Mark.dash : indicator?.mark ?? Mark.check;
-    return Surface(
+    return RawSurface(
       style: style.copyWith(
         accessibility: () => controlAccessibilityOf(style, role: SemanticRole.checkbox, label: widget.semanticLabel),
       ),

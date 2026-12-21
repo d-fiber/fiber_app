@@ -42,11 +42,12 @@ import 'package:flutter/widgets.dart';
 /// runs, drawn from the indicator facet of their style; a screen shows one on its own this way:
 ///
 /// ```dart
-/// Spinner(kind: LoaderKind.dots, size: Theme.sizes.icon.standard, semanticLabel: S.common.loading);
+/// RawSpinner(kind: LoaderKind.dots, size: Theme.sizes.icon.standard, semanticLabel: S.common.loading);
 /// ```
 ///
-/// A spinner keeps turning when the system asks for less motion: it is the only sign that something is under way.
-final class Spinner extends StatefulWidget {
+/// When the system asks for less motion, a spinner that is [isEssential] keeps turning, twice slower, since it is the
+/// only sign that something is under way; any other one stands still.
+final class RawSpinner extends StatefulWidget {
   /// How the spinner moves: an arc that turns when null.
   final LoaderKind? kind;
 
@@ -75,8 +76,12 @@ final class Spinner extends StatefulWidget {
   /// What a screen reader says of the spinner; nothing when null, as inside a button that says it already.
   final String? semanticLabel;
 
+  /// Whether the spinner keeps turning, slower, when the system asks for less motion, as a loader that tells that
+  /// something is under way must; it stands still when false.
+  final bool isEssential;
+
   /// A spinner.
-  const Spinner({
+  const RawSpinner({
     super.key,
     this.kind,
     this.size,
@@ -87,24 +92,49 @@ final class Spinner extends StatefulWidget {
     this.color,
     this.period,
     this.semanticLabel,
+    this.isEssential = true,
   });
 
   @override
-  State<Spinner> createState() => _SpinnerState();
+  State<RawSpinner> createState() => _RawSpinnerState();
 }
 
-final class _SpinnerState extends State<Spinner> with SingleTickerProviderStateMixin {
+final class _RawSpinnerState extends State<RawSpinner> with SingleTickerProviderStateMixin {
   static const Duration _defaultPeriod = Duration(seconds: 1);
   static const double _defaultSize = 24;
 
-  late final AnimationController _turn = AnimationController(vsync: this, duration: _period)..repeat();
+  late final AnimationController _turn = AnimationController(vsync: this, duration: _period);
 
-  Duration get _period => widget.period ?? _defaultPeriod;
+  bool _isMotionReduced = false;
+
+  Duration get _period {
+    final period = widget.period ?? _defaultPeriod;
+    return _isMotionReduced ? period * 2 : period;
+  }
+
+  bool get _isTurning => !_isMotionReduced || widget.isEssential;
 
   @override
-  void didUpdateWidget(Spinner oldWidget) {
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _isMotionReduced = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+    _sync();
+  }
+
+  @override
+  void didUpdateWidget(RawSpinner oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (_turn.duration != _period) {
+    _sync();
+  }
+
+  /// Turns at the period of the moment, or stands still when the system asks for less motion and the spinner is
+  /// not essential.
+  void _sync() {
+    if (!_isTurning) {
+      _turn.stop();
+      return;
+    }
+    if (_turn.duration != _period || !_turn.isAnimating) {
       _turn
         ..duration = _period
         ..repeat();
@@ -128,7 +158,7 @@ final class _SpinnerState extends State<Spinner> with SingleTickerProviderStateM
     Widget spinner = SizedBox.fromSize(
       size: extent,
       child: CustomPaint(
-        painter: SpinnerPainter(
+        painter: RawSpinnerPainter(
           kind: kind,
           turn: _turn,
           strokeWidth: strokeWidth,
@@ -147,7 +177,7 @@ final class _SpinnerState extends State<Spinner> with SingleTickerProviderStateM
 
 /// Paints one frame of a spinner of [kind], at the progress of [turn] through one period.
 @visibleForTesting
-final class SpinnerPainter extends CustomPainter {
+final class RawSpinnerPainter extends CustomPainter {
   /// How the spinner moves.
   final LoaderKind kind;
 
@@ -170,7 +200,7 @@ final class SpinnerPainter extends CustomPainter {
   final TextDirection textDirection;
 
   /// A painter that repaints as [turn] moves.
-  SpinnerPainter({
+  RawSpinnerPainter({
     required this.kind,
     required this.turn,
     required this.strokeWidth,
@@ -330,7 +360,7 @@ final class SpinnerPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(SpinnerPainter oldDelegate) =>
+  bool shouldRepaint(RawSpinnerPainter oldDelegate) =>
       oldDelegate.kind != kind ||
       oldDelegate.strokeWidth != strokeWidth ||
       oldDelegate.strokeCap != strokeCap ||

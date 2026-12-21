@@ -26,26 +26,58 @@
 // Unauthorized copying or reproduction of this script, in whole or in part,
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
+import 'package:fiber_app/src/app/platform/device_platform.dart';
+import 'package:fiber_app/src/app/theme/core/shown_theme.dart';
+import 'package:fiber_app/theme/mobile.dart';
+import 'package:flutter_test/flutter_test.dart';
 
-/// The checkboxs of a theme, one getter each, which the generated `Checkbox` takes: each `CheckboxStyle` getter gives a
-/// constructor of `Checkbox`, such as `Checkbox.standard(isChecked: task.isDone, onChanged: provider.setDone)`.
-///
-/// Fiber reads none of them, so it asks for none: fiber forge generates `lib/gen/widgets/styles/checkboxes.g.dart` from
-/// the values of the theme, every value written out, and the generated widgets read it there; `Theme` does not hold
-/// it. Another checkbox is one more getter, and a variant of another one
-/// is written with `copyWith`. Each getter is read as the checkbox builds, so that a change of mode shows at once:
-///
-/// ```dart
-/// final class Checkboxes extends BaseCheckboxes {
-///   const Checkboxes();
-///
-///   CheckboxStyle get standard => CheckboxStyle(
-///     indicator: const IndicatorFacet(mark: Mark.check),
-///     mark: ControlPartStyle(background: BackgroundFacet(fill: States.all(Fill.color(Theme.colors.action.onPrimary)))),
-///   );
-/// }
-/// ```
-abstract base class BaseCheckboxes {
-  /// The checkboxs of a theme.
-  const BaseCheckboxes();
+const MobileStyle<String> _style = MobileStyle<String>(android: _android, ios: _ios);
+
+String _android() => 'android';
+
+String _ios() => 'ios';
+
+void _show(DevicePlatform platform) {
+  ShownTheme.current.adaptedPlatform = platform;
+  addTearDown(ShownTheme.current.reset);
+}
+
+void main() {
+  group('MobileStyle', () {
+    test('builds the iOS value on an iPhone', () {
+      // Arrange
+      _show(DevicePlatform.ios);
+
+      // Act
+      final value = _style.current;
+
+      // Assert
+      expect(value, 'ios');
+    });
+
+    test('builds the Android value on Android', () {
+      // Arrange
+      _show(DevicePlatform.android);
+
+      // Act
+      final value = _style.current;
+
+      // Assert
+      expect(value, 'android');
+    });
+
+    test('follows the system when it changes', () {
+      // Arrange
+      _show(DevicePlatform.ios);
+      final before = _style.current;
+
+      // Act
+      ShownTheme.current.adaptedPlatform = DevicePlatform.android;
+      final after = _style.current;
+
+      // Assert
+      expect(before, 'ios');
+      expect(after, 'android');
+    });
+  });
 }

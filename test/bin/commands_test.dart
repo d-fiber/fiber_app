@@ -173,6 +173,19 @@ void main() {
     });
   }
 
+  test('build writes the strings of the app before it runs build_runner', () async {
+    // Arrange
+    final app = appWith({'lib/src/common/strings/strings.csv': _csv});
+
+    // Act
+    final result = await runBin(script: 'build', arguments: ['--help'], app: app);
+
+    // Assert
+    expect(result.exitCode, 0);
+    expect(result.stdout, contains('lib/gen/app/strings.g.dart'));
+    expect(File(p.join(app, 'lib/gen/app/strings.g.dart')).existsSync(), isTrue);
+  });
+
   test('theme_unused reads an app whose theme every file reads', () async {
     // Arrange
     final app = appWith({'lib/main.dart': 'void main() {}\n', 'pubspec.yaml': 'name: shop\n'});
@@ -195,6 +208,23 @@ void main() {
     // Assert
     expect(result.exitCode, 64);
     expect(result.stderr, contains('Usage: dart run fiber_app:theme_clean [--include-test] [--dry-run] [--yes]'));
+  });
+  test('theme_clean refuses an app whose theme is generated in lib/gen/theme, and removes nothing', () async {
+    // Arrange
+    const theme = '// GENERATED CODE - DO NOT MODIFY BY HAND\n';
+    final app = appWith({
+      'lib/main.dart': 'void main() {}\n',
+      'lib/gen/theme/theme.g.dart': theme,
+      'pubspec.yaml': 'name: shop\n',
+    });
+
+    // Act
+    final result = await runBin(script: 'theme_clean', arguments: ['--yes'], app: app);
+
+    // Assert
+    expect(result.exitCode, 64);
+    expect(result.stderr, contains('remove them in fiber forge'));
+    expect(File(p.join(app, 'lib/gen/theme/theme.g.dart')).readAsStringSync(), theme);
   });
   test('theme_clean refuses an app whose theme fiber forge writes, and removes nothing', () async {
     // Arrange

@@ -141,6 +141,7 @@ export 'package:material_ui/material_ui.dart'
         CharacterActivator,
         Expanded,
         ListView,
+        NeverScrollableScrollPhysics,
         Axis,
         MainAxisSize,
         MainAxisAlignment,

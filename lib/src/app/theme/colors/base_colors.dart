@@ -39,7 +39,7 @@ import 'package:flutter/widgets.dart';
 /// Fiber asks for the three families it reads itself, each with its
 /// `primary` color: [action], the brand, [background], behind every page,
 /// and [text], the color of every text. Every other family and every other
-/// color is the app's own getter in `lib/src/common/theme/colors.dart`,
+/// color is the app's own getter in `lib/gen/theme/colors.g.dart`,
 /// which `fiber create` fills with a full set: the app renames, adds or
 /// removes them as it likes. A family typed with the app's own class, such
 /// as `ActionColors get action`, gives the colors the app adds to it as

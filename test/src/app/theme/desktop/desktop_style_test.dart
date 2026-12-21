@@ -26,33 +26,44 @@
 // Unauthorized copying or reproduction of this script, in whole or in part,
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
+import 'package:fiber_app/src/app/platform/device_platform.dart';
+import 'package:fiber_app/src/app/theme/core/shown_theme.dart';
+import 'package:fiber_app/theme/desktop.dart';
+import 'package:flutter_test/flutter_test.dart';
 
-import 'package:fiber_app/src/tooling/widgets/model/themed_widgets.dart';
+const DesktopStyle<String> _style = DesktopStyle<String>(macos: _macos, windows: _windows, linux: _linux);
 
-/// [buildYaml], the `build.yaml` of fiber_app, with the outputs of the
-/// builder `widgets` written from [widgetsFilePaths], so that the outputs it
-/// declares never drift from the files the writer writes.
-///
-/// `dart run tool/build_yaml.dart` writes the file back; a test checks that
-/// it is already up to date.
-///
-/// ```dart
-/// File('build.yaml').writeAsStringSync(withWidgetsOutputs(File('build.yaml').readAsStringSync()));
-/// ```
-///
-/// Throws a [FormatException] when [buildYaml] declares no builder
-/// `widgets` with its `build_extensions` on one line.
-String withWidgetsOutputs(String buildYaml) {
-  final section = RegExp(
-    r'^  widgets:\n(?:    .*\n)*?    build_extensions: .*$',
-    multiLine: true,
-  ).firstMatch(buildYaml);
-  if (section == null) throw const FormatException('build.yaml declares no builder widgets with its build_extensions.');
-  final outputs = [for (final path in widgetsFilePaths) '"gen/widgets/$path"'].join(', ');
-  final block = section.group(0) ?? '';
-  final updated = block.replaceFirst(
-    RegExp(r'    build_extensions: .*$'),
-    '    build_extensions: {"\$lib\$": [$outputs]}',
-  );
-  return buildYaml.replaceRange(section.start, section.end, updated);
+String _macos() => 'macos';
+
+String _windows() => 'windows';
+
+String _linux() => 'linux';
+
+void _show(DevicePlatform platform) {
+  ShownTheme.current.adaptedPlatform = platform;
+  addTearDown(ShownTheme.current.reset);
+}
+
+void main() {
+  group('DesktopStyle', () {
+    final expected = <DevicePlatform, String>{
+      DevicePlatform.macos: 'macos',
+      DevicePlatform.windows: 'windows',
+      DevicePlatform.linux: 'linux',
+      DevicePlatform.ios: 'macos',
+      DevicePlatform.android: 'windows',
+    };
+    for (final MapEntry(key: platform, value: name) in expected.entries) {
+      test('builds the $name value on ${platform.name}', () {
+        // Arrange
+        _show(platform);
+
+        // Act
+        final value = _style.current;
+
+        // Assert
+        expect(value, name);
+      });
+    }
+  });
 }

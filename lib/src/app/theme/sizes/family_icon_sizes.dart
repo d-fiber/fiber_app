@@ -37,7 +37,7 @@ import 'package:flutter/foundation.dart';
 ///
 /// Each theme library names it `BaseIconSizes`, since a finger, a mouse
 /// and a page do not read an icon at the same size. The app extends it
-/// with its group of icon sizes in `lib/src/common/theme/sizes.dart`,
+/// with its group of icon sizes in `lib/gen/theme/sizes.g.dart`,
 /// where `fiber create` writes a scale from `small` to `large`. Fiber gives
 /// [standard] itself, as the guidelines of the system the app runs on draw
 /// an icon, and the generated `Icon` draws at it unless a screen gives a

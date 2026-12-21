@@ -34,7 +34,7 @@ import 'package:fiber_app/src/app/theme/change/theme_change_animation.dart';
 ///
 /// Fiber asks for [themeChange], which it plays itself when the system
 /// switches mode. The app writes it in
-/// `lib/src/common/theme/transitions.dart`, the animation with its
+/// `lib/gen/theme/transitions.g.dart`, the animation with its
 /// duration, and adds there the transitions of its own:
 ///
 /// ```dart

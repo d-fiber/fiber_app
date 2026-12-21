@@ -33,7 +33,7 @@
 ///
 /// They are not steps of the scale of spaces: a page keeps its padding
 /// when the spaces between its items change, so they live apart, in
-/// `lib/src/common/theme/layout.dart`, each an `EdgeInsets` a `Padding`
+/// `lib/gen/theme/layout.g.dart`, each an `EdgeInsets` a `Padding`
 /// takes as it is, which the `Gap` and the `Separator` the build generates
 /// from the spaces leave out. Fiber reads none of them, so it asks for
 /// none: the app changes, renames, adds or removes a value there:

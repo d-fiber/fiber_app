@@ -60,7 +60,7 @@ final class RawIconButton extends StatelessWidget {
   /// Called on a long press; a future shows the loader until it ends.
   final FutureOr<void> Function()? onLongPress;
 
-  /// The widget shown in place of the icon while the action runs: a `Spinner` drawn from the indicator facet
+  /// The widget shown in place of the icon while the action runs: a `RawSpinner` drawn from the indicator facet
   /// of the style when null.
   final Widget? loader;
 

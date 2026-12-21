@@ -34,7 +34,7 @@
 /// The part is named `Easings`, not `Curves`, so that the class of the app
 /// leaves the `Curves` of Flutter in reach. Fiber reads no easing itself,
 /// so it asks for none: every easing is the app's own getter in
-/// `lib/src/common/theme/easings.dart`, which `fiber create` fills with the
+/// `lib/gen/theme/easings.g.dart`, which `fiber create` fills with the
 /// curves of the guidelines of the family, each written as its `Cubic`, so
 /// that the file shows the curve it gives. The app changes, renames, adds
 /// or removes an easing there:

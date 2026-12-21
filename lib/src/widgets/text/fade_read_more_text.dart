@@ -75,6 +75,22 @@ final class _FadeReadMoreTextState extends State<FadeReadMoreText> with SingleTi
   late final Animation<double> _opening = CurvedAnimation(parent: _controller, curve: Curves.easeInOut);
   bool _isOpen = false;
 
+  /// The time the text takes to open or close: none when the system asks for less motion.
+  Duration get _duration =>
+      (MediaQuery.maybeDisableAnimationsOf(context) ?? false) ? Duration.zero : widget.readMore.duration;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _controller.duration = _duration;
+  }
+
+  @override
+  void didUpdateWidget(FadeReadMoreText oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    _controller.duration = _duration;
+  }
+
   @override
   void dispose() {
     _controller.dispose();
@@ -119,11 +135,8 @@ final class _FadeReadMoreTextState extends State<FadeReadMoreText> with SingleTi
             withClickCursor(
               GestureDetector(
                 onTap: _toggle,
-                child: AnimatedSize(
-                  alignment: Alignment.topCenter,
-                  duration: widget.readMore.duration,
-                  curve: Curves.easeInOut,
-                  child: ConstrainedBox(
+                child: _sized(
+                  ConstrainedBox(
                     constraints: _isOpen ? const BoxConstraints() : BoxConstraints(maxHeight: closed.height),
                     child: _fading(text),
                   ),
@@ -137,6 +150,11 @@ final class _FadeReadMoreTextState extends State<FadeReadMoreText> with SingleTi
       },
     );
   }
+
+  /// [child], which grows and shrinks over [_duration], or at once when the system asks for less motion.
+  Widget _sized(Widget child) => _duration == Duration.zero
+      ? child
+      : AnimatedSize(alignment: Alignment.topCenter, duration: _duration, curve: Curves.easeInOut, child: child);
 
   /// Where a text that fits sits above the room of its button, after its
   /// [TextAlign].

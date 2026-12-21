@@ -37,9 +37,9 @@ const TextStyle _style = TextStyle(fontSize: 14, color: Color(0xFF111111));
 const Color _link = Color(0xFF1680D1);
 final String _long = List<String>.filled(60, 'word').join(' ');
 
-Future<void> _pump(WidgetTester tester, Widget text) => tester.pumpWidget(
+Future<void> _pump(WidgetTester tester, Widget text, {bool isMotionReduced = false}) => tester.pumpWidget(
   MediaQuery(
-    data: const MediaQueryData(size: Size(200, 600)),
+    data: MediaQueryData(size: const Size(200, 600), disableAnimations: isMotionReduced),
     child: Directionality(
       textDirection: TextDirection.ltr,
       child: Align(
@@ -141,6 +141,26 @@ void main() {
     // Assert
     expect(tester.getSize(find.byType(RawText)).height, greaterThan(closedHeight));
   });
+
+  for (final readMore in const <ReadMore>[
+    ReadMore.inline(more: 'More', less: 'Less', maxLines: 2),
+    ReadMore.fade(more: 'More', maxLines: 2),
+  ]) {
+    testWidgets('opens at once when the system asks for less motion, with ${readMore.runtimeType}', (tester) async {
+      // Arrange
+      await _pump(tester, RawText(_long, style: _style, readMore: readMore), isMotionReduced: true);
+      final closedHeight = tester.getSize(find.byType(RawText)).height;
+
+      // Act
+      await tester.tap(find.textContaining('More', findRichText: true).first);
+      await tester.pump();
+      await tester.pump();
+
+      // Assert
+      expect(tester.getSize(find.byType(RawText)).height, greaterThan(closedHeight));
+      expect(tester.hasRunningAnimations, isFalse);
+    });
+  }
 
   testWidgets('shows the button of the app instead of its words', (tester) async {
     // Arrange

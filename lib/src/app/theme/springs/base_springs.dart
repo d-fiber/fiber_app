@@ -37,7 +37,7 @@ import 'package:fiber_app/src/values/motion/spring_token.dart';
 /// widget moves alike and the theme changes them all at once. Spatial
 /// springs move, grow and morph, and may bounce; effect springs fade and
 /// change colors, and never bounce. Fiber reads them, so each is an
-/// abstract getter the app writes in `lib/src/common/theme/springs.dart`,
+/// abstract getter the app writes in `lib/gen/theme/springs.g.dart`,
 /// which `fiber create` fills with the springs of Material 3; `Theme` holds
 /// the part as `static const Springs springs = Springs();` and gives it to
 /// `BaseTheme` as `springs: springs`. A theme that gives none moves with

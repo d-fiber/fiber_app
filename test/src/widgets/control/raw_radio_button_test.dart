@@ -125,7 +125,7 @@ void main() {
 
     // Assert
     expect(
-      tester.getSemantics(find.byType(Surface).first),
+      tester.getSemantics(find.byType(RawSurface).first),
       isSemantics(label: 'By date', hasCheckedState: true, isChecked: true, isInMutuallyExclusiveGroup: true),
     );
     semantics.dispose();

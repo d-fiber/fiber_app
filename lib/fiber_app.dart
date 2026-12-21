@@ -44,16 +44,12 @@
 /// whose `get()` decodes them), and the widgets with no look of their own,
 /// `RawText`, `RawRichText`, `RawLinkText`, `RawGap`,
 /// `RawSeparator`, `RawIcon`, `RawPressable` and `RawBounceable`,
-/// which take their style from outside. This package
+/// which take their style from outside: `fiber build` writes the app's
+/// `Text`, `Icon`, `Pressable` and the other widgets on them into
+/// `lib/gen/widgets/`, from the catalogue of the Fiber CLI. This package
 /// also declares the builders of the routes, `fiber_app|views` and
-/// `fiber_app|routes`, and of the widgets, `fiber_app|widgets`, so that an
-/// app that depends on it gets `lib/gen/app/routes.g.dart` and
-/// `lib/gen/widgets/`, its `Text`, `RichText`, `LinkText`, `Gap` and
-/// `Separator` named after its theme, its `Icon`, one constructor per
-/// icon of its family, and its `Pressable` and `Bounceable`, in the
-/// interaction and the pace of its theme, one file each in the tree of the
-/// widgets above and one barrel, `lib/gen/widgets/widgets.g.dart`, to
-/// import them, with nothing to set up, and
+/// `fiber_app|routes`, so that an app that depends on it gets
+/// `lib/gen/app/routes.g.dart` with nothing to set up, and
 /// those of the log messages and of the `@Env` classes.
 ///
 /// Once `main` started the services, then the `AppRoot` below, a
@@ -354,9 +350,11 @@ export 'package:fiber_app/src/widgets/effect/effects/transformation.dart';
 export 'package:fiber_app/src/widgets/effect/feedback/feedback_effect.dart';
 export 'package:fiber_app/src/widgets/effect/feedback/feedback_facet.dart';
 export 'package:fiber_app/src/widgets/effect/feedback/has_feedback.dart';
+export 'package:fiber_app/src/widgets/effect/motion/animated_property.dart';
 export 'package:fiber_app/src/widgets/effect/motion/content_swap.dart';
 export 'package:fiber_app/src/widgets/effect/motion/has_motion.dart';
 export 'package:fiber_app/src/widgets/effect/motion/motion_facet.dart';
+export 'package:fiber_app/src/widgets/effect/motion/property_motion.dart';
 export 'package:fiber_app/src/widgets/effect/motion/reduced_motion.dart';
 export 'package:fiber_app/src/widgets/effect/scroll_effect/has_scroll_effect.dart';
 export 'package:fiber_app/src/widgets/effect/scroll_effect/pinning.dart';
@@ -480,7 +478,7 @@ export 'package:fiber_app/src/widgets/interaction/swipe_actions/swipe_reveal.dar
 export 'package:fiber_app/src/widgets/layout/raw_gap.dart';
 export 'package:fiber_app/src/widgets/layout/raw_separator.dart';
 export 'package:fiber_app/src/widgets/layout/visible_if.dart';
-export 'package:fiber_app/src/widgets/loader/spinner.dart' show Spinner;
+export 'package:fiber_app/src/widgets/loader/raw_spinner.dart' show RawSpinner;
 export 'package:fiber_app/src/widgets/style/context/context_condition.dart';
 export 'package:fiber_app/src/widgets/style/context/context_variant.dart';
 export 'package:fiber_app/src/widgets/style/context/control_size.dart';
@@ -505,7 +503,7 @@ export 'package:fiber_app/src/widgets/style/state/custom_state.dart';
 export 'package:fiber_app/src/widgets/style/state/state_event.dart';
 export 'package:fiber_app/src/widgets/style/state/state_values.dart';
 export 'package:fiber_app/src/widgets/style/state/style_state.dart';
-export 'package:fiber_app/src/widgets/surface/surface.dart';
+export 'package:fiber_app/src/widgets/surface/raw_surface.dart';
 export 'package:fiber_app/src/widgets/surface/surface_style.dart';
 export 'package:fiber_app/src/widgets/text/raw_link_text.dart';
 export 'package:fiber_app/src/widgets/text/raw_rich_text.dart';

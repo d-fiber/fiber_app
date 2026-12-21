@@ -28,7 +28,7 @@
 // in legal action.
 
 import 'package:fiber_app/fiber_app.dart';
-import 'package:fiber_app/src/widgets/loader/spinner.dart';
+import 'package:fiber_app/src/widgets/loader/raw_spinner.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -42,10 +42,10 @@ Future<void> _pump(WidgetTester tester, Widget spinner) => tester.pumpWidget(
   ),
 );
 
-SpinnerPainter _painterOf(WidgetTester tester) => tester
-    .widgetList<CustomPaint>(find.descendant(of: find.byType(Spinner), matching: find.byType(CustomPaint)))
+RawSpinnerPainter _painterOf(WidgetTester tester) => tester
+    .widgetList<CustomPaint>(find.descendant(of: find.byType(RawSpinner), matching: find.byType(CustomPaint)))
     .map((paint) => paint.painter)
-    .whereType<SpinnerPainter>()
+    .whereType<RawSpinnerPainter>()
     .single;
 
 void main() {
@@ -54,7 +54,7 @@ void main() {
       // Act
       await _pump(
         tester,
-        Spinner(kind: kind, size: 32, fill: const Fill.color(_red), trackFill: const Fill.color(_blue)),
+        RawSpinner(kind: kind, size: 32, fill: const Fill.color(_red), trackFill: const Fill.color(_blue)),
       );
       await tester.pump(const Duration(milliseconds: 250));
       await tester.pump(const Duration(milliseconds: 500));
@@ -62,7 +62,7 @@ void main() {
       // Assert
       expect(tester.takeException(), isNull, reason: '$kind');
       expect(
-        tester.renderObject(find.descendant(of: find.byType(Spinner), matching: find.byType(CustomPaint))),
+        tester.renderObject(find.descendant(of: find.byType(RawSpinner), matching: find.byType(CustomPaint))),
         paints..something((method, arguments) => '$method'.contains('draw')),
         reason: '$kind',
       );
@@ -71,10 +71,10 @@ void main() {
 
   testWidgets('a linear loader is as long as its size and as high as its stroke', (tester) async {
     // Act
-    await _pump(tester, const Spinner(kind: LoaderKind.linear, size: 100, strokeWidth: 4));
+    await _pump(tester, const RawSpinner(kind: LoaderKind.linear, size: 100, strokeWidth: 4));
 
     // Assert
-    expect(tester.getSize(find.byType(Spinner)), const Size(100, 4));
+    expect(tester.getSize(find.byType(RawSpinner)), const Size(100, 4));
   });
 
   testWidgets('takes the size and the color of the icons around it, then a tenth of its size as its stroke', (
@@ -85,13 +85,13 @@ void main() {
       tester,
       const IconTheme(
         data: IconThemeData(size: 40, color: _blue),
-        child: Spinner(),
+        child: RawSpinner(),
       ),
     );
 
     // Assert
     final painter = _painterOf(tester);
-    expect(tester.getSize(find.byType(Spinner)), const Size.square(40));
+    expect(tester.getSize(find.byType(RawSpinner)), const Size.square(40));
     expect(painter.kind, LoaderKind.circular);
     expect(painter.strokeWidth, 4);
     expect(painter.strokeCap, StrokeCap.round);
@@ -104,13 +104,13 @@ void main() {
       tester,
       const DefaultTextStyle(
         style: TextStyle(color: _red),
-        child: Spinner(),
+        child: RawSpinner(),
       ),
     );
 
     // Assert
     expect(_painterOf(tester).fill, const Fill.color(_red));
-    expect(tester.getSize(find.byType(Spinner)), const Size.square(24));
+    expect(tester.getSize(find.byType(RawSpinner)), const Size.square(24));
   });
 
   testWidgets('says its label to a screen reader, and nothing without one', (tester) async {
@@ -118,9 +118,9 @@ void main() {
     final semantics = tester.ensureSemantics();
 
     // Act
-    await _pump(tester, const Spinner(semanticLabel: 'Loading'));
+    await _pump(tester, const RawSpinner(semanticLabel: 'Loading'));
     final labelled = find.bySemanticsLabel('Loading').evaluate().length;
-    await _pump(tester, const Spinner());
+    await _pump(tester, const RawSpinner());
 
     // Assert
     expect(labelled, 1);
@@ -130,21 +130,49 @@ void main() {
 
   testWidgets('turns at its new pace when its period changes', (tester) async {
     // Arrange
-    await _pump(tester, const Spinner(period: Duration(seconds: 2)));
+    await _pump(tester, const RawSpinner(period: Duration(seconds: 2)));
     final first = _painterOf(tester).turn;
 
     // Act
-    await _pump(tester, const Spinner(period: Duration(milliseconds: 500)));
+    await _pump(tester, const RawSpinner(period: Duration(milliseconds: 500)));
     await tester.pump(const Duration(milliseconds: 250));
 
     // Assert
     expect(first.value, closeTo(0.5, 0.01));
   });
 
+  testWidgets('turns twice slower when the system asks for less motion', (tester) async {
+    // Arrange
+    const spinner = MediaQuery(
+      data: MediaQueryData(disableAnimations: true),
+      child: RawSpinner(period: Duration(seconds: 1)),
+    );
+
+    // Act
+    await _pump(tester, spinner);
+    await tester.pump(const Duration(milliseconds: 500));
+
+    // Assert
+    expect(_painterOf(tester).turn.value, closeTo(0.25, 0.01));
+  });
+
+  testWidgets('stands still when the system asks for less motion and it is not essential', (tester) async {
+    // Arrange
+    const spinner = MediaQuery(data: MediaQueryData(disableAnimations: true), child: RawSpinner(isEssential: false));
+
+    // Act
+    await _pump(tester, spinner);
+    await tester.pump(const Duration(milliseconds: 500));
+
+    // Assert
+    expect(_painterOf(tester).turn.value, 0);
+    expect(tester.hasRunningAnimations, isFalse);
+  });
+
   test('repaints only when what it draws changes', () {
     // Arrange
     const turn = AlwaysStoppedAnimation<double>(0);
-    SpinnerPainter painter({double strokeWidth = 2}) => SpinnerPainter(
+    RawSpinnerPainter painter({double strokeWidth = 2}) => RawSpinnerPainter(
       kind: LoaderKind.circular,
       turn: turn,
       strokeWidth: strokeWidth,

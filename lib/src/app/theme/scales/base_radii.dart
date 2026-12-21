@@ -30,7 +30,7 @@
 /// The radii of the corners of a theme, in logical pixels.
 ///
 /// Fiber reads no radius itself, so it asks for none: every radius is the
-/// app's own getter in `lib/src/common/theme/radii.dart`, which
+/// app's own getter in `lib/gen/theme/radii.g.dart`, which
 /// `fiber create` fills with a value for each step, so that the app
 /// changes its shapes in one file. The app changes, renames, adds or
 /// removes a radius there:

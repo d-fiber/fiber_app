@@ -147,7 +147,7 @@ final class AppRoot extends StatefulWidget {
   final Observable<Locale?>? locale;
 
   /// The look of the app, such as the `Theme` of
-  /// `lib/src/common/theme/theme.dart`, or the standard theme of the family
+  /// `lib/gen/theme/theme.g.dart`, or the standard theme of the family
   /// the app runs in when none is given.
   final AppTheme? theme;
 

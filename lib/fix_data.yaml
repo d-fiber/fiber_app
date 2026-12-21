@@ -1,0 +1,22 @@
+version: 1
+transforms:
+  - title: "Rename 'Surface' to 'RawSurface'"
+    date: 2026-12-21
+    element:
+      uris:
+        - 'package:fiber_app/fiber_app.dart'
+        - 'package:fiber_app/src/widgets/surface/raw_surface.dart'
+      class: 'Surface'
+    changes:
+      - kind: 'rename'
+        newName: 'RawSurface'
+  - title: "Rename 'Spinner' to 'RawSpinner'"
+    date: 2026-12-21
+    element:
+      uris:
+        - 'package:fiber_app/fiber_app.dart'
+        - 'package:fiber_app/src/widgets/loader/raw_spinner.dart'
+      class: 'Spinner'
+    changes:
+      - kind: 'rename'
+        newName: 'RawSpinner'

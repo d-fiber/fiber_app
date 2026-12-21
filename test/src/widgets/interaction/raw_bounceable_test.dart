@@ -289,7 +289,7 @@ void main() {
     await _pump(tester, bounceable(const MotionSpec.themed(SpringToken.slowSpatial)));
 
     // Act
-    final themed = tester.state<State<Surface>>(find.byType(Surface));
+    final themed = tester.state<State<RawSurface>>(find.byType(RawSurface));
     final gesture = await tester.startGesture(tester.getCenter(find.byKey(_child)));
     await tester.pump(kPressTimeout);
     await tester.pumpAndSettle();

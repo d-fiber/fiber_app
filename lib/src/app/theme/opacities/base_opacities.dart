@@ -32,7 +32,7 @@
 /// a color laid over a selection shows.
 ///
 /// Fiber reads no opacity itself, so it asks for none: every opacity is the
-/// app's own getter in `lib/src/common/theme/opacities.dart`, which
+/// app's own getter in `lib/gen/theme/opacities.g.dart`, which
 /// `fiber create` fills with the values of the guidelines of the family. A
 /// color of the theme derived from another one reads its opacity there as
 /// a constant, since `colors.dart` cannot import `theme.dart`, which

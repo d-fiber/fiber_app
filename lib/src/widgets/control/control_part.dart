@@ -33,12 +33,12 @@ import 'package:fiber_app/src/widgets/box/sizing/sizing_facet.dart';
 import 'package:fiber_app/src/widgets/control/control_part_style.dart';
 import 'package:fiber_app/src/widgets/effect/motion/motion_facet.dart';
 import 'package:fiber_app/src/widgets/style/context/states.dart';
-import 'package:fiber_app/src/widgets/surface/surface.dart';
+import 'package:fiber_app/src/widgets/surface/raw_surface.dart';
 import 'package:fiber_app/src/widgets/surface/surface_style.dart';
 import 'package:flutter/widgets.dart';
 import 'package:meta/meta.dart';
 
-/// A part of a control, such as the track or the thumb of a switch, drawn by a [Surface] from its style.
+/// A part of a control, such as the track or the thumb of a switch, drawn by a [RawSurface] from its style.
 ///
 /// What the part leaves unset comes from the indicator of the control: [size] when the part has no sizing, [fill]
 /// when it has no background. The part follows the layers of the control, checked, selected or mixed, and its colors
@@ -92,12 +92,14 @@ final class ControlPart extends StatelessWidget {
       background: style?.background ?? (fill == null ? null : BackgroundFacet(fill: fill)),
       border: style?.border,
       shadow: style?.shadow,
-      motion: motion == null ? null : MotionFacet(spatial: motion?.spatial, effects: motion?.effects),
+      motion: motion == null
+          ? null
+          : MotionFacet(spatial: motion?.spatial, effects: motion?.effects, properties: motion?.properties),
     );
   }
 
   @override
-  Widget build(BuildContext context) => Surface(
+  Widget build(BuildContext context) => RawSurface(
     style: surfaceStyle,
     isEnabled: isEnabled,
     isChecked: isChecked,

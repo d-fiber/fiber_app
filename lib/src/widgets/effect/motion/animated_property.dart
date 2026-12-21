@@ -26,22 +26,36 @@
 // Unauthorized copying or reproduction of this script, in whole or in part,
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
-
-/// A value of a part of the theme of the app, as a generated widget names
-/// it: a style of `Fonts` becomes `Text.title1`, a space of `Spacing`
-/// becomes `Gap.small`.
+/// A look of a widget that can move on its own time, set by a `PropertyMotion`.
+///
+/// A property no `PropertyMotion` names moves with its channel of `MotionFacet`: [shape] and [transform] with
+/// `spatial`, the others with `effects`.
 ///
 /// ```dart
-/// const ThemeValue(name: 'small', docs: ['A step between [extraSmall] and [medium].']);
+/// PropertyMotion(property: AnimatedProperty.fill, motion: TimingMotion(duration: Theme.durations.fast));
 /// ```
-final class ThemeValue {
-  /// The name of the getter, and of the constructor written for it.
-  final String name;
+enum AnimatedProperty {
+  /// The paint of the background.
+  fill,
 
-  /// The lines of its documentation, without their `///`, empty when
-  /// neither the app nor Fiber documents it.
-  final List<String> docs;
+  /// The colors of the border.
+  borderColor,
 
-  /// The getter [name], documented by [docs].
-  const ThemeValue({required this.name, required this.docs});
+  /// The widths of the border.
+  borderWidth,
+
+  /// The color of the text and the icons, and the style of the text.
+  foreground,
+
+  /// The shadows around the widget.
+  shadow,
+
+  /// The opacity of the widget.
+  opacity,
+
+  /// The scale, the turn and the move of the widget.
+  transform,
+
+  /// The outline of the widget.
+  shape,
 }

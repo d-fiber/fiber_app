@@ -46,6 +46,10 @@ import 'package:fiber_app/src/tooling/strings/options/string_options.dart';
 /// # Wrote 12 strings in 3 groups and 2 languages to lib/gen/app/strings.g.dart
 /// ```
 final class GenerateStringsCommand extends CsvCommand {
+  /// The CSV file of the strings of an app, from its root, which
+  /// `dart run fiber_app:build` writes before the other files.
+  static const String appCsv = 'lib/src/common/strings/strings.csv';
+
   /// The command, run by [name].
   const GenerateStringsCommand([super.name = const CommandName('fiber_app:strings')]);
 

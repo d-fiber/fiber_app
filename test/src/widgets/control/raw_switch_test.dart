@@ -146,7 +146,7 @@ void main() {
 
     // Assert
     expect(
-      tester.getSemantics(find.byType(Surface).first),
+      tester.getSemantics(find.byType(RawSurface).first),
       isSemantics(label: 'Sync', hasToggledState: true, isToggled: true, hasTapAction: true),
     );
     semantics.dispose();

@@ -38,7 +38,7 @@ import 'package:fiber_app/src/widgets/interaction/haptics/haptics_facet.dart';
 import 'package:fiber_app/src/widgets/interaction/pointer/pointer_facet.dart';
 import 'package:fiber_app/src/widgets/style/context/states.dart';
 import 'package:fiber_app/src/widgets/surface/motion/surface_motion.dart';
-import 'package:fiber_app/src/widgets/surface/surface.dart';
+import 'package:fiber_app/src/widgets/surface/raw_surface.dart';
 import 'package:fiber_app/src/widgets/surface/surface_style.dart';
 import 'package:flutter/widgets.dart';
 
@@ -77,7 +77,7 @@ import 'package:flutter/widgets.dart';
 /// keeps its size and the actions still run. With [isEnabled] false, it
 /// is drawn at [disabledOpacity] and does not react.
 ///
-/// It is a `Surface` whose style is made of these parameters, with
+/// It is a `RawSurface` whose style is made of these parameters, with
 /// [style] merged over them: the first scale of its feedback gives the
 /// [scale], and its timing or spring the [duration] and the [curve], each
 /// left null keeping the parameter, and every other facet of [style] is
@@ -199,7 +199,7 @@ final class RawBounceable extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) => Surface(
+  Widget build(BuildContext context) => RawSurface(
     style: _style,
     onTap: onTap,
     onLongPress: onLongPress,

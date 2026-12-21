@@ -59,7 +59,7 @@ import 'package:flutter/widgets.dart';
 /// and drops when the layout hides it, while a screen reader still reads it. With no action, or with [isEnabled]
 /// false, the button is drawn as its style says once disabled and does not answer.
 ///
-/// It answers each family of devices in its own way, as a `Surface` does: haptics on a phone, the cursor and
+/// It answers each family of devices in its own way, as a `RawSurface` does: haptics on a phone, the cursor and
 /// [tooltip] of the style with a mouse, Enter and Space everywhere, and a screen reader reads a button.
 final class RawButton extends StatelessWidget {
   /// The text of the button.
@@ -80,7 +80,7 @@ final class RawButton extends StatelessWidget {
   /// The widget after the label, such as a chevron.
   final Widget? trailing;
 
-  /// The widget shown while the action runs: a `Spinner` drawn from the indicator facet of the style, in the
+  /// The widget shown while the action runs: a `RawSpinner` drawn from the indicator facet of the style, in the
   /// color of the loader of its foreground, else of its label, when null.
   final Widget? loader;
 

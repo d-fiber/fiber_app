@@ -34,7 +34,7 @@ import 'package:flutter/widgets.dart';
 ///
 /// It has no size of its own: the app builds its `Gap` on it, one
 /// constructor per space of its `Spacing`, generated into
-/// `lib/gen/widgets/layout/gap.g.dart` by `dart run fiber_app:build`, so
+/// `lib/gen/widgets/layout/gap.g.dart` by `fiber build`, so
 /// that a screen writes `Gap.small()` and the spaces stay those of the theme:
 ///
 /// ```dart

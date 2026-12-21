@@ -40,7 +40,7 @@ import 'package:flutter/widgets.dart';
 ///
 /// It has no look of its own: the app builds its `LinkText` on it, one
 /// constructor per style of its `Fonts`, generated into
-/// `lib/gen/widgets/text/link_text.g.dart` by `dart run fiber_app:build`,
+/// `lib/gen/widgets/text/link_text.g.dart` by `fiber build`,
 /// so that a screen writes:
 ///
 /// ```dart

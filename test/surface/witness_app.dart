@@ -168,6 +168,7 @@ final class WitnessView extends StatelessWidget {
           Expanded(
             child: ListView(
               controller: scroll,
+              physics: const NeverScrollableScrollPhysics(),
               children: [
                 const ListTile(
                   key: ValueKey<int>(1),

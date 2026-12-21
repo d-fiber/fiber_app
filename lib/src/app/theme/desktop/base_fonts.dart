@@ -40,7 +40,7 @@ import 'package:fiber_app/src/app/theme/fonts/family_fonts.dart';
 ///
 /// Fiber asks for the `family` only, which it reads itself. Every style
 /// is the app's own getter, with no `@override`, in
-/// `lib/src/common/theme/fonts.dart`, which `fiber create` fills with a
+/// `lib/gen/theme/fonts.g.dart`, which `fiber create` fills with a
 /// scale denser than on a phone, as a computer is read closer and with a
 /// mouse: from `caption1`, 10 points, to `display`, 30, with a body of 13,
 /// and a regular and a strong weight for each title. The app changes,

@@ -31,7 +31,7 @@
 /// tablets.
 ///
 /// An app made for phones imports this library in the files of its theme,
-/// `lib/src/common/theme/`, and no other theme library: it only sees the
+/// `lib/gen/theme/`, and no other theme library: it only sees the
 /// sizes made for a finger, which Fiber fits to Android or iOS as the app
 /// runs on one, and a `ThemeFont` that takes a `Font` for `android` and
 /// one for `ios`, or one for both with `ThemeFont.all`, and never one for
@@ -76,6 +76,7 @@ export 'package:fiber_app/src/app/theme/mobile/base_icon_sizes.dart';
 export 'package:fiber_app/src/app/theme/mobile/base_interaction.dart';
 export 'package:fiber_app/src/app/theme/mobile/base_theme.dart';
 export 'package:fiber_app/src/app/theme/mobile/family_icons.g.dart';
+export 'package:fiber_app/src/app/theme/mobile/mobile_style.dart';
 export 'package:fiber_app/src/app/theme/mobile/theme_font.dart';
 export 'package:fiber_app/src/app/theme/mobile/theme_icon.dart';
 export 'package:fiber_app/src/app/theme/theme_parts.dart';

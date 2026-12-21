@@ -52,7 +52,7 @@ import 'package:fiber_app/src/app/theme/transitions/standard_transitions.dart';
 /// its shadows, its opacities, the sizes of its components, the pace and the
 /// easings of its animations, the layout of its screens and its transitions.
 ///
-/// `fiber create` writes it in `lib/src/common/theme/`, one file for each
+/// `fiber create` writes it in `lib/gen/theme/`, one file for each
 /// part, each the app's own class with every base value written out, so
 /// that the app changes the values it wants and adds those it needs.
 /// `theme.dart` declares `Theme`, which holds every part as a constant, so

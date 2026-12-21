@@ -1,3 +1,22 @@
+## 7.0.0
+
+### Breaking changes
+
+* Every widget of fiber_app that the app builds its own widgets on is now a raw widget: `Surface` becomes `RawSurface` and `Spinner` becomes `RawSpinner`. `dart fix --apply` renames them where they are not built with `const`; write `RawSurface` and `RawSpinner` by hand where they are.
+* The `widgets` builder is removed: `dart run fiber_app:build` no longer writes `lib/gen/widgets`. `fiber build` of the Fiber CLI writes the widgets of the app from its catalogue, one file per widget with a private style of its own, and `lib/gen/widgets/styles` is gone.
+* The parts of styles are removed from the theme: `BaseSurfaces`, `BaseButtons`, `BaseSwitches`, `BaseCheckboxes`, `BaseRadios` and `BaseSegmentedControls`. The catalogue of the Fiber CLI gives the looks of the widgets, and a project changes them in fiber forge.
+* The theme of an app lives in `lib/gen/theme`, written by fiber forge: `theme_clean` refuses an app whose `lib/gen/theme/theme.g.dart` exists, as it refuses a theme with the notice of fiber forge.
+
+### Changes
+
+* Adds `MobileStyle` and `DesktopStyle`, which give a value per system and pick the one of the system the app shows, at run time: `MobileStyle(ios: () => ..., android: () => ...).current`.
+* Adds `PropertyMotion` and `AnimatedProperty`: `MotionFacet.properties` moves the fill, the border color, the border width, the foreground, the shadow, the opacity, the transform or the shape of a surface on its own time, on every change of state or only on those of its `states`, and takes the reverse duration and curve of a `TimingMotion` when the surface leaves them. Controls pass them to their parts.
+* Follows the setting of the system that asks for less motion in more widgets: `RawSpinner` turns twice slower, or stops when `isEssential` is `false`, and the read-more of `RawText` opens and closes at once.
+* `WindowFacet`, `SystemBarsFacet`, their mixins and their `FacetKind` are deprecated: set the window and the system bars in the `app` section of the theme.
+* `dart run fiber_app:build` writes the strings of the app from `lib/src/common/strings/strings.csv` before it runs the builders.
+* `fiber_app.dart` exports `NeverScrollableScrollPhysics`.
+* Requires `fiber_app_spec` 1.5.0.
+
 ## 6.2.0
 
 ### Changes
