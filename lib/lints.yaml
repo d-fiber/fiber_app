@@ -9,9 +9,10 @@ analyzer:
     unnecessary_const: warning
 
 plugins:
-  fiber_app_lints: ^2.10.0
+  fiber_app_lints: ^2.11.0
 
 linter:
   rules:
     annotate_overrides: false
+    one_member_abstracts: false
     public_member_api_docs: false

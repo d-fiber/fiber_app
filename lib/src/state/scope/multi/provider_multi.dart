@@ -37,8 +37,8 @@ import 'package:flutter/widgets.dart';
 /// ```dart
 /// @override
 /// List<ProviderMultiSlot<ChangeNotifier>> get slots => [
-///   ProviderMultiSlot<P1>(create1),
-///   ProviderMultiSlot<P2>(create2),
+///   ProviderMultiSlot<P1>((_) => create1()),
+///   ProviderMultiSlot<P2>((_) => create2()),
 /// ];
 ///
 /// @override

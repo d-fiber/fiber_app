@@ -53,14 +53,23 @@ import 'package:flutter/widgets.dart';
 /// `context.read<P1>()`. The three types must be different.
 final class ProviderMulti3<P1 extends ChangeNotifier, P2 extends ChangeNotifier, P3 extends ChangeNotifier>
     extends ProviderMulti {
-  /// Creates notifier 1, once.
-  final P1 Function() create1;
+  /// Creates notifier 1, once, or null when the screen is built with
+  /// [ProviderMulti3.withContext].
+  final P1 Function()? create1;
 
-  /// Creates notifier 2, once.
-  final P2 Function() create2;
+  final P1 Function(BuildContext context)? _create1WithContext;
 
-  /// Creates notifier 3, once.
-  final P3 Function() create3;
+  /// Creates notifier 2, once, or null when the screen is built with
+  /// [ProviderMulti3.withContext].
+  final P2 Function()? create2;
+
+  final P2 Function(BuildContext context)? _create2WithContext;
+
+  /// Creates notifier 3, once, or null when the screen is built with
+  /// [ProviderMulti3.withContext].
+  final P3 Function()? create3;
+
+  final P3 Function(BuildContext context)? _create3WithContext;
 
   /// Builds the screen once. Never rebuilt by `notifyListeners()`.
   final Widget Function(BuildContext context, P1 provider1, P2 provider2, P3 provider3) builder;
@@ -68,17 +77,44 @@ final class ProviderMulti3<P1 extends ChangeNotifier, P2 extends ChangeNotifier,
   /// The notifiers created by the `create` functions, given to [builder].
   const ProviderMulti3({
     super.key,
-    required this.create1,
-    required this.create2,
-    required this.create3,
+    required P1 Function() this.create1,
+    required P2 Function() this.create2,
+    required P3 Function() this.create3,
     required this.builder,
-  });
+  }) : _create1WithContext = null,
+       _create2WithContext = null,
+       _create3WithContext = null;
+
+  /// The notifiers created by `create` functions that take the context
+  /// of their scope: each one reads the notifiers created before it, so a
+  /// notifier can depend on another one and listen to it.
+  ///
+  /// ```dart
+  /// ProviderMulti3.withContext(
+  ///   create1: (_) => Provider1(),
+  ///   create2: (context) => Provider2(context.read<Provider1>()),
+  ///   create3: (context) => Provider3(context.read<Provider2>()),
+  ///   builder: (context, provider1, provider2, provider3) => ...,
+  /// );
+  /// ```
+  const ProviderMulti3.withContext({
+    super.key,
+    required P1 Function(BuildContext context) create1,
+    required P2 Function(BuildContext context) create2,
+    required P3 Function(BuildContext context) create3,
+    required this.builder,
+  }) : create1 = null,
+       create2 = null,
+       create3 = null,
+       _create1WithContext = create1,
+       _create2WithContext = create2,
+       _create3WithContext = create3;
 
   @override
   List<ProviderMultiSlot<ChangeNotifier>> get slots => [
-    ProviderMultiSlot<P1>(create1),
-    ProviderMultiSlot<P2>(create2),
-    ProviderMultiSlot<P3>(create3),
+    ProviderMultiSlot<P1>(_create1WithContext ?? (_) => create1!()),
+    ProviderMultiSlot<P2>(_create2WithContext ?? (_) => create2!()),
+    ProviderMultiSlot<P3>(_create3WithContext ?? (_) => create3!()),
   ];
 
   @override
