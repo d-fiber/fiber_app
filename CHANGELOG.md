@@ -18,7 +18,9 @@ Run `dart run fiber_app:fix`, then `dart run fiber_app:build`. The fix first wri
 
 ### Changes
 
-* `lints.yaml` turns on `fiber_app_lints` 2.10.0, and the package requires it: it adds `navigator_view_name_format`, whose quick fix `dart run fiber_app:fix` applies, and `navigator_view_annotation` suggests a name in snake_case; `log_name_format`, with a quick fix, for the `@Log` groups; and `analytika_id_name_format`, without one, since the analytics keep what they recorded under an `AnalytikaId` and a new id starts a new series.
+* `lints.yaml` turns on `fiber_app_lints` 2.11.0, and the package requires it: it adds `navigator_view_name_format`, whose quick fix `dart run fiber_app:fix` applies, and `navigator_view_annotation` suggests a name in snake_case; `log_name_format`, with a quick fix, for the `@Log` groups; and `analytika_id_name_format`, without one, since the analytics keep what they recorded under an `AnalytikaId` and a new id starts a new series.
+* `lints.yaml` turns off the `one_member_abstracts` of Dart, which `one_member_abstracts_outside_logs` of `fiber_app_lints` 2.11.0 replaces: a group of log messages annotated with `@Log` may hold one message.
+* Each `ProviderMultiN` has a `withContext` constructor whose `create` functions take the context of their scope: a notifier reads the ones created before it, `create2: (context) => CartSummaryProvider(context.read<CartProvider>())`, and can listen to them. The default constructor is unchanged.
 
 ## 5.2.0
 

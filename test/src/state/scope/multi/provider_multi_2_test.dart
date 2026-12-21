@@ -52,6 +52,25 @@ final class _C1 extends _Counter {}
 
 final class _C2 extends _Counter {}
 
+final class _Follower extends ProviderNotifier<_CountState> {
+  final _C1 leader;
+
+  _Follower(this.leader) : super(_CountState()) {
+    leader.addListener(_follow);
+  }
+
+  void _follow() {
+    state.value = leader.state.value * 10;
+    notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    leader.removeListener(_follow);
+    super.dispose();
+  }
+}
+
 Widget _wrap(Widget child) => Directionality(textDirection: TextDirection.ltr, child: child);
 
 Widget _counterView({required String name, required _Counter counter, required List<int> builds, required int i}) =>
@@ -64,6 +83,32 @@ Widget _counterView({required String name, required _Counter counter, required L
     );
 
 void main() {
+  testWidgets('ProviderMulti2.withContext lets the second notifier read the first one and follow it', (tester) async {
+    // Arrange
+    late _C1 first;
+    late _Follower second;
+    await tester.pumpWidget(
+      _wrap(
+        ProviderMulti2.withContext(
+          create1: (_) => _C1(),
+          create2: (context) => _Follower(context.read<_C1>()),
+          builder: (context, provider1, provider2) {
+            first = provider1;
+            second = provider2;
+            return const SizedBox.shrink();
+          },
+        ),
+      ),
+    );
+
+    // Act
+    first.increment();
+
+    // Assert
+    expect(identical(second.leader, first), isTrue);
+    expect(second.state.value, 10);
+  });
+
   testWidgets('ProviderMulti2 infers the types from create1 and create2 and builds its builder once', (tester) async {
     // Arrange
     var screenBuilds = 0;
