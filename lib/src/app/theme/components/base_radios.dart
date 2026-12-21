@@ -30,9 +30,9 @@
 /// The radio buttons of a theme, one getter each, which the generated `Radio` takes: each `RadioStyle` getter gives a
 /// constructor of `Radio`, such as `Radio.standard(isSelected: state.sort == Sort.date, onSelected: provider.sortByDate)`.
 ///
-/// Fiber reads none of them, so it asks for none: the app writes `lib/src/common/theme/radios.dart`, which
-/// `fiber create` fills with every value written out, and `Theme` holds it as `static const Radios radios =
-/// Radios();`, which it does not give to `BaseTheme`. Another radio button is one more getter, and a variant of another one
+/// Fiber reads none of them, so it asks for none: fiber forge generates `lib/gen/widgets/styles/radios.g.dart` from
+/// the values of the theme, every value written out, and the generated widgets read it there; `Theme` does not hold
+/// it. Another radio button is one more getter, and a variant of another one
 /// is written with `copyWith`. Each getter is read as the radio button builds, so that a change of mode shows at once:
 ///
 /// ```dart

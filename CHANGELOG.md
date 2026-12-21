@@ -20,6 +20,14 @@ Run `dart run fiber_app:fix`, then `dart run fiber_app:build`. The fix first wri
 
 * `lints.yaml` turns on `fiber_app_lints` 2.10.0, and the package requires it: it adds `navigator_view_name_format`, whose quick fix `dart run fiber_app:fix` applies, and `navigator_view_annotation` suggests a name in snake_case; `log_name_format`, with a quick fix, for the `@Log` groups; and `analytika_id_name_format`, without one, since the analytics keep what they recorded under an `AnalytikaId` and a new id starts a new series.
 
+## 5.2.0
+
+### Changes
+
+* The build reads the styles of the widgets where fiber forge now generates them, `lib/gen/widgets/styles/<name>.g.dart`, such as `const Buttons().primary`, and imports them in the widgets it writes. A theme whose `Theme` still holds the styles, as fiber forge wrote it before, builds as before.
+* `lints.yaml` turns on `fiber_app_lints` 2.8.0, and the package requires it: its theme rules follow the styles into `lib/gen/widgets/styles/` and report a style left in `lib/src/common/theme/`.
+* The styles are checked against `fiber_app_spec` 1.4.0, whose parts of styles name their file in `lib/gen/widgets/styles/`.
+
 ## 5.1.3
 
 ### Changes

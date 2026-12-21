@@ -47,7 +47,7 @@ import 'package:flutter/widgets.dart';
 /// and reaches `RawButton` only for a style the theme has no name for:
 ///
 /// ```dart
-/// RawButton(S.task.save, style: Theme.buttons.primary.merge(myStyle), onTap: provider.save);
+/// RawButton(S.task.save, style: const Buttons().primary.merge(myStyle), onTap: provider.save);
 /// ```
 ///
 /// When [onTap] returns a future, the button ignores the next taps and shows its [loader] until the future ends, as

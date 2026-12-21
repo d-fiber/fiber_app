@@ -27,7 +27,9 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'package:analyzer/dart/element/element.dart';
 import 'package:build/build.dart';
+import 'package:fiber_app/src/tooling/widgets/model/themed_widget.dart';
 import 'package:fiber_app/src/tooling/widgets/model/themed_widgets.dart';
 import 'package:fiber_app/src/tooling/widgets/reading/widgets_theme_reader.dart';
 import 'package:fiber_app/src/tooling/widgets/writing/widgets_writer.dart';
@@ -42,7 +44,11 @@ import 'package:fiber_app/src/tooling/widgets/writing/widgets_writer.dart';
 /// `text/rich_text.g.dart` and `text/link_text.g.dart`, one constructor
 /// per style of the fonts, `layout/gap.g.dart` and
 /// `layout/separator.g.dart`, one constructor per space, and the barrel
-/// `widgets.g.dart` that exports them.
+/// `widgets.g.dart` that exports them. The styles of `Pressable`,
+/// `Bounceable`, `Button`, `IconButton` and the controls are read in
+/// `lib/gen/widgets/styles/`, one file for each part, such as
+/// `buttons.g.dart`, which fiber forge generates from the theme, and the
+/// widgets import them there: the theme never imports `lib/gen/`.
 ///
 /// The theme is resolved with every file it imports, so that a style added
 /// to `fonts.dart` or a space removed from `spacing.dart` writes the files
@@ -52,6 +58,7 @@ import 'package:fiber_app/src/tooling/widgets/writing/widgets_writer.dart';
 final class WidgetsBuilder implements Builder {
   static const String _theme = 'lib/src/common/theme/theme.dart';
   static const String _folder = 'gen/widgets';
+  static const String _styles = 'lib/gen/widgets/styles';
 
   @override
   Map<String, List<String>> get buildExtensions => {
@@ -63,10 +70,33 @@ final class WidgetsBuilder implements Builder {
     final package = buildStep.inputId.package;
     final themeId = AssetId(package, _theme);
     if (!await buildStep.canRead(themeId) || !await buildStep.resolver.isLibrary(themeId)) return;
-    final theme = readWidgetsTheme(await buildStep.resolver.libraryFor(themeId));
+    final styles = <LibraryElement>[];
+    for (final name in stylesFileNames) {
+      final styleId = AssetId(package, '$_styles/$name');
+      if (await buildStep.canRead(styleId) && await buildStep.resolver.isLibrary(styleId)) {
+        styles.add(await buildStep.resolver.libraryFor(styleId));
+      }
+    }
+    final theme = readWidgetsTheme(await buildStep.resolver.libraryFor(themeId), styles: styles);
     if (theme == null) return;
     for (final file in writeWidgets(theme)) {
       await buildStep.writeAsString(AssetId(package, 'lib/$_folder/${file.path}'), file.code);
     }
   }
+}
+
+/// The files of the styles fiber forge generates in
+/// `lib/gen/widgets/styles/`, one for each part a widget is built on, such
+/// as `buttons.g.dart` for `BaseButtons` and `segmented_controls.g.dart` for
+/// `BaseSegmentedControls`.
+List<String> get stylesFileNames {
+  final names = <String>[];
+  for (final widget in themedWidgets) {
+    if (widget is! StyledWidget) continue;
+    final part = widget.part.replaceFirst('Base', '');
+    final snake = part.replaceAllMapped(RegExp('(?<!^)[A-Z]'), (match) => '_${match[0]}').toLowerCase();
+    final name = '$snake.g.dart';
+    if (!names.contains(name)) names.add(name);
+  }
+  return names;
 }
