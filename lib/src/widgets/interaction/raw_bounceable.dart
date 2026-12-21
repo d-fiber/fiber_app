@@ -85,7 +85,7 @@ import 'package:flutter/widgets.dart';
 /// way:
 ///
 /// ```dart
-/// RawBounceable(style: Theme.surfaces.bounceable, onTap: provider.open, child: cover);
+/// RawBounceable(style: const Surfaces().bounceable, onTap: provider.open, child: cover);
 /// ```
 final class RawBounceable extends StatelessWidget {
   /// The widget that shrinks and springs back.

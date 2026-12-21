@@ -35,11 +35,10 @@
 /// named `bounceable` that of `Bounceable(...)`, and any other getter, such
 /// as `card`, gives both a named constructor, `Pressable.card(...)` and
 /// `Bounceable.card(...)`. Fiber reads none of them, so it asks for none:
-/// the app writes `lib/src/common/theme/surfaces.dart`, which `fiber create`
-/// fills with every value written out, and `Theme` holds it as
-/// `static const Surfaces surfaces = Surfaces();`, which it does not give
-/// to `BaseTheme`. Without the part, `Pressable` and `Bounceable` take a
-/// style with no facet:
+/// fiber forge generates `lib/gen/widgets/styles/surfaces.g.dart` from the
+/// values of the theme, every value written out, and the generated widgets
+/// read it there; `Theme` does not hold it. Without the part, `Pressable`
+/// and `Bounceable` take a style with no facet:
 ///
 /// ```dart
 /// final class Surfaces extends BaseSurfaces {

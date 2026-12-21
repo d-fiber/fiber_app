@@ -212,7 +212,10 @@ WidgetsFile? _styledFile({required StyledWidget widget, required WidgetsTheme th
   final parameters = <_Parameter>[
     for (final parameter in widget.parameters) _Parameter.of(parameter: parameter, theme: theme),
   ];
-  final partCode = styles.code ?? 'the styles of the theme';
+  final partCode = switch (styles.label) {
+    final label? => '`$label`',
+    null => 'the styles of the theme',
+  };
   final widgetGetter = widget.widgetGetter;
   final unnamed = widgetGetter == null ? null : styles.getterNamed(widgetGetter);
   final getters = <ThemeValue>[
@@ -288,6 +291,7 @@ WidgetsFile? _styledFile({required StyledWidget widget, required WidgetsTheme th
       for (final parameter in parameters) parameter.type,
     ],
     body: body.toString(),
+    styles: styles,
   );
 }
 
@@ -356,7 +360,8 @@ String _constructorParameters(List<_Parameter> parameters) {
 
 /// The file at [path]: its imports of `fiber_app.dart`, of the theme library
 /// of the family when [isFamilyImported], of Flutter for the names of
-/// [types], and of the theme when [body] reads it, then [body].
+/// [types], of the theme when [body] reads it, and of the generated
+/// [styles] when [body] creates them, then [body].
 WidgetsFile _file({
   required String path,
   required WidgetsTheme theme,
@@ -364,6 +369,7 @@ WidgetsFile _file({
   required List<String> types,
   required String body,
   bool isFamilyImported = false,
+  ThemeStyles? styles,
 }) {
   final fiber = <String>{fiberWidget};
   final flutter = <String>{'BuildContext', 'StatelessWidget', 'Widget'};
@@ -397,10 +403,16 @@ WidgetsFile _file({
   library
     ..writeln("import 'package:flutter/widgets.dart' show ${(flutter.toList()..sort()).join(', ')};")
     ..writeln();
-  if (readsTheme) {
-    library
-      ..writeln("import '${theme.library}' show ${theme.themeClass};")
-      ..writeln();
+  final stylesLibrary = styles?.library;
+  final stylesClass = styles?.className;
+  final readsStyles =
+      stylesLibrary != null &&
+      stylesClass != null &&
+      body.split('\n').any((line) => !line.trimLeft().startsWith('///') && line.contains('$stylesClass('));
+  if (readsTheme || readsStyles) {
+    if (readsStyles) library.writeln("import '$stylesLibrary' show $stylesClass;");
+    if (readsTheme) library.writeln("import '${theme.library}' show ${theme.themeClass};");
+    library.writeln();
   }
   library.write(body);
   return WidgetsFile(path: path, code: formatDartSource(library.toString()));

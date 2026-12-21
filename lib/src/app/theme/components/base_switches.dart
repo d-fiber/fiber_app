@@ -30,9 +30,9 @@
 /// The switches of a theme, one getter each, which the generated `Switch` takes: each `SwitchStyle` getter gives a
 /// constructor of `Switch`, such as `Switch.standard(isOn: state.isDone, onChanged: provider.setDone)`.
 ///
-/// Fiber reads none of them, so it asks for none: the app writes `lib/src/common/theme/switches.dart`, which
-/// `fiber create` fills with every value written out, and `Theme` holds it as `static const Switches switches =
-/// Switches();`, which it does not give to `BaseTheme`. Another switch is one more getter, and a variant of another one
+/// Fiber reads none of them, so it asks for none: fiber forge generates `lib/gen/widgets/styles/switches.g.dart` from
+/// the values of the theme, every value written out, and the generated widgets read it there; `Theme` does not hold
+/// it. Another switch is one more getter, and a variant of another one
 /// is written with `copyWith`. Each getter is read as the switch builds, so that a change of mode shows at once:
 ///
 /// ```dart

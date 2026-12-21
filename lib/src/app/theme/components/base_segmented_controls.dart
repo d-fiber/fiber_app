@@ -30,9 +30,9 @@
 /// The segmented controls of a theme, one getter each, which the generated `SegmentedControl` takes: each `SegmentedControlStyle` getter gives a
 /// constructor of `SegmentedControl`, such as `SegmentedControl.standard(segments: segments, selectedIndex: state.filter.index, onSelected: provider.filterAt)`.
 ///
-/// Fiber reads none of them, so it asks for none: the app writes `lib/src/common/theme/segmented_controls.dart`, which
-/// `fiber create` fills with every value written out, and `Theme` holds it as `static const SegmentedControls segmentedControls =
-/// SegmentedControls();`, which it does not give to `BaseTheme`. Another segmented control is one more getter, and a variant of another one
+/// Fiber reads none of them, so it asks for none: fiber forge generates `lib/gen/widgets/styles/segmented_controls.g.dart` from
+/// the values of the theme, every value written out, and the generated widgets read it there; `Theme` does not hold
+/// it. Another segmented control is one more getter, and a variant of another one
 /// is written with `copyWith`. Each getter is read as the segmented control builds, so that a change of mode shows at once:
 ///
 /// ```dart

@@ -452,6 +452,53 @@ Bounceable.card(onLongPress: () {}, isEnabled: false, child: const Gap.small()),
     expect(pressable, contains('/// The surface a pressable is.'));
   });
 
+  test('reads the surfaces and the buttons fiber forge generates in lib/gen/widgets/styles/', () async {
+    // Arrange
+    final styles = <String, String>{
+      'surfaces.g.dart':
+          "import 'package:fiber_app/fiber_app.dart';\nimport 'package:fiber_app/theme/mobile.dart';\n\n"
+          'final class Surfaces extends BaseSurfaces {\n  const Surfaces();\n\n$_surfaces}\n',
+      'buttons.g.dart':
+          "import 'package:fiber_app/fiber_app.dart';\nimport 'package:fiber_app/theme/mobile.dart';\n\n"
+          "import '../../../theme.dart';\n\n"
+          'final class Buttons extends BaseButtons {\n  const Buttons();\n\n'
+          '  ButtonStyle get primary => ButtonStyle(sizing: SizingFacet(height: Theme.spacing.large));\n\n'
+          '  IconButtonStyle get close => const IconButtonStyle();\n}\n',
+    };
+
+    // Act
+    final outcome = await fixture.build(
+      scenario: 'generated_styles',
+      theme: mobileTheme(fonts: _fonts, spacing: _spacing),
+      styles: styles,
+      usage: '''
+Pressable.card(onTap: () {}, child: const Gap.small()),
+Button.primary('Save', onTap: () {}),
+IconButton.close(icon: const Gap.small(), tooltip: 'Close', onTap: () {}),
+''',
+    );
+
+    // Assert
+    expect(outcome.compileErrors, isEmpty);
+    final surfaces = outcome.theme!.stylesOf('SurfaceStyle')!;
+    expect(surfaces.code, 'const Surfaces()');
+    expect(surfaces.className, 'Surfaces');
+    expect('${surfaces.library}', 'package:app/generated_styles/gen/widgets/styles/surfaces.g.dart');
+    expect([for (final getter in surfaces.getters) getter.name], <String>['pressable', 'bounceable', 'card']);
+    expect(surfaces.facets, hasLength(18));
+    final pressable = outcome.code('interaction/pressable.g.dart')!;
+    expect(
+      pressable,
+      contains("import 'package:app/generated_styles/gen/widgets/styles/surfaces.g.dart' show Surfaces;"),
+    );
+    expect(pressable, contains('SurfaceStyle _styleCard() => const Surfaces().card;'));
+    expect(pressable, isNot(contains('Theme.surfaces')));
+    final button = outcome.code('button/button.g.dart')!;
+    expect(button, contains("import 'package:app/generated_styles/gen/widgets/styles/buttons.g.dart' show Buttons;"));
+    expect(button, contains('ButtonStyle _stylePrimary() => const Buttons().primary;'));
+    expect(button, contains('in a style of `Buttons`'));
+  });
+
   test(
     'finds the facets of the surfaces through a file of the app when the theme does not import fiber_app.dart',
     () async {
