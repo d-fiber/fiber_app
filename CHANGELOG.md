@@ -17,6 +17,12 @@
 * `fiber_app.dart` exports `NeverScrollableScrollPhysics`.
 * Requires `fiber_app_spec` 1.5.0.
 
+## 6.2.1
+
+### Changes
+
+* Requires `fiber_app_analytika` 1.1.1, `fiber_app_network_media` 1.1.1, `fiber_app_spec` 1.4.1, `fiber_log` 3.1.1 and `fiber_observable` 3.0.1 or later, their latest versions.
+
 ## 6.2.0
 
 ### Changes
