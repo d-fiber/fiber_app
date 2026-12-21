@@ -93,6 +93,22 @@ final class SurfaceMotion {
   SurfaceMotion reduced({required bool isFaded}) =>
       isFaded ? SurfaceMotion(duration: duration, curve: Curves.linear) : instant;
 
+  /// The same move, started [wait] later, such as the next child of a list that comes in after the one before.
+  SurfaceMotion delayed(Duration wait) {
+    if (wait <= Duration.zero) return this;
+    final spring = this.spring;
+    if (spring != null) return SurfaceMotion(duration: duration, curve: curve, spring: spring, delay: delay + wait);
+    return SurfaceMotion._delayed(duration, curve, wait);
+  }
+
+  /// The move as one curve over [duration], for a widget of Flutter that takes a duration and a curve: a spring
+  /// becomes the curve it draws.
+  Curve get asCurve {
+    final spring = this.spring;
+    if (spring == null || duration == Duration.zero) return curve;
+    return _SpringCurve(spring, duration: duration);
+  }
+
   /// Runs [controller] from 0 to 1 along this move; a move with no time sets it to 1 at once.
   void run(AnimationController controller) {
     final spring = this.spring;
@@ -134,6 +150,18 @@ final class SurfaceMotion {
     final settle = 4 / math.max(spring.damping / (2 * spring.mass), 0.001);
     return Duration(microseconds: (settle * Duration.microsecondsPerSecond).round());
   }
+}
+
+/// The path of a spring from 0 to 1 over [duration], as a curve.
+final class _SpringCurve extends Curve {
+  final SpringDescription spring;
+  final Duration duration;
+
+  const _SpringCurve(this.spring, {required this.duration});
+
+  @override
+  double transformInternal(double t) =>
+      SpringSimulation(spring, 0, 1, 0).x(t * duration.inMicroseconds / Duration.microsecondsPerSecond);
 }
 
 /// [curve] as a [Easing]: itself when it is one, the same cubic when it is a [Cubic], else a line through 33

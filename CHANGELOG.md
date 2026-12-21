@@ -1,3 +1,12 @@
+## 7.1.0
+
+### Changes
+
+* Adds `RawPresence`, which animates the coming and the going of its child along the `appear` and `disappear` of a `MotionFacet`, from `appearFrom` and to `disappearTo` (opacity, scale, offset, blur and turn), and waits `index` times the `stagger` before it comes in. When the system asks for less motion, it shows and hides at once, or only fades when `reducedMotion` is `fade`, unless the motion is essential.
+* Adds `RawPresenceList`, whose children come in one after the other and stay in their place while they play their going.
+* `RawSurface`, and so every button and control of Fiber and the widgets fiber forge writes on them, comes in and goes out along the `appear` and `disappear` of the motion of its style, and moves to a new size along `sizeChange`. A style that sets none of them draws as before.
+* Requires `fiber_app_spec` 1.5.1, `fiber_log` 3.3.0 and `fiber_observable` 3.0.2 or later, their latest versions.
+
 ## 7.0.0
 
 ### Breaking changes

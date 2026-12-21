@@ -77,6 +77,7 @@ import 'package:fiber_app/src/widgets/interaction/keyboard/has_keyboard.dart';
 import 'package:fiber_app/src/widgets/interaction/keyboard/keyboard_facet.dart';
 import 'package:fiber_app/src/widgets/interaction/pointer/has_pointer.dart';
 import 'package:fiber_app/src/widgets/interaction/pointer/pointer_facet.dart';
+import 'package:fiber_app/src/widgets/presence/raw_presence.dart';
 import 'package:fiber_app/src/widgets/style/context/pointer_kind.dart';
 import 'package:fiber_app/src/widgets/style/context/resolve_context.dart';
 import 'package:fiber_app/src/widgets/style/context/size_class.dart';
@@ -118,6 +119,10 @@ import 'package:flutter/widgets.dart';
 /// shape and the transform along `spatial`, every other value along `effects`. When the system asks for less motion,
 /// the values change at once, or fade when `reducedMotion` says so, the bounce does not play, a ripple shows as a
 /// plain color, and the actions still run.
+///
+/// When the motion of its style sets `appear` or `disappear`, the surface comes in and goes out as a [RawPresence]
+/// around it would, staggered by its place in a `RawPresenceList`; with `sizeChange`, it moves to a new size rather
+/// than jump to it.
 ///
 /// It answers each family of devices in its own way. On a phone, the haptics of the style play, and nothing follows a
 /// mouse. On a computer and in a browser, the mouse shows the cursor of the style over it, a hand by default while it
@@ -715,7 +720,34 @@ final class _RawSurfaceState extends State<RawSurface> with TickerProviderStateM
       child: widget.child,
     );
     final boxed = _boxed(visual, media: media, direction: direction);
-    return _interactive(boxed, media: media, direction: direction);
+    return _present(
+      _resized(
+        _interactive(boxed, media: media, direction: direction),
+        isMotionReduced: isMotionReduced,
+      ),
+    );
+  }
+
+  /// [surface] moving to its new size along `sizeChange`, at once when the system asks for less motion.
+  Widget _resized(Widget surface, {required bool isMotionReduced}) {
+    final sizeChange = _motion?.sizeChange;
+    if (sizeChange == null) return surface;
+    final pace = SurfaceMotion.of(sizeChange);
+    if (isMotionReduced || pace.duration == Duration.zero) return surface;
+    return AnimatedSize(
+      duration: pace.duration,
+      curve: pace.asCurve,
+      alignment: AlignmentDirectional.topStart,
+      clipBehavior: Clip.none,
+      child: surface,
+    );
+  }
+
+  /// [surface] coming in and going out along `appear` and `disappear`, when the motion of the style sets them.
+  Widget _present(Widget surface) {
+    final motion = _motion;
+    if (!hasPresence(motion)) return surface;
+    return RawPresence(motion: motion, child: surface);
   }
 
   /// The look of the surface around [content]: transform, opacity, shadows and focus ring, backdrop, background and
