@@ -96,7 +96,7 @@ final class ShownTheme {
 
   /// The springs of the theme on screen, those `fiber create` writes
   /// outside the root of the app or for a theme that gives none.
-  BaseSprings get springs => theme?.springs ?? const StandardSprings();
+  BaseSprings get springs => theme?.motionSprings ?? const StandardSprings();
 
   /// Runs [build] with the dark colors when [isDark] is true, the light ones
   /// when it is false, and on a surface at [interfaceLevel] when given, then

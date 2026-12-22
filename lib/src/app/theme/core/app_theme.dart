@@ -97,5 +97,5 @@ abstract base class AppTheme {
 
   /// The springs the widgets move with when a style names one.
   @internal
-  BaseSprings get springs;
+  BaseSprings get motionSprings;
 }
