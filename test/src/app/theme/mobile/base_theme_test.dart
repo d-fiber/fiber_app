@@ -31,6 +31,7 @@ import 'package:fiber_app/mobile.dart';
 import 'package:fiber_app/src/app/theme/core/shown_theme.dart';
 import 'package:fiber_app/src/app/theme/mobile/standard_fonts.dart';
 import 'package:fiber_app/src/app/theme/scales/standard_durations.dart';
+import 'package:fiber_app/src/app/theme/springs/standard_springs.dart';
 import 'package:fiber_app/testing.dart';
 import 'package:flutter/foundation.dart' show TargetPlatform, debugDefaultTargetPlatformOverride;
 import 'package:flutter/widgets.dart' show Brightness, Builder, DefaultTextStyle, Text;
@@ -106,6 +107,7 @@ final class _Theme extends BaseTheme {
   static const _Fonts fonts = _Fonts();
   static const _Interaction interaction = _Interaction();
   static const _Durations durations = _Durations();
+  static const _Springs springs = _Springs();
 
   const _Theme()
     : super(
@@ -122,7 +124,15 @@ final class _Theme extends BaseTheme {
         easings: const TestEasings(),
         layout: const TestLayout(),
         transitions: const TestTransitions(),
+        springs: springs,
       );
+}
+
+final class _Springs extends StandardSprings {
+  const _Springs();
+
+  @override
+  SpringMotion get slowEffects => const SpringMotion(duration: Duration(seconds: 2));
 }
 
 /// Shows [_Theme] in the dark mode when [isDark], on [platform], as `App` would.
@@ -156,6 +166,17 @@ AppRouter _router({required void Function(BuildContext context) read}) {
 
 void main() {
   group('BaseTheme', () {
+    test('moves with the springs the app names springs, as fiber forge writes them', () {
+      // Arrange
+      _show(isDark: false, platform: DevicePlatform.ios);
+
+      // Act
+      final slowEffects = ShownTheme.current.springs.of(SpringToken.slowEffects);
+
+      // Assert
+      expect(slowEffects.duration, const Duration(seconds: 2));
+    });
+
     test('gives the values the app adds, typed and in the mode shown', () {
       // Arrange
       _show(isDark: true, platform: DevicePlatform.ios);

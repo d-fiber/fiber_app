@@ -1,3 +1,8 @@
+## 7.2.0
+
+* Fixed: an app whose `Theme` declares `static const Springs springs`, as `fiber forge` writes it, now compiles. The theme hands its springs to the widgets through an internal getter that no longer shares that name.
+* Uses fiber_app_lints 4.0.0, fiber_app_spec 2.0.0 and fiber_observable 3.0.3.
+
 ## 7.1.0
 
 ### Changes

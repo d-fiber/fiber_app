@@ -162,5 +162,5 @@ abstract base class FamilyTheme<F extends FamilyFonts, I extends FamilyInteracti
   Color get focusedColor => _interaction.focused;
 
   @override
-  BaseSprings get springs => _springs;
+  BaseSprings get motionSprings => _springs;
 }
