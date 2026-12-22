@@ -1,3 +1,8 @@
+## 7.2.1
+
+* `WindowFacet`, `SystemBarsFacet`, `HasWindow`, `HasSystemBars` and `FacetKind.window`/`systemBars` are no longer deprecated: the `window` and `systemBars` settings of the app do not cover what they hold.
+* Uses fiber_app_spec 3.0.0, which removes the `deprecated` key of the description: the style generator no longer writes `@Deprecated`.
+
 ## 7.2.0
 
 * Fixed: an app whose `Theme` declares `static const Springs springs`, as `fiber forge` writes it, now compiles. The theme hands its springs to the widgets through an internal getter that no longer shares that name.

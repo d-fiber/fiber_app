@@ -803,9 +803,6 @@ enum FacetKind {
   /// The window of a desktop app: its material, its title bar and its corners.
   ///
   /// Held by `WindowFacet`, set through the mixin `HasWindow`.
-  @Deprecated(
-    'The window is a setting of the app: set it in the window section of app. fiber_app will remove this facet in a later major version.',
-  )
   window(
     'window',
     families: <PlatformFamily>[PlatformFamily.desktop],
@@ -815,9 +812,6 @@ enum FacetKind {
   /// The bars of the system over and under a screen, on a phone: the colors of their icons and their background.
   ///
   /// Held by `SystemBarsFacet`, set through the mixin `HasSystemBars`.
-  @Deprecated(
-    'The system bars of the whole app are settings of the app, in the systemBars section of app; what a screen changes moves to the document of its view. fiber_app will remove this facet in a later major version.',
-  )
   systemBars(
     'systemBars',
     families: <PlatformFamily>[PlatformFamily.mobile],

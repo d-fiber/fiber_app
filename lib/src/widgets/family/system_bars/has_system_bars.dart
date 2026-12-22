@@ -44,9 +44,6 @@ import 'package:fiber_parity/fiber_parity.dart';
 ///   const CardStyle({this.systemBars});
 /// }
 /// ```
-@Deprecated(
-  'The system bars of the whole app are settings of the app, in the systemBars section of app; what a screen changes moves to the document of its view. fiber_app will remove this facet in a later major version.',
-)
 @FacetMixin(FacetKind.systemBars)
 base mixin HasSystemBars on Style {
   /// The systemBars of the style, left to the widget when null.

@@ -83,7 +83,6 @@ final class StyleFiles {
         doc: facet.doc,
         fields: facet.fields,
         written: _written(facet.file),
-        deprecated: facet.deprecated,
       );
       files['lib/${facet.file}'] = _source(
         facet.file,
