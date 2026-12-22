@@ -60,11 +60,6 @@ abstract final class CoreFiles {
   static const String parity = 'package:fiber_parity/fiber_parity.dart';
 }
 
-/// The `@Deprecated` line of a declaration whose description says why it is deprecated in [message], empty when it is
-/// not.
-String deprecatedAnnotation(String? message) =>
-    message == null ? '' : "@Deprecated('${message.replaceAll(r'\', r'\\').replaceAll("'", r"\'")}')\n";
-
 /// Writes the immutable class of a value with fields: a facet, or a value of the description.
 ///
 /// The class holds its fields, a constructor, `copyWith`, `merge` and the `props` of its equality, in this order.
@@ -81,23 +76,13 @@ final class DataClassSource {
   /// The docs the file already holds.
   final WrittenFile written;
 
-  /// Why the class is deprecated and what replaces it, written as its `@Deprecated`, or null when it is not.
-  final String? deprecated;
-
   /// A class [name] with [fields].
-  const DataClassSource({
-    required this.name,
-    required this.doc,
-    required this.fields,
-    required this.written,
-    this.deprecated,
-  });
+  const DataClassSource({required this.name, required this.doc, required this.fields, required this.written});
 
   /// The declaration of the class, without the imports.
   String get declaration {
     final buffer = StringBuffer()
       ..write(DocComment.summarized(doc, written: written.docOf(name), indent: 0).source)
-      ..write(deprecatedAnnotation(deprecated))
       ..writeln('final class $name with Parity {');
     for (final field in fields) {
       buffer
@@ -198,7 +183,6 @@ final class FacetMixinSource {
       '```',
     ]);
     return '${doc.source}'
-        '${deprecatedAnnotation(facet.deprecated)}'
         '@FacetMixin(FacetKind.$field)\n'
         'base mixin $mixin on Style {\n'
         '${DocComment.kept(written.docOf('$mixin.$field'), <String>['The $field of the style, left to the widget when null.']).source}'
@@ -271,7 +255,6 @@ final class FacetKindSource {
           : '<PlatformFamily>[${facet.families.map((family) => 'PlatformFamily.${family.name}').join(', ')}]';
       buffer
         ..write(doc.source)
-        ..write(deprecatedAnnotation(facet.deprecated))
         ..write("${facet.name}('${facet.name}', families: $families, fields: <String>[")
         ..write(facet.fields.map((field) => "'${field.name}'").join(', '))
         ..writeln(facet == facets.last ? ']);' : ']),')

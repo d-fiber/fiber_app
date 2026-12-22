@@ -43,9 +43,9 @@ import 'package:fiber_parity/fiber_parity.dart';
 ///   states: <StyleState>[StyleState.pressed],
 ///   motion: TimingMotion(
 ///     duration: Theme.durations.fastest,
-///     curve: Theme.easings.enter,
+///     curve: Easing.standardDecelerate,
 ///     reverseDuration: Theme.durations.normal,
-///     reverseCurve: Theme.easings.exit,
+///     reverseCurve: Easing.standardAccelerate,
 ///   ),
 /// );
 /// ```
