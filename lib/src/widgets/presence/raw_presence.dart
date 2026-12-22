@@ -50,9 +50,9 @@ import 'package:meta/meta.dart';
 /// RawPresence(
 ///   isShown: provider.state.isBannerShown,
 ///   motion: MotionFacet(
-///     appear: TimingMotion(duration: Theme.durations.normal, curve: Theme.easings.enter),
+///     appear: const MotionSpec.themed(SpringToken.defaultEffects),
 ///     appearFrom: const TransitionValues(opacity: 0, scale: 0.95),
-///     disappear: TimingMotion(duration: Theme.durations.fast, curve: Theme.easings.exit),
+///     disappear: const MotionSpec.themed(SpringToken.fastEffects),
 ///   ),
 ///   child: const OfflineBanner(),
 /// );

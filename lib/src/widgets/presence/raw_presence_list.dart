@@ -41,9 +41,9 @@ import 'package:flutter/widgets.dart';
 /// ```dart
 /// RawPresenceList(
 ///   motion: MotionFacet(
-///     appear: TimingMotion(duration: Theme.durations.normal, curve: Theme.easings.enter),
+///     appear: const MotionSpec.themed(SpringToken.defaultEffects),
 ///     appearFrom: const TransitionValues(opacity: 0, offset: AdaptiveOffset(dx: 0, dy: 16)),
-///     disappear: TimingMotion(duration: Theme.durations.fast, curve: Theme.easings.exit),
+///     disappear: const MotionSpec.themed(SpringToken.fastEffects),
 ///     stagger: const Duration(milliseconds: 40),
 ///   ),
 ///   builder: (context, children) => Column(children: children),

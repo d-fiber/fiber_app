@@ -2,6 +2,7 @@
 
 * `WindowFacet`, `SystemBarsFacet`, `HasWindow`, `HasSystemBars` and `FacetKind.window`/`systemBars` are no longer deprecated: the `window` and `systemBars` settings of the app do not cover what they hold.
 * Uses fiber_app_spec 3.0.0, which removes the `deprecated` key of the description: the style generator no longer writes `@Deprecated`.
+* The examples of `RawPresence`, `RawPresenceList` and `PropertyMotion` compile: they move with theme springs or with an `Easing`.
 
 ## 7.2.0
 
