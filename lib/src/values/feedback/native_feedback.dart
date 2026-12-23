@@ -26,33 +26,39 @@
 // Unauthorized copying or reproduction of this script, in whole or in part,
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
-import 'package:fiber_app/src/app/theme/core/shown_theme.dart';
 
-/// A value of a generated widget of a mobile app, written for Android and
-/// for iOS, such as the style of a switch.
+import 'package:fiber_app/src/values/feedback/feedback_api.g.dart';
+import 'package:fiber_app/src/values/feedback/feedback_device.dart';
+import 'package:flutter/services.dart';
+import 'package:meta/meta.dart';
+
+/// The host of the plugin of fiber_app, which plays the exact haptics and
+/// the sound files of the app on iOS and Android; null off those devices
+/// and in tests, where the callers play what Flutter has instead.
 ///
-/// The widgets the Fiber CLI generates into `lib/gen/widgets/` give each
-/// style that differs between the two systems through it, so one build
-/// serves both and follows the system `App` adapts to, as
-/// `ThemeFont` does for the styles of text:
+/// A test sets it to a fake host to read the calls:
 ///
 /// ```dart
-/// static SwitchStyle standard() => MobileStyle<SwitchStyle>(ios: _iosStandard, android: _androidStandard).current;
+/// feedbackHost = FakeFeedbackHost();
 /// ```
-final class MobileStyle<T> {
-  /// Builds the value on Android phones and tablets.
-  final T Function() android;
+@internal
+FeedbackHostApi? feedbackHost = isFeedbackDevice ? FeedbackHostApi() : null;
 
-  /// Builds the value on iPhones and iPads.
-  final T Function() ios;
+/// Plays [haptic] through [feedbackHost], or gives null without a host. A
+/// host that fails, such as an app built without the plugin, plays
+/// [fallback].
+///
+/// ```dart
+/// playNativeHaptic(haptic: NativeHaptic.toggleOn, fallback: HapticFeedback.mediumImpact) ??
+///     HapticFeedback.mediumImpact();
+/// ```
+@internal
+Future<void>? playNativeHaptic({required NativeHaptic haptic, required Future<void> Function() fallback}) =>
+    feedbackHost?.playHaptic(haptic).catchError((_) => fallback(), test: _isChannelError);
 
-  /// A value built by [android] on Android and by [ios] on iOS.
-  const MobileStyle({required this.android, required this.ios});
+/// Plays [sound] through [feedbackHost], or gives null without a host.
+@internal
+Future<void>? playNativeSound(SoundMessage sound) =>
+    feedbackHost?.playSound(sound).catchError((_) {}, test: _isChannelError);
 
-  /// The value on the system `App` adapts to: built by [ios] on iPhones
-  /// and iPads, by [android] elsewhere.
-  ///
-  /// Read it in the `build` of a widget, so that it follows the system when
-  /// `App` builds the widget again.
-  T get current => (ShownTheme.current.platform.isApple ? ios : android)();
-}
+bool _isChannelError(Object error) => error is PlatformException || error is MissingPluginException;

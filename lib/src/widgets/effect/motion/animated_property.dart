@@ -26,6 +26,7 @@
 // Unauthorized copying or reproduction of this script, in whole or in part,
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
+
 /// A look of a widget that can move on its own time, set by a `PropertyMotion`.
 ///
 /// A property no `PropertyMotion` names moves with its channel of `MotionFacet`: [shape] and [transform] with

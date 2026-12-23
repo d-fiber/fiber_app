@@ -36,12 +36,6 @@ import 'package:path/path.dart' as p;
 
 const String _csv = 'group;id;en\ncommon;next;Next\n';
 
-const String _message =
-    'lib/src/common/strings.csv is the former place of the texts of an app '
-    'and is no longer read: move it from the app folder with mkdir -p '
-    'lib/src/common/strings && git mv lib/src/common/strings.csv '
-    'lib/src/common/strings/strings.csv';
-
 /// A new app folder holding [files], each path from the app folder.
 String _appWith(Map<String, String> files) {
   final app = Directory.systemTemp.createTempSync('strings_csv_test').path;
@@ -80,47 +74,7 @@ void main() {
     expect(csv.text, _csv);
   });
 
-  test('refuses the CSV file at the former place, with the git mv', () async {
-    // Arrange
-    final app = _appWith({'lib/src/common/strings.csv': _csv});
-    final former = p.join(app, 'lib/src/common/strings.csv');
-
-    // Act
-    final read = StringsCsv.read(project: '.', path: former);
-
-    // Assert
-    await expectLater(
-      read,
-      throwsA(isA<CsvAtFormerPlace>().having((failure) => failure.lines, 'lines', ['$former: $_message'])),
-    );
-  });
-
-  test('names the file at the former place when its place is empty', () async {
-    // Arrange
-    final app = _appWith({'lib/src/common/strings.csv': _csv});
-
-    // Act
-    final read = StringsCsv.read(project: app, path: 'lib/src/common/strings/strings.csv');
-
-    // Assert
-    await expectLater(
-      read,
-      throwsA(isA<CsvAtFormerPlace>().having((failure) => failure.path, 'path', 'lib/src/common/strings.csv')),
-    );
-  });
-
-  test('the message of the former place alone is the advice', () {
-    // Arrange
-    const failure = CsvAtFormerPlace('lib/src/common/strings.csv');
-
-    // Act
-    final lines = failure.lines;
-
-    // Assert
-    expect(lines, [_message]);
-  });
-
-  test('reports a missing CSV file with no former one as unreadable', () async {
+  test('reports a missing CSV file as unreadable', () async {
     // Arrange
     final app = _appWith({});
 

@@ -90,31 +90,6 @@ final class UnreadableCsvFile extends CommandFailure {
   List<String> get lines => ['Cannot read $path: $reason'];
 }
 
-/// The CSV file of an app still at `lib/src/common/strings.csv`, where apps
-/// kept it before `lib/src/common/strings/strings.csv`.
-///
-/// It is not read: a command that went on would write the getters from a
-/// file the lints of the app no longer look at. The message names the
-/// `git mv` that moves it and keeps its history.
-final class CsvAtFormerPlace extends CommandFailure {
-  /// The CSV file at the former place, as the command reaches it.
-  final String path;
-
-  /// The failure of the CSV file at [path].
-  const CsvAtFormerPlace(this.path);
-
-  @override
-  CommandExit get exit => CommandExit.noInput;
-
-  @override
-  List<String> get lines => [
-    if (path == StringsLocation.formerPath)
-      StringsLocation.formerMessage
-    else
-      '$path: ${StringsLocation.formerMessage}',
-  ];
-}
-
 /// A CSV file read but wrong: broken quoting, a bad header, an id twice in
 /// a group, or a text that is not UTF-8.
 final class MistakeInCsvFile extends CommandFailure {

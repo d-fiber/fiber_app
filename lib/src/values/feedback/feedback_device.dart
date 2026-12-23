@@ -27,15 +27,6 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/tooling/theme/command/clean_theme_command.dart';
-
-/// Removes from the theme the values no file of the app reads, after
-/// asking. Run `fiber build` after it, to write the widgets again.
-///
-/// `--dry-run` only lists them, `--yes` removes them without asking:
-///
-/// ```sh
-/// dart run fiber_app:theme_clean --dry-run
-/// dart run fiber_app:theme_clean --yes
-/// ```
-Future<void> main(List<String> arguments) => const CleanThemeCommand().run(arguments);
+export 'package:fiber_app/src/values/feedback/feedback_device_none.dart'
+    if (dart.library.io) 'package:fiber_app/src/values/feedback/feedback_device_io.dart'
+    if (dart.library.js_interop) 'package:fiber_app/src/values/feedback/feedback_device_web.dart';

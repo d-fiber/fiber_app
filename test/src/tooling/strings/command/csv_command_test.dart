@@ -271,21 +271,4 @@ void main() {
     expect(unused.exit, CommandExit.success);
     expect(File(p.join(package, _csvPath)).readAsStringSync(), csv);
   });
-
-  test('a CSV file at the former place ends with noInput and names the place to move it to', () async {
-    // Arrange
-    final package = _packageWith({'lib/src/common/strings.csv': 'group;id;en\ncommon;next;Next\n'});
-
-    // Act
-    final outcome = await _execute(
-      command: const GenerateStringsCommand(),
-      arguments: const ['lib/src/common/strings.csv'],
-      project: package,
-    );
-
-    // Assert
-    expect(outcome.exit, CommandExit.noInput);
-    expect(outcome.err, '${StringsLocation.formerMessage}\n');
-    expect(File(p.join(package, 'lib/gen/app/strings.g.dart')).existsSync(), isFalse);
-  });
 }
