@@ -26,6 +26,7 @@
 // Unauthorized copying or reproduction of this script, in whole or in part,
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
+
 /// What `package:fiber_app/mobile.dart`, `package:fiber_app/desktop.dart`
 /// and `package:fiber_app/web.dart` all give: everything an app uses but
 /// its root widget and its theme, which belong to its family.

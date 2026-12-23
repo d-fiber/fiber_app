@@ -26,6 +26,7 @@
 // Unauthorized copying or reproduction of this script, in whole or in part,
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
+
 /// The runtime of a mobile app, for Android phones and iOS phones and tablets, in one dependency.
 ///
 /// An app made for phones imports this library in its views, its
@@ -115,6 +116,7 @@
 /// size, and `ScreenOrientation`, the ways the screens of `App` turn.
 library;
 
+export 'package:fiber_app/src/app/libraries/common_api.dart';
 export 'package:fiber_app/src/app/platform/screen_orientation.dart';
 export 'package:fiber_app/src/app/root/app.dart';
 export 'package:fiber_app/src/app/theme/mobile/base_fonts.dart';
@@ -126,4 +128,3 @@ export 'package:fiber_app/src/app/theme/mobile/mobile_value.dart';
 export 'package:fiber_app/src/app/theme/mobile/theme_font.dart';
 export 'package:fiber_app/src/app/theme/mobile/theme_icon.dart';
 export 'package:fiber_app/src/app/theme/theme_parts.dart';
-export 'package:fiber_app/src/common_api.dart';

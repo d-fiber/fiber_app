@@ -27,6 +27,6 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-export 'package:fiber_app/src/platform/feedback/feedback_device_none.dart'
-    if (dart.library.io) 'package:fiber_app/src/platform/feedback/feedback_device_io.dart'
-    if (dart.library.js_interop) 'package:fiber_app/src/platform/feedback/feedback_device_web.dart';
+export 'package:fiber_app/src/values/feedback/feedback_device_none.dart'
+    if (dart.library.io) 'package:fiber_app/src/values/feedback/feedback_device_io.dart'
+    if (dart.library.js_interop) 'package:fiber_app/src/values/feedback/feedback_device_web.dart';

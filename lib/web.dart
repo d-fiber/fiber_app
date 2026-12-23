@@ -26,6 +26,7 @@
 // Unauthorized copying or reproduction of this script, in whole or in part,
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
+
 /// The runtime of a web app, for Chromium, Firefox and Safari, in one dependency.
 ///
 /// An app made for browsers imports this library in its views, its
@@ -112,6 +113,7 @@
 /// size of `BaseIconSizes`, 24, unless the screen gives a size.
 library;
 
+export 'package:fiber_app/src/app/libraries/common_api.dart';
 export 'package:fiber_app/src/app/root/web.dart';
 export 'package:fiber_app/src/app/theme/theme_parts.dart';
 export 'package:fiber_app/src/app/theme/web/base_fonts.dart';
@@ -121,4 +123,3 @@ export 'package:fiber_app/src/app/theme/web/base_theme.dart';
 export 'package:fiber_app/src/app/theme/web/family_icons.g.dart';
 export 'package:fiber_app/src/app/theme/web/theme_font.dart';
 export 'package:fiber_app/src/app/theme/web/theme_icon.dart';
-export 'package:fiber_app/src/common_api.dart';

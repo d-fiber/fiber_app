@@ -133,7 +133,7 @@ void main() {
 
   test('of log, the library exports the log messages and nothing else', () {
     // Arrange
-    final library = File('lib/src/common_api.dart').readAsStringSync();
+    final library = File('lib/src/app/libraries/common_api.dart').readAsStringSync();
 
     // Act
     final logExports = RegExp("export 'package:fiber_log/[^;]*;")
@@ -163,7 +163,7 @@ void main() {
 
   test('of analytika, the library exports only the app package', () {
     // Arrange
-    final library = File('lib/src/common_api.dart').readAsStringSync();
+    final library = File('lib/src/app/libraries/common_api.dart').readAsStringSync();
 
     // Act
     final analytikaExports = RegExp("export 'package:fiber_(app_|services_)?analytika/[^;]*;")
@@ -177,7 +177,7 @@ void main() {
   test('the app side of the analytics comes from fiber_app_analytika, not '
       'from lib/src', () {
     // Arrange
-    final library = File('lib/src/common_api.dart').readAsLinesSync();
+    final library = File('lib/src/app/libraries/common_api.dart').readAsLinesSync();
     final pubspec = File('pubspec.yaml').readAsStringSync();
 
     // Act
@@ -378,7 +378,7 @@ void main() {
 
   test('navigation and the typed assets come from lib/src, not tooling', () {
     // Arrange
-    final app = File('lib/src/common_api.dart').readAsLinesSync();
+    final app = File('lib/src/app/libraries/common_api.dart').readAsLinesSync();
 
     // Act
     final navigator = app.where((line) => line.startsWith("export 'package:fiber_app/src/navigation/"));
@@ -396,7 +396,7 @@ void main() {
     // Arrange
     const provider = "export 'package:fiber_app/src/state/";
     const kit = "export 'package:fiber_app/src/testing/";
-    final app = File('lib/src/common_api.dart').readAsLinesSync();
+    final app = File('lib/src/app/libraries/common_api.dart').readAsLinesSync();
     final testing = File('lib/testing.dart').readAsLinesSync();
 
     // Act
@@ -417,7 +417,7 @@ void main() {
   test('the kits come from lib/src, not their tools', () {
     // Arrange
     const folders = ['values/format', 'values/measure', 'values/money'];
-    final app = File('lib/src/common_api.dart').readAsStringSync();
+    final app = File('lib/src/app/libraries/common_api.dart').readAsStringSync();
     final exports = RegExp("export 'package:fiber_app/src/([a-z_]+/[a-z_]+)/([^']+)'")
         .allMatches(app)
         .where((match) => [...folders, 'values/kit_common'].contains(match[1]));
@@ -443,7 +443,7 @@ void main() {
 
   test('network_image comes from fiber_app_network_media as a whole', () {
     // Arrange
-    final app = File('lib/src/common_api.dart').readAsLinesSync();
+    final app = File('lib/src/app/libraries/common_api.dart').readAsLinesSync();
     final testing = File('lib/testing.dart').readAsLinesSync();
 
     // Act
@@ -556,7 +556,7 @@ void main() {
 
     // Assert
     for (final MapEntry(key: family, value: lines) in exports.entries) {
-      expect(lines, contains("export 'package:fiber_app/src/common_api.dart';"));
+      expect(lines, contains("export 'package:fiber_app/src/app/libraries/common_api.dart';"));
       expect(lines, contains("export 'package:fiber_app/src/app/root/${roots[family]}.dart';"));
       expect(lines, contains("export 'package:fiber_app/src/app/theme/$family/base_theme.dart';"));
       for (final other in roots.keys.where((other) => other != family)) {
@@ -570,7 +570,9 @@ void main() {
 
   test('the common API gives no root and no theme of a family', () {
     // Act
-    final lines = File('lib/src/common_api.dart').readAsLinesSync().where((line) => line.startsWith('export '));
+    final lines = File('lib/src/app/libraries/common_api.dart')
+        .readAsLinesSync()
+        .where((line) => line.startsWith('export '));
 
     // Assert
     expect(

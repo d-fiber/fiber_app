@@ -67,7 +67,7 @@ void main() {
       ]),
     );
     expect(
-      files['lib/src/common_api.dart'],
+      files['lib/src/app/libraries/common_api.dart'],
       contains("export 'package:fiber_app/src/widgets/box/sizing/has_sizing.dart';"),
     );
   });

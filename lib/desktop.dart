@@ -26,6 +26,7 @@
 // Unauthorized copying or reproduction of this script, in whole or in part,
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
+
 /// The runtime of a desktop app, for macOS, Windows and Linux computers, in one dependency.
 ///
 /// An app made for computers imports this library in its views, its
@@ -115,6 +116,7 @@
 /// size of `BaseIconSizes`, 16, unless the screen gives a size.
 library;
 
+export 'package:fiber_app/src/app/libraries/common_api.dart';
 export 'package:fiber_app/src/app/root/desktop.dart';
 export 'package:fiber_app/src/app/theme/desktop/base_fonts.dart';
 export 'package:fiber_app/src/app/theme/desktop/base_icon_sizes.dart';
@@ -125,4 +127,3 @@ export 'package:fiber_app/src/app/theme/desktop/family_icons.g.dart';
 export 'package:fiber_app/src/app/theme/desktop/theme_font.dart';
 export 'package:fiber_app/src/app/theme/desktop/theme_icon.dart';
 export 'package:fiber_app/src/app/theme/theme_parts.dart';
-export 'package:fiber_app/src/common_api.dart';

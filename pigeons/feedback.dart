@@ -31,7 +31,7 @@ import 'package:pigeon/pigeon.dart';
 
 @ConfigurePigeon(
   PigeonOptions(
-    dartOut: 'lib/src/platform/feedback/feedback_api.g.dart',
+    dartOut: 'lib/src/values/feedback/feedback_api.g.dart',
     dartOptions: DartOptions(),
     dartPackageName: 'fiber_app',
     kotlinOut: 'android/src/main/kotlin/dev/fiber/fiber_app/FeedbackApi.g.kt',

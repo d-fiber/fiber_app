@@ -27,8 +27,8 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/platform/feedback/feedback_api.g.dart';
-import 'package:fiber_app/src/platform/feedback/native_feedback.dart';
+import 'package:fiber_app/src/values/feedback/feedback_api.g.dart';
+import 'package:fiber_app/src/values/feedback/native_feedback.dart';
 import 'package:flutter/services.dart';
 
 /// How a device vibrates for a widget, from the lightest tick to the
