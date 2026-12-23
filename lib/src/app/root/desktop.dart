@@ -26,6 +26,7 @@
 // Unauthorized copying or reproduction of this script, in whole or in part,
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
+
 import 'package:fiber_app/src/app/platform/platform_family.dart';
 import 'package:fiber_app/src/app/root/family_root.dart';
 import 'package:fiber_app/src/app/theme/desktop/base_theme.dart';

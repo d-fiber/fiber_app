@@ -26,6 +26,7 @@
 // Unauthorized copying or reproduction of this script, in whole or in part,
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
+
 import 'package:fiber_app/src/values/motion/motion_spec.dart';
 import 'package:fiber_app/src/widgets/effect/motion/animated_property.dart';
 import 'package:fiber_app/src/widgets/style/state/style_state.dart';

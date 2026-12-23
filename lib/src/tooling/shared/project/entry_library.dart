@@ -26,6 +26,7 @@
 // Unauthorized copying or reproduction of this script, in whole or in part,
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
+
 import 'package:yaml/yaml.dart';
 
 /// The library of fiber_app the generated code of an app imports, the one

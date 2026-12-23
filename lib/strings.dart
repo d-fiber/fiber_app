@@ -26,6 +26,7 @@
 // Unauthorized copying or reproduction of this script, in whole or in part,
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
+
 /// What the generated strings of an app read from fiber_app, whatever the
 /// family of devices the app is made for.
 ///

@@ -26,6 +26,7 @@
 // Unauthorized copying or reproduction of this script, in whole or in part,
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
+
 import 'package:fiber_app/src/tooling/shared/project/entry_library.dart';
 import 'package:flutter_test/flutter_test.dart';
 
