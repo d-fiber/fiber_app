@@ -16,6 +16,7 @@
 
 * Uses fiber_app_spec 4.0.0, whose catalogues give every value once per system of the family.
 * Requires `fiber_app_analytika` 1.1.3, `fiber_lint` 1.2.10 and `flutter_lucide` 1.95.0 or later, their latest versions.
+* `lints.yaml` turns on `fiber_app_lints` 5.0.0, and the package requires it. That release drops the former place of the strings and the removal of unused theme values, which only `theme_clean` used.
 
 ## 7.2.1
 
