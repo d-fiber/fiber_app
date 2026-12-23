@@ -108,9 +108,9 @@
 /// }
 /// ```
 ///
-/// It also gives `FamilyIcons`, the icons the app draws, each a `ThemeIcon`
-/// with a Material glyph for Android and a Cupertino glyph for iOS, and a
-/// scale measured for each; the generated `Icon` has one constructor per
+/// It also gives `FamilyIcons`, the icons the app draws, each a
+/// `MobileValue<IconGlyph>` with a Material glyph for Android and a
+/// Cupertino glyph for iOS, and a scale measured for each; the generated `Icon` has one constructor per
 /// icon, such as `Icon.heartFill()`, drawn at the `standard` size of
 /// `BaseIconSizes`, 24 on Android and 22 on iOS, unless the screen gives a
 /// size, and `ScreenOrientation`, the ways the screens of `App` turn.
@@ -125,5 +125,4 @@ export 'package:fiber_app/src/app/theme/mobile/base_interaction.dart';
 export 'package:fiber_app/src/app/theme/mobile/base_theme.dart';
 export 'package:fiber_app/src/app/theme/mobile/family_icons.g.dart';
 export 'package:fiber_app/src/app/theme/mobile/mobile_value.dart';
-export 'package:fiber_app/src/app/theme/mobile/theme_icon.dart';
 export 'package:fiber_app/src/app/theme/theme_parts.dart';

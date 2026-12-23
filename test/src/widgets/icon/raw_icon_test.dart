@@ -43,9 +43,14 @@ import '../../../../tool/icons/glyph_ink.dart';
 import '../../../../tool/icons/glyph_sets.dart';
 import '../../../../tool/icons/outline_reach.dart';
 
-const ThemeIcon _star = ThemeIcon(
+const MobileValue<IconGlyph> _star = MobileValue<IconGlyph>(
   android: IconGlyph(Icons.star, scale: 1.5),
   ios: IconGlyph(IconData(0xf4b3, fontFamily: 'CupertinoIcons', fontPackage: 'cupertino_icons'), scale: 1.2),
+);
+
+const IconGlyph _starOnIos = IconGlyph(
+  IconData(0xf4b3, fontFamily: 'CupertinoIcons', fontPackage: 'cupertino_icons'),
+  scale: 1.2,
 );
 
 Future<void> _pump(WidgetTester tester, Widget icon) =>
@@ -54,7 +59,7 @@ Future<void> _pump(WidgetTester tester, Widget icon) =>
 double _scaleOf(WidgetTester tester) => tester.widget<Transform>(find.byType(Transform)).transform.getMaxScaleOnAxis();
 
 /// Every tenth icon of [values], so that the sample covers the whole catalog in a few seconds.
-List<FamilyIcon> _sample(List<FamilyIcon> values) => <FamilyIcon>[
+List<IconGlyph> _sample(List<IconGlyph> values) => <IconGlyph>[
   for (var index = 0; index < values.length; index += 10) values[index],
 ];
 
@@ -65,7 +70,7 @@ void main() {
       variant: TargetPlatformVariant.only(TargetPlatform.iOS),
       (tester) async {
         // Act
-        await _pump(tester, const RawIcon(_star, size: 30, color: Color(0xFF112233)));
+        await _pump(tester, RawIcon(_star.current, size: 30, color: const Color(0xFF112233)));
 
         // Assert
         final icon = tester.widget<Icon>(find.byType(Icon));
@@ -80,7 +85,7 @@ void main() {
       tester,
     ) async {
       // Act
-      await _pump(tester, const RawIcon(_star, size: 24, color: Color(0xFF000000)));
+      await _pump(tester, RawIcon(_star.current, size: 24, color: const Color(0xFF000000)));
 
       // Assert
       expect(tester.widget<Icon>(find.byType(Icon)).icon, Icons.star);
@@ -89,7 +94,7 @@ void main() {
 
     testWidgets('draws the glyph as its font does when isScaleUsed is off', (tester) async {
       // Arrange
-      const icon = RawIcon(_star, size: 24, color: Color(0xFF000000), isScaleUsed: false);
+      const icon = RawIcon(_starOnIos, size: 24, color: Color(0xFF000000), isScaleUsed: false);
 
       // Act
       await _pump(tester, icon);
@@ -100,7 +105,7 @@ void main() {
 
     testWidgets('gives a screen reader its label and keeps the square of its size', (tester) async {
       // Arrange
-      const icon = RawIcon(_star, size: 24, color: Color(0xFF000000), semanticLabel: 'Favorite');
+      const icon = RawIcon(_starOnIos, size: 24, color: Color(0xFF000000), semanticLabel: 'Favorite');
 
       // Act
       await _pump(tester, const Center(child: icon));
@@ -162,7 +167,7 @@ void main() {
         const icons = web.FamilyIcons.values;
 
         // Act
-        final browsers = astray(icons.map((icon) => icon.glyph), isApple: false);
+        final browsers = astray(icons, isApple: false);
 
         // Assert
         expect(browsers, isEmpty);
@@ -183,17 +188,18 @@ void main() {
           await tester.runAsync(sets.load);
           useMeasuringView(tester);
           final icons = _sample(switch (defaultTargetPlatform) {
-            TargetPlatform.macOS || TargetPlatform.windows || TargetPlatform.linux => desktop.FamilyIcons.values,
-            _ => mobile.FamilyIcons.values,
+            TargetPlatform.macOS ||
+            TargetPlatform.windows ||
+            TargetPlatform.linux => desktop.FamilyIcons.values.map((icon) => icon.current).toList(),
+            _ => mobile.FamilyIcons.values.map((icon) => icon.current).toList(),
           });
           final gaps = <String>[];
 
           // Act
-          for (final icon in icons) {
-            final glyph = icon.glyph;
+          for (final glyph in icons) {
             final ink = await GlyphInk.measure(
               tester,
-              RawIcon(icon, size: GlyphInk.side, color: const Color(0xFF000000)),
+              RawIcon(glyph, size: GlyphInk.side, color: const Color(0xFF000000)),
             );
             final outline = _reachOf(glyph, fonts: fonts, isApple: Platform.isMacOS);
             if ((ink.reach - outline).abs() > 1.5) {

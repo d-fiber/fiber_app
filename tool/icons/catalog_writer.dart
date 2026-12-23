@@ -67,7 +67,7 @@ final class CatalogIcon {
   final String cupertino;
 
   /// The glyph of each system of the family, by the name of its parameter
-  /// in `ThemeIcon`, such as `android` and `ios`.
+  /// in `MobileValue` or `DesktopValue`, such as `android` and `ios`.
   final List<CatalogGlyph> glyphs;
 
   /// The icon [cupertino] drawn with [glyphs].
@@ -82,7 +82,8 @@ final class CatalogIcon {
 
 /// The glyph of one system of an icon of a catalog.
 final class CatalogGlyph {
-  /// The parameter of `ThemeIcon` the glyph goes to, such as `ios`.
+  /// The parameter of `MobileValue` or `DesktopValue` the glyph goes to,
+  /// such as `ios`.
   final String system;
 
   /// The glyph and its scale.
@@ -113,6 +114,14 @@ enum CatalogFamily {
 
   /// The path of the catalog, from the folder of `fiber_app`.
   String get path => 'lib/src/app/theme/$name/family_icons.g.dart';
+
+  /// The type of an icon of the catalog: the glyph of each system in a
+  /// `MobileValue` or a `DesktopValue`, or the one glyph of the web.
+  String get iconType => switch (this) {
+    CatalogFamily.mobile => 'MobileValue<IconGlyph>',
+    CatalogFamily.desktop => 'DesktopValue<IconGlyph>',
+    CatalogFamily.web => 'IconGlyph',
+  };
 }
 
 /// The source of the catalog of [family], with [icons].
@@ -123,9 +132,14 @@ String writeCatalog(CatalogFamily family, List<CatalogIcon> icons) {
     ..writeln('//')
     ..writeln('// Written from tool/icons/icon_table.dart by `flutter test tool/icons/measure_icons_test.dart`,')
     ..writeln('// run from fiber/app, which measures every glyph again.')
-    ..writeln()
-    ..writeln("import 'package:fiber_app/src/app/theme/${family.name}/theme_icon.dart';")
-    ..writeln("import 'package:fiber_app/src/widgets/icon/icon_glyph.dart';");
+    ..writeln();
+  final valueLibrary = switch (family) {
+    CatalogFamily.mobile => 'mobile/mobile_value.dart',
+    CatalogFamily.desktop => 'desktop/desktop_value.dart',
+    CatalogFamily.web => null,
+  };
+  if (valueLibrary != null) buffer.writeln("import 'package:fiber_app/src/app/theme/$valueLibrary';");
+  buffer.writeln("import 'package:fiber_app/src/widgets/icon/icon_glyph.dart';");
   switch (family) {
     case CatalogFamily.mobile:
       buffer
@@ -157,14 +171,13 @@ String writeCatalog(CatalogFamily family, List<CatalogIcon> icons) {
     ..writeln('@staticIconProvider')
     ..writeln('abstract final class FamilyIcons {');
   for (final icon in icons) {
-    final arguments = switch (family) {
+    final value = switch (family) {
       CatalogFamily.web => icon.glyphs.single.glyph.code,
-      _ => icon.glyphs.map((glyph) => '${glyph.system}: ${glyph.glyph.code}').join(', '),
+      _ => '${family.iconType}(${icon.glyphs.map((glyph) => '${glyph.system}: ${glyph.glyph.code}').join(', ')})',
     };
-    final constructor = family == CatalogFamily.web ? 'ThemeIcon.all' : 'ThemeIcon';
     buffer
       ..writeln('  /// ${icon.glyphs.map((glyph) => '${glyph.system} `${glyph.glyph.glyph.name}`').join(', ')}.')
-      ..writeln('  static const ThemeIcon ${icon.name} = $constructor($arguments);');
+      ..writeln('  static const ${family.iconType} ${icon.name} = $value;');
   }
   buffer
     ..writeln()
@@ -173,7 +186,10 @@ String writeCatalog(CatalogFamily family, List<CatalogIcon> icons) {
     ..writeln('  ///')
     ..writeln('  /// A release build keeps the glyphs of the icons the app names, so an app that reads')
     ..writeln('  /// this list ships every glyph of the catalog.')
-    ..writeln('  static const List<ThemeIcon> values = <ThemeIcon>[${icons.map((icon) => icon.name).join(', ')}];')
+    ..writeln(
+      '  static const List<${family.iconType}> values = '
+      '<${family.iconType}>[${icons.map((icon) => icon.name).join(', ')}];',
+    )
     ..writeln('}');
   return buffer.toString();
 }

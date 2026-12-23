@@ -33,15 +33,9 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart' show Icons;
 
-const ThemeIcon _heart = ThemeIcon(
-  android: IconGlyph(Icons.favorite_border, scale: 1),
-  ios: IconGlyph(Icons.favorite_border, scale: 1),
-);
+const IconGlyph _heart = IconGlyph(Icons.favorite_border, scale: 1);
 
-const ThemeIcon _heartFill = ThemeIcon(
-  android: IconGlyph(Icons.favorite, scale: 1),
-  ios: IconGlyph(Icons.favorite, scale: 1),
-);
+const IconGlyph _heartFill = IconGlyph(Icons.favorite, scale: 1);
 
 const Color _red = Color(0xFFFF0000);
 
@@ -53,7 +47,7 @@ Future<void> _pump(
   WidgetTester tester, {
   required IconAnimation? animation,
   Object? animateOn,
-  FamilyIcon icon = _heart,
+  IconGlyph icon = _heart,
   bool isMotionReduced = false,
 }) => tester.pumpWidget(
   MediaQuery(

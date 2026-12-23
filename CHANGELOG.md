@@ -3,6 +3,7 @@
 ### Breaking changes
 
 * `ThemeFont` is removed from `mobile.dart`, `desktop.dart` and `web.dart`: `MobileValue` and `DesktopValue` already pick a value per system, so a style of text is now the `style` of a `Font`. fiber forge keeps one theme per platform and writes a `MobileValue` or a `DesktopValue` only for a style that differs between the systems of the family.
+* `ThemeIcon` and `FamilyIcon` are removed for the same reason. Each icon of `FamilyIcons` is a `MobileValue<IconGlyph>` on mobile, a `DesktopValue<IconGlyph>` on desktop and an `IconGlyph` on the web, and `RawIcon` and `RichTextItem.icon` take an `IconGlyph`, the glyph to draw.
 
 ### Migration
 
@@ -11,6 +12,7 @@
 * `const ThemeFont.all(Font(...)).style` becomes `const Font(...).style`.
 * `const ThemeFont(android: Font(...), ios: Font(...)).style` becomes `const MobileValue<Font>(android: Font(...), ios: Font(...)).current.style`.
 * `const ThemeFont(macos: Font(...), windows: Font(...), linux: Font(...)).style` becomes `const DesktopValue<Font>(macos: Font(...), windows: Font(...), linux: Font(...)).current.style`.
+* `RawIcon(FamilyIcons.heart)` becomes `RawIcon(FamilyIcons.heart.current)` on mobile and desktop and stays `RawIcon(FamilyIcons.heart)` on the web, read in a `build`; the same for `RichTextItem(icon: ...)`. `const ThemeIcon(android: a, ios: b)` becomes `const MobileValue<IconGlyph>(android: a, ios: b)`, `const ThemeIcon(macos: a, windows: b, linux: c)` becomes `const DesktopValue<IconGlyph>(macos: a, windows: b, linux: c)`, and `const ThemeIcon.all(glyph)` becomes `glyph`. A field typed `FamilyIcon` or `ThemeIcon` takes the `MobileValue<IconGlyph>`, the `DesktopValue<IconGlyph>` or the `IconGlyph` of its family. Write `lib/gen/widgets/icon/icon.g.dart` again with a fiber forge that requires fiber_app 9.0.0.
 
 ### Changes
 

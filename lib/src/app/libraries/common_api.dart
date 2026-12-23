@@ -380,7 +380,6 @@ export 'package:fiber_app/src/widgets/family/window/title_bar_style.dart';
 export 'package:fiber_app/src/widgets/family/window/window_corner.dart';
 export 'package:fiber_app/src/widgets/family/window/window_facet.dart';
 export 'package:fiber_app/src/widgets/family/window/window_material.dart';
-export 'package:fiber_app/src/widgets/icon/family_icon.dart';
 export 'package:fiber_app/src/widgets/icon/icon_animation.dart';
 export 'package:fiber_app/src/widgets/icon/icon_glyph.dart';
 export 'package:fiber_app/src/widgets/icon/raw_icon.dart';

@@ -115,7 +115,7 @@ final class WitnessView extends StatelessWidget {
         actions: [
           RawPressable(
             onTap: onPressed,
-            child: const RawIcon(FamilyIcons.gear, size: 24, color: Color(0xFF1C1D27)),
+            child: RawIcon(FamilyIcons.gear.current, size: 24, color: const Color(0xFF1C1D27)),
           ),
         ],
       ),
@@ -194,7 +194,7 @@ final class WitnessView extends StatelessWidget {
         ],
       ),
       floatingActionButton: RawIconButton(
-        icon: const RawIcon(FamilyIcons.add, size: 24, color: Color(0xFFFFFFFF)),
+        icon: RawIcon(FamilyIcons.add.current, size: 24, color: const Color(0xFFFFFFFF)),
         style: const IconButtonStyle(),
         onTap: onPressed,
       ),

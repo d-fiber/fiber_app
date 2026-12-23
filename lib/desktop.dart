@@ -108,8 +108,9 @@
 /// }
 /// ```
 ///
-/// It also gives `FamilyIcons`, the icons the app draws, each a `ThemeIcon`
-/// with a Cupertino glyph for macOS, a Fluent glyph for Windows and a Yaru
+/// It also gives `FamilyIcons`, the icons the app draws, each a
+/// `DesktopValue<IconGlyph>` with a Cupertino glyph for macOS, a Fluent
+/// glyph for Windows and a Yaru
 /// glyph for Linux, and a scale measured for each; an icon one of the
 /// three cannot draw is not there. The generated `Icon` has one
 /// constructor per icon, such as `Icon.heartFill()`, drawn at the `standard`
@@ -124,5 +125,4 @@ export 'package:fiber_app/src/app/theme/desktop/base_interaction.dart';
 export 'package:fiber_app/src/app/theme/desktop/base_theme.dart';
 export 'package:fiber_app/src/app/theme/desktop/desktop_value.dart';
 export 'package:fiber_app/src/app/theme/desktop/family_icons.g.dart';
-export 'package:fiber_app/src/app/theme/desktop/theme_icon.dart';
 export 'package:fiber_app/src/app/theme/theme_parts.dart';

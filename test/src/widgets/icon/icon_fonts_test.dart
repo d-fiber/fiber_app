@@ -46,7 +46,7 @@ void main() {
           icon.windows.data,
           icon.linux.data,
         ],
-        for (final icon in web.FamilyIcons.values) icon.glyph.data,
+        for (final glyph in web.FamilyIcons.values) glyph.data,
       ];
 
       // Act

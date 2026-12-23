@@ -106,8 +106,9 @@
 /// }
 /// ```
 ///
-/// It also gives `FamilyIcons`, the icons the app draws, each a `ThemeIcon`
-/// with one Lucide glyph for every browser, and a scale measured for it;
+/// It also gives `FamilyIcons`, the icons the app draws, each a
+/// `IconGlyph`, one Lucide glyph for every browser with a scale measured
+/// for it;
 /// Lucide draws no filled icon, so there is none. The generated `Icon` has
 /// one constructor per icon, such as `Icon.heart()`, drawn at the `standard`
 /// size of `BaseIconSizes`, 24, unless the screen gives a size.
@@ -121,4 +122,3 @@ export 'package:fiber_app/src/app/theme/web/base_icon_sizes.dart';
 export 'package:fiber_app/src/app/theme/web/base_interaction.dart';
 export 'package:fiber_app/src/app/theme/web/base_theme.dart';
 export 'package:fiber_app/src/app/theme/web/family_icons.g.dart';
-export 'package:fiber_app/src/app/theme/web/theme_icon.dart';

@@ -27,7 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/widgets/icon/family_icon.dart';
+import 'package:fiber_app/src/widgets/icon/icon_glyph.dart';
 import 'package:fiber_app/src/widgets/icon/raw_icon.dart';
 import 'package:fiber_app/src/widgets/pointer/click_cursor.dart';
 import 'package:flutter/gestures.dart';
@@ -53,7 +53,7 @@ enum RichTextIconPosition {
 /// ```dart
 /// RichTextItem(S.signUp.accept);
 /// RichTextItem(S.signUp.terms, onTap: openTerms);
-/// RichTextItem(S.common.next, icon: FamilyIcons.arrowRight, iconPosition: RichTextIconPosition.right, onTap: next);
+/// RichTextItem(S.common.next, icon: FamilyIcons.arrowRight.current, iconPosition: RichTextIconPosition.right, onTap: next);
 /// RichTextItem(S.cart.total, style: Theme.fonts.body1Strong);
 /// ```
 final class RichTextItem {
@@ -68,9 +68,10 @@ final class RichTextItem {
   /// the line for a piece with an [onTap], its text color otherwise.
   final Color? color;
 
-  /// An icon beside the text, at 0.7 of the size of its font, drawn with
-  /// the glyph of the system the app runs on; none when null.
-  final FamilyIcon? icon;
+  /// The glyph of an icon beside the text, at 0.7 of the size of its font,
+  /// such as the `current` glyph of an icon of `FamilyIcons`; none when
+  /// null.
+  final IconGlyph? icon;
 
   /// The side of the text the [icon] sits on.
   final RichTextIconPosition iconPosition;
@@ -240,7 +241,7 @@ final class _RawRichTextState extends State<RawRichText> {
   WidgetSpan _iconSpan({
     required RichTextItem item,
     required String text,
-    required FamilyIcon icon,
+    required IconGlyph icon,
     required TextStyle style,
   }) {
     final drawn = RawIcon(
