@@ -1,3 +1,22 @@
+## 8.0.0
+
+### Breaking changes
+
+* `MobileStyle` and `DesktopStyle` are replaced by `MobileValue` and `DesktopValue`, which hold the value of each system rather than a function that builds it. A value of the theme that differs between the systems is a constant read in the getter of its part, `double get medium => const MobileValue<double>(android: 16, ios: 20).current;`, and a style that reads the theme gives one function per system, `const MobileValue<SwitchStyle Function()>(android: _androidStandard, ios: _iosStandard).current()`. fiber forge writes them in `lib/gen/theme` and `lib/gen/widgets`: write the design again with a fiber forge that requires fiber_app 8.0.0.
+* The `theme_clean` command is removed. fiber forge writes the theme from the design of the project, so a value is removed there; `dart run fiber_app:theme_unused` lists the values no file reads.
+* The strings commands no longer recognize `lib/src/common/strings.csv`, the place of the strings file before `lib/src/common/strings/strings.csv`: a command given that path reads it like any other file, and `lib/src/common/strings/strings.csv` missing is reported as unreadable.
+
+### Migration
+
+* Move a strings file still at `lib/src/common/strings.csv` with `mkdir -p lib/src/common/strings && git mv lib/src/common/strings.csv lib/src/common/strings/strings.csv`.
+* Replace `dart run fiber_app:theme_clean` in scripts with `dart run fiber_app:theme_unused`, then remove the values it lists in fiber forge.
+* Write `lib/gen` again with fiber forge once it requires fiber_app 8.0.0; code written by hand with `MobileStyle(android: () => a, ios: () => b).current` becomes `MobileValue(android: a, ios: b).current`, and the same for `DesktopStyle`.
+
+### Changes
+
+* Uses fiber_app_spec 4.0.0, whose catalogues give every value once per system of the family.
+* Requires `fiber_app_analytika` 1.1.3, `fiber_lint` 1.2.10 and `flutter_lucide` 1.95.0 or later, their latest versions.
+
 ## 7.2.1
 
 * `WindowFacet`, `SystemBarsFacet`, `HasWindow`, `HasSystemBars` and `FacetKind.window`/`systemBars` are no longer deprecated: the `window` and `systemBars` settings of the app do not cover what they hold.
