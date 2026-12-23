@@ -27,11 +27,11 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/app/theme/desktop/theme_font.dart';
 import 'package:fiber_app/src/app/theme/fonts/family_fonts.dart';
 
-/// The styles of text of the app, each a [ThemeFont] written for macOS,
-/// Windows and Linux, or once for the three.
+/// The styles of text of the app, each the `style` of a `Font` written once
+/// for macOS, Windows and Linux, or of a `DesktopValue` that gives a `Font`
+/// for each.
 ///
 /// A text that names no style, such as a `Text` with no style or the
 /// text of a field, shows in the `family`, at the body size of the
@@ -55,10 +55,10 @@ import 'package:fiber_app/src/app/theme/fonts/family_fonts.dart';
 ///   ThemeFontFamily get family => FontFamily.system;
 ///
 ///   TextStyle get body1 =>
-///       const ThemeFont.all(Font(size: 13, weight: FontWeight.w400, height: 16 / 13, letterSpacing: 0)).style;
+///       const Font(size: 13, weight: FontWeight.w400, height: 16 / 13, letterSpacing: 0).style;
 ///
 ///   TextStyle get title1Strong =>
-///       const ThemeFont.all(Font(size: 22, weight: FontWeight.w700, height: 26 / 22, letterSpacing: 0)).style;
+///       const Font(size: 22, weight: FontWeight.w700, height: 26 / 22, letterSpacing: 0).style;
 /// }
 ///
 /// Text.title1Strong(S.settings.title);

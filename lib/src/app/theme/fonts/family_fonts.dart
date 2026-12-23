@@ -36,12 +36,12 @@ import 'package:flutter/painting.dart';
 /// family only, as it reads it itself: every style is the app's own
 /// getter, such as `body1`, `title1` or `caption2`, which the app names,
 /// changes, adds or removes as it likes. Each style is a getter that gives
-/// the [TextStyle] of a constant `ThemeFont`, with no color, and becomes a
+/// the [TextStyle] of a constant `Font`, with no color, and becomes a
 /// constructor of the `Text` of the app, `Text.title1`, at the next build:
 ///
 /// ```dart
 /// TextStyle get price =>
-///     const ThemeFont.all(Font(size: 20, weight: FontWeight.w700, height: 24 / 20, letterSpacing: 0)).style;
+///     const Font(size: 20, weight: FontWeight.w700, height: 24 / 20, letterSpacing: 0).style;
 /// ```
 ///
 /// A text that names no style, such as a `Text` with no style or the text

@@ -59,8 +59,7 @@ final class _Fonts extends StandardFonts {
   @override
   ThemeFontFamily get family => const GenAssetFont('Inter');
 
-  TextStyle get lead =>
-      const ThemeFont.all(Font(size: 18, weight: FontWeight.w400, height: null, letterSpacing: 0)).style;
+  TextStyle get lead => const Font(size: 18, weight: FontWeight.w400, height: null, letterSpacing: 0).style;
 }
 
 final class _Spacing extends TestSpacing {
@@ -170,9 +169,13 @@ void main() {
       _show(isDark: false, platform: DevicePlatform.windows);
 
       // Act
-      final body = const ThemeFont.all(Font(size: 14, weight: FontWeight.w400, height: null, letterSpacing: 0)).style;
-      final title = const ThemeFont.all(
-        Font(size: 32, weight: FontWeight.w400, height: null, letterSpacing: 0, family: GenAssetFont('Lora')),
+      final body = const Font(size: 14, weight: FontWeight.w400, height: null, letterSpacing: 0).style;
+      final title = const Font(
+        size: 32,
+        weight: FontWeight.w400,
+        height: null,
+        letterSpacing: 0,
+        family: GenAssetFont('Lora'),
       ).style;
 
       // Assert
@@ -183,7 +186,7 @@ void main() {
 
     test('writes a style in the font of the system outside a App', () {
       // Act
-      final body = const ThemeFont.all(Font(size: 14, weight: FontWeight.w400, height: null, letterSpacing: 0)).style;
+      final body = const Font(size: 14, weight: FontWeight.w400, height: null, letterSpacing: 0).style;
 
       // Assert
       expect(body.fontFamily, isNull);

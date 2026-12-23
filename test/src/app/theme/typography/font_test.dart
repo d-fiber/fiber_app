@@ -85,4 +85,25 @@ void main() {
       ),
     );
   });
+
+  test('gives its values and its own family in its style', () {
+    // Arrange
+    const font = Font(
+      size: 17,
+      weight: FontWeight.w600,
+      height: 22 / 17,
+      letterSpacing: -0.43,
+      family: GenAssetFont('Lora'),
+    );
+
+    // Act
+    final style = font.style;
+
+    // Assert
+    expect(style.fontSize, 17);
+    expect(style.fontWeight, FontWeight.w600);
+    expect(style.height, 22 / 17);
+    expect(style.letterSpacing, -0.43);
+    expect(style.fontFamily, 'Lora');
+  });
 }

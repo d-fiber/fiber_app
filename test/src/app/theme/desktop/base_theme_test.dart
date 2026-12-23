@@ -61,14 +61,13 @@ final class _Fonts extends StandardFonts {
   @override
   ThemeFontFamily get family => FontFamily.system;
 
-  TextStyle get title1Strong =>
-      const ThemeFont.all(Font(size: 22, weight: FontWeight.w700, height: null, letterSpacing: 0)).style;
+  TextStyle get title1Strong => const Font(size: 22, weight: FontWeight.w700, height: null, letterSpacing: 0).style;
 
-  TextStyle get body2 => const ThemeFont(
+  TextStyle get body2 => const DesktopValue<Font>(
     macos: Font(size: 13, weight: FontWeight.w400, height: null, letterSpacing: 0),
     windows: Font(size: 14, weight: FontWeight.w400, height: null, letterSpacing: 0),
     linux: Font(size: 15, weight: FontWeight.w400, height: null, letterSpacing: 0),
-  ).style;
+  ).current.style;
 }
 
 base class _StandardInteraction extends BaseInteraction {

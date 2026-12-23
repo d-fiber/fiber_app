@@ -1,3 +1,21 @@
+## 9.0.0
+
+### Breaking changes
+
+* `ThemeFont` is removed from `mobile.dart`, `desktop.dart` and `web.dart`: `MobileValue` and `DesktopValue` already pick a value per system, so a style of text is now the `style` of a `Font`. fiber forge keeps one theme per platform and writes a `MobileValue` or a `DesktopValue` only for a style that differs between the systems of the family.
+
+### Migration
+
+`dart fix` cannot unwrap the `Font` of a `ThemeFont`, so write each style again, or write `lib/gen/theme` again with a fiber forge that requires fiber_app 9.0.0:
+
+* `const ThemeFont.all(Font(...)).style` becomes `const Font(...).style`.
+* `const ThemeFont(android: Font(...), ios: Font(...)).style` becomes `const MobileValue<Font>(android: Font(...), ios: Font(...)).current.style`.
+* `const ThemeFont(macos: Font(...), windows: Font(...), linux: Font(...)).style` becomes `const DesktopValue<Font>(macos: Font(...), windows: Font(...), linux: Font(...)).current.style`.
+
+### Changes
+
+* Adds `Font.style`, the `TextStyle` of the font in its own family or in the family of the theme the app shows, to read in a `build` or in a getter of the theme.
+
 ## 8.0.0
 
 ### Breaking changes

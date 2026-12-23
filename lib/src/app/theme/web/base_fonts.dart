@@ -28,10 +28,9 @@
 // in legal action.
 
 import 'package:fiber_app/src/app/theme/fonts/family_fonts.dart';
-import 'package:fiber_app/src/app/theme/web/theme_font.dart';
 
-/// The styles of text of the app, each a [ThemeFont] written once for
-/// every browser.
+/// The styles of text of the app, each the `style` of a `Font` written
+/// once for every browser.
 ///
 /// A text that names no style, such as a `Text` with no style or the
 /// text of a field, shows in the `family`, at the body size every
@@ -53,10 +52,10 @@ import 'package:fiber_app/src/app/theme/web/theme_font.dart';
 ///   ThemeFontFamily get family => FontFamily.inter;
 ///
 ///   TextStyle get body1 =>
-///       const ThemeFont.all(Font(size: 16, weight: FontWeight.w400, height: 24 / 16, letterSpacing: 0)).style;
+///       const Font(size: 16, weight: FontWeight.w400, height: 24 / 16, letterSpacing: 0).style;
 ///
 ///   TextStyle get subtitle1 =>
-///       const ThemeFont.all(Font(size: 20, weight: FontWeight.w600, height: 26 / 20, letterSpacing: 0)).style;
+///       const Font(size: 20, weight: FontWeight.w600, height: 26 / 20, letterSpacing: 0).style;
 /// }
 ///
 /// Text.subtitle1(S.home.title);
