@@ -35,7 +35,6 @@ import 'package:fiber_app/src/tooling/strings/errors/command_failure.dart';
 import 'package:fiber_app/src/tooling/strings/output/package_file_writer.dart';
 import 'package:fiber_app/src/tooling/strings/output/package_format.dart';
 import 'package:fiber_app_lints/strings.dart';
-import 'package:path/path.dart' as p;
 
 /// The CSV file of the strings, read from the disk: its text, kept to
 /// remove rows from it, and its strings.
@@ -57,17 +56,11 @@ final class StringsCsv {
 
   /// The CSV file at [path] in the package at [project], read and checked.
   ///
-  /// Throws a [CsvAtFormerPlace] when [path] is the former place of the
-  /// CSV file of an app, `lib/src/common/strings.csv`, or names its place
-  /// `lib/src/common/strings/strings.csv` while the file is still at the
-  /// former one. Throws an [UnreadableCsvFile] when the file cannot be
-  /// read, and a [MistakeInCsvFile] when it is not UTF-8 or breaks a rule
-  /// of the CSV file of the strings, a group or an id not written in
-  /// snake_case included, which `dart run fiber_app:fix` rewrites.
+  /// Throws an [UnreadableCsvFile] when the file cannot be read, and a
+  /// [MistakeInCsvFile] when it is not UTF-8 or breaks a rule of the CSV
+  /// file of the strings, a group or an id not written in snake_case
+  /// included, which `dart run fiber_app:fix` rewrites.
   static Future<StringsCsv> read({required String project, required String path}) async {
-    if (_formerPlaceOf(project: project, path: path) case final former?) {
-      throw CsvAtFormerPlace(former);
-    }
     try {
       final text = decodeCsv(await File(pathInProject(project: project, path: path)).readAsBytes());
       requireKeysInSnakeCase(text);
@@ -78,25 +71,6 @@ final class StringsCsv {
       throw MistakeInCsvFile(path: path, mistake: mistake);
     }
   }
-
-  /// The CSV file at the former place [path] stands for in the package at
-  /// [project], or `null`: [path] itself when it ends with
-  /// `lib/src/common/strings.csv`, or that file next to a missing
-  /// `lib/src/common/strings/strings.csv` when it exists.
-  static String? _formerPlaceOf({required String project, required String path}) {
-    final posix = p.split(p.normalize(path)).join('/');
-    if (_endsWith(path: posix, suffix: StringsLocation.formerPath)) {
-      return path;
-    }
-    if (!_endsWith(path: posix, suffix: StringsLocation.path) ||
-        File(pathInProject(project: project, path: path)).existsSync()) {
-      return null;
-    }
-    final former = posix.substring(0, posix.length - StringsLocation.path.length) + StringsLocation.formerPath;
-    return File(pathInProject(project: project, path: former)).existsSync() ? former : null;
-  }
-
-  static bool _endsWith({required String path, required String suffix}) => path == suffix || path.endsWith('/$suffix');
 
   /// This file without the rows of [keys], every other character kept.
   ///
