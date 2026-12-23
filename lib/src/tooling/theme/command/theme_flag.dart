@@ -33,13 +33,7 @@ enum ThemeFlag {
   includeTest('--include-test'),
 
   /// `--fail`: an unused value ends with the exit code 1, for a CI.
-  fail('--fail'),
-
-  /// `--dry-run`: only lists what would be removed.
-  dryRun('--dry-run'),
-
-  /// `--yes`: removes without asking.
-  yes('--yes');
+  fail('--fail');
 
   /// The flag as the command line writes it.
   final String flag;
