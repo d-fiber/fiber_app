@@ -122,7 +122,7 @@ export 'package:fiber_app/src/app/theme/mobile/base_icon_sizes.dart';
 export 'package:fiber_app/src/app/theme/mobile/base_interaction.dart';
 export 'package:fiber_app/src/app/theme/mobile/base_theme.dart';
 export 'package:fiber_app/src/app/theme/mobile/family_icons.g.dart';
-export 'package:fiber_app/src/app/theme/mobile/mobile_style.dart';
+export 'package:fiber_app/src/app/theme/mobile/mobile_value.dart';
 export 'package:fiber_app/src/app/theme/mobile/theme_font.dart';
 export 'package:fiber_app/src/app/theme/mobile/theme_icon.dart';
 export 'package:fiber_app/src/app/theme/theme_parts.dart';

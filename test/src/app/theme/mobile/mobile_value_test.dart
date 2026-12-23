@@ -26,11 +26,15 @@
 // Unauthorized copying or reproduction of this script, in whole or in part,
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
+
 import 'package:fiber_app/mobile.dart';
 import 'package:fiber_app/src/app/theme/core/shown_theme.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-const MobileStyle<String> _style = MobileStyle<String>(android: _android, ios: _ios);
+const MobileValue<double> _spacing = MobileValue<double>(android: 16, ios: 20);
+
+const MobileValue<String Function()> _style = MobileValue<String Function()>(android: _android, ios: _ios);
 
 String _android() => 'android';
 
@@ -42,41 +46,64 @@ void _show(DevicePlatform platform) {
 }
 
 void main() {
-  group('MobileStyle', () {
-    test('builds the iOS value on an iPhone', () {
+  group('MobileValue', () {
+    test('gives the iOS value on an iPhone', () {
       // Arrange
       _show(DevicePlatform.ios);
 
       // Act
-      final value = _style.current;
+      final value = _spacing.current;
+
+      // Assert
+      expect(value, 20);
+    });
+
+    test('gives the Android value on Android', () {
+      // Arrange
+      _show(DevicePlatform.android);
+
+      // Act
+      final value = _spacing.current;
+
+      // Assert
+      expect(value, 16);
+    });
+
+    test('follows the platform a test forces outside the root of the app', () {
+      // Arrange
+      debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+      addTearDown(() => debugDefaultTargetPlatformOverride = null);
+
+      // Act
+      final value = _spacing.current;
+
+      // Assert
+      expect(value, 20);
+    });
+
+    test('gives the function of the system, for a style built at run time', () {
+      // Arrange
+      _show(DevicePlatform.ios);
+
+      // Act
+      final value = _style.current();
 
       // Assert
       expect(value, 'ios');
     });
 
-    test('builds the Android value on Android', () {
-      // Arrange
-      _show(DevicePlatform.android);
-
-      // Act
-      final value = _style.current;
-
-      // Assert
-      expect(value, 'android');
-    });
-
     test('follows the system when it changes', () {
       // Arrange
       _show(DevicePlatform.ios);
-      final before = _style.current;
+      final before = _spacing.current;
 
       // Act
       ShownTheme.current.adaptedPlatform = DevicePlatform.android;
-      final after = _style.current;
+      final after = _spacing.current;
 
       // Assert
-      expect(before, 'ios');
-      expect(after, 'android');
+      expect(before, 20);
+      expect(after, 16);
     });
   });
 }

@@ -120,7 +120,7 @@ export 'package:fiber_app/src/app/theme/desktop/base_fonts.dart';
 export 'package:fiber_app/src/app/theme/desktop/base_icon_sizes.dart';
 export 'package:fiber_app/src/app/theme/desktop/base_interaction.dart';
 export 'package:fiber_app/src/app/theme/desktop/base_theme.dart';
-export 'package:fiber_app/src/app/theme/desktop/desktop_style.dart';
+export 'package:fiber_app/src/app/theme/desktop/desktop_value.dart';
 export 'package:fiber_app/src/app/theme/desktop/family_icons.g.dart';
 export 'package:fiber_app/src/app/theme/desktop/theme_font.dart';
 export 'package:fiber_app/src/app/theme/desktop/theme_icon.dart';
