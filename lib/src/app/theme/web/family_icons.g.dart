@@ -192,7 +192,7 @@ abstract final class FamilyIcons {
   static const IconGlyph binXmark = IconGlyph(LucideIcons.trash_off, scale: 1.08);
 
   /// glyph `bitcoin`.
-  static const IconGlyph bitcoin = IconGlyph(LucideIcons.bitcoin, scale: 1.15);
+  static const IconGlyph bitcoin = IconGlyph(LucideIcons.bitcoin, scale: 1.08);
 
   /// glyph `bluetooth`.
   static const IconGlyph bluetooth = IconGlyph(LucideIcons.bluetooth, scale: 1.08);
