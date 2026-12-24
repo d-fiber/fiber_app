@@ -16,6 +16,7 @@
 
 ### Changes
 
+* Uses fiber_app_spec 5.0.0, which describes `IconGlyph` in place of `FamilyIcon`, and `lints.yaml` turns on `fiber_app_lints` 5.1.0, which reports a `Font` written in a view; the package requires both.
 * Adds `Font.style`, the `TextStyle` of the font in its own family or in the family of the theme the app shows, to read in a `build` or in a getter of the theme.
 
 ## 8.0.0
