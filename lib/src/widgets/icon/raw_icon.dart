@@ -29,13 +29,13 @@
 
 import 'dart:math' as math;
 
-import 'package:fiber_app/src/widgets/icon/family_icon.dart';
 import 'package:fiber_app/src/widgets/icon/icon_animation.dart';
+import 'package:fiber_app/src/widgets/icon/icon_glyph.dart';
 import 'package:fiber_app/src/widgets/icon/icon_particles_painter.dart';
 import 'package:flutter/widgets.dart';
 
-/// An icon drawn with the glyph of the system the app runs on, at a size
-/// and in a color the app gives.
+/// An icon drawn with a glyph grown by its measured scale, at a size and in
+/// a color the app gives.
 ///
 /// It has no look of its own: the app builds its `Icon` on it, one
 /// constructor per icon of the catalog of its family, generated into
@@ -44,8 +44,13 @@ import 'package:flutter/widgets.dart';
 /// or an icon the generated widget does not give:
 ///
 /// ```dart
-/// RawIcon(FamilyIcons.heartFill, size: 64, color: Theme.colors.action.primary);
+/// RawIcon(FamilyIcons.heartFill.current, size: 64, color: Theme.colors.action.primary);
 /// ```
+///
+/// On mobile and desktop, each icon of `FamilyIcons` is a `MobileValue` or a
+/// `DesktopValue` of the glyph of each system: read its `current` in the
+/// `build`, so that the icon follows the system the app shows. An icon of
+/// the web is the glyph itself.
 ///
 /// The glyph grows by its scale, so that its ink touches the edges of the
 /// [size] square and every icon reads at one size; it may then draw past
@@ -57,7 +62,7 @@ import 'package:flutter/widgets.dart';
 ///
 /// ```dart
 /// RawIcon(
-///   FamilyIcons.heartFill,
+///   FamilyIcons.heartFill.current,
 ///   size: 24,
 ///   color: Theme.colors.action.primary,
 ///   animation: IconAnimation.pop(duration: Theme.durations.normal),
@@ -75,8 +80,8 @@ final class RawIcon extends StatefulWidget {
   /// their icons at.
   static const double defaultSize = 24;
 
-  /// The icon to draw.
-  final FamilyIcon icon;
+  /// The glyph to draw.
+  final IconGlyph icon;
 
   /// The side of the square of the icon, in logical pixels, [defaultSize]
   /// unless given.
@@ -271,7 +276,7 @@ final class _RawIconState extends State<RawIcon> with SingleTickerProviderStateM
 
   /// The glyph of [icon], grown by its scale.
   static Widget _glyphOf(RawIcon icon) {
-    final glyph = icon.icon.glyph;
+    final glyph = icon.icon;
     return Transform.scale(
       scale: icon.isScaleUsed ? glyph.scale : 1,
       child: Icon(glyph.data, size: icon.size, color: icon.color, semanticLabel: icon.semanticLabel),

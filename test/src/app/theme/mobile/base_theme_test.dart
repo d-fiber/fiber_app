@@ -65,13 +65,12 @@ final class _Fonts extends StandardFonts {
   @override
   ThemeFontFamily get family => const GenAssetFont('Inter');
 
-  TextStyle get price =>
-      const ThemeFont.all(Font(size: 20, weight: FontWeight.w700, height: null, letterSpacing: 0)).style;
+  TextStyle get price => const Font(size: 20, weight: FontWeight.w700, height: null, letterSpacing: 0).style;
 
-  TextStyle get title1 => const ThemeFont(
+  TextStyle get title1 => const MobileValue<Font>(
     android: Font(size: 28, weight: FontWeight.w700, height: 33 / 28, letterSpacing: 0),
     ios: Font(size: 34, weight: FontWeight.w700, height: 41 / 34, letterSpacing: 0),
-  ).style;
+  ).current.style;
 }
 
 base class _StandardInteraction extends BaseInteraction {
@@ -266,7 +265,7 @@ void main() {
 
     test('leaves the family to the system with FontFamily.system', () {
       // Act
-      final body = const ThemeFont.all(Font(size: 18, weight: FontWeight.w400, height: null, letterSpacing: 0)).style;
+      final body = const Font(size: 18, weight: FontWeight.w400, height: null, letterSpacing: 0).style;
 
       // Assert
       expect(body.fontFamily, isNull);
@@ -275,8 +274,12 @@ void main() {
 
     testWidgets('writes the styles in a font of Google Fonts', (tester) async {
       // Act
-      final body = const ThemeFont.all(
-        Font(size: 18, weight: FontWeight.w500, height: null, letterSpacing: 0, family: FontFamily.inter),
+      final body = const Font(
+        size: 18,
+        weight: FontWeight.w500,
+        height: null,
+        letterSpacing: 0,
+        family: FontFamily.inter,
       ).style;
 
       // Assert
@@ -457,9 +460,8 @@ final class _LoraDisplayFonts extends StandardFonts {
   @override
   ThemeFontFamily get family => const GenAssetFont('Inter');
 
-  TextStyle get display => const ThemeFont.all(
-    Font(size: 40, weight: FontWeight.w800, height: null, letterSpacing: 0, family: GenAssetFont('Lora')),
-  ).style;
+  TextStyle get display =>
+      const Font(size: 40, weight: FontWeight.w800, height: null, letterSpacing: 0, family: GenAssetFont('Lora')).style;
 }
 
 final class _LoraFonts extends StandardFonts {

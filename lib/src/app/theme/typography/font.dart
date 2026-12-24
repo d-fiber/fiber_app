@@ -31,23 +31,32 @@ import 'package:fiber_app/src/app/theme/core/shown_theme.dart';
 import 'package:fiber_app/src/app/theme/fonts/theme_font_family.dart';
 import 'package:fiber_app/src/app/theme/typography/font_weights.dart';
 import 'package:fiber_parity/fiber_parity.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 
 /// A style of text: its size, its weight, the height of its lines and the
 /// space between its letters.
 ///
-/// A `Font` only describes letters: the `ThemeFont` of the library of the family
-/// of the app says on which system each `Font` shows. Every value is
-/// written, the regular weight and a letter spacing of 0 included, so a
-/// style reads whole where it is declared and its change shows in the
+/// A theme declares each of its styles as a getter that gives the [style]
+/// of a constant `Font`, so the screen reads a plain [TextStyle]. Every
+/// value is written, the regular weight and a letter spacing of 0 included,
+/// so a style reads whole where it is declared and its change shows in the
 /// diff; a [height] of `null` keeps the line height of the font. The family
 /// is the one of the theme unless [family] is given, for a title in another
 /// font for instance.
 ///
 /// ```dart
-/// const Font(size: 28, weight: FontWeight.w700, height: 34 / 28, letterSpacing: 0);
-/// const Font(size: 17, weight: FontWeight.w400, height: 22 / 17, letterSpacing: 0, family: FontFamily.lora);
+/// TextStyle get title1 => const Font(size: 28, weight: FontWeight.w700, height: 34 / 28, letterSpacing: 0).style;
+/// ```
+///
+/// A style that differs between the systems of the family gives one `Font`
+/// per system in a constant `MobileValue` or `DesktopValue`, which picks
+/// the one of the system the app shows:
+///
+/// ```dart
+/// TextStyle get title1 => const MobileValue<Font>(
+///   android: Font(size: 28, weight: FontWeight.w700, height: 33 / 28, letterSpacing: 0),
+///   ios: Font(size: 28, weight: FontWeight.w700, height: 34 / 28, letterSpacing: 0.36),
+/// ).current.style;
 /// ```
 final class Font with Parity {
   /// The size of the letters, in logical pixels.
@@ -82,8 +91,11 @@ final class Font with Parity {
 
   /// The text style of this font, in its own family or else in the family
   /// of the theme the root of the app shows.
-  @internal
-  TextStyle get shownStyle => (family ?? ShownTheme.current.fontFamily).styled(
+  ///
+  /// Read it in the `build` of a widget, or in a getter the widget reads
+  /// there, so that it follows the theme when `App` builds the widget
+  /// again.
+  TextStyle get style => (family ?? ShownTheme.current.fontFamily).styled(
     TextStyle(fontSize: size, fontWeight: weight, height: height, letterSpacing: letterSpacing),
   );
 

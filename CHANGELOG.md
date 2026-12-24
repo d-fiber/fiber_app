@@ -1,3 +1,25 @@
+## 9.0.0
+
+### Breaking changes
+
+* `ThemeFont` is removed from `mobile.dart`, `desktop.dart` and `web.dart`: `MobileValue` and `DesktopValue` already pick a value per system, so a style of text is now the `style` of a `Font`. fiber forge keeps one theme per platform and writes a `MobileValue` or a `DesktopValue` only for a style that differs between the systems of the family.
+* `ThemeIcon` and `FamilyIcon` are removed for the same reason. Each icon of `FamilyIcons` is a `MobileValue<IconGlyph>` on mobile, a `DesktopValue<IconGlyph>` on desktop and an `IconGlyph` on the web, and `RawIcon` and `RichTextItem.icon` take an `IconGlyph`, the glyph to draw.
+
+### Migration
+
+`dart fix` cannot unwrap the `Font` of a `ThemeFont`, so write each style again, or write `lib/gen/theme` again with a fiber forge that requires fiber_app 9.0.0:
+
+* `const ThemeFont.all(Font(...)).style` becomes `const Font(...).style`.
+* `const ThemeFont(android: Font(...), ios: Font(...)).style` becomes `const MobileValue<Font>(android: Font(...), ios: Font(...)).current.style`.
+* `const ThemeFont(macos: Font(...), windows: Font(...), linux: Font(...)).style` becomes `const DesktopValue<Font>(macos: Font(...), windows: Font(...), linux: Font(...)).current.style`.
+* `RawIcon(FamilyIcons.heart)` becomes `RawIcon(FamilyIcons.heart.current)` on mobile and desktop and stays `RawIcon(FamilyIcons.heart)` on the web, read in a `build`; the same for `RichTextItem(icon: ...)`. `const ThemeIcon(android: a, ios: b)` becomes `const MobileValue<IconGlyph>(android: a, ios: b)`, `const ThemeIcon(macos: a, windows: b, linux: c)` becomes `const DesktopValue<IconGlyph>(macos: a, windows: b, linux: c)`, and `const ThemeIcon.all(glyph)` becomes `glyph`. A field typed `FamilyIcon` or `ThemeIcon` takes the `MobileValue<IconGlyph>`, the `DesktopValue<IconGlyph>` or the `IconGlyph` of its family. Write `lib/gen/widgets/icon/icon.g.dart` again with a fiber forge that requires fiber_app 9.0.0.
+
+### Changes
+
+* Uses fiber_app_spec 5.0.0, which describes `IconGlyph` in place of `FamilyIcon`, and `lints.yaml` turns on `fiber_app_lints` 5.1.0, which reports a `Font` written in a view; the package requires both.
+* Uses flutter_lucide 1.96.0, which draws the `bitcoin` glyph of the web larger: its scale is measured again.
+* Adds `Font.style`, the `TextStyle` of the font in its own family or in the family of the theme the app shows, to read in a `build` or in a getter of the theme.
+
 ## 8.0.0
 
 ### Breaking changes

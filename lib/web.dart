@@ -86,9 +86,9 @@
 /// ```
 ///
 /// The theme of the app, in `lib/gen/theme/`, is written on the classes of
-/// this library: it only sees the sizes made for a browser, and a `ThemeFont.all` that takes one `Font`
-/// for every browser. The names are the same
-/// in every family, `BaseTheme`, `BaseColors`, `BaseFonts`, `ThemeFont`,
+/// this library: it only sees the sizes made for a browser, and one `Font`
+/// per style for every browser. The names are the same
+/// in every family, `BaseTheme`, `BaseColors`, `BaseFonts`,
 /// `BaseInteraction` and the others, so a screen reads `Theme` the same way
 /// whatever the devices:
 ///
@@ -100,14 +100,15 @@
 ///   ThemeFontFamily get family => FontFamily.inter;
 ///
 ///   TextStyle get body1 =>
-///       const ThemeFont.all(Font(size: 16, weight: FontWeight.w400, height: 24 / 16, letterSpacing: 0)).style;
+///       const Font(size: 16, weight: FontWeight.w400, height: 24 / 16, letterSpacing: 0).style;
 ///
 ///   // Every other style of the scale.
 /// }
 /// ```
 ///
-/// It also gives `FamilyIcons`, the icons the app draws, each a `ThemeIcon`
-/// with one Lucide glyph for every browser, and a scale measured for it;
+/// It also gives `FamilyIcons`, the icons the app draws, each a
+/// `IconGlyph`, one Lucide glyph for every browser with a scale measured
+/// for it;
 /// Lucide draws no filled icon, so there is none. The generated `Icon` has
 /// one constructor per icon, such as `Icon.heart()`, drawn at the `standard`
 /// size of `BaseIconSizes`, 24, unless the screen gives a size.
@@ -121,5 +122,3 @@ export 'package:fiber_app/src/app/theme/web/base_icon_sizes.dart';
 export 'package:fiber_app/src/app/theme/web/base_interaction.dart';
 export 'package:fiber_app/src/app/theme/web/base_theme.dart';
 export 'package:fiber_app/src/app/theme/web/family_icons.g.dart';
-export 'package:fiber_app/src/app/theme/web/theme_font.dart';
-export 'package:fiber_app/src/app/theme/web/theme_icon.dart';

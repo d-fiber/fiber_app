@@ -87,10 +87,10 @@
 ///
 /// The theme of the app, in `lib/gen/theme/`, is written on the classes of
 /// this library: it only sees the sizes made for a mouse, which Fiber fits to macOS, Windows or Linux
-/// as the app runs on one, and a `ThemeFont` that takes a `Font` for
-/// `macos`, `windows` and `linux`, or one for the three with
-/// `ThemeFont.all`, and never one for a phone. The names are the same
-/// in every family, `BaseTheme`, `BaseColors`, `BaseFonts`, `ThemeFont`,
+/// as the app runs on one, and a `DesktopValue` that takes a value for
+/// `macos`, `windows` and `linux`, such as the `Font` of a style, and
+/// never one for a phone. The names are the same
+/// in every family, `BaseTheme`, `BaseColors`, `BaseFonts`,
 /// `BaseInteraction` and the others, so a screen reads `Theme` the same way
 /// whatever the devices:
 ///
@@ -102,14 +102,15 @@
 ///   ThemeFontFamily get family => FontFamily.inter;
 ///
 ///   TextStyle get body1 =>
-///       const ThemeFont.all(Font(size: 13, weight: FontWeight.w400, height: 16 / 13, letterSpacing: 0)).style;
+///       const Font(size: 13, weight: FontWeight.w400, height: 16 / 13, letterSpacing: 0).style;
 ///
 ///   // Every other style of the scale.
 /// }
 /// ```
 ///
-/// It also gives `FamilyIcons`, the icons the app draws, each a `ThemeIcon`
-/// with a Cupertino glyph for macOS, a Fluent glyph for Windows and a Yaru
+/// It also gives `FamilyIcons`, the icons the app draws, each a
+/// `DesktopValue<IconGlyph>` with a Cupertino glyph for macOS, a Fluent
+/// glyph for Windows and a Yaru
 /// glyph for Linux, and a scale measured for each; an icon one of the
 /// three cannot draw is not there. The generated `Icon` has one
 /// constructor per icon, such as `Icon.heartFill()`, drawn at the `standard`
@@ -124,6 +125,4 @@ export 'package:fiber_app/src/app/theme/desktop/base_interaction.dart';
 export 'package:fiber_app/src/app/theme/desktop/base_theme.dart';
 export 'package:fiber_app/src/app/theme/desktop/desktop_value.dart';
 export 'package:fiber_app/src/app/theme/desktop/family_icons.g.dart';
-export 'package:fiber_app/src/app/theme/desktop/theme_font.dart';
-export 'package:fiber_app/src/app/theme/desktop/theme_icon.dart';
 export 'package:fiber_app/src/app/theme/theme_parts.dart';

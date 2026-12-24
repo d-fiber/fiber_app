@@ -78,5 +78,5 @@ final class DefaultFont {
       DevicePlatform.linux => _linux,
     },
     PlatformFamily.web => _web,
-  }.shownStyle;
+  }.style;
 }

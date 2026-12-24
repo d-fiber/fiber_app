@@ -28,10 +28,9 @@
 // in legal action.
 
 import 'package:fiber_app/src/app/theme/fonts/family_fonts.dart';
-import 'package:fiber_app/src/app/theme/mobile/theme_font.dart';
 
-/// The styles of text of the app, each a [ThemeFont] written for Android
-/// and iOS, or once for both.
+/// The styles of text of the app, each the `style` of a `Font` written once
+/// for Android and iOS, or of a `MobileValue` that gives a `Font` for each.
 ///
 /// A text that names no style, such as a `Text` with no style or the
 /// text of a field, shows in the `family`, at the body size of the
@@ -55,15 +54,15 @@ import 'package:fiber_app/src/app/theme/mobile/theme_font.dart';
 ///   ThemeFontFamily get family => FontFamily.inter;
 ///
 ///   TextStyle get body1 =>
-///       const ThemeFont.all(Font(size: 17, weight: FontWeight.w400, height: 22 / 17, letterSpacing: 0)).style;
+///       const Font(size: 17, weight: FontWeight.w400, height: 22 / 17, letterSpacing: 0).style;
 ///
-///   TextStyle get title1 => const ThemeFont(
+///   TextStyle get title1 => const MobileValue<Font>(
 ///     android: Font(size: 28, weight: FontWeight.w700, height: 33 / 28, letterSpacing: 0),
 ///     ios: Font(size: 28, weight: FontWeight.w700, height: 34 / 28, letterSpacing: 0.36),
-///   ).style;
+///   ).current.style;
 ///
 ///   TextStyle get price =>
-///       const ThemeFont.all(Font(size: 20, weight: FontWeight.w700, height: 24 / 20, letterSpacing: 0)).style;
+///       const Font(size: 20, weight: FontWeight.w700, height: 24 / 20, letterSpacing: 0).style;
 /// }
 ///
 /// Text.title1(S.home.title);

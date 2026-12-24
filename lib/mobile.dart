@@ -87,10 +87,10 @@
 ///
 /// The theme of the app, in `lib/gen/theme/`, is written on the classes of
 /// this library: it only sees the sizes made for a finger, which Fiber fits to Android or iOS as the app
-/// runs on one, and a `ThemeFont` that takes a `Font` for `android` and
-/// one for `ios`, or one for both with `ThemeFont.all`, and never one for
-/// a computer. The names are the same
-/// in every family, `BaseTheme`, `BaseColors`, `BaseFonts`, `ThemeFont`,
+/// runs on one, and a `MobileValue` that takes a value for `android` and
+/// one for `ios`, such as the `Font` of a style, and never one for a
+/// computer. The names are the same
+/// in every family, `BaseTheme`, `BaseColors`, `BaseFonts`,
 /// `BaseInteraction` and the others, so a screen reads `Theme` the same way
 /// whatever the devices:
 ///
@@ -102,15 +102,15 @@
 ///   ThemeFontFamily get family => FontFamily.inter;
 ///
 ///   TextStyle get body1 =>
-///       const ThemeFont.all(Font(size: 17, weight: FontWeight.w400, height: 22 / 17, letterSpacing: 0)).style;
+///       const Font(size: 17, weight: FontWeight.w400, height: 22 / 17, letterSpacing: 0).style;
 ///
 ///   // Every other style of the scale.
 /// }
 /// ```
 ///
-/// It also gives `FamilyIcons`, the icons the app draws, each a `ThemeIcon`
-/// with a Material glyph for Android and a Cupertino glyph for iOS, and a
-/// scale measured for each; the generated `Icon` has one constructor per
+/// It also gives `FamilyIcons`, the icons the app draws, each a
+/// `MobileValue<IconGlyph>` with a Material glyph for Android and a
+/// Cupertino glyph for iOS, and a scale measured for each; the generated `Icon` has one constructor per
 /// icon, such as `Icon.heartFill()`, drawn at the `standard` size of
 /// `BaseIconSizes`, 24 on Android and 22 on iOS, unless the screen gives a
 /// size, and `ScreenOrientation`, the ways the screens of `App` turn.
@@ -125,6 +125,4 @@ export 'package:fiber_app/src/app/theme/mobile/base_interaction.dart';
 export 'package:fiber_app/src/app/theme/mobile/base_theme.dart';
 export 'package:fiber_app/src/app/theme/mobile/family_icons.g.dart';
 export 'package:fiber_app/src/app/theme/mobile/mobile_value.dart';
-export 'package:fiber_app/src/app/theme/mobile/theme_font.dart';
-export 'package:fiber_app/src/app/theme/mobile/theme_icon.dart';
 export 'package:fiber_app/src/app/theme/theme_parts.dart';

@@ -164,7 +164,7 @@ void main() {
         items: [
           RichTextItem('Link', onTap: () {}),
           RichTextItem('Off', onTap: () {}, isEnabled: false),
-          RichTextItem('Next', icon: const ThemeIcon.all(IconGlyph(IconData(0xe5c8), scale: 1.5)), onTap: () {}),
+          RichTextItem('Next', icon: const IconGlyph(IconData(0xe5c8), scale: 1.5), onTap: () {}),
         ],
         style: _style,
       ),
@@ -207,7 +207,7 @@ void main() {
     ) async {
       // Arrange
       showFamily(family);
-      const icon = ThemeIcon.all(IconGlyph(IconData(0xe5c8), scale: 1.5));
+      const icon = IconGlyph(IconData(0xe5c8), scale: 1.5);
 
       // Act
       await _pump(
@@ -239,7 +239,7 @@ void main() {
         items: [
           RichTextItem(
             'Next',
-            icon: const ThemeIcon.all(IconGlyph(IconData(0xe5c8), scale: 1.5)),
+            icon: const IconGlyph(IconData(0xe5c8), scale: 1.5),
             iconPosition: RichTextIconPosition.right,
             onTap: () => taps++,
             isHapticFeedbackOn: false,
