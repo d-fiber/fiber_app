@@ -143,7 +143,7 @@ void main() {
             'dependencies:\n'
             '  flutter:\n    sdk: flutter\n'
             '  fiber_app:\n    path: ${Directory.current.path}\n'
-            '  fiber_json: ^1.0.0\n'
+            '  fiber_json: ^2.0.0\n'
             'dev_dependencies:\n'
             '  flutter_test:\n    sdk: flutter\n'
             'fiber_app:\n'

@@ -46,7 +46,7 @@ String _outputOf(String pubspec) {
 void main() {
   test('an app that depends on fiber_app sees format through fiber_app', () async {
     // Arrange
-    final output = _outputOf('name: shop\ndependencies:\n  fiber_app: ^1.0.0\n  intl: any\n');
+    final output = _outputOf('name: shop\ndependencies:\n  fiber_app: ^10.0.0\n  intl: any\n');
 
     // Act
     final library = await formatLibraryFor(output);
@@ -85,7 +85,7 @@ void main() {
 
   test('a pubspec that cannot be read writes no format', () async {
     // Arrange
-    final output = _outputOf('name: shop\ndependencies:\n  fiber_app: ^1.0.0\n');
+    final output = _outputOf('name: shop\ndependencies:\n  fiber_app: ^10.0.0\n');
     final pubspec = p.join(p.dirname(p.dirname(p.dirname(p.dirname(output)))), 'pubspec.yaml');
     Process.runSync('chmod', ['000', pubspec]);
     addTearDown(() => Process.runSync('chmod', ['644', pubspec]));
