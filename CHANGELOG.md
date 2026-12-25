@@ -1,3 +1,20 @@
+## 10.0.0
+
+Moves the packages fiber_app re-exports to their latest major versions, so that an app has one dependency to raise.
+
+### Breaking changes
+
+* `fiber_env` 2.0.0, re-exported: a hexadecimal value past 64 bits in a `.env` file now stops the build instead of being written wrapped, the messages of a refused line or value no longer quote the value, and the generated part writes invisible, direction and line-breaking characters as `\u{...}` escapes. Migration: write such a value in decimal within 64 bits, and match the new messages if a tool read them.
+* `fiber_app_network_media` 2.1.0, re-exported: `NetworkImageErrorCode` has a new value, `tooLarge`, and `BlurHash.isValid` refuses a hash whose components are out of range. Migration: add a `tooLarge` case to an exhaustive `switch` on `NetworkImageErrorCode`.
+* `fiber_app_analytika` 2.0.1, re-exported: an email address, a phone number or a long token in a screen name, a label, a section or a screen parameter is recorded as `<redacted>` or left out by default, and the query and the fragment of a route name are dropped. Migration: set `AnalytikaApp.isRedactingPersonalData = false` before `runApp` to record them as before.
+* `fiber_parity` 2.0.0, re-exported, and `fiber_log` 4.0.0, `fiber_observable` 3.0.4: the values of fiber_app that use `Parity`, such as the shapes, the shadows, the fills and the keyframes, and the parities of an app compare by the rules of fiber_parity 2.0.0, which differ in three edge cases: a map keyed by NaN compares its values, a set or a map with an equality of its own is compared by its contents, and an `int` equals a `double` only when the `double` holds exactly that `int`. Migration: none for values built from ordinary numbers; convert to one numeric type a value that relied on the rounding of an `int` past 2^53.
+* An app that depends on `fiber_log` or `fiber_database` itself needs `fiber_log` ^4.0.0 and `fiber_database` ^2.0.1 next to fiber_app 10, which resolves only with them.
+
+### Changes
+
+* Requires `fiber_app_analytika` 2.0.1, `fiber_app_lints` 5.2.0, `fiber_app_network_media` 2.1.0, `fiber_env` 2.0.0, `fiber_lint` 1.4.0, `fiber_log` 4.0.0, `fiber_observable` 3.0.4 and `fiber_parity` 2.0.0 or later, their latest versions, and is checked against `fiber_app_spec` 6.0.0 and `sqlite3` 3.9.4. The DevTools app requires `fiber_parity` 2.0.0.
+* `lints.yaml` turns on `fiber_app_lints` 5.2.0.
+
 ## 9.0.0
 
 ### Breaking changes
