@@ -30,7 +30,7 @@
 import 'dart:math' as math;
 import 'dart:ui' show FlutterView;
 
-import 'package:fiber_app/src/state/debug/records/render_update_color.dart';
+import 'package:fiber_app/src/state/debug/records/overlay/render_update_color.dart';
 import 'package:fiber_app/src/state/debug/stats/rebuild_reason.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';

@@ -27,34 +27,21 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/state/debug/overlay/rebuild_overlay_layer.dart';
+import 'package:fiber_app/src/state/debug/records/overlay/debug_overlay_target.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/widgets.dart';
+import 'package:flutter/painting.dart';
 
-/// Hosts the rebuild overlay (see `ProviderDebug.isRebuildOverlayShown`)
-/// above [child].
-///
-/// Optional: without it, the overlay appears over the whole app. Use it for
-/// an app without `Navigator`, or to choose where the badges are painted:
-///
-/// ```dart
-/// runApp(const ProviderDebugOverlay(child: MyApp()));
-/// ```
-///
-/// It paints nothing while `ProviderDebug.isRebuildOverlayShown` is
-/// `false`, and toggling it never rebuilds [child]. Outside debug mode it
-/// returns [child].
-final class ProviderDebugOverlay extends StatelessWidget {
-  /// The app, painted below the badges.
-  final Widget child;
+/// A target visible in the overlay, with its rectangle in local
+/// coordinates.
+@internal
+@immutable
+final class OverlayVisibleTarget {
+  /// The tracked target.
+  final DebugOverlayTarget target;
 
-  /// The overlay host above [child].
-  const ProviderDebugOverlay({super.key, required this.child});
+  /// Where the target is, in the local coordinates of the overlay.
+  final Rect rect;
 
-  @override
-  Widget build(BuildContext context) {
-    if (!kDebugMode) return child;
-    // A repaint boundary: repainting the badges does not repaint the app.
-    return RebuildOverlayLayer(child: RepaintBoundary(child: child));
-  }
+  /// The [target] shown at [rect].
+  const OverlayVisibleTarget({required this.target, required this.rect});
 }

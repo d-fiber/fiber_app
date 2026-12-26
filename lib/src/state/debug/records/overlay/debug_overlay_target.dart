@@ -27,27 +27,47 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/state/debug/overlay/render_rebuild_overlay.dart';
+import 'package:fiber_app/src/state/debug/records/overlay/rebuild_overlay_kind.dart';
+import 'package:fiber_app/src/state/debug/stats/rebuild_explanation.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
-/// The widget of the render object that paints the rebuild overlay,
-/// inserted by `ProviderDebugOverlay` or alone in an `OverlayEntry`.
+/// A widget tracked for the rebuild overlay: a `ProviderBuilder`, a
+/// `ProviderOpacity` or a `ProviderPaint`.
 @internal
-final class RebuildOverlayLayer extends SingleChildRenderObjectWidget {
-  /// Whether it was inserted in the root `Overlay` because no
-  /// `ProviderDebugOverlay` is mounted.
-  final bool isAuto;
+abstract interface class DebugOverlayTarget {
+  /// The number of the widget among those of its [kind], from 1.
+  int get id;
 
-  /// The overlay layer above [child].
-  const RebuildOverlayLayer({super.key, super.child, this.isAuto = false});
+  /// The name shown in the descriptions of its badge.
+  String get label;
 
-  @override
-  RenderRebuildOverlay createRenderObject(BuildContext context) =>
-      RenderRebuildOverlay(isAuto: isAuto, view: View.maybeOf(context));
+  /// The kind of widget.
+  RebuildOverlayKind get kind;
 
-  @override
-  void updateRenderObject(BuildContext context, RenderRebuildOverlay renderObject) {
-    renderObject.view = View.maybeOf(context);
-  }
+  /// The state of the widget, `null` once disposed.
+  State? get state;
+
+  /// The builds or updates since the tracking was enabled or reset.
+  int get count;
+
+  /// The text of its badge: [count], prefixed by `o` for a
+  /// `ProviderOpacity` and `p` for a `ProviderPaint`.
+  String get badgeText;
+
+  /// The color of its flash and of the border of its badge: the color of
+  /// the reason of the last build for a `ProviderBuilder`, the render
+  /// update color otherwise.
+  Color get color;
+
+  /// The explanation of the last build, `null` for opacity and paint
+  /// widgets.
+  RebuildExplanation? get lastRebuild;
+
+  /// The `SchedulerBinding.currentSystemFrameTimeStamp` of the last build or
+  /// update, `null` if there was none.
+  Duration? get lastEventTime;
+
+  /// The number of builds or updates after [time].
+  int eventsSince(Duration time);
 }

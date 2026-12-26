@@ -29,9 +29,9 @@
 
 import 'dart:math' as math;
 
-import 'package:fiber_app/src/state/debug/overlay/overlay_badge.dart';
-import 'package:fiber_app/src/state/debug/overlay/overlay_entries.dart';
-import 'package:fiber_app/src/state/debug/overlay/overlay_visible_target.dart';
+import 'package:fiber_app/src/state/debug/overlay/painting/overlay_badge.dart';
+import 'package:fiber_app/src/state/debug/overlay/painting/overlay_entries.dart';
+import 'package:fiber_app/src/state/debug/overlay/painting/overlay_visible_target.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/rendering.dart';
 

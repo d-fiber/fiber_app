@@ -27,9 +27,9 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/state/debug/overlay/overlay_badge.dart';
-import 'package:fiber_app/src/state/debug/overlay/overlay_entries.dart';
-import 'package:fiber_app/src/state/debug/records/debug_overlay_target.dart';
+import 'package:fiber_app/src/state/debug/overlay/painting/overlay_badge.dart';
+import 'package:fiber_app/src/state/debug/overlay/painting/overlay_entries.dart';
+import 'package:fiber_app/src/state/debug/records/overlay/debug_overlay_target.dart';
 import 'package:flutter/foundation.dart';
 
 /// A part of the rebuild overlay that reacts to a tap: the legend or a

@@ -29,10 +29,10 @@
 
 import 'package:fiber_app/src/state/debug/control/debug_settings.dart';
 import 'package:fiber_app/src/state/debug/hooks/consumer_debug_hooks.dart';
-import 'package:fiber_app/src/state/debug/overlay/overlay_entries.dart';
-import 'package:fiber_app/src/state/debug/overlay/provider_debug_overlay.dart';
-import 'package:fiber_app/src/state/debug/overlay/rebuild_overlay_layer.dart';
-import 'package:fiber_app/src/state/debug/overlay/render_rebuild_overlay.dart';
+import 'package:fiber_app/src/state/debug/overlay/layer/provider_debug_overlay.dart';
+import 'package:fiber_app/src/state/debug/overlay/layer/rebuild_overlay_layer.dart';
+import 'package:fiber_app/src/state/debug/overlay/layer/render_rebuild_overlay.dart';
+import 'package:fiber_app/src/state/debug/overlay/painting/overlay_entries.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';

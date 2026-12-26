@@ -27,49 +27,23 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/state/debug/records/rebuild_overlay_kind.dart';
-import 'package:fiber_app/src/state/debug/records/render_update_color.dart';
-import 'package:fiber_app/src/state/debug/records/tracked_widget_record.dart';
-import 'package:fiber_app/src/state/debug/stats/rebuild_explanation.dart';
+import 'package:fiber_app/src/state/debug/records/overlay/rebuild_overlay_kind.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
-/// What the tracking knows of a `ProviderOpacity` or a `ProviderPaint`, for
-/// the rebuild overlay.
+/// The state of a `ProviderBuilder`, a `ProviderOpacity` or a `ProviderPaint`, as
+/// the tracking sees it.
+///
+/// The tracking reads it to adopt the widgets built before it was enabled,
+/// without depending on the widgets.
 @internal
-final class RenderRecord extends TrackedWidgetRecord {
-  @override
-  final int id;
-  @override
-  final RebuildOverlayKind kind;
+abstract interface class DebugTrackedState {
+  /// The kind of widget it belongs to.
+  RebuildOverlayKind get debugOverlayKind;
 
-  /// The render object updates since the tracking was enabled or reset.
-  int updates = 0;
+  /// The `debugLabel` of a `ProviderBuilder`, `null` for the other widgets.
+  String? get debugLabel;
 
-  /// The record number [id] of [state], whose widget is of [kind].
-  RenderRecord({required this.id, required State state, required this.kind}) : super(state);
-
-  @override
-  int get count => updates;
-
-  @override
-  String get label => creationLabel;
-
-  @override
-  Color get color => providerRenderUpdateColor;
-
-  @override
-  RebuildExplanation? get lastRebuild => null;
-
-  @override
-  void onEvent() {
-    updates++;
-    super.onEvent();
-  }
-
-  /// Sets its update counter back to zero.
-  void resetCounts() {
-    updates = 0;
-    resetEvents();
-  }
+  /// The `child` of a `ProviderBuilder`, `null` for the other widgets.
+  Widget? get debugChild;
 }

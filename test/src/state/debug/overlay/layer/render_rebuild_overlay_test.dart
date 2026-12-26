@@ -28,10 +28,10 @@
 // in legal action.
 
 import 'package:fiber_app/mobile.dart';
-import 'package:fiber_app/src/state/debug/overlay/overlay_badge.dart';
-import 'package:fiber_app/src/state/debug/overlay/rebuild_overlay_layer.dart';
-import 'package:fiber_app/src/state/debug/overlay/render_rebuild_overlay.dart';
-import 'package:fiber_app/src/state/debug/records/debug_overlay_target.dart';
+import 'package:fiber_app/src/state/debug/overlay/layer/rebuild_overlay_layer.dart';
+import 'package:fiber_app/src/state/debug/overlay/layer/render_rebuild_overlay.dart';
+import 'package:fiber_app/src/state/debug/overlay/painting/overlay_badge.dart';
+import 'package:fiber_app/src/state/debug/records/overlay/debug_overlay_target.dart';
 import 'package:fiber_app/testing.dart';
 import 'package:flutter/rendering.dart' show RenderConstrainedBox;
 import 'package:material_ui/material_ui.dart';

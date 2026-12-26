@@ -27,21 +27,41 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/state/debug/records/debug_overlay_target.dart';
+import 'package:fiber_app/src/state/debug/records/overlay/debug_overlay_target.dart';
+import 'package:fiber_app/src/state/debug/records/overlay/overlay_events.dart';
+import 'package:fiber_app/src/state/debug/trace/creation_location.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/painting.dart';
+import 'package:flutter/widgets.dart';
 
-/// A badge painted by the rebuild overlay: where it is, and the target it
-/// counts the rebuilds of.
+/// What the tracking knows of a widget it shows a badge for: a
+/// `ProviderBuilder`, a `ProviderOpacity` or a `ProviderPaint`.
+///
+/// It names the widget by its type and creation line, and writes its badge
+/// from its [kind] and [count]:
+///
+/// ```dart
+/// record.creationLabel; // 'ProviderPaint<CartVM> @ cart_view.dart:12:5'
+/// record.badgeText; // 'p3'
+/// ```
 @internal
-@immutable
-final class OverlayBadge {
-  /// Where the badge is, in the local coordinates of the overlay.
-  final Rect rect;
+abstract base class TrackedWidgetRecord with OverlayEvents implements DebugOverlayTarget {
+  /// The runtime type of the widget.
+  final String widgetType;
 
-  /// The target whose rebuilds the badge counts.
-  final DebugOverlayTarget target;
+  /// Where the widget was created, see [debugCreationLocation].
+  final String? location;
 
-  /// The badge of [target], painted at [rect].
-  const OverlayBadge({required this.rect, required this.target});
+  @override
+  State? state;
+
+  /// The record of [state], named after its widget.
+  TrackedWidgetRecord(State this.state)
+    : widgetType = state.widget.runtimeType.toString(),
+      location = debugCreationLocation(state.widget);
+
+  /// The widget type, followed by [location] when it is known.
+  String get creationLabel => location == null ? widgetType : '$widgetType @ $location';
+
+  @override
+  String get badgeText => '${kind.badgePrefix}$count';
 }

@@ -27,10 +27,10 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/state/debug/records/notifier_record.dart';
-import 'package:fiber_app/src/state/debug/records/rebuild_overlay_kind.dart';
-import 'package:fiber_app/src/state/debug/records/tracked_consumer.dart';
-import 'package:fiber_app/src/state/debug/records/tracked_widget_record.dart';
+import 'package:fiber_app/src/state/debug/records/overlay/rebuild_overlay_kind.dart';
+import 'package:fiber_app/src/state/debug/records/providers/notifier_record.dart';
+import 'package:fiber_app/src/state/debug/records/providers/tracked_consumer.dart';
+import 'package:fiber_app/src/state/debug/records/widgets/tracked_widget_record.dart';
 import 'package:fiber_app/src/state/debug/stats/consumer_stats.dart';
 import 'package:fiber_app/src/state/debug/stats/debug_consumer_id.dart';
 import 'package:fiber_app/src/state/debug/stats/debug_notifier_id.dart';

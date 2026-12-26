@@ -27,21 +27,21 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/state/debug/records/debug_overlay_target.dart';
+import 'package:fiber_app/src/state/debug/records/overlay/debug_overlay_target.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 
-/// A target visible in the overlay, with its rectangle in local
-/// coordinates.
+/// A badge painted by the rebuild overlay: where it is, and the target it
+/// counts the rebuilds of.
 @internal
 @immutable
-final class OverlayVisibleTarget {
-  /// The tracked target.
-  final DebugOverlayTarget target;
-
-  /// Where the target is, in the local coordinates of the overlay.
+final class OverlayBadge {
+  /// Where the badge is, in the local coordinates of the overlay.
   final Rect rect;
 
-  /// The [target] shown at [rect].
-  const OverlayVisibleTarget({required this.target, required this.rect});
+  /// The target whose rebuilds the badge counts.
+  final DebugOverlayTarget target;
+
+  /// The badge of [target], painted at [rect].
+  const OverlayBadge({required this.rect, required this.target});
 }

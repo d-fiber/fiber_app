@@ -27,47 +27,34 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/state/debug/records/rebuild_overlay_kind.dart';
-import 'package:fiber_app/src/state/debug/stats/rebuild_explanation.dart';
+import 'package:fiber_app/src/state/debug/overlay/layer/rebuild_overlay_layer.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
-/// A widget tracked for the rebuild overlay: a `ProviderBuilder`, a
-/// `ProviderOpacity` or a `ProviderPaint`.
-@internal
-abstract interface class DebugOverlayTarget {
-  /// The number of the widget among those of its [kind], from 1.
-  int get id;
+/// Hosts the rebuild overlay (see `ProviderDebug.isRebuildOverlayShown`)
+/// above [child].
+///
+/// Optional: without it, the overlay appears over the whole app. Use it for
+/// an app without `Navigator`, or to choose where the badges are painted:
+///
+/// ```dart
+/// runApp(const ProviderDebugOverlay(child: MyApp()));
+/// ```
+///
+/// It paints nothing while `ProviderDebug.isRebuildOverlayShown` is
+/// `false`, and toggling it never rebuilds [child]. Outside debug mode it
+/// returns [child].
+final class ProviderDebugOverlay extends StatelessWidget {
+  /// The app, painted below the badges.
+  final Widget child;
 
-  /// The name shown in the descriptions of its badge.
-  String get label;
+  /// The overlay host above [child].
+  const ProviderDebugOverlay({super.key, required this.child});
 
-  /// The kind of widget.
-  RebuildOverlayKind get kind;
-
-  /// The state of the widget, `null` once disposed.
-  State? get state;
-
-  /// The builds or updates since the tracking was enabled or reset.
-  int get count;
-
-  /// The text of its badge: [count], prefixed by `o` for a
-  /// `ProviderOpacity` and `p` for a `ProviderPaint`.
-  String get badgeText;
-
-  /// The color of its flash and of the border of its badge: the color of
-  /// the reason of the last build for a `ProviderBuilder`, the render
-  /// update color otherwise.
-  Color get color;
-
-  /// The explanation of the last build, `null` for opacity and paint
-  /// widgets.
-  RebuildExplanation? get lastRebuild;
-
-  /// The `SchedulerBinding.currentSystemFrameTimeStamp` of the last build or
-  /// update, `null` if there was none.
-  Duration? get lastEventTime;
-
-  /// The number of builds or updates after [time].
-  int eventsSince(Duration time);
+  @override
+  Widget build(BuildContext context) {
+    if (!kDebugMode) return child;
+    // A repaint boundary: repainting the badges does not repaint the app.
+    return RebuildOverlayLayer(child: RepaintBoundary(child: child));
+  }
 }

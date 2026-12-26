@@ -27,41 +27,27 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/state/debug/records/debug_overlay_target.dart';
-import 'package:fiber_app/src/state/debug/records/overlay_events.dart';
-import 'package:fiber_app/src/state/debug/trace/creation_location.dart';
+import 'package:fiber_app/src/state/debug/overlay/layer/render_rebuild_overlay.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
-/// What the tracking knows of a widget it shows a badge for: a
-/// `ProviderBuilder`, a `ProviderOpacity` or a `ProviderPaint`.
-///
-/// It names the widget by its type and creation line, and writes its badge
-/// from its [kind] and [count]:
-///
-/// ```dart
-/// record.creationLabel; // 'ProviderPaint<CartVM> @ cart_view.dart:12:5'
-/// record.badgeText; // 'p3'
-/// ```
+/// The widget of the render object that paints the rebuild overlay,
+/// inserted by `ProviderDebugOverlay` or alone in an `OverlayEntry`.
 @internal
-abstract base class TrackedWidgetRecord with OverlayEvents implements DebugOverlayTarget {
-  /// The runtime type of the widget.
-  final String widgetType;
+final class RebuildOverlayLayer extends SingleChildRenderObjectWidget {
+  /// Whether it was inserted in the root `Overlay` because no
+  /// `ProviderDebugOverlay` is mounted.
+  final bool isAuto;
 
-  /// Where the widget was created, see [debugCreationLocation].
-  final String? location;
-
-  @override
-  State? state;
-
-  /// The record of [state], named after its widget.
-  TrackedWidgetRecord(State this.state)
-    : widgetType = state.widget.runtimeType.toString(),
-      location = debugCreationLocation(state.widget);
-
-  /// The widget type, followed by [location] when it is known.
-  String get creationLabel => location == null ? widgetType : '$widgetType @ $location';
+  /// The overlay layer above [child].
+  const RebuildOverlayLayer({super.key, super.child, this.isAuto = false});
 
   @override
-  String get badgeText => '${kind.badgePrefix}$count';
+  RenderRebuildOverlay createRenderObject(BuildContext context) =>
+      RenderRebuildOverlay(isAuto: isAuto, view: View.maybeOf(context));
+
+  @override
+  void updateRenderObject(BuildContext context, RenderRebuildOverlay renderObject) {
+    renderObject.view = View.maybeOf(context);
+  }
 }
