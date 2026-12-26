@@ -85,9 +85,9 @@ final class BackgroundFacet with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('fill', fill)
-    ..value('blendMode', blendMode)
-    ..value('area', area)
-    ..value('isIsolated', isIsolated)
-    ..value('isFixedToViewport', isFixedToViewport);
+    ..value(name: 'fill', value: fill)
+    ..value(name: 'blendMode', value: blendMode)
+    ..value(name: 'area', value: area)
+    ..value(name: 'isIsolated', value: isIsolated)
+    ..value(name: 'isFixedToViewport', value: isFixedToViewport);
 }

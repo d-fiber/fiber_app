@@ -55,6 +55,6 @@ base mixin HasInput on Style {
   @override
   void props(ParityProps props) {
     super.props(props);
-    props.value('input', input);
+    props.value(name: 'input', value: input);
   }
 }

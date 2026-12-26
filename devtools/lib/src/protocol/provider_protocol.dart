@@ -27,11 +27,10 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-/// The parts of the protocol of provider, in `package:fiber_app`, that are neither a service
-/// extension (`ProviderExtension`) nor an event kind (`ProviderEventKind`).
-abstract final class ProviderProtocol {
-  /// The library that declares `ProviderDebug`, used to evaluate
-  /// `ProviderDebug.isExplainingRebuilds` when the connected runtime has no
-  /// `ProviderExtension.explainRebuilds`.
-  static const debugLibrary = 'package:fiber_app/src/state/debug/provider_debug.dart';
-}
+/// The library of `package:fiber_app` that declares `ProviderDebug`, used to evaluate
+/// `ProviderDebug.isExplainingRebuilds` when the connected runtime has no `ProviderExtension.explainRebuilds`.
+///
+/// ```dart
+/// Uri.parse(providerDebugLibrary).path; // 'fiber_app/src/state/debug/provider_debug.dart'
+/// ```
+const String providerDebugLibrary = 'package:fiber_app/src/state/debug/provider_debug.dart';

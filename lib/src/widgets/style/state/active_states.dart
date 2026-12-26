@@ -37,7 +37,7 @@ import 'package:fiber_parity/fiber_parity.dart';
 ///
 /// ```dart
 /// final states = ActiveStates(isPressed: isPressed, isSelected: isSelected);
-/// final states = ActiveStates.of(<StyleState>[StyleState.hovered, StyleState.selected]);
+/// final states = ActiveStates.of(states: <StyleState>[StyleState.hovered, StyleState.selected]);
 /// ```
 ///
 /// A widget in [isFocusVisible] is [isFocused] too. A widget whose focus moves with the arrows of a remote shows its
@@ -46,8 +46,8 @@ final class ActiveStates with Parity {
   /// No state at all: the widget at rest.
   static const ActiveStates none = ActiveStates();
 
-  /// Whether the widget does not answer.
-  final bool isDisabled;
+  /// Whether the widget answers: false puts it in [StyleState.disabled].
+  final bool isEnabled;
 
   /// Whether the value of the widget can be read but not changed.
   final bool isReadOnly;
@@ -164,7 +164,7 @@ final class ActiveStates with Parity {
 
   /// The states a widget is in, none of them unless given.
   const ActiveStates({
-    this.isDisabled = false,
+    this.isEnabled = true,
     this.isReadOnly = false,
     this.isLoading = false,
     this.isSkeleton = false,
@@ -205,12 +205,12 @@ final class ActiveStates with Parity {
   });
 
   /// The widget in each state of [states] and none other, such as a preview that shows a widget pressed.
-  factory ActiveStates.of(
-    List<StyleState> states, {
+  factory ActiveStates.of({
+    required List<StyleState> states,
     bool isRequired = false,
     List<CustomState> customStates = const <CustomState>[],
   }) => ActiveStates(
-    isDisabled: states.contains(StyleState.disabled),
+    isEnabled: !states.contains(StyleState.disabled),
     isReadOnly: states.contains(StyleState.readOnly),
     isLoading: states.contains(StyleState.loading),
     isSkeleton: states.contains(StyleState.skeleton),
@@ -260,7 +260,7 @@ final class ActiveStates with Parity {
   /// Whether the widget is in [state]. A widget that shows its focus has it: [StyleState.focused] is active when
   /// [isFocusVisible] is set.
   bool isActive(StyleState state) => switch (state) {
-    StyleState.disabled => isDisabled,
+    StyleState.disabled => !isEnabled,
     StyleState.readOnly => isReadOnly,
     StyleState.loading => isLoading,
     StyleState.skeleton => isSkeleton,
@@ -303,7 +303,7 @@ final class ActiveStates with Parity {
 
   /// These states, with the flags given changed.
   ActiveStates copyWith({
-    bool? isDisabled,
+    bool? isEnabled,
     bool? isReadOnly,
     bool? isLoading,
     bool? isSkeleton,
@@ -342,7 +342,7 @@ final class ActiveStates with Parity {
     bool? isRequired,
     List<CustomState>? customStates,
   }) => ActiveStates(
-    isDisabled: isDisabled ?? this.isDisabled,
+    isEnabled: isEnabled ?? this.isEnabled,
     isReadOnly: isReadOnly ?? this.isReadOnly,
     isLoading: isLoading ?? this.isLoading,
     isSkeleton: isSkeleton ?? this.isSkeleton,
@@ -382,8 +382,8 @@ final class ActiveStates with Parity {
     customStates: customStates ?? this.customStates,
   );
 
-  /// The states of both: a flag set in either is set, and the states of the app of [other] follow those here, each
-  /// once.
+  /// The states of both: a flag set in either is set, [isEnabled] holds only when both are enabled, and the states of the
+  /// app of [other] follow those here, each once.
   ///
   /// A part of a widget, such as the thumb of a switch, is resolved with the states of the widget joined with its own,
   /// so that the thumb follows the hover of the whole switch:
@@ -392,7 +392,7 @@ final class ActiveStates with Parity {
   /// final thumbStates = switchStates.union(const ActiveStates(isDragged: true));
   /// ```
   ActiveStates union(ActiveStates other) => ActiveStates(
-    isDisabled: isDisabled || other.isDisabled,
+    isEnabled: isEnabled && other.isEnabled,
     isReadOnly: isReadOnly || other.isReadOnly,
     isLoading: isLoading || other.isLoading,
     isSkeleton: isSkeleton || other.isSkeleton,
@@ -438,42 +438,42 @@ final class ActiveStates with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('isDisabled', isDisabled)
-    ..value('isReadOnly', isReadOnly)
-    ..value('isLoading', isLoading)
-    ..value('isSkeleton', isSkeleton)
-    ..value('isDropRejected', isDropRejected)
-    ..value('isDraggedOver', isDraggedOver)
-    ..value('isDragged', isDragged)
-    ..value('isLongPressed', isLongPressed)
-    ..value('isPressed', isPressed)
-    ..value('isFocusVisible', isFocusVisible)
-    ..value('isFocused', isFocused)
-    ..value('isFocusWithin', isFocusWithin)
-    ..value('isHighlighted', isHighlighted)
-    ..value('isHovered', isHovered)
-    ..value('isScrolledUnder', isScrolledUnder)
-    ..value('isStuck', isStuck)
-    ..value('isSnapped', isSnapped)
-    ..value('isAtScrollStart', isAtScrollStart)
-    ..value('isAtScrollEnd', isAtScrollEnd)
-    ..value('isScrolled', isScrolled)
-    ..value('isWindowInactive', isWindowInactive)
-    ..value('isKeyboardVisible', isKeyboardVisible)
-    ..value('isInEditMode', isInEditMode)
-    ..value('isError', isError)
-    ..value('isWarning', isWarning)
-    ..value('isSuccess', isSuccess)
-    ..value('isIndeterminate', isIndeterminate)
-    ..value('isChecked', isChecked)
-    ..value('isSelected', isSelected)
-    ..value('isRangeStart', isRangeStart)
-    ..value('isRangeEnd', isRangeEnd)
-    ..value('isInRange', isInRange)
-    ..value('isCurrent', isCurrent)
-    ..value('isOpen', isOpen)
-    ..value('isEmpty', isEmpty)
-    ..value('isVisited', isVisited)
-    ..value('isRequired', isRequired)
-    ..value('customStates', customStates);
+    ..value(name: 'isEnabled', value: isEnabled)
+    ..value(name: 'isReadOnly', value: isReadOnly)
+    ..value(name: 'isLoading', value: isLoading)
+    ..value(name: 'isSkeleton', value: isSkeleton)
+    ..value(name: 'isDropRejected', value: isDropRejected)
+    ..value(name: 'isDraggedOver', value: isDraggedOver)
+    ..value(name: 'isDragged', value: isDragged)
+    ..value(name: 'isLongPressed', value: isLongPressed)
+    ..value(name: 'isPressed', value: isPressed)
+    ..value(name: 'isFocusVisible', value: isFocusVisible)
+    ..value(name: 'isFocused', value: isFocused)
+    ..value(name: 'isFocusWithin', value: isFocusWithin)
+    ..value(name: 'isHighlighted', value: isHighlighted)
+    ..value(name: 'isHovered', value: isHovered)
+    ..value(name: 'isScrolledUnder', value: isScrolledUnder)
+    ..value(name: 'isStuck', value: isStuck)
+    ..value(name: 'isSnapped', value: isSnapped)
+    ..value(name: 'isAtScrollStart', value: isAtScrollStart)
+    ..value(name: 'isAtScrollEnd', value: isAtScrollEnd)
+    ..value(name: 'isScrolled', value: isScrolled)
+    ..value(name: 'isWindowInactive', value: isWindowInactive)
+    ..value(name: 'isKeyboardVisible', value: isKeyboardVisible)
+    ..value(name: 'isInEditMode', value: isInEditMode)
+    ..value(name: 'isError', value: isError)
+    ..value(name: 'isWarning', value: isWarning)
+    ..value(name: 'isSuccess', value: isSuccess)
+    ..value(name: 'isIndeterminate', value: isIndeterminate)
+    ..value(name: 'isChecked', value: isChecked)
+    ..value(name: 'isSelected', value: isSelected)
+    ..value(name: 'isRangeStart', value: isRangeStart)
+    ..value(name: 'isRangeEnd', value: isRangeEnd)
+    ..value(name: 'isInRange', value: isInRange)
+    ..value(name: 'isCurrent', value: isCurrent)
+    ..value(name: 'isOpen', value: isOpen)
+    ..value(name: 'isEmpty', value: isEmpty)
+    ..value(name: 'isVisited', value: isVisited)
+    ..value(name: 'isRequired', value: isRequired)
+    ..value(name: 'customStates', value: customStates);
 }

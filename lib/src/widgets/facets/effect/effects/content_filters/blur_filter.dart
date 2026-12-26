@@ -55,7 +55,7 @@ final class BlurFilter extends ContentFilter {
 
   @override
   void props(ParityProps props) => props
-    ..value('sigmaX', sigmaX)
-    ..value('sigmaY', sigmaY)
-    ..value('tileMode', tileMode);
+    ..value(name: 'sigmaX', value: sigmaX)
+    ..value(name: 'sigmaY', value: sigmaY)
+    ..value(name: 'tileMode', value: tileMode);
 }

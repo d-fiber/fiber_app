@@ -183,11 +183,11 @@ void main() {
         _ltr(
           Provider<_ProviderVisual>.value(
             value: p,
-            builder: (context, provider, child) => Center(
+            builder: (_, _, _) => Center(
               child: ProviderPaint<_ProviderVisual>(
                 select: (p) => p.state.progress,
                 size: const Size(100, 4),
-                painter: (provider, canvas, size) => painted.add(provider.state.progress),
+                painter: (provider, _, _) => painted.add(provider.state.progress),
               ),
             ),
           ),
@@ -245,8 +245,8 @@ void main() {
         _ltr(
           Provider<_ProviderVisual>.value(
             value: p,
-            builder: (context, provider, child) =>
-                ProviderPaint<_ProviderVisual>(size: const Size(10, 10), painter: (provider, canvas, size) => paints++),
+            builder: (_, _, _) =>
+                ProviderPaint<_ProviderVisual>(size: const Size(10, 10), painter: (_, _, _) => paints++),
           ),
         ),
       );
@@ -272,10 +272,10 @@ void main() {
         _ltr(
           Provider<_ProviderVisual>.value(
             value: p,
-            builder: (context, provider, child) => Center(
+            builder: (_, _, _) => Center(
               child: ProviderPaint<_ProviderVisual>(
                 select: (p) => p.state.progress,
-                painter: (provider, canvas, size) => painted++,
+                painter: (_, _, _) => painted++,
                 child: RepaintBoundary(
                   child: _BuildAndPaintProbe(builds: builds, paints: paints),
                 ),
@@ -308,16 +308,16 @@ void main() {
       await tester.pumpWidget(
         _ltr(
           StatefulBuilder(
-            builder: (context, set) {
+            builder: (_, set) {
               setOuter = set;
               return Provider<_ProviderVisual>.value(
                 value: current,
-                builder: (context, provider, child) => TickerMode(
+                builder: (_, _, _) => TickerMode(
                   enabled: isEnabled,
                   child: ProviderPaint<_ProviderVisual>(
                     select: (p) => p.state.progress,
                     size: const Size(10, 10),
-                    painter: (provider, canvas, size) => painted.add(provider.state.progress),
+                    painter: (provider, _, _) => painted.add(provider.state.progress),
                   ),
                 ),
               );
@@ -385,7 +385,7 @@ void main() {
         _ltr(
           Provider<_ProviderVisual>.value(
             value: p,
-            builder: (context, provider, child) => Column(
+            builder: (_, _, _) => Column(
               children: [
                 ProviderBuilder<_ProviderVisual>(
                   select: (p) => p.state.progress,
@@ -397,7 +397,7 @@ void main() {
                 ProviderPaint<_ProviderVisual>(
                   select: (p) => p.state.progress,
                   size: const Size(10, 10),
-                  painter: (provider, canvas, size) => direct = provider.state.progress,
+                  painter: (provider, _, _) => direct = provider.state.progress,
                 ),
               ],
             ),
@@ -434,7 +434,7 @@ void main() {
         await tester.pumpWidget(
           Provider(
             create: (_) => _ValuesNotifier(),
-            builder: (context, provider, child) => Center(
+            builder: (_, _, _) => Center(
               child: _ParentNotifyingDuringBuild(
                 key: key,
                 child: () => ProviderPaint<_ValuesNotifier>(
@@ -469,12 +469,11 @@ void main() {
         await tester.pumpWidget(
           Provider.value(
             value: n,
-            builder: (context, provider, child) => Center(
+            builder: (_, _, _) => Center(
               child: ProviderPaint<_ValuesNotifier>(
                 select: isSelecting ? (p) => p.state.list[1] : null,
                 size: const Size(10, 10),
-                painter: (provider, canvas, size) =>
-                    painted.add(provider.state.list.length > 1 ? provider.state.list[1] : -1),
+                painter: (provider, _, _) => painted.add(provider.state.list.length > 1 ? provider.state.list[1] : -1),
               ),
             ),
           ),
@@ -505,7 +504,7 @@ void main() {
       await tester.pumpWidget(
         Provider.value(
           value: n,
-          builder: (context, provider, child) => Center(
+          builder: (_, _, _) => Center(
             child: _ParentNotifyingDuringBuild(
               key: key,
               child: () => ProviderPaint<_ValuesNotifier>(

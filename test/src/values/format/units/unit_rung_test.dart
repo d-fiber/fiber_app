@@ -69,7 +69,7 @@ void main() {
     const values = [-2.449, 2.45, double.infinity, 1e300];
 
     // Act
-    final magnitudes = [for (final value in values) roundedMagnitude(value: value, digits: 1)];
+    final magnitudes = values.map((value) => roundedMagnitude(value: value, digits: 1)).toList();
 
     // Assert
     expect(magnitudes, [2.4, 2.5, double.infinity, 1e300]);

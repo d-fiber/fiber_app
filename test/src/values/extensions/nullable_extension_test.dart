@@ -43,30 +43,26 @@ void main() {
       expect(values, ['', 'Ada']);
     });
 
-    test('isNullOrEmpty and isNotNullOrEmpty', () {
+    test('isNullOrEmpty', () {
       // Arrange
       const texts = <String?>[null, '', ' ', 'a'];
 
       // Act
-      final empty = [for (final text in texts) text.isNullOrEmpty];
-      final notEmpty = [for (final text in texts) text.isNotNullOrEmpty];
+      final empty = texts.map((text) => text.isNullOrEmpty).toList();
 
       // Assert
       expect(empty, [true, true, false, false]);
-      expect(notEmpty, [false, false, true, true]);
     });
 
-    test('isNullOrBlank and isNotNullOrBlank', () {
+    test('isNullOrBlank', () {
       // Arrange
       const texts = <String?>[null, '', ' \t\n', 'a', ' a '];
 
       // Act
-      final blank = [for (final text in texts) text.isNullOrBlank];
-      final notBlank = [for (final text in texts) text.isNotNullOrBlank];
+      final blank = texts.map((text) => text.isNullOrBlank).toList();
 
       // Assert
       expect(blank, [true, true, true, false, false]);
-      expect(notBlank, [false, false, false, true, true]);
     });
 
     test('counts the spaces of every script as blank', () {
@@ -74,7 +70,7 @@ void main() {
       const spaces = ['\u00A0', '\u1680', '\u2003', '\u202F', '\u205F', '\u3000', '\uFEFF', '\u2028'];
 
       // Act
-      final blank = [for (final space in spaces) space.isNullOrBlank];
+      final blank = spaces.map((space) => space.isNullOrBlank).toList();
 
       // Assert
       expect(blank, everyElement(isTrue));
@@ -85,7 +81,7 @@ void main() {
       const invisibles = ['\u200B', '\u200C', '\u200D', '\u2060'];
 
       // Act
-      final blank = [for (final invisible in invisibles) invisible.isNullOrBlank];
+      final blank = invisibles.map((invisible) => invisible.isNullOrBlank).toList();
 
       // Assert
       expect(blank, everyElement(isFalse));
@@ -113,14 +109,12 @@ void main() {
       expect(values, [null, null, ' Ada ']);
     });
 
-    test('isBlank and isNotBlank on a text', () {
+    test('isBlank on a text', () {
       // Act
       final blank = [''.isBlank, ' '.isBlank, 'a'.isBlank];
-      final notBlank = [''.isNotBlank, ' '.isNotBlank, 'a'.isNotBlank];
 
       // Assert
       expect(blank, [true, true, false]);
-      expect(notBlank, [false, false, true]);
     });
   });
 
@@ -140,7 +134,7 @@ void main() {
       expect(identical(same, items), isTrue);
     });
 
-    test('isNullOrEmpty and isNotNullOrEmpty', () {
+    test('isNullOrEmpty', () {
       // Arrange
       const lists = <List<int>?>[
         null,
@@ -149,12 +143,10 @@ void main() {
       ];
 
       // Act
-      final empty = [for (final list in lists) list.isNullOrEmpty];
-      final notEmpty = [for (final list in lists) list.isNotNullOrEmpty];
+      final empty = lists.map((list) => list.isNullOrEmpty).toList();
 
       // Assert
       expect(empty, [true, true, false]);
-      expect(notEmpty, [false, false, true]);
     });
   });
 

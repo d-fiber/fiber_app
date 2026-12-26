@@ -54,9 +54,7 @@ final class RouteRedirector {
     var target = uri;
     for (var count = 0; count < maxRedirects; count++) {
       final next = redirect(_matcher.stateOf(target));
-      if (next == null || Uri.parse(next) == target) {
-        return target == uri ? null : target;
-      }
+      if (next == null || Uri.parse(next) == target) return target == uri ? null : target;
       target = Uri.parse(next);
     }
     throw RedirectLoopError(uri: uri, maxRedirects: maxRedirects);

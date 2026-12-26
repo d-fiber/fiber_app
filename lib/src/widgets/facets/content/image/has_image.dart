@@ -55,6 +55,6 @@ base mixin HasImage on Style {
   @override
   void props(ParityProps props) {
     super.props(props);
-    props.value('image', image);
+    props.value(name: 'image', value: image);
   }
 }

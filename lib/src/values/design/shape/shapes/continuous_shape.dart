@@ -43,12 +43,12 @@ final class ContinuousShape extends Shape {
   const ContinuousShape({required this.radius, this.smoothing});
 
   @override
-  Path pathOf(Rect rect, {TextDirection? textDirection}) {
+  Path pathOf({required Rect rect, TextDirection? textDirection}) {
     final smoothing = this.smoothing;
     if (smoothing == null) return toBorder().getOuterPath(rect, textDirection: textDirection);
     final radii = radius.resolve(textDirection);
     return smoothRectangle(
-      rect,
+      rect: rect,
       radii: <double>[radii.topLeft.x, radii.topRight.x, radii.bottomRight.x, radii.bottomLeft.x],
       smoothing: smoothing,
     );
@@ -65,16 +65,16 @@ final class ContinuousShape extends Shape {
       ContinuousShape(radius: radius ?? this.radius, smoothing: smoothing == null ? this.smoothing : smoothing());
 
   @override
-  Shape? _blendWith(Shape other, double t) => switch (other) {
+  Shape blendWith({required Shape other, required double t}) => switch (other) {
     final ContinuousShape to => ContinuousShape(
       radius: BorderRadiusGeometry.lerp(radius, to.radius, t) ?? to.radius,
-      smoothing: Shape._lerpNullable(smoothing, to.smoothing, t),
+      smoothing: Shape._lerpNullable(a: smoothing, b: to.smoothing, t: t),
     ),
-    _ => null,
+    _ => super.blendWith(other: other, t: t),
   };
 
   @override
   void props(ParityProps props) => props
-    ..value('radius', radius)
-    ..value('smoothing', smoothing);
+    ..value(name: 'radius', value: radius)
+    ..value(name: 'smoothing', value: smoothing);
 }

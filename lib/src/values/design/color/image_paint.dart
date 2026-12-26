@@ -137,16 +137,16 @@ final class ImagePaint with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('image', image)
-    ..value('fit', fit)
-    ..value('alignment', alignment)
-    ..value('repeat', repeat)
-    ..value('opacity', opacity)
-    ..value('colorFilter', colorFilter)
-    ..value('centerSlice', centerSlice)
-    ..value('scale', scale)
-    ..value('filterQuality', filterQuality)
-    ..value('isAntiAliased', isAntiAliased)
-    ..value('isTextDirectionMatched', isTextDirectionMatched)
-    ..value('isColorInverted', isColorInverted);
+    ..value(name: 'image', value: image)
+    ..value(name: 'fit', value: fit)
+    ..value(name: 'alignment', value: alignment)
+    ..value(name: 'repeat', value: repeat)
+    ..value(name: 'opacity', value: opacity)
+    ..value(name: 'colorFilter', value: colorFilter)
+    ..value(name: 'centerSlice', value: centerSlice)
+    ..value(name: 'scale', value: scale)
+    ..value(name: 'filterQuality', value: filterQuality)
+    ..value(name: 'isAntiAliased', value: isAntiAliased)
+    ..value(name: 'isTextDirectionMatched', value: isTextDirectionMatched)
+    ..value(name: 'isColorInverted', value: isColorInverted);
 }

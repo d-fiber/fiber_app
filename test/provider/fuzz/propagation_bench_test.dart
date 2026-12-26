@@ -27,19 +27,19 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-// ignore_for_file: avoid_print, do_not_use_environment
-
 import 'package:fiber_app/mobile.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Whether the benchmarks run, with `--dart-define=BENCH=true`.
+import 'fuzz_environment.dart';
+
+/// Whether the benchmarks run, with `BENCH=true` in the environment.
 ///
 /// They measure the propagation of a notify to the `ProviderBuilder`s in the
 /// cases that matter: a useless notify, many notifies per frame, and a
 /// hidden screen. `flutter test` runs in debug mode: compare the numbers
 /// with each other, not with a release build.
-const _isEnabled = bool.fromEnvironment('BENCH');
+final bool _isEnabled = isEnvironmentFlagOn('BENCH');
 
 final class RowData {
   String title;
@@ -77,7 +77,7 @@ void main() {
       MaterialApp(
         home: Provider<Model>.value(
           value: m,
-          builder: (context, provider, child) => Scaffold(
+          builder: (_, _, _) => Scaffold(
             body: SingleChildScrollView(
               child: Column(
                 children: [
@@ -149,7 +149,7 @@ void main() {
     selects = 0;
     m.touch();
     await tester.pump();
-    print(
+    debugPrint(
       'A useless notify x500 builders | frame scheduled: $isScheduled | '
       'notify (same turn) ${_us(notifyOnly)} us | notify (own turn) '
       '${_us(ownTurn / iters)} us | notify right after a frame '
@@ -168,7 +168,7 @@ void main() {
       MaterialApp(
         home: Provider<Model>.value(
           value: m,
-          builder: (context, provider, child) => Scaffold(
+          builder: (_, _, _) => Scaffold(
             body: SingleChildScrollView(
               child: Column(
                 children: [
@@ -218,7 +218,7 @@ void main() {
       await tester.pump();
       frame += sw.elapsedMicroseconds;
     }
-    print(
+    debugPrint(
       'B 101 notifies/frame x500 rows  | notify phase ${_us(notify / iters)} us'
       ' | frame ${_us(frame / iters)} us | sum ${_us((notify + frame) / iters)} us'
       ' | selects/frame ${(selects / iters).toStringAsFixed(0)}'
@@ -239,7 +239,7 @@ void main() {
           navigatorKey: nav,
           home: Provider<Model>.value(
             value: m,
-            builder: (context, provider, child) => Scaffold(
+            builder: (_, _, _) => Scaffold(
               body: Wrap(
                 children: [
                   for (var i = 0; i < 200; i++)
@@ -278,7 +278,7 @@ void main() {
         await tester.pump();
       }
       final perFrame = sw.elapsedMicroseconds / iters;
-      print(
+      debugPrint(
         'C ${isHidden ? 'hidden ' : 'visible'} screen 200 builders      | '
         'notify+frame ${_us(perFrame)} us | '
         'selects/notify ${(selects / iters).toStringAsFixed(1)} | '

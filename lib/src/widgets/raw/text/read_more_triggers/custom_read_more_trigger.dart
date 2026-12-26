@@ -27,23 +27,14 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:flutter/foundation.dart';
+part of '../read_more_trigger.dart';
 
-/// The keys of the warnings already printed.
-final List<String> _printedKeys = [];
+/// A [ReadMoreTrigger.custom]: a widget of the app.
+final class CustomReadMoreTrigger extends ReadMoreTrigger {
+  /// Builds the widget, told whether the text is open and how to open or
+  /// close it.
+  final ReadMoreTriggerBuilder builder;
 
-/// Prints the warning that [message] writes, the first time only for
-/// [key].
-///
-/// Use it for a warning that a loop or a frame would repeat: the key names
-/// what makes two warnings the same, such as the type and the calling line.
-///
-/// ```dart
-/// debugPrintOnce(key: 'reentrant $type', message: () => 'provider: $type notified ...');
-/// ```
-@internal
-void debugPrintOnce({required String key, required String Function() message}) {
-  if (_printedKeys.contains(key)) return;
-  _printedKeys.add(key);
-  debugPrint(message());
+  /// The widget that [builder] returns.
+  const CustomReadMoreTrigger(this.builder) : super._();
 }

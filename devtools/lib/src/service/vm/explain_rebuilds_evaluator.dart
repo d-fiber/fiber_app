@@ -34,7 +34,7 @@ import 'package:fiber_provider_devtools/src/protocol/provider_protocol.dart';
 import 'package:vm_service/vm_service.dart';
 
 /// Reads or writes `ProviderDebug.isExplainingRebuilds` by evaluating an expression
-/// in [ProviderProtocol.debugLibrary], for runtimes without
+/// in [providerDebugLibrary], for runtimes without
 /// [ProviderExtension.explainRebuilds].
 ///
 /// Some targets cannot evaluate expressions (some web builds); the answer is
@@ -52,11 +52,7 @@ final class ExplainRebuildsEvaluator {
   Future<bool?> evaluate({required VmService service, required bool? isEnabled}) async {
     try {
       final isAlive = _isAlive ??= Disposable();
-      final library = _debugLibrary ??= EvalOnDartLibrary(
-        ProviderProtocol.debugLibrary,
-        service,
-        serviceManager: _manager,
-      );
+      final library = _debugLibrary ??= EvalOnDartLibrary(providerDebugLibrary, service, serviceManager: _manager);
       final expression = isEnabled == null
           ? 'ProviderDebug.isExplainingRebuilds'
           : 'ProviderDebug.isExplainingRebuilds = $isEnabled';

@@ -41,8 +41,7 @@ import 'package:flutter/widgets.dart';
 /// glyph of each, so that the build cuts every font to what the app uses.
 @internal
 // The fonts are the same for the whole app, so their members are static.
-// ignore: avoid_classes_with_only_static_members
-abstract final class IconFonts {
+final class IconFonts {
   /// One glyph of each icon font, the plus of each set, which no build
   /// removes.
   @pragma('vm:entry-point')
@@ -57,8 +56,13 @@ abstract final class IconFonts {
     IconData(0xe29f, fontFamily: 'YaruIcons', fontPackage: 'fiber_app'),
     IconData(0xe13d, fontFamily: 'lucide', fontPackage: 'flutter_lucide'),
   ];
-
   static bool _isRegistered = false;
+  static const String _yaruSource =
+      'The Yaru icons, drawn by the Ubuntu Yaru team, https://github.com/ubuntu/yaru.dart. '
+      'The font is unchanged, except that a release build keeps only the glyphs the app uses.';
+  static const String _lucideSource = 'The Lucide icons, https://lucide.dev.';
+
+  const IconFonts._();
 
   /// Adds the licences of the Yaru icons of Linux and of the Lucide icons
   /// of the web to the licences of the app, which its licence page lists.
@@ -72,18 +76,12 @@ abstract final class IconFonts {
   }
 
   static Stream<LicenseEntry> _licenses() async* {
-    yield LicenseEntryWithLineBreaks(<String>['Yaru icons'], await _text('yaru', _yaruSource));
-    yield LicenseEntryWithLineBreaks(<String>['Lucide icons'], await _text('lucide', _lucideSource));
+    yield LicenseEntryWithLineBreaks(<String>['Yaru icons'], await _text(font: 'yaru', source: _yaruSource));
+    yield LicenseEntryWithLineBreaks(<String>['Lucide icons'], await _text(font: 'lucide', source: _lucideSource));
   }
 
-  static const String _yaruSource =
-      'The Yaru icons, drawn by the Ubuntu Yaru team, https://github.com/ubuntu/yaru.dart. '
-      'The font is unchanged, except that a release build keeps only the glyphs the app uses.';
-
-  static const String _lucideSource = 'The Lucide icons, https://lucide.dev.';
-
   /// [source] followed by the licence of the font in `fonts/[font]/`.
-  static Future<String> _text(String font, String source) async {
+  static Future<String> _text({required String font, required String source}) async {
     final licence = await rootBundle.loadString('packages/fiber_app/fonts/$font/LICENSE', cache: false);
     return '$source\n\n$licence';
   }

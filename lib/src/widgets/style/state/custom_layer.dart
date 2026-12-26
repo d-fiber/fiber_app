@@ -59,6 +59,6 @@ final class CustomLayer<T extends Object> with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('state', state)
-    ..value('values', values);
+    ..value(name: 'state', value: state)
+    ..value(name: 'values', value: values);
 }

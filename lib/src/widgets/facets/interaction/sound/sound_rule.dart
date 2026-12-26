@@ -55,6 +55,6 @@ final class SoundRule with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('trigger', trigger)
-    ..value('sound', sound);
+    ..value(name: 'trigger', value: trigger)
+    ..value(name: 'sound', value: sound);
 }

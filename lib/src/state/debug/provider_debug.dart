@@ -74,8 +74,7 @@ export 'package:fiber_app/src/state/debug/service/service_extensions.dart'
 /// (see `ProviderBuilder.isUpdatingWhenHidden`) never make a notify useless.
 ///
 /// DevTools reads the same stats through [statsExtension].
-// ignore: avoid_classes_with_only_static_members, the public entry point
-abstract final class ProviderDebug {
+final class ProviderDebug {
   /// The service extension returning [toJson].
   static const statsExtension = providerStatsExtension;
 
@@ -120,6 +119,8 @@ abstract final class ProviderDebug {
   /// The color of the flashes of the `ProviderOpacity` and `ProviderPaint`
   /// updates in the rebuild overlay. Builders use [RebuildReason.color].
   static const Color renderUpdateColor = providerRenderUpdateColor;
+
+  const ProviderDebug._();
 
   /// Whether [isExplainingRebuilds] also prints the first build of each
   /// `ProviderBuilder`. `false` by default: a screen would print one line

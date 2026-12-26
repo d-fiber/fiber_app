@@ -41,20 +41,20 @@ void main() {
 
   const shapes = <Shape>[
     RectangleShape(),
-    RoundedShape(radius: radius),
+    RoundedShape(radius),
     ContinuousShape(radius: radius),
     ContinuousShape(radius: radius, smoothing: 0.6),
     PillShape(),
     CircleShape(),
     OvalShape(),
-    BeveledShape(cut: radius),
-    CutShape(cut: radius),
+    BeveledShape(radius),
+    CutShape(radius),
     PolygonShape(sides: 6),
     PolygonShape(sides: 5, smoothing: 0.5, cornerRounding: 0.3, squash: 1),
     StarShape(points: 5),
     StarShape(points: 6, perVertexRounding: <double>[0.5, 0.1], pointRounding: 0.2),
     StarShape(points: 4, smoothing: 0.2, valleyRounding: 0.3),
-    PathShape(path: _Square()),
+    PathShape(_Square()),
     CornersShape(
       topStart: Corner(kind: CornerKind.round, radius: 10),
       topEnd: Corner(kind: CornerKind.bevel, radius: 10),
@@ -64,7 +64,7 @@ void main() {
     CornersShape.all(Corner(kind: CornerKind.superellipse, radius: 12, smoothing: 1)),
     CornersShape.all(Corner(kind: CornerKind.scoop, radius: 8)),
     CornersShape.all(Corner(kind: CornerKind.square, radius: 8)),
-    ConcentricShape(minRadius: 8),
+    ConcentricShape(8),
     ArrowShape(edge: Edge.top),
     ArrowShape(edge: Edge.bottom, arrow: Arrow(width: 10, height: 8, radius: 2, position: 0.2), radius: 6),
     ArrowShape(edge: Edge.start),
@@ -96,9 +96,9 @@ void main() {
       final bounds = rect.inflate(1);
 
       // Act
-      final outlines = <Rect>[
-        for (final shape in shapes) shape.pathOf(rect, textDirection: TextDirection.ltr).getBounds(),
-      ];
+      final outlines = shapes
+          .map((shape) => shape.pathOf(rect: rect, textDirection: TextDirection.ltr).getBounds())
+          .toList();
 
       // Assert
       for (var index = 0; index < outlines.length; index++) {
@@ -113,9 +113,9 @@ void main() {
       const square = Rect.fromLTWH(0, 0, 80, 80);
 
       // Act
-      final outlines = <Rect>[
-        for (final preset in MaterialShapePreset.values) MaterialShape(preset).pathOf(square).getBounds(),
-      ];
+      final outlines = MaterialShapePreset.values
+          .map((preset) => MaterialShape(preset).pathOf(rect: square).getBounds())
+          .toList();
 
       // Assert
       for (final outline in outlines) {
@@ -146,7 +146,7 @@ void main() {
 
     test('the border of a shape Fiber draws compares by its shape and its side', () {
       // Arrange
-      const shape = CutShape(cut: radius);
+      const shape = CutShape(radius);
 
       // Act
       final border = shape.toBorder();
@@ -162,8 +162,8 @@ void main() {
       const shape = CornersShape(topStart: Corner(kind: CornerKind.bevel, radius: 20));
 
       // Act
-      final ltr = shape.pathOf(rect, textDirection: TextDirection.ltr);
-      final rtl = shape.pathOf(rect, textDirection: TextDirection.rtl);
+      final ltr = shape.pathOf(rect: rect, textDirection: TextDirection.ltr);
+      final rtl = shape.pathOf(rect: rect, textDirection: TextDirection.rtl);
 
       // Assert
       expect(ltr.contains(const Offset(1, 1)), isFalse);
@@ -182,7 +182,7 @@ void main() {
       );
 
       // Act
-      final path = shape.pathOf(rect);
+      final path = shape.pathOf(rect: rect);
 
       // Assert
       expect(path.contains(rect.center), isFalse);
@@ -191,43 +191,43 @@ void main() {
 
     test('a concentric shape follows the corners of its parent, never under its smallest radius', () {
       // Arrange
-      const shape = ConcentricShape(minRadius: 4);
+      const shape = ConcentricShape(4);
 
       // Act
       final inner = shape.within(outer: BorderRadius.circular(30), inset: const EdgeInsets.all(8));
       final tight = shape.within(outer: BorderRadius.circular(6), inset: const EdgeInsets.all(8));
 
       // Assert
-      expect(inner, RoundedShape(radius: BorderRadius.circular(22)));
-      expect(tight, RoundedShape(radius: BorderRadius.circular(4)));
+      expect(inner, RoundedShape(BorderRadius.circular(22)));
+      expect(tight, RoundedShape(BorderRadius.circular(4)));
     });
 
     test('two shapes of the same kind blend their values', () {
       // Arrange
       final pairs = <List<Shape>>[
-        <Shape>[const RoundedShape(radius: BorderRadius.zero), RoundedShape(radius: BorderRadius.circular(20))],
+        <Shape>[const RoundedShape(BorderRadius.zero), RoundedShape(BorderRadius.circular(20))],
         <Shape>[
           const ContinuousShape(radius: BorderRadius.zero),
           ContinuousShape(radius: BorderRadius.circular(20), smoothing: 1),
         ],
-        <Shape>[const BeveledShape(cut: BorderRadius.zero), BeveledShape(cut: BorderRadius.circular(20))],
-        <Shape>[const CutShape(cut: BorderRadius.zero), CutShape(cut: BorderRadius.circular(20))],
+        <Shape>[const BeveledShape(BorderRadius.zero), BeveledShape(BorderRadius.circular(20))],
+        <Shape>[const CutShape(BorderRadius.zero), CutShape(BorderRadius.circular(20))],
         <Shape>[const CircleShape(), const CircleShape(eccentricity: 1)],
-        <Shape>[const ConcentricShape(minRadius: 0), const ConcentricShape(minRadius: 20)],
+        <Shape>[const ConcentricShape(0), const ConcentricShape(20)],
         <Shape>[const PolygonShape(sides: 4), const PolygonShape(sides: 4, cornerRounding: 1)],
         <Shape>[const StarShape(points: 5), const StarShape(points: 5, innerRadiusRatio: 0.8)],
       ];
 
       // Act
-      final blended = <Shape?>[for (final pair in pairs) Shape.lerp(pair[0], pair[1], 0.5)];
+      final blended = pairs.map((pair) => Shape.lerp(pair[0], pair[1], 0.5)).toList();
 
       // Assert
-      expect(blended[0], RoundedShape(radius: BorderRadius.circular(10)));
+      expect(blended[0], RoundedShape(BorderRadius.circular(10)));
       expect((blended[1]! as ContinuousShape).smoothing, 0.5);
-      expect(blended[2], BeveledShape(cut: BorderRadius.circular(10)));
-      expect(blended[3], CutShape(cut: BorderRadius.circular(10)));
+      expect(blended[2], BeveledShape(BorderRadius.circular(10)));
+      expect(blended[3], CutShape(BorderRadius.circular(10)));
       expect(blended[4], const CircleShape(eccentricity: 0.5));
-      expect(blended[5], const ConcentricShape(minRadius: 10));
+      expect(blended[5], const ConcentricShape(10));
       expect((blended[6]! as PolygonShape).cornerRounding, 0.5);
       expect((blended[7]! as StarShape).innerRadiusRatio, 0.4);
     });
@@ -239,7 +239,7 @@ void main() {
 
       // Act
       final middle = Shape.lerp(from, to, 0.5);
-      final path = middle!.pathOf(rect);
+      final path = middle!.pathOf(rect: rect);
 
       // Assert
       expect(middle, isA<PathShape>());
@@ -251,6 +251,33 @@ void main() {
       expect(Shape.lerp(from, from, 0.5), from);
       expect(Shape.lerp(null, to, 0.4), isNull);
       expect(Shape.lerp(from, null, 0.6), isNull);
+    });
+
+    test('blendWith blends a shape with another of its kind and morphs it into any other', () {
+      // Arrange
+      const rounded = RoundedShape(BorderRadius.zero);
+
+      // Act
+      final same = rounded.blendWith(other: RoundedShape(BorderRadius.circular(20)), t: 0.5);
+      final other = rounded.blendWith(other: const CircleShape(), t: 0.5);
+
+      // Assert
+      expect(same, RoundedShape(BorderRadius.circular(10)));
+      expect(other, isA<PathShape>());
+      expect(other.pathOf(rect: rect).contains(rect.center), isTrue);
+    });
+
+    test('an outline of the app blends with nothing by itself, so its shape morphs', () {
+      // Arrange
+      const square = _Square();
+
+      // Act
+      final path = square.blendWith(other: const _Square(), t: 0.5);
+      final shape = const PathShape(square).blendWith(other: const OvalShape(), t: 0.5);
+
+      // Assert
+      expect(path, isNull);
+      expect(shape, isA<PathShape>());
     });
 
     test('copyWith of each shape changes the values given alone', () {
@@ -382,9 +409,9 @@ void main() {
       final line = parseSvgPath('M5 5 L10 5');
 
       // Act
-      final fromBox = fitPath(path, rect: rect, viewBox: const Rect.fromLTWH(0, 0, 20, 20)).getBounds();
-      final fromBounds = fitPath(path, rect: rect).getBounds();
-      final flat = fitPath(line, rect: rect).getBounds();
+      final fromBox = fitPath(path: path, rect: rect, viewBox: const Rect.fromLTWH(0, 0, 20, 20)).getBounds();
+      final fromBounds = fitPath(path: path, rect: rect).getBounds();
+      final flat = fitPath(path: line, rect: rect).getBounds();
 
       // Assert
       expect(fromBox, const Rect.fromLTWH(0, 0, 50, 30));
@@ -399,7 +426,7 @@ void main() {
       const two = <Offset>[Offset.zero, Offset(1, 1)];
 
       // Act
-      final polygon = roundedPolygon(two, roundings: const <double>[]);
+      final polygon = roundedPolygon(vertices: two, roundings: const <double>[]);
       final curve = smoothClosedCurve(two);
 
       // Assert
@@ -412,18 +439,21 @@ void main() {
       final empty = Path();
 
       // Act
-      final points = samplePath(empty, count: 3);
+      final points = samplePath(path: empty, count: 3);
       final flat = fitVertices(
-        const <Offset>[Offset(-1, 0), Offset(1, 0)],
-        const Rect.fromLTWH(0, 0, 10, 10),
+        vertices: const <Offset>[Offset(-1, 0), Offset(1, 0)],
+        rect: const Rect.fromLTWH(0, 0, 10, 10),
         squash: 1,
       );
 
       // Assert
       expect(points, hasLength(3));
       expect(flat, hasLength(2));
-      expect(fitVertices(const <Offset>[], rect, squash: 1), isEmpty);
-      expect(smoothRectangle(Rect.zero, radii: const <double>[1, 1, 1, 1], smoothing: 0).getBounds().isEmpty, isTrue);
+      expect(fitVertices(vertices: const <Offset>[], rect: rect, squash: 1), isEmpty);
+      expect(
+        smoothRectangle(rect: Rect.zero, radii: const <double>[1, 1, 1, 1], smoothing: 0).getBounds().isEmpty,
+        isTrue,
+      );
     });
 
     test('the same seed gives the same number', () {
@@ -446,7 +476,7 @@ final class _Square extends ShapePath {
   const _Square();
 
   @override
-  Path pathOf(Rect rect, {TextDirection? textDirection}) => Path()..addRect(rect);
+  Path pathOf({required Rect rect, TextDirection? textDirection}) => Path()..addRect(rect);
 
   @override
   void props(ParityProps props) {}

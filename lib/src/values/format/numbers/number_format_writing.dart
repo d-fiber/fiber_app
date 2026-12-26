@@ -43,9 +43,7 @@ extension NumberFormatWritingExtension on NumberFormat {
   /// 2^63 or more, and without the sign of a zero once rounded to [digits]
   /// decimals.
   String writeNumber({required num value, required int digits}) {
-    if (value.isBeyondInt) {
-      return affixed(core: scientific(value), isNegative: value.isNegative);
-    }
+    if (value.isBeyondInt) return affixed(core: scientific(value), isNegative: value.isNegative);
     return format(value.withUnsignedZero(digits));
   }
 

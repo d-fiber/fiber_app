@@ -28,7 +28,7 @@
 // in legal action.
 
 import 'package:fiber_app/src/widgets/raw/text/read_more_alignment.dart';
-import 'package:fiber_app/src/widgets/raw/text/read_more_button.dart';
+import 'package:fiber_app/src/widgets/raw/text/read_more_trigger.dart';
 
 part 'read_mores/fade_read_more.dart';
 part 'read_mores/inline_read_more.dart';
@@ -72,8 +72,8 @@ sealed class ReadMore {
   ///
   /// The room of the button stays under the text once open, and under a
   /// text that fits, with no button shown in it: what follows sits at the
-  /// same distance from the text whether it was cut or not. [button]
-  /// replaces the words of [more] by a widget of the app.
+  /// same distance from the text whether it was cut or not. [trigger]
+  /// shows an icon or a widget of the app instead of the words of [more].
   ///
   /// [maxLines] defaults to 4, [alignment] to the start of the line, and
   /// [duration] to a quarter of a second.
@@ -82,6 +82,6 @@ sealed class ReadMore {
     int maxLines,
     ReadMoreAlignment alignment,
     Duration duration,
-    ReadMoreButton? button,
+    ReadMoreTrigger trigger,
   }) = FadeReadMore;
 }

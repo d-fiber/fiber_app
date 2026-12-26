@@ -72,17 +72,17 @@ final class StarShape extends Shape {
   }) : assert(points >= 2, 'A star has 2 points or more.');
 
   @override
-  Path pathOf(Rect rect, {TextDirection? textDirection}) {
+  Path pathOf({required Rect rect, TextDirection? textDirection}) {
     if (smoothing == null && perVertexRounding == null) {
       return toBorder().getOuterPath(rect, textDirection: textDirection);
     }
     final vertices = fitVertices(
-      regularVertices(
+      vertices: regularVertices(
         count: points,
         rotationTurns: rotationTurns ?? 0,
         innerRadiusRatio: innerRadiusRatio ?? _defaultInnerRadiusRatio,
       ),
-      rect,
+      rect: rect,
       squash: squash ?? 0,
     );
     final roundings =
@@ -91,7 +91,7 @@ final class StarShape extends Shape {
           for (var index = 0; index < points * 2; index++)
             if (index.isEven) pointRounding ?? 0 else valleyRounding ?? 0,
         ];
-    return roundedPolygon(vertices, roundings: roundings, smoothing: smoothing ?? 0);
+    return roundedPolygon(vertices: vertices, roundings: roundings, smoothing: smoothing ?? 0);
   }
 
   @override
@@ -130,28 +130,28 @@ final class StarShape extends Shape {
   );
 
   @override
-  Shape? _blendWith(Shape other, double t) => switch (other) {
+  Shape blendWith({required Shape other, required double t}) => switch (other) {
     final StarShape to when to.points == points => StarShape(
       points: points,
-      innerRadiusRatio: Shape._lerpNullable(innerRadiusRatio, to.innerRadiusRatio, t),
-      rotationTurns: Shape._lerpNullable(rotationTurns, to.rotationTurns, t),
-      pointRounding: Shape._lerpNullable(pointRounding, to.pointRounding, t),
-      valleyRounding: Shape._lerpNullable(valleyRounding, to.valleyRounding, t),
-      squash: Shape._lerpNullable(squash, to.squash, t),
-      smoothing: Shape._lerpNullable(smoothing, to.smoothing, t),
+      innerRadiusRatio: Shape._lerpNullable(a: innerRadiusRatio, b: to.innerRadiusRatio, t: t),
+      rotationTurns: Shape._lerpNullable(a: rotationTurns, b: to.rotationTurns, t: t),
+      pointRounding: Shape._lerpNullable(a: pointRounding, b: to.pointRounding, t: t),
+      valleyRounding: Shape._lerpNullable(a: valleyRounding, b: to.valleyRounding, t: t),
+      squash: Shape._lerpNullable(a: squash, b: to.squash, t: t),
+      smoothing: Shape._lerpNullable(a: smoothing, b: to.smoothing, t: t),
       perVertexRounding: t < 0.5 ? perVertexRounding : to.perVertexRounding,
     ),
-    _ => null,
+    _ => super.blendWith(other: other, t: t),
   };
 
   @override
   void props(ParityProps props) => props
-    ..value('points', points)
-    ..value('innerRadiusRatio', innerRadiusRatio)
-    ..value('rotationTurns', rotationTurns)
-    ..value('pointRounding', pointRounding)
-    ..value('valleyRounding', valleyRounding)
-    ..value('squash', squash)
-    ..value('smoothing', smoothing)
-    ..value('perVertexRounding', perVertexRounding);
+    ..value(name: 'points', value: points)
+    ..value(name: 'innerRadiusRatio', value: innerRadiusRatio)
+    ..value(name: 'rotationTurns', value: rotationTurns)
+    ..value(name: 'pointRounding', value: pointRounding)
+    ..value(name: 'valleyRounding', value: valleyRounding)
+    ..value(name: 'squash', value: squash)
+    ..value(name: 'smoothing', value: smoothing)
+    ..value(name: 'perVertexRounding', value: perVertexRounding);
 }

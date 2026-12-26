@@ -130,14 +130,14 @@ final class Anchor with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('targetAnchor', targetAnchor)
-    ..value('followerAnchor', followerAnchor)
-    ..value('offset', offset)
-    ..value('isFlippedWhenClipped', isFlippedWhenClipped)
-    ..value('isShiftedToFit', isShiftedToFit)
-    ..value('screenMargin', screenMargin)
-    ..value('isWidthMatched', isWidthMatched)
-    ..value('fallbacks', fallbacks)
-    ..value('isSizeLimitedToAvailable', isSizeLimitedToAvailable)
-    ..value('isHiddenWhenTargetHidden', isHiddenWhenTargetHidden);
+    ..value(name: 'targetAnchor', value: targetAnchor)
+    ..value(name: 'followerAnchor', value: followerAnchor)
+    ..value(name: 'offset', value: offset)
+    ..value(name: 'isFlippedWhenClipped', value: isFlippedWhenClipped)
+    ..value(name: 'isShiftedToFit', value: isShiftedToFit)
+    ..value(name: 'screenMargin', value: screenMargin)
+    ..value(name: 'isWidthMatched', value: isWidthMatched)
+    ..value(name: 'fallbacks', value: fallbacks)
+    ..value(name: 'isSizeLimitedToAvailable', value: isSizeLimitedToAvailable)
+    ..value(name: 'isHiddenWhenTargetHidden', value: isHiddenWhenTargetHidden);
 }

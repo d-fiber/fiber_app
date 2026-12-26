@@ -30,7 +30,7 @@
 /// Where the jumps of a stepped curve fall.
 ///
 /// ```dart
-/// Easing.steps(4, jump: StepJump.end);
+/// Easing.steps(count: 4, jump: StepJump.end);
 /// ```
 enum StepJump {
   /// The first jump comes at the very start.

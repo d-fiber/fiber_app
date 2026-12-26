@@ -57,5 +57,5 @@ final class PiecewiseEasing extends Easing {
   }
 
   @override
-  void props(ParityProps props) => props.value('points', points);
+  void props(ParityProps props) => props.value(name: 'points', value: points);
 }

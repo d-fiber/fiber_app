@@ -55,6 +55,6 @@ base mixin HasStateEvent on Style {
   @override
   void props(ParityProps props) {
     super.props(props);
-    props.value('stateEvent', stateEvent);
+    props.value(name: 'stateEvent', value: stateEvent);
   }
 }

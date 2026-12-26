@@ -65,7 +65,7 @@ final Map<String, dynamic> expected = jsonDecode(
 void main() {
   test('every tricky text compiles and reads back as written', () {
     final actual = {
-${[for (final id in trickyTexts.keys) "      '$id': content.S.content.$id,"].join('\n')}
+${trickyTexts.keys.map((id) => "      '$id': content.S.content.$id,").toList().join('\n')}
     };
     expect(actual, expected);
   });
@@ -170,7 +170,7 @@ void main() {
     };
 
     // Act
-    final output = await runFlutterApp(files);
+    final output = await runFlutterApp(files: files);
 
     // Assert
     expect(output, contains('All tests passed!'));

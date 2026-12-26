@@ -31,7 +31,7 @@ import 'package:pigeon/pigeon.dart';
 
 @ConfigurePigeon(
   PigeonOptions(
-    dartOut: 'lib/src/values/feedback/feedback_api.g.dart',
+    dartOut: 'lib/src/values/feedback/native/feedback_api.g.dart',
     dartOptions: DartOptions(),
     dartPackageName: 'fiber_app',
     kotlinOut: 'android/src/main/kotlin/dev/fiber/fiber_app/FeedbackApi.g.kt',
@@ -87,7 +87,7 @@ final class SoundMessage {
   /// Whether the sound stays quiet while the device is set to silent.
   bool isSilentModeRespected;
 
-  SoundMessage(this.asset, this.volume, this.isSilentModeRespected);
+  SoundMessage({required this.asset, required this.volume, required this.isSilentModeRespected});
 }
 
 /// The vibrations and sounds of the widgets, played by iOS and Android.

@@ -36,6 +36,8 @@ import 'package:fiber_app/testing.dart';
 import 'package:flutter/rendering.dart' show RenderConstrainedBox;
 import 'package:material_ui/material_ui.dart';
 
+import '../../support/console_message.dart';
+
 const _heatColorAtTenRebuildsPerSecond = Color(0xEED50000);
 const _fadedFlashes = Duration(seconds: 2);
 
@@ -90,7 +92,7 @@ Widget _screen({
   return _Counted(
     Provider<VM>.value(
       value: vm,
-      builder: (context, provider, child) => _Counted(
+      builder: (_, _, _) => _Counted(
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -102,7 +104,7 @@ Widget _screen({
             ),
             ProviderBuilder<VM>(
               debugLabel: 'all',
-              builder: (p) => SizedBox(
+              builder: (_) => SizedBox(
                 width: 300,
                 height: 60,
                 child: Align(
@@ -124,10 +126,10 @@ Widget _screen({
             TickerMode(enabled: !isTickerHidden, child: _tickerBuilderNotRebuiltByItsParent),
             Offstage(
               offstage: isOffstage,
-              child: ProviderBuilder<VM>(debugLabel: 'offstage', builder: (p) => const SizedBox(width: 50, height: 20)),
+              child: ProviderBuilder<VM>(debugLabel: 'offstage', builder: (_) => const SizedBox(width: 50, height: 20)),
             ),
             if (isExtraShown)
-              ProviderBuilder<VM>(debugLabel: 'extra', builder: (p) => const SizedBox(width: 50, height: 20)),
+              ProviderBuilder<VM>(debugLabel: 'extra', builder: (_) => const SizedBox(width: 50, height: 20)),
             ProviderOpacity<VM>(opacity: (p) => p.opacity, child: const SizedBox(width: 80, height: 20)),
             ElevatedButton(onPressed: () {}, child: const Text('button')),
           ],
@@ -167,7 +169,7 @@ Future<void> _show(WidgetTester tester) async {
 Future<List<String>> _captureDebugPrints(Future<void> Function() body) async {
   final logs = <String>[];
   final previous = debugPrint;
-  debugPrint = (message, {wrapWidth}) => logs.add(message ?? '');
+  debugPrint = (message, {wrapWidth}) => logs.add(consoleMessageOf(message ?? ''));
   try {
     await body();
   } finally {
@@ -176,9 +178,7 @@ Future<List<String>> _captureDebugPrints(Future<void> Function() body) async {
   return logs;
 }
 
-void _resetStatsWithoutTrackingAsTheOverlayEnablesIt() {
-  resetProviderStats(false);
-}
+void _resetStatsWithoutTrackingAsTheOverlayEnablesIt() => resetProviderStats(false);
 
 void main() {
   setUp(() {
@@ -383,13 +383,13 @@ void main() {
       _app(
         Provider<VM>.value(
           value: vm,
-          builder: (context, provider, child) => ListView(
+          builder: (_, _, _) => ListView(
             children: [
               for (var i = 0; i < 30; i++)
                 ProviderBuilder<VM>(
                   debugLabel: 'row $i',
                   select: (p) => p.a,
-                  builder: (p) => SizedBox(height: 50, child: Text('$i')),
+                  builder: (_) => SizedBox(height: 50, child: Text('$i')),
                 ),
             ],
           ),
@@ -497,7 +497,7 @@ void main() {
       _app(
         Provider<VM>.value(
           value: vm,
-          builder: (context, provider, child) => Center(
+          builder: (_, _, _) => Center(
             child: ProviderBuilder<VM>(
               debugLabel: 'a',
               select: (p) => p.a,
@@ -568,7 +568,7 @@ void main() {
       _app(
         Provider<VM>.value(
           value: vm,
-          builder: (context, provider, child) => Center(
+          builder: (_, _, _) => Center(
             child: ProviderBuilder<VM>(
               debugLabel: 'a',
               select: (p) => p.a,
@@ -595,7 +595,7 @@ void main() {
     expect(logs, isEmpty);
   });
 
-  testWidgets('lays out dry at the size of its child, or of the whole space with none', (tester) async {
+  testWidgets('lays out dry at the size of its child, or of the whole space with none', (_) async {
     // Arrange
     const constraints = BoxConstraints(maxWidth: 300, maxHeight: 200);
     final alone = RenderRebuildOverlay(isAuto: true);

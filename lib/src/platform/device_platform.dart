@@ -49,19 +49,19 @@ import 'package:flutter/foundation.dart';
 /// ```
 enum DevicePlatform {
   /// Android phones and tablets.
-  android(TargetPlatform.android, isDesktop: false, isApple: false),
+  android(target: TargetPlatform.android, isDesktop: false, isApple: false),
 
   /// iPhones and iPads.
-  ios(TargetPlatform.iOS, isDesktop: false, isApple: true),
+  ios(target: TargetPlatform.iOS, isDesktop: false, isApple: true),
 
   /// Macs.
-  macos(TargetPlatform.macOS, isDesktop: true, isApple: true),
+  macos(target: TargetPlatform.macOS, isDesktop: true, isApple: true),
 
   /// PCs running Windows.
-  windows(TargetPlatform.windows, isDesktop: true, isApple: false),
+  windows(target: TargetPlatform.windows, isDesktop: true, isApple: false),
 
   /// PCs running Linux, GNOME and KDE alike.
-  linux(TargetPlatform.linux, isDesktop: true, isApple: false);
+  linux(target: TargetPlatform.linux, isDesktop: true, isApple: false);
 
   /// The platform Flutter names for this system, the one its own widgets
   /// adapt to.
@@ -75,7 +75,7 @@ enum DevicePlatform {
   /// Ctrl: [ios] and [macos].
   final bool isApple;
 
-  const DevicePlatform(this.target, {required this.isDesktop, required this.isApple});
+  const DevicePlatform({required this.target, required this.isDesktop, required this.isApple});
 
   /// The system the app runs on, or the one of the visitor in a browser.
   ///

@@ -55,6 +55,6 @@ base mixin HasSpacing on Style {
   @override
   void props(ParityProps props) {
     super.props(props);
-    props.value('spacing', spacing);
+    props.value(name: 'spacing', value: spacing);
   }
 }

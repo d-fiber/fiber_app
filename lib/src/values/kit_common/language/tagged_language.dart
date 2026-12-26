@@ -44,7 +44,6 @@
 /// from `fiber_app`, so it is declared once here and `fiber_app` exports
 /// it.
 // One getter on purpose: the generated enum implements it.
-// ignore: one_member_abstracts
 abstract interface class TaggedLanguage {
   /// The BCP 47 tag of the language, such as `fr` or `pt-BR`.
   String get tag;

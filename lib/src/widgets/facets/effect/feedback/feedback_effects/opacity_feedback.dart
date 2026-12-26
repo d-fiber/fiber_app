@@ -48,6 +48,6 @@ final class OpacityFeedback extends FeedbackEffect {
 
   @override
   void props(ParityProps props) => props
-    ..value('opacity', opacity)
-    ..value('motion', motion);
+    ..value(name: 'opacity', value: opacity)
+    ..value(name: 'motion', value: motion);
 }

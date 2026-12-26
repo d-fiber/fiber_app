@@ -53,7 +53,7 @@ import 'package:flutter/widgets.dart';
 ///
 /// ```dart
 /// ScrollConfiguration(
-///   behavior: const PlatformScrollBehavior(DevicePlatform.macos, scrollbarThickness: 8),
+///   behavior: const PlatformScrollBehavior(platform: DevicePlatform.macos, scrollbarThickness: 8),
 ///   child: ListView(children: rows),
 /// );
 /// ```
@@ -67,7 +67,7 @@ final class PlatformScrollBehavior extends ScrollBehavior {
 
   /// Lists that scroll like the lists of [platform], with scrollbars of
   /// [scrollbarThickness] on a computer.
-  const PlatformScrollBehavior(this.platform, {this.scrollbarThickness});
+  const PlatformScrollBehavior({required this.platform, this.scrollbarThickness});
 
   @override
   TargetPlatform getPlatform(BuildContext context) => platform.target;

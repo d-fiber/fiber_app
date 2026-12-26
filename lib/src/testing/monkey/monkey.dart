@@ -100,7 +100,7 @@ final class Monkey {
           } on Object catch (error, stack) {
             result.complete('monkeyTest failed (seed: $seed): $error\n$stack');
           }
-        }, _observer.reportUncaught),
+        }, (error, stack) => _observer.reportUncaught(error: error, stack: stack)),
       );
       return await result.future;
     } finally {
@@ -109,12 +109,7 @@ final class Monkey {
   }
 
   Future<String?> _play({required Widget widget, required int steps, required bool isUnmountingAtEnd}) async {
-    final startFailure = await _guard(
-      where: 'pumpWidget',
-      body: () async {
-        await _tester.pumpWidget(widget);
-      },
-    );
+    final startFailure = await _guard(where: 'pumpWidget', body: () => _tester.pumpWidget(widget));
     if (startFailure != null) return startFailure;
     for (var step = 1; step <= steps; step++) {
       final targets = MonkeyTargets.find(

@@ -69,8 +69,7 @@ void main() {
         textDirection: TextDirection.ltr,
         child: Provider<_BasketViewModel>.value(
           value: basket,
-          builder: (context, provider, child) =>
-              ProviderBuilder<_BasketViewModel>(builder: (basket) => Text('${basket.state.items}')),
+          builder: (_, _, _) => ProviderBuilder<_BasketViewModel>(builder: (basket) => Text('${basket.state.items}')),
         ),
       ),
     );

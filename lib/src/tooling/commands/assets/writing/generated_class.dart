@@ -50,7 +50,7 @@ sealed class GeneratedClass {
   /// Writes the source of this class to [buffer], followed by a blank
   /// line.
   void writeTo(StringBuffer buffer) {
-    _writeOpening(buffer);
+    _writeStart(buffer);
     for (final member in container.members) {
       buffer
         ..writeln('  /// ${member.getterDocumentation}')
@@ -62,7 +62,7 @@ sealed class GeneratedClass {
   }
 
   /// Writes what comes before the members, up to the opening brace.
-  void _writeOpening(StringBuffer buffer);
+  void _writeStart(StringBuffer buffer);
 
   /// The declaration of [member], on one line.
   String _declarationOf(AssetMember member);

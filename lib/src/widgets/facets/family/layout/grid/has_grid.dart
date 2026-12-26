@@ -55,6 +55,6 @@ base mixin HasGrid on Style {
   @override
   void props(ParityProps props) {
     super.props(props);
-    props.value('grid', grid);
+    props.value(name: 'grid', value: grid);
   }
 }

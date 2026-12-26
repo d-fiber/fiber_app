@@ -67,7 +67,6 @@ final class _InlineReadMoreTextState extends State<InlineReadMoreText> {
   /// The space kept after the button on the last closed line, so that the
   /// cut text and the button fit on it.
   static const double _buttonMargin = 30;
-
   late final TapGestureRecognizer _buttonTap = TapGestureRecognizer()..onTap = _toggle;
   bool _isOpen = false;
 
@@ -83,7 +82,7 @@ final class _InlineReadMoreTextState extends State<InlineReadMoreText> {
   /// or `null` when the whole text fits.
   String? _cutText(BoxConstraints constraints) {
     final text = layOutText(
-      context,
+      context: context,
       text: widget.text,
       style: widget.style,
       maxWidth: constraints.maxWidth,
@@ -94,7 +93,7 @@ final class _InlineReadMoreTextState extends State<InlineReadMoreText> {
       return null;
     }
     final button = layOutText(
-      context,
+      context: context,
       text: ' ${widget.readMore.more}',
       style: widget.buttonStyle,
       maxWidth: constraints.maxWidth,
@@ -114,7 +113,7 @@ final class _InlineReadMoreTextState extends State<InlineReadMoreText> {
         final cutText = _cutText(constraints);
         if (cutText == null) return Text(widget.text, style: widget.style);
         return withClickCursor(
-          GestureDetector(
+          child: GestureDetector(
             onTap: _toggle,
             child: (MediaQuery.maybeDisableAnimationsOf(context) ?? false)
                 ? _isOpen
@@ -144,7 +143,7 @@ final class _InlineReadMoreTextState extends State<InlineReadMoreText> {
           text: ' $button',
           style: widget.buttonStyle,
           recognizer: _buttonTap,
-          mouseCursor: spanClickCursor(isEnabled: true),
+          mouseCursor: spanClickCursor(true),
         ),
       ],
     ),

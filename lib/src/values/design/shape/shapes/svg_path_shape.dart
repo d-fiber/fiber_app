@@ -43,8 +43,8 @@ final class SvgPathShape extends Shape {
   const SvgPathShape({required this.pathData, this.viewBox});
 
   @override
-  Path pathOf(Rect rect, {TextDirection? textDirection}) =>
-      fitPath(parseSvgPath(pathData), rect: rect, viewBox: viewBox);
+  Path pathOf({required Rect rect, TextDirection? textDirection}) =>
+      fitPath(path: parseSvgPath(pathData), rect: rect, viewBox: viewBox);
 
   /// This shape with the values given changed; a function given sets its
   /// value, to null too.
@@ -53,6 +53,6 @@ final class SvgPathShape extends Shape {
 
   @override
   void props(ParityProps props) => props
-    ..value('pathData', pathData)
-    ..value('viewBox', viewBox);
+    ..value(name: 'pathData', value: pathData)
+    ..value(name: 'viewBox', value: viewBox);
 }

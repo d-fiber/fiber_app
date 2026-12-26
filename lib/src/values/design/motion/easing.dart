@@ -46,7 +46,7 @@ part 'easings/steps_easing.dart';
 /// ```dart
 /// MotionSpec.timing(duration: Theme.durations.fast, curve: Easing.standard);
 /// Easing.cubic(x1: 0.2, y1: 0, x2: 0, y2: 1);
-/// Easing.steps(4, jump: StepJump.end);
+/// Easing.steps(count: 4, jump: StepJump.end);
 /// ```
 sealed class Easing extends Curve with Parity {
   /// The same speed from start to end.
@@ -92,5 +92,5 @@ sealed class Easing extends Curve with Parity {
   const factory Easing.piecewise(List<Offset> points) = PiecewiseEasing;
 
   /// [count] jumps from 0 to 1, as `steps()` of CSS: a clock hand or a sprite.
-  const factory Easing.steps(int count, {StepJump? jump}) = StepsEasing;
+  const factory Easing.steps({required int count, StepJump? jump}) = StepsEasing;
 }

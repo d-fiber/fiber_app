@@ -52,7 +52,7 @@ final class _Counter extends ProviderNotifier<_CountState> {
 Widget _wrap(Widget child) => Directionality(textDirection: TextDirection.ltr, child: child);
 
 Widget _shown({required _Counter counter, required Widget child}) =>
-    Provider<_Counter>.value(value: counter, builder: (context, provider, _) => child);
+    Provider<_Counter>.value(value: counter, builder: (_, _, _) => child);
 
 /// [depth] builders nested in each other, each counting its builds in
 /// [builds] at its own depth.
@@ -60,7 +60,7 @@ Widget _nested({required int depth, required List<int> builds, int level = 0}) {
   if (level == depth) return const SizedBox();
   return ProviderBuilder<_Counter>(
     select: (p) => p.state.value,
-    builder: (p) {
+    builder: (_) {
       builds[level]++;
       return _nested(depth: depth, builds: builds, level: level + 1);
     },
@@ -87,8 +87,8 @@ void main() {
                   created.add(counter);
                   return counter;
                 },
-                builder: (context, provider, child) =>
-                    ProviderBuilder<_Counter>(select: (p) => p.state.value, builder: (p) => const SizedBox()),
+                builder: (_, _, _) =>
+                    ProviderBuilder<_Counter>(select: (p) => p.state.value, builder: (_) => const SizedBox()),
               ),
           ],
         ),
@@ -123,7 +123,7 @@ void main() {
                     selects++;
                     return p.state.value ~/ 2;
                   },
-                  builder: (p) {
+                  builder: (_) {
                     builds++;
                     return const SizedBox();
                   },

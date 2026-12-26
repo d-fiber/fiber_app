@@ -83,12 +83,39 @@ enum GlyphSet {
 
   const GlyphSet({required this.family, required this.package, required this.className});
 
-  /// The glyph of this set at [codePoint].
+  /// The glyph at [codePoint] drawn black in a square [side] wide, as `Icon` draws it with the variations of
+  /// `IconThemeData.fallback`.
   ///
-  /// Only the measuring builds a glyph from a code point it reads; an app
-  /// names its glyphs in constants, which its release build keeps.
-  // ignore: non_const_argument_for_const_parameter, the code point is read from the sources of the set
-  IconData glyph(int codePoint) => IconData(codePoint, fontFamily: family, fontPackage: package);
+  /// The measuring reads its code points at run time, where an `IconData` takes constants only, so that a release
+  /// build keeps the glyphs an app names.
+  Widget drawn({required int codePoint, required double side}) => SizedBox(
+    width: side,
+    height: side,
+    child: Center(
+      child: RichText(
+        overflow: TextOverflow.visible,
+        textDirection: TextDirection.ltr,
+        text: TextSpan(
+          text: String.fromCharCode(codePoint),
+          style: TextStyle(
+            fontVariations: const <FontVariation>[
+              FontVariation('FILL', 0),
+              FontVariation('wght', 400),
+              FontVariation('GRAD', 0),
+              FontVariation('opsz', 48),
+            ],
+            inherit: false,
+            color: const Color(0xFF000000),
+            fontSize: side,
+            fontFamily: family,
+            package: package,
+            height: 1,
+            leadingDistribution: TextLeadingDistribution.even,
+          ),
+        ),
+      ),
+    ),
+  );
 
   /// The set [data] draws from.
   static GlyphSet of(IconData data) =>
@@ -107,10 +134,7 @@ final class NamedGlyph {
   final int codePoint;
 
   /// The glyph [name] of [set], at [codePoint].
-  const NamedGlyph(this.set, {required this.name, required this.codePoint});
-
-  /// The glyph, ready for an `Icon`.
-  IconData get data => set.glyph(codePoint);
+  const NamedGlyph({required this.set, required this.name, required this.codePoint});
 }
 
 /// The glyphs of every set, by name, read from the packages that ship them.
@@ -124,7 +148,7 @@ final class GlyphSets {
   /// The code point of each glyph of each set, by its name.
   final Map<GlyphSet, Map<String, int>> _codePoints = <GlyphSet, Map<String, int>>{};
 
-  GlyphSets._(this._packages, this._flutterRoot);
+  GlyphSets._({required this._packages, required this._flutterRoot});
 
   /// The sets of the packages `fiber_app` depends on, from the folder of
   /// `fiber_app`.
@@ -137,7 +161,7 @@ final class GlyphSets {
       packages[package['name']! as String] = Directory.fromUri(base.resolve(package['rootUri']! as String));
     }
     final flutter = packages['flutter']!;
-    final sets = GlyphSets._(packages, flutter.parent.parent);
+    final sets = GlyphSets._(packages: packages, flutterRoot: flutter.parent.parent);
     sets._readNames();
     return sets;
   }
@@ -146,10 +170,10 @@ final class GlyphSets {
   /// [GlyphSet.material].
   ///
   /// Throws a [StateError] when the set has no glyph of that name.
-  NamedGlyph named(GlyphSet set, String name) {
+  NamedGlyph named({required GlyphSet set, required String name}) {
     final codePoint = _codePoints[set]![name];
     if (codePoint == null) throw StateError('${set.name} has no glyph named $name.');
-    return NamedGlyph(set, name: name, codePoint: codePoint);
+    return NamedGlyph(set: set, name: name, codePoint: codePoint);
   }
 
   /// The glyph of Android of [row], in [GlyphSet.material] or
@@ -161,14 +185,14 @@ final class GlyphSets {
       'Symbols' => GlyphSet.symbols,
       _ => GlyphSet.material,
     };
-    return named(set, parts.last);
+    return named(set: set, name: parts.last);
   }
 
   /// The glyph of Windows of [row], regular or filled, or null.
   NamedGlyph? windows(IconRow row) {
     final name = row.windows;
     if (name == null) return null;
-    return named(name.endsWith('_filled') ? GlyphSet.fluentFilled : GlyphSet.fluentRegular, name);
+    return named(set: name.endsWith('_filled') ? GlyphSet.fluentFilled : GlyphSet.fluentRegular, name: name);
   }
 
   /// Loads the font of every set into the engine, so that the glyphs draw

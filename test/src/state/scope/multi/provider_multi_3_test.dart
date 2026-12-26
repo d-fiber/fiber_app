@@ -95,7 +95,7 @@ void main() {
               create1: _C1.new,
               create2: _C2.new,
               create3: _C3.new,
-              builder: (context, provider1, provider2, provider3) {
+              builder: (_, provider1, provider2, provider3) {
                 seen.add([provider1.runtimeType, provider2.runtimeType, provider3.runtimeType]);
                 return const SizedBox();
               },
@@ -122,7 +122,7 @@ void main() {
           create1: () => _H1(events),
           create2: () => _H2(events),
           create3: () => _H3(events),
-          builder: (context, provider1, provider2, provider3) {
+          builder: (_, _, _, _) {
             events.add('build');
             return const SizedBox();
           },

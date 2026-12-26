@@ -95,7 +95,7 @@ final class _ButtonSwapState extends State<ButtonSwap> with SingleTickerProvider
     final pace = kind == null || kind == ContentSwap.none
         ? SurfaceMotion.instant
         : SurfaceMotion.of(motion?.contentSwap);
-    _pace = isReduced ? pace.reduced(isFaded: motion?.reducedMotion == ReducedMotion.fade) : pace;
+    _pace = isReduced ? pace.reduced(motion?.reducedMotion == ReducedMotion.fade) : pace;
     _pace.run(_progress);
   }
 
@@ -123,8 +123,9 @@ final class _ButtonSwapState extends State<ButtonSwap> with SingleTickerProvider
     final direction = Directionality.maybeOf(context) ?? TextDirection.ltr;
     final children = <Widget>[
       if (first > 0 || widget.isFirstSizeKept)
-        _shown(widget.first, amount: first, isIncoming: !widget.isSecondShown, direction: direction),
-      if (second > 0) _shown(widget.second, amount: second, isIncoming: widget.isSecondShown, direction: direction),
+        _shown(child: widget.first, amount: first, isIncoming: !widget.isSecondShown, direction: direction),
+      if (second > 0)
+        _shown(child: widget.second, amount: second, isIncoming: widget.isSecondShown, direction: direction),
     ];
     final stack = Stack(alignment: Alignment.center, children: children);
     return progress < 1 && _isSliding ? ClipRect(child: stack) : stack;
@@ -140,7 +141,12 @@ final class _ButtonSwapState extends State<ButtonSwap> with SingleTickerProvider
   };
 
   /// [child] shown by [amount], from 0, gone, to 1, in place; [isIncoming] when it is the one coming in.
-  Widget _shown(Widget child, {required double amount, required bool isIncoming, required TextDirection direction}) {
+  Widget _shown({
+    required Widget child,
+    required double amount,
+    required bool isIncoming,
+    required TextDirection direction,
+  }) {
     if (amount <= 0) {
       return Visibility(visible: false, maintainSize: true, maintainAnimation: true, maintainState: true, child: child);
     }

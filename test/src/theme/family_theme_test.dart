@@ -45,7 +45,7 @@ final class _Read {
   ScrollBehavior? scroll;
 }
 
-Future<_Read> _pump(WidgetTester tester, {AppTheme? theme}) async {
+Future<_Read> _pump({required WidgetTester tester, AppTheme? theme}) async {
   final read = _Read();
   final router = AppRouter(
     initialLocation: '/home',
@@ -79,7 +79,7 @@ void main() {
   group('FamilyTheme', () {
     testWidgets('draws the scroll bars of the pages at the thickness of the interaction', (tester) async {
       // Act
-      final read = await _pump(tester, theme: desktop.BaseTheme.standard);
+      final read = await _pump(tester: tester, theme: desktop.BaseTheme.standard);
 
       // Assert
       final scroll = read.scroll;
@@ -90,7 +90,7 @@ void main() {
 
     testWidgets('gives the scroll bars of Material the thickness of the interaction', (tester) async {
       // Act
-      final read = await _pump(tester, theme: mobile.BaseTheme.standard);
+      final read = await _pump(tester: tester, theme: mobile.BaseTheme.standard);
 
       // Assert
       final thickness = read.material?.scrollbarTheme.thickness?.resolve(<WidgetState>{});
@@ -102,7 +102,7 @@ void main() {
       const brand = Color(0xFFFA062B);
 
       // Act
-      final read = await _pump(tester, theme: web.BaseTheme.standard);
+      final read = await _pump(tester: tester, theme: web.BaseTheme.standard);
 
       // Assert
       final material = read.material;
@@ -118,7 +118,7 @@ void main() {
 
       // Act
       for (final theme in <AppTheme>[mobile.BaseTheme.standard, desktop.BaseTheme.standard, web.BaseTheme.standard]) {
-        final read = await _pump(tester, theme: theme);
+        final read = await _pump(tester: tester, theme: theme);
         thicknesses.add(read.material?.scrollbarTheme.thickness?.resolve(<WidgetState>{}));
       }
 

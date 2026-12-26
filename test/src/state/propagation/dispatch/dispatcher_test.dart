@@ -103,7 +103,7 @@ void main() {
       _wrap(
         Provider<_P>(
           create: (_) => vm = _P(),
-          builder: (context, provider, child) => _rowsSelectingA(count: 50, selects: selects, builds: builds),
+          builder: (_, _, _) => _rowsSelectingA(count: 50, selects: selects, builds: builds),
         ),
       ),
     );
@@ -142,7 +142,7 @@ void main() {
         ProviderMulti2(
           create1: () => vm = _P(),
           create2: () => q = _Q(),
-          builder: (context, provider1, provider2) => Column(
+          builder: (_, _, _) => Column(
             children: [
               ProviderBuilder<_P>(select: (p) => p.state.a, builder: (p) => Text('a ${p.state.a}')),
               ProviderBuilder<_Q>(select: (q) => q.state, builder: (q) => Text('q ${q.state}')),
@@ -173,13 +173,13 @@ void main() {
       _wrap(
         Provider<_P>(
           create: (_) => vm = _P(),
-          builder: (context, provider, child) => Column(
+          builder: (_, _, _) => Column(
             children: [
               _rowsSelectingA(count: 20, selects: selects, builds: builds),
               ProviderBuilder<_P>(
                 builder: (p) => Provider<_P>.value(
                   value: p,
-                  builder: (context, provider, child) =>
+                  builder: (_, _, _) =>
                       ProviderBuilder<_P>(select: (p) => p.state.b, builder: (p) => Text('b ${p.state.b}')),
                 ),
               ),
@@ -210,7 +210,7 @@ void main() {
       _wrap(
         Provider<_P>(
           create: (_) => vm = _P(),
-          builder: (context, provider, child) => _rowsSelectingA(count: 30, selects: selects, builds: builds),
+          builder: (_, _, _) => _rowsSelectingA(count: 30, selects: selects, builds: builds),
         ),
       ),
     );
@@ -259,7 +259,7 @@ void main() {
       _wrap(
         Provider<_P>(
           create: (_) => vm = _P(),
-          builder: (context, provider, child) => ProviderBuilder<_P>(
+          builder: (_, _, _) => ProviderBuilder<_P>(
             select: (p) {
               seen.add(p.state.a);
               return p.state.a;
@@ -294,7 +294,7 @@ void main() {
       MaterialApp(
         home: Provider<_P>(
           create: (_) => vm = _P(),
-          builder: (context, provider, child) => _rowsSelectingA(count: 10, selects: selects, builds: builds),
+          builder: (_, _, _) => _rowsSelectingA(count: 10, selects: selects, builds: builds),
         ),
       ),
     );
@@ -338,10 +338,10 @@ void main() {
       _wrap(
         Provider<_P>(
           create: (_) => vm = _P(),
-          builder: (context, provider, child) => Column(
+          builder: (_, _, _) => Column(
             children: [
               StatefulBuilder(
-                builder: (context, setState) {
+                builder: (_, setState) {
                   setOuter = setState;
                   return TickerMode(enabled: isEnabled, child: content);
                 },
@@ -410,8 +410,8 @@ void main() {
       _wrap(
         Provider<_P>(
           create: (_) => vm = _P(),
-          builder: (context, provider, child) => StatefulBuilder(
-            builder: (context, setState) {
+          builder: (_, _, _) => StatefulBuilder(
+            builder: (_, setState) {
               setOuter = setState;
               return ProviderBuilder<_P>(
                 select: isSelecting ? (p) => p.state.a : null,
@@ -467,7 +467,7 @@ void main() {
       _wrap(
         Provider<_P>(
           create: (_) => vm = _P(),
-          builder: (context, provider, child) => ProviderBuilder<_P>(
+          builder: (_, _, _) => ProviderBuilder<_P>(
             select: (p) => p.state.a,
             builder: (p) {
               outer++;

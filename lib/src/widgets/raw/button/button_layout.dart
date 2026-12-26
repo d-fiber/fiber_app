@@ -85,6 +85,9 @@ final class ButtonLayout extends StatelessWidget {
   /// The pace of the swap between the content and the loader.
   final MotionFacet? motion;
 
+  /// The side of a slot whose size the layout leaves out and the icons around it do not give, that of a Flutter icon.
+  static const double _iconSize = 24;
+
   /// The content of a button.
   const ButtonLayout({
     required this.label,
@@ -99,9 +102,6 @@ final class ButtonLayout extends StatelessWidget {
     required this.motion,
     super.key,
   });
-
-  /// The side of a slot whose size the layout leaves out and the icons around it do not give, that of a Flutter icon.
-  static const double _iconSize = 24;
 
   LoaderPlacement get _placement => layout?.loaderPlacement ?? LoaderPlacement.replaceContent;
 
@@ -126,7 +126,8 @@ final class ButtonLayout extends StatelessWidget {
       isLoaderHere: placement == LoaderPlacement.trailing,
     );
     Widget content = LayoutBuilder(
-      builder: (context, constraints) => _row(context, constraints: constraints, leading: leading, trailing: trailing),
+      builder: (context, constraints) =>
+          _row(context: context, constraints: constraints, leading: leading, trailing: trailing),
     );
     content = switch (placement) {
       LoaderPlacement.replaceContent => ButtonSwap(
@@ -205,8 +206,8 @@ final class ButtonLayout extends StatelessWidget {
     TextCase.none || null => label,
   };
 
-  Widget _row(
-    BuildContext context, {
+  Widget _row({
+    required BuildContext context,
     required BoxConstraints constraints,
     required Widget? leading,
     required Widget? trailing,
@@ -223,7 +224,7 @@ final class ButtonLayout extends StatelessWidget {
     if (isTight &&
         isLabelShown &&
         !_fits(
-          context,
+          context: context,
           text: text,
           width: constraints.maxWidth,
           leading: leading != null ? leadingGap : null,
@@ -242,7 +243,7 @@ final class ButtonLayout extends StatelessWidget {
       labelWidget = Align(alignment: labelAlignment, widthFactor: 1, child: labelWidget);
     }
     final isLabelFirst = layout?.layoutPriority != LayoutPriority.label;
-    Widget flexible(Widget child, {required bool isExpanded}) =>
+    Widget flexible({required Widget child, required bool isExpanded}) =>
         isExpanded ? Expanded(child: child) : Flexible(child: child);
     final placement = layout?.slotPlacement ?? SlotPlacement.start;
     final cross = layout?.slotAlignment ?? CrossAxisAlignment.center;
@@ -265,7 +266,7 @@ final class ButtonLayout extends StatelessWidget {
         if (isLabelFirst) start else Flexible(child: start),
       if (start != null && label != null) SizedBox(width: leadingGap),
       if (label != null)
-        if (isLabelFirst) flexible(label, isExpanded: isLabelGrown) else label,
+        if (isLabelFirst) flexible(child: label, isExpanded: isLabelGrown) else label,
       if (end != null && label != null) SizedBox(width: leadingGap),
       if (end != null)
         if (isLabelFirst) end else Flexible(child: end),
@@ -285,7 +286,13 @@ final class ButtonLayout extends StatelessWidget {
   }
 
   /// Whether [text] fits in [width] beside the slots, each with its gap when it shows.
-  bool _fits(BuildContext context, {required String text, required double width, double? leading, double? trailing}) {
+  bool _fits({
+    required BuildContext context,
+    required String text,
+    required double width,
+    double? leading,
+    double? trailing,
+  }) {
     final style = DefaultTextStyle.of(context);
     final painter = TextPainter(
       text: TextSpan(text: text, style: style.style),
@@ -298,8 +305,8 @@ final class ButtonLayout extends StatelessWidget {
     final slots =
         (leading == null ? 0 : (layout?.leadingSize ?? icon) + leading) +
         (trailing == null ? 0 : (layout?.trailingSize ?? icon) + trailing);
-    final fits = painter.width + slots <= width;
+    final isFitting = painter.width + slots <= width;
     painter.dispose();
-    return fits;
+    return isFitting;
   }
 }

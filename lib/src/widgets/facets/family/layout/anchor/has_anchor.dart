@@ -55,6 +55,6 @@ base mixin HasAnchor on Style {
   @override
   void props(ParityProps props) {
     super.props(props);
-    props.value('anchor', anchor);
+    props.value(name: 'anchor', value: anchor);
   }
 }

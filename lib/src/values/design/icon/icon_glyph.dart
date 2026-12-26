@@ -44,7 +44,7 @@ import 'package:flutter/widgets.dart';
 /// writes one only for an icon of its own font:
 ///
 /// ```dart
-/// const IconGlyph(IconData(0xe001, fontFamily: 'BrandIcons'), scale: 1.2);
+/// const IconGlyph(data: IconData(0xe001, fontFamily: 'BrandIcons'), scale: 1.2);
 /// ```
 final class IconGlyph with Parity {
   /// The glyph, in its font.
@@ -55,10 +55,10 @@ final class IconGlyph with Parity {
   final double scale;
 
   /// The glyph [data], grown by [scale].
-  const IconGlyph(this.data, {required this.scale});
+  const IconGlyph({required this.data, required this.scale});
 
   @override
   void props(ParityProps props) => props
-    ..value('data', data)
-    ..value('scale', scale);
+    ..value(name: 'data', value: data)
+    ..value(name: 'scale', value: scale);
 }

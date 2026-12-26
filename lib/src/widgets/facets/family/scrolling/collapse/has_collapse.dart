@@ -55,6 +55,6 @@ base mixin HasCollapse on Style {
   @override
   void props(ParityProps props) {
     super.props(props);
-    props.value('collapse', collapse);
+    props.value(name: 'collapse', value: collapse);
   }
 }

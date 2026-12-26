@@ -64,7 +64,7 @@ AssetsInput readAssetsInput({required List<String> arguments, required String pr
     project: project,
     options: options,
     assets: assets,
-    runtimeImport: runtimeImportOf(options.runtimeImport, pubspec: _pubspecOf(project)),
+    runtimeImport: runtimeImportOf(option: options.runtimeImport, pubspec: _pubspecOf(project)),
   );
 }
 

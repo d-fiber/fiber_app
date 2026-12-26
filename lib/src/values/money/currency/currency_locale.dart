@@ -40,13 +40,14 @@ import 'package:meta/meta.dart';
 /// device or a settings screen uses gives the same country: `pt-BR`,
 /// `pt_BR`, `PT_br`, `pt_BR.UTF-8` or `pt-BR-u-ca-gregory`.
 @internal
-// ignore: avoid_classes_with_only_static_members
-abstract final class CurrencyLocale {
+final class CurrencyLocale {
   /// The region of the device, such as `FR`, `null` when it gives none.
   static String? Function() region = _deviceRegion;
 
   /// The language tag of the app, such as `fr` or `pt-BR`.
   static String Function() language = deviceLocaleName;
+
+  const CurrencyLocale._();
 
   /// The country of [tag], or the most likely one for its language among
   /// [likely]: `BR` for `pt-BR`, `FR` for `fr`, `TW` for `zh-Hant`.

@@ -55,9 +55,7 @@ final class MonkeyTargetFilter {
     final allowed = _allowed;
     var isAllowed = allowed == null || allowed.contains(element);
     var isExcluded = excluded.contains(element);
-    if (isExcluded || isAllowed && excluded.isEmpty) {
-      return !isExcluded && isAllowed;
-    }
+    if (isExcluded || isAllowed && excluded.isEmpty) return !isExcluded && isAllowed;
     element.visitAncestorElements((ancestor) {
       if (excluded.contains(ancestor)) {
         isExcluded = true;

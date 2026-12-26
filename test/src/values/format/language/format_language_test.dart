@@ -75,7 +75,7 @@ void main() {
     final tags = ['pt_BR', 'fr', 'de_CH', 'es_419'];
 
     // Act
-    final regions = [for (final tag in tags) FormatLanguage.fixed(tag).region];
+    final regions = tags.map((tag) => FormatLanguage.fixed(tag).region).toList();
 
     // Assert
     expect(regions, ['BR', 'FR', 'CH', null]);

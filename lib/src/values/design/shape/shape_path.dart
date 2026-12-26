@@ -47,7 +47,7 @@ import 'package:flutter/widgets.dart';
 ///   void props(ParityProps props) {}
 /// }
 ///
-/// const PathShape(path: TicketPath());
+/// const PathShape(TicketPath());
 /// ```
 abstract base class ShapePath with Parity {
   /// An outline.
@@ -55,5 +55,21 @@ abstract base class ShapePath with Parity {
 
   /// The outline of a shape that fills [rect], for content laid out in
   /// [textDirection].
-  Path pathOf(Rect rect, {TextDirection? textDirection});
+  Path pathOf({required Rect rect, TextDirection? textDirection});
+
+  /// This outline and [other] blended at [t], from 0, this outline, to 1,
+  /// [other], or `null`, the default, to morph one outline into the other
+  /// point by point.
+  ///
+  /// An outline with values of its own blends them, so that a theme change
+  /// keeps its form:
+  ///
+  /// ```dart
+  /// @override
+  /// ShapePath? blendWith(ShapePath other, double t) => switch (other) {
+  ///   TicketPath(:final notch) => TicketPath(notch: this.notch + (notch - this.notch) * t),
+  ///   _ => null,
+  /// };
+  /// ```
+  ShapePath? blendWith({required ShapePath other, required double t}) => null;
 }

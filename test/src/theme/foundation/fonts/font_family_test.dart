@@ -42,7 +42,7 @@ Future<Map<FontFamily, TextStyle>> _styledFamilies() async {
   final isFetching = GoogleFonts.config.allowRuntimeFetching;
   final print = debugPrint;
   GoogleFonts.config.allowRuntimeFetching = false;
-  debugPrint = (message, {wrapWidth}) {};
+  debugPrint = (_, {wrapWidth}) {};
   try {
     final styles = <FontFamily, TextStyle>{for (final family in _googleFamilies) family: family.styled(_style)};
     await GoogleFonts.pendingFonts().then<void>((_) {}, onError: (Object _) {});
@@ -86,7 +86,7 @@ void main() {
 
   test('gives each family a font of its own', () {
     // Act
-    final fonts = <String>{for (final style in styles.values) style.fontFamilyFallback!.single};
+    final fonts = styles.values.map((style) => style.fontFamilyFallback!.single).toSet();
 
     // Assert
     expect(fonts, hasLength(_googleFamilies.length));

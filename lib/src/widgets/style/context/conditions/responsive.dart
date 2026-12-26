@@ -106,23 +106,17 @@ final class Responsive<T extends Object> with Parity {
     final variants = this.variants;
     if (variants != null) {
       for (final variant in variants) {
-        if (variant.when.matches(context)) {
-          return variant.value;
-        }
+        if (variant.when.matches(context)) return variant.value;
       }
     }
     final sizeClass = switch (basis) {
       SizeBasis.window => context.windowClass,
       SizeBasis.container => context.containerClass,
     };
-    if (sizeClass == null) {
-      return compact;
-    }
+    if (sizeClass == null) return compact;
     for (var index = sizeClass.index; index > 0; index--) {
       final value = valueOf(SizeClass.values[index]);
-      if (value != null) {
-        return value;
-      }
+      if (value != null) return value;
     }
     return compact;
   }
@@ -149,24 +143,24 @@ final class Responsive<T extends Object> with Parity {
   /// These values, each turned by [convert].
   Responsive<R> map<R extends Object>(R Function(T value) convert) => Responsive<R>(
     compact: convert(compact),
-    medium: _mapped(medium, convert),
-    expanded: _mapped(expanded, convert),
-    large: _mapped(large, convert),
-    extraLarge: _mapped(extraLarge, convert),
+    medium: _mapped(value: medium, convert: convert),
+    expanded: _mapped(value: expanded, convert: convert),
+    large: _mapped(value: large, convert: convert),
+    extraLarge: _mapped(value: extraLarge, convert: convert),
     basis: basis,
     variants: variants?.map((variant) => ContextVariant<R>(when: variant.when, value: convert(variant.value))).toList(),
   );
 
   @override
   void props(ParityProps props) => props
-    ..value('compact', compact)
-    ..value('medium', medium)
-    ..value('expanded', expanded)
-    ..value('large', large)
-    ..value('extraLarge', extraLarge)
-    ..value('basis', basis)
-    ..value('variants', variants);
+    ..value(name: 'compact', value: compact)
+    ..value(name: 'medium', value: medium)
+    ..value(name: 'expanded', value: expanded)
+    ..value(name: 'large', value: large)
+    ..value(name: 'extraLarge', value: extraLarge)
+    ..value(name: 'basis', value: basis)
+    ..value(name: 'variants', value: variants);
 
-  static R? _mapped<T extends Object, R extends Object>(T? value, R Function(T value) convert) =>
+  static R? _mapped<T extends Object, R extends Object>({required T? value, required R Function(T value) convert}) =>
       value == null ? null : convert(value);
 }

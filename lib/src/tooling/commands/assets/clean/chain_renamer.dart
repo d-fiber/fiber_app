@@ -103,7 +103,9 @@ final class ChainRenamer {
   static RegExp? _patternOf(Iterable<String> chains) {
     if (chains.isEmpty) return null;
     final longestFirst = chains.toList()..sort((first, second) => second.length.compareTo(first.length));
-    final alternatives = [for (final chain in longestFirst) chain.split('.').map(RegExp.escape).join('$_gap\\.$_gap')];
+    final alternatives = longestFirst
+        .map((chain) => chain.split('.').map(RegExp.escape).join('$_gap\\.$_gap'))
+        .toList();
     return RegExp('(?<![\\w\$])(?:${alternatives.join('|')})(?![\\w\$])');
   }
 }

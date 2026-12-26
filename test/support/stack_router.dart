@@ -36,7 +36,6 @@ final class StackRouter extends RouterDelegate<Object>
     implements RouterConfig<Object> {
   @override
   final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
-
   final List<Widget> _pages;
 
   /// A router whose first page is [home].
@@ -72,7 +71,7 @@ final class StackRouter extends RouterDelegate<Object>
     pages: <Page<Object?>>[
       for (var depth = 0; depth < _pages.length; depth++) _PlainPage(key: ValueKey<int>(depth), child: _pages[depth]),
     ],
-    onDidRemovePage: (page) {
+    onDidRemovePage: (_) {
       _pages.removeLast();
       notifyListeners();
     },
@@ -86,5 +85,5 @@ final class _PlainPage extends Page<Object?> {
 
   @override
   Route<Object?> createRoute(BuildContext context) =>
-      PageRouteBuilder<Object?>(settings: this, pageBuilder: (context, animation, secondaryAnimation) => child);
+      PageRouteBuilder<Object?>(settings: this, pageBuilder: (_, _, _) => child);
 }

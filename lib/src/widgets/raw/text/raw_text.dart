@@ -42,7 +42,7 @@ import 'package:flutter/widgets.dart';
 /// style the theme has no name for:
 ///
 /// ```dart
-/// RawText(S.cart.total, style: Theme.fonts.body1.copyWith(fontSize: 40), color: Theme.colors.action.primary);
+/// RawText(data: S.cart.total, style: Theme.fonts.body1.copyWith(fontSize: 40), color: Theme.colors.action.primary);
 /// ```
 ///
 /// A long text opens on a tap instead of being cut, with [readMore], whose
@@ -50,7 +50,7 @@ import 'package:flutter/widgets.dart';
 ///
 /// ```dart
 /// RawText(
-///   store.description,
+///   data: store.description,
 ///   style: Theme.fonts.body1,
 ///   readMore: ReadMore.fade(more: S.common.readMore),
 ///   readMoreColor: Theme.colors.action.link,
@@ -92,8 +92,8 @@ final class RawText extends StatelessWidget {
   final Color? readMoreColor;
 
   /// [data] in [style].
-  const RawText(
-    this.data, {
+  const RawText({
+    required this.data,
     required this.style,
     super.key,
     this.color,

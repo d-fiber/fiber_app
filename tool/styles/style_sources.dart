@@ -52,7 +52,7 @@ final class StyleClassSource {
   final WrittenFile written;
 
   /// The class of [style], whose facets are [facets].
-  const StyleClassSource(this.style, {required this.facets, required this.written});
+  const StyleClassSource({required this.style, required this.facets, required this.written});
 
   /// The name of the enum of the parts of a composed style: `SwitchPart` for `SwitchStyle`.
   static String partEnumOf(StyleSpec style) =>
@@ -66,11 +66,22 @@ final class StyleClassSource {
     final buffer = StringBuffer();
     if (style.isComposed) {
       buffer
-        ..write(DocComment.kept(written.docOf(partEnum), DocComment.wrap('The parts of a [$name].', indent: 0)).source)
+        ..write(
+          DocComment.kept(
+            written: written.docOf(partEnum),
+            lines: DocComment.wrap(text: 'The parts of a [$name].', indent: 0),
+          ).source,
+        )
         ..writeln('enum $partEnum {');
       for (final part in parts) {
         buffer
-          ..write(DocComment.summarized(part.doc, written: written.docOf('$partEnum.${part.name}'), indent: 2).source)
+          ..write(
+            DocComment.summarized(
+              summary: part.doc,
+              written: written.docOf('$partEnum.${part.name}'),
+              indent: 2,
+            ).source,
+          )
           ..writeln('${part.name},')
           ..writeln();
       }
@@ -81,39 +92,49 @@ final class StyleClassSource {
     final base = style.isComposed ? 'ComposedStyle<$partEnum>' : 'Style';
     final mixins = facets.isEmpty ? '' : ' with ${facets.map((facet) => facet.mixin).join(', ')}';
     buffer
-      ..write(DocComment.summarized(style.doc, written: written.docOf(name), indent: 0).source)
+      ..write(DocComment.summarized(summary: style.doc, written: written.docOf(name), indent: 0).source)
       ..writeln('final class $name extends $base$mixins {');
-    for (final facet in facets) {
-      buffer
-        ..write(DocComment.kept(written.docOf('$name.${facet.name}'), const <String>[]).source)
-        ..writeln('@override')
-        ..writeln('final ${facet.className}? ${facet.name};')
-        ..writeln();
+    final fields = <String>[
+      for (final facet in facets)
+        [
+          DocComment.kept(written: written.docOf('$name.${facet.name}'), lines: const <String>[]).source,
+          '@override\n',
+          'final ${facet.className}? ${facet.name};\n',
+        ].join(),
+      for (final part in parts)
+        [
+          DocComment.summarized(summary: part.doc, written: written.docOf('$name.${part.name}'), indent: 2).source,
+          'final ${part.style}? ${part.name};\n',
+        ].join(),
+    ];
+    for (final field in fields) {
+      final isDocumented = field.trimLeft().startsWith('///');
+      if (field != fields.first && isDocumented) buffer.writeln();
+      buffer.write(field);
     }
-    for (final part in parts) {
-      buffer
-        ..write(DocComment.summarized(part.doc, written: written.docOf('$name.${part.name}'), indent: 2).source)
-        ..writeln('final ${part.style}? ${part.name};')
-        ..writeln();
-    }
+    if (fields.isNotEmpty) buffer.writeln();
     final members = <String>[for (final facet in facets) facet.name, for (final part in parts) part.name];
     buffer
       ..write(
-        DocComment.kept(written.docOf('$name.new'), <String>[
-          if (style.isComposed)
-            'A style with the facets and the parts given, every other left unset.'
-          else
-            'A style with the facets given, every other left unset.',
-        ]).source,
+        DocComment.kept(
+          written: written.docOf('$name.new'),
+          lines: <String>[
+            if (style.isComposed)
+              'A style with the facets and the parts given, every other left unset.'
+            else
+              'A style with the facets given, every other left unset.',
+          ],
+        ).source,
       )
       ..writeln('const $name({')
-      ..writeAll(<String>[for (final member in members) 'this.$member,\n'])
+      ..writeAll(members.map((member) => 'this.$member,\n').toList())
       ..writeln('});')
       ..writeln()
       ..write(
-        DocComment.kept(written.docOf('$name.copyWith'), const <String>[
-          'This style with those given changed; a function given sets its facet, to null too.',
-        ]).source,
+        DocComment.kept(
+          written: written.docOf('$name.copyWith'),
+          lines: const <String>['This style with those given changed; a function given sets its facet, to null too.'],
+        ).source,
       )
       ..writeln('$name copyWith({')
       ..writeAll(<String>[
@@ -121,37 +142,44 @@ final class StyleClassSource {
         for (final part in parts) '${part.style}? Function()? ${part.name},\n',
       ])
       ..writeln('}) => $name(')
-      ..writeAll(<String>[for (final member in members) '$member: $member == null ? this.$member : $member(),\n'])
+      ..writeAll(members.map((member) => '$member: $member == null ? this.$member : $member(),\n').toList())
       ..writeln(');')
       ..writeln()
       ..write(
         DocComment.kept(
-          written.docOf('$name.merge'),
-          DocComment.wrap(
-            'This style with the facets of [other] merged over it, field by field: a field [other] sets wins, a '
-            'field it leaves null keeps this one.',
+          written: written.docOf('$name.merge'),
+          lines: DocComment.wrap(
+            text:
+                'This style with the facets of [other] merged over it, field by field: a field [other] sets wins, a '
+                'field it leaves null keeps this one.',
             indent: 2,
           ),
         ).source,
       )
       ..writeln('$name merge($name? other) => other == null ? this : $name(')
-      ..writeAll(<String>[for (final member in members) '$member: $member?.merge(other.$member) ?? other.$member,\n'])
+      ..writeAll(members.map((member) => '$member: $member?.merge(other.$member) ?? other.$member,\n').toList())
       ..writeln(');');
     if (style.isComposed) {
       buffer
         ..writeln()
         ..writeln('@override')
         ..writeln('List<Part<$partEnum>> get parts => <Part<$partEnum>>[')
-        ..writeAll(<String>[
-          for (final part in parts) 'if (${part.name} case final ${part.name}?) ${_partOf(partEnum, part.name)},\n',
-        ])
+        ..writeAll(
+          parts
+              .map(
+                (part) =>
+                    'if (${part.name} case final ${part.name}?) ${_partOf(partEnum: partEnum, name: part.name)},\n',
+              )
+              .toList(),
+        )
         ..writeln('];');
     }
     buffer.writeln('}');
     return buffer.toString();
   }
 
-  static String _partOf(String partEnum, String name) => 'Part<$partEnum>(name: $partEnum.$name, style: $name)';
+  static String _partOf({required String partEnum, required String name}) =>
+      'Part<$partEnum>(name: $partEnum.$name, style: $name)';
 
   /// The names of the types the style names.
   List<String> get typeNames => <String>[
@@ -179,11 +207,11 @@ final class NewEnumSource {
   /// The declaration of the enum.
   String get declaration {
     final buffer = StringBuffer()
-      ..write(DocComment(DocComment.wrap(value.doc, indent: 0)).source)
+      ..write(DocComment(DocComment.wrap(text: value.doc, indent: 0)).source)
       ..writeln('enum ${value.name} {');
     for (final constant in value.values) {
       buffer
-        ..write(DocComment(DocComment.wrap(constant.doc, indent: 2)).source)
+        ..write(DocComment(DocComment.wrap(text: constant.doc, indent: 2)).source)
         ..writeln('${constant.name},')
         ..writeln();
     }

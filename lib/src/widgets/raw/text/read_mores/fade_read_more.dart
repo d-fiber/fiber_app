@@ -34,9 +34,9 @@ final class FadeReadMore extends ReadMore {
   /// Where the button sits under the text.
   final ReadMoreAlignment alignment;
 
-  /// The widget shown instead of the words of [more], `null` for the
-  /// words.
-  final ReadMoreButton? button;
+  /// What opens the text: the words of [more], an icon or a widget of the
+  /// app.
+  final ReadMoreTrigger trigger;
 
   /// A text cut at [maxLines] lines that fade out, above the button that
   /// opens it.
@@ -45,6 +45,6 @@ final class FadeReadMore extends ReadMore {
     super.maxLines = 4,
     this.alignment = ReadMoreAlignment.start,
     super.duration = const Duration(milliseconds: 250),
-    this.button,
+    this.trigger = const ReadMoreTrigger.text(),
   }) : super._();
 }

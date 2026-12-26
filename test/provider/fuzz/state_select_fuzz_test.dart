@@ -27,29 +27,29 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-// ignore_for_file: avoid_print, do_not_use_environment, avoid_redundant_argument_values
-
+import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'fuzz_environment.dart';
 import 'fuzz_harness.dart';
 import 'fuzz_world.dart';
 
-/// The only seed to run, with `--dart-define=FUZZ_SEED=42`: the failure
+/// The only seed to run, with `FUZZ_SEED=42` in the environment: the failure
 /// report then prints the shortest failing list of ops. -1 runs the batches.
-const _single = int.fromEnvironment('FUZZ_SEED', defaultValue: -1);
+final int _single = intFromEnvironment(name: 'FUZZ_SEED', fallback: -1);
 
-/// The number of seeded sequences, `--dart-define=FUZZ_SEEDS=100000` for a
+/// The number of seeded sequences, `FUZZ_SEEDS=100000` for a
 /// heavier run.
-const _seeds = int.fromEnvironment('FUZZ_SEEDS', defaultValue: 10000);
+final int _seeds = intFromEnvironment(name: 'FUZZ_SEEDS', fallback: 10000);
 
-/// The first seed, `--dart-define=FUZZ_SEED_START=5000`.
-const _start = int.fromEnvironment('FUZZ_SEED_START');
+/// The first seed, `FUZZ_SEED_START=5000`.
+final int _start = intFromEnvironment(name: 'FUZZ_SEED_START');
 
 /// The fewest ops of a sequence.
-const _minOps = int.fromEnvironment('FUZZ_MIN_OPS', defaultValue: 20);
+final int _minOps = intFromEnvironment(name: 'FUZZ_MIN_OPS', fallback: 20);
 
 /// The most ops of a sequence.
-const _maxOps = int.fromEnvironment('FUZZ_MAX_OPS', defaultValue: 100);
+final int _maxOps = intFromEnvironment(name: 'FUZZ_MAX_OPS', fallback: 100);
 
 /// The seeds per test: one test per batch keeps the per-test overhead low
 /// and still reports progress.
@@ -59,7 +59,7 @@ const _batch = 250;
 const _maxReportsPerBatch = 3;
 
 /// The seeds of the precision run, which only notifies and pumps.
-const _precisionSeeds = int.fromEnvironment('FUZZ_PRECISION_SEEDS', defaultValue: 500);
+final int _precisionSeeds = intFromEnvironment(name: 'FUZZ_PRECISION_SEEDS', fallback: 500);
 
 /// The first seed of the precision run: a single seed from it replays a
 /// precision sequence.
@@ -70,7 +70,7 @@ void main() {
   final failures = <String>[];
 
   if (_single >= 0) {
-    testWidgets('watch fuzz, seed $_single', (tester) async {
+    testWidgets('select fuzz, seed $_single', (tester) async {
       // Act
       final report = await runSeed(
         tester: tester,
@@ -80,7 +80,7 @@ void main() {
         maxOps: _maxOps,
         isPrecise: _single >= _precisionSeedStart,
       );
-      print(stats);
+      debugPrint('$stats');
 
       // Assert
       if (report != null) {
@@ -92,7 +92,7 @@ void main() {
 
   for (var from = _start; from < _start + _seeds; from += _batch) {
     final to = (from + _batch).clamp(0, _start + _seeds);
-    testWidgets('watch fuzz, seeds $from..${to - 1}', (tester) async {
+    testWidgets('select fuzz, seeds $from..${to - 1}', (tester) async {
       // Arrange
       final reports = <String>[];
 
@@ -114,7 +114,7 @@ void main() {
   }
 
   final precision = Stats();
-  testWidgets('watch precision, seeds 0..${_precisionSeeds - 1}: rebuilds saved and '
+  testWidgets('select precision, seeds 0..${_precisionSeeds - 1}: rebuilds saved and '
       'needed', (tester) async {
     // Arrange
     final reports = <String>[];
@@ -134,7 +134,7 @@ void main() {
         break;
       }
     }
-    print(precision.precisionReport());
+    debugPrint(precision.precisionReport());
 
     // Assert
     if (reports.isNotEmpty) {
@@ -143,9 +143,9 @@ void main() {
   });
 
   tearDownAll(() {
-    print('watch fuzz: $stats');
+    debugPrint('select fuzz: $stats');
     if (failures.isNotEmpty) {
-      print('watch fuzz: ${failures.length} failing seed(s)');
+      debugPrint('select fuzz: ${failures.length} failing seed(s)');
     }
   });
 }

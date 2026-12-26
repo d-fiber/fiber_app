@@ -77,9 +77,7 @@ final class _RenderSurfaceHitArea extends RenderProxyBox {
     final area = insets.inflateRect(Offset.zero & size);
     if (!area.contains(position)) return false;
     final shape = this.shape;
-    if (shape != null && !shape.pathOf(area, textDirection: textDirection).contains(position)) {
-      return false;
-    }
+    if (shape != null && !shape.pathOf(rect: area, textDirection: textDirection).contains(position)) return false;
     final inside = Offset(
       position.dx.clamp(0, size.width > 0 ? size.width - 0.001 : 0),
       position.dy.clamp(0, size.height > 0 ? size.height - 0.001 : 0),

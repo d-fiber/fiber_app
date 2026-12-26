@@ -41,5 +41,5 @@ final class ImageFill extends Fill {
   bool get isVisible => (image.opacity ?? 1) > 0;
 
   @override
-  void props(ParityProps props) => props.value('image', image);
+  void props(ParityProps props) => props.value(name: 'image', value: image);
 }

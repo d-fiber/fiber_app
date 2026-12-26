@@ -56,12 +56,12 @@ void main() {
       final morning = DateTime(2026, 5, 4, 8);
 
       // Act
-      final same = morning.isSameDay(DateTime(2026, 5, 4, 23, 59));
-      final next = morning.isSameDay(DateTime(2026, 5, 5));
+      final isSame = morning.isSameDay(DateTime(2026, 5, 4, 23, 59));
+      final isNext = morning.isSameDay(DateTime(2026, 5, 5));
 
       // Assert
-      expect(same, isTrue);
-      expect(next, isFalse);
+      expect(isSame, isTrue);
+      expect(isNext, isFalse);
     });
 
     test('sees the other date in the zone of this one', () {
@@ -70,10 +70,10 @@ void main() {
       final local = utc.toLocal();
 
       // Act
-      final same = utc.isSameDay(local);
+      final isSame = utc.isSameDay(local);
 
       // Assert
-      expect(same, isTrue);
+      expect(isSame, isTrue);
     });
   });
 
@@ -83,14 +83,15 @@ void main() {
       final now = DateTime(2026, 5, 4, 0, 30);
 
       // Act
-      final days = withClock(Clock.fixed(now), () {
-        return [
+      final days = withClock(
+        Clock.fixed(now),
+        () => [
           DateTime(2026, 5, 4, 23).isToday,
           DateTime(2026, 5, 3, 23).isToday,
           DateTime(2026, 5, 3, 1).isYesterday,
           DateTime(2026, 5, 2).isYesterday,
-        ];
-      });
+        ],
+      );
 
       // Assert
       expect(days, [true, false, true, false]);

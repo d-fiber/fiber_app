@@ -45,6 +45,9 @@ final class _ProviderMyView extends ChangeNotifier {
   _ViewState state = const _ViewState();
   bool isDisposed = false;
 
+  /// Whether a widget listens to this view.
+  bool get isListened => hasListeners;
+
   void setTitle(String title) {
     state = _ViewState(title: title, subtitle: state.subtitle);
     notifyListeners();
@@ -88,7 +91,7 @@ void main() {
       textDirection: TextDirection.ltr,
       child: Provider(
         create: (_) => vm = _ProviderMyView(),
-        builder: (context, provider, child) {
+        builder: (_, _, _) {
           screenBuilds++;
           return Column(
             children: [
@@ -199,7 +202,7 @@ void main() {
         textDirection: TextDirection.ltr,
         child: Provider.value(
           value: notifier,
-          builder: (context, provider, child) => ProviderBuilder<_ListNotifier>(
+          builder: (_, _, _) => ProviderBuilder<_ListNotifier>(
             select: (p) => p.items.where((e) => e.isEven).toList(),
             builder: (p) {
               builds++;
@@ -239,7 +242,7 @@ void main() {
 
     // Arrange
     final external = _ProviderMyView();
-    await tester.pumpWidget(Provider.value(value: external, builder: (context, provider, child) => const SizedBox()));
+    await tester.pumpWidget(Provider.value(value: external, builder: (_, _, _) => const SizedBox()));
 
     // Act
     await tester.pumpWidget(const SizedBox());
@@ -258,7 +261,7 @@ void main() {
     await tester.pumpWidget(
       Provider(
         create: (_) => _ProviderMyView(),
-        builder: (context, provider, child) {
+        builder: (context, provider, _) {
           received = provider;
           screenContext = context;
           return const SizedBox();
@@ -293,7 +296,7 @@ void main() {
       textDirection: TextDirection.ltr,
       child: Provider.value(
         value: value,
-        builder: (context, provider, child) => ProviderBuilder<_ProviderMyView>(
+        builder: (_, _, _) => ProviderBuilder<_ProviderMyView>(
           select: (p) => p.state.title,
           builder: (p) {
             builds++;
@@ -311,12 +314,7 @@ void main() {
     // Assert
     expect(find.text('second'), findsOneWidget);
     expect(builds, 2);
-    expect(
-      // ignore: invalid_use_of_protected_member
-      first.hasListeners,
-      isFalse,
-      reason: 'the old instance is no longer listened to',
-    );
+    expect(first.isListened, isFalse, reason: 'the old instance is no longer listened to');
 
     // Act
     first.setTitle('ignored');
@@ -337,8 +335,7 @@ void main() {
     await tester.pumpWidget(const SizedBox());
 
     // Assert
-    // ignore: invalid_use_of_protected_member
-    expect(second.hasListeners, isFalse);
+    expect(second.isListened, isFalse);
     first.dispose();
     second.dispose();
   });
@@ -352,7 +349,7 @@ void main() {
       textDirection: TextDirection.ltr,
       child: Provider.value(
         value: notifier,
-        builder: (context, provider, child) => ProviderBuilder<_ProviderMyView>(
+        builder: (_, _, _) => ProviderBuilder<_ProviderMyView>(
           select: isSelecting ? (p) => p.state.title : null,
           builder: (p) {
             builds++;
@@ -379,10 +376,7 @@ void main() {
 
   test('a Provider from create describes its factory and holds no value', () {
     // Arrange
-    final provider = Provider(
-      create: (_) => _ProviderMyView(),
-      builder: (context, provider, child) => const SizedBox(),
-    );
+    final provider = Provider(create: (_) => _ProviderMyView(), builder: (_, _, _) => const SizedBox());
 
     // Act
     final description = provider.toDiagnosticsNode().getProperties().map((property) => property.name).toList();
@@ -395,7 +389,7 @@ void main() {
   test('a Provider from value describes its notifier and has no factory', () {
     // Arrange
     final notifier = _ProviderMyView();
-    final provider = Provider.value(value: notifier, builder: (context, provider, child) => const SizedBox());
+    final provider = Provider.value(value: notifier, builder: (_, _, _) => const SizedBox());
 
     // Act
     final description = provider.toDiagnosticsNode().getProperties().map((property) => property.name).toList();

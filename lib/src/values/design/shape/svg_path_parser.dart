@@ -48,7 +48,7 @@ Path parseSvgPath(String data) {
     final next = reader.readCommand();
     if (next != null) {
       command = next;
-    } else if (!reader.hasNumber) {
+    } else if (!reader.isNumberNext) {
       break;
     } else if (command == 'M') {
       command = 'L';
@@ -128,14 +128,13 @@ const Map<String, int> _arguments = <String, int>{
 /// Reads the commands and the numbers of the `d` attribute of an SVG path.
 final class _SvgPathReader {
   static final RegExp _number = RegExp(r'[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?');
-
   final String data;
   int _index = 0;
 
   _SvgPathReader(this.data);
 
   /// Whether a number comes next.
-  bool get hasNumber {
+  bool get isNumberNext {
     _skipSeparators();
     return _number.matchAsPrefix(data, _index) != null;
   }
@@ -173,7 +172,7 @@ final class _SvgPathReader {
 
 /// [path] scaled from [viewBox], or from its own bounds when null, to fill
 /// [rect].
-Path fitPath(Path path, {required Rect rect, Rect? viewBox}) {
+Path fitPath({required Path path, required Rect rect, Rect? viewBox}) {
   final from = viewBox ?? path.getBounds();
   if (from.width <= 0 || from.height <= 0) return path.shift(rect.topLeft - from.topLeft);
   final scaleX = rect.width / from.width;

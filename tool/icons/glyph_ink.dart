@@ -91,11 +91,11 @@ final class GlyphInk {
       image.dispose();
       return bytes!;
     });
-    return GlyphInk._of(pixels!, width: (side * 3).toInt());
+    return GlyphInk._of(pixels: pixels!, width: (side * 3).toInt());
   }
 
   /// The ink of the RGBA [pixels] of a square [width] pixels wide.
-  factory GlyphInk._of(ByteData pixels, {required int width}) {
+  factory GlyphInk._of({required ByteData pixels, required int width}) {
     final rgba = pixels.buffer.asUint8List(pixels.offsetInBytes, pixels.lengthInBytes);
     var left = width;
     var top = width;

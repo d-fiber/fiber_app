@@ -48,6 +48,6 @@ final class SparkleFeedback extends FeedbackEffect {
 
   @override
   void props(ParityProps props) => props
-    ..value('color', color)
-    ..value('motion', motion);
+    ..value(name: 'color', value: color)
+    ..value(name: 'motion', value: motion);
 }

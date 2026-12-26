@@ -33,10 +33,10 @@ import 'package:flutter_test/flutter_test.dart';
 final class _Task {
   final String title;
 
-  const _Task({required this.title});
+  const _Task(this.title);
 }
 
-_Task? _found({required bool isFound}) => isFound ? const _Task(title: 'Milk') : null;
+_Task? _found(bool isFound) => isFound ? const _Task('Milk') : null;
 
 String _titleOf(_Task task) => task.let((task) => task.title);
 
@@ -75,8 +75,8 @@ void main() {
 
     test('on a value that may be null keeps the rest of the chain', () {
       // Arrange
-      final missing = _found(isFound: false);
-      final present = _found(isFound: true);
+      final missing = _found(false);
+      final present = _found(true);
 
       // Act
       final missingTitle = missing.let((task) => task.title).orEmpty;
@@ -89,7 +89,7 @@ void main() {
 
     test('on a value that is not null gives a value that is not null', () {
       // Arrange
-      const task = _Task(title: 'Milk');
+      const task = _Task('Milk');
 
       // Act
       final title = _titleOf(task);
@@ -102,7 +102,7 @@ void main() {
   group('also', () {
     test('runs the action once and gives the same value back', () {
       // Arrange
-      const task = _Task(title: 'Milk');
+      const task = _Task('Milk');
       final seen = <_Task>[];
 
       // Act

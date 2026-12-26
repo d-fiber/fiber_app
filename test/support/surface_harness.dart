@@ -40,7 +40,7 @@ final ValueNotifier<Widget> _shown = ValueNotifier<Widget>(const SizedBox());
 /// Shows [surface] in the middle of a screen of 400 by 600, with the keys of an app, an overlay and [media].
 ///
 /// The overlay builds its entry once, so the surface reaches it through a notifier and a later call shows the new one.
-Future<void> pumpSurface(WidgetTester tester, Widget surface, {MediaQueryData? media}) {
+Future<void> pumpSurface({required WidgetTester tester, required Widget surface, MediaQueryData? media}) {
   _shown.value = surface;
   return tester.pumpWidget(
     MediaQuery(

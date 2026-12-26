@@ -32,8 +32,7 @@ import 'package:flutter/foundation.dart';
 /// A widget state listening to a notifier through its `Dispatcher`: a
 /// `ProviderBuilder`, a `ProviderOpacity` or a `ProviderPaint`.
 @internal
-// ignore: one_member_abstracts, implemented by several State classes
-abstract interface class DispatcherMember {
+mixin DispatcherMember {
   /// Rebuilds or updates the member if what it shows changed, [version]
   /// being the notify count of that moment.
   ///

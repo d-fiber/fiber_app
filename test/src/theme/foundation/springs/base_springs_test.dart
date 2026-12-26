@@ -45,7 +45,7 @@ void main() {
     const springs = StandardSprings();
 
     // Act
-    final spatial = <SpringMotion>[for (final token in SpringToken.values) springs.of(token)];
+    final spatial = SpringToken.values.map(springs.of).toList();
 
     // Assert
     expect(spatial, <SpringMotion>[

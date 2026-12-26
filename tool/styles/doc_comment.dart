@@ -57,10 +57,10 @@ final class DocComment {
   /// declaration gets after its summary.
   ///
   /// ```dart
-  /// DocComment.summarized('The exact width.', written: null, indent: 2).lines; // ['The exact width.']
+  /// DocComment.summarized(summary: 'The exact width.', written: null, indent: 2).lines; // ['The exact width.']
   /// ```
-  factory DocComment.summarized(
-    String summary, {
+  factory DocComment.summarized({
+    required String summary,
     required DocComment? written,
     required int indent,
     List<String> rest = const <String>[],
@@ -68,14 +68,14 @@ final class DocComment {
     if (written != null) {
       final first = written.firstParagraph;
       if (_words(first.join(' ')) == _words(summary)) return written;
-      return DocComment(<String>[...wrap(summary, indent: indent), ...written.lines.skip(first.length)]);
+      return DocComment(<String>[...wrap(text: summary, indent: indent), ...written.lines.skip(first.length)]);
     }
-    return DocComment(<String>[...wrap(summary, indent: indent), if (rest.isNotEmpty) '', ...rest]);
+    return DocComment(<String>[...wrap(text: summary, indent: indent), if (rest.isNotEmpty) '', ...rest]);
   }
 
   /// The doc [written] when the file holds one, else [lines]: the doc of a declaration the description says nothing
   /// about, such as a constructor.
-  factory DocComment.kept(DocComment? written, List<String> lines) => written ?? DocComment(lines);
+  factory DocComment.kept({required DocComment? written, required List<String> lines}) => written ?? DocComment(lines);
 
   /// The lines of the first paragraph.
   List<String> get firstParagraph => lines.takeWhile((line) => line.isNotEmpty).toList();
@@ -85,7 +85,7 @@ final class DocComment {
 
   /// [text] in lines that fit in [pageWidth] after [indent] spaces and the `/// ` before each, one paragraph after
   /// the other.
-  static List<String> wrap(String text, {required int indent}) {
+  static List<String> wrap({required String text, required int indent}) {
     final width = pageWidth - indent - 4;
     final lines = <String>[];
     final paragraphs = text.split('\n\n');

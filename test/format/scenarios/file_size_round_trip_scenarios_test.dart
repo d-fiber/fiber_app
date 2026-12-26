@@ -56,12 +56,13 @@ void main() {
       final helper = UnitHelper(FormatLanguage.fixed(example.tag));
 
       // Act
-      final parsed = [
-        for (final size in _sizesWithOneDecimal)
-          DataSize.parse(
-            normalize(helper.fileSize(size: DataSize.bytes(size))).replaceAll(example.decimalSeparator, '.'),
-          ).bytes,
-      ];
+      final parsed = _sizesWithOneDecimal
+          .map(
+            (size) => DataSize.parse(
+              normalize(helper.fileSize(size: DataSize.bytes(size))).replaceAll(example.decimalSeparator, '.'),
+            ).bytes,
+          )
+          .toList();
 
       // Assert
       expect(parsed, _sizesWithOneDecimal);

@@ -45,7 +45,7 @@ final class FlaredShape extends Shape {
   const FlaredShape({this.edge, this.radius, this.flareRadius});
 
   @override
-  Path pathOf(Rect rect, {TextDirection? textDirection}) {
+  Path pathOf({required Rect rect, TextDirection? textDirection}) {
     final edge = this.edge ?? Edge.bottom;
     final isRtl = textDirection == TextDirection.rtl;
     final turns = switch (edge) {
@@ -88,7 +88,7 @@ final class FlaredShape extends Shape {
 
   @override
   void props(ParityProps props) => props
-    ..value('edge', edge)
-    ..value('radius', radius)
-    ..value('flareRadius', flareRadius);
+    ..value(name: 'edge', value: edge)
+    ..value(name: 'radius', value: radius)
+    ..value(name: 'flareRadius', value: flareRadius);
 }

@@ -133,7 +133,7 @@ void main() {
     const texts = ['5 kg', '5 m²', '5 km/h', '5 °C', '5 km extra', '0x10 m'];
 
     // Act
-    final lengths = [for (final text in texts) Length.tryParse(text)];
+    final lengths = texts.map(Length.tryParse).toList();
 
     // Assert
     expect(lengths, everyElement(isNull));
@@ -169,7 +169,7 @@ void main() {
 
     // Act
     final pressures = [Pressure.parse(texts[0]), Pressure.parse(texts[1])];
-    final energies = [for (final text in texts.sublist(3)) Energy.parse(text)];
+    final energies = texts.sublist(3).map(Energy.parse).toList();
 
     // Assert
     expect(pressures.map((p) => p.unit), [PressureUnit.megapascal, PressureUnit.millibar]);
@@ -197,7 +197,7 @@ void main() {
     ];
 
     // Act
-    final texts = [for (final measure in parsed) '$measure'];
+    final texts = parsed.map((measure) => '$measure').toList();
 
     // Assert
     expect(texts, [
@@ -250,7 +250,7 @@ void main() {
     ];
 
     // Act
-    final parsed = [for (final measure in measures) Length.parse('$measure')];
+    final parsed = measures.map((measure) => Length.parse('$measure')).toList();
 
     // Assert
     expect(parsed, measures);

@@ -33,31 +33,23 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   test('two HapticPattern with the same values are equal, and differ once one value differs', () {
     // Arrange
-    const first = HapticPattern(
-      events: <HapticEvent>[HapticEvent(time: Duration(milliseconds: 1), kind: HapticKind.light)],
-    );
+    const first = HapticPattern(<HapticEvent>[HapticEvent(time: Duration(milliseconds: 1), kind: HapticKind.light)]);
 
     // Act
-    const second = HapticPattern(
-      events: <HapticEvent>[HapticEvent(time: Duration(milliseconds: 1), kind: HapticKind.light)],
-    );
+    const second = HapticPattern(<HapticEvent>[HapticEvent(time: Duration(milliseconds: 1), kind: HapticKind.light)]);
 
     // Assert
     expect(second, first);
     expect(second.hashCode, first.hashCode);
     expect(
-      const HapticPattern(
-        events: <HapticEvent>[HapticEvent(time: Duration(milliseconds: 2), kind: HapticKind.heavy)],
-      ),
+      const HapticPattern(<HapticEvent>[HapticEvent(time: Duration(milliseconds: 2), kind: HapticKind.heavy)]),
       isNot(first),
     );
   });
 
   test('copyWith of HapticPattern changes events alone', () {
     // Arrange
-    const first = HapticPattern(
-      events: <HapticEvent>[HapticEvent(time: Duration(milliseconds: 1), kind: HapticKind.light)],
-    );
+    const first = HapticPattern(<HapticEvent>[HapticEvent(time: Duration(milliseconds: 1), kind: HapticKind.light)]);
 
     // Act
     final changed = first.copyWith(
@@ -70,9 +62,7 @@ void main() {
 
   test('merge of HapticPattern keeps every value when the other is null or sets none', () {
     // Arrange
-    const first = HapticPattern(
-      events: <HapticEvent>[HapticEvent(time: Duration(milliseconds: 1), kind: HapticKind.light)],
-    );
+    const first = HapticPattern(<HapticEvent>[HapticEvent(time: Duration(milliseconds: 1), kind: HapticKind.light)]);
 
     // Act
     final merged = first.merge(null);

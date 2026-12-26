@@ -55,6 +55,6 @@ base mixin HasDrag on Style {
   @override
   void props(ParityProps props) {
     super.props(props);
-    props.value('drag', drag);
+    props.value(name: 'drag', value: drag);
   }
 }

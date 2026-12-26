@@ -38,7 +38,7 @@ void main() {
     for (var first = 0; first < order.length; first++) {
       for (var second = first + 1; second < order.length; second++) {
         // Arrange
-        final states = ActiveStates.of(<StyleState>[order[first], order[second]]);
+        final states = ActiveStates.of(states: <StyleState>[order[first], order[second]]);
 
         // Act
         final value = valuesFrom(0).resolve(states);
@@ -53,7 +53,7 @@ void main() {
     const order = StyleState.interactionOrder;
     for (var index = 0; index < order.length; index++) {
       // Arrange
-      final states = ActiveStates.of(order);
+      final states = ActiveStates.of(states: order);
 
       // Act
       final value = valuesFrom(index).resolve(states);
@@ -105,7 +105,7 @@ void main() {
     const values = StateValues<String>.all('one');
 
     // Act
-    final resolved = values.resolve(ActiveStates.of(StyleState.values));
+    final resolved = values.resolve(ActiveStates.of(states: StyleState.values));
 
     // Assert
     expect(resolved, 'one');

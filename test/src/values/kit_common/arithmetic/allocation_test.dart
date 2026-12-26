@@ -70,10 +70,9 @@ void main() {
     final totals = [for (var total = -50; total <= 50; total++) total];
 
     // Act
-    final sums = [
-      for (final total in totals)
-        allocation?.share(BigInt.from(total)).fold(BigInt.zero, (sum, share) => sum + share).toInt(),
-    ];
+    final sums = totals
+        .map((total) => allocation?.share(BigInt.from(total)).fold(BigInt.zero, (sum, share) => sum + share).toInt())
+        .toList();
 
     // Assert
     expect(sums, totals);
@@ -99,7 +98,7 @@ void main() {
     ];
 
     // Act
-    final allocations = [for (final ratios in refused) Allocation.tryOf(ratios)];
+    final allocations = refused.map(Allocation.tryOf).toList();
 
     // Assert
     expect(allocations, everyElement(isNull));

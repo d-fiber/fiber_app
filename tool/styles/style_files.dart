@@ -56,23 +56,19 @@ final class StyleFiles {
 
   /// Why a file of the description cannot be written, such as a sealed value whose file is missing.
   final List<String> faults = <String>[];
-
   late final ImportTable _imports = ImportTable.of(
-    spec,
+    spec: spec,
     flutterSurface: _read('lib/src/libraries/flutter_surface.dart') ?? '',
   );
-
   late final String _header = WrittenFile.parse(_read(_library) ?? '').header;
-
   late final DartFormatter _formatter = DartFormatter(
     languageVersion: DartFormatter.latestLanguageVersion,
     pageWidth: pageWidth,
   );
-
   static const String _library = 'lib/src/libraries/common_api.dart';
 
   /// The files of [spec] in the checkout of fiber_app at [root].
-  StyleFiles(this.spec, {required this.root});
+  StyleFiles({required this.spec, required this.root});
 
   /// Each file as it should be, by its path from [root].
   Map<String, String> render() {
@@ -85,41 +81,41 @@ final class StyleFiles {
         written: _written(facet.file),
       );
       files['lib/${facet.file}'] = _source(
-        facet.file,
-        source.declaration,
+        file: facet.file,
+        declaration: source.declaration,
         names: source.typeNames,
         extra: const <String>[CoreFiles.parity],
       );
-      final mixin = FacetMixinSource(facet, written: _written(ImportTable.mixinFileOf(facet)));
+      final mixin = FacetMixinSource(facet: facet, written: _written(ImportTable.mixinFileOf(facet)));
       final mixinFile = ImportTable.mixinFileOf(facet);
-      files['lib/$mixinFile'] = _source(mixinFile, mixin.declaration, extra: mixin.imports);
+      files['lib/$mixinFile'] = _source(file: mixinFile, declaration: mixin.declaration, extra: mixin.imports);
     }
-    final kinds = FacetKindSource(spec.facets, written: _written(CoreFiles.facetKind));
+    final kinds = FacetKindSource(facets: spec.facets, written: _written(CoreFiles.facetKind));
     files['lib/${CoreFiles.facetKind}'] = _source(
-      CoreFiles.facetKind,
-      kinds.declaration,
+      file: CoreFiles.facetKind,
+      declaration: kinds.declaration,
       extra: const <String>[CoreFiles.platformFamily],
     );
     for (final style in spec.styles) {
       final source = StyleClassSource(
-        style,
+        style: style,
         facets: <FacetSpec>[for (final name in style.facets) ?spec.facetNamed(name)],
         written: _written(style.file),
       );
       files['lib/${style.file}'] = _source(
-        style.file,
-        source.declaration,
+        file: style.file,
+        declaration: source.declaration,
         names: source.typeNames,
         extra: source.coreImports,
       );
     }
     for (final value in spec.enums) {
       if (value.origin != EnumOrigin.fiber || value.file.isEmpty || _exists(value.file)) continue;
-      files['lib/${value.file}'] = _source(value.file, NewEnumSource(value).declaration);
+      files['lib/${value.file}'] = _source(file: value.file, declaration: NewEnumSource(value).declaration);
     }
     for (final value in spec.values) {
       if (value.file.isEmpty || _exists(value.file)) continue;
-      if (value.kind != ValueKind.data) {
+      if (value is! DataValueSpec) {
         faults.add('${value.name}: write lib/${value.file} by hand, the generator only starts values with fields.');
         continue;
       }
@@ -130,20 +126,21 @@ final class StyleFiles {
         written: const WrittenFile.empty(),
       );
       files['lib/${value.file}'] = _source(
-        value.file,
-        source.declaration,
+        file: value.file,
+        declaration: source.declaration,
         names: source.typeNames,
         extra: const <String>[CoreFiles.parity],
       );
     }
-    files[_library] = _exported(_read(_library) ?? '', <String>[
-      for (final path in files.keys) path.substring('lib/'.length),
-    ]);
+    files[_library] = _exported(
+      library: _read(_library) ?? '',
+      files: files.keys.map((path) => path.substring('lib/'.length)).toList(),
+    );
     return files;
   }
 
   /// [library] with an export of each file of [files] it does not export yet, in the order of the exports.
-  static String _exported(String library, List<String> files) {
+  static String _exported({required String library, required List<String> files}) {
     final lines = library.split('\n');
     final exports = <String>[
       for (final line in lines)
@@ -166,13 +163,13 @@ final class StyleFiles {
 
   static String _uriOf(String export) => export.split("'")[1];
 
-  String _source(
-    String file,
-    String declaration, {
+  String _source({
+    required String file,
+    required String declaration,
     Iterable<String> names = const <String>[],
     Iterable<String> extra = const <String>[],
   }) {
-    final directives = _imports.directivesFor(names, file: file, extra: extra);
+    final directives = _imports.directivesFor(names: names, file: file, extra: extra);
     return _formatter.format('$_header\n\n$directives\n$declaration');
   }
 

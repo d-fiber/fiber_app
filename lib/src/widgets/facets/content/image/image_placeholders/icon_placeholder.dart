@@ -53,7 +53,7 @@ final class IconPlaceholder extends ImagePlaceholder {
 
   @override
   void props(ParityProps props) => props
-    ..value('color', color)
-    ..value('size', size)
-    ..value('fill', fill);
+    ..value(name: 'color', value: color)
+    ..value(name: 'size', value: size)
+    ..value(name: 'fill', value: fill);
 }

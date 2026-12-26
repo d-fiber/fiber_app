@@ -50,9 +50,9 @@ List<Offset> regularVertices({required int count, double rotationTurns = 0, doub
 /// [vertices] placed in [rect]: centered and as large as fits a circle of
 /// the rect, then stretched toward the edges of [rect] by [squash], from 0,
 /// as drawn, to 1, touching every edge.
-List<Offset> fitVertices(List<Offset> vertices, Rect rect, {double squash = 0}) {
+List<Offset> fitVertices({required List<Offset> vertices, required Rect rect, double squash = 0}) {
   final radius = math.min(rect.width, rect.height) / 2;
-  final placed = <Offset>[for (final vertex in vertices) rect.center + vertex * radius];
+  final placed = vertices.map((vertex) => rect.center + vertex * radius).toList();
   if (squash <= 0 || placed.isEmpty) return placed;
   var left = placed.first.dx;
   var right = left;
@@ -66,27 +66,27 @@ List<Offset> fitVertices(List<Offset> vertices, Rect rect, {double squash = 0}) 
   }
   final width = right - left;
   final height = bottom - top;
-  return <Offset>[
-    for (final point in placed)
-      Offset(
-        width <= 0 ? point.dx : _lerp(point.dx, rect.left + (point.dx - left) / width * rect.width, squash),
-        height <= 0 ? point.dy : _lerp(point.dy, rect.top + (point.dy - top) / height * rect.height, squash),
-      ),
-  ];
+  return placed
+      .map(
+        (point) => Offset(
+          width <= 0 ? point.dx : _lerp(a: point.dx, b: rect.left + (point.dx - left) / width * rect.width, t: squash),
+          height <= 0 ? point.dy : _lerp(a: point.dy, b: rect.top + (point.dy - top) / height * rect.height, t: squash),
+        ),
+      )
+      .toList();
 }
 
 /// [points], each a share of [rect] from (0, 0) at the top left to (1, 1) at
 /// the bottom right, placed in [rect].
-List<Offset> unitVertices(List<Offset> points, Rect rect) => <Offset>[
-  for (final point in points) Offset(rect.left + point.dx * rect.width, rect.top + point.dy * rect.height),
-];
+List<Offset> unitVertices({required List<Offset> points, required Rect rect}) =>
+    points.map((point) => Offset(rect.left + point.dx * rect.width, rect.top + point.dy * rect.height)).toList();
 
 /// A closed outline through [vertices], each corner rounded.
 ///
 /// The corner of each vertex reaches [roundings] of the way, from 0, sharp,
 /// to 1, as far as half of its shorter side allows; [smoothing], from 0 to
 /// 1, stretches each curve along its sides so that it flows into them.
-Path roundedPolygon(List<Offset> vertices, {required List<double> roundings, double smoothing = 0}) {
+Path roundedPolygon({required List<Offset> vertices, required List<double> roundings, double smoothing = 0}) {
   final path = Path();
   final count = vertices.length;
   if (count < 3) return path;
@@ -117,14 +117,14 @@ Path roundedPolygon(List<Offset> vertices, {required List<double> roundings, dou
 
 /// A rectangle whose corners, top left, top right, bottom right and bottom
 /// left, are rounded by [radii] in logical pixels with [smoothing].
-Path smoothRectangle(Rect rect, {required List<double> radii, required double smoothing}) {
+Path smoothRectangle({required Rect rect, required List<double> radii, required double smoothing}) {
   final corners = <Offset>[rect.topLeft, rect.topRight, rect.bottomRight, rect.bottomLeft];
   final half = math.min(rect.width, rect.height) / 2;
   final roundings = <double>[
     for (final radius in radii)
       if (half <= 0) 0 else (radius / half).clamp(0.0, 1.0),
   ];
-  return roundedPolygon(corners, roundings: roundings, smoothing: smoothing);
+  return roundedPolygon(vertices: corners, roundings: roundings, smoothing: smoothing);
 }
 
 /// A closed smooth curve through [points], with no corner.
@@ -147,7 +147,7 @@ Path smoothClosedCurve(List<Offset> points) {
 
 /// [count] points spread evenly along the outline of [path], starting from
 /// the point nearest to the top center of its bounds.
-List<Offset> samplePath(Path path, {required int count}) {
+List<Offset> samplePath({required Path path, required int count}) {
   final metrics = path.computeMetrics().toList();
   final total = metrics.fold<double>(0, (sum, metric) => sum + metric.length);
   if (total <= 0) {
@@ -187,4 +187,4 @@ double seededRandom({required int seed, required int index}) {
 
 Offset _unit(Offset offset) => offset.distance == 0 ? Offset.zero : offset / offset.distance;
 
-double _lerp(double a, double b, double t) => a + (b - a) * t;
+double _lerp({required double a, required double b, required double t}) => a + (b - a) * t;

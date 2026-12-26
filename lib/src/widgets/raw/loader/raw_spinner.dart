@@ -100,9 +100,7 @@ final class RawSpinner extends StatefulWidget {
 final class _RawSpinnerState extends State<RawSpinner> with SingleTickerProviderStateMixin {
   static const Duration _defaultPeriod = Duration(seconds: 1);
   static const double _defaultSize = 24;
-
   late final AnimationController _turn = AnimationController(vsync: this, duration: _period);
-
   bool _isMotionReduced = false;
 
   Duration get _period {

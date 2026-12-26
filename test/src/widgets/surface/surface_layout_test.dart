@@ -41,8 +41,8 @@ void main() {
 
       // Act
       await pumpSurface(
-        tester,
-        const RawSurface(style: style, child: content),
+        tester: tester,
+        surface: const RawSurface(style: style, child: content),
         media: const MediaQueryData(size: Size(400, 600), textScaler: TextScaler.linear(2)),
       );
 
@@ -66,8 +66,8 @@ void main() {
       for (final entry in cases.entries) {
         // Act
         await pumpSurface(
-          tester,
-          RawSurface(
+          tester: tester,
+          surface: RawSurface(
             style: SurfaceStyle(sizing: entry.key),
             child: content,
           ),
@@ -85,8 +85,8 @@ void main() {
       for (final intrinsic in cases) {
         // Act
         await pumpSurface(
-          tester,
-          RawSurface(
+          tester: tester,
+          surface: RawSurface(
             style: SurfaceStyle(sizing: SizingFacet(intrinsicWidth: intrinsic, baseline: 20)),
             child: const Text('Hello', key: contentKey),
           ),
@@ -104,8 +104,8 @@ void main() {
 
       // Act
       await pumpSurface(
-        tester,
-        const SizedBox(
+        tester: tester,
+        surface: const SizedBox(
           width: 300,
           child: Row(
             children: <Widget>[
@@ -130,7 +130,10 @@ void main() {
       );
 
       // Act
-      await pumpSurface(tester, const RawSurface(style: style, child: content));
+      await pumpSurface(
+        tester: tester,
+        surface: const RawSurface(style: style, child: content),
+      );
 
       // Assert
       expect(tester.getSize(find.byType(RawSurface)), const Size(210, 110));
@@ -169,8 +172,8 @@ void main() {
       for (final entry in cases.entries) {
         // Act
         await pumpSurface(
-          tester,
-          RawSurface(
+          tester: tester,
+          surface: RawSurface(
             style: SurfaceStyle(spacing: entry.key),
             child: content,
           ),
@@ -208,8 +211,8 @@ void main() {
 
       // Act
       await pumpSurface(
-        tester,
-        const RawSurface(
+        tester: tester,
+        surface: const RawSurface(
           style: style,
           child: Text('Hi', key: contentKey),
         ),
@@ -253,8 +256,8 @@ void main() {
 
       // Act
       await pumpSurface(
-        tester,
-        RawSurface(style: style, isSelected: true, onTap: () => taps++, onLongPress: () {}, child: content),
+        tester: tester,
+        surface: RawSurface(style: style, isSelected: true, onTap: () => taps++, onLongPress: () {}, child: content),
       );
       final node = tester.getSemantics(find.byType(RawSurface));
       tester.semantics.tap(find.semantics.byLabel('Wi-Fi'));
@@ -301,8 +304,8 @@ void main() {
       for (final accessibility in cases) {
         // Act
         await pumpSurface(
-          tester,
-          RawSurface(
+          tester: tester,
+          surface: RawSurface(
             style: SurfaceStyle(accessibility: accessibility),
             isSelected: true,
             onTap: () {},

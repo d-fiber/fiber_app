@@ -56,14 +56,11 @@ final class _Hooked extends ProviderNotifier<_HookState> {
   }
 
   @override
-  void lifeCycle({required BuildContext context, required AppLifecycleState lifecycle}) {
-    events.add('$name lifeCycle ${lifecycle.name}');
-  }
+  void lifeCycle({required BuildContext context, required AppLifecycleState lifecycle}) =>
+      events.add('$name lifeCycle ${lifecycle.name}');
 
   @override
-  void ready(BuildContext context) {
-    events.add('$name ready');
-  }
+  void ready(BuildContext context) => events.add('$name ready');
 
   @override
   void dispose() {
@@ -82,9 +79,8 @@ final class _ThrowingLifeCycle extends ProviderNotifier<_HookState> {
   _ThrowingLifeCycle() : super(_HookState());
 
   @override
-  void lifeCycle({required BuildContext context, required AppLifecycleState lifecycle}) {
-    throw StateError('lifeCycle failed');
-  }
+  void lifeCycle({required BuildContext context, required AppLifecycleState lifecycle}) =>
+      throw StateError('lifeCycle failed');
 }
 
 /// A plain [ChangeNotifier] with methods of the same names, not hooks.
@@ -103,9 +99,7 @@ final class _ContextUser extends ProviderNotifier<_HookState> {
   _ContextUser(this.contexts) : super(_HookState());
 
   @override
-  void initState(BuildContext context) {
-    contexts.add('initState ${context.read<_Hooked>().name}');
-  }
+  void initState(BuildContext context) => contexts.add('initState ${context.read<_Hooked>().name}');
 
   @override
   void ready(BuildContext context) {
@@ -114,9 +108,8 @@ final class _ContextUser extends ProviderNotifier<_HookState> {
   }
 
   @override
-  void lifeCycle({required BuildContext context, required AppLifecycleState lifecycle}) {
-    contexts.add('lifeCycle mounted ${context.mounted}');
-  }
+  void lifeCycle({required BuildContext context, required AppLifecycleState lifecycle}) =>
+      contexts.add('lifeCycle mounted ${context.mounted}');
 }
 
 Widget _wrap(Widget child) => Directionality(textDirection: TextDirection.ltr, child: child);
@@ -126,21 +119,19 @@ Widget _screen({required List<String> events, bool isThrowingInInitState = false
     events.add('create');
     return _Hooked(events: events, isThrowingInInitState: isThrowingInInitState);
   },
-  builder: (context, provider, child) {
+  builder: (_, provider, _) {
     events.add('build ${provider.state.title}');
     return ProviderBuilder<_Hooked>(select: (p) => p.state.title, builder: (p) => Text(p.state.title));
   },
 );
 
 /// Sends [lifecycle] to the binding, as the platform would.
-void _sendLifecycle({required WidgetTester tester, required AppLifecycleState lifecycle}) {
-  tester.binding.handleAppLifecycleStateChanged(lifecycle);
-}
+void _sendLifecycle({required WidgetTester tester, required AppLifecycleState lifecycle}) =>
+    tester.binding.handleAppLifecycleStateChanged(lifecycle);
 
 /// Puts the app back in the resumed state at the end of the test.
-void _resumeAfterTest(WidgetTester tester) {
-  addTearDown(() => tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed));
-}
+void _resumeAfterTest(WidgetTester tester) =>
+    addTearDown(() => tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed));
 
 void main() {
   group('initState', () {
@@ -181,9 +172,7 @@ void main() {
       addTearDown(notifier.dispose);
 
       // Act
-      await tester.pumpWidget(
-        _wrap(Provider<_Hooked>.value(value: notifier, builder: (context, provider, child) => const SizedBox())),
-      );
+      await tester.pumpWidget(_wrap(Provider<_Hooked>.value(value: notifier, builder: (_, _, _) => const SizedBox())));
       _sendLifecycle(tester: tester, lifecycle: AppLifecycleState.inactive);
 
       // Assert
@@ -210,9 +199,7 @@ void main() {
 
       // Act
       await tester.pumpWidget(
-        _wrap(
-          Provider<_Plain>(create: (_) => plain = _Plain(), builder: (context, provider, child) => const SizedBox()),
-        ),
+        _wrap(Provider<_Plain>(create: (_) => plain = _Plain(), builder: (_, _, _) => const SizedBox())),
       );
       _sendLifecycle(tester: tester, lifecycle: AppLifecycleState.inactive);
 
@@ -273,12 +260,10 @@ void main() {
         _wrap(
           Provider<_Hooked>(
             create: (_) => _Hooked(events: events),
-            builder: (context, provider, child) => Provider<_ThrowingLifeCycle>(
+            builder: (_, _, _) => Provider<_ThrowingLifeCycle>(
               create: (_) => _ThrowingLifeCycle(),
-              builder: (context, provider, child) => Provider<_OtherHooked>(
-                create: (_) => _OtherHooked(events),
-                builder: (context, provider, child) => const SizedBox(),
-              ),
+              builder: (_, _, _) =>
+                  Provider<_OtherHooked>(create: (_) => _OtherHooked(events), builder: (_, _, _) => const SizedBox()),
             ),
           ),
         ),
@@ -316,7 +301,7 @@ void main() {
         _wrap(
           ProviderStateNotifier<_Hooked>(
             create: (_) => _Hooked(events: events),
-            child: Builder(builder: (context) => const SizedBox()),
+            child: Builder(builder: (_) => const SizedBox()),
           ),
         ),
       );
@@ -399,9 +384,7 @@ void main() {
 Widget _contextScreen(List<String> contexts) => MaterialApp(
   home: Provider<_Hooked>(
     create: (_) => _Hooked(events: []),
-    builder: (context, provider, child) => Provider<_ContextUser>(
-      create: (_) => _ContextUser(contexts),
-      builder: (context, provider, child) => const SizedBox(),
-    ),
+    builder: (_, _, _) =>
+        Provider<_ContextUser>(create: (_) => _ContextUser(contexts), builder: (_, _, _) => const SizedBox()),
   ),
 );

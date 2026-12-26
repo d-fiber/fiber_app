@@ -59,19 +59,19 @@ final class SurfaceMotion {
   /// The time waited before a spring starts.
   final Duration delay;
 
-  /// A move of [duration] along [curve].
-  const SurfaceMotion({required this.duration, required this.curve, this.spring, this.delay = Duration.zero});
-
   /// A move that ends at once.
   static const SurfaceMotion instant = SurfaceMotion(duration: Duration.zero, curve: Curves.linear);
+
+  /// A move of [duration] along [curve].
+  const SurfaceMotion({required this.duration, required this.curve, this.spring, this.delay = Duration.zero});
 
   /// The move [spec] describes, at once when null.
   factory SurfaceMotion.of(MotionSpec? spec) => switch (spec) {
     null => instant,
     TimingMotion(:final duration, :final curve, :final delay) => SurfaceMotion._delayed(
-      duration ?? Duration.zero,
-      curve ?? Easing.linear,
-      delay,
+      duration: duration ?? Duration.zero,
+      curve: curve ?? Easing.linear,
+      delay: delay,
     ),
     SpringMotion(:final delay) => SurfaceMotion(
       duration: _springDuration(spec.toSpringDescription()),
@@ -80,9 +80,9 @@ final class SurfaceMotion {
       delay: delay ?? Duration.zero,
     ),
     KeyframesMotion(:final duration, :final delay) => SurfaceMotion._delayed(
-      duration ?? Duration.zero,
-      spec.toCurve(),
-      delay,
+      duration: duration ?? Duration.zero,
+      curve: spec.toCurve(),
+      delay: delay,
     ),
     RepeatMotion(spec: final inner) => SurfaceMotion.of(inner),
     ThemedMotion(:final token) => SurfaceMotion.of(ShownTheme.current.springs.of(token)),
@@ -90,15 +90,14 @@ final class SurfaceMotion {
 
   /// The same move once the system asks for less motion: none at all, or a plain fade over the same time when
   /// [isFaded].
-  SurfaceMotion reduced({required bool isFaded}) =>
-      isFaded ? SurfaceMotion(duration: duration, curve: Curves.linear) : instant;
+  SurfaceMotion reduced(bool isFaded) => isFaded ? SurfaceMotion(duration: duration, curve: Curves.linear) : instant;
 
   /// The same move, started [wait] later, such as the next child of a list that comes in after the one before.
   SurfaceMotion delayed(Duration wait) {
     if (wait <= Duration.zero) return this;
     final spring = this.spring;
     if (spring != null) return SurfaceMotion(duration: duration, curve: curve, spring: spring, delay: delay + wait);
-    return SurfaceMotion._delayed(duration, curve, wait);
+    return SurfaceMotion._delayed(duration: duration, curve: curve, delay: wait);
   }
 
   /// The move as one curve over [duration], for a widget of Flutter that takes a duration and a curve: a spring
@@ -106,7 +105,7 @@ final class SurfaceMotion {
   Curve get asCurve {
     final spring = this.spring;
     if (spring == null || duration == Duration.zero) return curve;
-    return _SpringCurve(spring, duration: duration);
+    return _SpringCurve(spring: spring, duration: duration);
   }
 
   /// Runs [controller] from 0 to 1 along this move; a move with no time sets it to 1 at once.
@@ -136,7 +135,7 @@ final class SurfaceMotion {
   double progressOf(AnimationController controller) =>
       spring == null ? curve.transform(controller.value) : controller.value;
 
-  factory SurfaceMotion._delayed(Duration duration, Curve curve, Duration? delay) {
+  factory SurfaceMotion._delayed({required Duration duration, required Curve curve, required Duration? delay}) {
     final wait = delay ?? Duration.zero;
     final total = duration + wait;
     if (wait == Duration.zero || total == Duration.zero) return SurfaceMotion(duration: duration, curve: curve);
@@ -157,7 +156,7 @@ final class _SpringCurve extends Curve {
   final SpringDescription spring;
   final Duration duration;
 
-  const _SpringCurve(this.spring, {required this.duration});
+  const _SpringCurve({required this.spring, required this.duration});
 
   @override
   double transformInternal(double t) =>

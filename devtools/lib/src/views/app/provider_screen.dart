@@ -53,7 +53,7 @@ final class ProviderScreen extends StatelessWidget {
         length: 3,
         child: ListenableBuilder(
           listenable: controller,
-          builder: (context, _) => Column(
+          builder: (_, _) => Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               ControlsBar(controller: controller),

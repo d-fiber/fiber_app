@@ -27,14 +27,14 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/state/debug/support/debug_print_once.dart';
+import 'package:fiber_app/src/state/debug/support/debug_warn_once.dart';
 import 'package:flutter/foundation.dart';
 
 /// Warns, once per notifier type and calling [site], that a notifier of
 /// type [notifierType] received a `notifyListeners()` after it was
 /// disposed.
 @internal
-void debugWarnNotifyAfterDisposeOnce({required Type notifierType, required String site}) => debugPrintOnce(
+void debugWarnNotifyAfterDisposeOnce({required Type notifierType, required String site}) => debugWarnOnce(
   key: 'notify after dispose: $notifierType $site',
   message: () =>
       'provider: $notifierType.notifyListeners() was called '

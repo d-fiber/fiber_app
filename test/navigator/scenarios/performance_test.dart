@@ -64,13 +64,13 @@ void main() {
         ViewRoute(path: '/folder${index % 20}/screen$index/:id', view: SizedBox, build: (_) => const SizedBox()),
     ]);
     final last = Uri.parse('/folder19/screen999/42?tab=a');
-    final watch = Stopwatch()..start();
+    final stopwatch = Stopwatch()..start();
 
     // Act
     for (var index = 0; index < 1000; index++) {
       matcher.match(last);
     }
-    final perMatch = watch.elapsedMicroseconds / 1000;
+    final perMatch = stopwatch.elapsedMicroseconds / 1000;
 
     // Assert
     debugPrint('Worst-case match among 1,000 routes: $perMatch µs');
@@ -81,17 +81,17 @@ void main() {
   test('writing the code of 500 views takes under 10 seconds', () {
     // Arrange
     final views = _views(500);
-    final watch = Stopwatch()..start();
+    final stopwatch = Stopwatch()..start();
 
     // Act
-    final code = writeRoutes(views);
+    final code = writeRoutes(found: views);
 
     // Assert
     debugPrint(
-      'writeRoutes for 500 views: ${watch.elapsedMilliseconds} ms, '
+      'writeRoutes for 500 views: ${stopwatch.elapsedMilliseconds} ms, '
       '${code.length} characters',
     );
-    expect(watch.elapsed, lessThan(const Duration(seconds: 10)));
+    expect(stopwatch.elapsed, lessThan(const Duration(seconds: 10)));
   });
 
   test('reading, writing and compiling 500 views takes under 2 minutes', () async {
@@ -107,15 +107,15 @@ void main() {
           fields: 'final int id; final String? tab;',
         ),
     };
-    final watch = Stopwatch()..start();
+    final stopwatch = Stopwatch()..start();
 
     // Act
     final outcome = await fixture.build(scenario: 'many', files: files);
 
     // Assert
-    debugPrint('Fixture build of 500 views: ${watch.elapsedMilliseconds} ms');
+    debugPrint('Fixture build of 500 views: ${stopwatch.elapsedMilliseconds} ms');
     expect(outcome.views, hasLength(500));
     expect(outcome.compileErrors, isEmpty);
-    expect(watch.elapsed, lessThan(const Duration(minutes: 2)));
+    expect(stopwatch.elapsed, lessThan(const Duration(minutes: 2)));
   }, timeout: const Timeout(Duration(minutes: 3)));
 }

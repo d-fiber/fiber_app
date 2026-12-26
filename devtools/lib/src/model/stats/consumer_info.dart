@@ -174,30 +174,28 @@ final class ConsumerInfo with Parity {
       return notified >= hotNoSelectBuilds ? Efficacy.noSelectHot : Efficacy.noSelect;
     }
     final rate = filterRate;
-    if (rate == null || selectEvaluations < minEvaluationsToJudge) {
-      return Efficacy.unknown;
-    }
+    if (rate == null || selectEvaluations < minEvaluationsToJudge) return Efficacy.unknown;
     return rate >= goodFilterRate ? Efficacy.good : Efficacy.fair;
   }
 
   @override
   void props(ParityProps props) => props
-    ..value('id', id)
-    ..value('label', label)
-    ..value('widgetType', widgetType)
-    ..value('location', location)
-    ..value('notifierId', notifierId)
-    ..value('hasSelect', isSelecting)
-    ..value('isMounted', isMounted)
-    ..value('builds', builds)
-    ..value('skippedNotifies', skippedNotifies)
-    ..value('rebuildReasons', rebuildReasons)
-    ..value('lastRebuild', lastRebuild)
-    ..value('selectEvaluations', selectEvaluations)
-    ..value('selectChanges', selectChanges)
-    ..value('sameTextChanges', sameTextChanges)
-    ..value('recordChanges', recordChanges)
-    ..value('hints', hints);
+    ..value(name: 'id', value: id)
+    ..value(name: 'label', value: label)
+    ..value(name: 'widgetType', value: widgetType)
+    ..value(name: 'location', value: location)
+    ..value(name: 'notifierId', value: notifierId)
+    ..value(name: 'isSelecting', value: isSelecting)
+    ..value(name: 'isMounted', value: isMounted)
+    ..value(name: 'builds', value: builds)
+    ..value(name: 'skippedNotifies', value: skippedNotifies)
+    ..value(name: 'rebuildReasons', value: rebuildReasons)
+    ..value(name: 'lastRebuild', value: lastRebuild)
+    ..value(name: 'selectEvaluations', value: selectEvaluations)
+    ..value(name: 'selectChanges', value: selectChanges)
+    ..value(name: 'sameTextChanges', value: sameTextChanges)
+    ..value(name: 'recordChanges', value: recordChanges)
+    ..value(name: 'hints', value: hints);
 }
 
 /// The build count of each reason name in [json], or an empty map when

@@ -154,18 +154,18 @@ final class SeparatorFacet with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('color', color)
-    ..value('thickness', thickness)
-    ..value('indent', indent)
-    ..value('endIndent', endIndent)
-    ..value('isBetweenOnly', isBetweenOnly)
-    ..value('style', style)
-    ..value('fill', fill)
-    ..value('extent', extent)
-    ..value('axis', axis)
-    ..value('indentMode', indentMode)
-    ..value('isHiddenNextToActive', isHiddenNextToActive)
-    ..value('dashPattern', dashPattern)
-    ..value('cap', cap)
-    ..value('isHairline', isHairline);
+    ..value(name: 'color', value: color)
+    ..value(name: 'thickness', value: thickness)
+    ..value(name: 'indent', value: indent)
+    ..value(name: 'endIndent', value: endIndent)
+    ..value(name: 'isBetweenOnly', value: isBetweenOnly)
+    ..value(name: 'style', value: style)
+    ..value(name: 'fill', value: fill)
+    ..value(name: 'extent', value: extent)
+    ..value(name: 'axis', value: axis)
+    ..value(name: 'indentMode', value: indentMode)
+    ..value(name: 'isHiddenNextToActive', value: isHiddenNextToActive)
+    ..value(name: 'dashPattern', value: dashPattern)
+    ..value(name: 'cap', value: cap)
+    ..value(name: 'isHairline', value: isHairline);
 }

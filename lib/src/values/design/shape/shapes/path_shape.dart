@@ -36,11 +36,21 @@ final class PathShape extends Shape {
   final ShapePath path;
 
   /// The shape of [path].
-  const PathShape({required this.path});
+  const PathShape(this.path);
 
   @override
-  Path pathOf(Rect rect, {TextDirection? textDirection}) => path.pathOf(rect, textDirection: textDirection);
+  Path pathOf({required Rect rect, TextDirection? textDirection}) =>
+      path.pathOf(rect: rect, textDirection: textDirection);
 
   @override
-  void props(ParityProps props) => props.value('path', path);
+  Shape blendWith({required Shape other, required double t}) {
+    if (other is PathShape) {
+      final blended = path.blendWith(other: other.path, t: t);
+      if (blended != null) return PathShape(blended);
+    }
+    return super.blendWith(other: other, t: t);
+  }
+
+  @override
+  void props(ParityProps props) => props.value(name: 'path', value: path);
 }

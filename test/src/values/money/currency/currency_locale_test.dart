@@ -128,7 +128,7 @@ void main() {
       ];
 
       // Act
-      final currencies = [for (final language in languages) Currency.languageOf(language)];
+      final currencies = languages.map(Currency.languageOf).toList();
 
       // Assert
       expect(currencies, [
@@ -169,7 +169,7 @@ void main() {
       ];
 
       // Act
-      final currencies = {for (final spelling in spellings) Currency.languageOf(spelling)};
+      final currencies = spellings.map(Currency.languageOf).toSet();
 
       // Assert
       expect(currencies, {Currency.brl});
@@ -191,7 +191,7 @@ void main() {
       const tags = [_Language('es-419'), _Language('und'), _Language('')];
 
       // Act
-      final currencies = {for (final tag in tags) Currency.languageOf(tag)};
+      final currencies = tags.map(Currency.languageOf).toSet();
 
       // Assert
       expect(currencies, {Currency.eur});

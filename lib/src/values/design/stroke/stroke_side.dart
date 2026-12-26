@@ -41,7 +41,7 @@ import 'package:fiber_parity/fiber_parity.dart';
 ///
 /// ```dart
 /// StrokeSide(fill: Fill.color(Theme.colors.outline.border), width: Theme.borders.thin);
-/// StrokeSide(fill: Fill.gradient(gradient), style: StrokeStyle.dashed, dashPattern: <double>[6, 4]);
+/// StrokeSide(fill: Fill.gradient(gradient: gradient), style: StrokeStyle.dashed, dashPattern: <double>[6, 4]);
 /// ```
 final class StrokeSide with Parity {
   /// What the line is painted with, a color or a gradient.
@@ -98,7 +98,7 @@ final class StrokeSide with Parity {
 
   /// The side between [a] and [b] at [t], from 0, [a], to 1, [b]; a missing
   /// side grows from or shrinks to no width.
-  static StrokeSide? lerp(StrokeSide? a, StrokeSide? b, double t) {
+  static StrokeSide? lerp({required StrokeSide? a, required StrokeSide? b, required double t}) {
     if (a == null && b == null) return null;
     final from = a ?? b!.copyWith(width: () => 0);
     final to = b ?? a!.copyWith(width: () => 0);
@@ -164,15 +164,15 @@ final class StrokeSide with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('fill', fill)
-    ..value('width', width)
-    ..value('style', style)
-    ..value('align', align)
-    ..value('dashPattern', dashPattern)
-    ..value('dashOffset', dashOffset)
-    ..value('cap', cap)
-    ..value('join', join)
-    ..value('miterLimit', miterLimit)
-    ..value('isHairline', isHairline)
-    ..value('wave', wave);
+    ..value(name: 'fill', value: fill)
+    ..value(name: 'width', value: width)
+    ..value(name: 'style', value: style)
+    ..value(name: 'align', value: align)
+    ..value(name: 'dashPattern', value: dashPattern)
+    ..value(name: 'dashOffset', value: dashOffset)
+    ..value(name: 'cap', value: cap)
+    ..value(name: 'join', value: join)
+    ..value(name: 'miterLimit', value: miterLimit)
+    ..value(name: 'isHairline', value: isHairline)
+    ..value(name: 'wave', value: wave);
 }

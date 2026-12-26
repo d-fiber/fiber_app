@@ -57,7 +57,7 @@ abstract base class CodeCommand extends ToolCommand {
       if (flag == null) {
         stderr
           ..writeln('Unknown argument: $argument.')
-          ..writeln(usageWith(<String>[for (final accepted in acceptedFlags) '[${accepted.flag}]'].join(' ')));
+          ..writeln(usageWith(acceptedFlags.map((accepted) => '[${accepted.flag}]').toList().join(' ')));
         exitCode = CommandExit.usage.code;
         return;
       }
@@ -74,5 +74,5 @@ abstract base class CodeCommand extends ToolCommand {
   /// The declarations of the app in the current folder nothing uses.
   @protected
   Future<List<UnusedDeclaration>> unusedDeclarations(List<CodeFlag> flags) =>
-      UnusedCode.find(package: Directory.current.path, includeTest: flags.contains(CodeFlag.includeTest));
+      UnusedCode.find(package: Directory.current.path, isTestIncluded: flags.contains(CodeFlag.includeTest));
 }

@@ -47,7 +47,7 @@ import 'package:flutter/widgets.dart';
 /// and reaches `RawButton` only for a style the theme has no name for:
 ///
 /// ```dart
-/// RawButton(S.task.save, style: const Buttons().primary.merge(myStyle), onTap: provider.save);
+/// RawButton(label: S.task.save, style: const Buttons().primary.merge(myStyle), onTap: provider.save);
 /// ```
 ///
 /// When [onTap] returns a future, the button ignores the next taps and shows its [loader] until the future ends, as
@@ -100,8 +100,8 @@ final class RawButton extends StatelessWidget {
   final FocusNode? focusNode;
 
   /// A button that shows [label] in [style].
-  const RawButton(
-    this.label, {
+  const RawButton({
+    required this.label,
     required this.style,
     super.key,
     this.onTap,
@@ -126,11 +126,11 @@ final class RawButton extends StatelessWidget {
     isSelected: isSelected,
     tooltip: tooltip,
     focusNode: focusNode,
-    builder: (context, status) => ButtonLayout(
+    builder: (_, status) => ButtonLayout(
       label: label,
       leading: leading,
       trailing: trailing,
-      loader: loader ?? buttonSpinnerOf(style, context: status.context),
+      loader: loader ?? buttonSpinnerOf(style: style, context: status.context),
       status: status,
       layout: style.layout,
       spacing: style.spacing,

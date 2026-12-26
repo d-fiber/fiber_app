@@ -41,17 +41,17 @@ final class ShaderFill extends Fill {
   final Fill fallback;
 
   /// A fill of [shader], [fallback] elsewhere.
-  const ShaderFill(this.shader, {required this.fallback});
+  const ShaderFill({required this.shader, required this.fallback});
 
   @override
   bool get isVisible => true;
 
   /// These values with those given changed.
   ShaderFill copyWith({ShaderRef? shader, Fill? fallback}) =>
-      ShaderFill(shader ?? this.shader, fallback: fallback ?? this.fallback);
+      ShaderFill(shader: shader ?? this.shader, fallback: fallback ?? this.fallback);
 
   @override
   void props(ParityProps props) => props
-    ..value('shader', shader)
-    ..value('fallback', fallback);
+    ..value(name: 'shader', value: shader)
+    ..value(name: 'fallback', value: fallback);
 }

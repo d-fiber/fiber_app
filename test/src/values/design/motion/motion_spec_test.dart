@@ -100,11 +100,11 @@ void main() {
 
     test('a stepped curve jumps as each jump kind of CSS says', () {
       // Arrange
-      const end = Easing.steps(4);
-      const start = StepsEasing(4, jump: StepJump.start);
-      const none = StepsEasing(4, jump: StepJump.none);
-      const both = StepsEasing(3, jump: StepJump.both);
-      const single = StepsEasing(1, jump: StepJump.none);
+      const end = Easing.steps(count: 4);
+      const start = StepsEasing(count: 4, jump: StepJump.start);
+      const none = StepsEasing(count: 4, jump: StepJump.none);
+      const both = StepsEasing(count: 3, jump: StepJump.both);
+      const single = StepsEasing(count: 1, jump: StepJump.none);
 
       // Act
       final values = <double>[
@@ -126,15 +126,15 @@ void main() {
 
     test('copyWith of a stepped curve sets and clears the jump', () {
       // Arrange
-      const curve = StepsEasing(2, jump: StepJump.start);
+      const curve = StepsEasing(count: 2, jump: StepJump.start);
 
       // Act
       final changed = curve.copyWith(count: 3);
       final cleared = curve.copyWith(jump: () => null);
 
       // Assert
-      expect(changed, const StepsEasing(3, jump: StepJump.start));
-      expect(cleared, const StepsEasing(2));
+      expect(changed, const StepsEasing(count: 3, jump: StepJump.start));
+      expect(cleared, const StepsEasing(count: 2));
     });
 
     test('the presets of the web and of Material 3 are cubic curves', () {
@@ -151,7 +151,7 @@ void main() {
       ];
 
       // Act
-      final ends = <double>[for (final preset in presets) preset.transform(1)];
+      final ends = presets.map((preset) => preset.transform(1)).toList();
 
       // Assert
       expect(presets, everyElement(isA<CubicEasing>()));

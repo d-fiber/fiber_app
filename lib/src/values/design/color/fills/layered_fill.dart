@@ -41,5 +41,5 @@ final class LayeredFill extends Fill {
   bool get isVisible => layers.any((layer) => layer.isVisible);
 
   @override
-  void props(ParityProps props) => props.value('layers', layers);
+  void props(ParityProps props) => props.value(name: 'layers', value: layers);
 }

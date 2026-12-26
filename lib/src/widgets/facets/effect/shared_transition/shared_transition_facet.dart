@@ -99,10 +99,10 @@ final class SharedTransitionFacet with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('id', id)
-    ..value('motion', motion)
-    ..value('isContentMorphed', isContentMorphed)
-    ..value('isPlaceholderKept', isPlaceholderKept)
-    ..value('flightZIndex', flightZIndex)
-    ..value('flightClip', flightClip);
+    ..value(name: 'id', value: id)
+    ..value(name: 'motion', value: motion)
+    ..value(name: 'isContentMorphed', value: isContentMorphed)
+    ..value(name: 'isPlaceholderKept', value: isPlaceholderKept)
+    ..value(name: 'flightZIndex', value: flightZIndex)
+    ..value(name: 'flightClip', value: flightClip);
 }

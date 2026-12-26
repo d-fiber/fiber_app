@@ -39,16 +39,16 @@ String withoutComments(String source) {
   var index = 0;
   while (index < source.length) {
     if (source.startsWith('//', index)) {
-      index = _endOfLine(source, from: index);
+      index = _endOfLine(source: source, from: index);
     } else if (source.startsWith('/*', index)) {
-      index = _endOfBlock(source, from: index);
+      index = _endOfBlock(source: source, from: index);
     } else if (source.startsWith('"""', index)) {
       final end = source.indexOf('"""', index + 3);
       final stop = end < 0 ? source.length : end + 3;
       code.write(source.substring(index, stop));
       index = stop;
     } else if (source[index] == '"') {
-      final stop = _endOfString(source, from: index);
+      final stop = _endOfString(source: source, from: index);
       code.write(source.substring(index, stop));
       index = stop;
     } else {
@@ -60,13 +60,13 @@ String withoutComments(String source) {
 }
 
 /// The index of the line break that ends the line comment at [from].
-int _endOfLine(String source, {required int from}) {
+int _endOfLine({required String source, required int from}) {
   final end = source.indexOf('\n', from);
   return end < 0 ? source.length : end;
 }
 
 /// The index right after the block comment at [from], nested ones counted.
-int _endOfBlock(String source, {required int from}) {
+int _endOfBlock({required String source, required int from}) {
   var depth = 0;
   var index = from;
   while (index < source.length) {
@@ -85,7 +85,7 @@ int _endOfBlock(String source, {required int from}) {
 }
 
 /// The index right after the string of one line that opens at [from].
-int _endOfString(String source, {required int from}) {
+int _endOfString({required String source, required int from}) {
   var index = from + 1;
   while (index < source.length && source[index] != '"' && source[index] != '\n') {
     index += source[index] == r'\' ? 2 : 1;

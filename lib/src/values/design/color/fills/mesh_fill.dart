@@ -44,5 +44,5 @@ final class MeshFill extends Fill {
   bool get isVisible => mesh.colors.any((color) => color.a > 0);
 
   @override
-  void props(ParityProps props) => props.value('mesh', mesh);
+  void props(ParityProps props) => props.value(name: 'mesh', value: mesh);
 }

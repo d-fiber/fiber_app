@@ -31,7 +31,7 @@ import 'package:fiber_app/mobile.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../../../provider/support/test_watch.dart';
+import '../../../../provider/support/test_select.dart';
 
 final class _CountState {
   int value = 0;
@@ -63,7 +63,7 @@ final class _C6 extends _Counter {}
 Widget _wrap(Widget child) => Directionality(textDirection: TextDirection.ltr, child: child);
 
 Widget _counterView({required String name, required _Counter counter, required List<int> builds, required int i}) =>
-    counter.watch(
+    counter.select(
       select: (s) => s.value,
       builder: (value) {
         builds[i]++;

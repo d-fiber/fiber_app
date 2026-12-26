@@ -78,7 +78,7 @@ final class PropertyMotion with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('property', property)
-    ..value('motion', motion)
-    ..value('states', states);
+    ..value(name: 'property', value: property)
+    ..value(name: 'motion', value: motion)
+    ..value(name: 'states', value: states);
 }

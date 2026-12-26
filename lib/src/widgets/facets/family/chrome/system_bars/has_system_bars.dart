@@ -55,6 +55,6 @@ base mixin HasSystemBars on Style {
   @override
   void props(ParityProps props) {
     super.props(props);
-    props.value('systemBars', systemBars);
+    props.value(name: 'systemBars', value: systemBars);
   }
 }

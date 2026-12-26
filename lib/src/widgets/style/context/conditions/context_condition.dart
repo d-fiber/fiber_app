@@ -104,17 +104,17 @@ final class ContextCondition with Parity {
   /// Whether [context] meets every field set.
   bool matches(ResolveContext context) =>
       _isPositionMet(context) &&
-      _isMetBy(windowClasses, context.windowClass) &&
-      _isMetBy(containerClasses, context.containerClass) &&
+      _isMetBy(accepted: windowClasses, actual: context.windowClass) &&
+      _isMetBy(accepted: containerClasses, actual: context.containerClass) &&
       (orientation == null || orientation == context.orientation) &&
       (isAccessibilityTextSize == null || isAccessibilityTextSize == context.isAccessibilityTextSize) &&
       (isButtonShapesShown == null || isButtonShapesShown == context.isButtonShapesShown) &&
       (isDifferentiatedWithoutColor == null || isDifferentiatedWithoutColor == context.isDifferentiatedWithoutColor) &&
-      _isMetBy(pointerKinds, context.pointerKind) &&
+      _isMetBy(accepted: pointerKinds, actual: context.pointerKind) &&
       (isMouseConnected == null || isMouseConnected == context.isMouseConnected) &&
       (isKeyboardConnected == null || isKeyboardConnected == context.isKeyboardConnected) &&
-      _isMetBy(controlSizes, context.controlSize) &&
-      _isMetBy(densities, context.density);
+      _isMetBy(accepted: controlSizes, actual: context.controlSize) &&
+      _isMetBy(accepted: densities, actual: context.density);
 
   /// This condition with those given changed; a function given sets its value, to null too.
   ContextCondition copyWith({
@@ -149,28 +149,26 @@ final class ContextCondition with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('positions', positions)
-    ..value('windowClasses', windowClasses)
-    ..value('containerClasses', containerClasses)
-    ..value('orientation', orientation)
-    ..value('isAccessibilityTextSize', isAccessibilityTextSize)
-    ..value('isButtonShapesShown', isButtonShapesShown)
-    ..value('isDifferentiatedWithoutColor', isDifferentiatedWithoutColor)
-    ..value('pointerKinds', pointerKinds)
-    ..value('isMouseConnected', isMouseConnected)
-    ..value('isKeyboardConnected', isKeyboardConnected)
-    ..value('controlSizes', controlSizes)
-    ..value('densities', densities);
+    ..value(name: 'positions', value: positions)
+    ..value(name: 'windowClasses', value: windowClasses)
+    ..value(name: 'containerClasses', value: containerClasses)
+    ..value(name: 'orientation', value: orientation)
+    ..value(name: 'isAccessibilityTextSize', value: isAccessibilityTextSize)
+    ..value(name: 'isButtonShapesShown', value: isButtonShapesShown)
+    ..value(name: 'isDifferentiatedWithoutColor', value: isDifferentiatedWithoutColor)
+    ..value(name: 'pointerKinds', value: pointerKinds)
+    ..value(name: 'isMouseConnected', value: isMouseConnected)
+    ..value(name: 'isKeyboardConnected', value: isKeyboardConnected)
+    ..value(name: 'controlSizes', value: controlSizes)
+    ..value(name: 'densities', value: densities);
 
   bool _isPositionMet(ResolveContext context) {
     final positions = this.positions;
-    if (positions == null) {
-      return true;
-    }
+    if (positions == null) return true;
     final position = context.position;
     return position != null && positions.any(position.matches);
   }
 
-  static bool _isMetBy<T extends Object>(List<T>? accepted, T? actual) =>
+  static bool _isMetBy<T extends Object>({required List<T>? accepted, required T? actual}) =>
       accepted == null || (actual != null && accepted.contains(actual));
 }

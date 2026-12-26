@@ -29,8 +29,7 @@
 
 import 'dart:io';
 
-// ignore: implementation_imports
-import 'package:build_runner/src/build_runner.dart';
+import 'package:fiber_app/src/tooling/commands/build/build_runner_command.dart';
 import 'package:fiber_app/src/tooling/commands/strings/command/generate_strings_command.dart';
 import 'package:fiber_app/src/tooling/shared/console/command_console.dart';
 
@@ -56,5 +55,5 @@ Future<void> main(List<String> arguments) async {
       return;
     }
   }
-  exitCode = await BuildRunner(arguments: ['build', ...arguments], builderFactories: null).run();
+  exitCode = await BuildRunnerCommand.build.run(arguments);
 }

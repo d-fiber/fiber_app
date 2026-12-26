@@ -38,7 +38,7 @@ import 'package:flutter/foundation.dart';
 /// nothing. Snapshots are compared with deep equality on lists, sets and
 /// maps, and with `==` otherwise.
 @internal
-final class UselessNotifyWatcher<T extends ChangeNotifier> {
+final class UselessNotifyFollower<T extends ChangeNotifier> {
   final T _notifier;
   final NotifierSnapshot<T> _snapshot;
   Object? _last;
@@ -48,7 +48,7 @@ final class UselessNotifyWatcher<T extends ChangeNotifier> {
   final List<String> origins = [];
 
   /// Starts watching a notifier, whose state the snapshot function copies.
-  UselessNotifyWatcher({required T notifier, required NotifierSnapshot<T> snapshot})
+  UselessNotifyFollower({required T notifier, required NotifierSnapshot<T> snapshot})
     : _notifier = notifier,
       _snapshot = snapshot,
       _last = snapshot(notifier) {
@@ -70,12 +70,8 @@ final class UselessNotifyWatcher<T extends ChangeNotifier> {
 bool _deepEquals({required Object? a, required Object? b}) {
   if (identical(a, b)) return true;
   if (a is List<Object?> && b is List<Object?>) return _listEquals(a: a, b: b);
-  if (a is Set<Object?> && b is Set<Object?>) {
-    return a.length == b.length && a.every(b.contains);
-  }
-  if (a is Map<Object?, Object?> && b is Map<Object?, Object?>) {
-    return _mapEquals(a: a, b: b);
-  }
+  if (a is Set<Object?> && b is Set<Object?>) return a.length == b.length && a.every(b.contains);
+  if (a is Map<Object?, Object?> && b is Map<Object?, Object?>) return _mapEquals(a: a, b: b);
   return a == b;
 }
 

@@ -43,7 +43,7 @@ final class PrivateClass extends GeneratedClass {
   const PrivateClass({required this.container, required this.imports});
 
   @override
-  void _writeOpening(StringBuffer buffer) => buffer
+  void _writeStart(StringBuffer buffer) => buffer
     ..writeln('/// ${container.classDocumentation}')
     ..writeln('final class ${container.className} {')
     ..writeln('  const ${container.className}._();')

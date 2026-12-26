@@ -39,7 +39,7 @@ const TextStyle _style = TextStyle(fontSize: 20, color: Color(0xFF111111));
 const Color _text = Color(0xFF222222);
 const Color _link = Color(0xFF1680D1);
 
-Future<void> _pump(WidgetTester tester, Widget text) => tester.pumpWidget(
+Future<void> _pump({required WidgetTester tester, required Widget text}) => tester.pumpWidget(
   MediaQuery(
     data: const MediaQueryData(size: Size(400, 600)),
     child: Directionality(
@@ -62,9 +62,13 @@ void main() {
   testWidgets('joins the pieces by a space, unless one already ends with one', (tester) async {
     // Act
     await _pump(
-      tester,
-      const RawRichText(
-        items: [RichTextItem('Accept the'), RichTextItem('terms '), RichTextItem('now')],
+      tester: tester,
+      text: const RawRichText(
+        items: [
+          RichTextItem(text: 'Accept the'),
+          RichTextItem(text: 'terms '),
+          RichTextItem(text: 'now'),
+        ],
         style: _style,
       ),
     );
@@ -76,12 +80,12 @@ void main() {
   testWidgets('draws a piece in the text color, a link in the link color, a piece in its own color', (tester) async {
     // Act
     await _pump(
-      tester,
-      RawRichText(
+      tester: tester,
+      text: RawRichText(
         items: [
-          const RichTextItem('Plain'),
-          RichTextItem('Link', onTap: () {}),
-          const RichTextItem('Own', color: Color(0xFF00FF00)),
+          const RichTextItem(text: 'Plain'),
+          RichTextItem(text: 'Link', onTap: () {}),
+          const RichTextItem(text: 'Own', color: Color(0xFF00FF00)),
         ],
         style: _style,
         color: _text,
@@ -99,11 +103,11 @@ void main() {
   testWidgets('draws a piece in its own style over the one of the line', (tester) async {
     // Act
     await _pump(
-      tester,
-      const RawRichText(
+      tester: tester,
+      text: const RawRichText(
         items: [
-          RichTextItem('Small'),
-          RichTextItem('Big', style: TextStyle(fontSize: 40)),
+          RichTextItem(text: 'Small'),
+          RichTextItem(text: 'Big', style: TextStyle(fontSize: 40)),
         ],
         style: _style,
         color: _text,
@@ -121,9 +125,9 @@ void main() {
     // Arrange
     var taps = 0;
     await _pump(
-      tester,
-      RawRichText(
-        items: [RichTextItem('Link', onTap: () => taps++, isHapticFeedbackOn: false)],
+      tester: tester,
+      text: RawRichText(
+        items: [RichTextItem(text: 'Link', onTap: () => taps++, isHapticFeedbackOn: false)],
         style: _style,
       ),
     );
@@ -139,9 +143,9 @@ void main() {
   testWidgets('draws a disabled link at half opacity, with no action', (tester) async {
     // Act
     await _pump(
-      tester,
-      RawRichText(
-        items: [RichTextItem('Link', onTap: () {}, isEnabled: false)],
+      tester: tester,
+      text: RawRichText(
+        items: [RichTextItem(text: 'Link', onTap: () {}, isEnabled: false)],
         style: _style,
         linkColor: _link,
       ),
@@ -159,12 +163,16 @@ void main() {
 
     // Act
     await _pump(
-      tester,
-      RawRichText(
+      tester: tester,
+      text: RawRichText(
         items: [
-          RichTextItem('Link', onTap: () {}),
-          RichTextItem('Off', onTap: () {}, isEnabled: false),
-          RichTextItem('Next', icon: const IconGlyph(IconData(0xe5c8), scale: 1.5), onTap: () {}),
+          RichTextItem(text: 'Link', onTap: () {}),
+          RichTextItem(text: 'Off', onTap: () {}, isEnabled: false),
+          RichTextItem(
+            text: 'Next',
+            icon: const IconGlyph(data: IconData(0xe5c8), scale: 1.5),
+            onTap: () {},
+          ),
         ],
         style: _style,
       ),
@@ -184,12 +192,12 @@ void main() {
 
       // Act
       await _pump(
-        tester,
-        RawRichText(
+        tester: tester,
+        text: RawRichText(
           items: [
-            const RichTextItem('Plain'),
-            RichTextItem('Link', onTap: () {}),
-            RichTextItem('Off', onTap: () {}, isEnabled: false),
+            const RichTextItem(text: 'Plain'),
+            RichTextItem(text: 'Link', onTap: () {}),
+            RichTextItem(text: 'Off', onTap: () {}, isEnabled: false),
           ],
           style: _style,
         ),
@@ -207,16 +215,16 @@ void main() {
     ) async {
       // Arrange
       showFamily(family);
-      const icon = IconGlyph(IconData(0xe5c8), scale: 1.5);
+      const icon = IconGlyph(data: IconData(0xe5c8), scale: 1.5);
 
       // Act
       await _pump(
-        tester,
-        RawRichText(
+        tester: tester,
+        text: RawRichText(
           items: [
-            RichTextItem('Next', icon: icon, onTap: () {}),
-            RichTextItem('Off', icon: icon, onTap: () {}, isEnabled: false),
-            const RichTextItem('Plain', icon: icon),
+            RichTextItem(text: 'Next', icon: icon, onTap: () {}),
+            RichTextItem(text: 'Off', icon: icon, onTap: () {}, isEnabled: false),
+            const RichTextItem(text: 'Plain', icon: icon),
           ],
           style: _style,
         ),
@@ -226,7 +234,7 @@ void main() {
       final regions = tester.widgetList<MouseRegion>(
         find.descendant(of: find.byType(RawRichText), matching: find.byType(MouseRegion)),
       );
-      expect([for (final region in regions) region.cursor], [SystemMouseCursors.click, SystemMouseCursors.basic]);
+      expect(regions.map((region) => region.cursor).toList(), [SystemMouseCursors.click, SystemMouseCursors.basic]);
     });
   }
 
@@ -234,12 +242,12 @@ void main() {
     // Arrange
     var taps = 0;
     await _pump(
-      tester,
-      RawRichText(
+      tester: tester,
+      text: RawRichText(
         items: [
           RichTextItem(
-            'Next',
-            icon: const IconGlyph(IconData(0xe5c8), scale: 1.5),
+            text: 'Next',
+            icon: const IconGlyph(data: IconData(0xe5c8), scale: 1.5),
             iconPosition: RichTextIconPosition.right,
             onTap: () => taps++,
             isHapticFeedbackOn: false,
@@ -274,17 +282,44 @@ void main() {
     FlutterMemoryAllocations.instance.addListener(listen);
     addTearDown(() => FlutterMemoryAllocations.instance.removeListener(listen));
     Widget line(String text) => RawRichText(
-      items: [RichTextItem(text, onTap: () {})],
+      items: [RichTextItem(text: text, onTap: () {})],
       style: _style,
     );
-    await _pump(tester, line('One'));
-    await _pump(tester, line('Two'));
+    await _pump(tester: tester, text: line('One'));
+    await _pump(tester: tester, text: line('Two'));
 
     // Act
-    await _pump(tester, const SizedBox());
+    await _pump(tester: tester, text: const SizedBox());
 
     // Assert
     expect(created, hasLength(2));
     expect(disposed, created);
+  });
+
+  test('an item is tappable when it has an action and is enabled', () {
+    // Arrange
+    void open() {}
+
+    // Act
+    final tappable = <bool>[
+      RichTextItem(text: 'Terms', onTap: open).isTappable,
+      RichTextItem(text: 'Terms', onTap: open, isEnabled: false).isTappable,
+      const RichTextItem(text: 'Terms').isTappable,
+    ];
+
+    // Assert
+    expect(tappable, <bool>[true, false, false]);
+  });
+
+  test('tap runs the action of the item', () {
+    // Arrange
+    var taps = 0;
+    final item = RichTextItem(text: 'Terms', onTap: () => taps++, isHapticFeedbackOn: false);
+
+    // Act
+    item.tap();
+
+    // Assert
+    expect(taps, 1);
   });
 }

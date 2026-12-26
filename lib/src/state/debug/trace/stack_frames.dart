@@ -93,17 +93,13 @@ List<String> debugNotifyFrames(StackTrace stack) {
   var isAfterNotify = false;
   for (final rawLine in stack.toString().split('\n')) {
     final line = rawLine.trim();
-    if (line.isEmpty || line == '<asynchronous suspension>' || line.startsWith('=====')) {
-      continue;
-    }
+    if (line.isEmpty || line == '<asynchronous suspension>' || line.startsWith('=====')) continue;
     final frame = _parseFrame(line);
     if (_isNotifyFrame(frame)) {
       isAfterNotify = true;
       continue;
     }
-    if (!isAfterNotify || _isSkippedCallerFrame(frame: frame, line: line)) {
-      continue;
-    }
+    if (!isAfterNotify || _isSkippedCallerFrame(frame: frame, line: line)) continue;
     final file = frame.location.split('/').last;
     frames.add(frame.isParsed ? '${frame.member} ($file)' : line);
     if (frames.length == _maxFrames) break;
@@ -125,13 +121,9 @@ String debugNotifyCallSite(StackTrace stackTrace) {
   while (caller < frames.length && frames[caller].contains('notifyListeners')) {
     caller++;
   }
-  if (notify < 0 || caller >= frames.length) {
-    return frames.isEmpty ? '<unknown>' : frames.first;
-  }
+  if (notify < 0 || caller >= frames.length) return frames.isEmpty ? '<unknown>' : frames.first;
   final frame = frames[caller];
-  if (_webFrame.firstMatch(frame) case final web?) {
-    return '${web.group(3)?.trim()} (${web.group(1)}:${web.group(2)})';
-  }
+  if (_webFrame.firstMatch(frame) case final web?) return '${web.group(3)?.trim()} (${web.group(1)}:${web.group(2)})';
   return frame.replaceFirst(_frameNumber, '');
 }
 
@@ -167,8 +159,6 @@ bool _isNotifyFrame(_Frame frame) {
 /// location.
 bool _isSkippedCallerFrame({required _Frame frame, required String line}) {
   final location = frame.location;
-  if (location.startsWith('dart:') || location.startsWith('dart-sdk/')) {
-    return true;
-  }
+  if (location.startsWith('dart:') || location.startsWith('dart-sdk/')) return true;
   return !frame.isParsed && (line.startsWith('package:') || line.startsWith('dart:') || line.startsWith('dart-sdk/'));
 }

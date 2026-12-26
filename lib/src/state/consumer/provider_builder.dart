@@ -215,7 +215,7 @@ final class _ProviderBuilderState<T extends ChangeNotifier> extends ConsumerStat
   }
 
   @override
-  void didShow({required bool isNotifyMissed}) {
+  void didShow(bool isNotifyMissed) {
     if (kDebugMode && isNotifyMissed) {
       debugProviderConsumerShown(this);
     }

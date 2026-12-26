@@ -63,7 +63,7 @@ import 'package:flutter/painting.dart';
 /// and the transform along the spatial motion, every other value along the motion of effects.
 ///
 /// ```dart
-/// final look = SurfaceLook.of(style, context: ResolveContext(states: states), isFocusRingShown: true);
+/// final look = SurfaceLook.of(style: style, context: ResolveContext(states: states), isFocusRingShown: true);
 /// ```
 @internal
 final class SurfaceLook with Parity {
@@ -161,7 +161,7 @@ final class SurfaceLook with Parity {
 
   /// The look of [style] in [context], each facet the style does not declare left out; the focus ring shows when
   /// [isFocusRingShown].
-  factory SurfaceLook.of(Style style, {required ResolveContext context, required bool isFocusRingShown}) {
+  factory SurfaceLook.of({required Style style, required ResolveContext context, required bool isFocusRingShown}) {
     T? read<T extends Object>(States<T>? states) => states?.resolve(context);
     final shape = style is HasShape ? style.shape : null;
     final background = style is HasBackground ? style.background : null;
@@ -206,9 +206,9 @@ final class SurfaceLook with Parity {
 
   /// The look between [a] and [b]: the shape and the transform at [spatial], every other value at [effects], each
   /// from 0, [a], to 1, [b]; a look of [properties], which moves on its own time, at its own progress.
-  factory SurfaceLook.lerp(
-    SurfaceLook a,
-    SurfaceLook b, {
+  factory SurfaceLook.lerp({
+    required SurfaceLook a,
+    required SurfaceLook b,
     required double spatial,
     required double effects,
     Map<AnimatedProperty, double> properties = const <AnimatedProperty, double>{},
@@ -219,30 +219,30 @@ final class SurfaceLook with Parity {
     final foreground = properties[AnimatedProperty.foreground] ?? t;
     return SurfaceLook(
       shape: Shape.lerp(a.shape, b.shape, properties[AnimatedProperty.shape] ?? spatial),
-      fill: _lerpFill(a.fill, b.fill, properties[AnimatedProperty.fill] ?? t),
+      fill: _lerpFill(a: a.fill, b: b.fill, t: properties[AnimatedProperty.fill] ?? t),
       sides: _lerpSides(
-        a.sides,
-        b.sides,
+        a: a.sides,
+        b: b.sides,
         color: properties[AnimatedProperty.borderColor] ?? t,
         width: properties[AnimatedProperty.borderWidth] ?? t,
       ),
-      shadows: _lerpShadows(a.shadows, b.shadows, properties[AnimatedProperty.shadow] ?? t),
+      shadows: _lerpShadows(a: a.shadows, b: b.shadows, t: properties[AnimatedProperty.shadow] ?? t),
       opacity: lerpDouble(a.opacity, b.opacity, properties[AnimatedProperty.opacity] ?? t) ?? b.opacity,
-      transform: _lerpTransform(a.transform, b.transform, properties[AnimatedProperty.transform] ?? spatial),
-      colorAdjust: _lerpAdjust(a.colorAdjust, b.colorAdjust, t),
+      transform: _lerpTransform(a: a.transform, b: b.transform, t: properties[AnimatedProperty.transform] ?? spatial),
+      colorAdjust: _lerpAdjust(a: a.colorAdjust, b: b.colorAdjust, t: t),
       imageFilter: isFirstHalf ? a.imageFilter : b.imageFilter,
-      backdrop: _lerpBackdrop(a.backdrop, b.backdrop, t),
+      backdrop: _lerpBackdrop(a: a.backdrop, b: b.backdrop, t: t),
       mask: isFirstHalf ? a.mask : b.mask,
-      contentShadow: _lerpShadows(a.contentShadow, b.contentShadow, t),
-      overlay: _lerpColor(a.overlay, b.overlay, t),
-      foregroundColor: _lerpColor(a.foregroundColor, b.foregroundColor, foreground),
-      iconColor: _lerpColor(a.iconColor, b.iconColor, foreground),
-      iconSize: _lerpNullable(a.iconSize, b.iconSize, t),
+      contentShadow: _lerpShadows(a: a.contentShadow, b: b.contentShadow, t: t),
+      overlay: _lerpColor(a: a.overlay, b: b.overlay, t: t),
+      foregroundColor: _lerpColor(a: a.foregroundColor, b: b.foregroundColor, t: foreground),
+      iconColor: _lerpColor(a: a.iconColor, b: b.iconColor, t: foreground),
+      iconSize: _lerpNullable(a: a.iconSize, b: b.iconSize, t: t),
       contentOpacity: lerpDouble(a.contentOpacity, b.contentOpacity, t) ?? b.contentOpacity,
-      iconFill: _lerpNullable(a.iconFill, b.iconFill, t),
-      iconWeight: _lerpNullable(a.iconWeight, b.iconWeight, t),
-      iconGrade: _lerpNullable(a.iconGrade, b.iconGrade, t),
-      iconOpticalSize: _lerpNullable(a.iconOpticalSize, b.iconOpticalSize, t),
+      iconFill: _lerpNullable(a: a.iconFill, b: b.iconFill, t: t),
+      iconWeight: _lerpNullable(a: a.iconWeight, b: b.iconWeight, t: t),
+      iconGrade: _lerpNullable(a: a.iconGrade, b: b.iconGrade, t: t),
+      iconOpticalSize: _lerpNullable(a: a.iconOpticalSize, b: b.iconOpticalSize, t: t),
       textStyle: a.textStyle == null || b.textStyle == null
           ? (foreground < 0.5 ? a.textStyle : b.textStyle)
           : TextStyle.lerp(a.textStyle, b.textStyle, foreground),
@@ -250,70 +250,80 @@ final class SurfaceLook with Parity {
     );
   }
 
-  static Fill? _lerpFill(Fill? a, Fill? b, double t) =>
+  static Fill? _lerpFill({required Fill? a, required Fill? b, required double t}) =>
       a == null && b == null ? null : Fill.lerp(a ?? const Fill.none(), b ?? const Fill.none(), t);
 
   /// The sides between [a] and [b], their colors at [color] and their widths at [width].
-  static StrokeSides? _lerpSides(StrokeSides? a, StrokeSides? b, {required double color, required double width}) {
+  static StrokeSides? _lerpSides({
+    required StrokeSides? a,
+    required StrokeSides? b,
+    required double color,
+    required double width,
+  }) {
     if (a == null && b == null) return null;
     final from = a ?? const StrokeSides();
     final to = b ?? const StrokeSides();
-    final colored = StrokeSides.lerp(from, to, color);
+    final colored = StrokeSides.lerp(a: from, b: to, t: color);
     if (color == width) return colored;
-    final sized = StrokeSides.lerp(from, to, width);
-    StrokeSide? side(StrokeSide? paint, StrokeSide? size) => paint?.copyWith(width: () => size?.width);
+    final sized = StrokeSides.lerp(a: from, b: to, t: width);
+    StrokeSide? side({required StrokeSide? paint, required StrokeSide? size}) =>
+        paint?.copyWith(width: () => size?.width);
     return StrokeSides(
-      top: side(colored.top, sized.top),
-      bottom: side(colored.bottom, sized.bottom),
-      start: side(colored.start, sized.start),
-      end: side(colored.end, sized.end),
+      top: side(paint: colored.top, size: sized.top),
+      bottom: side(paint: colored.bottom, size: sized.bottom),
+      start: side(paint: colored.start, size: sized.start),
+      end: side(paint: colored.end, size: sized.end),
     );
   }
 
-  static ShadowLayers? _lerpShadows(ShadowLayers? a, ShadowLayers? b, double t) =>
-      a == null && b == null ? null : ShadowLayers.lerp(a ?? const ShadowLayers(), b ?? const ShadowLayers(), t);
+  static ShadowLayers? _lerpShadows({required ShadowLayers? a, required ShadowLayers? b, required double t}) =>
+      a == null && b == null
+      ? null
+      : ShadowLayers.lerp(a: a ?? const ShadowLayers(), b: b ?? const ShadowLayers(), t: t);
 
-  static Transformation? _lerpTransform(Transformation? a, Transformation? b, double t) =>
-      a == null && b == null ? null : Transformation.lerp(a ?? const Transformation(), b ?? const Transformation(), t);
+  static Transformation? _lerpTransform({required Transformation? a, required Transformation? b, required double t}) =>
+      a == null && b == null
+      ? null
+      : Transformation.lerp(a: a ?? const Transformation(), b: b ?? const Transformation(), t: t);
 
-  static ColorAdjust? _lerpAdjust(ColorAdjust? a, ColorAdjust? b, double t) =>
-      a == null && b == null ? null : ColorAdjust.lerp(a ?? const ColorAdjust(), b ?? const ColorAdjust(), t);
+  static ColorAdjust? _lerpAdjust({required ColorAdjust? a, required ColorAdjust? b, required double t}) =>
+      a == null && b == null ? null : ColorAdjust.lerp(a: a ?? const ColorAdjust(), b: b ?? const ColorAdjust(), t: t);
 
-  static Backdrop? _lerpBackdrop(Backdrop? a, Backdrop? b, double t) {
+  static Backdrop? _lerpBackdrop({required Backdrop? a, required Backdrop? b, required double t}) {
     if (a == null && b == null) return null;
-    return Backdrop.lerp(a ?? const Backdrop(blurSigma: 0), b ?? const Backdrop(blurSigma: 0), t);
+    return Backdrop.lerp(a: a ?? const Backdrop(blurSigma: 0), b: b ?? const Backdrop(blurSigma: 0), t: t);
   }
 
-  static Color? _lerpColor(Color? a, Color? b, double t) {
+  static Color? _lerpColor({required Color? a, required Color? b, required double t}) {
     if (a == null && b == null) return null;
     return Color.lerp(a ?? b!.withValues(alpha: 0), b ?? a!.withValues(alpha: 0), t);
   }
 
-  static double? _lerpNullable(double? a, double? b, double t) =>
+  static double? _lerpNullable({required double? a, required double? b, required double t}) =>
       a == null || b == null ? (t < 0.5 ? a : b) : lerpDouble(a, b, t);
 
   @override
   void props(ParityProps props) => props
-    ..value('shape', shape)
-    ..value('fill', fill)
-    ..value('sides', sides)
-    ..value('shadows', shadows)
-    ..value('opacity', opacity)
-    ..value('transform', transform)
-    ..value('colorAdjust', colorAdjust)
-    ..value('imageFilter', imageFilter)
-    ..value('backdrop', backdrop)
-    ..value('mask', mask)
-    ..value('contentShadow', contentShadow)
-    ..value('overlay', overlay)
-    ..value('foregroundColor', foregroundColor)
-    ..value('iconColor', iconColor)
-    ..value('iconSize', iconSize)
-    ..value('contentOpacity', contentOpacity)
-    ..value('iconFill', iconFill)
-    ..value('iconWeight', iconWeight)
-    ..value('iconGrade', iconGrade)
-    ..value('iconOpticalSize', iconOpticalSize)
-    ..value('textStyle', textStyle)
-    ..value('focusRing', focusRing);
+    ..value(name: 'shape', value: shape)
+    ..value(name: 'fill', value: fill)
+    ..value(name: 'sides', value: sides)
+    ..value(name: 'shadows', value: shadows)
+    ..value(name: 'opacity', value: opacity)
+    ..value(name: 'transform', value: transform)
+    ..value(name: 'colorAdjust', value: colorAdjust)
+    ..value(name: 'imageFilter', value: imageFilter)
+    ..value(name: 'backdrop', value: backdrop)
+    ..value(name: 'mask', value: mask)
+    ..value(name: 'contentShadow', value: contentShadow)
+    ..value(name: 'overlay', value: overlay)
+    ..value(name: 'foregroundColor', value: foregroundColor)
+    ..value(name: 'iconColor', value: iconColor)
+    ..value(name: 'iconSize', value: iconSize)
+    ..value(name: 'contentOpacity', value: contentOpacity)
+    ..value(name: 'iconFill', value: iconFill)
+    ..value(name: 'iconWeight', value: iconWeight)
+    ..value(name: 'iconGrade', value: iconGrade)
+    ..value(name: 'iconOpticalSize', value: iconOpticalSize)
+    ..value(name: 'textStyle', value: textStyle)
+    ..value(name: 'focusRing', value: focusRing);
 }

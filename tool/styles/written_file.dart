@@ -49,30 +49,28 @@ final class WrittenFile {
   /// A file holding nothing, for a file not written yet.
   const WrittenFile.empty() : docs = const <String, DocComment>{}, header = '';
 
-  WrittenFile._(this.docs, this.header);
+  WrittenFile._({required this.docs, required this.header});
 
   /// The docs of the Dart [source].
   factory WrittenFile.parse(String source) {
     final unit = parseString(content: source, throwIfDiagnostics: false).unit;
     final docs = <String, DocComment>{};
-    void read(String name, Comment? comment) {
+    void read({required String name, required Comment? comment}) {
       if (comment == null) return;
-      docs[name] = DocComment(<String>[
-        for (final token in comment.tokens) token.lexeme.replaceFirst(RegExp('^/// ?'), ''),
-      ]);
+      docs[name] = DocComment(comment.tokens.map((token) => token.lexeme.replaceFirst(RegExp('^/// ?'), '')).toList());
     }
 
-    void readMembers(String owner, List<ClassMember> members) {
+    void readMembers({required String owner, required List<ClassMember> members}) {
       for (final member in members) {
         switch (member) {
           case FieldDeclaration(:final fields):
             for (final variable in fields.variables) {
-              read('$owner.${variable.name.lexeme}', member.documentationComment);
+              read(name: '$owner.${variable.name.lexeme}', comment: member.documentationComment);
             }
           case MethodDeclaration(:final name):
-            read('$owner.${name.lexeme}', member.documentationComment);
+            read(name: '$owner.${name.lexeme}', comment: member.documentationComment);
           case ConstructorDeclaration(:final name):
-            read('$owner.${name?.lexeme ?? 'new'}', member.documentationComment);
+            read(name: '$owner.${name?.lexeme ?? 'new'}', comment: member.documentationComment);
           default:
         }
       }
@@ -81,23 +79,23 @@ final class WrittenFile {
     for (final declaration in unit.declarations) {
       switch (declaration) {
         case ClassDeclaration(:final namePart, :final body):
-          read(namePart.typeName.lexeme, declaration.documentationComment);
-          readMembers(namePart.typeName.lexeme, body.members);
+          read(name: namePart.typeName.lexeme, comment: declaration.documentationComment);
+          readMembers(owner: namePart.typeName.lexeme, members: body.members);
         case MixinDeclaration(:final name, :final body):
-          read(name.lexeme, declaration.documentationComment);
-          readMembers(name.lexeme, body.members);
+          read(name: name.lexeme, comment: declaration.documentationComment);
+          readMembers(owner: name.lexeme, members: body.members);
         case EnumDeclaration(:final namePart, :final body):
           final owner = namePart.typeName.lexeme;
-          read(owner, declaration.documentationComment);
+          read(name: owner, comment: declaration.documentationComment);
           for (final constant in body.constants) {
-            read('$owner.${constant.name.lexeme}', constant.documentationComment);
+            read(name: '$owner.${constant.name.lexeme}', comment: constant.documentationComment);
           }
-          readMembers(owner, body.members);
+          readMembers(owner: owner, members: body.members);
         default:
       }
     }
     final header = source.split('\n').takeWhile((line) => line.startsWith('//') && !line.startsWith('///'));
-    return WrittenFile._(docs, header.join('\n'));
+    return WrittenFile._(docs: docs, header: header.join('\n'));
   }
 
   /// The doc of [name], or null when the file holds none.

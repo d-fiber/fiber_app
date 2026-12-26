@@ -84,7 +84,7 @@ final class _BrightnessScopeElement extends InheritedElement {
   @override
   void update(BrightnessScope newWidget) {
     if (newWidget.brightness != (widget as BrightnessScope).brightness) {
-      visitChildren(_markAll);
+      visitChildren(_mark);
     }
     super.update(newWidget);
   }
@@ -96,9 +96,7 @@ final class _BrightnessScopeElement extends InheritedElement {
     element.visitChildren(_rebuildWaiting);
   }
 
-  static void _markAll(Element element) {
-    element
-      ..markNeedsBuild()
-      ..visitChildren(_markAll);
-  }
+  static void _mark(Element element) => element
+    ..markNeedsBuild()
+    ..visitChildren(_mark);
 }

@@ -72,9 +72,9 @@ final class NoiseFill extends Fill {
 
   @override
   void props(ParityProps props) => props
-    ..value('opacity', opacity)
-    ..value('scale', scale)
-    ..value('isMonochrome', isMonochrome)
-    ..value('seed', seed)
-    ..value('base', base);
+    ..value(name: 'opacity', value: opacity)
+    ..value(name: 'scale', value: scale)
+    ..value(name: 'isMonochrome', value: isMonochrome)
+    ..value(name: 'seed', value: seed)
+    ..value(name: 'base', value: base);
 }

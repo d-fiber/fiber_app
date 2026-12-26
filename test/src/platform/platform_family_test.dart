@@ -34,7 +34,7 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   test('the phones are mobile and the computers desktop', () {
     // Act
-    final families = [for (final platform in DevicePlatform.values) PlatformFamily.of(platform)];
+    final families = DevicePlatform.values.map(PlatformFamily.of).toList();
 
     // Assert
     expect(families, [
@@ -58,10 +58,9 @@ void main() {
 
   test('each family gives the smallest control its systems ask for, and says whether it points', () {
     // Act
-    final targets = [
-      for (final family in PlatformFamily.values)
-        [for (final platform in DevicePlatform.values) family.minTargetOn(platform)],
-    ];
+    final targets = PlatformFamily.values
+        .map((family) => DevicePlatform.values.map((platform) => family.minTargetOn(platform)).toList())
+        .toList();
 
     // Assert
     expect(targets, [
@@ -69,10 +68,10 @@ void main() {
       [32, 28, 28, 32, 32],
       [40, 40, 40, 40, 40],
     ]);
-    expect([for (final family in PlatformFamily.values) family.isPointerUsed], [false, true, true]);
+    expect(PlatformFamily.values.map((family) => family.isPointerUsed).toList(), [false, true, true]);
   });
 
-  testWidgets('outside a browser, the family follows the system', (tester) async {
+  testWidgets('outside a browser, the family follows the system', (_) async {
     // Act
     final family = PlatformFamily.current;
 

@@ -47,7 +47,6 @@ library;
 
 import 'dart:io';
 
-import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'catalog_writer.dart';
@@ -55,73 +54,79 @@ import 'glyph_ink.dart';
 import 'glyph_sets.dart';
 import 'icon_table.dart';
 
-void main() {
-  testWidgets('measures every glyph and writes the catalogs', timeout: Timeout.none, (tester) async {
-    final sets = GlyphSets.read();
-    await tester.runAsync(sets.load);
-    useMeasuringView(tester);
-    final scales = <String, double>{};
+void main() => testWidgets('measures every glyph and writes the catalogs', timeout: Timeout.none, (tester) async {
+  final sets = GlyphSets.read();
+  await tester.runAsync(sets.load);
+  useMeasuringView(tester);
+  final scales = <String, double>{};
 
-    Future<MeasuredGlyph> measure(NamedGlyph glyph) async {
-      final key = '${glyph.set.name}:${glyph.codePoint}';
-      final scale = scales[key] ??= (await GlyphInk.measure(
-        tester,
-        Icon(glyph.data, size: GlyphInk.side, color: const Color(0xFF000000)),
-      )).scale;
-      return MeasuredGlyph(glyph, scale: scale);
-    }
+  Future<MeasuredGlyph> measure(NamedGlyph glyph) async {
+    final key = '${glyph.set.name}:${glyph.codePoint}';
+    final scale = scales[key] ??= (await GlyphInk.measure(
+      tester,
+      glyph.set.drawn(codePoint: glyph.codePoint, side: GlyphInk.side),
+    )).scale;
+    return MeasuredGlyph(glyph: glyph, scale: scale);
+  }
 
-    final mobile = <CatalogIcon>[];
-    final desktop = <CatalogIcon>[];
-    final web = <CatalogIcon>[];
-    for (final row in iconTable) {
-      final apple = await measure(sets.named(GlyphSet.cupertino, row.cupertino));
-      mobile.add(
+  final mobile = <CatalogIcon>[];
+  final desktop = <CatalogIcon>[];
+  final web = <CatalogIcon>[];
+  for (final row in iconTable) {
+    final apple = await measure(sets.named(set: GlyphSet.cupertino, name: row.cupertino));
+    mobile.add(
+      CatalogIcon(
+        cupertino: row.cupertino,
+        glyphs: [
+          CatalogGlyph(system: 'android', glyph: await measure(sets.android(row))),
+          CatalogGlyph(system: 'ios', glyph: apple),
+        ],
+      ),
+    );
+    final windows = sets.windows(row);
+    final linux = row.linux;
+    if (windows != null && linux != null) {
+      desktop.add(
         CatalogIcon(
-          row.cupertino,
+          cupertino: row.cupertino,
           glyphs: [
-            CatalogGlyph('android', glyph: await measure(sets.android(row))),
-            CatalogGlyph('ios', glyph: apple),
+            CatalogGlyph(system: 'macos', glyph: apple),
+            CatalogGlyph(system: 'windows', glyph: await measure(windows)),
+            CatalogGlyph(
+              system: 'linux',
+              glyph: await measure(sets.named(set: GlyphSet.yaru, name: linux)),
+            ),
           ],
         ),
       );
-      final windows = sets.windows(row);
-      final linux = row.linux;
-      if (windows != null && linux != null) {
-        desktop.add(
-          CatalogIcon(
-            row.cupertino,
-            glyphs: [
-              CatalogGlyph('macos', glyph: apple),
-              CatalogGlyph('windows', glyph: await measure(windows)),
-              CatalogGlyph('linux', glyph: await measure(sets.named(GlyphSet.yaru, linux))),
-            ],
-          ),
-        );
-      }
-      final lucide = row.web;
-      if (lucide != null) {
-        web.add(
-          CatalogIcon(
-            row.cupertino,
-            glyphs: [CatalogGlyph('glyph', glyph: await measure(sets.named(GlyphSet.lucide, lucide)))],
-          ),
-        );
-      }
     }
+    final lucide = row.web;
+    if (lucide != null) {
+      web.add(
+        CatalogIcon(
+          cupertino: row.cupertino,
+          glyphs: [
+            CatalogGlyph(
+              system: 'glyph',
+              glyph: await measure(sets.named(set: GlyphSet.lucide, name: lucide)),
+            ),
+          ],
+        ),
+      );
+    }
+  }
 
-    final catalogs = <CatalogFamily, List<CatalogIcon>>{
-      CatalogFamily.mobile: mobile,
-      CatalogFamily.desktop: desktop,
-      CatalogFamily.web: web,
-    };
-    for (final MapEntry(key: family, value: icons) in catalogs.entries) {
-      File(family.path).writeAsStringSync(writeCatalog(family, icons));
-    }
-    final format = await tester.runAsync(
-      () => Process.run('dart', ['format', ...CatalogFamily.values.map((family) => family.path)]),
-    );
-    expect(format!.exitCode, 0, reason: '${format.stderr}');
-    expect(mobile, hasLength(iconTable.length));
-  });
-}
+  final catalogs = <CatalogFamily, List<CatalogIcon>>{
+    CatalogFamily.mobile: mobile,
+    CatalogFamily.desktop: desktop,
+    CatalogFamily.web: web,
+  };
+  for (final MapEntry(key: family, value: icons) in catalogs.entries) {
+    File(family.path).writeAsStringSync(writeCatalog(family: family, icons: icons));
+  }
+  final format = await tester.runAsync(
+    () => Process.run('dart', ['format', ...CatalogFamily.values.map((family) => family.path)]),
+  );
+  expect(format!.exitCode, 0, reason: '${format.stderr}');
+  expect(mobile, hasLength(iconTable.length));
+});

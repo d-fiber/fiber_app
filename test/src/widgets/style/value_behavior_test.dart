@@ -100,7 +100,7 @@ void main() {
       const to = ColorAdjust(grayscale: 1, brightness: 0.5);
 
       // Act
-      final between = ColorAdjust.lerp(from, to, 0.5);
+      final between = ColorAdjust.lerp(a: from, b: to, t: 0.5);
 
       // Assert
       expect(between.grayscale, 0.5);
@@ -139,8 +139,8 @@ void main() {
       const to = AdaptiveOffset(dx: 10, dy: 20, isFractional: true);
 
       // Act
-      final early = AdaptiveOffset.lerp(AdaptiveOffset.zero, to, 0.25);
-      final late = AdaptiveOffset.lerp(AdaptiveOffset.zero, to, 0.75);
+      final early = AdaptiveOffset.lerp(a: AdaptiveOffset.zero, b: to, t: 0.25);
+      final late = AdaptiveOffset.lerp(a: AdaptiveOffset.zero, b: to, t: 0.75);
 
       // Assert
       expect(early, const AdaptiveOffset(dx: 2.5, dy: 5));
@@ -203,9 +203,9 @@ void main() {
       );
 
       // Act
-      final early = Transformation.lerp(from, to, 0.25);
-      final late = Transformation.lerp(from, to, 0.75);
-      final none = Transformation.lerp(from, from, 0.5);
+      final early = Transformation.lerp(a: from, b: to, t: 0.25);
+      final late = Transformation.lerp(a: from, b: to, t: 0.75);
+      final none = Transformation.lerp(a: from, b: from, t: 0.5);
 
       // Assert
       expect(early.scale, 0.875);
@@ -239,8 +239,8 @@ void main() {
       const noFill = ShadowLayer(longShadow: LongShadow(angleTurns: 0, length: 4));
 
       // Act
-      final between = ShadowLayer.lerp(from, to, 0.5);
-      final swapped = ShadowLayer.lerp(from, noFill, 0.75);
+      final between = ShadowLayer.lerp(a: from, b: to, t: 0.5);
+      final swapped = ShadowLayer.lerp(a: from, b: noFill, t: 0.75);
 
       // Assert
       expect(between.blurRadius, 4);
@@ -276,8 +276,8 @@ void main() {
       const single = ShadowLayers(layers: <ShadowLayer>[ShadowLayer(blurRadius: 2)]);
 
       // Act
-      final grown = ShadowLayers.lerp(single, layers, 0.5);
-      final shrunk = ShadowLayers.lerp(layers, single, 0.5);
+      final grown = ShadowLayers.lerp(a: single, b: layers, t: 0.5);
+      final shrunk = ShadowLayers.lerp(a: layers, b: single, t: 0.5);
 
       // Assert
       expect(layers.outerLayers, <ShadowLayer>[const ShadowLayer(color: red)]);
@@ -312,9 +312,9 @@ void main() {
       const to = StrokeSide(fill: Fill.color(blue), width: 4, dashOffset: 10, miterLimit: 8);
 
       // Act
-      final between = StrokeSide.lerp(from, to, 0.5)!;
-      final growing = StrokeSide.lerp(null, to, 0.5)!;
-      final shrinking = StrokeSide.lerp(from, null, 0.25)!;
+      final between = StrokeSide.lerp(a: from, b: to, t: 0.5)!;
+      final growing = StrokeSide.lerp(a: null, b: to, t: 0.5)!;
+      final shrinking = StrokeSide.lerp(a: from, b: null, t: 0.25)!;
 
       // Assert
       expect(between.width, 3);
@@ -324,7 +324,7 @@ void main() {
       expect(growing.width, 2);
       expect(shrinking.width, 1.5);
       expect(shrinking.style, StrokeStyle.dashed);
-      expect(StrokeSide.lerp(null, null, 0.5), isNull);
+      expect(StrokeSide.lerp(a: null, b: null, t: 0.5), isNull);
     });
 
     test('the four sides are built all alike or two by two, and blend side by side', () {
@@ -335,7 +335,7 @@ void main() {
       // Act
       const all = StrokeSides.all(side);
       const symmetric = StrokeSides.symmetric(vertical: side, horizontal: other);
-      final between = StrokeSides.lerp(all, const StrokeSides.all(other), 0.5);
+      final between = StrokeSides.lerp(a: all, b: const StrokeSides.all(other), t: 0.5);
 
       // Assert
       expect(all.isUniform, isTrue);
@@ -353,8 +353,8 @@ void main() {
       const to = Backdrop(blurSigma: 20, tint: Fill.color(blue), refraction: 1, groupId: 'b');
 
       // Act
-      final early = Backdrop.lerp(from, to, 0.25);
-      final late = Backdrop.lerp(from, const Backdrop(blurSigma: 20), 0.75);
+      final early = Backdrop.lerp(a: from, b: to, t: 0.25);
+      final late = Backdrop.lerp(a: from, b: const Backdrop(blurSigma: 20), t: 0.75);
 
       // Assert
       expect(early.blurSigma, 5);
@@ -369,19 +369,17 @@ void main() {
   group('the other values', () {
     test('a haptic pattern lasts until its last beat, and an empty one not at all', () {
       // Arrange
-      const pattern = HapticPattern(
-        events: <HapticEvent>[
-          HapticEvent(time: Duration(milliseconds: 90), kind: HapticKind.heavy),
-          HapticEvent(time: Duration.zero, kind: HapticKind.light),
-        ],
-      );
+      const pattern = HapticPattern(<HapticEvent>[
+        HapticEvent(time: Duration(milliseconds: 90), kind: HapticKind.heavy),
+        HapticEvent(time: Duration.zero, kind: HapticKind.light),
+      ]);
 
       // Act
       final duration = pattern.duration;
 
       // Assert
       expect(duration, const Duration(milliseconds: 90));
-      expect(const HapticPattern(events: <HapticEvent>[]).duration, Duration.zero);
+      expect(const HapticPattern(<HapticEvent>[]).duration, Duration.zero);
     });
 
     test('a sound is one of the system or a file of the app', () {

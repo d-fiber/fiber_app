@@ -55,6 +55,6 @@ base mixin HasSymbol on Style {
   @override
   void props(ParityProps props) {
     super.props(props);
-    props.value('symbol', symbol);
+    props.value(name: 'symbol', value: symbol);
   }
 }

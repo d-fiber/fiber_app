@@ -55,6 +55,6 @@ base mixin HasWindow on Style {
   @override
   void props(ParityProps props) {
     super.props(props);
-    props.value('window', window);
+    props.value(name: 'window', value: window);
   }
 }

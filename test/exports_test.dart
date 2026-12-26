@@ -29,6 +29,7 @@
 
 import 'dart:io';
 
+import 'package:fiber_app/generated.dart' as generated;
 import 'package:fiber_app/mobile.dart';
 import 'package:fiber_app/strings.dart' as strings;
 import 'package:flutter_test/flutter_test.dart';
@@ -96,8 +97,8 @@ final class _CartLine with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('product', product)
-    ..value('sizes', sizes);
+    ..value(name: 'product', value: product)
+    ..value(name: 'sizes', value: sizes);
 }
 
 void main() {
@@ -150,10 +151,10 @@ void main() {
 
   test('of env, the library exports the annotations of the @Env classes', () {
     // Arrange
-    const env = Env(path: '.env');
+    const env = Env('.env');
 
     // Act
-    const key = EnvKey('API_URL', defaultValue: 'http://localhost');
+    const key = EnvKey(name: 'API_URL', defaultValue: 'http://localhost');
 
     // Assert
     expect(env.path, '.env');
@@ -245,8 +246,8 @@ void main() {
     await tester.pumpWidget(
       Column(
         children: [
-          logo.image(height: 24, fit: BoxFit.contain, errorBuilder: (context, error, stackTrace) => const SizedBox()),
-          icon.svg(height: 24, placeholderBuilder: (context) => const SizedBox()),
+          logo.image(height: 24, fit: BoxFit.contain, errorBuilder: (_, _, _) => const SizedBox()),
+          icon.svg(height: 24, placeholderBuilder: (_) => const SizedBox()),
         ],
       ),
     );
@@ -332,23 +333,32 @@ void main() {
       SystemNavigatorTransition,
       Observable<int>,
     ];
-    const functions = <Function>[
-      encodeRouteValue,
-      parseRouteBool,
-      parseRouteDateTime,
-      parseRouteDouble,
-      parseRouteDuration,
-      parseRouteEnum,
-      parseRouteInt,
-      parseRouteNum,
-      parseRouteUri,
-      routeLocation,
-      routeSegment,
-    ];
+    const functions = <Function>[encodeRouteValue, routeLocation, routeSegment];
 
     // Assert
     expect(types, hasLength(28));
-    expect(functions, hasLength(11));
+    expect(functions, hasLength(3));
+  });
+
+  test('of generated code, the library exports the parsers of the routes', () {
+    // Arrange
+    const parsers = <Function>[
+      generated.parseRouteBool,
+      generated.parseRouteDateTime,
+      generated.parseRouteDouble,
+      generated.parseRouteDuration,
+      generated.parseRouteEnum,
+      generated.parseRouteInt,
+      generated.parseRouteNum,
+      generated.parseRouteUri,
+    ];
+
+    // Act
+    final value = generated.parseRouteInt('42');
+
+    // Assert
+    expect(parsers, hasLength(8));
+    expect(value, 42);
   });
 
   test('Material and Cupertino come from material_ui and cupertino_ui, which Flutter deprecates its own for', () {
@@ -423,7 +433,7 @@ void main() {
         .where((match) => [...folders, 'values/kit_common'].contains(match[1]));
 
     // Act
-    final paths = [for (final match in exports) 'lib/src/${match[1]}/${match[2]}'];
+    final paths = exports.map((match) => 'lib/src/${match[1]}/${match[2]}').toList();
 
     // Assert
     for (final folder in folders) {
@@ -528,9 +538,7 @@ void main() {
     const bases = ['BaseBorders', 'BaseShadows', 'BaseOpacities', 'BaseSizes', 'BaseEasings'];
     final surface = File('lib/src/libraries/flutter_surface.dart').readAsStringSync();
     final parts = File('lib/src/theme/theme_parts.dart').readAsStringSync();
-    final families = [
-      for (final family in ['mobile', 'desktop', 'web']) File('lib/$family.dart').readAsStringSync(),
-    ];
+    final families = ['mobile', 'desktop', 'web'].map((family) => File('lib/$family.dart').readAsStringSync()).toList();
 
     // Act
     final shown = RegExp(r'\b(\w+),').allMatches(surface).map((match) => match[1]!).toList();

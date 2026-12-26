@@ -52,11 +52,11 @@ final class AdaptiveOffset with Parity {
   /// Whether the move across follows the reading direction.
   final bool? isDirectional;
 
-  /// The values given, the others left unset.
-  const AdaptiveOffset({required this.dx, required this.dy, this.isFractional, this.isDirectional});
-
   /// No move.
   static const AdaptiveOffset zero = AdaptiveOffset(dx: 0, dy: 0);
+
+  /// The values given, the others left unset.
+  const AdaptiveOffset({required this.dx, required this.dy, this.isFractional, this.isDirectional});
 
   /// The move in logical pixels, for a widget of [size] in [textDirection].
   Offset resolve({required Size size, required TextDirection textDirection}) {
@@ -68,12 +68,13 @@ final class AdaptiveOffset with Parity {
   }
 
   /// The move between [a] and [b] at [t], from 0, [a], to 1, [b].
-  factory AdaptiveOffset.lerp(AdaptiveOffset a, AdaptiveOffset b, double t) => AdaptiveOffset(
-    dx: a.dx + (b.dx - a.dx) * t,
-    dy: a.dy + (b.dy - a.dy) * t,
-    isFractional: t < 0.5 ? a.isFractional : b.isFractional,
-    isDirectional: t < 0.5 ? a.isDirectional : b.isDirectional,
-  );
+  factory AdaptiveOffset.lerp({required AdaptiveOffset a, required AdaptiveOffset b, required double t}) =>
+      AdaptiveOffset(
+        dx: a.dx + (b.dx - a.dx) * t,
+        dy: a.dy + (b.dy - a.dy) * t,
+        isFractional: t < 0.5 ? a.isFractional : b.isFractional,
+        isDirectional: t < 0.5 ? a.isDirectional : b.isDirectional,
+      );
 
   /// These values with those given changed; a function given sets its value, to null too.
   AdaptiveOffset copyWith({double? dx, double? dy, bool? Function()? isFractional, bool? Function()? isDirectional}) =>
@@ -96,8 +97,8 @@ final class AdaptiveOffset with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('dx', dx)
-    ..value('dy', dy)
-    ..value('isFractional', isFractional)
-    ..value('isDirectional', isDirectional);
+    ..value(name: 'dx', value: dx)
+    ..value(name: 'dy', value: dy)
+    ..value(name: 'isFractional', value: isFractional)
+    ..value(name: 'isDirectional', value: isDirectional);
 }

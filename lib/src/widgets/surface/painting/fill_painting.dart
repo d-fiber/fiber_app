@@ -41,17 +41,16 @@ import 'package:flutter/painting.dart';
 /// An image arrives after the first frame: [onChanged] asks the surface to paint again once it has.
 ///
 /// ```dart
-/// late final SurfaceImages _images = SurfaceImages(onChanged: () => setState(() {}));
+/// late final SurfaceImages _images = SurfaceImages(() => setState(() {}));
 /// ```
 @internal
 final class SurfaceImages {
   /// Called once an image is ready to paint.
   final VoidCallback onChanged;
-
   final Map<ImagePaint, DecorationImagePainter> _painters = <ImagePaint, DecorationImagePainter>{};
 
   /// No image loaded yet.
-  SurfaceImages({required this.onChanged});
+  SurfaceImages(this.onChanged);
 
   /// The painter of [image], loaded on the first call.
   DecorationImagePainter painterOf(ImagePaint image) => _painters.putIfAbsent(
@@ -90,8 +89,8 @@ final class SurfaceImages {
 /// paintFill(canvas, fill: look.fill!, path: path, rect: rect, textDirection: TextDirection.ltr, images: images);
 /// ```
 @internal
-void paintFill(
-  Canvas canvas, {
+void paintFill({
+  required Canvas canvas,
   required Fill fill,
   required Path path,
   required Rect rect,
@@ -119,7 +118,7 @@ void paintFill(
     case LayeredFill(:final layers):
       for (final layer in layers) {
         paintFill(
-          canvas,
+          canvas: canvas,
           fill: layer,
           path: path,
           rect: rect,
@@ -136,12 +135,12 @@ void paintFill(
       canvas
         ..save()
         ..clipPath(path)
-        ..drawVertices(_meshVertices(fill, rect), blendMode ?? BlendMode.srcOver, Paint())
+        ..drawVertices(_meshVertices(fill: fill, rect: rect), blendMode ?? BlendMode.srcOver, Paint())
         ..restore();
     case NoiseFill(:final base):
       if (base != null) {
         paintFill(
-          canvas,
+          canvas: canvas,
           fill: base,
           path: path,
           rect: rect,
@@ -150,12 +149,12 @@ void paintFill(
           blendMode: blendMode,
         );
       }
-      _paintNoise(canvas, fill, path, rect);
+      _paintNoise(canvas: canvas, fill: fill, path: path, rect: rect);
     case PatternFill():
-      _paintPattern(canvas, fill, path, rect, blendMode);
+      _paintPattern(canvas: canvas, fill: fill, path: path, rect: rect, blendMode: blendMode);
     case ShaderFill(:final fallback):
       paintFill(
-        canvas,
+        canvas: canvas,
         fill: fallback,
         path: path,
         rect: rect,
@@ -170,7 +169,7 @@ void paintFill(
           ..blendMode = mode
           ..color = Color.fromRGBO(0, 0, 0, opacity ?? 1),
       );
-      paintFill(canvas, fill: inner, path: path, rect: rect, textDirection: textDirection, images: images);
+      paintFill(canvas: canvas, fill: inner, path: path, rect: rect, textDirection: textDirection, images: images);
       canvas.restore();
   }
 }
@@ -178,19 +177,23 @@ void paintFill(
 /// A paint that strokes or fills with [fill]: its color, or a shader over [rect] for a gradient; the first color of
 /// any other fill, so that a line drawn with a pattern or an image still shows.
 @internal
-Paint paintOf(Fill fill, {required Rect rect, required TextDirection textDirection}) => switch (fill) {
+Paint paintOf({required Fill fill, required Rect rect, required TextDirection textDirection}) => switch (fill) {
   ColorFill(:final color) => Paint()..color = color,
   GradientFill() => Paint()..shader = fill.resolvedGradient.createShader(rect, textDirection: textDirection),
-  LayeredFill(:final layers) when layers.isNotEmpty => paintOf(layers.last, rect: rect, textDirection: textDirection),
-  ShaderFill(:final fallback) => paintOf(fallback, rect: rect, textDirection: textDirection),
-  BlendedFill(fill: final inner) => paintOf(inner, rect: rect, textDirection: textDirection),
+  LayeredFill(:final layers) when layers.isNotEmpty => paintOf(
+    fill: layers.last,
+    rect: rect,
+    textDirection: textDirection,
+  ),
+  ShaderFill(:final fallback) => paintOf(fill: fallback, rect: rect, textDirection: textDirection),
+  BlendedFill(fill: final inner) => paintOf(fill: inner, rect: rect, textDirection: textDirection),
   PatternFill(:final color) => Paint()..color = color,
   MeshFill(:final mesh) when mesh.colors.isNotEmpty => Paint()..color = mesh.colors.first,
-  NoiseFill(:final base?) => paintOf(base, rect: rect, textDirection: textDirection),
+  NoiseFill(:final base?) => paintOf(fill: base, rect: rect, textDirection: textDirection),
   _ => Paint()..color = const Color(0x00000000),
 };
 
-ui.Vertices _meshVertices(MeshFill fill, Rect rect) {
+ui.Vertices _meshVertices({required MeshFill fill, required Rect rect}) {
   final mesh = fill.mesh;
   final positions = <Offset>[];
   final colors = <Color>[];
@@ -218,7 +221,7 @@ ui.Vertices _meshVertices(MeshFill fill, Rect rect) {
   return ui.Vertices(ui.VertexMode.triangles, positions, colors: colors);
 }
 
-void _paintNoise(Canvas canvas, NoiseFill fill, Path path, Rect rect) {
+void _paintNoise({required Canvas canvas, required NoiseFill fill, required Path path, required Rect rect}) {
   final opacity = fill.opacity ?? 0;
   if (opacity <= 0) return;
   final grain = math.max<double>(fill.scale ?? 1, 0.5);
@@ -248,7 +251,13 @@ void _paintNoise(Canvas canvas, NoiseFill fill, Path path, Rect rect) {
     ..restore();
 }
 
-void _paintPattern(Canvas canvas, PatternFill fill, Path path, Rect rect, BlendMode? blendMode) {
+void _paintPattern({
+  required Canvas canvas,
+  required PatternFill fill,
+  required Path path,
+  required Rect rect,
+  required BlendMode? blendMode,
+}) {
   final spacing = math.max<double>(fill.spacing ?? 8, 1);
   final thickness = fill.thickness ?? 1;
   canvas
@@ -268,7 +277,7 @@ void _paintPattern(Canvas canvas, PatternFill fill, Path path, Rect rect, BlendM
     ..rotate(angle)
     ..translate(-center.dx, -center.dy);
   final area = Rect.fromCenter(center: center, width: reach * 2, height: reach * 2);
-  void lines({required double turn}) {
+  void lines(double turn) {
     canvas
       ..save()
       ..translate(center.dx, center.dy)
@@ -282,15 +291,15 @@ void _paintPattern(Canvas canvas, PatternFill fill, Path path, Rect rect, BlendM
 
   switch (fill.kind) {
     case PatternKind.stripes:
-      lines(turn: 0);
+      lines(0);
     case PatternKind.grid:
-      lines(turn: 0);
-      lines(turn: 0.25);
+      lines(0);
+      lines(0.25);
     case PatternKind.hatch:
-      lines(turn: 0.125);
+      lines(0.125);
     case PatternKind.crossHatch:
-      lines(turn: 0.125);
-      lines(turn: -0.125);
+      lines(0.125);
+      lines(-0.125);
     case PatternKind.dots:
       for (var y = area.top; y <= area.bottom; y += spacing) {
         for (var x = area.left; x <= area.right; x += spacing) {

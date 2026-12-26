@@ -82,29 +82,35 @@ final class DataClassSource {
   /// The declaration of the class, without the imports.
   String get declaration {
     final buffer = StringBuffer()
-      ..write(DocComment.summarized(doc, written: written.docOf(name), indent: 0).source)
+      ..write(DocComment.summarized(summary: doc, written: written.docOf(name), indent: 0).source)
       ..writeln('final class $name with Parity {');
     for (final field in fields) {
       buffer
-        ..write(DocComment.summarized(field.doc, written: written.docOf('$name.${field.name}'), indent: 2).source)
+        ..write(
+          DocComment.summarized(summary: field.doc, written: written.docOf('$name.${field.name}'), indent: 2).source,
+        )
         ..writeln('final ${_declared(field)} ${field.name};')
         ..writeln();
     }
     final isAnyRequired = fields.any((field) => field.isRequired);
     buffer
       ..write(
-        DocComment.kept(written.docOf('$name.new'), <String>[
-          if (isAnyRequired) 'The values given, the others left unset.' else 'Each value left unset unless given.',
-        ]).source,
+        DocComment.kept(
+          written: written.docOf('$name.new'),
+          lines: <String>[
+            if (isAnyRequired) 'The values given, the others left unset.' else 'Each value left unset unless given.',
+          ],
+        ).source,
       )
       ..writeln('const $name({')
-      ..writeAll(<String>[for (final field in fields) '${field.isRequired ? 'required ' : ''}this.${field.name},\n'])
+      ..writeAll(fields.map((field) => '${field.isRequired ? 'required ' : ''}this.${field.name},\n').toList())
       ..writeln('});')
       ..writeln()
       ..write(
-        DocComment.kept(written.docOf('$name.copyWith'), const <String>[
-          'These values with those given changed; a function given sets its value, to null too.',
-        ]).source,
+        DocComment.kept(
+          written: written.docOf('$name.copyWith'),
+          lines: const <String>['These values with those given changed; a function given sets its value, to null too.'],
+        ).source,
       )
       ..writeln('$name copyWith({')
       ..writeAll(<String>[
@@ -125,21 +131,23 @@ final class DataClassSource {
       ..writeln(');')
       ..writeln()
       ..write(
-        DocComment.kept(written.docOf('$name.merge'), const <String>[
-          'These values, with each value [other] sets taking the place of the one here.',
-        ]).source,
+        DocComment.kept(
+          written: written.docOf('$name.merge'),
+          lines: const <String>['These values, with each value [other] sets taking the place of the one here.'],
+        ).source,
       )
       ..writeln('$name merge($name? other) => other == null ? this : $name(')
-      ..writeAll(<String>[
-        for (final field in fields)
-          '${field.name}: other.${field.name}${field.isRequired ? '' : ' ?? ${field.name}'},\n',
-      ])
+      ..writeAll(
+        fields
+            .map((field) => '${field.name}: other.${field.name}${field.isRequired ? '' : ' ?? ${field.name}'},\n')
+            .toList(),
+      )
       ..writeln(');')
       ..writeln()
-      ..write(DocComment.kept(written.docOf('$name.props'), const <String>[]).source)
+      ..write(DocComment.kept(written: written.docOf('$name.props'), lines: const <String>[]).source)
       ..writeln('@override')
       ..write('void props(ParityProps props) => props')
-      ..writeAll(<String>[for (final field in fields) "..value('${field.name}', ${field.name})"])
+      ..writeAll(fields.map((field) => "..value(name: '${field.name}', value: ${field.name})").toList())
       ..writeln(';')
       ..writeln('}');
     return buffer.toString();
@@ -162,41 +170,44 @@ final class FacetMixinSource {
   final WrittenFile written;
 
   /// The mixin of [facet].
-  const FacetMixinSource(this.facet, {required this.written});
+  const FacetMixinSource({required this.facet, required this.written});
 
   /// The declaration of the mixin, without the imports.
   String get declaration {
     final field = facet.name;
     final mixin = facet.mixin;
     final spaced = ImportTable.snakeCase(field).replaceAll('_', ' ');
-    final doc = DocComment.kept(written.docOf(mixin), <String>[
-      'The $spaced facet of a style: a style that mixes it in lets the app',
-      'set its [$field], and its widget takes a `$field:` to change it on one screen.',
-      '',
-      '```dart',
-      'final class CardStyle extends Style with $mixin {',
-      '  @override',
-      '  final ${facet.className}? $field;',
-      '',
-      '  const CardStyle({this.$field});',
-      '}',
-      '```',
-    ]);
+    final doc = DocComment.kept(
+      written: written.docOf(mixin),
+      lines: <String>[
+        'The $spaced facet of a style: a style that mixes it in lets the app',
+        'set its [$field], and its widget takes a `$field:` to change it on one screen.',
+        '',
+        '```dart',
+        'final class CardStyle extends Style with $mixin {',
+        '  @override',
+        '  final ${facet.className}? $field;',
+        '',
+        '  const CardStyle({this.$field});',
+        '}',
+        '```',
+      ],
+    );
     return '${doc.source}'
         '@FacetMixin(FacetKind.$field)\n'
         'base mixin $mixin on Style {\n'
-        '${DocComment.kept(written.docOf('$mixin.$field'), <String>['The $field of the style, left to the widget when null.']).source}'
+        '${DocComment.kept(written: written.docOf('$mixin.$field'), lines: <String>['The $field of the style, left to the widget when null.']).source}'
         '${facet.className}? get $field;\n'
         '\n'
-        '${DocComment.kept(written.docOf('$mixin.facets'), const <String>[]).source}'
+        '${DocComment.kept(written: written.docOf('$mixin.facets'), lines: const <String>[]).source}'
         '@override\n'
         'List<FacetKind> get facets => <FacetKind>[...super.facets, FacetKind.$field];\n'
         '\n'
-        '${DocComment.kept(written.docOf('$mixin.props'), const <String>[]).source}'
+        '${DocComment.kept(written: written.docOf('$mixin.props'), lines: const <String>[]).source}'
         '@override\n'
         'void props(ParityProps props) {\n'
         'super.props(props);\n'
-        "props.value('$field', $field);\n"
+        "props.value(name: '$field', value: $field);\n"
         '}\n'
         '}\n';
   }
@@ -220,31 +231,34 @@ final class FacetKindSource {
   final WrittenFile written;
 
   /// The enum of [facets].
-  const FacetKindSource(this.facets, {required this.written});
+  const FacetKindSource({required this.facets, required this.written});
 
   /// The declaration of the enum, without the imports.
   String get declaration {
     final buffer = StringBuffer()
       ..write(
-        DocComment.kept(written.docOf('FacetKind'), const <String>[
-          'What a facet of a style is about: its size, its border, its feedback and',
-          'every other aspect a widget lets the app change.',
-          '',
-          'It is the one list that fiber_app, the build of the widgets of the app',
-          'and fiber forge agree on: each kind gives the name of the parameter the',
-          'build writes, the families of devices it is written for, and the fields',
-          'of its facet.',
-          '',
-          '```dart',
-          'FacetKind.pointer.isWrittenFor(PlatformFamily.mobile); // false',
-          "FacetKind.border.fields; // ['sides', 'isPaintedOverContent']",
-          '```',
-        ]).source,
+        DocComment.kept(
+          written: written.docOf('FacetKind'),
+          lines: const <String>[
+            'What a facet of a style is about: its size, its border, its feedback and',
+            'every other aspect a widget lets the app change.',
+            '',
+            'It is the one list that fiber_app, the build of the widgets of the app',
+            'and fiber forge agree on: each kind gives the name of the parameter the',
+            'build writes, the families of devices it is written for, and the fields',
+            'of its facet.',
+            '',
+            '```dart',
+            'FacetKind.pointer.isWrittenFor(PlatformFamily.mobile); // false',
+            "FacetKind.border.fields; // ['sides', 'isPaintedOverContent']",
+            '```',
+          ],
+        ).source,
       )
       ..writeln('enum FacetKind {');
     for (final facet in facets) {
       final doc = DocComment.summarized(
-        facet.doc,
+        summary: facet.doc,
         written: written.docOf('FacetKind.${facet.name}'),
         indent: 2,
         rest: <String>['Held by `${facet.className}`, set through the mixin `${facet.mixin}`.'],
@@ -255,42 +269,50 @@ final class FacetKindSource {
           : '<PlatformFamily>[${facet.families.map((family) => 'PlatformFamily.${family.name}').join(', ')}]';
       buffer
         ..write(doc.source)
-        ..write("${facet.name}('${facet.name}', families: $families, fields: <String>[")
+        ..write("${facet.name}(parameterName: '${facet.name}', families: $families, fields: <String>[")
         ..write(facet.fields.map((field) => "'${field.name}'").join(', '))
         ..writeln(facet == facets.last ? ']);' : ']),')
         ..writeln();
     }
     buffer
       ..write(
-        DocComment.kept(written.docOf('FacetKind.parameterName'), const <String>[
-          'The name of the field of a style that holds the facet, and of the',
-          'parameter of a generated widget that changes it.',
-        ]).source,
+        DocComment.kept(
+          written: written.docOf('FacetKind.parameterName'),
+          lines: const <String>[
+            'The name of the field of a style that holds the facet, and of the',
+            'parameter of a generated widget that changes it.',
+          ],
+        ).source,
       )
       ..writeln('final String parameterName;')
       ..writeln()
       ..write(
-        DocComment.kept(written.docOf('FacetKind.families'), const <String>[
-          'The families of devices the facet is written for: a phone has no',
-          'mouse, a computer nothing to vibrate.',
-        ]).source,
+        DocComment.kept(
+          written: written.docOf('FacetKind.families'),
+          lines: const <String>[
+            'The families of devices the facet is written for: a phone has no',
+            'mouse, a computer nothing to vibrate.',
+          ],
+        ).source,
       )
       ..writeln('final List<PlatformFamily> families;')
       ..writeln()
       ..write(
-        DocComment.kept(written.docOf('FacetKind.fields'), const <String>[
-          'The names of the fields of the facet, in the order they are declared.',
-        ]).source,
+        DocComment.kept(
+          written: written.docOf('FacetKind.fields'),
+          lines: const <String>['The names of the fields of the facet, in the order they are declared.'],
+        ).source,
       )
       ..writeln('final List<String> fields;')
       ..writeln()
-      ..write(DocComment.kept(written.docOf('FacetKind.new'), const <String>[]).source)
-      ..writeln('const FacetKind(this.parameterName, {required this.families, required this.fields});')
+      ..write(DocComment.kept(written: written.docOf('FacetKind.new'), lines: const <String>[]).source)
+      ..writeln('const FacetKind({required this.parameterName, required this.families, required this.fields});')
       ..writeln()
       ..write(
-        DocComment.kept(written.docOf('FacetKind.isWrittenFor'), const <String>[
-          'Whether the facet is written for an app of [family].',
-        ]).source,
+        DocComment.kept(
+          written: written.docOf('FacetKind.isWrittenFor'),
+          lines: const <String>['Whether the facet is written for an app of [family].'],
+        ).source,
       )
       ..writeln('bool isWrittenFor(PlatformFamily family) => families.contains(family);')
       ..writeln('}');

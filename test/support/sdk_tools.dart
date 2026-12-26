@@ -59,9 +59,7 @@ String get _flutterRoot {
 
 /// The first folder from [folder] up that holds `bin/flutter`.
 String _rootAbove(String folder) {
-  if (File(p.join(folder, 'bin', _named('flutter'))).existsSync()) {
-    return folder;
-  }
+  if (File(p.join(folder, 'bin', _named('flutter'))).existsSync()) return folder;
   final parent = p.dirname(folder);
   if (parent == folder) {
     throw const FileSystemException('No Flutter SDK above the test runner.');

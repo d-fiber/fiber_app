@@ -43,7 +43,7 @@ import 'package:flutter/foundation.dart';
 ///
 /// ```dart
 /// motions.move(motions: style.motion.properties, from: before, to: now, isMotionReduced: false, isFaded: false);
-/// SurfaceLook.lerp(from, to, spatial: s, effects: e, properties: motions.progress);
+/// SurfaceLook.lerp(a: from, b: to, spatial: s, effects: e, properties: motions.progress);
 /// ```
 @internal
 final class PropertyMotions {
@@ -52,7 +52,6 @@ final class PropertyMotions {
     AnimatedProperty.shape,
     AnimatedProperty.transform,
   ];
-
   final TickerProvider _vsync;
   final Map<AnimatedProperty, AnimationController> _controllers = <AnimatedProperty, AnimationController>{};
   final Map<AnimatedProperty, SurfaceMotion> _moving = <AnimatedProperty, SurfaceMotion>{};
@@ -92,9 +91,7 @@ final class PropertyMotions {
         isLeaving = isLeft && !isEntered;
       }
       final move = SurfaceMotion.of(isLeaving ? reversed(motion.motion) : motion.motion);
-      final shown = isMotionReduced
-          ? move.reduced(isFaded: isFaded && !spatialProperties.contains(motion.property))
-          : move;
+      final shown = isMotionReduced ? move.reduced(isFaded && !spatialProperties.contains(motion.property)) : move;
       final controller = _controllers.putIfAbsent(
         motion.property,
         () => AnimationController(vsync: _vsync, value: 1, duration: Duration.zero),

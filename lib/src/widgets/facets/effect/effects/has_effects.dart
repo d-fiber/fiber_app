@@ -55,6 +55,6 @@ base mixin HasEffects on Style {
   @override
   void props(ParityProps props) {
     super.props(props);
-    props.value('effects', effects);
+    props.value(name: 'effects', value: effects);
   }
 }

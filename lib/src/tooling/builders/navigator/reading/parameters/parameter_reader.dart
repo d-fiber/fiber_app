@@ -39,7 +39,7 @@ import 'package:source_gen/source_gen.dart';
 /// [ViewParameter]s its route passes, refusing those a URL cannot carry.
 ///
 /// ```dart
-/// final parameters = const ParameterReader('StoreView').readAll(constructor);
+/// final parameters = const ParameterReader('StoreView').read(constructor);
 /// ```
 final class ParameterReader {
   /// The class of the view.
@@ -57,9 +57,9 @@ final class ParameterReader {
   ///
   /// Throws a `ParameterRefusal` for the first parameter the route cannot
   /// pass.
-  List<ViewParameter> readAll(ConstructorElement constructor) => [
+  List<ViewParameter> read(ConstructorElement constructor) => [
     for (final parameter in constructor.formalParameters)
-      if (!_isKey(parameter)) read(parameter),
+      if (!_isKey(parameter)) parameterOf(parameter),
   ];
 
   /// [parameter] as its route passes it: in the path when it is required
@@ -68,7 +68,7 @@ final class ParameterReader {
   /// Throws a `ParameterRefusal` when the route cannot pass it: positional,
   /// named like the generated code needs, or of a type a URL cannot hold or
   /// the generated file cannot name.
-  ViewParameter read(FormalParameterElement parameter) {
+  ViewParameter parameterOf(FormalParameterElement parameter) {
     checkParameter(parameter: parameter, view: view);
     final urlType = UrlType.of(parameter: parameter, view: view);
     final namer = TypeNamer(parameter: parameter, view: view);

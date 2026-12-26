@@ -49,5 +49,5 @@ final class AssetSoundRef extends SoundRef {
       playBrowserSound(asset: path, volume: volume);
 
   @override
-  void props(ParityProps props) => props.value('path', path);
+  void props(ParityProps props) => props.value(name: 'path', value: path);
 }

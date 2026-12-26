@@ -164,7 +164,7 @@ void main() {
         _ltr(
           Provider<_ProviderVisual>.value(
             value: p,
-            builder: (context, provider, child) => Center(
+            builder: (_, _, _) => Center(
               child: ProviderOpacity<_ProviderVisual>(
                 opacity: (p) {
                   reads++;
@@ -237,7 +237,7 @@ void main() {
         _ltr(
           Provider<_ProviderVisual>.value(
             value: p,
-            builder: (context, provider, child) => ProviderOpacity<_ProviderVisual>(
+            builder: (_, _, _) => ProviderOpacity<_ProviderVisual>(
               opacity: (p) {
                 reads++;
                 return p.state.opacity;
@@ -271,8 +271,8 @@ void main() {
         _ltr(
           Provider<_ProviderVisual>.value(
             value: p,
-            builder: (context, provider, child) => StatefulBuilder(
-              builder: (context, set) {
+            builder: (_, _, _) => StatefulBuilder(
+              builder: (_, set) {
                 setOuter = set;
                 return TickerMode(
                   enabled: isEnabled,
@@ -341,7 +341,7 @@ void main() {
       Widget app(_ProviderVisual p) => _ltr(
         Provider<_ProviderVisual>.value(
           value: p,
-          builder: (context, provider, child) =>
+          builder: (_, _, _) =>
               ProviderOpacity<_ProviderVisual>(opacity: (p) => p.state.opacity, child: const SizedBox()),
         ),
       );
@@ -419,15 +419,15 @@ void main() {
         _ltr(
           Provider<_ProviderVisual>.value(
             value: p,
-            builder: (context, provider, child) => StatefulBuilder(
-              builder: (context, set) {
+            builder: (_, _, _) => StatefulBuilder(
+              builder: (_, set) {
                 setOuter = set;
                 if (isNotifyingInBuild) {
                   isNotifyingInBuild = false;
                   p.setOpacity(0.3);
                 }
                 return LayoutBuilder(
-                  builder: (context, constraints) {
+                  builder: (_, _) {
                     if (isNotifyingInLayout) {
                       isNotifyingInLayout = false;
                       p.setOpacity(0.7);
@@ -467,7 +467,7 @@ void main() {
         _ltr(
           Provider<_ProviderVisual>.value(
             value: p,
-            builder: (context, provider, child) => ProviderBuilder<_ProviderVisual>(
+            builder: (_, _, _) => ProviderBuilder<_ProviderVisual>(
               select: (p) => p.state.items.length,
               builder: (p) => Column(
                 children: [
@@ -508,8 +508,8 @@ void main() {
         _ltr(
           Provider<_ProviderVisual>.value(
             value: p,
-            builder: (context, provider, child) => StatefulBuilder(
-              builder: (context, set) {
+            builder: (_, _, _) => StatefulBuilder(
+              builder: (_, set) {
                 setOuter = set;
                 return TickerMode(
                   enabled: isEnabled,
@@ -566,7 +566,7 @@ void main() {
         _ltr(
           Provider(
             create: (_) => _ValuesNotifier(),
-            builder: (context, provider, child) => _ParentNotifyingDuringBuild(
+            builder: (_, _, _) => _ParentNotifyingDuringBuild(
               key: key,
               child: () => ProviderOpacity<_ValuesNotifier>(opacity: (p) => p.state.v / 10, child: const SizedBox()),
             ),
@@ -593,7 +593,7 @@ void main() {
         _ltr(
           Provider.value(
             value: n,
-            builder: (context, provider, child) =>
+            builder: (_, _, _) =>
                 ProviderOpacity<_ValuesNotifier>(opacity: (p) => p.state.list[1] / 10, child: const SizedBox()),
           ),
         ),

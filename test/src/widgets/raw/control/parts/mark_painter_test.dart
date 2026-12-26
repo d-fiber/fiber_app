@@ -39,13 +39,13 @@ final class _Square extends ShapePath {
   const _Square();
 
   @override
-  Path pathOf(Rect rect, {TextDirection? textDirection}) => Path()..addRect(rect);
+  Path pathOf({required Rect rect, TextDirection? textDirection}) => Path()..addRect(rect);
 
   @override
   void props(ParityProps props) {}
 }
 
-MarkPainter _painter(Mark mark, {double progress = 1, ShapePath? path}) =>
+MarkPainter _painter({required Mark mark, double progress = 1, ShapePath? path}) =>
     MarkPainter(mark: mark, path: path, color: const Color(0xFF000000), strokeWidth: 2, progress: progress);
 
 Future<int> _inkOf(MarkPainter painter) async {
@@ -70,11 +70,11 @@ void main() {
 
     // Act
     for (final mark in Mark.values) {
-      full[mark] = await _inkOf(_painter(mark, path: const _Square()));
+      full[mark] = await _inkOf(_painter(mark: mark, path: const _Square()));
     }
-    final half = await _inkOf(_painter(Mark.check, progress: 0.5));
-    final crossed = await _inkOf(_painter(Mark.cross, progress: 0.3));
-    final unstarted = await _inkOf(_painter(Mark.dot, progress: 0));
+    final half = await _inkOf(_painter(mark: Mark.check, progress: 0.5));
+    final crossed = await _inkOf(_painter(mark: Mark.cross, progress: 0.3));
+    final unstarted = await _inkOf(_painter(mark: Mark.dot, progress: 0));
 
     // Assert
     expect(full[Mark.none], 0);
@@ -89,14 +89,14 @@ void main() {
 
   test('repaints when a value it paints changes', () {
     // Arrange
-    final painter = _painter(Mark.check);
+    final painter = _painter(mark: Mark.check);
 
     // Act
-    final same = painter.shouldRepaint(_painter(Mark.check));
-    final other = painter.shouldRepaint(_painter(Mark.check, progress: 0.5));
+    final isSameRepainted = painter.shouldRepaint(_painter(mark: Mark.check));
+    final isOtherRepainted = painter.shouldRepaint(_painter(mark: Mark.check, progress: 0.5));
 
     // Assert
-    expect(same, isFalse);
-    expect(other, isTrue);
+    expect(isSameRepainted, isFalse);
+    expect(isOtherRepainted, isTrue);
   });
 }

@@ -27,17 +27,10 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/widgets/raw/text/read_more.dart';
-import 'package:flutter/widgets.dart';
+part of '../read_more_trigger.dart';
 
-/// The button a [ReadMore.fade] shows under the text instead of its
-/// own: [isOpen] says whether the text is open, and [toggle] opens or
-/// closes it.
-///
-/// ```dart
-/// ReadMore.fade(
-///   more: S.common.readMore,
-///   button: ({required isOpen, required toggle}) => Button.text(S.common.readMore, onTap: toggle),
-/// );
-/// ```
-typedef ReadMoreButton = Widget Function({required bool isOpen, required VoidCallback toggle});
+/// A [ReadMoreTrigger.text]: the words of `more`.
+final class TextReadMoreTrigger extends ReadMoreTrigger {
+  /// The words of `more`, in the color of the text.
+  const TextReadMoreTrigger() : super._();
+}

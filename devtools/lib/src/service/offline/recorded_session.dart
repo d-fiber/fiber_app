@@ -65,7 +65,7 @@ final class RecordedSession {
     return RecordedSession(
       stats: StatsSnapshot.fromJson(decodeExtensionResult(json['stats'])),
       overlay: OverlayStatus.fromJson(decodeExtensionResult(json['overlay'])),
-      events: [for (final event in lenientObjects(json['events'])) RecordedEvent.fromJson(event)],
+      events: lenientObjects(json['events']).map(RecordedEvent.fromJson).toList(),
     );
   }
 

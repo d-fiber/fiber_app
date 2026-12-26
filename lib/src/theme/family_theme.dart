@@ -36,33 +36,23 @@ import 'package:fiber_app/src/theme/foundation/fonts/theme_font_family.dart';
 import 'package:fiber_app/src/theme/foundation/springs/base_springs.dart';
 import 'package:fiber_app/src/theme/foundation/springs/standard_springs.dart';
 import 'package:fiber_app/src/theme/tokens/color/colors/base_colors.dart';
-import 'package:fiber_app/src/theme/tokens/color/opacities/base_opacities.dart';
-import 'package:fiber_app/src/theme/tokens/color/shadows/base_shadows.dart';
 import 'package:fiber_app/src/theme/tokens/interaction/family_interaction.dart';
-import 'package:fiber_app/src/theme/tokens/motion/easings/base_easings.dart';
 import 'package:fiber_app/src/theme/tokens/motion/transitions/base_transitions.dart';
-import 'package:fiber_app/src/theme/tokens/space/layout/base_layout.dart';
-import 'package:fiber_app/src/theme/tokens/space/scales/base_borders.dart';
-import 'package:fiber_app/src/theme/tokens/space/scales/base_durations.dart';
-import 'package:fiber_app/src/theme/tokens/space/scales/base_radii.dart';
-import 'package:fiber_app/src/theme/tokens/space/scales/base_spacing.dart';
-import 'package:fiber_app/src/theme/tokens/space/sizes/base_sizes.dart';
 import 'package:fiber_app/src/theme/tokens/typography/default_font.dart';
 import 'package:flutter/painting.dart';
 
-/// The look of an app made for one family of devices, from its thirteen
-/// parts: its colors, its fonts, its interaction, its spaces, its radii,
-/// its borders, its shadows, its opacities, its sizes, its durations, its
-/// easings, its layout and its transitions.
+/// The look of an app made for one family of devices, from the parts the
+/// root of the app draws with: its colors, its fonts, its interaction, its
+/// transitions and its springs.
 ///
 /// Each family library names it `BaseTheme`. The app declares every part
 /// of its theme as a constant of its `Theme`, which the screens read, and
-/// gives every one of them to this constructor the same way, so that the
-/// theme the root of the app holds is the whole theme of the app. The root of the app reads
-/// the parts it draws with: the background and the body text, the colors
-/// and the scroll bars of the interaction, and the change of mode of the
-/// transitions. It draws nothing with the other parts, which only the
-/// screens read.
+/// gives this constructor the parts the root of the app draws with: the
+/// background and the body text, the colors and the scroll bars of the
+/// interaction, and the change of mode of the transitions. The spaces, the
+/// radii, the borders, the shadows, the opacities, the sizes, the
+/// durations, the easings and the layout are only read by the screens,
+/// through `Theme`.
 ///
 /// [F] is the fonts of the family and [I] its interaction, so that a
 /// mobile app only gives the fonts and the interaction of the mobile theme
@@ -76,56 +66,18 @@ abstract base class FamilyTheme<F extends FamilyFonts, I extends FamilyInteracti
   final BaseColors _colors;
   final F _fonts;
   final I _interaction;
-  // Held so that the theme holds every part, given the same way as the others; the root of the app draws nothing with it.
-  // ignore: unused_field
-  final BaseSpacing _spacing;
-  // Held so that the theme holds every part, given the same way as the others; the root of the app draws nothing with it.
-  // ignore: unused_field
-  final BaseRadii _radii;
-  // Held so that the theme holds every part, given the same way as the others; the root of the app draws nothing with it.
-  // ignore: unused_field
-  final BaseBorders _borders;
-  // Held so that the theme holds every part, given the same way as the others; the root of the app draws nothing with it.
-  // ignore: unused_field
-  final BaseShadows _shadows;
-  // Held so that the theme holds every part, given the same way as the others; the root of the app draws nothing with it.
-  // ignore: unused_field
-  final BaseOpacities _opacities;
-  // Held so that the theme holds every part, given the same way as the others; the root of the app draws nothing with it.
-  // ignore: unused_field
-  final BaseSizes _sizes;
-  // Held so that the theme holds every part, given the same way as the others; the root of the app draws nothing with it.
-  // ignore: unused_field
-  final BaseDurations _durations;
-  // Held so that the theme holds every part, given the same way as the others; the root of the app draws nothing with it.
-  // ignore: unused_field
-  final BaseEasings _easings;
-  // Held so that the theme holds every part, given the same way as the others; the root of the app draws nothing with it.
-  // ignore: unused_field
-  final BaseLayout _layout;
   final BaseTransitions _transitions;
   final BaseSprings _springs;
 
   /// The theme of an app, from its `colors`, its `fonts`, its
-  /// `interaction`, its `spacing`, its `radii`, its `borders`, its
-  /// `shadows`, its `opacities`, its `sizes`, its `durations`, its
-  /// `easings`, its `layout` and its `transitions`, for an app of a family
+  /// `interaction` and its `transitions`, for an app of a family
   /// of devices, whose guidelines give the body text, and its `springs`,
   /// the standard ones when not given.
-  const FamilyTheme(
-    this._family, {
+  const FamilyTheme({
+    required this._family,
     required this._colors,
     required this._fonts,
     required this._interaction,
-    required this._spacing,
-    required this._radii,
-    required this._borders,
-    required this._shadows,
-    required this._opacities,
-    required this._sizes,
-    required this._durations,
-    required this._easings,
-    required this._layout,
     required this._transitions,
     this._springs = const StandardSprings(),
   });
@@ -138,7 +90,7 @@ abstract base class FamilyTheme<F extends FamilyFonts, I extends FamilyInteracti
 
   @override
   TextStyle get textStyle =>
-      DefaultFont.of(_family, platform: ShownTheme.current.platform).copyWith(color: _colors.text.primary);
+      DefaultFont.of(family: _family, platform: ShownTheme.current.platform).copyWith(color: _colors.text.primary);
 
   @override
   ThemeFontFamily get fontFamily => _fonts.family;

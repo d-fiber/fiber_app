@@ -102,9 +102,7 @@ _Reason _reasonOf({required ConsumerRecord record, required NotifierRecord notif
   final widget = build.state.widget;
   final lastNotifierId = record.lastNotifierId;
   final lastWidget = record.lastWidget;
-  if (build.isFirstBuild ?? lastWidget == null) {
-    return const _Reason(reason: RebuildReason.firstBuild);
-  }
+  if (build.isFirstBuild ?? lastWidget == null) return const _Reason(reason: RebuildReason.firstBuild);
   if (lastNotifierId != null && lastNotifierId != notifier.id) {
     return const _Reason(reason: RebuildReason.notifierChanged);
   }
@@ -116,19 +114,13 @@ _Reason _reasonOf({required ConsumerRecord record, required NotifierRecord notif
       childNote: _childNote(before: record.lastChild, after: build.child),
     );
   }
-  if (record.isShown) {
-    return _Reason(reason: RebuildReason.shownAgain, changes: diff());
-  }
+  if (record.isShown) return _Reason(reason: RebuildReason.shownAgain, changes: diff());
   if (build.isSelecting) {
-    if (diff() case final changes?) {
-      return _Reason(reason: RebuildReason.selectChanged, changes: changes);
-    }
+    if (diff() case final changes?) return _Reason(reason: RebuildReason.selectChanged, changes: changes);
   }
   // Same notifier as the last build here: the notifies since are its own.
   final notifies = notifier.totalNotifies - record.notifiesSeen;
-  if (!build.isSelecting && notifies > 0) {
-    return const _Reason(reason: RebuildReason.noSelect);
-  }
+  if (!build.isSelecting && notifies > 0) return const _Reason(reason: RebuildReason.noSelect);
   return const _Reason(reason: RebuildReason.other);
 }
 

@@ -76,7 +76,7 @@ void main() {
     const csv = 'group;id;en\ncommon;a;A\r\ncommon;b;B\rcommon;c;C';
 
     // Act
-    final ids = [for (final string in StringTable.parse(csv).groups.single.strings) string.id];
+    final ids = StringTable.parse(csv).groups.single.strings.map((string) => string.id).toList();
 
     // Assert
     expect(ids, ['a', 'b', 'c']);
@@ -214,7 +214,7 @@ void main() {
     const csv = 'group;id;new;for;in;do;tag;int\ncommon;next;a;b;c;d;e;f\n';
 
     // Act
-    final names = [for (final language in StringTable.parse(csv).languages) language.memberName];
+    final names = StringTable.parse(csv).languages.map((language) => language.memberName).toList();
 
     // Assert
     expect(names, ['languageNew', 'languageFor', 'languageIn', 'languageDo', 'languageTag', 'int']);

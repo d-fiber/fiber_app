@@ -55,6 +55,6 @@ base mixin HasAccessibility on Style {
   @override
   void props(ParityProps props) {
     super.props(props);
-    props.value('accessibility', accessibility);
+    props.value(name: 'accessibility', value: accessibility);
   }
 }

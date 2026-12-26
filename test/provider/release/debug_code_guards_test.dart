@@ -73,9 +73,7 @@ void main() {
     for (final path in _filesCallingDebugHooks) {
       final lines = File(path).readAsLinesSync();
       for (var i = 0; i < lines.length; i++) {
-        if (!hook.hasMatch(lines[i]) || lines[i].trimLeft().startsWith('//')) {
-          continue;
-        }
+        if (!hook.hasMatch(lines[i]) || lines[i].trimLeft().startsWith('//')) continue;
         final first = i < _linesBeforeTheCallThatMayHoldTheGuard ? 0 : i - _linesBeforeTheCallThatMayHoldTheGuard;
         final context = lines.sublist(first, i + 1).join('\n');
         expect(context, contains('kDebugMode'), reason: '$path:${i + 1} calls a debug hook without kDebugMode');

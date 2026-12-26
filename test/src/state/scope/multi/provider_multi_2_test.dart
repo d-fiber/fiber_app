@@ -31,7 +31,7 @@ import 'package:fiber_app/mobile.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../../../provider/support/test_watch.dart';
+import '../../../../provider/support/test_select.dart';
 
 final class _CountState {
   int value = 0;
@@ -74,7 +74,7 @@ final class _Follower extends ProviderNotifier<_CountState> {
 Widget _wrap(Widget child) => Directionality(textDirection: TextDirection.ltr, child: child);
 
 Widget _counterView({required String name, required _Counter counter, required List<int> builds, required int i}) =>
-    counter.watch(
+    counter.select(
       select: (s) => s.value,
       builder: (value) {
         builds[i]++;
@@ -92,7 +92,7 @@ void main() {
         ProviderMulti2.withContext(
           create1: (_) => _C1(),
           create2: (context) => _Follower(context.read<_C1>()),
-          builder: (context, provider1, provider2) {
+          builder: (_, provider1, provider2) {
             first = provider1;
             second = provider2;
             return const SizedBox.shrink();
@@ -120,7 +120,7 @@ void main() {
         ProviderMulti2(
           create1: _C1.new,
           create2: _C2.new,
-          builder: (context, provider1, provider2) {
+          builder: (_, provider1, provider2) {
             screenBuilds++;
             first = provider1;
             second = provider2;
@@ -152,13 +152,7 @@ void main() {
   testWidgets('two notifiers of the same type are rejected', (tester) async {
     // Act
     await tester.pumpWidget(
-      _wrap(
-        ProviderMulti2(
-          create1: _C1.new,
-          create2: _C1.new,
-          builder: (context, provider1, provider2) => const SizedBox(),
-        ),
-      ),
+      _wrap(ProviderMulti2(create1: _C1.new, create2: _C1.new, builder: (_, _, _) => const SizedBox())),
     );
 
     // Assert

@@ -54,13 +54,11 @@ final class ProviderMulti2<P1 extends ChangeNotifier, P2 extends ChangeNotifier>
   /// Creates notifier 1, once, or null when the screen is built with
   /// [ProviderMulti2.withContext].
   final P1 Function()? create1;
-
   final P1 Function(BuildContext context)? _create1WithContext;
 
   /// Creates notifier 2, once, or null when the screen is built with
   /// [ProviderMulti2.withContext].
   final P2 Function()? create2;
-
   final P2 Function(BuildContext context)? _create2WithContext;
 
   /// Builds the screen once. Never rebuilt by `notifyListeners()`.

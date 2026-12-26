@@ -46,7 +46,7 @@ final class ImportTable {
   const ImportTable._(this.libraries);
 
   /// The libraries of the types of [spec], with those `flutter_surface.dart` shows in [flutterSurface], its source.
-  factory ImportTable.of(Spec spec, {required String flutterSurface}) {
+  factory ImportTable.of({required Spec spec, required String flutterSurface}) {
     final libraries = <String, String>{};
     final unit = parseString(content: flutterSurface, throwIfDiagnostics: false).unit;
     for (final directive in unit.directives.whereType<ExportDirective>()) {
@@ -60,8 +60,10 @@ final class ImportTable {
     }
     for (final value in spec.values) {
       if (value.file.isNotEmpty) libraries[value.name] = packageOf(value.file);
-      for (final variant in value.variants) {
-        libraries[variant.name] = packageOf(value.file);
+      if (value is SealedValueSpec) {
+        for (final variant in value.variants) {
+          libraries[variant.name] = packageOf(value.file);
+        }
       }
     }
     for (final value in spec.enums) {
@@ -92,11 +94,15 @@ final class ImportTable {
   ///
   /// A name of a built-in type, such as `double`, imports nothing; any other name without a library of its own
   /// imports `package:flutter/widgets.dart`. The file never imports itself.
-  String directivesFor(Iterable<String> names, {required String file, Iterable<String> extra = const <String>[]}) {
+  String directivesFor({
+    required Iterable<String> names,
+    required String file,
+    Iterable<String> extra = const <String>[],
+  }) {
     final own = packageOf(file);
     final uris = <String>{...extra};
     for (final name in names) {
-      if (DartCoreTypes.builtIn.contains(name)) continue;
+      if (dartCoreTypes.contains(name)) continue;
       uris.add(libraries[name] ?? 'package:flutter/widgets.dart');
     }
     uris.remove(own);
@@ -110,24 +116,21 @@ final class ImportTable {
 }
 
 /// The names of the types every Dart file knows without an import.
-abstract final class DartCoreTypes {
-  /// The built-in types of Dart.
-  static const List<String> builtIn = <String>[
-    'bool',
-    'int',
-    'double',
-    'num',
-    'String',
-    'Object',
-    'List',
-    'Map',
-    'Set',
-    'Iterable',
-    'Duration',
-    'DateTime',
-    'Uri',
-    'Function',
-    'dynamic',
-    'void',
-  ];
-}
+const List<String> dartCoreTypes = <String>[
+  'bool',
+  'int',
+  'double',
+  'num',
+  'String',
+  'Object',
+  'List',
+  'Map',
+  'Set',
+  'Iterable',
+  'Duration',
+  'DateTime',
+  'Uri',
+  'Function',
+  'dynamic',
+  'void',
+];

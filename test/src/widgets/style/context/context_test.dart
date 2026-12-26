@@ -51,12 +51,12 @@ void main() {
     const condition = ContextCondition();
 
     // Act
-    final matchesNone = condition.matches(ResolveContext.none);
-    final matchesFull = condition.matches(full);
+    final isNoneMatched = condition.matches(ResolveContext.none);
+    final isFullMatched = condition.matches(full);
 
     // Assert
-    expect(matchesNone, isTrue);
-    expect(matchesFull, isTrue);
+    expect(isNoneMatched, isTrue);
+    expect(isFullMatched, isTrue);
   });
 
   test('a condition with every field matches the context that meets them all', () {
@@ -75,10 +75,10 @@ void main() {
     );
 
     // Act
-    final matches = condition.matches(full);
+    final isMatched = condition.matches(full);
 
     // Assert
-    expect(matches, isTrue);
+    expect(isMatched, isTrue);
   });
 
   test('a condition fails as soon as one field is not met', () {
@@ -97,10 +97,10 @@ void main() {
     ];
 
     // Act
-    final matches = conditions.map((condition) => condition.matches(full)).toList();
+    final matchResults = conditions.map((condition) => condition.matches(full)).toList();
 
     // Assert
-    expect(matches, everyElement(isFalse));
+    expect(matchResults, everyElement(isFalse));
   });
 
   test('a condition on something the context does not know does not match', () {
@@ -114,10 +114,10 @@ void main() {
     ];
 
     // Act
-    final matches = conditions.map((condition) => condition.matches(ResolveContext.none)).toList();
+    final isMatched = conditions.map((condition) => condition.matches(ResolveContext.none)).toList();
 
     // Assert
-    expect(matches, everyElement(isFalse));
+    expect(isMatched, everyElement(isFalse));
   });
 
   test('copyWith of ContextCondition sets the fields given, to null too', () {

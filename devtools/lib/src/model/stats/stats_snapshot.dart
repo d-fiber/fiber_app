@@ -73,8 +73,8 @@ final class StatsSnapshot with Parity {
   factory StatsSnapshot.fromJson(Map<String, Object?> json) {
     return StatsSnapshot(
       isTracking: json['enabled'] == true,
-      consumers: [for (final consumer in lenientObjects(json['consumers'])) ConsumerInfo.fromJson(consumer)],
-      notifiers: [for (final notifier in lenientObjects(json['notifiers'])) NotifierInfo.fromJson(notifier)],
+      consumers: lenientObjects(json['consumers']).map(ConsumerInfo.fromJson).toList(),
+      notifiers: lenientObjects(json['notifiers']).map(NotifierInfo.fromJson).toList(),
       hints: lenientStrings(json['hints']),
     );
   }
@@ -120,8 +120,8 @@ final class StatsSnapshot with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('isTracking', isTracking)
-    ..value('consumers', consumers)
-    ..value('notifiers', notifiers)
-    ..value('hints', hints);
+    ..value(name: 'isTracking', value: isTracking)
+    ..value(name: 'consumers', value: consumers)
+    ..value(name: 'notifiers', value: notifiers)
+    ..value(name: 'hints', value: hints);
 }

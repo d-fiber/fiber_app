@@ -134,7 +134,7 @@ final class _ButtonSurfaceState extends State<ButtonSurface> {
     final status = ButtonStatus(
       context: ResolveContext(
         states: ActiveStates(
-          isDisabled: !_isEnabled,
+          isEnabled: _isEnabled,
           isLoading: isLoaderShown,
           isPressed: _isPressed,
           isHovered: _isHovered,
@@ -151,8 +151,8 @@ final class _ButtonSurfaceState extends State<ButtonSurface> {
     final onLongPress = widget.onLongPress;
     return RawSurface(
       style: widget.style,
-      onTap: onTap == null ? null : () => _runner.run(onTap, activation: _activation),
-      onLongPress: onLongPress == null ? null : () => _runner.run(onLongPress, activation: _activation),
+      onTap: onTap == null ? null : () => _runner.run(action: onTap, activation: _activation),
+      onLongPress: onLongPress == null ? null : () => _runner.run(action: onLongPress, activation: _activation),
       onPressedChanged: (isPressed) => _set(() => _isPressed = isPressed),
       onHoverChanged: (isHovered) => _set(() => _isHovered = isHovered),
       onFocusChanged: (isFocused) => _set(() => _isFocused = isFocused),
@@ -169,7 +169,7 @@ final class _ButtonSurfaceState extends State<ButtonSurface> {
 /// The spinner a button shows while its action runs, drawn from the indicator facet of [style] in the color of its
 /// loader, or in the color of its content when the style gives none.
 @internal
-Widget buttonSpinnerOf(Style style, {required ResolveContext context}) {
+Widget buttonSpinnerOf({required Style style, required ResolveContext context}) {
   final indicator = switch (style) {
     final HasIndicator style => style.indicator,
     _ => null,

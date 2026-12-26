@@ -58,7 +58,7 @@ final class KeyframesMotion extends MotionSpec {
 
   @override
   void props(ParityProps props) => props
-    ..value('keyframes', keyframes)
-    ..value('duration', duration)
-    ..value('delay', delay);
+    ..value(name: 'keyframes', value: keyframes)
+    ..value(name: 'duration', value: duration)
+    ..value(name: 'delay', value: delay);
 }

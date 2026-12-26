@@ -27,23 +27,12 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/mobile.dart';
+import 'package:fiber_log/write.dart' show LogTag;
 
-/// A shorthand for `ProviderBuilder<T>(select:)` used by the tests and the
-/// fuzz harness: `provider.watch(select, builder)`.
-extension TestWatchExtension<S> on ProviderNotifier<S> {
-  /// A [ProviderBuilder] of this notifier that rebuilds [builder] when
-  /// [select] changes.
-  ///
-  /// The notifier is looked up as `ProviderNotifier<S>`.
-  Widget watch<V>({required V Function(S state) select, required Widget Function(V value) builder, Key? key}) {
-    return ProviderStateNotifier<ProviderNotifier<S>>.value(
-      key: key,
-      value: this,
-      child: ProviderBuilder<ProviderNotifier<S>>(
-        select: (p) => select(p.state),
-        builder: (p) => builder(select(p.state)),
-      ),
-    );
-  }
-}
+/// The tag of what the debug tools of the state write in the logs: warnings, such as a useless notify, and the
+/// explanations of the rebuilds.
+///
+/// ```dart
+/// final warnings = Logan.recentEntries.value.where((entry) => entry.tag == providerLogTag).toList();
+/// ```
+const LogTag providerLogTag = LogTag('provider');

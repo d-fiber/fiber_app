@@ -46,4 +46,4 @@ const String appLibrary = 'package:fiber_app/mobile.dart';
 /// runtimeImportOf(null, pubspec: 'name: shop\nfiber:\n  family: web\n'); // package:fiber_app/web.dart
 /// runtimeImportOf(null); // package:fiber_app/mobile.dart
 /// ```
-String runtimeImportOf(String? option, {String? pubspec}) => option ?? entryLibraryOf(pubspec);
+String runtimeImportOf({required String? option, String? pubspec}) => option ?? entryLibraryOf(pubspec);

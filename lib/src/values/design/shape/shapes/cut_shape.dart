@@ -36,25 +36,28 @@ final class CutShape extends Shape {
   final BorderRadiusGeometry cut;
 
   /// A rectangle with corners scooped by [cut].
-  const CutShape({required this.cut});
+  const CutShape(this.cut);
 
   @override
-  Path pathOf(Rect rect, {TextDirection? textDirection}) {
+  Path pathOf({required Rect rect, TextDirection? textDirection}) {
     final radius = cut.resolve(textDirection);
-    return _cornersPath(rect, <_Corner>[
-      _Corner(kind: CornerKind.scoop, radius: radius.topLeft.x),
-      _Corner(kind: CornerKind.scoop, radius: radius.topRight.x),
-      _Corner(kind: CornerKind.scoop, radius: radius.bottomRight.x),
-      _Corner(kind: CornerKind.scoop, radius: radius.bottomLeft.x),
-    ]);
+    return _cornersPath(
+      rect: rect,
+      corners: <_Corner>[
+        _Corner(kind: CornerKind.scoop, radius: radius.topLeft.x),
+        _Corner(kind: CornerKind.scoop, radius: radius.topRight.x),
+        _Corner(kind: CornerKind.scoop, radius: radius.bottomRight.x),
+        _Corner(kind: CornerKind.scoop, radius: radius.bottomLeft.x),
+      ],
+    );
   }
 
   @override
-  Shape? _blendWith(Shape other, double t) => switch (other) {
-    CutShape(cut: final to) => CutShape(cut: BorderRadiusGeometry.lerp(cut, to, t) ?? to),
-    _ => null,
+  Shape blendWith({required Shape other, required double t}) => switch (other) {
+    CutShape(cut: final to) => CutShape(BorderRadiusGeometry.lerp(cut, to, t) ?? to),
+    _ => super.blendWith(other: other, t: t),
   };
 
   @override
-  void props(ParityProps props) => props.value('cut', cut);
+  void props(ParityProps props) => props.value(name: 'cut', value: cut);
 }

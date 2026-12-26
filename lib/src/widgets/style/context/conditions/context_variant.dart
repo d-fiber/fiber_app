@@ -54,6 +54,6 @@ final class ContextVariant<T extends Object> with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('when', when)
-    ..value('value', value);
+    ..value(name: 'when', value: when)
+    ..value(name: 'value', value: value);
 }

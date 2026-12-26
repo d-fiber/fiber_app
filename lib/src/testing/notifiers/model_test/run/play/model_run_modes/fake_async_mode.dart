@@ -42,7 +42,10 @@ final class FakeAsyncMode extends ModelRunMode {
 
   @override
   Future<void> execute<T extends ChangeNotifier>(ModelRun<T> run) async {
-    runZonedGuarded(() => FakeAsync().run((async) => _play(run: run, async: async)), run.reportUncaught);
+    runZonedGuarded(
+      () => FakeAsync().run((async) => _play(run: run, async: async)),
+      (error, stack) => run.reportUncaught(error: error, stack: stack),
+    );
     run.failOnUnhandledErrors('unhandled error after dispose');
   }
 
@@ -73,7 +76,7 @@ final class FakeAsyncMode extends ModelRunMode {
       ..flushMicrotasks();
     run.checkAfterDispose(
       run.settings.isCheckingPendingTimers && run.isDisposedByRun
-          ? [for (final timer in async.pendingTimers) timer.debugString]
+          ? async.pendingTimers.map((timer) => timer.debugString).toList()
           : const [],
     );
   }

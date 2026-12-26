@@ -64,7 +64,7 @@ final class TimelineView extends StatelessWidget {
               : ListView.builder(
                   key: const Key('timeline-list'),
                   itemCount: visible.length,
-                  itemBuilder: (context, index) => switch (visible[index]) {
+                  itemBuilder: (_, index) => switch (visible[index]) {
                     final RebuildEvent event => RebuildTile(
                       event: event,
                       notifier: controller.stats?.notifier(controller.notifierIdOf(event)),

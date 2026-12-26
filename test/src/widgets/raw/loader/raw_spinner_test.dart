@@ -35,7 +35,7 @@ import 'package:flutter_test/flutter_test.dart';
 const Color _red = Color(0xFFFF0000);
 const Color _blue = Color(0xFF0000FF);
 
-Future<void> _pump(WidgetTester tester, Widget spinner) => tester.pumpWidget(
+Future<void> _pump({required WidgetTester tester, required Widget spinner}) => tester.pumpWidget(
   Directionality(
     textDirection: TextDirection.ltr,
     child: Center(child: spinner),
@@ -53,8 +53,8 @@ void main() {
     for (final kind in LoaderKind.values) {
       // Act
       await _pump(
-        tester,
-        RawSpinner(kind: kind, size: 32, fill: const Fill.color(_red), trackFill: const Fill.color(_blue)),
+        tester: tester,
+        spinner: RawSpinner(kind: kind, size: 32, fill: const Fill.color(_red), trackFill: const Fill.color(_blue)),
       );
       await tester.pump(const Duration(milliseconds: 250));
       await tester.pump(const Duration(milliseconds: 500));
@@ -63,7 +63,7 @@ void main() {
       expect(tester.takeException(), isNull, reason: '$kind');
       expect(
         tester.renderObject(find.descendant(of: find.byType(RawSpinner), matching: find.byType(CustomPaint))),
-        paints..something((method, arguments) => '$method'.contains('draw')),
+        paints..something((method, _) => '$method'.contains('draw')),
         reason: '$kind',
       );
     }
@@ -71,7 +71,10 @@ void main() {
 
   testWidgets('a linear loader is as long as its size and as high as its stroke', (tester) async {
     // Act
-    await _pump(tester, const RawSpinner(kind: LoaderKind.linear, size: 100, strokeWidth: 4));
+    await _pump(
+      tester: tester,
+      spinner: const RawSpinner(kind: LoaderKind.linear, size: 100, strokeWidth: 4),
+    );
 
     // Assert
     expect(tester.getSize(find.byType(RawSpinner)), const Size(100, 4));
@@ -82,8 +85,8 @@ void main() {
   ) async {
     // Act
     await _pump(
-      tester,
-      const IconTheme(
+      tester: tester,
+      spinner: const IconTheme(
         data: IconThemeData(size: 40, color: _blue),
         child: RawSpinner(),
       ),
@@ -101,8 +104,8 @@ void main() {
   testWidgets('takes the color of the text when no icon color is around it', (tester) async {
     // Act
     await _pump(
-      tester,
-      const DefaultTextStyle(
+      tester: tester,
+      spinner: const DefaultTextStyle(
         style: TextStyle(color: _red),
         child: RawSpinner(),
       ),
@@ -118,9 +121,12 @@ void main() {
     final semantics = tester.ensureSemantics();
 
     // Act
-    await _pump(tester, const RawSpinner(semanticLabel: 'Loading'));
+    await _pump(
+      tester: tester,
+      spinner: const RawSpinner(semanticLabel: 'Loading'),
+    );
     final labelled = find.bySemanticsLabel('Loading').evaluate().length;
-    await _pump(tester, const RawSpinner());
+    await _pump(tester: tester, spinner: const RawSpinner());
 
     // Assert
     expect(labelled, 1);
@@ -130,11 +136,17 @@ void main() {
 
   testWidgets('turns at its new pace when its period changes', (tester) async {
     // Arrange
-    await _pump(tester, const RawSpinner(period: Duration(seconds: 2)));
+    await _pump(
+      tester: tester,
+      spinner: const RawSpinner(period: Duration(seconds: 2)),
+    );
     final first = _painterOf(tester).turn;
 
     // Act
-    await _pump(tester, const RawSpinner(period: Duration(milliseconds: 500)));
+    await _pump(
+      tester: tester,
+      spinner: const RawSpinner(period: Duration(milliseconds: 500)),
+    );
     await tester.pump(const Duration(milliseconds: 250));
 
     // Assert
@@ -149,7 +161,7 @@ void main() {
     );
 
     // Act
-    await _pump(tester, spinner);
+    await _pump(tester: tester, spinner: spinner);
     await tester.pump(const Duration(milliseconds: 500));
 
     // Assert
@@ -161,7 +173,7 @@ void main() {
     const spinner = MediaQuery(data: MediaQueryData(disableAnimations: true), child: RawSpinner(isEssential: false));
 
     // Act
-    await _pump(tester, spinner);
+    await _pump(tester: tester, spinner: spinner);
     await tester.pump(const Duration(milliseconds: 500));
 
     // Assert

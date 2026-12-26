@@ -30,7 +30,8 @@
 /// Writes the bridge of the plugin from `pigeons/feedback.dart`: the Dart
 /// file in `lib/`, the Kotlin and the Swift files, without the comments
 /// Pigeon writes in the native files, and with the list comparison of the
-/// Dart file walking indexes instead of records.
+/// Dart file walking indexes instead of records and `// ignore_for_file: type=lint`
+/// as its only `ignore` comment.
 ///
 /// Run it from the folder of `fiber_app` with
 /// `dart run tool/generate_bridge.dart` after the contract changes, and
@@ -40,6 +41,7 @@ library;
 
 import 'dart:io';
 
+import 'bridge/dart_ignores.dart';
 import 'bridge/dart_records.dart';
 import 'bridge/native_comments.dart';
 
@@ -64,7 +66,7 @@ Future<void> main(List<String> arguments) async {
     file.writeAsStringSync(withoutComments(file.readAsStringSync()));
   }
   final dart = File(_dartOutput);
-  dart.writeAsStringSync(withoutRecords(dart.readAsStringSync()));
+  dart.writeAsStringSync(withOnlyTypeLintIgnore(withoutRecords(dart.readAsStringSync())));
   await _run(<String>['format', '--line-length', '120', _dartOutput]);
   final changed = <String>[
     for (final MapEntry(:key, :value) in before.entries)

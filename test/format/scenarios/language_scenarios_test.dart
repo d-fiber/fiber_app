@@ -32,7 +32,7 @@ import 'package:fiber_app/src/values/format/language/format_language.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  tearDown(() => Format.set(() => 'en'));
+  tearDown(() => Format.language = () => 'en');
 
   const spellings = {
     'pt-BR': 'pt_BR',
@@ -66,11 +66,10 @@ void main() {
     final texts = ['pt-BR', 'PT_br', ' pt-BR ', 'pt_BR.UTF-8', 'pt-BR-u-nu-latn'];
 
     // Act
-    final days = {
-      for (final text in texts)
-        RelativeTimeHelper(FormatLanguage.fixed(text)).format(value: -1, unit: .day, numeric: .auto),
-    };
-    final numbers = {for (final text in texts) NumberHelper(FormatLanguage.fixed(text)).decimal(value: 1234.5)};
+    final days = texts
+        .map((text) => RelativeTimeHelper(FormatLanguage.fixed(text)).format(value: -1, unit: .day, numeric: .auto))
+        .toSet();
+    final numbers = texts.map((text) => NumberHelper(FormatLanguage.fixed(text)).decimal(value: 1234.5)).toSet();
 
     // Assert
     expect(days, {'ontem'});
@@ -95,10 +94,9 @@ void main() {
     final texts = ['', 'xx', 'C', '_', '-', '123', 'und'];
 
     // Act
-    final days = {
-      for (final text in texts)
-        RelativeTimeHelper(FormatLanguage.fixed(text)).format(value: -1, unit: .day, numeric: .auto),
-    };
+    final days = texts
+        .map((text) => RelativeTimeHelper(FormatLanguage.fixed(text)).format(value: -1, unit: .day, numeric: .auto))
+        .toSet();
 
     // Assert
     expect(days, {'yesterday'});
@@ -143,13 +141,13 @@ void main() {
   test('a change of source applies to the very next call', () {
     // Arrange
     var tag = 'fr';
-    Format.set(() => tag);
+    Format.language = () => tag;
 
     // Act
     final french = Format.relative.format(value: -1, unit: .day, numeric: .auto);
     tag = 'de';
     final german = Format.relative.format(value: -1, unit: .day, numeric: .auto);
-    Format.set(() => 'it');
+    Format.language = () => 'it';
     final italian = Format.relative.format(value: -1, unit: .day, numeric: .auto);
 
     // Assert
@@ -161,7 +159,7 @@ void main() {
   test('a source that alternates languages is followed at each call', () {
     // Arrange
     var calls = 0;
-    Format.set(() => (calls++).isEven ? 'fr' : 'en');
+    Format.language = () => (calls++).isEven ? 'fr' : 'en';
 
     // Act
     final texts = [

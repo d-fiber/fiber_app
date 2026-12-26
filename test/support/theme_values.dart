@@ -158,5 +158,5 @@ base class TestTransitions extends BaseTransitions {
   @override
   final ThemeChangeAnimation themeChange;
 
-  const TestTransitions({this.themeChange = const ThemeChangeAnimation.circle(duration: Duration(milliseconds: 300))});
+  const TestTransitions({this.themeChange = const ThemeChangeAnimation.circle(Duration(milliseconds: 300))});
 }

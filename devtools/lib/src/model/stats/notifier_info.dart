@@ -70,7 +70,7 @@ final class NotifierInfo with Parity {
       notifies: lenientInt(value: json['notifies']),
       uselessNotifies: lenientInt(value: json['uselessNotifies']),
       consumers: lenientInt(value: json['consumers']),
-      uselessSites: [for (final site in lenientObjects(json['uselessSites'])) UselessSite.fromJson(site)],
+      uselessSites: lenientObjects(json['uselessSites']).map(UselessSite.fromJson).toList(),
     );
   }
 
@@ -82,10 +82,10 @@ final class NotifierInfo with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('id', id)
-    ..value('type', type)
-    ..value('notifies', notifies)
-    ..value('uselessNotifies', uselessNotifies)
-    ..value('consumers', consumers)
-    ..value('uselessSites', uselessSites);
+    ..value(name: 'id', value: id)
+    ..value(name: 'type', value: type)
+    ..value(name: 'notifies', value: notifies)
+    ..value(name: 'uselessNotifies', value: uselessNotifies)
+    ..value(name: 'consumers', value: consumers)
+    ..value(name: 'uselessSites', value: uselessSites);
 }

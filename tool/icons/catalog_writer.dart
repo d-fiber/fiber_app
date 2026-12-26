@@ -42,7 +42,7 @@ final class MeasuredGlyph {
   final double scale;
 
   /// [glyph], to be grown by [scale].
-  const MeasuredGlyph(this.glyph, {required this.scale});
+  const MeasuredGlyph({required this.glyph, required this.scale});
 
   /// The `IconGlyph` of this glyph, as Dart code.
   String get code {
@@ -71,7 +71,7 @@ final class CatalogIcon {
   final List<CatalogGlyph> glyphs;
 
   /// The icon [cupertino] drawn with [glyphs].
-  const CatalogIcon(this.cupertino, {required this.glyphs});
+  const CatalogIcon({required this.cupertino, required this.glyphs});
 
   /// The name of the icon in Dart, in camel case, such as `addCircled`.
   String get name {
@@ -90,19 +90,19 @@ final class CatalogGlyph {
   final MeasuredGlyph glyph;
 
   /// [glyph] for [system].
-  const CatalogGlyph(this.system, {required this.glyph});
+  const CatalogGlyph({required this.system, required this.glyph});
 }
 
 /// The family a catalog is written for.
 enum CatalogFamily {
   /// Android and iOS.
-  mobile('Android and iOS', 'an Android or iOS app'),
+  mobile(systems: 'Android and iOS', app: 'an Android or iOS app'),
 
   /// macOS, Windows and Linux.
-  desktop('macOS, Windows and Linux', 'a macOS, Windows or Linux app'),
+  desktop(systems: 'macOS, Windows and Linux', app: 'a macOS, Windows or Linux app'),
 
   /// The browsers.
-  web('every browser', 'a web app');
+  web(systems: 'every browser', app: 'a web app');
 
   /// The systems of the family, in a sentence.
   final String systems;
@@ -110,7 +110,7 @@ enum CatalogFamily {
   /// An app of the family, in a sentence.
   final String app;
 
-  const CatalogFamily(this.systems, this.app);
+  const CatalogFamily({required this.systems, required this.app});
 
   /// The path of the catalog, from the folder of `fiber_app`.
   String get path => 'lib/src/theme/families/$name/family_icons.g.dart';
@@ -125,7 +125,7 @@ enum CatalogFamily {
 }
 
 /// The source of the catalog of [family], with [icons].
-String writeCatalog(CatalogFamily family, List<CatalogIcon> icons) {
+String writeCatalog({required CatalogFamily family, required List<CatalogIcon> icons}) {
   final buffer = StringBuffer()
     ..writeln('// GENERATED CODE - DO NOT MODIFY BY HAND')
     ..writeln('// ignore_for_file: type=lint')

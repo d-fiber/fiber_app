@@ -55,6 +55,6 @@ base mixin HasScrollEffect on Style {
   @override
   void props(ParityProps props) {
     super.props(props);
-    props.value('scrollEffect', scrollEffect);
+    props.value(name: 'scrollEffect', value: scrollEffect);
   }
 }

@@ -47,12 +47,12 @@ final Uint8List _pixel = Uint8List.fromList(<int>[
   0x4E, 0x44, 0xAE, 0x42, 0x60, 0x82,
 ]);
 
-SurfaceStyle _filled(Fill fill, {Shape? shape}) => SurfaceStyle(
+SurfaceStyle _filled({required Fill fill, Shape? shape}) => SurfaceStyle(
   shape: shape == null ? null : ShapeFacet(shape: States<Shape>.all(shape)),
   background: BackgroundFacet(fill: States<Fill>.all(fill)),
 );
 
-SurfaceStyle _bordered(StrokeSides sides, {Shape? shape}) => SurfaceStyle(
+SurfaceStyle _bordered({required StrokeSides sides, Shape? shape}) => SurfaceStyle(
   shape: shape == null ? null : ShapeFacet(shape: States<Shape>.all(shape)),
   border: BorderFacet(sides: States<StrokeSides>.all(sides)),
 );
@@ -64,10 +64,13 @@ void main() {
   group('fills', () {
     testWidgets('a color fills the outline', (tester) async {
       // Arrange
-      final style = _filled(const Fill.color(_red));
+      final style = _filled(fill: const Fill.color(_red));
 
       // Act
-      await pumpSurface(tester, RawSurface(style: style, child: content));
+      await pumpSurface(
+        tester: tester,
+        surface: RawSurface(style: style, child: content),
+      );
 
       // Assert
       expect(_painted(tester), paints..path(color: _red));
@@ -75,15 +78,20 @@ void main() {
 
     testWidgets('a gradient fills the outline with its shader', (tester) async {
       // Arrange
-      final style = _filled(const Fill.gradient(LinearGradient(colors: <Color>[_red, _blue])));
+      final style = _filled(
+        fill: const Fill.gradient(gradient: LinearGradient(colors: <Color>[_red, _blue])),
+      );
 
       // Act
-      await pumpSurface(tester, RawSurface(style: style, child: content));
+      await pumpSurface(
+        tester: tester,
+        surface: RawSurface(style: style, child: content),
+      );
 
       // Assert
       expect(
         _painted(tester),
-        paints..something((method, arguments) => arguments.whereType<Paint>().any((paint) => paint.shader != null)),
+        paints..something((_, arguments) => arguments.whereType<Paint>().any((paint) => paint.shader != null)),
       );
     });
 
@@ -104,13 +112,22 @@ void main() {
           ),
         ),
         const Fill.mesh(MeshGradient(columns: 2, rows: 2, points: <Offset>[], colors: <Color>[_green])),
-        const Fill.shader(ShaderRef(asset: 'shaders/glow.frag'), fallback: Fill.color(_green)),
+        const Fill.shader(
+          shader: ShaderRef(asset: 'shaders/glow.frag'),
+          fallback: Fill.color(_green),
+        ),
         const Fill.blended(fill: Fill.color(_blue), blendMode: BlendMode.multiply, opacity: 0.5),
       ];
 
       for (final fill in fills) {
         // Act
-        await pumpSurface(tester, RawSurface(style: _filled(fill), child: content));
+        await pumpSurface(
+          tester: tester,
+          surface: RawSurface(
+            style: _filled(fill: fill),
+            child: content,
+          ),
+        );
 
         // Assert
         expect(tester.takeException(), isNull);
@@ -125,9 +142,9 @@ void main() {
       // Act
       await tester.runAsync(() async {
         await pumpSurface(
-          tester,
-          RawSurface(
-            style: _filled(image, shape: const OvalShape()),
+          tester: tester,
+          surface: RawSurface(
+            style: _filled(fill: image, shape: const OvalShape()),
             child: content,
           ),
         );
@@ -135,7 +152,7 @@ void main() {
       });
       await tester.pump();
       final painted = _painted(tester);
-      await pumpSurface(tester, const SizedBox());
+      await pumpSurface(tester: tester, surface: const SizedBox());
 
       // Assert
       expect(painted, paints..clipPath());
@@ -164,7 +181,10 @@ void main() {
       );
 
       // Act
-      await pumpSurface(tester, const RawSurface(style: style, child: content));
+      await pumpSurface(
+        tester: tester,
+        surface: const RawSurface(style: style, child: content),
+      );
 
       // Assert
       expect(find.byType(BackdropFilter), findsOneWidget);
@@ -178,10 +198,10 @@ void main() {
       // Arrange
       const shapes = <Shape?>[
         null,
-        RoundedShape(radius: BorderRadius.all(Radius.circular(8))),
+        RoundedShape(BorderRadius.all(Radius.circular(8))),
         PillShape(),
         OvalShape(),
-        BeveledShape(cut: BorderRadius.all(Radius.circular(6))),
+        BeveledShape(BorderRadius.all(Radius.circular(6))),
       ];
 
       for (final shape in shapes) {
@@ -189,10 +209,10 @@ void main() {
           for (final align in StrokeAlign.values) {
             // Act
             await pumpSurface(
-              tester,
-              RawSurface(
+              tester: tester,
+              surface: RawSurface(
                 style: _bordered(
-                  StrokeSides.all(
+                  sides: StrokeSides.all(
                     StrokeSide(
                       fill: const Fill.color(_blue),
                       width: 3,
@@ -218,7 +238,7 @@ void main() {
     testWidgets('a wavy line follows its wave along the outline', (tester) async {
       // Arrange
       final style = _bordered(
-        const StrokeSides.all(
+        sides: const StrokeSides.all(
           StrokeSide(
             fill: Fill.color(_blue),
             width: 1,
@@ -230,7 +250,10 @@ void main() {
       );
 
       // Act
-      await pumpSurface(tester, RawSurface(style: style, child: content));
+      await pumpSurface(
+        tester: tester,
+        surface: RawSurface(style: style, child: content),
+      );
 
       // Assert
       expect(_painted(tester), paints..path(color: _blue, style: PaintingStyle.stroke));
@@ -247,7 +270,7 @@ void main() {
         ),
         const StrokeSides.symmetric(
           vertical: StrokeSide(
-            fill: Fill.gradient(LinearGradient(colors: <Color>[_red, _blue])),
+            fill: Fill.gradient(gradient: LinearGradient(colors: <Color>[_red, _blue])),
             width: 2,
             style: StrokeStyle.dotted,
             dashPattern: <double>[2, 2],
@@ -260,9 +283,9 @@ void main() {
       for (final side in sides) {
         // Act
         await pumpSurface(
-          tester,
-          RawSurface(
-            style: _bordered(side, shape: const RoundedShape(radius: BorderRadius.all(Radius.circular(4)))),
+          tester: tester,
+          surface: RawSurface(
+            style: _bordered(sides: side, shape: const RoundedShape(BorderRadius.all(Radius.circular(4)))),
             child: content,
           ),
         );
@@ -285,7 +308,10 @@ void main() {
       );
 
       // Act
-      await pumpSurface(tester, const RawSurface(style: style, child: content));
+      await pumpSurface(
+        tester: tester,
+        surface: const RawSurface(style: style, child: content),
+      );
       final front = tester
           .widgetList<CustomPaint>(find.descendant(of: find.byType(RawSurface), matching: find.byType(CustomPaint)))
           .first;
@@ -307,7 +333,7 @@ void main() {
           ShadowLayer(color: _green, isKnockedOut: true, blurRadius: 2),
           ShadowLayer(color: _green, longShadow: LongShadow(angleTurns: 0.125, length: 12)),
           ShadowLayer(
-            fill: Fill.gradient(LinearGradient(colors: <Color>[_red, _blue])),
+            fill: Fill.gradient(gradient: LinearGradient(colors: <Color>[_red, _blue])),
             blurRadius: 4,
             blurStyle: BlurStyle.outer,
             blendMode: BlendMode.multiply,
@@ -321,7 +347,10 @@ void main() {
       );
 
       // Act
-      await pumpSurface(tester, const RawSurface(style: style, child: content));
+      await pumpSurface(
+        tester: tester,
+        surface: const RawSurface(style: style, child: content),
+      );
 
       // Assert
       expect(tester.takeException(), isNull);
@@ -346,13 +375,16 @@ void main() {
 
       for (final mode in ShimmerMode.values) {
         // Act
-        await pumpSurface(tester, RawSurface(style: style(mode), child: content));
+        await pumpSurface(
+          tester: tester,
+          surface: RawSurface(style: style(mode), child: content),
+        );
         await tester.pump(const Duration(milliseconds: 100));
 
         // Assert
         expect(_painted(tester), paints..path(), reason: '$mode');
       }
-      await pumpSurface(tester, const SizedBox());
+      await pumpSurface(tester: tester, surface: const SizedBox());
     });
 
     testWidgets('a transform, a filter, a color change and a mask apply to the surface and its content', (
@@ -371,7 +403,11 @@ void main() {
           ),
           imageFilter: States<ContentFilter>.all(ContentFilter.blur(sigmaX: 1, sigmaY: 1)),
           colorAdjust: States<ColorAdjust>.all(ColorAdjust(grayscale: 1)),
-          mask: States<Mask>.all(Mask(fill: Fill.gradient(LinearGradient(colors: <Color>[_red, Color(0x00000000)])))),
+          mask: States<Mask>.all(
+            Mask(
+              fill: Fill.gradient(gradient: LinearGradient(colors: <Color>[_red, Color(0x00000000)])),
+            ),
+          ),
           clip: Clip.hardEdge,
           opacity: States<double>.all(0.8),
         ),
@@ -386,8 +422,8 @@ void main() {
 
       // Act
       await pumpSurface(
-        tester,
-        const RawSurface(
+        tester: tester,
+        surface: const RawSurface(
           style: style,
           child: Text('Hi', key: contentKey),
         ),

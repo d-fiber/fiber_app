@@ -51,10 +51,7 @@ void main() {
       build: DebouncedSearchVM.new,
       actions: [
         NotifierAction(name: 'type', run: (notifier, random) => notifier.type(random.pick(['a', 'b', 'c']))),
-        NotifierAction(
-          name: 'wait',
-          run: (notifier, random) => Future<void>.delayed(const Duration(milliseconds: 400)),
-        ),
+        NotifierAction(name: 'wait', run: (_, _) => Future<void>.delayed(const Duration(milliseconds: 400))),
       ],
       invariants: [
         (vm) => expect(['', 'a', 'b', 'c'], contains(vm.applied)),

@@ -33,7 +33,7 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   test('prefixes the badge of an opacity and a paint widget only', () {
     // Act
-    final prefixes = [for (final kind in RebuildOverlayKind.values) kind.badgePrefix];
+    final prefixes = RebuildOverlayKind.values.map((kind) => kind.badgePrefix).toList();
 
     // Assert
     expect(prefixes, ['', 'o', 'p']);
@@ -41,7 +41,7 @@ void main() {
 
   test('names the count of each kind in words', () {
     // Act
-    final counts = [for (final kind in RebuildOverlayKind.values) kind.describeCount(3)];
+    final counts = RebuildOverlayKind.values.map((kind) => kind.describeCount(3)).toList();
 
     // Assert
     expect(counts, ['3 builds', '3 opacity updates', '3 repaints']);

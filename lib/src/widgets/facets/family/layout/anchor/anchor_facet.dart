@@ -49,5 +49,5 @@ final class AnchorFacet with Parity {
   AnchorFacet merge(AnchorFacet? other) => other == null ? this : AnchorFacet(anchor: other.anchor ?? anchor);
 
   @override
-  void props(ParityProps props) => props..value('anchor', anchor);
+  void props(ParityProps props) => props..value(name: 'anchor', value: anchor);
 }

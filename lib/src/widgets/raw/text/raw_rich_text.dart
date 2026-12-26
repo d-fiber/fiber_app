@@ -31,11 +31,9 @@ import 'package:fiber_app/src/values/design/icon/icon_glyph.dart';
 import 'package:fiber_app/src/widgets/raw/icon/raw_icon.dart';
 import 'package:fiber_app/src/widgets/raw/pointer/click_cursor.dart';
 import 'package:fiber_app/src/widgets/raw/text/rich_text_icon_position.dart';
+import 'package:fiber_app/src/widgets/raw/text/rich_text_item.dart';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
-
-part 'rich_text_item.dart';
 
 /// A line of text made of [items], each with its own style, color, icon
 /// or action, in a style the app gives.
@@ -51,8 +49,8 @@ part 'rich_text_item.dart';
 /// ```dart
 /// RichText.caption1(
 ///   items: [
-///     RichTextItem(S.signUp.accept),
-///     RichTextItem(S.signUp.terms, onTap: openTerms),
+///     RichTextItem(text: S.signUp.accept),
+///     RichTextItem(text: S.signUp.terms, onTap: openTerms),
 ///   ],
 /// );
 /// ```
@@ -156,14 +154,14 @@ final class _RawRichTextState extends State<RawRichText> {
       text: text,
       style: style,
       recognizer: _recognizerOf(item),
-      mouseCursor: item.onTap == null ? null : spanClickCursor(isEnabled: item.isEnabled),
+      mouseCursor: item.onTap == null ? null : spanClickCursor(item.isEnabled),
     );
   }
 
   /// A recognizer that runs [item], `null` when it cannot be tapped.
   TapGestureRecognizer? _recognizerOf(RichTextItem item) {
-    if (!item._isTappable) return null;
-    final recognizer = TapGestureRecognizer()..onTap = item._tap;
+    if (!item.isTappable) return null;
+    final recognizer = TapGestureRecognizer()..onTap = item.tap;
     _recognizers.add(recognizer);
     return recognizer;
   }
@@ -176,7 +174,7 @@ final class _RawRichTextState extends State<RawRichText> {
     required TextStyle style,
   }) {
     final drawn = RawIcon(
-      icon,
+      icon: icon,
       size: (style.fontSize ?? 14) * 0.7,
       color: style.color ?? DefaultTextStyle.of(context).style.color ?? const Color(0xFF000000),
     );
@@ -190,10 +188,10 @@ final class _RawRichTextState extends State<RawRichText> {
         if (!isLeft) ...<Widget>[spacing, drawn],
       ],
     );
-    final tappable = GestureDetector(onTap: item._isTappable ? item._tap : null, child: content);
+    final tappable = GestureDetector(onTap: item.isTappable ? item.tap : null, child: content);
     return WidgetSpan(
       alignment: PlaceholderAlignment.middle,
-      child: item.onTap == null ? content : withClickCursor(tappable, isEnabled: item.isEnabled),
+      child: item.onTap == null ? content : withClickCursor(child: tappable, isEnabled: item.isEnabled),
     );
   }
 }

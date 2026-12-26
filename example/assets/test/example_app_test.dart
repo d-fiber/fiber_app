@@ -34,38 +34,36 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
-void main() {
-  testWidgets('the screen draws its images and shows its data files', (tester) async {
-    await tester.pumpWidget(
-      const ExampleApp(
-        message: GenAssetText('message.txt', text: 'Hello'),
-        products: GenAssetJson(
-          'products.json',
-          value: [
-            {'name': 'Tea'},
-          ],
-        ),
-        cities: GenAssetCsv(
-          'cities.csv',
-          header: ['city'],
-          rows: [
-            ['Lyon'],
-          ],
-        ),
+void main() => testWidgets('the screen draws its images and shows its data files', (tester) async {
+  await tester.pumpWidget(
+    const ExampleApp(
+      message: GenAssetText('message.txt', text: 'Hello'),
+      products: GenAssetJson(
+        'products.json',
+        value: [
+          {'name': 'Tea'},
+        ],
       ),
-    );
+      cities: GenAssetCsv(
+        'cities.csv',
+        header: ['city'],
+        rows: [
+          ['Lyon'],
+        ],
+      ),
+    ),
+  );
 
-    final shown = [
-      for (final image in tester.widgetList<Image>(find.byType(Image)))
-        if (image.image case final AssetImage asset) asset.assetName,
-    ];
+  final shown = [
+    for (final image in tester.widgetList<Image>(find.byType(Image)))
+      if (image.image case final AssetImage asset) asset.assetName,
+  ];
 
-    expect(shown, [Assets.images.logo.png.path, Assets.images.icons.star.path]);
-    expect(find.byType(SvgPicture), findsOneWidget);
-    expect(find.text('Hello'), findsOneWidget);
-    expect(find.text('Tea'), findsOneWidget);
-    expect(find.text('Lyon'), findsOneWidget);
-    expect(tester.widget<Text>(find.text('A')).style?.fontFamily, Assets.fonts.poppins.family);
-    expect(find.text(Assets.images.logo.svg.path), findsOneWidget);
-  });
-}
+  expect(shown, [Assets.images.logo.png.path, Assets.images.icons.star.path]);
+  expect(find.byType(SvgPicture), findsOneWidget);
+  expect(find.text('Hello'), findsOneWidget);
+  expect(find.text('Tea'), findsOneWidget);
+  expect(find.text('Lyon'), findsOneWidget);
+  expect(tester.widget<Text>(find.text('A')).style?.fontFamily, Assets.fonts.poppins.family);
+  expect(find.text(Assets.images.logo.svg.path), findsOneWidget);
+});

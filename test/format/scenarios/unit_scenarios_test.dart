@@ -71,7 +71,7 @@ void main() {
       const sizes = [999, 1000, 1001];
 
       // Act
-      final texts = [for (final size in sizes) english.fileSize(size: DataSize.bytes(size))];
+      final texts = sizes.map((size) => english.fileSize(size: DataSize.bytes(size))).toList();
 
       // Assert
       expect(texts, ['999 byte', '1.0 kB', '1.0 kB']);
@@ -176,13 +176,12 @@ void main() {
       const temperatures = [-40, -0.4, -17.8];
 
       // Act
-      final celsius = [
-        for (final value in temperatures) english.temperature(temperature: Temperature.celsius(value), scale: .celsius),
-      ];
-      final fahrenheit = [
-        for (final value in temperatures)
-          english.temperature(temperature: Temperature.celsius(value), scale: .fahrenheit),
-      ];
+      final celsius = temperatures
+          .map((value) => english.temperature(temperature: Temperature.celsius(value), scale: .celsius))
+          .toList();
+      final fahrenheit = temperatures
+          .map((value) => english.temperature(temperature: Temperature.celsius(value), scale: .fahrenheit))
+          .toList();
 
       // Assert
       expect(celsius, ['-40°C', '0°C', '-18°C']);

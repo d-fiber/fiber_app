@@ -74,7 +74,7 @@ import 'package:fiber_app/src/widgets/style/core/style.dart';
 ///
 /// ```dart
 /// SurfaceStyle get card => SurfaceStyle(
-///   shape: ShapeFacet(shape: States.all(RoundedShape(radius: BorderRadius.circular(Theme.radii.medium)))),
+///   shape: ShapeFacet(shape: States.all(RoundedShape(BorderRadius.circular(Theme.radii.medium)))),
 ///   background: BackgroundFacet(fill: States.all(Fill.color(Theme.colors.background.secondary))),
 /// );
 ///
@@ -102,55 +102,38 @@ final class SurfaceStyle extends Style
         HasAccessibility {
   @override
   final SizingFacet? sizing;
-
   @override
   final SpacingFacet? spacing;
-
   @override
   final LayoutFacet? layout;
-
   @override
   final ShapeFacet? shape;
-
   @override
   final BackgroundFacet? background;
-
   @override
   final BorderFacet? border;
-
   @override
   final FocusRingFacet? focusRing;
-
   @override
   final ShadowFacet? shadow;
-
   @override
   final ForegroundFacet? foreground;
-
   @override
   final TypographyFacet? typography;
-
   @override
   final EffectsFacet? effects;
-
   @override
   final FeedbackFacet? feedback;
-
   @override
   final HapticsFacet? haptics;
-
   @override
   final MotionFacet? motion;
-
   @override
   final PointerFacet? pointer;
-
   @override
   final KeyboardFacet? keyboard;
-
   @override
   final ActivationFacet? activation;
-
   @override
   final AccessibilityFacet? accessibility;
 

@@ -56,7 +56,7 @@ final class BlendedFill extends Fill {
 
   @override
   void props(ParityProps props) => props
-    ..value('fill', fill)
-    ..value('blendMode', blendMode)
-    ..value('opacity', opacity);
+    ..value(name: 'fill', value: fill)
+    ..value(name: 'blendMode', value: blendMode)
+    ..value(name: 'opacity', value: opacity);
 }

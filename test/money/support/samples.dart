@@ -44,9 +44,10 @@ final class Samples {
   /// The same 1234 minor units in three currencies with 2, 0 and 3
   /// decimals.
   List<String> currencies() => [
-    for (final currency in [Currency.eur, Currency.jpy, Currency.kwd])
-      '${Money.minor(minorUnits: 1234, currency: currency)} (${currency.digits} digits)',
-  ];
+    Currency.eur,
+    Currency.jpy,
+    Currency.kwd,
+  ].map((currency) => '${Money.minor(minorUnits: 1234, currency: currency)} (${currency.digits} digits)').toList();
 
   /// 0.10 plus 0.20, which is exactly 0.30, unlike with a `double`.
   List<String> exactSum() {
@@ -95,13 +96,6 @@ final class Samples {
     ];
   }
 
-  /// The message of the error thrown when euros and dollars are added.
-  String mixedCurrencies() {
-    try {
-      return '${Money.parse(text: '1', currency: .eur) + Money.parse(text: '1', currency: .usd)}';
-      // ignore: avoid_catching_errors, `money` throws a typed Error to match
-    } on CurrencyMismatchError catch (error) {
-      return error.message;
-    }
-  }
+  /// Euros and dollars added, which throws a `CurrencyMismatchError`.
+  Money mixedCurrencies() => Money.parse(text: '1', currency: .eur) + Money.parse(text: '1', currency: .usd);
 }

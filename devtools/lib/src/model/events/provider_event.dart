@@ -64,7 +64,7 @@ sealed class ProviderEvent with Parity {
   bool get isFirstBuild => false;
 
   @override
-  void props(ParityProps props) => props..value('timestamp', timestamp);
+  void props(ParityProps props) => props..value(name: 'timestamp', value: timestamp);
 
   /// The event of kind [kind] carrying [data], or `null` when [kind] is not
   /// a `provider` event ([ProviderEventKind]) or [data] is missing.
@@ -196,18 +196,18 @@ final class RebuildEvent extends ProviderEvent {
   void props(ParityProps props) {
     super.props(props);
     props
-      ..value('consumerId', consumerId)
-      ..value('label', label)
-      ..value('reason', reason)
-      ..value('reasonName', reasonName)
-      ..value('changes', changes)
-      ..value('totalChanges', totalChanges)
-      ..value('origin', origin)
-      ..value('notifies', notifies)
-      ..value('detail', detail)
-      ..value('message', message)
-      ..value('notifierId', notifierId)
-      ..value('timeSource', timeSource);
+      ..value(name: 'consumerId', value: consumerId)
+      ..value(name: 'label', value: label)
+      ..value(name: 'reason', value: reason)
+      ..value(name: 'reasonName', value: reasonName)
+      ..value(name: 'changes', value: changes)
+      ..value(name: 'totalChanges', value: totalChanges)
+      ..value(name: 'origin', value: origin)
+      ..value(name: 'notifies', value: notifies)
+      ..value(name: 'detail', value: detail)
+      ..value(name: 'message', value: message)
+      ..value(name: 'notifierId', value: notifierId)
+      ..value(name: 'timeSource', value: timeSource);
   }
 }
 
@@ -259,9 +259,9 @@ final class UselessNotifyEvent extends ProviderEvent {
   void props(ParityProps props) {
     super.props(props);
     props
-      ..value('notifierId', notifierId)
-      ..value('notifierType', notifierType)
-      ..value('origin', origin)
-      ..value('count', count);
+      ..value(name: 'notifierId', value: notifierId)
+      ..value(name: 'notifierType', value: notifierType)
+      ..value(name: 'origin', value: origin)
+      ..value(name: 'count', value: count);
   }
 }

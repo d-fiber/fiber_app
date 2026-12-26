@@ -77,8 +77,8 @@ final class TickMarks with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('size', size)
-    ..value('shape', shape)
-    ..value('activeColor', activeColor)
-    ..value('inactiveColor', inactiveColor);
+    ..value(name: 'size', value: size)
+    ..value(name: 'shape', value: shape)
+    ..value(name: 'activeColor', value: activeColor)
+    ..value(name: 'inactiveColor', value: inactiveColor);
 }

@@ -43,5 +43,5 @@ final class SystemSoundRef extends SoundRef {
   Future<void> play({double volume = 1, bool isSilentModeRespected = true}) => sound.play();
 
   @override
-  void props(ParityProps props) => props.value('sound', sound);
+  void props(ParityProps props) => props.value(name: 'sound', value: sound);
 }

@@ -57,7 +57,7 @@ part 'fills/shader_fill.dart';
 ///
 /// ```dart
 /// Fill.color(Theme.colors.action.primary);
-/// Fill.gradient(LinearGradient(colors: <Color>[from, to]), space: GradientSpace.oklch);
+/// Fill.gradient(gradient: LinearGradient(colors: <Color>[from, to]), space: GradientSpace.oklch);
 /// Fill.layers(<Fill>[Fill.image(ImagePaint(image: paper)), Fill.color(tint)]);
 /// ```
 ///
@@ -74,7 +74,7 @@ sealed class Fill with Parity {
 
   /// A [gradient], linear, radial or sweep, blended in [space] and eased
   /// between its stops by [hints].
-  const factory Fill.gradient(Gradient gradient, {GradientSpace? space, List<double>? hints}) = GradientFill;
+  const factory Fill.gradient({required Gradient gradient, GradientSpace? space, List<double>? hints}) = GradientFill;
 
   /// An [image].
   const factory Fill.image(ImagePaint image) = ImageFill;
@@ -100,7 +100,7 @@ sealed class Fill with Parity {
 
   /// A fragment shader of the app, painted where it can run, [fallback]
   /// elsewhere.
-  const factory Fill.shader(ShaderRef shader, {required Fill fallback}) = ShaderFill;
+  const factory Fill.shader({required ShaderRef shader, required Fill fallback}) = ShaderFill;
 
   /// [fill] blended with what lies under it by [blendMode], at [opacity].
   const factory Fill.blended({required Fill fill, required BlendMode blendMode, double? opacity}) = BlendedFill;
@@ -114,10 +114,17 @@ sealed class Fill with Parity {
   /// out to nothing; any other pair swaps half way.
   static Fill lerp(Fill a, Fill b, double t) {
     if (a == b) return a;
-    return a._blendWith(b, t) ?? (t < 0.5 ? a : b);
+    return a.blendWith(other: b, t: t);
   }
 
-  /// This fill and [other] blended at [t] when this kind knows how to blend
-  /// with the kind of [other], `null` when [lerp] swaps them half way.
-  Fill? _blendWith(Fill other, double t) => null;
+  /// This fill and [other] blended at [t], from 0, this fill, to 1, [other]:
+  /// two colors or two gradients blend, a color fades in from nothing and
+  /// out to nothing, and any other pair swaps half way.
+  ///
+  /// [lerp] calls it, so a theme change animates the fill of a style:
+  ///
+  /// ```dart
+  /// const Fill.color(Color(0xFF000000)).blendWith(other: const Fill.color(Color(0xFFFFFFFF)), t: 0.5);
+  /// ```
+  Fill blendWith({required Fill other, required double t}) => t < 0.5 ? this : other;
 }

@@ -115,12 +115,8 @@ final class RelativeTimeHelper {
       return format(value: distance.inMinutes, unit: .minute, style: style, numeric: numeric);
     }
     final days = _calendarDays(from: reference, to: moment);
-    if (days == 0) {
-      return format(value: distance.inHours, unit: .hour, style: style, numeric: numeric);
-    }
-    if (days.abs() < DateTime.daysPerWeek) {
-      return format(value: days, unit: .day, style: style, numeric: numeric);
-    }
+    if (days == 0) return format(value: distance.inHours, unit: .hour, style: style, numeric: numeric);
+    if (days.abs() < DateTime.daysPerWeek) return format(value: days, unit: .day, style: style, numeric: numeric);
     final months = (moment.year - reference.year) * DateTime.monthsPerYear + moment.month - reference.month;
     if (days.abs() < _daysInFourWeeks || months == 0) {
       return format(value: days ~/ DateTime.daysPerWeek, unit: .week, style: style, numeric: numeric);

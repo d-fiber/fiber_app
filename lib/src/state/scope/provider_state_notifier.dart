@@ -86,9 +86,7 @@ final class ProviderStateNotifier<P extends ChangeNotifier> extends StatelessWid
   Widget _content() {
     final builder = _builder;
     final child = _child;
-    if (builder != null) {
-      return Builder(builder: (context) => builder(context, child));
-    }
+    if (builder != null) return Builder(builder: (context) => builder(context, child));
     if (child != null) return child;
     throw ProviderMissingContentError(P);
   }

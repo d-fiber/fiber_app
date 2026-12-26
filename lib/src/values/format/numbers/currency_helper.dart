@@ -161,9 +161,7 @@ final class CurrencyHelper {
   /// writes them.
   String compact({required num amount, Currency? currency}) {
     final chosen = currency ?? this.currency;
-    if (!amount.isFinite || amount.isBeyondInt) {
-      return price(amount: amount, currency: chosen);
-    }
+    if (!amount.isFinite || amount.isBeyondInt) return price(amount: amount, currency: chosen);
     final locale = language.numberLocale;
     final shown = symbol(chosen);
     return (_compactFormats['$locale ${chosen.code} $shown'] ??= NumberFormat.compactCurrency(

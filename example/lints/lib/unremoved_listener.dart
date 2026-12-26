@@ -33,7 +33,6 @@ import 'package:flutter/foundation.dart';
 
 final class UnremovedListenerDemo extends ProviderNotifier<CounterState> {
   final ValueListenable<String> name;
-
   final ValueListenable<int> count;
 
   UnremovedListenerDemo({required this.name, required this.count}) : super(CounterState()) {

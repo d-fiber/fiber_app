@@ -33,6 +33,8 @@ import 'package:fiber_app/src/state/debug/overlay/layer/provider_debug_overlay.d
 import 'package:fiber_app/src/state/debug/overlay/layer/rebuild_overlay_layer.dart';
 import 'package:fiber_app/src/state/debug/overlay/layer/render_rebuild_overlay.dart';
 import 'package:fiber_app/src/state/debug/overlay/painting/overlay_entries.dart';
+import 'package:fiber_app/src/state/debug/support/provider_log_tag.dart';
+import 'package:fiber_log/write.dart' show log;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
@@ -124,14 +126,14 @@ void _insertAutoEntry() {
 /// Warns once that there is no `Overlay` to show the badges in, only when
 /// there is something to show: not while the app is torn down.
 void _warnNoHost() {
-  if (_isMissingHostWarned || RenderRebuildOverlay.hosts.isNotEmpty || debugOverlayTargets().isEmpty) {
-    return;
-  }
+  if (_isMissingHostWarned || RenderRebuildOverlay.hosts.isNotEmpty || debugOverlayTargets().isEmpty) return;
   _isMissingHostWarned = true;
-  debugPrint(
-    'provider: showRebuildOverlay is on, but there is no Overlay '
-    '(no MaterialApp / WidgetsApp / Navigator yet). Wrap the app in '
-    'ProviderDebugOverlay(child: ...) to show the rebuild overlay.',
+  log.warning(
+    message:
+        'provider: showRebuildOverlay is on, but there is no Overlay '
+        '(no MaterialApp / WidgetsApp / Navigator yet). Wrap the app in '
+        'ProviderDebugOverlay(child: ...) to show the rebuild overlay.',
+    tag: providerLogTag,
   );
 }
 

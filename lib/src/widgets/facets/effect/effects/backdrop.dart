@@ -115,7 +115,7 @@ final class Backdrop with Parity {
   });
 
   /// The glass between [a] and [b] at [t], from 0, [a], to 1, [b].
-  factory Backdrop.lerp(Backdrop a, Backdrop b, double t) {
+  factory Backdrop.lerp({required Backdrop a, required Backdrop b, required double t}) {
     final isFirstHalf = t < 0.5;
     final fromTint = a.tint;
     final toTint = b.tint;
@@ -204,21 +204,21 @@ final class Backdrop with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('blurSigma', blurSigma)
-    ..value('tint', tint)
-    ..value('saturation', saturation)
-    ..value('brightness', brightness)
-    ..value('luminosity', luminosity)
-    ..value('noiseOpacity', noiseOpacity)
-    ..value('blendMode', blendMode)
-    ..value('isEnabled', isEnabled)
-    ..value('refraction', refraction)
-    ..value('edgeHighlight', edgeHighlight)
-    ..value('edgeHighlightAngleTurns', edgeHighlightAngleTurns)
-    ..value('dispersion', dispersion)
-    ..value('depth', depth)
-    ..value('isInteractive', isInteractive)
-    ..value('groupId', groupId)
-    ..value('mergeDistance', mergeDistance)
-    ..value('reducedTransparencyFill', reducedTransparencyFill);
+    ..value(name: 'blurSigma', value: blurSigma)
+    ..value(name: 'tint', value: tint)
+    ..value(name: 'saturation', value: saturation)
+    ..value(name: 'brightness', value: brightness)
+    ..value(name: 'luminosity', value: luminosity)
+    ..value(name: 'noiseOpacity', value: noiseOpacity)
+    ..value(name: 'blendMode', value: blendMode)
+    ..value(name: 'isEnabled', value: isEnabled)
+    ..value(name: 'refraction', value: refraction)
+    ..value(name: 'edgeHighlight', value: edgeHighlight)
+    ..value(name: 'edgeHighlightAngleTurns', value: edgeHighlightAngleTurns)
+    ..value(name: 'dispersion', value: dispersion)
+    ..value(name: 'depth', value: depth)
+    ..value(name: 'isInteractive', value: isInteractive)
+    ..value(name: 'groupId', value: groupId)
+    ..value(name: 'mergeDistance', value: mergeDistance)
+    ..value(name: 'reducedTransparencyFill', value: reducedTransparencyFill);
 }

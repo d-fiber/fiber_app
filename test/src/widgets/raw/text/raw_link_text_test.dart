@@ -36,7 +36,7 @@ import '../../../../support/shown_family.dart';
 const TextStyle _style = TextStyle(fontSize: 14, color: Color(0xFF111111));
 const Color _link = Color(0xFF1680D1);
 
-Future<void> _pump(WidgetTester tester, Widget link) => tester.pumpWidget(
+Future<void> _pump({required WidgetTester tester, required Widget link}) => tester.pumpWidget(
   MediaQuery(
     data: const MediaQueryData(size: Size(400, 600)),
     child: Directionality(
@@ -51,9 +51,9 @@ void main() {
     // Arrange
     var taps = 0;
     await _pump(
-      tester,
-      RawLinkText(
-        'Forgot password?',
+      tester: tester,
+      link: RawLinkText(
+        data: 'Forgot password?',
         style: _style,
         color: _link,
         decoration: TextDecoration.underline,
@@ -74,7 +74,10 @@ void main() {
 
   testWidgets('keeps the color of the style when it is given none', (tester) async {
     // Act
-    await _pump(tester, RawLinkText('Help', style: _style, onTap: () {}));
+    await _pump(
+      tester: tester,
+      link: RawLinkText(data: 'Help', style: _style, onTap: () {}),
+    );
 
     // Assert
     expect(tester.widget<Text>(find.text('Help')).style?.color, const Color(0xFF111111));
@@ -85,7 +88,10 @@ void main() {
     showFamily(PlatformFamily.mobile);
 
     // Act
-    await _pump(tester, RawLinkText('Help', style: _style, onTap: () {}));
+    await _pump(
+      tester: tester,
+      link: RawLinkText(data: 'Help', style: _style, onTap: () {}),
+    );
 
     // Assert
     expect(find.descendant(of: find.byType(RawLinkText), matching: find.byType(MouseRegion)), findsNothing);
@@ -97,7 +103,10 @@ void main() {
       showFamily(family);
 
       // Act
-      await _pump(tester, RawLinkText('Help', style: _style, onTap: () {}));
+      await _pump(
+        tester: tester,
+        link: RawLinkText(data: 'Help', style: _style, onTap: () {}),
+      );
 
       // Assert
       final region = tester.widget<MouseRegion>(
@@ -111,7 +120,10 @@ void main() {
       showFamily(family);
 
       // Act
-      await _pump(tester, RawLinkText('Help', style: _style, onTap: () {}, isEnabled: false));
+      await _pump(
+        tester: tester,
+        link: RawLinkText(data: 'Help', style: _style, onTap: () {}, isEnabled: false),
+      );
 
       // Assert
       final region = tester.widget<MouseRegion>(
@@ -125,8 +137,8 @@ void main() {
     // Arrange
     var taps = 0;
     await _pump(
-      tester,
-      RawLinkText('Help', style: _style, onTap: () => taps++, isEnabled: false, isHapticFeedbackOn: false),
+      tester: tester,
+      link: RawLinkText(data: 'Help', style: _style, onTap: () => taps++, isEnabled: false, isHapticFeedbackOn: false),
     );
 
     // Act

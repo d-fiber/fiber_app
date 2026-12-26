@@ -60,8 +60,8 @@ void main() {
         name: 'mount',
         action: (t) => t.pumpWidget(CartRows(vm: vm, isSloppy: isSloppy)),
       ),
-      RebuildStep(name: 'toggle', action: (t) => vm.toggle(0)),
-      RebuildStep(name: 'rename', action: (t) => vm.rename('x')),
+      RebuildStep(name: 'toggle', action: (_) => vm.toggle(0)),
+      RebuildStep(name: 'rename', action: (_) => vm.rename('x')),
     ];
 
     Future<void> writeProfile(WidgetTester tester) async {
@@ -160,7 +160,7 @@ void main() {
         name: 'cart',
         steps: [
           steps()[0],
-          RebuildStep(name: 'toggle 1', action: (t) => vm.toggle(1)),
+          RebuildStep(name: 'toggle 1', action: (_) => vm.toggle(1)),
         ],
       );
 
@@ -222,7 +222,7 @@ void main() {
             ),
             RebuildStep(
               name: 'toggle',
-              action: (t) => vm.toggle(0),
+              action: (_) => vm.toggle(0),
               budget: const Budget(maxBuilds: 1, maxSelectEvaluations: 3),
             ),
           ],

@@ -85,7 +85,7 @@ final class MarkPainter extends CustomPainter {
         final radius = size.shortestSide / 2 * progress.clamp(0, 1);
         canvas.drawCircle(rect.center, radius, paint..style = PaintingStyle.fill);
       case Mark.custom:
-        final outline = path?.pathOf(rect, textDirection: textDirection);
+        final outline = path?.pathOf(rect: rect, textDirection: textDirection);
         if (outline != null) canvas.drawPath(_part(outline), paint..style = PaintingStyle.fill);
       case Mark.check:
         canvas.drawPath(

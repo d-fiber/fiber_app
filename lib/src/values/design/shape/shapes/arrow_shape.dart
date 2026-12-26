@@ -46,7 +46,7 @@ final class ArrowShape extends Shape {
   const ArrowShape({required this.edge, this.arrow, this.radius});
 
   @override
-  Path pathOf(Rect rect, {TextDirection? textDirection}) {
+  Path pathOf({required Rect rect, TextDirection? textDirection}) {
     final arrow = this.arrow;
     final height = arrow?.height ?? 6;
     final width = arrow?.width ?? 12;
@@ -95,7 +95,7 @@ final class ArrowShape extends Shape {
     return Path.combine(
       PathOperation.union,
       bodyPath,
-      roundedPolygon(triangle, roundings: <double>[0, tipRounding, 0]),
+      roundedPolygon(vertices: triangle, roundings: <double>[0, tipRounding, 0]),
     );
   }
 
@@ -109,7 +109,7 @@ final class ArrowShape extends Shape {
 
   @override
   void props(ParityProps props) => props
-    ..value('edge', edge)
-    ..value('arrow', arrow)
-    ..value('radius', radius);
+    ..value(name: 'edge', value: edge)
+    ..value(name: 'arrow', value: arrow)
+    ..value(name: 'radius', value: radius);
 }

@@ -36,21 +36,22 @@ final class RoundedShape extends Shape {
   final BorderRadiusGeometry radius;
 
   /// A rectangle with corners of [radius].
-  const RoundedShape({required this.radius});
+  const RoundedShape(this.radius);
 
   @override
-  Path pathOf(Rect rect, {TextDirection? textDirection}) => toBorder().getOuterPath(rect, textDirection: textDirection);
+  Path pathOf({required Rect rect, TextDirection? textDirection}) =>
+      toBorder().getOuterPath(rect, textDirection: textDirection);
 
   @override
   OutlinedBorder toBorder([BorderSide side = BorderSide.none]) =>
       RoundedRectangleBorder(side: side, borderRadius: radius);
 
   @override
-  Shape? _blendWith(Shape other, double t) => switch (other) {
-    RoundedShape(radius: final to) => RoundedShape(radius: BorderRadiusGeometry.lerp(radius, to, t) ?? to),
-    _ => null,
+  Shape blendWith({required Shape other, required double t}) => switch (other) {
+    RoundedShape(radius: final to) => RoundedShape(BorderRadiusGeometry.lerp(radius, to, t) ?? to),
+    _ => super.blendWith(other: other, t: t),
   };
 
   @override
-  void props(ParityProps props) => props.value('radius', radius);
+  void props(ParityProps props) => props.value(name: 'radius', value: radius);
 }

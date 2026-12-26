@@ -85,5 +85,5 @@ final class RoutePattern with Parity {
   }
 
   @override
-  void props(ParityProps props) => props..value('path', path);
+  void props(ParityProps props) => props..value(name: 'path', value: path);
 }

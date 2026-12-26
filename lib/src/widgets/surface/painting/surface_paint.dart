@@ -106,5 +106,5 @@ final class SurfacePaint {
   });
 
   /// The outline of the surface over [rect].
-  Path outlineOf(Rect rect) => (look.shape ?? const RectangleShape()).pathOf(rect, textDirection: textDirection);
+  Path outlineOf(Rect rect) => (look.shape ?? const RectangleShape()).pathOf(rect: rect, textDirection: textDirection);
 }

@@ -92,5 +92,5 @@ final class GenAssetFont with Parity implements ThemeFontFamily {
   TextStyle styled(TextStyle style) => style.copyWith(fontFamily: family);
 
   @override
-  void props(ParityProps props) => props.value('family', family);
+  void props(ParityProps props) => props.value(name: 'family', value: family);
 }

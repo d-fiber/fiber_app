@@ -67,14 +67,15 @@ Iterable<DebugOverlayTarget> debugOverlayTargets() {
 @internal
 List<RebuildOverlayEntry> debugRebuildOverlayEntries() {
   final now = debugOverlayNow();
-  return [
-    for (final target in debugOverlayTargets())
-      overlayEntryOf(
-        target: target,
-        now: now,
-        rect: overlayGlobalRect(target: target, root: null),
-      ),
-  ];
+  return debugOverlayTargets()
+      .map(
+        (target) => overlayEntryOf(
+          target: target,
+          now: now,
+          rect: overlayGlobalRect(target: target, root: null),
+        ),
+      )
+      .toList();
 }
 
 /// The badge of [target] at [now], painted at [rect].

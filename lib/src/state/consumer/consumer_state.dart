@@ -104,7 +104,7 @@ abstract base class ConsumerState<T extends ChangeNotifier, W extends StatefulWi
   /// Called when this widget is shown again, before it catches up;
   /// [isNotifyMissed] tells whether notifies came while it was hidden.
   @protected
-  void didShow({required bool isNotifyMissed}) {}
+  void didShow(bool isNotifyMissed) {}
 
   @override
   void activate() {
@@ -147,7 +147,7 @@ abstract base class ConsumerState<T extends ChangeNotifier, W extends StatefulWi
   void _onTickerModeChanged() {
     final dispatcher = _dispatcher;
     if (!mounted || isHidden || dispatcher == null) return;
-    didShow(isNotifyMissed: seenVersion != dispatcher.version);
+    didShow(seenVersion != dispatcher.version);
     evaluate(dispatcher.version);
   }
 

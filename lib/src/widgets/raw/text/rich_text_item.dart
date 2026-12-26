@@ -27,9 +27,12 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-part of 'raw_rich_text.dart';
+import 'package:fiber_app/src/values/design/icon/icon_glyph.dart';
+import 'package:fiber_app/src/widgets/raw/text/rich_text_icon_position.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
 
-/// One piece of a [RawRichText]: a text, and, when it needs them, its
+/// One piece of a `RawRichText`: a text, and, when it needs them, its
 /// own style, color, icon or action.
 ///
 /// A piece with an [onTap] is a link: a tap runs it, after a brief
@@ -37,10 +40,10 @@ part of 'raw_rich_text.dart';
 /// it, or stays the arrow of the system over a disabled one.
 ///
 /// ```dart
-/// RichTextItem(S.signUp.accept);
-/// RichTextItem(S.signUp.terms, onTap: openTerms);
-/// RichTextItem(S.common.next, icon: FamilyIcons.arrowRight.current, iconPosition: RichTextIconPosition.right, onTap: next);
-/// RichTextItem(S.cart.total, style: Theme.fonts.body1Strong);
+/// RichTextItem(text: S.signUp.accept);
+/// RichTextItem(text: S.signUp.terms, onTap: openTerms);
+/// RichTextItem(text: S.common.next, icon: FamilyIcons.arrowRight.current, iconPosition: RichTextIconPosition.right, onTap: next);
+/// RichTextItem(text: S.cart.total, style: Theme.fonts.body1Strong);
 /// ```
 final class RichTextItem {
   /// The text of the piece.
@@ -73,8 +76,8 @@ final class RichTextItem {
   final bool isHapticFeedbackOn;
 
   /// A piece showing [text].
-  const RichTextItem(
-    this.text, {
+  const RichTextItem({
+    required this.text,
     this.style,
     this.color,
     this.icon,
@@ -84,9 +87,20 @@ final class RichTextItem {
     this.isHapticFeedbackOn = true,
   });
 
-  bool get _isTappable => onTap != null && isEnabled;
+  /// Whether a tap on the item does something: it has an [onTap] and is
+  /// enabled.
+  ///
+  /// ```dart
+  /// RichTextItem(text: 'Terms', onTap: openTerms).isTappable; // true
+  /// ```
+  bool get isTappable => onTap != null && isEnabled;
 
-  void _tap() {
+  /// Runs [onTap], after a haptic feedback when [isHapticFeedbackOn].
+  ///
+  /// ```dart
+  /// GestureDetector(onTap: item.isTappable ? item.tap : null, child: label);
+  /// ```
+  void tap() {
     if (isHapticFeedbackOn) HapticFeedback.mediumImpact();
     onTap?.call();
   }

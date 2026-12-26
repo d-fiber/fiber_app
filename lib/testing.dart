@@ -52,9 +52,14 @@
 /// }
 /// ```
 ///
+/// It also gives the hooks of the debug protocol, `debugProviderPostEvent`, `debugExplainRebuildsExtension` and
+/// `debugRebuildOverlayExtension`, which a test of a DevTools extension records or calls instead of a running app.
+///
 /// Import it from the `test` folder only, never from `lib`.
 library;
 
+export 'package:fiber_app/src/state/debug/provider_debug.dart'
+    show debugExplainRebuildsExtension, debugProviderPostEvent, debugRebuildOverlayExtension;
 export 'package:fiber_app/src/testing/monkey/monkey_report.dart' show MonkeyReport;
 export 'package:fiber_app/src/testing/monkey/monkey_test.dart' show monkeyTest;
 export 'package:fiber_app/src/testing/monkey/settings/monkey_weights.dart' show MonkeyWeights;

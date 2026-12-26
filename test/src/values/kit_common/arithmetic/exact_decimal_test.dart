@@ -48,7 +48,7 @@ void main() {
     const texts = ['-0.5', '.5', '3.', '+3', '1.5e3', '25E-1'];
 
     // Act
-    final values = [for (final text in texts) ExactDecimal.tryParse(text)?.toDouble()];
+    final values = texts.map((text) => ExactDecimal.tryParse(text)?.toDouble()).toList();
 
     // Assert
     expect(values, [-0.5, 0.5, 3, 3, 1500, 2.5]);
@@ -59,7 +59,7 @@ void main() {
     const texts = ['', '.', '-', '12,50', '1.2.3', '1 000', 'e5', '1e401'];
 
     // Act
-    final decimals = [for (final text in texts) ExactDecimal.tryParse(text)];
+    final decimals = texts.map(ExactDecimal.tryParse).toList();
 
     // Assert
     expect(decimals, everyElement(isNull));
@@ -82,7 +82,7 @@ void main() {
     const values = <num>[42, 1e21];
 
     // Act
-    final decimals = [for (final value in values) ExactDecimal.ofNum(value)];
+    final decimals = values.map(ExactDecimal.ofNum).toList();
 
     // Assert
     expect(decimals[0]?.unscaled, BigInt.from(42));
@@ -95,7 +95,7 @@ void main() {
     const values = [double.nan, double.infinity, double.negativeInfinity];
 
     // Act
-    final decimals = [for (final value in values) ExactDecimal.ofNum(value)];
+    final decimals = values.map(ExactDecimal.ofNum).toList();
 
     // Assert
     expect(decimals, everyElement(isNull));
@@ -106,7 +106,7 @@ void main() {
     const texts = ['0', '-0.000', '0.001'];
 
     // Act
-    final zeros = [for (final text in texts) ExactDecimal.tryParse(text)?.isZero];
+    final zeros = texts.map((text) => ExactDecimal.tryParse(text)?.isZero).toList();
 
     // Assert
     expect(zeros, [true, true, false]);

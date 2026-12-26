@@ -35,16 +35,7 @@ import 'package:fiber_app/src/theme/families/web/standard_fonts.dart';
 import 'package:fiber_app/src/theme/families/web/standard_interaction.dart';
 import 'package:fiber_app/src/theme/family_theme.dart';
 import 'package:fiber_app/src/theme/tokens/color/colors/standard_colors.dart';
-import 'package:fiber_app/src/theme/tokens/color/opacities/standard_opacities.dart';
-import 'package:fiber_app/src/theme/tokens/color/shadows/standard_shadows.dart';
-import 'package:fiber_app/src/theme/tokens/motion/easings/standard_easings.dart';
 import 'package:fiber_app/src/theme/tokens/motion/transitions/standard_transitions.dart';
-import 'package:fiber_app/src/theme/tokens/space/layout/standard_layout.dart';
-import 'package:fiber_app/src/theme/tokens/space/scales/standard_borders.dart';
-import 'package:fiber_app/src/theme/tokens/space/scales/standard_durations.dart';
-import 'package:fiber_app/src/theme/tokens/space/scales/standard_radii.dart';
-import 'package:fiber_app/src/theme/tokens/space/scales/standard_spacing.dart';
-import 'package:fiber_app/src/theme/tokens/space/sizes/standard_sizes.dart';
 
 /// The look of the app, for Chromium, Firefox and Safari: its colors in the
 /// light and the dark mode, its fonts, how its controls answer a mouse, a
@@ -58,9 +49,8 @@ import 'package:fiber_app/src/theme/tokens/space/sizes/standard_sizes.dart';
 /// that the app changes the values it wants and adds those it needs.
 /// `theme.dart` declares `Theme`, which holds every part as a constant, so
 /// that any code reads the theme with no `BuildContext`, typed with the
-/// classes of the app. It gives every part to this constructor the same
-/// way, so that `Web` holds the whole theme of the app: `Web`
-/// paints the background and the body text with the colors and the fonts,
+/// classes of the app. It gives this constructor the parts `Web` draws
+/// with: `Web` paints the background and the body text with the colors and the fonts,
 /// draws the scroll bars and gives the widgets of Material the colors of
 /// the interaction, and plays the change of mode of the transitions. Every
 /// other part is only read by the screens, and the size of the icons by the
@@ -88,15 +78,6 @@ import 'package:fiber_app/src/theme/tokens/space/sizes/standard_sizes.dart';
 ///         colors: colors,
 ///         fonts: fonts,
 ///         interaction: interaction,
-///         spacing: spacing,
-///         radii: radii,
-///         borders: borders,
-///         shadows: shadows,
-///         opacities: opacities,
-///         sizes: sizes,
-///         durations: durations,
-///         easings: easings,
-///         layout: layout,
 ///         transitions: transitions,
 ///         springs: springs,
 ///       );
@@ -120,27 +101,15 @@ abstract base class BaseTheme extends FamilyTheme<BaseFonts, BaseInteraction> {
   /// the system.
   static const BaseTheme standard = _StandardTheme();
 
-  /// The theme of the app, from its thirteen parts: its [colors], its
-  /// [fonts], its [interaction], its [spacing], its [radii], its
-  /// [borders], its [shadows], its [opacities], its [sizes], its
-  /// [durations], its [easings], its [layout] and its [transitions],
-  /// and its [springs], the springs of Material 3 when not given.
+  /// The theme of the app, from the parts it draws with: its `colors`, its `fonts`, its `interaction` and its
+  /// `transitions`, and its `springs`, the springs of Material 3 when not given.
   const BaseTheme({
     required super.colors,
     required super.fonts,
     required super.interaction,
-    required super.spacing,
-    required super.radii,
-    required super.borders,
-    required super.shadows,
-    required super.opacities,
-    required super.sizes,
-    required super.durations,
-    required super.easings,
-    required super.layout,
     required super.transitions,
     super.springs,
-  }) : super(PlatformFamily.web);
+  }) : super(family: PlatformFamily.web);
 }
 
 final class _StandardTheme extends BaseTheme {
@@ -149,15 +118,6 @@ final class _StandardTheme extends BaseTheme {
         colors: const StandardColors(),
         fonts: const StandardFonts(),
         interaction: const StandardInteraction(),
-        spacing: const StandardSpacing(),
-        radii: const StandardRadii(),
-        borders: const StandardBorders(),
-        shadows: const StandardShadows(),
-        opacities: const StandardOpacities(),
-        sizes: const StandardSizes(),
-        durations: const StandardDurations(),
-        easings: const StandardEasings(),
-        layout: const StandardLayout(),
         transitions: const StandardTransitions(),
       );
 }

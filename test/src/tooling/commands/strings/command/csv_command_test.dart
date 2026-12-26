@@ -83,7 +83,7 @@ void main() {
     const commands = [GenerateStringsCommand(), UnusedStringsCommand(), CleanStringsCommand()];
 
     // Act
-    final usages = [for (final command in commands) command.usage];
+    final usages = commands.map((command) => command.usage).toList();
 
     // Assert
     expect(usages, [

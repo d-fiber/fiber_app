@@ -55,7 +55,7 @@ import 'package:flutter/painting.dart';
 ///   (success criterion 1.4.8).
 ///
 /// ```dart
-/// DefaultFont.of(PlatformFamily.mobile, platform: DevicePlatform.ios); // 17/22
+/// DefaultFont.of(family: PlatformFamily.mobile, platform: DevicePlatform.ios); // 17/22
 /// ```
 @internal
 final class DefaultFont {
@@ -70,7 +70,7 @@ final class DefaultFont {
 
   /// The body text of [family] on [platform], in the family of the theme
   /// the root of the app shows.
-  static TextStyle of(PlatformFamily family, {required DevicePlatform platform}) => switch (family) {
+  static TextStyle of({required PlatformFamily family, required DevicePlatform platform}) => switch (family) {
     PlatformFamily.mobile => platform.isApple ? _ios : _android,
     PlatformFamily.desktop => switch (platform) {
       DevicePlatform.macos || DevicePlatform.ios => _macos,

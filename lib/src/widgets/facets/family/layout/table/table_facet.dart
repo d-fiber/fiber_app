@@ -124,13 +124,13 @@ final class TableFacet with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('columnWidths', columnWidths)
-    ..value('rowHeight', rowHeight)
-    ..value('isHeaderSticky', isHeaderSticky)
-    ..value('stripeFill', stripeFill)
-    ..value('cellPadding', cellPadding)
-    ..value('horizontalInnerBorder', horizontalInnerBorder)
-    ..value('verticalInnerBorder', verticalInnerBorder)
-    ..value('outerBorder', outerBorder)
-    ..value('isCollapsed', isCollapsed);
+    ..value(name: 'columnWidths', value: columnWidths)
+    ..value(name: 'rowHeight', value: rowHeight)
+    ..value(name: 'isHeaderSticky', value: isHeaderSticky)
+    ..value(name: 'stripeFill', value: stripeFill)
+    ..value(name: 'cellPadding', value: cellPadding)
+    ..value(name: 'horizontalInnerBorder', value: horizontalInnerBorder)
+    ..value(name: 'verticalInnerBorder', value: verticalInnerBorder)
+    ..value(name: 'outerBorder', value: outerBorder)
+    ..value(name: 'isCollapsed', value: isCollapsed);
 }

@@ -65,17 +65,17 @@ final class ActionRunner extends ChangeNotifier {
       _policyOf(activation) != AsyncPolicy.allowConcurrent && (_running > 0 || _isHolding);
 
   /// Runs [action], unless the button is busy; nothing happens when it is null.
-  void run(FutureOr<void> Function()? action, {required ActivationFacet? activation}) {
+  void run({required FutureOr<void> Function()? action, required ActivationFacet? activation}) {
     if (action == null || isBusy(activation)) return;
     final result = action();
     if (result is! Future<void>) return;
     final policy = _policyOf(activation);
     _running++;
     if (policy == AsyncPolicy.blockWhileRunning && _running == 1) _startLoader(activation);
-    unawaited(_wait(result, activation: activation));
+    unawaited(_wait(result: result, activation: activation));
   }
 
-  Future<void> _wait(Future<void> result, {required ActivationFacet? activation}) async {
+  Future<void> _wait({required Future<void> result, required ActivationFacet? activation}) async {
     try {
       await result;
     } finally {

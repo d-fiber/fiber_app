@@ -81,9 +81,7 @@ final class NumberHelper {
   ///
   /// Throws an [InvalidDigitsError] unless [digits] is between 0 and 15.
   String decimal({required num value, int? digits}) {
-    if (digits == null) {
-      return language.decimalFormat.writeNumber(value: value, digits: _defaultDigits);
-    }
+    if (digits == null) return language.decimalFormat.writeNumber(value: value, digits: _defaultDigits);
     checkDigits(digits);
     return language.decimalFormatWith(digits).writeNumber(value: value, digits: digits);
   }
@@ -91,9 +89,7 @@ final class NumberHelper {
   /// [value] rounded to a whole number, a half away from zero, its
   /// thousands grouped.
   String integer(num value) {
-    if (!value.isFinite || value.isBeyondInt) {
-      return decimal(value: value, digits: 0);
-    }
+    if (!value.isFinite || value.isBeyondInt) return decimal(value: value, digits: 0);
     return decimal(value: value.round(), digits: 0);
   }
 
@@ -120,9 +116,7 @@ final class NumberHelper {
   /// A number under 1, `NaN` or infinity has nothing to shorten and is
   /// written as [decimal] writes it.
   String compact(num value) {
-    if (!value.isFinite || value.abs() < 1 || value.isBeyondInt) {
-      return decimal(value: value);
-    }
+    if (!value.isFinite || value.abs() < 1 || value.isBeyondInt) return decimal(value: value);
     final locale = language.numberLocale;
     return (_compactFormats[locale] ??= NumberFormat.compact(locale: locale)).format(value);
   }

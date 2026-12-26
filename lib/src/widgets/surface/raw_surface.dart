@@ -236,7 +236,7 @@ final class RawSurface extends StatefulWidget {
   });
 
   /// Whether an action is given, which turns the surface into a button.
-  bool get _hasAction =>
+  bool get _isActionable =>
       onTap != null ||
       onDoubleTap != null ||
       onLongPress != null ||
@@ -258,7 +258,6 @@ final class _RawSurfaceState extends State<RawSurface> with TickerProviderStateM
 
   /// Whether the keyboard drives the focus, so that a focused surface shows it; a touch hides it again.
   bool _isKeyboardFocus = FocusManager.instance.highlightMode == FocusHighlightMode.traditional;
-
   late final AnimationController _spatial = AnimationController(vsync: this, value: 1, duration: Duration.zero);
   late final AnimationController _effects = AnimationController(vsync: this, value: 1, duration: Duration.zero);
   AnimationController? _shimmer;
@@ -268,17 +267,18 @@ final class _RawSurfaceState extends State<RawSurface> with TickerProviderStateM
   ActiveStates _movedStates = ActiveStates.none;
   SurfaceLook? _from;
   SurfaceLook? _to;
-  late final SurfaceFeedback _feedback = SurfaceFeedback(vsync: this);
+  late final SurfaceFeedback _feedback = SurfaceFeedback(this);
   final SurfaceHaptics _haptics = SurfaceHaptics();
-  late final SurfaceImages _images = SurfaceImages(onChanged: _repaint);
+  late final SurfaceImages _images = SurfaceImages(_repaint);
   FocusNode? _ownFocusNode;
   Timer? _pressDelay;
   Timer? _repeat;
   Timer? _singleTap;
   DateTime? _lastRun;
   DateTime? _lastTap;
-  bool _hasRepeated = false;
+  bool _isRepeated = false;
   bool _isKeyHandlerAdded = false;
+  static const double _textScaleProbe = 16;
 
   Style get _style => widget.style;
 
@@ -346,7 +346,7 @@ final class _RawSurfaceState extends State<RawSurface> with TickerProviderStateM
 
   bool get _isPointerFamily => _family.isPointerUsed;
 
-  bool get _isActive => widget.isEnabled && !widget.isLoading && widget._hasAction;
+  bool get _isActive => widget.isEnabled && !widget.isLoading && widget._isActionable;
 
   FocusNode get _focusNode => widget.focusNode ?? (_ownFocusNode ??= FocusNode(debugLabel: 'RawSurface'));
 
@@ -354,7 +354,7 @@ final class _RawSurfaceState extends State<RawSurface> with TickerProviderStateM
   ActiveStates get _states {
     final isActive = _isActive;
     return ActiveStates(
-      isDisabled: !widget.isEnabled,
+      isEnabled: widget.isEnabled,
       isLoading: widget.isLoading,
       isPressed: isActive && _isPressed,
       isHovered: isActive && _isHovered,
@@ -376,8 +376,8 @@ final class _RawSurfaceState extends State<RawSurface> with TickerProviderStateM
   bool get _isFocusRingShown {
     final ring = _focusRing;
     if (ring == null) return false;
-    final hasFocus = ring.trigger == FocusRingTrigger.within ? _isFocusWithin || _isFocused : _isFocused;
-    return hasFocus && (_isKeyboardFocus || (ring.isShownForPointerFocus ?? false));
+    final isRingFocused = ring.trigger == FocusRingTrigger.within ? _isFocusWithin || _isFocused : _isFocused;
+    return isRingFocused && (_isKeyboardFocus || (ring.isShownForPointerFocus ?? false));
   }
 
   @override
@@ -468,7 +468,7 @@ final class _RawSurfaceState extends State<RawSurface> with TickerProviderStateM
   void _vibrate(HapticTrigger trigger) {
     if (_family != PlatformFamily.mobile) return;
     _haptics.play(
-      trigger,
+      trigger: trigger,
       facet: switch (_style) {
         final HasHaptics style => style.haptics,
         _ => null,
@@ -499,7 +499,7 @@ final class _RawSurfaceState extends State<RawSurface> with TickerProviderStateM
         if (mounted) _setPressed(true);
       });
     }
-    _feedback.pressDown(details.localPosition, _size);
+    _feedback.pressDown(position: details.localPosition, size: _size);
     if (_activation?.triggerPhase == TriggerPhase.down && widget.onTap != null) {
       _vibrate(HapticTrigger.tap);
       _runTap();
@@ -526,10 +526,10 @@ final class _RawSurfaceState extends State<RawSurface> with TickerProviderStateM
   }
 
   void _onTap() {
-    final hasRepeated = _hasRepeated;
-    _hasRepeated = false;
+    final isRepeated = _isRepeated;
+    _isRepeated = false;
     _feedback.bounce();
-    if (_activation?.triggerPhase == TriggerPhase.down || hasRepeated) return;
+    if (_activation?.triggerPhase == TriggerPhase.down || isRepeated) return;
     if (_isDoubleTapOwned) {
       _tapForDouble();
       return;
@@ -587,7 +587,7 @@ final class _RawSurfaceState extends State<RawSurface> with TickerProviderStateM
     _repeat = Timer(repeat.delay ?? kLongPressTimeout, () {
       if (!mounted) return;
       void run() {
-        _hasRepeated = true;
+        _isRepeated = true;
         _vibrate(HapticTrigger.tap);
         widget.onTap?.call();
       }
@@ -635,7 +635,7 @@ final class _RawSurfaceState extends State<RawSurface> with TickerProviderStateM
   }
 
   /// Moves toward [target], along the motion of the style, or at once when the system asks for less motion.
-  void _moveTo(SurfaceLook target, {required bool isMotionReduced}) {
+  void _moveTo({required SurfaceLook target, required bool isMotionReduced}) {
     final previous = _to;
     final states = _states;
     final movedStates = _movedStates;
@@ -652,8 +652,8 @@ final class _RawSurfaceState extends State<RawSurface> with TickerProviderStateM
     final isFaded = motion?.reducedMotion == ReducedMotion.fade;
     final spatial = SurfaceMotion.of(motion?.spatial);
     final effects = SurfaceMotion.of(motion?.effects);
-    _spatialMotion = isMotionReduced ? spatial.reduced(isFaded: false) : spatial;
-    _effectsMotion = isMotionReduced ? effects.reduced(isFaded: isFaded) : effects;
+    _spatialMotion = isMotionReduced ? spatial.reduced(false) : spatial;
+    _effectsMotion = isMotionReduced ? effects.reduced(isFaded) : effects;
     _spatialMotion.run(_spatial);
     _effectsMotion.run(_effects);
     _properties.move(
@@ -670,8 +670,8 @@ final class _RawSurfaceState extends State<RawSurface> with TickerProviderStateM
     final to = _to;
     if (from == null || to == null) return to ?? const SurfaceLook();
     return SurfaceLook.lerp(
-      from,
-      to,
+      a: from,
+      b: to,
       spatial: _spatialMotion.progressOf(_spatial),
       effects: _effectsMotion.progressOf(_effects),
       properties: _properties.progress,
@@ -692,9 +692,7 @@ final class _RawSurfaceState extends State<RawSurface> with TickerProviderStateM
     density: StyleScope.densityOf(context),
   );
 
-  static const double _textScaleProbe = 16;
-
-  void _syncShimmer({required bool isMotionReduced}) {
+  void _syncShimmer(bool isMotionReduced) {
     final shimmer = _effectsFacet?.shimmer;
     if (shimmer == null || isMotionReduced) {
       _shimmer?.dispose();
@@ -713,28 +711,28 @@ final class _RawSurfaceState extends State<RawSurface> with TickerProviderStateM
     final isMotionReduced = media?.disableAnimations ?? false;
     final direction = Directionality.maybeOf(context) ?? TextDirection.ltr;
     _moveTo(
-      SurfaceLook.of(_style, context: _resolveContext(media), isFocusRingShown: _isFocusRingShown),
+      target: SurfaceLook.of(style: _style, context: _resolveContext(media), isFocusRingShown: _isFocusRingShown),
       isMotionReduced: isMotionReduced,
     );
     _feedback.update(effects: _feedbackEffects, isMotionReduced: isMotionReduced);
-    _syncShimmer(isMotionReduced: isMotionReduced);
+    _syncShimmer(isMotionReduced);
     final shimmer = _shimmer;
     final visual = ListenableBuilder(
       listenable: Listenable.merge(<Listenable>[_spatial, _effects, ..._properties.listenables, _feedback, ?shimmer]),
-      builder: (context, content) => _visual(content!, direction: direction),
+      builder: (_, content) => _visual(content: content!, direction: direction),
       child: widget.child,
     );
-    final boxed = _boxed(visual, media: media, direction: direction);
+    final boxed = _boxed(visual: visual, media: media, direction: direction);
     return _present(
       _resized(
-        _interactive(boxed, media: media, direction: direction),
+        surface: _interactive(boxed: boxed, media: media, direction: direction),
         isMotionReduced: isMotionReduced,
       ),
     );
   }
 
   /// [surface] moving to its new size along `sizeChange`, at once when the system asks for less motion.
-  Widget _resized(Widget surface, {required bool isMotionReduced}) {
+  Widget _resized({required Widget surface, required bool isMotionReduced}) {
     final sizeChange = _motion?.sizeChange;
     if (sizeChange == null) return surface;
     final pace = SurfaceMotion.of(sizeChange);
@@ -757,7 +755,7 @@ final class _RawSurfaceState extends State<RawSurface> with TickerProviderStateM
 
   /// The look of the surface around [content]: transform, opacity, shadows and focus ring, backdrop, background and
   /// border, feedback, and the style of the text and the icons.
-  Widget _visual(Widget content, {required TextDirection direction}) {
+  Widget _visual({required Widget content, required TextDirection direction}) {
     final look = _current;
     final effects = _effectsFacet;
     final background = switch (_style) {
@@ -772,7 +770,7 @@ final class _RawSurfaceState extends State<RawSurface> with TickerProviderStateM
       final HasShadow style => style.shadow,
       _ => null,
     };
-    final padding = _paddingOf(MediaQuery.maybeOf(context), direction: direction);
+    final padding = _paddingOf(media: MediaQuery.maybeOf(context), direction: direction);
     final inset = switch (background?.area) {
       PaintArea.paddingBox => insetOfSides(look: look, textDirection: direction),
       PaintArea.contentBox => insetOfSides(look: look, textDirection: direction) + padding,
@@ -795,7 +793,7 @@ final class _RawSurfaceState extends State<RawSurface> with TickerProviderStateM
       spots: _feedback.spots,
       highlight: _feedback.highlight,
     );
-    var inner = _content(content, look: look, padding: padding);
+    var inner = _content(content: content, look: look, padding: padding);
     final clip = effects?.clip ?? (look.shape == null ? Clip.none : Clip.antiAlias);
     if (clip != Clip.none) {
       inner = ClipPath(
@@ -809,19 +807,23 @@ final class _RawSurfaceState extends State<RawSurface> with TickerProviderStateM
     Widget painted;
     if (isBackdropShown) {
       painted = CustomPaint(
-        painter: SurfaceBackPainter(surface, isBackgroundPainted: false),
-        foregroundPainter: SurfaceFrontPainter(surface),
+        painter: SurfaceBackPainter(surface: surface, isBackgroundPainted: false),
+        foregroundPainter: SurfaceFrontPainter(surface: surface),
         child: ClipPath(
           clipper: SurfaceShapeClipper(shape: look.shape, textDirection: direction),
           child: BackdropFilter(
-            filter: _backdropFilter(backdrop.blurSigma ?? 0, backdrop.saturation, backdrop.brightness),
+            filter: _backdropFilter(
+              sigma: backdrop.blurSigma ?? 0,
+              saturation: backdrop.saturation,
+              brightness: backdrop.brightness,
+            ),
             blendMode: backdrop.blendMode ?? BlendMode.srcOver,
             child: CustomPaint(
               painter: SurfaceBackPainter(
-                SurfacePaint(
+                surface: SurfacePaint(
                   look: SurfaceLook(
                     shape: look.shape,
-                    fill: _withTint(look.fill, backdrop.tint),
+                    fill: _withTint(fill: look.fill, tint: backdrop.tint),
                     shadows: look.shadows,
                   ),
                   textDirection: direction,
@@ -839,8 +841,8 @@ final class _RawSurfaceState extends State<RawSurface> with TickerProviderStateM
       );
     } else {
       painted = CustomPaint(
-        painter: SurfaceBackPainter(surface),
-        foregroundPainter: SurfaceFrontPainter(surface),
+        painter: SurfaceBackPainter(surface: surface),
+        foregroundPainter: SurfaceFrontPainter(surface: surface),
         child: inner,
       );
     }
@@ -856,7 +858,7 @@ final class _RawSurfaceState extends State<RawSurface> with TickerProviderStateM
   }
 
   /// [content] with the padding of the surface, the style of its text and icons, and the filters of its effects.
-  Widget _content(Widget content, {required SurfaceLook look, required EdgeInsets padding}) {
+  Widget _content({required Widget content, required SurfaceLook look, required EdgeInsets padding}) {
     final spacing = _spacing;
     final typography = _typography;
     final foreground = _foreground;
@@ -866,7 +868,7 @@ final class _RawSurfaceState extends State<RawSurface> with TickerProviderStateM
       final direction = Directionality.maybeOf(context) ?? TextDirection.ltr;
       child = ShaderMask(
         shaderCallback: (rect) {
-          final paint = paintOf(mask.fill, rect: rect, textDirection: direction);
+          final paint = paintOf(fill: mask.fill, rect: rect, textDirection: direction);
           return paint.shader ?? LinearGradient(colors: <Color>[paint.color, paint.color]).createShader(rect);
         },
         blendMode: mask.mode == MaskMode.luminance ? BlendMode.modulate : BlendMode.dstIn,
@@ -931,45 +933,49 @@ final class _RawSurfaceState extends State<RawSurface> with TickerProviderStateM
   }
 
   /// The padding of the surface, the safe area of the system added when its spacing keeps it as a padding.
-  EdgeInsets _paddingOf(MediaQueryData? media, {required TextDirection direction}) {
+  EdgeInsets _paddingOf({required MediaQueryData? media, required TextDirection direction}) {
     final spacing = _spacing;
-    final scale = _textScaleOf(media, isScaled: spacing?.isScaledWithText);
+    final scale = _textScaleOf(media: media, isScaled: spacing?.isScaledWithText);
     final padding = (spacing?.padding?.resolve(direction) ?? EdgeInsets.zero) * scale;
-    final safe = _safeAreaOf(media, direction: direction);
+    final safe = _safeAreaOf(media: media, direction: direction);
     return switch (spacing?.safeAreaMode) {
       SafeAreaMode.margin || SafeAreaMode.ignore => padding,
-      _ => _atLeast(padding, safe),
+      _ => _atLeast(a: padding, b: safe),
     };
   }
 
-  EdgeInsets _marginOf(MediaQueryData? media, {required TextDirection direction}) {
+  EdgeInsets _marginOf({required MediaQueryData? media, required TextDirection direction}) {
     final spacing = _spacing;
-    final scale = _textScaleOf(media, isScaled: spacing?.isScaledWithText);
+    final scale = _textScaleOf(media: media, isScaled: spacing?.isScaledWithText);
     final margin = (spacing?.margin?.resolve(direction) ?? EdgeInsets.zero) * scale;
     return spacing?.safeAreaMode == SafeAreaMode.margin
-        ? _atLeast(margin, _safeAreaOf(media, direction: direction))
+        ? _atLeast(
+            a: margin,
+            b: _safeAreaOf(media: media, direction: direction),
+          )
         : margin;
   }
 
   /// The insets of the system the spacing keeps clear, on the edges it names; none when it names none.
-  EdgeInsets _safeAreaOf(MediaQueryData? media, {required TextDirection direction}) {
+  EdgeInsets _safeAreaOf({required MediaQueryData? media, required TextDirection direction}) {
     final spacing = _spacing;
     final edges = spacing?.safeAreaEdges;
     final kinds = spacing?.insetKinds;
-    if (media == null || ((edges == null || edges.isEmpty) && (kinds == null || kinds.isEmpty))) {
-      return EdgeInsets.zero;
-    }
+    if (media == null || ((edges == null || edges.isEmpty) && (kinds == null || kinds.isEmpty))) return EdgeInsets.zero;
     final padding = (spacing?.isBottomPaddingKept ?? false) ? media.viewPadding : media.padding;
     var insets = EdgeInsets.zero;
     for (final kind in kinds ?? const <InsetKind>[InsetKind.systemBars, InsetKind.displayCutout]) {
-      insets = _atLeast(insets, switch (kind) {
-        InsetKind.systemBars => padding,
-        InsetKind.statusBar => EdgeInsets.only(top: padding.top),
-        InsetKind.navigationBar => EdgeInsets.only(bottom: padding.bottom),
-        InsetKind.displayCutout => EdgeInsets.only(left: padding.left, right: padding.right),
-        InsetKind.keyboard => EdgeInsets.only(bottom: media.viewInsets.bottom),
-        InsetKind.systemGestures => media.systemGestureInsets,
-      });
+      insets = _atLeast(
+        a: insets,
+        b: switch (kind) {
+          InsetKind.systemBars => padding,
+          InsetKind.statusBar => EdgeInsets.only(top: padding.top),
+          InsetKind.navigationBar => EdgeInsets.only(bottom: padding.bottom),
+          InsetKind.displayCutout => EdgeInsets.only(left: padding.left, right: padding.right),
+          InsetKind.keyboard => EdgeInsets.only(bottom: media.viewInsets.bottom),
+          InsetKind.systemGestures => media.systemGestureInsets,
+        },
+      );
     }
     if (edges != null && edges.isNotEmpty) {
       final isLtr = direction == TextDirection.ltr;
@@ -981,23 +987,23 @@ final class _RawSurfaceState extends State<RawSurface> with TickerProviderStateM
       );
     }
     final minimum = spacing?.safeAreaMinimum?.resolve(direction);
-    return minimum == null ? insets : _atLeast(insets, minimum);
+    return minimum == null ? insets : _atLeast(a: insets, b: minimum);
   }
 
-  static EdgeInsets _atLeast(EdgeInsets a, EdgeInsets b) => EdgeInsets.fromLTRB(
+  static EdgeInsets _atLeast({required EdgeInsets a, required EdgeInsets b}) => EdgeInsets.fromLTRB(
     a.left > b.left ? a.left : b.left,
     a.top > b.top ? a.top : b.top,
     a.right > b.right ? a.right : b.right,
     a.bottom > b.bottom ? a.bottom : b.bottom,
   );
 
-  double _textScaleOf(MediaQueryData? media, {required bool? isScaled}) =>
+  double _textScaleOf({required MediaQueryData? media, required bool? isScaled}) =>
       (isScaled ?? false) ? (media?.textScaler.scale(_textScaleProbe) ?? _textScaleProbe) / _textScaleProbe : 1;
 
   /// [visual] at the size of the style, within its margin.
-  Widget _boxed(Widget visual, {required MediaQueryData? media, required TextDirection direction}) {
+  Widget _boxed({required Widget visual, required MediaQueryData? media, required TextDirection direction}) {
     final sizing = _sizing;
-    final scale = _textScaleOf(media, isScaled: sizing?.isScaledWithText);
+    final scale = _textScaleOf(media: media, isScaled: sizing?.isScaledWithText);
     double? scaled(double? value) => value == null ? null : value * scale;
     final minTarget = (sizing?.isMinTargetKept ?? false)
         ? ShownTheme.current.family.minTargetOn(ShownTheme.current.platform)
@@ -1017,8 +1023,8 @@ final class _RawSurfaceState extends State<RawSurface> with TickerProviderStateM
     final aspectRatio = sizing?.aspectRatio;
     if (aspectRatio != null && aspectRatio > 0) child = AspectRatio(aspectRatio: aspectRatio, child: child);
     if (width != null || height != null) child = SizedBox(width: width, height: height, child: child);
-    final minWidth = _max(scaled(sizing?.minWidth) ?? 0, minTarget);
-    final minHeight = _max(scaled(sizing?.minHeight) ?? 0, minTarget);
+    final minWidth = _max(a: scaled(sizing?.minWidth) ?? 0, b: minTarget);
+    final minHeight = _max(a: scaled(sizing?.minHeight) ?? 0, b: minTarget);
     if (minWidth > 0 || minHeight > 0) child = Center(widthFactor: 1, heightFactor: 1, child: child);
     final maxWidth = scaled(sizing?.maxWidth);
     final maxHeight = scaled(sizing?.maxHeight);
@@ -1047,16 +1053,20 @@ final class _RawSurfaceState extends State<RawSurface> with TickerProviderStateM
     return child;
   }
 
-  static double _max(double a, double b) => a > b ? a : b;
+  static double _max({required double a, required double b}) => a > b ? a : b;
 
-  static ImageFilter _backdropFilter(double sigma, double? saturation, double? brightness) {
+  static ImageFilter _backdropFilter({
+    required double sigma,
+    required double? saturation,
+    required double? brightness,
+  }) {
     final blur = ImageFilter.blur(sigmaX: sigma, sigmaY: sigma);
     if (saturation == null && brightness == null) return blur;
     final adjust = ColorAdjust(saturation: saturation, brightness: brightness);
     return ImageFilter.compose(outer: adjust.toColorFilter(), inner: blur);
   }
 
-  static Fill? _withTint(Fill? fill, Fill? tint) {
+  static Fill? _withTint({required Fill? fill, required Fill? tint}) {
     if (tint == null) return fill;
     if (fill == null) return tint;
     return Fill.layers(<Fill>[tint, fill]);
@@ -1064,13 +1074,13 @@ final class _RawSurfaceState extends State<RawSurface> with TickerProviderStateM
 
   /// [boxed] with what makes it answer: the gestures and their activation, the mouse, the tooltip, the focus and the
   /// keys, what a screen reader says, and the margin around it all.
-  Widget _interactive(Widget boxed, {required MediaQueryData? media, required TextDirection direction}) {
+  Widget _interactive({required Widget boxed, required MediaQueryData? media, required TextDirection direction}) {
     final isActive = _isActive;
     final activation = _activation;
     final keyboard = _keyboard;
     final pointer = _pointer;
     final isPointer = _isPointerFamily;
-    final hasLongPressDuration = activation?.longPressDuration != null;
+    final isLongPressTimed = activation?.longPressDuration != null;
     final supported = activation?.allowedPointerKinds;
     Widget child = GestureDetector(
       behavior: activation?.hitTestBehavior ?? HitTestBehavior.opaque,
@@ -1083,10 +1093,10 @@ final class _RawSurfaceState extends State<RawSurface> with TickerProviderStateM
       onTapCancel: isActive ? _onTapCancel : null,
       onTap: isActive && (widget.onTap != null || _isDoubleTapOwned) ? _onTap : null,
       onDoubleTap: isActive && widget.onDoubleTap != null && !_isDoubleTapOwned ? _onDoubleTap : null,
-      onLongPress: isActive && widget.onLongPress != null && !hasLongPressDuration ? _onLongPress : null,
+      onLongPress: isActive && widget.onLongPress != null && !isLongPressTimed ? _onLongPress : null,
       child: boxed,
     );
-    if (isActive && widget.onLongPress != null && hasLongPressDuration) {
+    if (isActive && widget.onLongPress != null && isLongPressTimed) {
       child = RawGestureDetector(
         gestures: <Type, GestureRecognizerFactory>{
           LongPressGestureRecognizer: GestureRecognizerFactoryWithHandlers<LongPressGestureRecognizer>(
@@ -1110,18 +1120,18 @@ final class _RawSurfaceState extends State<RawSurface> with TickerProviderStateM
       PointerPassThrough.none || null => child,
     };
     if (isPointer) {
-      final hasGlow = _feedbackEffects.any((effect) => effect is PointerGlowFeedback);
+      final isGlowing = _feedbackEffects.any((effect) => effect is PointerGlowFeedback);
       child = MouseRegion(
         cursor: _cursor,
         opaque: pointer?.isOpaque ?? true,
         onEnter: (_) => _onHover(_isActive),
         onExit: (_) => _onHover(false),
-        onHover: hasGlow && isActive ? (event) => _feedback.hover(event.localPosition) : null,
+        onHover: isGlowing && isActive ? (event) => _feedback.hover(event.localPosition) : null,
         child: child,
       );
       final message = widget.tooltip;
       if (message != null && message.isNotEmpty) {
-        child = withSurfaceTooltip(context, message: message, style: pointer?.tooltip, child: child);
+        child = withSurfaceTooltip(context: context, message: message, style: pointer?.tooltip, child: child);
       }
     }
     final actions = <Type, Action<Intent>>{
@@ -1135,7 +1145,7 @@ final class _RawSurfaceState extends State<RawSurface> with TickerProviderStateM
         canRequestFocus: isActive && (keyboard?.isFocusable ?? true),
         skipTraversal: !isActive || (keyboard?.isSkippedInTraversal ?? false),
         autofocus: keyboard?.isAutofocused ?? false,
-        descendantsAreFocusable: keyboard?.areDescendantsFocusable ?? true,
+        descendantsAreFocusable: keyboard?.isDescendantFocusable ?? true,
         onFocusChange: _onFocusChange,
         child: child,
       ),
@@ -1167,7 +1177,7 @@ final class _RawSurfaceState extends State<RawSurface> with TickerProviderStateM
     if (hitInsets != null || hitShape != null) {
       child = SurfaceHitArea(insets: hitInsets ?? EdgeInsets.zero, shape: hitShape, child: child);
     }
-    final margin = _marginOf(media, direction: direction);
+    final margin = _marginOf(media: media, direction: direction);
     if (margin != EdgeInsets.zero) child = Padding(padding: margin, child: child);
     final flex = sizing?.flex;
     if (flex != null) child = Flexible(flex: flex, fit: sizing?.flexFit ?? FlexFit.loose, child: child);
@@ -1185,8 +1195,8 @@ final class _RawSurfaceState extends State<RawSurface> with TickerProviderStateM
   /// it is disabled, the wait cursor while it loads, and the one of the widgets under it when it has no action.
   MouseCursor get _cursor {
     final cursor = _pointer?.cursor?.resolve(ResolveContext(states: _states));
-    if (cursor != null && widget._hasAction) return cursor;
-    if (!widget._hasAction) return MouseCursor.defer;
+    if (cursor != null && widget._isActionable) return cursor;
+    if (!widget._isActionable) return MouseCursor.defer;
     if (widget.isLoading) return SystemMouseCursors.wait;
     return _isActive ? SystemMouseCursors.click : SystemMouseCursors.basic;
   }
@@ -1196,8 +1206,8 @@ final class _RawSurfaceState extends State<RawSurface> with TickerProviderStateM
   Widget _semantics(Widget child) {
     final accessibility = _accessibility;
     final role = accessibility?.role;
-    final hasAction = widget._hasAction;
-    final isButton = role?.isButton ?? (role == null && hasAction);
+    final isActionable = widget._isActionable;
+    final isButton = role?.isButton ?? (role == null && isActionable);
     final label = accessibility?.label;
     final attributes = <StringAttribute>[
       if (label != null && (accessibility?.isSpelledOut ?? false))
@@ -1246,7 +1256,7 @@ final class _RawSurfaceState extends State<RawSurface> with TickerProviderStateM
           ? AccessibilityFocusBlockType.blockNode
           : null,
       localeForSubtree: accessibility?.labelLocale,
-      enabled: hasAction ? widget.isEnabled : null,
+      enabled: isActionable ? widget.isEnabled : null,
       selected: widget.isSelected && !(role?.isCheckable ?? false) && !(role?.isToggle ?? false) ? true : null,
       onTapHint: accessibility?.tapHint,
       onLongPressHint: accessibility?.longPressHint,

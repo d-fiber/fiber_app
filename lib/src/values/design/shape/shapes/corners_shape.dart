@@ -51,20 +51,24 @@ final class CornersShape extends Shape {
   const CornersShape.all(Corner corner) : topStart = corner, topEnd = corner, bottomStart = corner, bottomEnd = corner;
 
   @override
-  Path pathOf(Rect rect, {TextDirection? textDirection}) {
+  Path pathOf({required Rect rect, TextDirection? textDirection}) {
     final isRtl = textDirection == TextDirection.rtl;
     final topLeft = isRtl ? topEnd : topStart;
     final topRight = isRtl ? topStart : topEnd;
     final bottomRight = isRtl ? bottomStart : bottomEnd;
     final bottomLeft = isRtl ? bottomEnd : bottomStart;
-    return _cornersPath(rect, <_Corner>[
-      for (final corner in <Corner?>[topLeft, topRight, bottomRight, bottomLeft])
-        _Corner(
-          kind: corner?.kind ?? CornerKind.square,
-          radius: corner?.radius ?? 0,
-          smoothing: corner?.smoothing ?? 0,
-        ),
-    ]);
+    return _cornersPath(
+      rect: rect,
+      corners: <Corner?>[topLeft, topRight, bottomRight, bottomLeft]
+          .map(
+            (corner) => _Corner(
+              kind: corner?.kind ?? CornerKind.square,
+              radius: corner?.radius ?? 0,
+              smoothing: corner?.smoothing ?? 0,
+            ),
+          )
+          .toList(),
+    );
   }
 
   /// This shape with the corners given changed; a function given sets its
@@ -83,8 +87,8 @@ final class CornersShape extends Shape {
 
   @override
   void props(ParityProps props) => props
-    ..value('topStart', topStart)
-    ..value('topEnd', topEnd)
-    ..value('bottomStart', bottomStart)
-    ..value('bottomEnd', bottomEnd);
+    ..value(name: 'topStart', value: topStart)
+    ..value(name: 'topEnd', value: topEnd)
+    ..value(name: 'bottomStart', value: bottomStart)
+    ..value(name: 'bottomEnd', value: bottomEnd);
 }

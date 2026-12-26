@@ -30,7 +30,7 @@
 import 'package:fiber_app/mobile.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-List<int> _units(List<Money> amounts) => [for (final amount in amounts) amount.minorUnits];
+List<int> _units(List<Money> amounts) => amounts.map((amount) => amount.minorUnits).toList();
 
 void main() {
   group('creating', () {
@@ -109,7 +109,7 @@ void main() {
       const texts = ['19.99', '-0.5', '.5', '+3', '3.', '1.5e3', '007.10'];
 
       // Act
-      final units = [for (final text in texts) Money.parse(text: text, currency: .eur)];
+      final units = texts.map((text) => Money.parse(text: text, currency: .eur)).toList();
 
       // Assert
       expect(_units(units), [1999, -50, 50, 300, 300, 150000, 710]);
@@ -133,7 +133,7 @@ void main() {
       const texts = ['', '12,50', '1.2.3', 'abc', '.', '- 1', '1 000', '€5'];
 
       // Act
-      final parsed = [for (final text in texts) Money.tryParse(text: text, currency: .eur)];
+      final parsed = texts.map((text) => Money.tryParse(text: text, currency: .eur)).toList();
 
       // Assert
       expect(parsed, everyElement(isNull));
@@ -417,7 +417,7 @@ void main() {
       ];
 
       // Act
-      final texts = [for (final amount in amounts) '$amount'];
+      final texts = amounts.map((amount) => '$amount').toList();
 
       // Assert
       expect(texts, ['EUR 12.50', 'JPY 1234', 'KWD -0.005', 'EUR -0.05']);

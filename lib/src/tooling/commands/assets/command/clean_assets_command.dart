@@ -90,10 +90,8 @@ final class CleanAssetsCommand extends AssetsCommand {
     );
     if (files.isEmpty) return CommandExit.success;
     console.writeList(title: '${files.length} files to delete:', items: files);
-    if (!ChangeApproval.deletion.isGranted(mode: input.options.cleanMode, console: console)) {
-      return CommandExit.success;
-    }
-    return AssetCleanup(input: input, console: console).deleteAll(files);
+    if (!ChangeApproval.deletion.isGranted(mode: input.options.cleanMode, console: console)) return CommandExit.success;
+    return AssetCleanup(input: input, console: console).delete(files);
   }
 
   /// Lists on [console] the unused files [kept] since they are under a
@@ -105,7 +103,7 @@ final class CleanAssetsCommand extends AssetsCommand {
       title:
           '${kept.length} unused assets kept, as they are under a symbolic '
           'link to a folder:',
-      items: [for (final file in kept) file.path],
+      items: kept.map<String>((file) => file.path).toList(),
     );
   }
 }

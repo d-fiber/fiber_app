@@ -50,7 +50,7 @@ import 'package:flutter/widgets.dart';
 /// and reaches `RawLinkText` only for a style the theme has no name for:
 ///
 /// ```dart
-/// RawLinkText(S.login.help, style: Theme.fonts.body1.copyWith(fontSize: 40), color: Theme.colors.action.link, onTap: openHelp);
+/// RawLinkText(data: S.login.help, style: Theme.fonts.body1.copyWith(fontSize: 40), color: Theme.colors.action.link, onTap: openHelp);
 /// ```
 ///
 /// A disabled link is drawn at half opacity and ignores taps; on desktop
@@ -82,8 +82,8 @@ final class RawLinkText extends StatelessWidget {
   final bool isHapticFeedbackOn;
 
   /// [data] in [style], running [onTap] on a tap.
-  const RawLinkText(
-    this.data, {
+  const RawLinkText({
+    required this.data,
     required this.style,
     required this.onTap,
     super.key,
@@ -101,7 +101,7 @@ final class RawLinkText extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => withClickCursor(
-    IgnorePointer(
+    child: IgnorePointer(
       ignoring: !isEnabled,
       child: Opacity(
         opacity: isEnabled ? 1 : 0.5,

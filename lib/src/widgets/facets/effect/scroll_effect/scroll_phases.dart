@@ -66,7 +66,7 @@ final class ScrollPhases with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('top', top)
-    ..value('center', center)
-    ..value('bottom', bottom);
+    ..value(name: 'top', value: top)
+    ..value(name: 'center', value: center)
+    ..value(name: 'bottom', value: bottom);
 }

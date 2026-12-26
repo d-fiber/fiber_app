@@ -57,6 +57,10 @@ final class RawSpinnerPainter extends CustomPainter {
 
   /// The direction gradients follow.
   final TextDirection textDirection;
+  static const int _dots = 3;
+  static const int _bars = 3;
+  static const int _ticks = 8;
+  static const int _waves = 8;
 
   /// A painter that repaints as [turn] moves.
   RawSpinnerPainter({
@@ -69,59 +73,61 @@ final class RawSpinnerPainter extends CustomPainter {
     required this.textDirection,
   }) : super(repaint: turn);
 
-  static const int _dots = 3;
-  static const int _bars = 3;
-  static const int _ticks = 8;
-  static const int _waves = 8;
-
   @override
   void paint(Canvas canvas, Size size) {
     final rect = Offset.zero & size;
     final t = turn.value;
     switch (kind) {
       case LoaderKind.circular:
-        _paintArc(canvas, rect, t: t, isWavy: false);
+        _paintArc(canvas: canvas, rect: rect, t: t, isWavy: false);
       case LoaderKind.wavy:
-        _paintArc(canvas, rect, t: t, isWavy: true);
+        _paintArc(canvas: canvas, rect: rect, t: t, isWavy: true);
       case LoaderKind.linear:
-        _paintLinear(canvas, rect, t: t);
+        _paintLinear(canvas: canvas, rect: rect, t: t);
       case LoaderKind.dots:
-        _paintDots(canvas, rect, t: t);
+        _paintDots(canvas: canvas, rect: rect, t: t);
       case LoaderKind.morphing:
-        _paintMorphing(canvas, rect, t: t);
+        _paintMorphing(canvas: canvas, rect: rect, t: t);
       case LoaderKind.pulse:
-        _paintPulse(canvas, rect, t: t);
+        _paintPulse(canvas: canvas, rect: rect, t: t);
       case LoaderKind.bars:
-        _paintBars(canvas, rect, t: t);
+        _paintBars(canvas: canvas, rect: rect, t: t);
       case LoaderKind.ticks:
-        _paintTicks(canvas, rect, t: t);
+        _paintTicks(canvas: canvas, rect: rect, t: t);
     }
   }
 
-  Paint _stroke(Fill paint, Rect rect) => paintOf(paint, rect: rect, textDirection: textDirection)
-    ..style = PaintingStyle.stroke
-    ..strokeWidth = strokeWidth
-    ..strokeCap = strokeCap;
+  Paint _stroke({required Fill paint, required Rect rect}) =>
+      paintOf(fill: paint, rect: rect, textDirection: textDirection)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = strokeWidth
+        ..strokeCap = strokeCap;
 
-  Paint _filled(Fill paint, Rect rect) => paintOf(paint, rect: rect, textDirection: textDirection);
+  Paint _filled({required Fill paint, required Rect rect}) =>
+      paintOf(fill: paint, rect: rect, textDirection: textDirection);
 
-  void _withOpacity(Canvas canvas, Rect rect, double opacity, void Function() paint) {
+  void _withOpacity({
+    required Canvas canvas,
+    required Rect rect,
+    required double opacity,
+    required void Function() paint,
+  }) {
     canvas.saveLayer(rect.inflate(strokeWidth), Paint()..color = Color.fromRGBO(0, 0, 0, opacity.clamp(0.0, 1.0)));
     paint();
     canvas.restore();
   }
 
-  void _paintArc(Canvas canvas, Rect rect, {required double t, required bool isWavy}) {
+  void _paintArc({required Canvas canvas, required Rect rect, required double t, required bool isWavy}) {
     final circle = rect.deflate(strokeWidth / 2);
     final track = trackFill;
     final sweep = math.pi * (0.75 + 0.5 * math.sin(2 * math.pi * t));
     final start = 2 * math.pi * t - math.pi / 2;
     if (!isWavy) {
-      if (track != null) canvas.drawOval(circle, _stroke(track, rect));
-      canvas.drawArc(circle, start, sweep, false, _stroke(fill, rect));
+      if (track != null) canvas.drawOval(circle, _stroke(paint: track, rect: rect));
+      canvas.drawArc(circle, start, sweep, false, _stroke(paint: fill, rect: rect));
       return;
     }
-    Path wave(double from, double length) {
+    Path wave({required double from, required double length}) {
       final path = Path();
       final steps = math.max(8, (length * 24).ceil());
       final center = circle.center;
@@ -139,34 +145,39 @@ final class RawSpinnerPainter extends CustomPainter {
       return path;
     }
 
-    if (track != null) canvas.drawPath(wave(0, 2 * math.pi), _stroke(track, rect));
-    canvas.drawPath(wave(start, sweep), _stroke(fill, rect));
+    if (track != null) canvas.drawPath(wave(from: 0, length: 2 * math.pi), _stroke(paint: track, rect: rect));
+    canvas.drawPath(wave(from: start, length: sweep), _stroke(paint: fill, rect: rect));
   }
 
-  void _paintLinear(Canvas canvas, Rect rect, {required double t}) {
+  void _paintLinear({required Canvas canvas, required Rect rect, required double t}) {
     final track = trackFill;
     final y = rect.center.dy;
     final inset = strokeCap == StrokeCap.butt ? 0.0 : strokeWidth / 2;
     final left = rect.left + inset;
     final width = rect.width - 2 * inset;
-    if (track != null) canvas.drawLine(Offset(left, y), Offset(left + width, y), _stroke(track, rect));
+    if (track != null) canvas.drawLine(Offset(left, y), Offset(left + width, y), _stroke(paint: track, rect: rect));
     final head = (t * 1.5).clamp(0.0, 1.0);
     final tail = (t * 1.5 - 0.5).clamp(0.0, 1.0);
     if (head <= tail) return;
-    canvas.drawLine(Offset(left + width * tail, y), Offset(left + width * head, y), _stroke(fill, rect));
+    canvas.drawLine(Offset(left + width * tail, y), Offset(left + width * head, y), _stroke(paint: fill, rect: rect));
   }
 
-  void _paintDots(Canvas canvas, Rect rect, {required double t}) {
+  void _paintDots({required Canvas canvas, required Rect rect, required double t}) {
     final radius = rect.width / (_dots * 3);
     for (var index = 0; index < _dots; index++) {
       final center = Offset(rect.left + radius * (1.5 + 3 * index), rect.center.dy);
       final phase = (t - index / _dots) % 1;
       final opacity = 0.3 + 0.7 * (0.5 + 0.5 * math.cos(2 * math.pi * phase));
-      _withOpacity(canvas, rect, opacity, () => canvas.drawCircle(center, radius, _filled(fill, rect)));
+      _withOpacity(
+        canvas: canvas,
+        rect: rect,
+        opacity: opacity,
+        paint: () => canvas.drawCircle(center, radius, _filled(paint: fill, rect: rect)),
+      );
     }
   }
 
-  void _paintMorphing(Canvas canvas, Rect rect, {required double t}) {
+  void _paintMorphing({required Canvas canvas, required Rect rect, required double t}) {
     final side = rect.shortestSide * 0.8;
     final corner = side / 2 * (0.5 + 0.5 * math.sin(2 * math.pi * t));
     canvas
@@ -175,32 +186,32 @@ final class RawSpinnerPainter extends CustomPainter {
       ..rotate(2 * math.pi * t);
     final shape = Rect.fromCenter(center: Offset.zero, width: side, height: side);
     canvas
-      ..drawRRect(RRect.fromRectAndRadius(shape, Radius.circular(corner)), _filled(fill, rect))
+      ..drawRRect(RRect.fromRectAndRadius(shape, Radius.circular(corner)), _filled(paint: fill, rect: rect))
       ..restore();
   }
 
-  void _paintPulse(Canvas canvas, Rect rect, {required double t}) {
+  void _paintPulse({required Canvas canvas, required Rect rect, required double t}) {
     final track = trackFill;
-    if (track != null) canvas.drawCircle(rect.center, rect.shortestSide / 2, _filled(track, rect));
+    if (track != null) canvas.drawCircle(rect.center, rect.shortestSide / 2, _filled(paint: track, rect: rect));
     _withOpacity(
-      canvas,
-      rect,
-      1 - t,
-      () => canvas.drawCircle(rect.center, rect.shortestSide / 2 * t, _filled(fill, rect)),
+      canvas: canvas,
+      rect: rect,
+      opacity: 1 - t,
+      paint: () => canvas.drawCircle(rect.center, rect.shortestSide / 2 * t, _filled(paint: fill, rect: rect)),
     );
   }
 
-  void _paintBars(Canvas canvas, Rect rect, {required double t}) {
+  void _paintBars({required Canvas canvas, required Rect rect, required double t}) {
     final width = rect.width / (_bars * 2 - 1);
     for (var index = 0; index < _bars; index++) {
       final phase = (t - index / _bars) % 1;
       final height = rect.height * (0.35 + 0.65 * (0.5 + 0.5 * math.cos(2 * math.pi * phase)));
       final bar = Rect.fromLTWH(rect.left + width * 2 * index, rect.center.dy - height / 2, width, height);
-      canvas.drawRRect(RRect.fromRectAndRadius(bar, Radius.circular(width / 2)), _filled(fill, rect));
+      canvas.drawRRect(RRect.fromRectAndRadius(bar, Radius.circular(width / 2)), _filled(paint: fill, rect: rect));
     }
   }
 
-  void _paintTicks(Canvas canvas, Rect rect, {required double t}) {
+  void _paintTicks({required Canvas canvas, required Rect rect, required double t}) {
     final center = rect.center;
     final outer = rect.shortestSide / 2 - strokeWidth / 2;
     final inner = outer / 2;
@@ -210,10 +221,11 @@ final class RawSpinnerPainter extends CustomPainter {
       final direction = Offset(math.cos(angle), math.sin(angle));
       final age = (lead - index) % _ticks;
       _withOpacity(
-        canvas,
-        rect,
-        1 - age / _ticks,
-        () => canvas.drawLine(center + direction * inner, center + direction * outer, _stroke(fill, rect)),
+        canvas: canvas,
+        rect: rect,
+        opacity: 1 - age / _ticks,
+        paint: () =>
+            canvas.drawLine(center + direction * inner, center + direction * outer, _stroke(paint: fill, rect: rect)),
       );
     }
   }

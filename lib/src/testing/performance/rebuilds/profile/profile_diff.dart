@@ -41,7 +41,7 @@ import 'package:flutter/foundation.dart';
 @internal
 List<String> diffProfiles({required List<StepProfile> expected, required List<StepProfile> actual}) {
   final expectedByName = {for (final step in expected) step.name: step};
-  final actualNames = [for (final step in actual) step.name];
+  final actualNames = actual.map((step) => step.name).toList();
   return [
     for (final step in actual)
       ...switch (expectedByName[step.name]) {

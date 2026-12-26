@@ -48,9 +48,7 @@ final class IterableSnapshot extends Snapshot {
     if (value is List) return _listMatches(value);
     var i = 0;
     for (final element in value) {
-      if (i >= elements.length || !_same(snapshot: elements[i], value: element)) {
-        return false;
-      }
+      if (i >= elements.length || !_same(snapshot: elements[i], value: element)) return false;
       i++;
     }
     return i == elements.length;

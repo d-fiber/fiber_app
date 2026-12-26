@@ -337,9 +337,7 @@ final class States<T extends Object> with Parity {
     final variants = this.variants;
     if (variants != null) {
       for (final variant in variants) {
-        if (variant.when.matches(context)) {
-          return variant.value.resolve(context);
-        }
+        if (variant.when.matches(context)) return variant.value.resolve(context);
       }
     }
     return resolveStates(context.states);
@@ -349,16 +347,12 @@ final class States<T extends Object> with Parity {
   T resolveStates(ActiveStates states) {
     for (final state in StyleState.layerOrder) {
       final layer = layerOf(state);
-      if (layer != null && states.isActive(state)) {
-        return layer.resolve(states);
-      }
+      if (layer != null && states.isActive(state)) return layer.resolve(states);
     }
     final custom = this.custom;
     if (custom != null) {
       for (final layer in custom) {
-        if (states.isCustomActive(layer.state)) {
-          return layer.values.resolve(states);
-        }
+        if (states.isCustomActive(layer.state)) return layer.values.resolve(states);
       }
     }
     return base.resolve(states);
@@ -497,43 +491,43 @@ final class States<T extends Object> with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('normal', normal)
-    ..value('disabled', disabled)
-    ..value('readOnly', readOnly)
-    ..value('loading', loading)
-    ..value('skeleton', skeleton)
-    ..value('dropRejected', dropRejected)
-    ..value('dragOver', dragOver)
-    ..value('dragged', dragged)
-    ..value('longPressed', longPressed)
-    ..value('pressed', pressed)
-    ..value('focusVisible', focusVisible)
-    ..value('focused', focused)
-    ..value('focusWithin', focusWithin)
-    ..value('highlighted', highlighted)
-    ..value('hovered', hovered)
-    ..value('scrolledUnder', scrolledUnder)
-    ..value('stuck', stuck)
-    ..value('snapped', snapped)
-    ..value('atScrollStart', atScrollStart)
-    ..value('atScrollEnd', atScrollEnd)
-    ..value('scrolled', scrolled)
-    ..value('windowInactive', windowInactive)
-    ..value('keyboardVisible', keyboardVisible)
-    ..value('editMode', editMode)
-    ..value('error', error)
-    ..value('warning', warning)
-    ..value('success', success)
-    ..value('indeterminate', indeterminate)
-    ..value('checked', checked)
-    ..value('selected', selected)
-    ..value('rangeStart', rangeStart)
-    ..value('rangeEnd', rangeEnd)
-    ..value('inRange', inRange)
-    ..value('current', current)
-    ..value('open', open)
-    ..value('empty', empty)
-    ..value('visited', visited)
-    ..value('custom', custom)
-    ..value('variants', variants);
+    ..value(name: 'normal', value: normal)
+    ..value(name: 'disabled', value: disabled)
+    ..value(name: 'readOnly', value: readOnly)
+    ..value(name: 'loading', value: loading)
+    ..value(name: 'skeleton', value: skeleton)
+    ..value(name: 'dropRejected', value: dropRejected)
+    ..value(name: 'dragOver', value: dragOver)
+    ..value(name: 'dragged', value: dragged)
+    ..value(name: 'longPressed', value: longPressed)
+    ..value(name: 'pressed', value: pressed)
+    ..value(name: 'focusVisible', value: focusVisible)
+    ..value(name: 'focused', value: focused)
+    ..value(name: 'focusWithin', value: focusWithin)
+    ..value(name: 'highlighted', value: highlighted)
+    ..value(name: 'hovered', value: hovered)
+    ..value(name: 'scrolledUnder', value: scrolledUnder)
+    ..value(name: 'stuck', value: stuck)
+    ..value(name: 'snapped', value: snapped)
+    ..value(name: 'atScrollStart', value: atScrollStart)
+    ..value(name: 'atScrollEnd', value: atScrollEnd)
+    ..value(name: 'scrolled', value: scrolled)
+    ..value(name: 'windowInactive', value: windowInactive)
+    ..value(name: 'keyboardVisible', value: keyboardVisible)
+    ..value(name: 'editMode', value: editMode)
+    ..value(name: 'error', value: error)
+    ..value(name: 'warning', value: warning)
+    ..value(name: 'success', value: success)
+    ..value(name: 'indeterminate', value: indeterminate)
+    ..value(name: 'checked', value: checked)
+    ..value(name: 'selected', value: selected)
+    ..value(name: 'rangeStart', value: rangeStart)
+    ..value(name: 'rangeEnd', value: rangeEnd)
+    ..value(name: 'inRange', value: inRange)
+    ..value(name: 'current', value: current)
+    ..value(name: 'open', value: open)
+    ..value(name: 'empty', value: empty)
+    ..value(name: 'visited', value: visited)
+    ..value(name: 'custom', value: custom)
+    ..value(name: 'variants', value: variants);
 }

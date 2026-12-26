@@ -55,6 +55,6 @@ base mixin HasActivation on Style {
   @override
   void props(ParityProps props) {
     super.props(props);
-    props.value('activation', activation);
+    props.value(name: 'activation', value: activation);
   }
 }

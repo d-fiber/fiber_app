@@ -209,9 +209,7 @@ final class DebugRegistry {
 
   /// Records that a `ProviderOpacity` or `ProviderPaint` of [notifier]
   /// applied a new value: the pending notifies of [notifier] were useful.
-  void onRenderUpdate(ChangeNotifier notifier) {
-    notifierRecords[notifier]?.lastRenderUpdate = ++_sequence;
-  }
+  void onRenderUpdate(ChangeNotifier notifier) => notifierRecords[notifier]?.lastRenderUpdate = ++_sequence;
 
   /// Forgets the `ProviderBuilder` [state], disposed, and judges the notifies
   /// that waited for its check on build.
@@ -246,7 +244,7 @@ final class DebugRegistry {
   /// Stops tracking, after judging the notifies not evaluated yet. The stats
   /// are kept.
   void disable() {
-    _judge.resolveAll(_notifiers);
+    _judge.settle(_notifiers);
     isEnabled = false;
     for (final notifier in _notifiers) {
       notifier.stopListening();
@@ -259,7 +257,7 @@ final class DebugRegistry {
   /// Resets the counters, after judging the notifies not evaluated yet. The
   /// builders and notifiers still in use stay tracked.
   void reset() {
-    _judge.resolveAll(_notifiers);
+    _judge.settle(_notifiers);
     rebuildLog.clear();
     _resetConsumers();
     _resetRenderTargets();
@@ -267,13 +265,11 @@ final class DebugRegistry {
   }
 
   /// The stats as of now.
-  ProviderStats snapshot() {
-    return ProviderStats(
-      isEnabled: isEnabled,
-      consumers: [for (final consumer in _consumers) consumer.snapshot()],
-      notifiers: [for (final notifier in _notifiers) notifier.snapshot()],
-    );
-  }
+  ProviderStats snapshot() => ProviderStats(
+    isEnabled: isEnabled,
+    consumers: _consumers.map((consumer) => consumer.snapshot()).toList(),
+    notifiers: _notifiers.map((notifier) => notifier.snapshot()).toList(),
+  );
 
   /// Tracks the `ProviderBuilder` [state] and returns its new record.
   ConsumerRecord _addConsumer(State state) {

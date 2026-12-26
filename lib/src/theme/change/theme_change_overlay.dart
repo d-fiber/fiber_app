@@ -65,12 +65,12 @@ final class ThemeChangeOverlay extends StatelessWidget {
   @override
   Widget build(BuildContext context) => IgnorePointer(
     child: LayoutBuilder(
-      builder: (context, constraints) {
+      builder: (_, constraints) {
         final size = constraints.biggest;
         final previousScreen = RawImage(image: picture, width: size.width, height: size.height, fit: BoxFit.fill);
         return AnimatedBuilder(
           animation: leaving,
-          builder: (context, _) => animation.builder(
+          builder: (_, _) => animation.builder(
             ThemeChangeFrame(
               progress: animation.curve.transform(leaving.value),
               origin: origin,

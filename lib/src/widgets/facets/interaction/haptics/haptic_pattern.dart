@@ -35,7 +35,7 @@ import 'package:fiber_parity/fiber_parity.dart';
 /// Each beat plays its kind at its time, as `HapticKind.play` does:
 ///
 /// ```dart
-/// HapticPattern(events: <HapticEvent>[
+/// HapticPattern(<HapticEvent>[
 ///   HapticEvent(time: Duration.zero, kind: HapticKind.light),
 ///   HapticEvent(time: Duration(milliseconds: 90), kind: HapticKind.heavy),
 /// ]);
@@ -45,18 +45,18 @@ final class HapticPattern with Parity {
   final List<HapticEvent> events;
 
   /// The values given, the others left unset.
-  const HapticPattern({required this.events});
+  const HapticPattern(this.events);
 
   /// How long the pattern lasts: the time of its last beat.
   Duration get duration =>
       events.fold<Duration>(Duration.zero, (longest, event) => event.time > longest ? event.time : longest);
 
   /// These values with those given changed; a function given sets its value, to null too.
-  HapticPattern copyWith({List<HapticEvent>? events}) => HapticPattern(events: events ?? this.events);
+  HapticPattern copyWith({List<HapticEvent>? events}) => HapticPattern(events ?? this.events);
 
   /// These values, with each value [other] sets taking the place of the one here.
-  HapticPattern merge(HapticPattern? other) => other == null ? this : HapticPattern(events: other.events);
+  HapticPattern merge(HapticPattern? other) => other == null ? this : HapticPattern(other.events);
 
   @override
-  void props(ParityProps props) => props..value('events', events);
+  void props(ParityProps props) => props..value(name: 'events', value: events);
 }

@@ -72,9 +72,7 @@ final class UnitRung {
 num roundedMagnitude({required num value, required int digits}) {
   final magnitude = value.abs();
   final scale = tenToThe(digits);
-  if (!magnitude.isFinite || magnitude * scale >= _exactDoubles) {
-    return magnitude;
-  }
+  if (!magnitude.isFinite || magnitude * scale >= _exactDoubles) return magnitude;
   final scaled = (magnitude * scale).round();
   return digits == 0 ? scaled : scaled / scale;
 }

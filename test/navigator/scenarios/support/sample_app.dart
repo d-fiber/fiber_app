@@ -27,6 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'package:fiber_app/generated.dart';
 import 'package:fiber_app/mobile.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -240,4 +241,4 @@ Future<void> openDeepLink({required WidgetTester tester, required String locatio
 }
 
 /// The labels of the screens of [router], bottom first.
-List<String> labelsOf(AppRouter router) => [for (final state in router.stack.value) state.location];
+List<String> labelsOf(AppRouter router) => router.stack.value.map((state) => state.location).toList();

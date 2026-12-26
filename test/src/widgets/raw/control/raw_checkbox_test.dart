@@ -57,7 +57,10 @@ MarkPainter _painterOf(WidgetTester tester) => tester
 void main() {
   testWidgets('draws the mark of its indicator in the fill of its mark part once checked', (tester) async {
     // Act
-    await pumpSurface(tester, RawCheckbox(isChecked: true, onChanged: (isChecked) {}, style: _style));
+    await pumpSurface(
+      tester: tester,
+      surface: RawCheckbox(isChecked: true, onChanged: (_) {}, style: _style),
+    );
 
     // Assert
     final painter = _painterOf(tester);
@@ -72,8 +75,13 @@ void main() {
     // Arrange
     final values = <bool>[];
     await pumpSurface(
-      tester,
-      RawCheckbox(isChecked: false, isIndeterminate: true, onChanged: values.add, style: const CheckboxStyle()),
+      tester: tester,
+      surface: RawCheckbox(
+        isChecked: false,
+        isIndeterminate: true,
+        onChanged: values.add,
+        style: const CheckboxStyle(),
+      ),
     );
 
     // Act
@@ -88,12 +96,18 @@ void main() {
   testWidgets('a tap unchecks it, and the mark draws itself once the screen checks it again', (tester) async {
     // Arrange
     final values = <bool>[];
-    await pumpSurface(tester, RawCheckbox(isChecked: false, onChanged: values.add, style: _style));
+    await pumpSurface(
+      tester: tester,
+      surface: RawCheckbox(isChecked: false, onChanged: values.add, style: _style),
+    );
     expect(_painterOf(tester).progress, 0);
 
     // Act
     await tester.tap(find.byType(RawCheckbox));
-    await pumpSurface(tester, RawCheckbox(isChecked: true, onChanged: values.add, style: _style));
+    await pumpSurface(
+      tester: tester,
+      surface: RawCheckbox(isChecked: true, onChanged: values.add, style: _style),
+    );
     await tester.pump(const Duration(milliseconds: 100));
     final halfway = _painterOf(tester).progress;
     await tester.pumpAndSettle();
@@ -109,13 +123,19 @@ void main() {
     final values = <bool>[];
     final focus = FocusNode();
     addTearDown(focus.dispose);
-    await pumpSurface(tester, RawCheckbox(isChecked: true, onChanged: values.add, style: _style, focusNode: focus));
+    await pumpSurface(
+      tester: tester,
+      surface: RawCheckbox(isChecked: true, onChanged: values.add, style: _style, focusNode: focus),
+    );
     focus.requestFocus();
     await tester.pump();
 
     // Act
     await tester.sendKeyEvent(LogicalKeyboardKey.enter);
-    await pumpSurface(tester, RawCheckbox(isChecked: true, onChanged: values.add, style: _style, isEnabled: false));
+    await pumpSurface(
+      tester: tester,
+      surface: RawCheckbox(isChecked: true, onChanged: values.add, style: _style, isEnabled: false),
+    );
     await tester.tap(find.byType(RawCheckbox));
 
     // Assert
@@ -128,8 +148,8 @@ void main() {
 
     // Act
     await pumpSurface(
-      tester,
-      RawCheckbox(isChecked: true, onChanged: (isChecked) {}, style: _style, semanticLabel: 'Done'),
+      tester: tester,
+      surface: RawCheckbox(isChecked: true, onChanged: (_) {}, style: _style, semanticLabel: 'Done'),
     );
 
     // Assert
@@ -146,8 +166,8 @@ void main() {
 
     // Act
     await pumpSurface(
-      tester,
-      RawCheckbox(isChecked: false, isIndeterminate: true, onChanged: (isChecked) {}, style: _style),
+      tester: tester,
+      surface: RawCheckbox(isChecked: false, isIndeterminate: true, onChanged: (_) {}, style: _style),
     );
 
     // Assert
@@ -162,7 +182,10 @@ void main() {
     // Arrange
     showFamily(PlatformFamily.mobile);
     final calls = recordPlatformCalls(tester);
-    await pumpSurface(tester, RawCheckbox(isChecked: false, onChanged: (isChecked) {}, style: _style));
+    await pumpSurface(
+      tester: tester,
+      surface: RawCheckbox(isChecked: false, onChanged: (_) {}, style: _style),
+    );
 
     // Act
     await tester.tap(find.byType(RawCheckbox));
@@ -175,8 +198,8 @@ void main() {
   testWidgets('its parts take the checked and the mixed layers of the checkbox', (tester) async {
     // Act
     await pumpSurface(
-      tester,
-      RawCheckbox(isChecked: true, isIndeterminate: true, onChanged: (isChecked) {}, style: _style),
+      tester: tester,
+      surface: RawCheckbox(isChecked: true, isIndeterminate: true, onChanged: (_) {}, style: _style),
     );
 
     // Assert

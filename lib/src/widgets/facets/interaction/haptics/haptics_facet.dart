@@ -80,8 +80,8 @@ final class HapticsFacet with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('rules', rules)
-    ..value('sound', sound)
-    ..value('minInterval', minInterval)
-    ..value('pattern', pattern);
+    ..value(name: 'rules', value: rules)
+    ..value(name: 'sound', value: sound)
+    ..value(name: 'minInterval', value: minInterval)
+    ..value(name: 'pattern', value: pattern);
 }

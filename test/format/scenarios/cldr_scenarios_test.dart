@@ -97,7 +97,7 @@ void main() {
     const unknown = ['xx', 'tlh', 'und', ''];
 
     // Act
-    final sources = {for (final tag in unknown) CldrLocaleData.of(tag).source};
+    final sources = unknown.map((tag) => CldrLocaleData.of(tag).source).toSet();
 
     // Assert
     expect(sources, {'en'});

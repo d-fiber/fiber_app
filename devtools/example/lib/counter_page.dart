@@ -38,7 +38,7 @@ final class CounterPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Provider(
       create: (_) => CounterViewModel(),
-      builder: (context, provider, child) => Scaffold(
+      builder: (context, provider, _) => Scaffold(
         appBar: AppBar(
           title: ProviderBuilder<CounterViewModel>(
             debugLabel: 'name',

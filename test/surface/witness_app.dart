@@ -37,14 +37,14 @@ import 'package:fiber_app/mobile.dart';
 /// as the `TextStyle` a `RawText` takes: a name removed from the surface, or a
 /// widget added without the types it asks for, breaks this file first.
 final class WitnessApp extends StatefulWidget {
-  /// The app, on its one screen.
-  const WitnessApp({super.key});
-
   /// How a `main` starts a Fiber app.
   static const Future<void> Function(App app) start = runApp;
 
   /// The texts of Material an app with Material widgets adds to its own.
   static const delegates = GlobalMaterialLocalizations.delegates;
+
+  /// The app, on its one screen.
+  const WitnessApp({super.key});
 
   @override
   State<WitnessApp> createState() => _WitnessAppState();
@@ -93,6 +93,7 @@ final class WitnessView extends StatelessWidget {
 
   /// Where the list is scrolled.
   final ScrollController scroll;
+  static const Curve _curve = Curves.easeInOut;
 
   /// The screen, whose buttons do nothing.
   const WitnessView({
@@ -103,34 +104,28 @@ final class WitnessView extends StatelessWidget {
     this.onPressed = _nothing,
   });
 
-  static const Curve _curve = Curves.easeInOut;
-
   static void _nothing() {}
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const RawText('Witness', style: _style),
+        title: const RawText(data: 'Witness', style: _style),
         actions: [
           RawPressable(
             onTap: onPressed,
-            child: RawIcon(FamilyIcons.gear.current, size: 24, color: const Color(0xFF1C1D27)),
+            child: RawIcon(icon: FamilyIcons.gear.current, size: 24, color: const Color(0xFF1C1D27)),
           ),
         ],
       ),
       body: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Image.asset(
-            'assets/images/missing.png',
-            fit: BoxFit.contain,
-            errorBuilder: (context, error, stackTrace) => const SizedBox(),
-          ),
+          Image.asset('assets/images/missing.png', fit: BoxFit.contain, errorBuilder: (_, _, _) => const SizedBox()),
           Padding(
             padding: const EdgeInsets.all(8),
             child: RawText(
-              listEquals(<int>[1], <int>[1]) ? 'Same' : 'Different',
+              data: listEquals(<int>[1], <int>[1]) ? 'Same' : 'Different',
               style: const TextStyle(fontSize: 28),
               textAlign: TextAlign.center,
               overflow: TextOverflow.ellipsis,
@@ -141,12 +136,14 @@ final class WitnessView extends StatelessWidget {
             padding: EdgeInsetsDirectional.only(start: 8),
             child: ClipRRect(borderRadius: BorderRadius.all(Radius.circular(8)), child: SizedBox(width: 8, height: 8)),
           ),
-          _WitnessWipe(progress: _curve.transform(0.5)),
-          const RawGap(8, axis: Axis.horizontal),
+          _WitnessWipe(_curve.transform(0.5)),
+          const RawGap(extent: 8, axis: Axis.horizontal),
           const Row(
             children: [
-              Expanded(child: RawText('Total', style: TextStyle(fontSize: 12))),
-              RawText('3', style: TextStyle(fontSize: 12)),
+              Expanded(
+                child: RawText(data: 'Total', style: TextStyle(fontSize: 12)),
+              ),
+              RawText(data: '3', style: TextStyle(fontSize: 12)),
             ],
           ),
           const RawSeparator(color: Color(0xFF999999)),
@@ -156,7 +153,7 @@ final class WitnessView extends StatelessWidget {
             child: RawBounceable(
               onTap: onPressed,
               disabledCursor: MouseCursor.defer,
-              child: const RawText('Press', style: _style),
+              child: const RawText(data: 'Press', style: _style),
             ),
           ),
           const TextField(
@@ -171,10 +168,10 @@ final class WitnessView extends StatelessWidget {
               children: [
                 const ListTile(
                   key: ValueKey<int>(1),
-                  title: RawText('Tile', style: _style),
+                  title: RawText(data: 'Tile', style: _style),
                 ),
-                RawCheckbox(isChecked: true, onChanged: (isChecked) {}, style: const CheckboxStyle()),
-                RawSwitch(isOn: false, onChanged: (isOn) {}, style: const SwitchStyle()),
+                RawCheckbox(isChecked: true, onChanged: (_) {}, style: const CheckboxStyle()),
+                RawSwitch(isOn: false, onChanged: (_) {}, style: const SwitchStyle()),
                 RawRadioButton(isSelected: true, onSelected: () {}, style: const RadioStyle()),
                 RawSegmentedControl(
                   segments: const <Segment>[
@@ -182,11 +179,11 @@ final class WitnessView extends StatelessWidget {
                     Segment(label: 'Week'),
                   ],
                   selectedIndex: 0,
-                  onSelected: (index) {},
+                  onSelected: (_) {},
                   style: const SegmentedControlStyle(),
                 ),
                 Center(
-                  child: RawButton('Save', style: const ButtonStyle(), onTap: onPressed),
+                  child: RawButton(label: 'Save', style: const ButtonStyle(), onTap: onPressed),
                 ),
               ],
             ),
@@ -194,7 +191,7 @@ final class WitnessView extends StatelessWidget {
         ],
       ),
       floatingActionButton: RawIconButton(
-        icon: RawIcon(FamilyIcons.add.current, size: 24, color: const Color(0xFFFFFFFF)),
+        icon: RawIcon(icon: FamilyIcons.add.current, size: 24, color: const Color(0xFFFFFFFF)),
         style: const IconButtonStyle(),
         onTap: onPressed,
       ),
@@ -230,7 +227,10 @@ const SurfaceStyle witnessSurface = SurfaceStyle(
     runAlignment: WrapAlignment.start,
     textBaseline: TextBaseline.alphabetic,
   ),
-  background: BackgroundFacet(fill: States<Fill>.all(Fill.gradient(_gradient)), blendMode: BlendMode.srcOver),
+  background: BackgroundFacet(
+    fill: States<Fill>.all(Fill.gradient(gradient: _gradient)),
+    blendMode: BlendMode.srcOver,
+  ),
   border: BorderFacet(
     sides: States<StrokeSides>.all(
       StrokeSides.all(
@@ -280,7 +280,7 @@ const List<Object> witnessFacets = <Object>[
 
 /// What the values of the styles give, the way a widget of the app reads them.
 List<Object> witnessConversions() => <Object>[
-  _named<OutlinedBorder>(const RoundedShape(radius: BorderRadius.all(Radius.circular(4))).toBorder()),
+  _named<OutlinedBorder>(const RoundedShape(BorderRadius.all(Radius.circular(4))).toBorder()),
   _named<Matrix4>(const Transformation(scale: 2).toMatrix(size: const Size(8, 8), textDirection: TextDirection.ltr)),
   _named<ImageFilter>(const ContentFilter.blur(sigmaX: 1, sigmaY: 1).toImageFilter()),
   _named<SpringDescription>(const SpringMotion(bounce: 0.2).toSpringDescription()),
@@ -295,7 +295,7 @@ T _named<T extends Object>(T value) => value;
 final class _WitnessWipe extends StatelessWidget {
   final double progress;
 
-  const _WitnessWipe({required this.progress});
+  const _WitnessWipe(this.progress);
 
   @override
   Widget build(BuildContext context) {

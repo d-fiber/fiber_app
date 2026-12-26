@@ -102,8 +102,6 @@ List<RebuildOverlayEntry> debugProviderOverlayEntries() {
 /// A snapshot of the current stats, see `ProviderDebug.stats`.
 @internal
 ProviderStats debugProviderStats() {
-  if (!kDebugMode) {
-    return const ProviderStats(isEnabled: false, consumers: [], notifiers: []);
-  }
+  if (!kDebugMode) return const ProviderStats(isEnabled: false, consumers: [], notifiers: []);
   return debugRegistry.snapshot();
 }

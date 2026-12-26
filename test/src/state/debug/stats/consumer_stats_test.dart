@@ -61,7 +61,7 @@ Widget _app(_CartVM vm) {
     textDirection: TextDirection.ltr,
     child: Provider.value(
       value: vm,
-      builder: (context, provider, child) => Column(
+      builder: (_, _, _) => Column(
         children: [
           ProviderBuilder<_CartVM>(
             debugLabel: 'cart',
@@ -133,7 +133,7 @@ void main() {
           textDirection: TextDirection.ltr,
           child: Provider.value(
             value: vm,
-            builder: (context, provider, child) => Column(
+            builder: (_, _, _) => Column(
               children: [
                 ProviderBuilder<_CartVM>(
                   debugLabel: 'box',

@@ -46,6 +46,6 @@ final class PointerGlowFeedback extends FeedbackEffect {
 
   @override
   void props(ParityProps props) => props
-    ..value('color', color)
-    ..value('radius', radius);
+    ..value(name: 'color', value: color)
+    ..value(name: 'radius', value: radius);
 }

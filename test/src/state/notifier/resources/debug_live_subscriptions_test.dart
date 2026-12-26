@@ -45,14 +45,20 @@ final class _BusyVM extends ProviderNotifier<_Counter> {
   }
 }
 
+/// A `dispose` that returns before `super.dispose()`, as one that leaves early when it thinks there is nothing to
+/// release.
 final class _DisposeWithoutSuperVM extends ProviderNotifier<_Counter> {
+  final bool _isReleasing = false;
+
   _DisposeWithoutSuperVM(Stream<int> values) : super(_Counter()) {
     values.listen((_) {}).store(this);
   }
 
   @override
-  // ignore: must_call_super
-  void dispose() {}
+  void dispose() {
+    if (!_isReleasing) return;
+    super.dispose();
+  }
 }
 
 void main() {

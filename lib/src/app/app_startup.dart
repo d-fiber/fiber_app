@@ -52,9 +52,6 @@ import 'package:flutter/widgets.dart';
 /// ```
 @internal
 final class AppStartupStep {
-  /// Creates a step called [name], run by [start] and undone by [stop].
-  const AppStartupStep({required this.name, required this.start, required this.stop});
-
   /// What the step starts, as a report of an error of [stop] names it.
   final String name;
 
@@ -63,6 +60,9 @@ final class AppStartupStep {
 
   /// Undoes [start].
   final Future<void> Function() stop;
+
+  /// Creates a step called [name], run by [start] and undone by [stop].
+  const AppStartupStep({required this.name, required this.start, required this.stop});
 }
 
 /// The start of the app side, which `runApp` runs, and its undoing, which
@@ -72,8 +72,7 @@ final class AppStartupStep {
 /// share one state without importing each other.
 @internal
 // The app starts once, from main, so its members are static.
-// ignore: avoid_classes_with_only_static_members
-abstract final class AppStartup {
+final class AppStartup {
   /// The observers that report every screen to the logs and the
   /// analytics, added by [start] and removed by [dispose].
   static final List<NavigatorObserverFactory> _screenObservers = <NavigatorObserverFactory>[
@@ -101,11 +100,12 @@ abstract final class AppStartup {
       stop: _keepLicenses,
     ),
   ];
-
   static Future<void>? _starting;
 
   /// The steps the last start ran, empty until it ended well.
   static List<AppStartupStep> _started = const <AppStartupStep>[];
+
+  const AppStartup._();
 
   /// Makes the app ready for its first frame.
   ///
@@ -218,7 +218,7 @@ abstract final class AppStartup {
   static void _followDeviceLocale() {
     final binding = WidgetsBinding.instance;
     String deviceLanguage() => binding.platformDispatcher.locale.toLanguageTag();
-    Format.set(deviceLanguage);
+    Format.language = deviceLanguage;
     Currency.useLocale(region: () => binding.platformDispatcher.locale.countryCode, language: deviceLanguage);
   }
 

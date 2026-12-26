@@ -67,9 +67,9 @@ final class TimingMotion extends MotionSpec {
 
   @override
   void props(ParityProps props) => props
-    ..value('duration', duration)
-    ..value('reverseDuration', reverseDuration)
-    ..value('curve', curve)
-    ..value('reverseCurve', reverseCurve)
-    ..value('delay', delay);
+    ..value(name: 'duration', value: duration)
+    ..value(name: 'reverseDuration', value: reverseDuration)
+    ..value(name: 'curve', value: curve)
+    ..value(name: 'reverseCurve', value: reverseCurve)
+    ..value(name: 'delay', value: delay);
 }

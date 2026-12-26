@@ -65,20 +65,18 @@ void notifierTest<T extends ChangeNotifier>(
   bool isDisposing = true,
   Object? skip,
   Object? tags,
-}) {
-  test(
-    description,
-    () => runNotifierTest<T>(
-      build: build,
-      act: act,
-      expectNotifies: expectNotifies,
-      verify: verify,
-      isDisposing: isDisposing,
-    ),
-    skip: skip,
-    tags: tags,
-  );
-}
+}) => test(
+  description,
+  () => runNotifierTest<T>(
+    build: build,
+    act: act,
+    expectNotifies: expectNotifies,
+    verify: verify,
+    isDisposing: isDisposing,
+  ),
+  skip: skip,
+  tags: tags,
+);
 
 /// Runs the checks of [notifierTest] inside a test you already wrote.
 ///
@@ -128,6 +126,6 @@ void _expectNotifyOrigins({required List<String> origins, required Object expect
   fail(
     'Expected notifyListeners() calls during act: $description\n'
     '  Actual: $count${count == 0 ? '' : ', from:'}\n'
-    '${[for (final origin in origins) '    $origin'].join('\n')}',
+    '${origins.map((origin) => '    $origin').toList().join('\n')}',
   );
 }

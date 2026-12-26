@@ -27,15 +27,13 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-// ignore_for_file: avoid_classes_with_only_static_members
-
 import 'dart:math';
 
 import 'package:fiber_app/mobile.dart';
 
 enum Mood { calm, busy, angry }
 
-/// A mutable user object: the watches select its fields, the allowed usage.
+/// A mutable user object: the selects select its fields, the allowed usage.
 final class User {
   String name;
   int age;
@@ -113,7 +111,6 @@ final class FuzzNotifier extends ProviderNotifier<FuzzState> {
 
   int get listenerCount => _mirror.length;
 
-  // ignore: invalid_use_of_protected_member
   bool get isListened => hasListeners;
 
   @override
@@ -137,7 +134,6 @@ final class FuzzNotifier extends ProviderNotifier<FuzzState> {
     super.notifyListeners();
   }
 
-  // ignore: invalid_use_of_protected_member, invalid_use_of_visible_for_testing_member
   void notify() => notifyListeners();
 }
 
@@ -428,8 +424,8 @@ void mutate({required FuzzState st, required int kind, required int a, required 
 
 String describeMutation({required int kind, required int a, required int b}) => 'm$kind($a,$b)';
 
-/// A watch whose select covers everything its builder reads.
-final class WatchSpec {
+/// A select whose select covers everything its builder reads.
+final class SelectSpec {
   final String name;
 
   /// The mutation kinds that change what [select] reads (to focus the fuzz).
@@ -437,47 +433,45 @@ final class WatchSpec {
   final Object? Function(FuzzState s) select;
   final String Function(Object? v) render;
 
-  const WatchSpec({required this.name, required this.kinds, required this.select, this.render = _toText});
+  const SelectSpec({required this.name, required this.kinds, required this.select, this.render = _toText});
 }
 
 String _toText(Object? v) => '$v';
 
-final List<WatchSpec> catalog = [
-  WatchSpec(name: 'i', kinds: const [0, 49], select: (s) => s.i),
-  WatchSpec(name: 'ni', kinds: const [1], select: (s) => s.ni),
-  WatchSpec(name: 'b', kinds: const [2], select: (s) => s.isB),
-  WatchSpec(name: 's', kinds: const [3, 49], select: (s) => s.s),
-  WatchSpec(name: 'd', kinds: const [4, 49], select: (s) => s.d),
-  WatchSpec(name: 'n', kinds: const [5], select: (s) => s.n),
-  WatchSpec(name: 'e', kinds: const [6], select: (s) => s.e),
-  WatchSpec(name: 'dt', kinds: const [7], select: (s) => s.dt),
-  WatchSpec(name: 'list', kinds: const [8, 9, 10, 11, 12, 13, 14, 15], select: (s) => s.list),
-  WatchSpec(name: 'lol', kinds: const [16, 17, 18, 19], select: (s) => s.lol),
-  WatchSpec(name: 'set', kinds: const [20, 21, 22, 23], select: (s) => s.set),
-  WatchSpec(name: 'map', kinds: const [24, 25, 26, 27], select: (s) => s.map),
-  WatchSpec(name: 'mapl', kinds: const [28, 29, 30], select: (s) => s.mapl),
-  WatchSpec(name: 'deep', kinds: const [31, 32], select: (s) => s.deep),
-  WatchSpec(name: 'deep2', kinds: const [33, 34], select: (s) => s.deep2),
-  WatchSpec(name: 'userFields', kinds: const [35, 36, 37], select: (s) => [s.user.name, s.user.age, s.user.tags]),
-  WatchSpec(
+final List<SelectSpec> catalog = [
+  SelectSpec(name: 'i', kinds: const [0, 49], select: (s) => s.i),
+  SelectSpec(name: 'ni', kinds: const [1], select: (s) => s.ni),
+  SelectSpec(name: 'b', kinds: const [2], select: (s) => s.isB),
+  SelectSpec(name: 's', kinds: const [3, 49], select: (s) => s.s),
+  SelectSpec(name: 'd', kinds: const [4, 49], select: (s) => s.d),
+  SelectSpec(name: 'n', kinds: const [5], select: (s) => s.n),
+  SelectSpec(name: 'e', kinds: const [6], select: (s) => s.e),
+  SelectSpec(name: 'dt', kinds: const [7], select: (s) => s.dt),
+  SelectSpec(name: 'list', kinds: const [8, 9, 10, 11, 12, 13, 14, 15], select: (s) => s.list),
+  SelectSpec(name: 'lol', kinds: const [16, 17, 18, 19], select: (s) => s.lol),
+  SelectSpec(name: 'set', kinds: const [20, 21, 22, 23], select: (s) => s.set),
+  SelectSpec(name: 'map', kinds: const [24, 25, 26, 27], select: (s) => s.map),
+  SelectSpec(name: 'mapl', kinds: const [28, 29, 30], select: (s) => s.mapl),
+  SelectSpec(name: 'deep', kinds: const [31, 32], select: (s) => s.deep),
+  SelectSpec(name: 'deep2', kinds: const [33, 34], select: (s) => s.deep2),
+  SelectSpec(name: 'userFields', kinds: const [35, 36, 37], select: (s) => [s.user.name, s.user.age, s.user.tags]),
+  SelectSpec(
     name: 'usersFields',
     kinds: const [38, 39, 40, 41, 42],
-    select: (s) => [
-      for (final u in s.users) [u.name, u.age, u.tags],
-    ],
+    select: (s) => s.users.map((u) => [u.name, u.age, u.tags]).toList(),
   ),
-  WatchSpec(name: 'usersLength', kinds: const [38, 39], select: (s) => s.users.length),
-  WatchSpec(
+  SelectSpec(name: 'usersLength', kinds: const [38, 39], select: (s) => s.users.length),
+  SelectSpec(
     name: 'lazyWhere',
     kinds: const [8, 9, 10, 11, 12, 13, 14, 15],
     select: (s) => s.list.where((e) => e.isEven),
   ),
-  WatchSpec(name: 'mapKeys', kinds: const [24, 25, 26, 27], select: (s) => s.map.keys),
-  WatchSpec(name: 'mapValues', kinds: const [24, 25, 26, 27], select: (s) => s.map.values),
-  WatchSpec(name: 'mapEntries', kinds: const [24, 25, 26, 27], select: (s) => s.map.entries),
-  WatchSpec(name: 'lkmap', kinds: const [43, 44, 45], select: (s) => s.lkmap),
-  WatchSpec(name: 'mixed', kinds: const [46, 47], select: (s) => s.mixed),
-  WatchSpec(
+  SelectSpec(name: 'mapKeys', kinds: const [24, 25, 26, 27], select: (s) => s.map.keys),
+  SelectSpec(name: 'mapValues', kinds: const [24, 25, 26, 27], select: (s) => s.map.values),
+  SelectSpec(name: 'mapEntries', kinds: const [24, 25, 26, 27], select: (s) => s.map.entries),
+  SelectSpec(name: 'lkmap', kinds: const [43, 44, 45], select: (s) => s.lkmap),
+  SelectSpec(name: 'mixed', kinds: const [46, 47], select: (s) => s.mixed),
+  SelectSpec(
     name: 'throwing',
     kinds: const [0, 3],
     select: (s) {
@@ -487,26 +481,26 @@ final List<WatchSpec> catalog = [
       return [s.i, s.s];
     },
   ),
-  WatchSpec(name: 'multi', kinds: const [1, 2, 4, 6, 7], select: (s) => [s.e, s.isB, s.dt, s.ni, s.d]),
-  WatchSpec(
+  SelectSpec(name: 'multi', kinds: const [1, 2, 4, 6, 7], select: (s) => [s.e, s.isB, s.dt, s.ni, s.d]),
+  SelectSpec(
     name: 'firstOrNull',
     kinds: const [8, 9, 10, 11, 12, 13, 14, 15],
     select: (s) => s.list.isEmpty ? null : s.list.first,
   ),
-  WatchSpec(name: 'mapNames', kinds: const [38, 39, 40, 41, 42], select: (s) => s.users.map((u) => u.name)),
-  WatchSpec(
+  SelectSpec(name: 'mapNames', kinds: const [38, 39, 40, 41, 42], select: (s) => s.users.map((u) => u.name)),
+  SelectSpec(
     name: 'listLength',
     kinds: const [8, 9, 10, 11, 12, 13, 14, 15],
     select: (s) => s.list.length,
     render: (v) => 'len $v',
   ),
-  WatchSpec(name: 'userTagsField', kinds: const [37], select: (s) => s.user.tags),
-  WatchSpec(name: 'listOfPrimitives', kinds: const [0, 3, 6], select: (s) => [s.e, s.i, s.s]),
-  WatchSpec(name: 'intAndList', kinds: const [0, 8, 9, 10, 11, 12, 13, 14, 15], select: (s) => [s.i, s.list]),
-  WatchSpec(name: 'mapLengthAndKeys', kinds: const [28, 29, 30], select: (s) => [s.mapl.length, s.mapl.keys]),
-  WatchSpec(name: 'lkmapKeys', kinds: const [43, 44, 45], select: (s) => s.lkmap.keys.toList()),
-  WatchSpec(name: 'versioned', kinds: const [50, 51], select: (s) => s.vbox),
-  WatchSpec(name: 'versionedInList', kinds: const [0, 50, 51], select: (s) => [s.i, s.vbox]),
+  SelectSpec(name: 'userTagsField', kinds: const [37], select: (s) => s.user.tags),
+  SelectSpec(name: 'listOfPrimitives', kinds: const [0, 3, 6], select: (s) => [s.e, s.i, s.s]),
+  SelectSpec(name: 'intAndList', kinds: const [0, 8, 9, 10, 11, 12, 13, 14, 15], select: (s) => [s.i, s.list]),
+  SelectSpec(name: 'mapLengthAndKeys', kinds: const [28, 29, 30], select: (s) => [s.mapl.length, s.mapl.keys]),
+  SelectSpec(name: 'lkmapKeys', kinds: const [43, 44, 45], select: (s) => s.lkmap.keys.toList()),
+  SelectSpec(name: 'versioned', kinds: const [50, 51], select: (s) => s.vbox),
+  SelectSpec(name: 'versionedInList', kinds: const [0, 50, 51], select: (s) => [s.i, s.vbox]),
 ];
 
 /// A random generator that gives the same values for the same seed, so a

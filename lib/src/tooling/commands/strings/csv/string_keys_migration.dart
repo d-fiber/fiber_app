@@ -54,7 +54,7 @@ final class StringKeysMigration {
   /// cannot be read as CSV, is left alone: the build of the strings then
   /// says what is wrong.
   bool run() {
-    final file = File(p.join(directory.path, StringsLocation.path));
+    final file = File(p.join(directory.path, stringsCsvPath));
     if (!file.existsSync()) return false;
     try {
       final before = decodeCsv(file.readAsBytesSync());

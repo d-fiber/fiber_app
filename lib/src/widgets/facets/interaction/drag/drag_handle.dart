@@ -84,9 +84,9 @@ final class DragHandle with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('size', size)
-    ..value('fill', fill)
-    ..value('shape', shape)
-    ..value('margin', margin)
-    ..value('isTapCyclingDetents', isTapCyclingDetents);
+    ..value(name: 'size', value: size)
+    ..value(name: 'fill', value: fill)
+    ..value(name: 'shape', value: shape)
+    ..value(name: 'margin', value: margin)
+    ..value(name: 'isTapCyclingDetents', value: isTapCyclingDetents);
 }

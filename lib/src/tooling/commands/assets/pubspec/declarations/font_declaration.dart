@@ -88,10 +88,7 @@ String _withFamilyFonts({required String yaml, required String family, required 
     _ => null,
   };
   final editor = YamlEditor(yaml);
-  final newFamily = {
-    'family': family,
-    'fonts': [for (final file in files) _entryOf(file)],
-  };
+  final newFamily = {'family': family, 'fonts': files.map(_entryOf).toList()};
   if (families is! YamlList) {
     if (flutter is YamlMap) {
       editor.update(['flutter', 'fonts'], [newFamily]);

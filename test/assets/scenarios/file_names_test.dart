@@ -119,7 +119,7 @@ void main() {
       // Arrange
       final app = ScenarioProject.create()
         ..write(file: 'pubspec.yaml', text: 'name: a\n')
-        ..touch([for (final file in files) 'assets/$file']);
+        ..touch(files.map((file) => 'assets/$file').toList());
 
       // Act
       final run = await app.assets();
@@ -242,7 +242,7 @@ void main() {
             '  flutter:\n    sdk: flutter\n'
             '  fiber_app:\n    path: ${Directory.current.path}\n',
       )
-      ..writeAll(localOverrides())
+      ..writeFiles(localOverrides())
       ..touch([
         for (final file in names.keys)
           if (names[file] != 'asset') 'assets/$file',

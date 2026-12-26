@@ -33,7 +33,9 @@ import 'package:fiber_app/src/state/debug/records/providers/consumer_record.dart
 import 'package:fiber_app/src/state/debug/records/providers/notifier_record.dart';
 import 'package:fiber_app/src/state/debug/records/providers/pending_notify.dart';
 import 'package:fiber_app/src/state/debug/records/providers/useless_site_count.dart';
+import 'package:fiber_app/src/state/debug/support/provider_log_tag.dart';
 import 'package:fiber_app/src/state/debug/trace/stack_frames.dart';
+import 'package:fiber_log/write.dart' show log;
 import 'package:flutter/foundation.dart';
 
 /// Decides which notifies were useless, because no `ProviderBuilder`
@@ -65,7 +67,7 @@ final class UselessNotifyJudge {
 
   /// Judges the notifies of [notifiers] not evaluated yet as if they were
   /// now.
-  void resolveAll(Iterable<NotifierRecord> notifiers) {
+  void settle(List<NotifierRecord> notifiers) {
     for (final notifier in notifiers) {
       if (notifier.pending.isNotEmpty) {
         resolve(notifier: notifier);
@@ -119,10 +121,12 @@ final class UselessNotifyJudge {
       eventData: {'notifierId': notifier.id, 'notifierType': notifier.type, 'origin': origin, 'count': site.count},
     );
     if (isDebugWarningOnUselessNotify) {
-      debugPrint(
-        'provider: useless notifyListeners() on '
-        '${notifier.type}#${notifier.id}, no ProviderBuilder rebuilt.\n'
-        '  called from ${frames.take(3).join('\n              ')}',
+      log.warning(
+        message:
+            'provider: useless notifyListeners() on '
+            '${notifier.type}#${notifier.id}, no ProviderBuilder rebuilt.\n'
+            '  called from ${frames.take(3).join('\n              ')}',
+        tag: providerLogTag,
       );
     }
   }

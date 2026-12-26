@@ -51,9 +51,8 @@ import 'package:flutter/painting.dart';
 final class ShownTheme {
   /// What the root of the app shows now.
   static final ShownTheme current = ShownTheme._();
-
   bool _isDark = false;
-  bool? _scopedDark;
+  bool? _isScopedDark;
   InterfaceLevel? _scopedInterfaceLevel;
 
   /// The contrast the user asks the system for.
@@ -69,7 +68,7 @@ final class ShownTheme {
 
   /// Whether the app shows the dark colors, those of the nearest
   /// `BrightnessScope` while its subtree is built.
-  bool get isDark => _scopedDark ?? _isDark;
+  bool get isDark => _isScopedDark ?? _isDark;
 
   /// Shows the dark colors of the system when [isDark], the light ones
   /// otherwise.
@@ -105,14 +104,14 @@ final class ShownTheme {
   /// A scope calls it around the build of its subtree, so that the colors
   /// read there follow the scope.
   T runScoped<T>({required T Function() build, bool? isDark, InterfaceLevel? interfaceLevel}) {
-    final dark = _scopedDark;
+    final isOuterDark = _isScopedDark;
     final level = _scopedInterfaceLevel;
-    _scopedDark = isDark ?? dark;
+    _isScopedDark = isDark ?? isOuterDark;
     _scopedInterfaceLevel = interfaceLevel ?? level;
     try {
       return build();
     } finally {
-      _scopedDark = dark;
+      _isScopedDark = isOuterDark;
       _scopedInterfaceLevel = level;
     }
   }
@@ -120,7 +119,7 @@ final class ShownTheme {
   /// Forgets the app, when its root leaves the screen.
   void reset() {
     _isDark = false;
-    _scopedDark = null;
+    _isScopedDark = null;
     _scopedInterfaceLevel = null;
     contrast = Contrast.standard;
     adaptedPlatform = null;
