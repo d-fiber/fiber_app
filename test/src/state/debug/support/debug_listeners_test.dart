@@ -40,9 +40,9 @@ void main() {
     listeners.add((event) => calls.add('second $event'));
 
     // Act
-    listeners.forEach((listener) => listener('a'));
+    listeners.notify((listener) => listener('a'));
     removeFirst();
-    listeners.forEach((listener) => listener('b'));
+    listeners.notify((listener) => listener('b'));
 
     // Assert
     expect(calls, ['first a', 'second a', 'second b']);
@@ -61,8 +61,8 @@ void main() {
 
     // Act
     listeners
-      ..forEach((listener) => listener())
-      ..forEach((listener) => listener());
+      ..notify((listener) => listener())
+      ..notify((listener) => listener());
 
     // Assert
     expect(calls, ['self', 'other', 'other']);

@@ -31,7 +31,7 @@ import 'package:fiber_app/src/state/notifier/provider_notifier.dart' show Provid
 import 'package:fiber_app/src/testing/notifiers/lifecycle/notifier_leaks.dart';
 import 'package:fiber_app/src/testing/notifiers/model_test/run/outcome/model_run_failure.dart';
 import 'package:fiber_app/src/testing/notifiers/model_test/run/play/model_settings.dart';
-import 'package:fiber_app/src/testing/notifiers/model_test/run/play/useless_notify_watcher.dart';
+import 'package:fiber_app/src/testing/notifiers/model_test/run/play/useless_notify_follower.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -51,21 +51,21 @@ final class ModelRunChecks<T extends ChangeNotifier> {
   /// The `ProviderNotifier`s created during the run, recorded only with
   /// `isCheckingLeaks`.
   final List<ProviderNotifier<Object?>> created = [];
-  UselessNotifyWatcher<T>? _uselessNotifies;
+  UselessNotifyFollower<T>? _uselessNotifies;
 
   /// The checks of a run with [settings].
   ModelRunChecks(this.settings);
 
   /// Starts watching the useless notifies of [notifier], if the settings have a
   /// snapshot to compare.
-  void watchUselessNotifies(T notifier) {
+  void followUselessNotifies(T notifier) {
     if (settings.uselessNotifySnapshot case final snapshot?) {
-      _uselessNotifies = UselessNotifyWatcher(notifier: notifier, snapshot: snapshot);
+      _uselessNotifies = UselessNotifyFollower(notifier: notifier, snapshot: snapshot);
     }
   }
 
   /// Stops watching the useless notifies.
-  void stopWatchingUselessNotifies() => _uselessNotifies?.stop();
+  void unfollowUselessNotifies() => _uselessNotifies?.stop();
 
   /// Throws the first problem seen [where]: an unhandled error, a notify
   /// after dispose, a useless notify or a broken invariant.

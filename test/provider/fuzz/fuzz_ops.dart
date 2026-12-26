@@ -191,14 +191,14 @@ final class PumpOp extends Op {
 }
 
 final class AddSlotOp extends Op {
-  final int watch;
+  final int select;
   final int notifier;
   final int side;
   final int hide;
   final int exposure;
 
   const AddSlotOp({
-    required this.watch,
+    required this.select,
     required this.notifier,
     required this.side,
     required this.hide,
@@ -209,13 +209,15 @@ final class AddSlotOp extends Op {
   Future<void> run(Runner r) async {
     final w = r.world;
     if (w.slots.length >= 8) return;
-    w.slots.add(Slot(id: w.nextSlotId++, watch: watch, notifier: notifier, side: side, hide: hide, exposure: exposure));
+    w.slots.add(
+      Slot(id: w.nextSlotId++, select: select, notifier: notifier, side: side, hide: hide, exposure: exposure),
+    );
     w.invalidateSlots();
   }
 
   @override
   String toString() =>
-      'AddSlot(${catalog[watch].name}, n$notifier, '
+      'AddSlot(${catalog[select].name}, n$notifier, '
       'side $side, ${hideModes[hide]}, ${exposures[exposure]})';
 }
 
@@ -235,7 +237,7 @@ final class SlotOp extends Op {
     if (w.slots.isEmpty) return;
     final slot = w.slots[index % w.slots.length];
     if (what != 5) {
-      slot.cachedWatch = null; // configured differently / new closures
+      slot.cachedSelect = null; // configured differently / new closures
     }
     switch (what) {
       case 0:
@@ -243,7 +245,7 @@ final class SlotOp extends Op {
       case 1:
         slot.isMounted = !slot.isMounted;
       case 2:
-        slot.watch = value % catalog.length;
+        slot.select = value % catalog.length;
       case 3:
         slot.hide = value % hideModes.length;
       case 4:

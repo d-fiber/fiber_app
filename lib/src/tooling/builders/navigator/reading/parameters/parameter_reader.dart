@@ -39,7 +39,7 @@ import 'package:source_gen/source_gen.dart';
 /// [ViewParameter]s its route passes, refusing those a URL cannot carry.
 ///
 /// ```dart
-/// final parameters = const ParameterReader('StoreView').readAll(constructor);
+/// final parameters = const ParameterReader('StoreView').read(constructor);
 /// ```
 final class ParameterReader {
   /// The class of the view.
@@ -57,7 +57,7 @@ final class ParameterReader {
   ///
   /// Throws a `ParameterRefusal` for the first parameter the route cannot
   /// pass.
-  List<ViewParameter> readAll(ConstructorElement constructor) => [
+  List<ViewParameter> read(ConstructorElement constructor) => [
     for (final parameter in constructor.formalParameters)
       if (!_isKey(parameter)) read(parameter),
   ];

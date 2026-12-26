@@ -85,7 +85,7 @@ mixin ProviderTickerMixin<T> on ProviderNotifier<T> implements TickerProvider {
   /// still running, then disposes the provider.
   @override
   void dispose() {
-    _tickerMode?.removeListener(_updateAll);
+    _tickerMode?.removeListener(_applyMode);
     _tickerMode = null;
     assert(() {
       final running = _tickers.where((ticker) => ticker.isActive);
@@ -104,7 +104,7 @@ mixin ProviderTickerMixin<T> on ProviderNotifier<T> implements TickerProvider {
     super.dispose();
   }
 
-  void _updateAll() => _tickers.forEach(_update);
+  void _applyMode() => _tickers.forEach(_update);
 
   void _update(Ticker ticker) {
     final mode = _tickerMode?.value ?? TickerModeData.fallback;
@@ -134,7 +134,7 @@ final class _ProviderTicker extends Ticker {
 void followTickerMode({required ProviderNotifier<Object?> notifier, required BuildContext context}) {
   if (notifier is! ProviderTickerMixin<Object?>) return;
   final mode = TickerMode.getValuesNotifier(context);
-  notifier._tickerMode?.removeListener(notifier._updateAll);
-  notifier._tickerMode = mode..addListener(notifier._updateAll);
-  notifier._updateAll();
+  notifier._tickerMode?.removeListener(notifier._applyMode);
+  notifier._tickerMode = mode..addListener(notifier._applyMode);
+  notifier._applyMode();
 }

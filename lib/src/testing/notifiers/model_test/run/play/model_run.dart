@@ -157,7 +157,7 @@ final class ModelRun<T extends ChangeNotifier> implements StepPlayer<T> {
       );
       return;
     }
-    checks.watchUselessNotifies(notifier);
+    checks.followUselessNotifies(notifier);
     try {
       await checks.check(notifier: notifier, where: 'after build');
       for (var i = 0; i < source.length; i++) {
@@ -169,7 +169,7 @@ final class ModelRun<T extends ChangeNotifier> implements StepPlayer<T> {
       return;
     } finally {
       if (!isDisposedNotifier(notifier)) {
-        checks.stopWatchingUselessNotifies();
+        checks.unfollowUselessNotifies();
       }
     }
     _dispose(notifier);

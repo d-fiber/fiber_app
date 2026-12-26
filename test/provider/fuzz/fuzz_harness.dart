@@ -49,10 +49,10 @@ final class FuzzFailure implements Exception {
 
 /// Runs a sequence of ops against the differential oracle.
 ///
-/// Every watch is mounted next to a reference that rebuilds on every notify,
+/// Every select is mounted next to a reference that rebuilds on every notify,
 /// with the same builder and select and no equality check. After each pump:
 ///
-/// - the watch renders exactly what the reference renders;
+/// - the select renders exactly what the reference renders;
 /// - once no frame is pending, both render `builder(select(state))` computed
 ///   from the current state, unless the state was mutated without a notify
 ///   since;
@@ -60,14 +60,14 @@ final class FuzzFailure implements Exception {
 /// - each notifier has exactly the listeners of the mounted widgets: one per
 ///   reference, plus one shared by all the `ProviderBuilder`s and
 ///   `ProviderStateNotifier`s on it, its dispatcher;
-/// - a watch hidden by `TickerMode` (`Visibility(maintainState)`, ticker mode
+/// - a select hidden by `TickerMode` (`Visibility(maintainState)`, ticker mode
 ///   off, side 1 while the ticker mode of the world is off) may show a stale
 ///   value, but shows the current one as soon as it is visible again;
-/// - next to each watch, a `ProviderPaint` (same select, isolated by a
+/// - next to each select, a `ProviderPaint` (same select, isolated by a
 ///   `RepaintBoundary`, with a painter closure that stays identical across
 ///   rebuilds) and a `ProviderOpacity` (opacity derived from the same value)
 ///   follow the same notifier: the value last painted, and the opacity of the
-///   layer, are checked like the text of the watch.
+///   layer, are checked like the text of the select.
 final class Runner {
   final WidgetTester tester;
   final Stats stats;
@@ -139,7 +139,7 @@ final class Runner {
     for (final slot in world.slots) {
       final n = world.ns[slot.notifier];
       if (n == null) continue;
-      final spec = catalog[slot.watch];
+      final spec = catalog[slot.select];
       final w = _rendered('w${slot.id}');
       final r = _rendered('r${slot.id}');
       final where =
@@ -148,7 +148,7 @@ final class Runner {
           'mounted ${slot.isMounted})';
       if (!slot.isPresent) {
         if (w != absent || r != absent) {
-          throw FuzzFailure(category: 'not-removed', message: '$where: watch "$w", reference "$r", expected nothing');
+          throw FuzzFailure(category: 'not-removed', message: '$where: select "$w", reference "$r", expected nothing');
         }
         continue;
       }
@@ -159,13 +159,13 @@ final class Runner {
         continue;
       }
       // A state mutated without a notify is seen by whatever rebuilds: the
-      // reference may rebuild (after an earlier notify) when the watch skips.
+      // reference may rebuild (after an earlier notify) when the select skips.
       final isSilent = world.mutatedSilently.contains(n);
       final isTransient = world.isNotifiedDuringBuild || world.isSilentSinceSettle;
       if (w != r && !isSilent && (isSettled || !isTransient)) {
         throw FuzzFailure(
-          category: 'watch!=reference ${spec.name}',
-          message: '$where: watch renders "$w", reference renders "$r"',
+          category: 'select!=reference ${spec.name}',
+          message: '$where: select renders "$w", reference renders "$r"',
         );
       }
       // The opacity may show a value from the middle of a burst of notifies,
@@ -338,7 +338,7 @@ Future<String?> runSeed({
   return 'FUZZ FAILURE seed=$seed (${ops.length} ops): $failure\n'
       'Shrunk to ${shrunk.length} ops (${last ?? 'no longer fails?'}):\n'
       '${[for (var i = 0; i < shrunk.length; i++) '  $i: ${shrunk[i]}'].join('\n')}\n'
-      'Re-run: flutter test test/fuzz/state_watch_fuzz_test.dart '
+      'Re-run: flutter test test/fuzz/state_select_fuzz_test.dart '
       '--dart-define=FUZZ_SEED=$seed';
 }
 

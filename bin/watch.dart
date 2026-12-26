@@ -29,8 +29,7 @@
 
 import 'dart:io';
 
-// ignore: implementation_imports
-import 'package:build_runner/src/build_runner.dart';
+import 'package:fiber_app/src/tooling/commands/build/build_runner_command.dart';
 
 /// Writes the generated files of the app, then again each time a file
 /// changes, until stopped.
@@ -41,5 +40,5 @@ import 'package:build_runner/src/build_runner.dart';
 /// dart run fiber_app:watch
 /// ```
 Future<void> main(List<String> arguments) async {
-  exitCode = await BuildRunner(arguments: ['watch', ...arguments], builderFactories: null).run();
+  exitCode = await BuildRunnerCommand.rebuild.run(arguments);
 }

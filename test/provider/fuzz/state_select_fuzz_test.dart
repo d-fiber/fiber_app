@@ -70,7 +70,7 @@ void main() {
   final failures = <String>[];
 
   if (_single >= 0) {
-    testWidgets('watch fuzz, seed $_single', (tester) async {
+    testWidgets('select fuzz, seed $_single', (tester) async {
       // Act
       final report = await runSeed(
         tester: tester,
@@ -92,7 +92,7 @@ void main() {
 
   for (var from = _start; from < _start + _seeds; from += _batch) {
     final to = (from + _batch).clamp(0, _start + _seeds);
-    testWidgets('watch fuzz, seeds $from..${to - 1}', (tester) async {
+    testWidgets('select fuzz, seeds $from..${to - 1}', (tester) async {
       // Arrange
       final reports = <String>[];
 
@@ -114,7 +114,7 @@ void main() {
   }
 
   final precision = Stats();
-  testWidgets('watch precision, seeds 0..${_precisionSeeds - 1}: rebuilds saved and '
+  testWidgets('select precision, seeds 0..${_precisionSeeds - 1}: rebuilds saved and '
       'needed', (tester) async {
     // Arrange
     final reports = <String>[];
@@ -143,9 +143,9 @@ void main() {
   });
 
   tearDownAll(() {
-    print('watch fuzz: $stats');
+    print('select fuzz: $stats');
     if (failures.isNotEmpty) {
-      print('watch fuzz: ${failures.length} failing seed(s)');
+      print('select fuzz: ${failures.length} failing seed(s)');
     }
   });
 }

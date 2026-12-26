@@ -50,40 +50,40 @@ const hideModes = [
   'tickerMode(off)',
 ];
 
-/// How a slot's watch finds its notifier.
+/// How a slot's select finds its notifier.
 const exposures = [
-  // The watch looks up ProviderNotifier<FuzzState>, not FuzzNotifier.
+  // The select looks up ProviderNotifier<FuzzState>, not FuzzNotifier.
   'ProviderStateNotifier.value',
   'Provider.value', // with its built-once builder
   'Host Provider', // directly the Host's Provider (n2 only)
 ];
 
-/// Nesting of a slot's watch: alone, under a ProviderBuilder on the same
+/// Nesting of a slot's select: alone, under a ProviderBuilder on the same
 /// notifier that rebuilds it, or under one that returns the same inner widget
 /// instance (the inner one is not rebuilt by its parent).
 const nestModes = ['none', 'nested', 'nested(cached child)'];
 
-/// The key of a painter of a slot: the notifier [type] and the [watch].
+/// The key of a painter of a slot: the notifier [type] and the [select].
 @immutable
 final class _PainterKey with Parity {
   /// The type of the painted notifier.
   final Type type;
 
-  /// The index of the watch of the slot.
-  final int watch;
+  /// The index of the select of the slot.
+  final int select;
 
-  /// The key of the painter of [type] for [watch].
-  const _PainterKey({required this.type, required this.watch});
+  /// The key of the painter of [type] for [select].
+  const _PainterKey({required this.type, required this.select});
 
   @override
   void props(ParityProps props) => props
     ..value(name: 'type', value: type)
-    ..value(name: 'watch', value: watch);
+    ..value(name: 'select', value: select);
 }
 
 final class Slot {
   final int id;
-  int watch;
+  int select;
   int notifier;
   int side;
   int hide;
@@ -93,36 +93,36 @@ final class Slot {
   bool isUpdatingWhenHidden = false;
   bool isMounted = true;
 
-  /// Odd slots keep the same watch widget instance until it is configured
+  /// Odd slots keep the same select widget instance until it is configured
   /// differently: a change of notifier (swap, Slot.notifier) then reaches
   /// the ProviderBuilders only through the Provider above them.
-  Widget? cachedWatch;
+  Widget? cachedSelect;
   final GlobalKey wKey = GlobalKey();
   final GlobalKey rKey = GlobalKey();
   final GlobalKey pKey = GlobalKey();
   final GlobalKey oKey = GlobalKey();
 
-  /// The painters of its ProviderPaint, per notifier type and watch: the
+  /// The painters of its ProviderPaint, per notifier type and select: the
   /// same closure across rebuilds (a rebuild alone does not repaint).
   final Map<_PainterKey, Object> painters = {};
 
   Slot({
     required this.id,
-    required this.watch,
+    required this.select,
     required this.notifier,
     required this.side,
     required this.hide,
     this.exposure = 0,
   });
 
-  bool get isWatchCached => id.isOdd;
+  bool get isSelectCached => id.isOdd;
   bool get isPresent => isMounted && hide != 3;
 
   /// Its ProviderPaint is painted (not under an Offstage, a hidden
   /// IndexedStack child or Visibility).
   bool get isPainted => hide == 0 || hide == 5;
 
-  /// Tickers disabled for its watch (it then defers its updates).
+  /// Tickers disabled for its select (it then defers its updates).
   bool hidden(World world) => !isUpdatingWhenHidden && (hide == 2 || hide == 5 || (side == 1 && !world.isTickerOn));
 
   String describe() =>
@@ -137,9 +137,9 @@ final class Stats {
   int ops = 0;
   int pumps = 0;
   int notifies = 0;
-  int watchBuilds = 0;
+  int selectBuilds = 0;
   int refBuilds = 0;
-  int watchSameText = 0;
+  int selectSameText = 0;
   int refSameText = 0;
   int checks = 0;
   int settledChecks = 0;
@@ -149,53 +149,53 @@ final class Stats {
   int opacityChecks = 0;
   int paints = 0;
 
-  /// Per watch of the catalog, counted only after [StartCountingOp] (used by
-  /// the precision run, where nothing but notifies rebuilds the watches):
-  /// watch builds, reference builds after a notify, and those after which
+  /// Per select of the catalog, counted only after [StartCountingOp] (used by
+  /// the precision run, where nothing but notifies rebuilds the selects):
+  /// select builds, reference builds after a notify, and those after which
   /// the text changed.
   bool isCounting = false;
-  final Map<String, List<int>> perWatch = {};
+  final Map<String, List<int>> perSelect = {};
 
-  void count({required String watch, required int index}) {
+  void count({required String select, required int index}) {
     if (isCounting) {
-      (perWatch[watch] ??= [0, 0, 0])[index]++;
+      (perSelect[select] ??= [0, 0, 0])[index]++;
     }
   }
 
   String precisionReport() {
-    var watch = 0;
+    var select = 0;
     var notified = 0;
     var changed = 0;
     final lines = <String>[];
-    final names = perWatch.keys.toList()..sort();
+    final names = perSelect.keys.toList()..sort();
     for (final name in names) {
-      final [w, n, c] = perWatch[name]!;
-      watch += w;
+      final [w, n, c] = perSelect[name]!;
+      select += w;
       notified += n;
       changed += c;
       lines.add(
         '  ${name.padRight(18)} reference rebuilds $n, text changed $c, '
-        'watch rebuilds $w (${_pct(a: c, b: w)} useful, '
+        'select rebuilds $w (${_pct(a: c, b: w)} useful, '
         'skipped ${_pct(a: n - w, b: n)})',
       );
     }
     return 'precision (notify-driven rebuilds only): reference $notified, '
-        'text changed $changed, watch $watch, so ${_pct(a: changed, b: watch)} of '
-        'the watch rebuilds were useful; the watch skipped '
-        '${_pct(a: notified - watch, b: notified)} of the reference rebuilds\n'
+        'text changed $changed, select $select, so ${_pct(a: changed, b: select)} of '
+        'the select rebuilds were useful; the select skipped '
+        '${_pct(a: notified - select, b: notified)} of the reference rebuilds\n'
         '${lines.join('\n')}';
   }
 
   @override
   String toString() {
-    final ratio = refBuilds == 0 ? 0 : watchBuilds / refBuilds;
+    final ratio = refBuilds == 0 ? 0 : selectBuilds / refBuilds;
     return 'sequences=$sequences ops=$ops pumps=$pumps notifies=$notifies '
         'checks=$checks settledChecks=$settledChecks '
         'paintChecks=$paintChecks opacityChecks=$opacityChecks '
         'paints=$paints | '
-        'builds: watch=$watchBuilds ref=$refBuilds '
-        '(watch/ref=${(ratio * 100).toStringAsFixed(1)}%) | '
-        'rebuilds rendering the same text: watch=$watchSameText '
+        'builds: select=$selectBuilds ref=$refBuilds '
+        '(select/ref=${(ratio * 100).toStringAsFixed(1)}%) | '
+        'rebuilds rendering the same text: select=$selectSameText '
         'ref=$refSameText (most come from parent rebuilds, see the '
         'precision run for the notify-driven ones)';
   }
@@ -217,15 +217,15 @@ final class World {
   /// Notifiers whose state changed without a notify since their last notify.
   final Set<FuzzNotifier> mutatedSilently = {};
 
-  /// Set when a notify happened while the tree was being built: the watches
+  /// Set when a notify happened while the tree was being built: the selects
   /// (and the reference) rebuild on the next frame, while widgets that were
-  /// already dirty rebuild in this one, so the comparison between the watch
+  /// already dirty rebuild in this one, so the comparison between the select
   /// and the reference waits until the frames settle.
   bool isNotifiedDuringBuild = false;
 
   /// Set when a state was mutated without a notify: whatever rebuilds sees
-  /// the change (the reference rebuilds more often than the watch), so the
-  /// comparison between the watch and the reference waits until a notify
+  /// the change (the reference rebuilds more often than the select), so the
+  /// comparison between the select and the reference waits until a notify
   /// and settled frames.
   bool isSilentSinceSettle = false;
   void Function(FuzzState)? layoutAction;
@@ -273,10 +273,10 @@ final class World {
       if (!slot.isMounted) continue;
       final n = ns[slot.notifier];
       if (n == null) continue;
-      final spec = catalog[slot.watch];
-      final watch = _watch(slot: slot, n: n, spec: spec);
+      final spec = catalog[slot.select];
+      final select = _select(slot: slot, n: n, spec: spec);
       final ref = Reference(key: slot.rKey, world: this, notifier: n, spec: spec, name: 'r${slot.id}');
-      sides[slot.side].add(_hide(mode: slot.hide, child: watch));
+      sides[slot.side].add(_hide(mode: slot.hide, child: select));
       sides[slot.side].add(_hide(mode: slot.hide, child: ref));
     }
     final Widget content = Stack(
@@ -295,12 +295,12 @@ final class World {
     return content;
   }
 
-  Widget _watch({required Slot slot, required FuzzNotifier n, required WatchSpec spec}) {
+  Widget _select({required Slot slot, required FuzzNotifier n, required SelectSpec spec}) {
     final exposure = slot.exposure == 2 && slot.notifier != 2 ? 1 : slot.exposure;
     Widget inner<T extends ProviderNotifier<FuzzState>>() {
-      if (!slot.isWatchCached) return _builders<T>(slot: slot, spec: spec);
+      if (!slot.isSelectCached) return _builders<T>(slot: slot, spec: spec);
       // Cleared by every SlotOp but a change of notifier (same T then).
-      return slot.cachedWatch ??= _builders<T>(slot: slot, spec: spec);
+      return slot.cachedSelect ??= _builders<T>(slot: slot, spec: spec);
     }
 
     switch (exposure) {
@@ -318,17 +318,18 @@ final class World {
     }
   }
 
-  /// The watch of [slot] (new closures on every build of the slots).
-  Widget _builders<T extends ProviderNotifier<FuzzState>>({required Slot slot, required WatchSpec spec}) {
+  /// The select of [slot] (new closures on every build of the slots).
+  Widget _builders<T extends ProviderNotifier<FuzzState>>({required Slot slot, required SelectSpec spec}) {
     final id = slot.id;
-    final painter = slot.painters[_PainterKey(type: T, watch: slot.watch)] ??= (T provider, Canvas canvas, Size size) {
-      stats.paints++;
-      try {
-        painted[id] = spec.render(spec.select(provider.state));
-      } on SelectBoom {
-        painted[id] = absent;
-      }
-    };
+    final painter = slot.painters[_PainterKey(type: T, select: slot.select)] ??=
+        (T provider, Canvas canvas, Size size) {
+          stats.paints++;
+          try {
+            painted[id] = spec.render(spec.select(provider.state));
+          } on SelectBoom {
+            painted[id] = absent;
+          }
+        };
     Widget leaf() => Stack(
       children: [
         ProviderBuilder<T>(
@@ -337,8 +338,8 @@ final class World {
           builder: (p) {
             final v = spec.select(p.state);
             stats
-              ..watchBuilds += 1
-              ..count(watch: spec.name, index: 0);
+              ..selectBuilds += 1
+              ..count(select: spec.name, index: 0);
             return Probe(world: this, name: 'w$id', text: spec.render(v));
           },
         ),
@@ -447,7 +448,7 @@ final class _ProbeState extends State<Probe> {
     final previous = widget.world.probes[widget.name];
     if (previous != null && identical(previous.state, this) && previous.text == widget.text) {
       if (widget.name.startsWith('w')) {
-        widget.world.stats.watchSameText++;
+        widget.world.stats.selectSameText++;
       } else {
         widget.world.stats.refSameText++;
       }
@@ -467,11 +468,11 @@ final class _ProbeState extends State<Probe> {
 }
 
 /// Rebuilds on every notify, at the end of the frame when the notify comes
-/// during a build, like the watch.
+/// during a build, like the select.
 final class Reference extends StatefulWidget {
   final World world;
   final FuzzNotifier notifier;
-  final WatchSpec spec;
+  final SelectSpec spec;
   final String name;
 
   const Reference({super.key, required this.world, required this.notifier, required this.spec, required this.name});
@@ -529,17 +530,17 @@ final class _ReferenceState extends State<Reference> {
     try {
       text = widget.spec.render(widget.spec.select(widget.notifier.state));
     } on SelectBoom {
-      text = null; // the watch shows an ErrorWidget: no text
+      text = null; // the select shows an ErrorWidget: no text
     }
     if (_isFromNotify) {
       _isFromNotify = false;
       stats
         ..refNotifyBuilds += 1
-        ..count(watch: widget.spec.name, index: 1);
+        ..count(select: widget.spec.name, index: 1);
       if (text != _last) {
         stats
           ..refNotifyChanged += 1
-          ..count(watch: widget.spec.name, index: 2);
+          ..count(select: widget.spec.name, index: 2);
       }
     }
     _last = text;

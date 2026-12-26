@@ -312,7 +312,7 @@ final DebugListeners<void Function(ProviderNotifier<Object?> notifier, String si
 /// Tells the lifecycle listeners that [notifier] was created or disposed.
 @internal
 void debugReportNotifierLifecycle({required ProviderNotifier<Object?> notifier, required bool isCreated}) {
-  debugNotifierLifecycleListeners.forEach((listener) => listener(notifier, isCreated));
+  debugNotifierLifecycleListeners.notify((listener) => listener(notifier, isCreated));
 }
 
 /// Tells the listeners, and warns once per calling line, that [notifier]
@@ -322,7 +322,7 @@ void debugReportNotifyAfterDispose({required ProviderNotifier<Object?> notifier,
   final isWarning = ProviderNotifier.isDebugWarningNotifyAfterDispose;
   if (!isWarning && debugNotifyAfterDisposeListeners.isEmpty) return;
   final site = debugNotifyCallSite(stackTrace);
-  debugNotifyAfterDisposeListeners.forEach((listener) => listener(notifier, site));
+  debugNotifyAfterDisposeListeners.notify((listener) => listener(notifier, site));
   if (isWarning) {
     debugWarnNotifyAfterDisposeOnce(notifierType: notifier.runtimeType, site: site);
   }

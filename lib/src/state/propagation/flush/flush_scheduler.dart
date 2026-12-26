@@ -79,13 +79,13 @@ final class FlushScheduler {
     _scheduled.add(trigger);
     trigger.register(() {
       _scheduled.remove(trigger);
-      _flushAll();
+      _flush();
     });
   }
 
   /// Flushes the pending dispatchers, each one at most once: one notified
   /// again after its flush waits for the next frame instead of looping.
-  void _flushAll() {
+  void _flush() {
     if (SchedulerBinding.instance.schedulerPhase == SchedulerPhase.persistentCallbacks) {
       if (_pending.isNotEmpty) {
         _schedule(FlushTrigger.postFrame);
