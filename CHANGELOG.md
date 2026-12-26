@@ -1,3 +1,9 @@
+## Unreleased
+
+### Changes
+
+* The code under `lib/src/testing` is grouped by nature (`notifiers/`, `performance/`, `monkey/`, `common/`, `tester/`), and its sealed families keep one subtype per file. No change to the public API.
+
 ## 10.0.0
 
 Moves the packages fiber_app re-exports to their latest major versions, so that an app has one dependency to raise.
