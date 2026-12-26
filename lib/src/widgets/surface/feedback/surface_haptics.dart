@@ -30,9 +30,9 @@
 import 'dart:async';
 
 import 'package:clock/clock.dart';
-import 'package:fiber_app/src/widgets/interaction/haptics/haptic_rule.dart';
-import 'package:fiber_app/src/widgets/interaction/haptics/haptic_trigger.dart';
-import 'package:fiber_app/src/widgets/interaction/haptics/haptics_facet.dart';
+import 'package:fiber_app/src/widgets/facets/interaction/haptics/haptic_rule.dart';
+import 'package:fiber_app/src/widgets/facets/interaction/haptics/haptic_trigger.dart';
+import 'package:fiber_app/src/widgets/facets/interaction/haptics/haptics_facet.dart';
 import 'package:flutter/foundation.dart';
 
 /// Plays the vibrations the haptics of a surface give for each of its triggers.

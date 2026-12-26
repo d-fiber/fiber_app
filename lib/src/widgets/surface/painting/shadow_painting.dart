@@ -29,9 +29,9 @@
 
 import 'dart:math' as math;
 
-import 'package:fiber_app/src/values/color/fill.dart';
-import 'package:fiber_app/src/values/shadow/shadow_layer.dart';
-import 'package:fiber_app/src/values/shape/shape.dart';
+import 'package:fiber_app/src/values/design/color/fill.dart';
+import 'package:fiber_app/src/values/design/shadow/shadow_layer.dart';
+import 'package:fiber_app/src/values/design/shape/shape.dart';
 import 'package:fiber_app/src/widgets/surface/painting/fill_painting.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';

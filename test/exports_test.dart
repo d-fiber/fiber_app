@@ -133,7 +133,7 @@ void main() {
 
   test('of log, the library exports the log messages and nothing else', () {
     // Arrange
-    final library = File('lib/src/app/libraries/common_api.dart').readAsStringSync();
+    final library = File('lib/src/libraries/common_api.dart').readAsStringSync();
 
     // Act
     final logExports = RegExp("export 'package:fiber_log/[^;]*;")
@@ -163,7 +163,7 @@ void main() {
 
   test('of analytika, the library exports only the app package', () {
     // Arrange
-    final library = File('lib/src/app/libraries/common_api.dart').readAsStringSync();
+    final library = File('lib/src/libraries/common_api.dart').readAsStringSync();
 
     // Act
     final analytikaExports = RegExp("export 'package:fiber_(app_|services_)?analytika/[^;]*;")
@@ -177,7 +177,7 @@ void main() {
   test('the app side of the analytics comes from fiber_app_analytika, not '
       'from lib/src', () {
     // Arrange
-    final library = File('lib/src/app/libraries/common_api.dart').readAsLinesSync();
+    final library = File('lib/src/libraries/common_api.dart').readAsLinesSync();
     final pubspec = File('pubspec.yaml').readAsStringSync();
 
     // Act
@@ -371,14 +371,14 @@ void main() {
     // Assert
     expect(deprecated, isEmpty);
     expect(
-      File('lib/src/flutter/flutter_surface.dart').readAsStringSync(),
+      File('lib/src/libraries/flutter_surface.dart').readAsStringSync(),
       contains("export 'package:material_ui/material_ui.dart'"),
     );
   });
 
   test('navigation and the typed assets come from lib/src, not tooling', () {
     // Arrange
-    final app = File('lib/src/app/libraries/common_api.dart').readAsLinesSync();
+    final app = File('lib/src/libraries/common_api.dart').readAsLinesSync();
 
     // Act
     final navigator = app.where((line) => line.startsWith("export 'package:fiber_app/src/navigation/"));
@@ -396,7 +396,7 @@ void main() {
     // Arrange
     const provider = "export 'package:fiber_app/src/state/";
     const kit = "export 'package:fiber_app/src/testing/";
-    final app = File('lib/src/app/libraries/common_api.dart').readAsLinesSync();
+    final app = File('lib/src/libraries/common_api.dart').readAsLinesSync();
     final testing = File('lib/testing.dart').readAsLinesSync();
 
     // Act
@@ -417,7 +417,7 @@ void main() {
   test('the kits come from lib/src, not their tools', () {
     // Arrange
     const folders = ['values/format', 'values/measure', 'values/money'];
-    final app = File('lib/src/app/libraries/common_api.dart').readAsStringSync();
+    final app = File('lib/src/libraries/common_api.dart').readAsStringSync();
     final exports = RegExp("export 'package:fiber_app/src/([a-z_]+/[a-z_]+)/([^']+)'")
         .allMatches(app)
         .where((match) => [...folders, 'values/kit_common'].contains(match[1]));
@@ -444,7 +444,7 @@ void main() {
 
   test('network_image comes from fiber_app_network_media as a whole', () {
     // Arrange
-    final app = File('lib/src/app/libraries/common_api.dart').readAsLinesSync();
+    final app = File('lib/src/libraries/common_api.dart').readAsLinesSync();
     final testing = File('lib/testing.dart').readAsLinesSync();
 
     // Act
@@ -504,10 +504,10 @@ void main() {
       'Size',
       'Transform',
     ];
-    final surface = File('lib/src/flutter/flutter_surface.dart').readAsStringSync();
+    final surface = File('lib/src/libraries/flutter_surface.dart').readAsStringSync();
     final themes = [
       for (final path in ['lib/mobile.dart', 'lib/desktop.dart', 'lib/web.dart']) File(path).readAsLinesSync(),
-      File('lib/src/app/theme/theme_parts.dart').readAsLinesSync(),
+      File('lib/src/theme/theme_parts.dart').readAsLinesSync(),
     ];
 
     // Act
@@ -526,8 +526,8 @@ void main() {
     // Arrange
     const names = ['Border', 'BorderSide', 'BoxDecoration', 'BoxShadow', 'Cubic', 'DecoratedBox'];
     const bases = ['BaseBorders', 'BaseShadows', 'BaseOpacities', 'BaseSizes', 'BaseEasings'];
-    final surface = File('lib/src/flutter/flutter_surface.dart').readAsStringSync();
-    final parts = File('lib/src/app/theme/theme_parts.dart').readAsStringSync();
+    final surface = File('lib/src/libraries/flutter_surface.dart').readAsStringSync();
+    final parts = File('lib/src/theme/theme_parts.dart').readAsStringSync();
     final families = [
       for (final family in ['mobile', 'desktop', 'web']) File('lib/$family.dart').readAsStringSync(),
     ];
@@ -557,9 +557,9 @@ void main() {
 
     // Assert
     for (final MapEntry(key: family, value: lines) in exports.entries) {
-      expect(lines, contains("export 'package:fiber_app/src/app/libraries/common_api.dart';"));
+      expect(lines, contains("export 'package:fiber_app/src/libraries/common_api.dart';"));
       expect(lines, contains("export 'package:fiber_app/src/app/root/${roots[family]}.dart';"));
-      expect(lines, contains("export 'package:fiber_app/src/app/theme/$family/base_theme.dart';"));
+      expect(lines, contains("export 'package:fiber_app/src/theme/families/$family/base_theme.dart';"));
       for (final other in roots.keys.where((other) => other != family)) {
         expect(
           lines.where((line) => line.contains('/theme/$other/') || line.endsWith("/root/${roots[other]}.dart';")),
@@ -571,7 +571,7 @@ void main() {
 
   test('the common API gives no root and no theme of a family', () {
     // Act
-    final lines = File('lib/src/app/libraries/common_api.dart')
+    final lines = File('lib/src/libraries/common_api.dart')
         .readAsLinesSync()
         .where((line) => line.startsWith('export '));
 

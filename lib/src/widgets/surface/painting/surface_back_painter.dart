@@ -29,11 +29,11 @@
 
 import 'dart:math' as math;
 
-import 'package:fiber_app/src/values/color/fill.dart';
-import 'package:fiber_app/src/values/color/shimmer_mode.dart';
-import 'package:fiber_app/src/values/shape/shape.dart';
-import 'package:fiber_app/src/values/stroke/stroke_align.dart';
-import 'package:fiber_app/src/values/stroke/stroke_side.dart';
+import 'package:fiber_app/src/values/design/color/fill.dart';
+import 'package:fiber_app/src/values/design/color/shimmer_mode.dart';
+import 'package:fiber_app/src/values/design/shape/shape.dart';
+import 'package:fiber_app/src/values/design/stroke/stroke_align.dart';
+import 'package:fiber_app/src/values/design/stroke/stroke_side.dart';
 import 'package:fiber_app/src/widgets/surface/painting/fill_painting.dart';
 import 'package:fiber_app/src/widgets/surface/painting/shadow_painting.dart';
 import 'package:fiber_app/src/widgets/surface/painting/stroke_painting.dart';

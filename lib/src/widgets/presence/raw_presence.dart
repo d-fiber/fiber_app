@@ -30,11 +30,11 @@
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
-import 'package:fiber_app/src/values/geometry/adaptive_offset.dart';
-import 'package:fiber_app/src/values/motion/transition_values.dart';
-import 'package:fiber_app/src/widgets/effect/motion/motion_facet.dart';
-import 'package:fiber_app/src/widgets/effect/motion/reduced_motion.dart';
-import 'package:fiber_app/src/widgets/surface/motion/surface_motion.dart';
+import 'package:fiber_app/src/values/design/geometry/adaptive_offset.dart';
+import 'package:fiber_app/src/values/design/motion/transition_values.dart';
+import 'package:fiber_app/src/widgets/facets/effect/motion/motion_facet.dart';
+import 'package:fiber_app/src/widgets/facets/effect/motion/reduced_motion.dart';
+import 'package:fiber_app/src/widgets/motion/surface_motion.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
 import 'package:meta/meta.dart';

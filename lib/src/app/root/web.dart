@@ -27,9 +27,9 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/app/platform/platform_family.dart';
 import 'package:fiber_app/src/app/root/family_root.dart';
-import 'package:fiber_app/src/app/theme/web/base_theme.dart';
+import 'package:fiber_app/src/platform/platform_family.dart';
+import 'package:fiber_app/src/theme/families/web/base_theme.dart';
 import 'package:flutter/foundation.dart';
 
 /// The root of a web app, for Chromium, Firefox and Safari, which Fiber's `runApp` starts, then shows.

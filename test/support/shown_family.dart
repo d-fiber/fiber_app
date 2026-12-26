@@ -27,9 +27,9 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/app/platform/platform_family.dart';
-import 'package:fiber_app/src/app/theme/core/shown_theme.dart';
-import 'package:fiber_app/src/app/theme/standard/standard_theme.dart';
+import 'package:fiber_app/src/platform/platform_family.dart';
+import 'package:fiber_app/src/theme/core/shown_theme.dart';
+import 'package:fiber_app/src/theme/standard/standard_theme.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Shows the standard theme of [family], as the `App` of an app of

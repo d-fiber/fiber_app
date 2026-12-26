@@ -40,21 +40,19 @@ import 'package:path/path.dart' as p;
 /// The folders of `lib/src` that hold the styles, their values and the widgets that draw them.
 const List<String> _styleFolders = <String>[
   'widgets/style',
-  'widgets/box',
-  'widgets/content',
-  'widgets/effect',
-  'widgets/family',
-  'widgets/interaction',
+  'widgets/facets',
+  'widgets/motion',
   'widgets/surface',
-  'values/color',
-  'values/geometry',
-  'values/haptic',
-  'values/motion',
-  'values/presentation',
-  'values/shadow',
-  'values/shape',
-  'values/sound',
-  'values/stroke',
+  'widgets/raw/interaction',
+  'values/design/color',
+  'values/design/geometry',
+  'values/design/motion',
+  'values/design/presentation',
+  'values/design/shadow',
+  'values/design/shape',
+  'values/design/stroke',
+  'values/feedback/haptic',
+  'values/feedback/sound',
 ];
 
 /// The libraries whose types an app reaches only through the library of its family.

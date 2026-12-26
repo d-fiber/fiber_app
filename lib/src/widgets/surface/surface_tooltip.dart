@@ -27,13 +27,13 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/values/color/fill.dart';
-import 'package:fiber_app/src/values/shadow/shadow_layers.dart';
-import 'package:fiber_app/src/values/stroke/stroke_sides.dart';
-import 'package:fiber_app/src/widgets/interaction/pointer/tooltip_style.dart';
-import 'package:fiber_app/src/widgets/interaction/pointer/tooltip_trigger.dart';
+import 'package:fiber_app/src/values/design/color/fill.dart';
+import 'package:fiber_app/src/values/design/shadow/shadow_layers.dart';
+import 'package:fiber_app/src/values/design/stroke/stroke_sides.dart';
+import 'package:fiber_app/src/widgets/facets/interaction/pointer/tooltip_style.dart';
+import 'package:fiber_app/src/widgets/facets/interaction/pointer/tooltip_trigger.dart';
+import 'package:fiber_app/src/widgets/motion/surface_motion.dart';
 import 'package:fiber_app/src/widgets/surface/look/surface_look.dart';
-import 'package:fiber_app/src/widgets/surface/motion/surface_motion.dart';
 import 'package:fiber_app/src/widgets/surface/painting/fill_painting.dart';
 import 'package:fiber_app/src/widgets/surface/painting/surface_back_painter.dart';
 import 'package:fiber_app/src/widgets/surface/painting/surface_paint.dart';

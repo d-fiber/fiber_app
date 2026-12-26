@@ -27,11 +27,11 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/widgets/style/context/control_size.dart';
-import 'package:fiber_app/src/widgets/style/context/density.dart';
-import 'package:fiber_app/src/widgets/style/context/pointer_kind.dart';
-import 'package:fiber_app/src/widgets/style/context/position.dart';
-import 'package:fiber_app/src/widgets/style/context/size_class.dart';
+import 'package:fiber_app/src/widgets/style/context/conditions/pointer_kind.dart';
+import 'package:fiber_app/src/widgets/style/context/position/position.dart';
+import 'package:fiber_app/src/widgets/style/context/sizing/control_size.dart';
+import 'package:fiber_app/src/widgets/style/context/sizing/density.dart';
+import 'package:fiber_app/src/widgets/style/context/sizing/size_class.dart';
 import 'package:fiber_app/src/widgets/style/state/active_states.dart';
 import 'package:fiber_parity/fiber_parity.dart';
 import 'package:flutter/widgets.dart';

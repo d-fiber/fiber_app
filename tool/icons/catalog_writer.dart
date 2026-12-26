@@ -113,7 +113,7 @@ enum CatalogFamily {
   const CatalogFamily(this.systems, this.app);
 
   /// The path of the catalog, from the folder of `fiber_app`.
-  String get path => 'lib/src/app/theme/$name/family_icons.g.dart';
+  String get path => 'lib/src/theme/families/$name/family_icons.g.dart';
 
   /// The type of an icon of the catalog: the glyph of each system in a
   /// `MobileValue` or a `DesktopValue`, or the one glyph of the web.
@@ -134,12 +134,12 @@ String writeCatalog(CatalogFamily family, List<CatalogIcon> icons) {
     ..writeln('// run from fiber/app, which measures every glyph again.')
     ..writeln();
   final valueLibrary = switch (family) {
-    CatalogFamily.mobile => 'mobile/mobile_value.dart',
-    CatalogFamily.desktop => 'desktop/desktop_value.dart',
+    CatalogFamily.mobile => 'mobile_value.dart',
+    CatalogFamily.desktop => 'desktop_value.dart',
     CatalogFamily.web => null,
   };
-  if (valueLibrary != null) buffer.writeln("import 'package:fiber_app/src/app/theme/$valueLibrary';");
-  buffer.writeln("import 'package:fiber_app/src/widgets/icon/icon_glyph.dart';");
+  if (valueLibrary != null) buffer.writeln("import 'package:fiber_app/src/theme/values/$valueLibrary';");
+  buffer.writeln("import 'package:fiber_app/src/values/design/icon/icon_glyph.dart';");
   switch (family) {
     case CatalogFamily.mobile:
       buffer

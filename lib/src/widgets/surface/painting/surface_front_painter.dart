@@ -29,8 +29,8 @@
 
 import 'dart:math' as math;
 
-import 'package:fiber_app/src/values/stroke/stroke_align.dart';
-import 'package:fiber_app/src/values/stroke/stroke_side.dart';
+import 'package:fiber_app/src/values/design/stroke/stroke_align.dart';
+import 'package:fiber_app/src/values/design/stroke/stroke_side.dart';
 import 'package:fiber_app/src/widgets/surface/look/surface_look.dart';
 import 'package:fiber_app/src/widgets/surface/painting/stroke_painting.dart';
 import 'package:fiber_app/src/widgets/surface/painting/surface_paint.dart';

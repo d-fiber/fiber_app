@@ -60,15 +60,15 @@ void main() {
     expect(
       files.keys,
       containsAll(<String>[
-        'lib/src/widgets/box/sizing/sizing_facet.dart',
-        'lib/src/widgets/box/sizing/has_sizing.dart',
+        'lib/src/widgets/facets/box/sizing/sizing_facet.dart',
+        'lib/src/widgets/facets/box/sizing/has_sizing.dart',
         'lib/src/widgets/style/core/facet_kind.dart',
         'lib/src/widgets/surface/surface_style.dart',
       ]),
     );
     expect(
-      files['lib/src/app/libraries/common_api.dart'],
-      contains("export 'package:fiber_app/src/widgets/box/sizing/has_sizing.dart';"),
+      files['lib/src/libraries/common_api.dart'],
+      contains("export 'package:fiber_app/src/widgets/facets/box/sizing/has_sizing.dart';"),
     );
   });
 
@@ -77,7 +77,7 @@ void main() {
     final styles = StyleFiles(Spec.current, root: Directory.current.path);
 
     // Act
-    final source = styles.render()['lib/src/widgets/control/switch_style.dart']!;
+    final source = styles.render()['lib/src/widgets/raw/control/styles/switch_style.dart']!;
 
     // Assert
     expect(source, contains('enum SwitchPart {'));

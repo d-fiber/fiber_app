@@ -27,10 +27,10 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/values/color/shimmer.dart';
-import 'package:fiber_app/src/values/shape/shape.dart';
-import 'package:fiber_app/src/values/stroke/stroke_sides.dart';
-import 'package:fiber_app/src/widgets/box/focus_ring/focus_ring_facet.dart';
+import 'package:fiber_app/src/values/design/color/shimmer.dart';
+import 'package:fiber_app/src/values/design/shape/shape.dart';
+import 'package:fiber_app/src/values/design/stroke/stroke_sides.dart';
+import 'package:fiber_app/src/widgets/facets/box/focus_ring/focus_ring_facet.dart';
 import 'package:fiber_app/src/widgets/surface/look/surface_look.dart';
 import 'package:fiber_app/src/widgets/surface/painting/fill_painting.dart';
 import 'package:fiber_app/src/widgets/surface/painting/surface_spot.dart';

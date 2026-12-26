@@ -28,7 +28,7 @@
 // in legal action.
 
 import 'package:fiber_app/desktop.dart';
-import 'package:fiber_app/src/app/theme/core/shown_theme.dart';
+import 'package:fiber_app/src/theme/core/shown_theme.dart';
 import 'package:fiber_app/testing.dart';
 import 'package:flutter/foundation.dart' show TargetPlatform;
 import 'package:flutter/services.dart' show SystemChannels;
