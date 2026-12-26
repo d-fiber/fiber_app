@@ -117,9 +117,7 @@ void main() {
     const regions = ['US', 'GB', 'LR', 'MM', 'FR', 'CA', 'BS', null];
 
     // Act
-    final systems = {
-      for (final quantity in UnitQuantity.values) quantity: [for (final region in regions) quantity.systemOf(region)],
-    };
+    final systems = {for (final quantity in UnitQuantity.values) quantity: regions.map(quantity.systemOf).toList()};
 
     // Assert
     expect(systems, {
@@ -133,7 +131,7 @@ void main() {
     const regions = ['US', 'BS', 'BZ', 'KY', 'PR', 'PW', 'LR', 'MM', 'GB', 'CA', 'FR', null];
 
     // Act
-    final scales = [for (final region in regions) TemperatureScale.ofRegion(region)];
+    final scales = regions.map(TemperatureScale.ofRegion).toList();
 
     // Assert
     expect(scales, [...List.filled(6, TemperatureScale.fahrenheit), ...List.filled(6, TemperatureScale.celsius)]);

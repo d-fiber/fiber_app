@@ -125,17 +125,21 @@ void main() {
     const plain = ThemeColor(light: _white, dark: _black);
 
     // Act
-    Color at(ThemeColor of, Contrast contrast, InterfaceLevel level, {bool isDark = false}) =>
-        of.colorFor(isDark: isDark, contrast: contrast, interfaceLevel: level);
+    Color at({
+      required ThemeColor of,
+      required Contrast contrast,
+      required InterfaceLevel level,
+      bool isDark = false,
+    }) => of.colorFor(isDark: isDark, contrast: contrast, interfaceLevel: level);
 
     // Assert
-    expect(at(color, Contrast.standard, InterfaceLevel.base), _white);
-    expect(at(color, Contrast.medium, InterfaceLevel.base), red);
-    expect(at(color, Contrast.high, InterfaceLevel.base), green);
-    expect(at(color, Contrast.standard, InterfaceLevel.elevated, isDark: true), _white);
-    expect(at(color, Contrast.high, InterfaceLevel.elevated, isDark: true), green);
-    expect(at(color, Contrast.medium, InterfaceLevel.elevated), blue);
-    expect(at(plain, Contrast.high, InterfaceLevel.elevated, isDark: true), _black);
+    expect(at(of: color, contrast: Contrast.standard, level: InterfaceLevel.base), _white);
+    expect(at(of: color, contrast: Contrast.medium, level: InterfaceLevel.base), red);
+    expect(at(of: color, contrast: Contrast.high, level: InterfaceLevel.base), green);
+    expect(at(of: color, contrast: Contrast.standard, level: InterfaceLevel.elevated, isDark: true), _white);
+    expect(at(of: color, contrast: Contrast.high, level: InterfaceLevel.elevated, isDark: true), green);
+    expect(at(of: color, contrast: Contrast.medium, level: InterfaceLevel.elevated), blue);
+    expect(at(of: plain, contrast: Contrast.high, level: InterfaceLevel.elevated, isDark: true), _black);
   });
 
   test('color reads the contrast the app shows and the level of the scope being built', () {

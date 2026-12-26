@@ -135,7 +135,7 @@ void main() {
             children: [
               ProviderBuilder<_ProviderServer>(builder: (provider) => Text(provider.state.status)),
               LayoutBuilder(
-                builder: (context, _) {
+                builder: (_, _) {
                   if (server.state.status == 'idle') {
                     server.setStatus('running');
                   }

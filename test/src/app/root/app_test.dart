@@ -167,14 +167,14 @@ App _greetingApp({Observable<Locale?>? locale}) {
 }
 
 /// Sets the languages of the device to [locales] until the end of the test.
-void _deviceSpeaks(WidgetTester tester, List<Locale> locales) {
+void _deviceSpeaks({required WidgetTester tester, required List<Locale> locales}) {
   tester.platformDispatcher.localesTestValue = locales;
   addTearDown(tester.platformDispatcher.clearLocalesTestValue);
 }
 
 /// Runs [app] as `main` does, inside the real time a start awaits, then
 /// draws its first frame.
-Future<void> _run(WidgetTester tester, App app) async {
+Future<void> _run({required WidgetTester tester, required App app}) async {
   addTearDown(() => tester.runAsync(AppStartup.dispose));
   await tester.runAsync(() => runApp(app));
   await tester.pump();
@@ -192,7 +192,7 @@ final class _StopFailure implements Exception {
 
 /// Inserts [step] in the steps of the start [at] an index, until the end
 /// of the test.
-void _insertStep(AppStartupStep step, {required int at}) {
+void _insertStep({required AppStartupStep step, required int at}) {
   AppStartup.steps.insert(at, step);
   addTearDown(() => AppStartup.steps.remove(step));
 }
@@ -205,7 +205,7 @@ AppStartupStep _failingStep({StackTrace? stackTrace}) => AppStartupStep(
 );
 
 /// A step that adds [name] to [stopped] when it is undone.
-AppStartupStep _recordingStep(String name, List<String> stopped) =>
+AppStartupStep _recordingStep({required String name, required List<String> stopped}) =>
     AppStartupStep(name: name, start: () {}, stop: () async => stopped.add(name));
 
 /// Runs [_app] as `main` does with a start that fails, and gives the
@@ -244,7 +244,10 @@ void main() {
       final router = _router();
 
       // Act
-      await _run(tester, _app(router: router));
+      await _run(
+        tester: tester,
+        app: _app(router: router),
+      );
 
       // Assert
       final navigator = tester.widget<Navigator>(find.byType(Navigator));
@@ -266,7 +269,10 @@ void main() {
       addTearDown(router.dispose);
 
       // Act
-      await _run(tester, _app(router: router));
+      await _run(
+        tester: tester,
+        app: _app(router: router),
+      );
       await tester.pumpAndSettle();
 
       // Assert
@@ -275,7 +281,7 @@ void main() {
 
     testWidgets('starts AnalytikaApp, with no call of main', (tester) async {
       // Act
-      await _run(tester, _app());
+      await _run(tester: tester, app: _app());
 
       // Assert
       expect(AnalytikaApp.isRunning.value, isTrue);
@@ -284,7 +290,7 @@ void main() {
     testWidgets('gives one observer of the logs and one of the analytics to '
         'the router', (tester) async {
       // Act
-      await _run(tester, _app());
+      await _run(tester: tester, app: _app());
 
       // Assert
       final navigator = tester.widget<Navigator>(find.byType(Navigator));
@@ -298,7 +304,7 @@ void main() {
       addTearDown(tester.platformDispatcher.clearLocaleTestValue);
 
       // Act
-      await _run(tester, _app());
+      await _run(tester: tester, app: _app());
 
       // Assert
       expect(Format.date.long(_friday), 'vendredi 27 novembre 2026');
@@ -308,7 +314,7 @@ void main() {
       // Arrange
       tester.platformDispatcher.localeTestValue = const Locale('de');
       addTearDown(tester.platformDispatcher.clearLocaleTestValue);
-      await _run(tester, _app());
+      await _run(tester: tester, app: _app());
 
       // Act
       tester.platformDispatcher.localeTestValue = const Locale('it');
@@ -323,7 +329,7 @@ void main() {
       addTearDown(tester.platformDispatcher.clearLocaleTestValue);
 
       // Act
-      await _run(tester, _app());
+      await _run(tester: tester, app: _app());
 
       // Assert
       expect(Currency.current, Currency.chf);
@@ -336,7 +342,7 @@ void main() {
       addTearDown(tester.platformDispatcher.clearLocaleTestValue);
 
       // Act
-      await _run(tester, _app());
+      await _run(tester: tester, app: _app());
 
       // Assert
       expect(Currency.current, Currency.jpy);
@@ -351,7 +357,7 @@ void main() {
       addTearDown(() => Format.language = () => tester.platformDispatcher.locale.toLanguageTag());
 
       // Act
-      await _run(tester, app);
+      await _run(tester: tester, app: app);
 
       // Assert
       expect(Format.date.long(_friday), 'Freitag, 27. November 2026');
@@ -365,7 +371,7 @@ void main() {
       Format.language = () => 'de';
 
       // Act
-      await _run(tester, _app());
+      await _run(tester: tester, app: _app());
 
       // Assert
       expect(Format.date.long(_friday), 'vendredi 27 novembre 2026');
@@ -373,7 +379,7 @@ void main() {
 
     testWidgets('leaves the debug of provider to main', (tester) async {
       // Act
-      await _run(tester, _app());
+      await _run(tester: tester, app: _app());
 
       // Assert
       expect(ProviderDebug.isEnabled, isFalse);
@@ -381,7 +387,7 @@ void main() {
 
     testWidgets('starts the image cache with the defaults', (tester) async {
       // Act
-      await _run(tester, _app());
+      await _run(tester: tester, app: _app());
 
       // Assert
       expect(NetworkImageCache.isInitialized.value, isTrue);
@@ -393,7 +399,7 @@ void main() {
       NetworkImageCache.configure(ttl: const Duration(days: 7));
 
       // Act
-      await _run(tester, _app());
+      await _run(tester: tester, app: _app());
 
       // Assert
       expect(NetworkImageCache.instance.options.ttl, const Duration(days: 7));
@@ -401,7 +407,7 @@ void main() {
 
     testWidgets('adds the observers once when called again', (tester) async {
       // Arrange
-      await _run(tester, _app());
+      await _run(tester: tester, app: _app());
 
       // Act
       await tester.runAsync(() => runApp(_app()));
@@ -417,7 +423,7 @@ void main() {
   group('AppStartup.dispose', () {
     testWidgets('undoes what runApp started', (tester) async {
       // Arrange
-      await _run(tester, _app());
+      await _run(tester: tester, app: _app());
 
       // Act
       await tester.runAsync(AppStartup.dispose);
@@ -431,7 +437,7 @@ void main() {
     testWidgets('gives the image cache its defaults again', (tester) async {
       // Arrange
       NetworkImageCache.configure(ttl: const Duration(days: 7));
-      await _run(tester, _app());
+      await _run(tester: tester, app: _app());
 
       // Act
       await tester.runAsync(AppStartup.dispose);
@@ -444,11 +450,11 @@ void main() {
 
     testWidgets('lets runApp start the app again', (tester) async {
       // Arrange
-      await _run(tester, _app());
+      await _run(tester: tester, app: _app());
       await tester.runAsync(AppStartup.dispose);
 
       // Act
-      await _run(tester, _app());
+      await _run(tester: tester, app: _app());
 
       // Assert
       expect(AnalytikaApp.isRunning.value, isTrue);
@@ -468,7 +474,7 @@ void main() {
   group('runApp, when a step of the start fails', () {
     testWidgets('undoes every step that ran', (tester) async {
       // Arrange
-      _insertStep(_failingStep(), at: AppStartup.steps.length);
+      _insertStep(step: _failingStep(), at: AppStartup.steps.length);
 
       // Act
       final error = await _runFailing(tester);
@@ -484,9 +490,15 @@ void main() {
     testWidgets('undoes the steps the last one first', (tester) async {
       // Arrange
       final stopped = <String>[];
-      _insertStep(_recordingStep('first', stopped), at: 0);
-      _insertStep(_recordingStep('last', stopped), at: AppStartup.steps.length);
-      _insertStep(_failingStep(), at: AppStartup.steps.length);
+      _insertStep(
+        step: _recordingStep(name: 'first', stopped: stopped),
+        at: 0,
+      );
+      _insertStep(
+        step: _recordingStep(name: 'last', stopped: stopped),
+        at: AppStartup.steps.length,
+      );
+      _insertStep(step: _failingStep(), at: AppStartup.steps.length);
 
       // Act
       await _runFailing(tester);
@@ -498,7 +510,10 @@ void main() {
     testWidgets('keeps the stack trace of the error', (tester) async {
       // Arrange
       final stackTrace = StackTrace.current;
-      _insertStep(_failingStep(stackTrace: stackTrace), at: AppStartup.steps.length);
+      _insertStep(
+        step: _failingStep(stackTrace: stackTrace),
+        at: AppStartup.steps.length,
+      );
       StackTrace? thrownStackTrace;
 
       // Act
@@ -517,8 +532,11 @@ void main() {
     testWidgets('undoes nothing and rethrows when the first step fails', (tester) async {
       // Arrange
       final stopped = <String>[];
-      _insertStep(_failingStep(), at: 0);
-      _insertStep(_recordingStep('later', stopped), at: AppStartup.steps.length);
+      _insertStep(step: _failingStep(), at: 0);
+      _insertStep(
+        step: _recordingStep(name: 'later', stopped: stopped),
+        at: AppStartup.steps.length,
+      );
 
       // Act
       final error = await _runFailing(tester);
@@ -534,10 +552,14 @@ void main() {
     testWidgets('reports an error while undoing and still rethrows the error of the step', (tester) async {
       // Arrange
       _insertStep(
-        AppStartupStep(name: 'a step that cannot stop', start: () {}, stop: () async => throw const _StopFailure()),
+        step: AppStartupStep(
+          name: 'a step that cannot stop',
+          start: () {},
+          stop: () async => throw const _StopFailure(),
+        ),
         at: AppStartup.steps.length,
       );
-      _insertStep(_failingStep(), at: AppStartup.steps.length);
+      _insertStep(step: _failingStep(), at: AppStartup.steps.length);
 
       // Act
       final error = await _runFailing(tester);
@@ -553,12 +575,12 @@ void main() {
     testWidgets('lets a later runApp start cleanly', (tester) async {
       // Arrange
       final failing = _failingStep();
-      _insertStep(failing, at: AppStartup.steps.length);
+      _insertStep(step: failing, at: AppStartup.steps.length);
       await _runFailing(tester);
       AppStartup.steps.remove(failing);
 
       // Act
-      await _run(tester, _app());
+      await _run(tester: tester, app: _app());
 
       // Assert
       expect(AnalytikaApp.isRunning.value, isTrue);
@@ -643,7 +665,7 @@ void main() {
 
     testWidgets('gives the texts of material_ui in the language of the device', (tester) async {
       // Arrange
-      _deviceSpeaks(tester, const <Locale>[Locale('fr')]);
+      _deviceSpeaks(tester: tester, locales: const <Locale>[Locale('fr')]);
 
       // Act
       await tester.pumpWidget(
@@ -661,7 +683,7 @@ void main() {
 
     testWidgets('shows the language of the device the strings have', (tester) async {
       // Arrange
-      _deviceSpeaks(tester, const <Locale>[Locale('de'), Locale('fr', 'CA')]);
+      _deviceSpeaks(tester: tester, locales: const <Locale>[Locale('de'), Locale('fr', 'CA')]);
 
       // Act
       await tester.pumpWidget(_greetingApp());
@@ -673,7 +695,7 @@ void main() {
 
     testWidgets('shows the first language of the strings when the device speaks none of them', (tester) async {
       // Arrange
-      _deviceSpeaks(tester, const <Locale>[Locale('ja')]);
+      _deviceSpeaks(tester: tester, locales: const <Locale>[Locale('ja')]);
 
       // Act
       await tester.pumpWidget(_greetingApp());
@@ -685,7 +707,7 @@ void main() {
 
     testWidgets('builds a constant page again in the new language of the device, and keeps its state', (tester) async {
       // Arrange
-      _deviceSpeaks(tester, const <Locale>[Locale('en')]);
+      _deviceSpeaks(tester: tester, locales: const <Locale>[Locale('en')]);
       await tester.pumpWidget(_greetingApp());
       await tester.pumpAndSettle();
       final state = _greetings.single;
@@ -702,7 +724,7 @@ void main() {
 
     testWidgets('shows the language the user chose, then follows the device again', (tester) async {
       // Arrange
-      _deviceSpeaks(tester, const <Locale>[Locale('en')]);
+      _deviceSpeaks(tester: tester, locales: const <Locale>[Locale('en')]);
       final chosen = ObservableObjectOrNull<Locale>();
       await tester.pumpWidget(_greetingApp(locale: chosen));
       await tester.pumpAndSettle();
@@ -723,7 +745,7 @@ void main() {
 
     testWidgets('starts in the language the user chose before', (tester) async {
       // Arrange
-      _deviceSpeaks(tester, const <Locale>[Locale('en')]);
+      _deviceSpeaks(tester: tester, locales: const <Locale>[Locale('en')]);
       final chosen = ObservableObjectOrNull<Locale>(value: const Locale('fr'));
 
       // Act

@@ -156,7 +156,12 @@ void main() {
       final values = [double.nan, double.infinity, double.negativeInfinity];
 
       // Act
-      final builders = [for (final value in values) () => Length.meters(value)];
+      final builders = values
+          .map(
+            (value) =>
+                () => Length.meters(value),
+          )
+          .toList();
 
       // Assert
       for (final build in builders) {
@@ -308,9 +313,7 @@ void main() {
       final measures = [Power.watts(-1), Power.watts(0), Power.watts(1)];
 
       // Act
-      final signs = [
-        for (final measure in measures) [measure.isNegative, measure.isZero, measure.isPositive],
-      ];
+      final signs = measures.map((measure) => [measure.isNegative, measure.isZero, measure.isPositive]).toList();
 
       // Assert
       expect(signs, [
@@ -362,7 +365,7 @@ void main() {
       final angles = [Angle.degrees(-90), Angle.degrees(450), Angle.degrees(360)];
 
       // Act
-      final normalized = [for (final angle in angles) angle.normalized().value];
+      final normalized = angles.map((angle) => angle.normalized().value).toList();
 
       // Assert
       expect(normalized, [270, 90, 0]);

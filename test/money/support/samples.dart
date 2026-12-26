@@ -44,9 +44,10 @@ final class Samples {
   /// The same 1234 minor units in three currencies with 2, 0 and 3
   /// decimals.
   List<String> currencies() => [
-    for (final currency in [Currency.eur, Currency.jpy, Currency.kwd])
-      '${Money.minor(minorUnits: 1234, currency: currency)} (${currency.digits} digits)',
-  ];
+    Currency.eur,
+    Currency.jpy,
+    Currency.kwd,
+  ].map((currency) => '${Money.minor(minorUnits: 1234, currency: currency)} (${currency.digits} digits)').toList();
 
   /// 0.10 plus 0.20, which is exactly 0.30, unlike with a `double`.
   List<String> exactSum() {

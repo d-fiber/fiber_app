@@ -234,7 +234,7 @@ void main() {
       // Arrange
       ProviderNotifier.isDebugWarningNotifyAfterDispose = false;
       var count = 0;
-      final remove = debugAddNotifyAfterDisposeListener((notifier, site) => count++);
+      final remove = debugAddNotifyAfterDisposeListener((_, _) => count++);
       addTearDown(remove);
       final controller = StreamController<int>.broadcast(sync: true);
       _LeakyVM(controller.stream).dispose();

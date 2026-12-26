@@ -41,7 +41,7 @@ void main() {
     ];
 
     // Act
-    final rounded = [for (final duration in durations) duration.roundTo(step: const Duration(minutes: 5))];
+    final rounded = durations.map((duration) => duration.roundTo(step: const Duration(minutes: 5))).toList();
 
     // Assert
     expect(rounded, const [Duration(minutes: 20), Duration(minutes: 20), Duration(minutes: 25), Duration(minutes: 30)]);

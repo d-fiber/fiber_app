@@ -102,18 +102,16 @@ final class _CartVM extends ProviderNotifier<_CartState> {
 final class _Ping extends ProviderNotifier<List<int>> {
   _Ping() : super([0]);
 
-  void follow({required _Ping other, required int limit}) {
-    listenTo(
-      source: other,
-      select: (o) => o.state[0],
-      onChange: (v) {
-        if (v < limit) {
-          state[0] = v + 1;
-          notifyListeners();
-        }
-      },
-    );
-  }
+  void follow({required _Ping other, required int limit}) => listenTo(
+    source: other,
+    select: (o) => o.state[0],
+    onChange: (v) {
+      if (v < limit) {
+        state[0] = v + 1;
+        notifyListeners();
+      }
+    },
+  );
 
   void set(int v) {
     state[0] = v;
@@ -250,13 +248,7 @@ void main() {
       final source = ValueNotifier<int>(0);
       final ping = _Ping();
       final seen = <int>[];
-      ping.listenTo(
-        source: source,
-        select: (s) => s.value.isEven,
-        onChange: (even) {
-          seen.add(source.value);
-        },
-      );
+      ping.listenTo(source: source, select: (s) => s.value.isEven, onChange: (_) => seen.add(source.value));
 
       // Act
       source
@@ -326,13 +318,13 @@ void main() {
           MaterialApp(
             home: Provider(
               create: (_) => auth = _AuthVM(),
-              builder: (context, provider, child) => ValueListenableBuilder<bool>(
+              builder: (_, _, _) => ValueListenableBuilder<bool>(
                 valueListenable: isShown,
-                builder: (context, visible, _) => !visible
+                builder: (_, visible, _) => !visible
                     ? const SizedBox()
                     : Provider(
                         create: (context) => cart = _CartVM(auth: context.read<_AuthVM>()),
-                        builder: (context, provider, child) => ProviderBuilder<_CartVM>(
+                        builder: (_, _, _) => ProviderBuilder<_CartVM>(
                           select: (p) => p.state.loadedFor.length,
                           builder: (p) => Text('cart for ${p.state.loadedFor.lastOrNull}'),
                         ),
@@ -377,10 +369,9 @@ void main() {
           home: ProviderMulti2(
             create1: _AuthVM.new,
             create2: _Ping.new,
-            builder: (context, provider1, provider2) => Provider(
+            builder: (_, _, _) => Provider(
               create: (context) => cart = _CartVM(auth: context.read<_AuthVM>()),
-              builder: (context, provider, child) =>
-                  ProviderBuilder<_CartVM>(builder: (p) => Text('${p.state.loadedFor}')),
+              builder: (_, _, _) => ProviderBuilder<_CartVM>(builder: (p) => Text('${p.state.loadedFor}')),
             ),
           ),
         ),

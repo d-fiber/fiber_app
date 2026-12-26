@@ -53,11 +53,17 @@ double _scaleOf(WidgetTester tester) => tester
 void main() {
   testWidgets('shows the dot of its mark part once selected, grown in by its spatial motion', (tester) async {
     // Arrange
-    await pumpSurface(tester, RawRadioButton(isSelected: false, onSelected: () {}, style: _style));
+    await pumpSurface(
+      tester: tester,
+      surface: RawRadioButton(isSelected: false, onSelected: () {}, style: _style),
+    );
     final unselected = _scaleOf(tester);
 
     // Act
-    await pumpSurface(tester, RawRadioButton(isSelected: true, onSelected: () {}, style: _style));
+    await pumpSurface(
+      tester: tester,
+      surface: RawRadioButton(isSelected: true, onSelected: () {}, style: _style),
+    );
     await tester.pump(const Duration(milliseconds: 100));
     final halfway = _scaleOf(tester);
     await tester.pumpAndSettle();
@@ -73,15 +79,21 @@ void main() {
   testWidgets('a tap picks the choice once, and a selected one does not call again', (tester) async {
     // Arrange
     var picks = 0;
-    await pumpSurface(tester, RawRadioButton(isSelected: false, onSelected: () => picks++, style: _style));
+    await pumpSurface(
+      tester: tester,
+      surface: RawRadioButton(isSelected: false, onSelected: () => picks++, style: _style),
+    );
 
     // Act
     await tester.tap(find.byType(RawRadioButton));
-    await pumpSurface(tester, RawRadioButton(isSelected: true, onSelected: () => picks++, style: _style));
+    await pumpSurface(
+      tester: tester,
+      surface: RawRadioButton(isSelected: true, onSelected: () => picks++, style: _style),
+    );
     await tester.tap(find.byType(RawRadioButton));
     await pumpSurface(
-      tester,
-      RawRadioButton(isSelected: false, onSelected: () => picks++, style: _style, isEnabled: false),
+      tester: tester,
+      surface: RawRadioButton(isSelected: false, onSelected: () => picks++, style: _style, isEnabled: false),
     );
     await tester.tap(find.byType(RawRadioButton));
 
@@ -92,8 +104,8 @@ void main() {
   testWidgets('paints another mark of the indicator in place of the dot', (tester) async {
     // Act
     await pumpSurface(
-      tester,
-      RawRadioButton(
+      tester: tester,
+      surface: RawRadioButton(
         isSelected: true,
         onSelected: () {},
         style: const RadioStyle(
@@ -119,8 +131,8 @@ void main() {
 
     // Act
     await pumpSurface(
-      tester,
-      RawRadioButton(isSelected: true, onSelected: () {}, style: _style, semanticLabel: 'By date'),
+      tester: tester,
+      surface: RawRadioButton(isSelected: true, onSelected: () {}, style: _style, semanticLabel: 'By date'),
     );
 
     // Assert
@@ -135,7 +147,10 @@ void main() {
     // Arrange
     showFamily(PlatformFamily.mobile);
     final calls = recordPlatformCalls(tester);
-    await pumpSurface(tester, RawRadioButton(isSelected: false, onSelected: () {}, style: _style));
+    await pumpSurface(
+      tester: tester,
+      surface: RawRadioButton(isSelected: false, onSelected: () {}, style: _style),
+    );
 
     // Act
     await tester.tap(find.byType(RawRadioButton));

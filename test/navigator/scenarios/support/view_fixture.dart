@@ -126,9 +126,7 @@ final class ViewFixture {
           views.addAll(reader.viewsOf(library: result.element, path: relative));
         }
       }
-      if (views.isEmpty) {
-        return BuildOutcome(views: views, error: null, code: null, compileErrors: const []);
-      }
+      if (views.isEmpty) return BuildOutcome(views: views, error: null, code: null, compileErrors: const []);
       final code = writeRoutes(views);
       _write(relative: '$folder/gen/app/routes.g.dart', content: code);
       if (usage != null) {

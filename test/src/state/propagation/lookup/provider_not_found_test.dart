@@ -80,7 +80,7 @@ void main() {
       _wrap(
         Provider<_Other>(
           create: (_) => _Other(),
-          builder: (context, provider, child) => ProviderBuilder(builder: (_) => const SizedBox()),
+          builder: (_, _, _) => ProviderBuilder(builder: (_) => const SizedBox()),
         ),
       ),
     );
@@ -97,7 +97,7 @@ void main() {
         Builder(
           builder: (context) {
             outer = context;
-            return Provider<_Other>(create: (_) => _Other(), builder: (context, provider, child) => const SizedBox());
+            return Provider<_Other>(create: (_) => _Other(), builder: (_, _, _) => const SizedBox());
           },
         ),
       ),
@@ -125,7 +125,7 @@ void main() {
       MaterialApp(
         home: Provider<_Other>(
           create: (_) => _Other(),
-          builder: (context, provider, child) => Builder(
+          builder: (_, _, _) => Builder(
             builder: (context) {
               screen = context;
               return const SizedBox();
@@ -167,7 +167,7 @@ void main() {
       _wrap(
         Provider<_Sub>(
           create: (_) => _Sub(),
-          builder: (context, provider, child) => Builder(
+          builder: (_, _, _) => Builder(
             builder: (context) {
               below = context;
               return const SizedBox();
@@ -197,7 +197,7 @@ void main() {
       _wrap(
         Provider<_Base>(
           create: (_) => _Sub(),
-          builder: (context, provider, child) => Builder(
+          builder: (_, _, _) => Builder(
             builder: (context) {
               below = context;
               return const SizedBox();
@@ -233,7 +233,7 @@ void main() {
 
   testWidgets('a ProviderPaint without its Provider names itself', (tester) async {
     // Act
-    await tester.pumpWidget(_wrap(ProviderPaint<_Other>(painter: (provider, canvas, size) {})));
+    await tester.pumpWidget(_wrap(ProviderPaint<_Other>(painter: (_, _, _) {})));
 
     // Assert
     expect(

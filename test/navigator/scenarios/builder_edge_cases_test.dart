@@ -97,9 +97,8 @@ ViewDeclaration _declaration({required String className, required String name, r
     );
 
 /// The paths of the routes of [code], in the order the router tries them.
-List<String> _routeOrderOf(String code) => [
-  for (final match in RegExp(r"ViewRoute\(\s*path: '([^']*)'").allMatches(code)) match[1] ?? '',
-];
+List<String> _routeOrderOf(String code) =>
+    RegExp(r"ViewRoute\(\s*path: '([^']*)'").allMatches(code).map((match) => match[1] ?? '').toList();
 
 void main() {
   late ViewFixture fixture;
@@ -381,7 +380,10 @@ void main() {
         files: files,
         usage: usageOf(
           scenario: 'keyword_views',
-          body: [for (final name in _contextualKeywords) 'context.navigator.$name(); AppLocations.$name();'].join(' '),
+          body: _contextualKeywords
+              .map((name) => 'context.navigator.$name(); AppLocations.$name();')
+              .toList()
+              .join(' '),
         ),
       );
 
@@ -400,7 +402,9 @@ void main() {
         files: files,
         usage: usageOf(
           scenario: 'keyword_folders',
-          body: [for (final name in _contextualKeywords) 'context.navigator.$name.item(); AppLocations.$name.item();']
+          body: _contextualKeywords
+              .map((name) => 'context.navigator.$name.item(); AppLocations.$name.item();')
+              .toList()
               .join(' '),
         ),
       );
@@ -533,9 +537,11 @@ final class ItemView extends StatelessWidget {
           'product/create_view.dart': simpleView(className: 'CreateView'),
         },
       );
-      final matcher = RouteMatcher([
-        for (final path in _routeOrderOf(outcome.code ?? '')) ViewRoute(path: path, view: Object, build: (_) => null),
-      ]);
+      final matcher = RouteMatcher(
+        _routeOrderOf(outcome.code ?? '')
+            .map((path) => ViewRoute(path: path, view: Object, build: (_) => null))
+            .toList(),
+      );
 
       // Act
       final create = matcher.match(Uri.parse('/product/create'));

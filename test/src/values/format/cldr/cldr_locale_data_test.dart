@@ -58,7 +58,7 @@ void main() {
     const tags = ['pt_BR', 'pt_PT', 'zh_TW', 'zh_HK', 'iw', 'sr_Latn'];
 
     // Act
-    final sources = [for (final tag in tags) CldrLocaleData.of(tag).source];
+    final sources = tags.map((tag) => CldrLocaleData.of(tag).source).toList();
 
     // Assert
     expect(sources, ['pt', 'pt-PT', 'zh-Hant', 'zh-Hant-HK', 'he', 'sr-Latn']);
@@ -92,7 +92,7 @@ void main() {
     const tags = ['fr', 'en', 'ja', 'es_419'];
 
     // Act
-    final regions = [for (final tag in tags) CldrLocaleData.of(tag).region];
+    final regions = tags.map((tag) => CldrLocaleData.of(tag).region).toList();
 
     // Assert
     expect(regions, ['FR', 'US', 'JP', null]);

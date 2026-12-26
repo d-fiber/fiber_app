@@ -195,7 +195,7 @@ void main() {
         RootWidgetsApp(
           routerConfig: router,
           title: _title,
-          builder: (context, child) => KeyedSubtree(key: wrapperKey, child: child ?? const SizedBox()),
+          builder: (_, child) => KeyedSubtree(key: wrapperKey, child: child ?? const SizedBox()),
         ),
       );
 

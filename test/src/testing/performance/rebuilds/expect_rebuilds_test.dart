@@ -121,7 +121,7 @@ void main() {
           textDirection: TextDirection.ltr,
           child: Provider.value(
             value: vm,
-            builder: (context, provider, child) => Column(
+            builder: (_, _, _) => Column(
               children: [
                 _NotifyOnBuild(key: key, vm: vm),
                 ProviderBuilder<CartVM>(

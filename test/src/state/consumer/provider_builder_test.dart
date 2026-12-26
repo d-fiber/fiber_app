@@ -195,7 +195,7 @@ void main() {
         _ltr(
           Provider<_ProviderPair>.value(
             value: p,
-            builder: (context, provider, child) => ProviderBuilder<_ProviderPair>.child(
+            builder: (_, _, _) => ProviderBuilder<_ProviderPair>.child(
               select: (p) => p.state.a,
               child: _CountedBuilds(childBuilds),
               builder: (provider, child) {
@@ -244,7 +244,7 @@ void main() {
         _ltr(
           Provider<_ProviderPair>.value(
             value: p,
-            builder: (context, provider, child) => ProviderBuilder<_ProviderPair>.child(
+            builder: (_, _, _) => ProviderBuilder<_ProviderPair>.child(
               child: _CountedBuilds(childBuilds),
               builder: (provider, child) {
                 builds++;
@@ -274,8 +274,8 @@ void main() {
         _ltr(
           Provider<_ProviderPair>.value(
             value: p,
-            builder: (context, provider, child) => StatefulBuilder(
-              builder: (context, set) {
+            builder: (_, _, _) => StatefulBuilder(
+              builder: (_, set) {
                 setOuter = set;
                 return ProviderBuilder<_ProviderPair>.child(
                   select: (p) => p.state.a,
@@ -313,7 +313,7 @@ void main() {
     Widget app({required int count, bool isKeyed = false}) => _ltr(
       Provider(
         create: (_) => vm = _ProviderTodo(count),
-        builder: (context, provider, child) => ProviderBuilder<_ProviderTodo>(
+        builder: (_, _, _) => ProviderBuilder<_ProviderTodo>(
           select: (p) => p.state.todos.length,
           builder: (p) {
             listBuilds++;
@@ -321,7 +321,7 @@ void main() {
               itemExtent: 20,
               itemCount: p.state.todos.length,
               findChildIndexCallback: isKeyed ? (key) => _indexOfMovedRow(todos: p.state.todos, key: key) : null,
-              itemBuilder: (context, i) => ProviderBuilder<_ProviderTodo>(
+              itemBuilder: (_, i) => ProviderBuilder<_ProviderTodo>(
                 key: isKeyed ? ValueKey(p.state.todos[i].id) : null,
                 select: (p) => [p.state.todos[i].title, p.state.todos[i].isDone],
                 builder: (p) {
@@ -444,7 +444,7 @@ void main() {
         _ltr(
           Provider(
             create: (_) => vm = _ProviderTodo(2),
-            builder: (context, provider, child) => ProviderBuilder<_ProviderTodo>(
+            builder: (_, _, _) => ProviderBuilder<_ProviderTodo>(
               select: (p) => p.state.todos.map((t) => t.title).toList(),
               builder: (p) {
                 builds++;
@@ -479,7 +479,7 @@ void main() {
     Widget view() => _ltr(
       stateView<_ProviderServer, _ServerState>(
         create: () => vm = _ProviderServer(),
-        builder: (context, provider, state) {
+        builder: (_, provider, _) {
           screenBuilds++;
           return Column(
             children: [
@@ -554,7 +554,7 @@ void main() {
         _ltr(
           stateView<_ProviderServer, _ServerState>(
             create: () => vm = _ProviderServer(),
-            builder: (context, provider, state) => provider.select(
+            builder: (_, provider, _) => provider.select(
               select: (s) => s.ports,
               builder: (ports) {
                 builds++;
@@ -583,7 +583,7 @@ void main() {
         _ltr(
           stateView<_ProviderServer, _ServerState>(
             create: () => vm = _ProviderServer(),
-            builder: (context, provider, state) => provider.select(
+            builder: (_, provider, _) => provider.select(
               select: (s) => [s.status, s.logs],
               builder: (values) {
                 builds++;
@@ -655,7 +655,7 @@ void main() {
             children: [
               notifierWithoutProvider.select(select: (s) => s.status, builder: (s) => Text('status ${s.name}')),
               LayoutBuilder(
-                builder: (context, _) {
+                builder: (_, _) {
                   if (notifierWithoutProvider.state.status == Status.idle) {
                     notifierWithoutProvider.setStatus(Status.running);
                   }
@@ -690,7 +690,7 @@ void main() {
           _ltr(
             stateView<_ProviderServer, _ServerState>(
               create: () => vm = _ProviderServer(),
-              builder: (context, provider, state) => provider.select(
+              builder: (_, provider, _) => provider.select(
                 select: (s) {
                   if (s.status == Status.stopped) {
                     throw StateError('boom');
@@ -728,7 +728,7 @@ void main() {
         _ltr(
           stateView<_ProviderServer, _ServerState>(
             create: () => vm = _ProviderServer(),
-            builder: (context, provider, state) => Builder(
+            builder: (_, _, _) => Builder(
               builder: (context) {
                 below = context;
                 return const SizedBox();
@@ -772,7 +772,7 @@ void main() {
       await tester.pumpWidget(
         _ltr(
           StatefulBuilder(
-            builder: (context, setState) {
+            builder: (_, setState) {
               setOuter = setState;
               return isShown ? notifier.select(select: (s) => s.status, builder: (s) => Text('$s')) : const SizedBox();
             },
@@ -833,19 +833,17 @@ void main() {
       required WidgetTester tester,
       required V Function(_Bag bag) select,
       String Function(V value)? render,
-    }) {
-      return tester.pumpWidget(
-        _ltr(
-          bag.select<V>(
-            select: select,
-            builder: (value) {
-              builds++;
-              return Text(render == null ? '$value' : render(value));
-            },
-          ),
+    }) => tester.pumpWidget(
+      _ltr(
+        bag.select<V>(
+          select: select,
+          builder: (value) {
+            builds++;
+            return Text(render == null ? '$value' : render(value));
+          },
         ),
-      );
-    }
+      ),
+    );
 
     Future<void> change({required WidgetTester tester, required void Function(_Bag) apply}) async {
       bag.change(apply);
@@ -1020,7 +1018,7 @@ void main() {
           await tester.pumpWidget(
             _ltr(
               StatefulBuilder(
-                builder: (context, setState) {
+                builder: (_, setState) {
                   setOuter = setState;
                   return bag.select(
                     select: (b) => b.i,
@@ -1065,11 +1063,11 @@ void main() {
           _ltr(
             stateView<_BagNotifier, _Bag>(
               create: () => created = _BagNotifier(),
-              builder: (context, provider, state) => Column(
+              builder: (_, provider, _) => Column(
                 children: [
                   provider.select(select: (b) => b.i, builder: (i) => Text('watch $i')),
                   LayoutBuilder(
-                    builder: (context, _) {
+                    builder: (_, _) {
                       if (provider.state.i == 0) {
                         provider.change((b) => b.i = 1);
                       }
@@ -1110,12 +1108,12 @@ void main() {
         _ltr(
           Provider<_ProviderPair>(
             create: (_) => _ProviderPair(),
-            builder: (context, provider, child) => _Rebuilder(
+            builder: (_, provider, _) => _Rebuilder(
               key: key,
-              builder: (context) => Column(
+              builder: (_) => Column(
                 children: [
                   Builder(
-                    builder: (context) {
+                    builder: (_) {
                       if (isNotifyingOnce) {
                         isNotifyingOnce = false;
                         provider.setA(1);
@@ -1161,7 +1159,7 @@ void main() {
         _ltr(
           Provider<_ProviderPair>(
             create: (_) => vm = _ProviderPair(),
-            builder: (context, provider, child) => ProviderBuilder<_ProviderPair>(
+            builder: (_, _, _) => ProviderBuilder<_ProviderPair>(
               select: (p) => p.state.a,
               builder: (p) {
                 final shown = p.state.a;

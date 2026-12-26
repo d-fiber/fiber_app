@@ -38,10 +38,10 @@ enum _Language implements TaggedLanguage {
   fr('fr'),
   ptBr('pt-BR');
 
-  const _Language(this.tag);
-
   @override
   final String tag;
+
+  const _Language(this.tag);
 }
 
 void main() {

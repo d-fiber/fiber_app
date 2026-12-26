@@ -246,8 +246,8 @@ void main() {
     await tester.pumpWidget(
       Column(
         children: [
-          logo.image(height: 24, fit: BoxFit.contain, errorBuilder: (context, error, stackTrace) => const SizedBox()),
-          icon.svg(height: 24, placeholderBuilder: (context) => const SizedBox()),
+          logo.image(height: 24, fit: BoxFit.contain, errorBuilder: (_, _, _) => const SizedBox()),
+          icon.svg(height: 24, placeholderBuilder: (_) => const SizedBox()),
         ],
       ),
     );
@@ -433,7 +433,7 @@ void main() {
         .where((match) => [...folders, 'values/kit_common'].contains(match[1]));
 
     // Act
-    final paths = [for (final match in exports) 'lib/src/${match[1]}/${match[2]}'];
+    final paths = exports.map((match) => 'lib/src/${match[1]}/${match[2]}').toList();
 
     // Assert
     for (final folder in folders) {
@@ -538,9 +538,7 @@ void main() {
     const bases = ['BaseBorders', 'BaseShadows', 'BaseOpacities', 'BaseSizes', 'BaseEasings'];
     final surface = File('lib/src/libraries/flutter_surface.dart').readAsStringSync();
     final parts = File('lib/src/theme/theme_parts.dart').readAsStringSync();
-    final families = [
-      for (final family in ['mobile', 'desktop', 'web']) File('lib/$family.dart').readAsStringSync(),
-    ];
+    final families = ['mobile', 'desktop', 'web'].map((family) => File('lib/$family.dart').readAsStringSync()).toList();
 
     // Act
     final shown = RegExp(r'\b(\w+),').allMatches(surface).map((match) => match[1]!).toList();

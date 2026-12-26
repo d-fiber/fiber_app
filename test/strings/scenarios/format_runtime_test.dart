@@ -97,7 +97,7 @@ void main() {
     final app = p.normalize(p.absolute('.'));
 
     // Act
-    final output = await runFlutterApp(files, pathDependencies: {'fiber_app': app});
+    final output = await runFlutterApp(files: files, pathDependencies: {'fiber_app': app});
 
     // Assert
     expect(output, contains('All tests passed!'));

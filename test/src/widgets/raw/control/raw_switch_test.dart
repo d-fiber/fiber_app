@@ -61,9 +61,15 @@ Finder get _thumb => find.byType(ControlPart).last;
 void main() {
   testWidgets('is as large as the track of its indicator, the size of the switch of iOS without one', (tester) async {
     // Act
-    await pumpSurface(tester, RawSwitch(isOn: false, onChanged: (isOn) {}, style: _style));
+    await pumpSurface(
+      tester: tester,
+      surface: RawSwitch(isOn: false, onChanged: (isOn) {}, style: _style),
+    );
     final sized = tester.getSize(find.byType(RawSwitch));
-    await pumpSurface(tester, RawSwitch(isOn: false, onChanged: (isOn) {}, style: const SwitchStyle()));
+    await pumpSurface(
+      tester: tester,
+      surface: RawSwitch(isOn: false, onChanged: (isOn) {}, style: const SwitchStyle()),
+    );
 
     // Assert
     expect(sized, const Size(50, 30));
@@ -75,12 +81,18 @@ void main() {
   ) async {
     // Arrange
     final values = <bool>[];
-    await pumpSurface(tester, RawSwitch(isOn: false, onChanged: values.add, style: _style));
+    await pumpSurface(
+      tester: tester,
+      surface: RawSwitch(isOn: false, onChanged: values.add, style: _style),
+    );
     final start = tester.getCenter(_thumb).dx;
 
     // Act
     await tester.tap(find.byType(RawSwitch));
-    await pumpSurface(tester, RawSwitch(isOn: true, onChanged: values.add, style: _style));
+    await pumpSurface(
+      tester: tester,
+      surface: RawSwitch(isOn: true, onChanged: values.add, style: _style),
+    );
     await tester.pump(const Duration(milliseconds: 100));
     final middle = tester.getCenter(_thumb).dx;
     await tester.pumpAndSettle();
@@ -94,7 +106,10 @@ void main() {
   testWidgets('a drag of the thumb past the middle turns it on, a short one leaves it off', (tester) async {
     // Arrange
     final values = <bool>[];
-    await pumpSurface(tester, RawSwitch(isOn: false, onChanged: values.add, style: _style));
+    await pumpSurface(
+      tester: tester,
+      surface: RawSwitch(isOn: false, onChanged: values.add, style: _style),
+    );
 
     // Act
     await tester.drag(find.byType(RawSwitch), const Offset(4, 0), touchSlopX: 0);
@@ -111,7 +126,10 @@ void main() {
     final values = <bool>[];
     final focus = FocusNode();
     addTearDown(focus.dispose);
-    await pumpSurface(tester, RawSwitch(isOn: false, onChanged: values.add, style: _style, focusNode: focus));
+    await pumpSurface(
+      tester: tester,
+      surface: RawSwitch(isOn: false, onChanged: values.add, style: _style, focusNode: focus),
+    );
     focus.requestFocus();
     await tester.pump();
 
@@ -128,9 +146,15 @@ void main() {
     final values = <bool>[];
 
     // Act
-    await pumpSurface(tester, RawSwitch(isOn: false, onChanged: values.add, style: _style, isEnabled: false));
+    await pumpSurface(
+      tester: tester,
+      surface: RawSwitch(isOn: false, onChanged: values.add, style: _style, isEnabled: false),
+    );
     await tester.tap(find.byType(RawSwitch));
-    await pumpSurface(tester, const RawSwitch(isOn: false, onChanged: null, style: _style));
+    await pumpSurface(
+      tester: tester,
+      surface: const RawSwitch(isOn: false, onChanged: null, style: _style),
+    );
     await tester.tap(find.byType(RawSwitch));
 
     // Assert
@@ -142,7 +166,10 @@ void main() {
     final semantics = tester.ensureSemantics();
 
     // Act
-    await pumpSurface(tester, RawSwitch(isOn: true, onChanged: (isOn) {}, style: _style, semanticLabel: 'Sync'));
+    await pumpSurface(
+      tester: tester,
+      surface: RawSwitch(isOn: true, onChanged: (isOn) {}, style: _style, semanticLabel: 'Sync'),
+    );
 
     // Assert
     expect(
@@ -156,11 +183,17 @@ void main() {
     // Arrange
     showFamily(PlatformFamily.mobile);
     final calls = recordPlatformCalls(tester);
-    await pumpSurface(tester, RawSwitch(isOn: false, onChanged: (isOn) {}, style: _style));
+    await pumpSurface(
+      tester: tester,
+      surface: RawSwitch(isOn: false, onChanged: (isOn) {}, style: _style),
+    );
 
     // Act
     await tester.tap(find.byType(RawSwitch));
-    await pumpSurface(tester, RawSwitch(isOn: true, onChanged: (isOn) {}, style: _style));
+    await pumpSurface(
+      tester: tester,
+      surface: RawSwitch(isOn: true, onChanged: (isOn) {}, style: _style),
+    );
     await tester.tap(find.byType(RawSwitch));
     await tester.pumpAndSettle();
 
@@ -176,7 +209,10 @@ void main() {
     // Arrange
     showFamily(PlatformFamily.desktop);
     final calls = recordPlatformCalls(tester);
-    await pumpSurface(tester, RawSwitch(isOn: true, onChanged: (isOn) {}, style: _style));
+    await pumpSurface(
+      tester: tester,
+      surface: RawSwitch(isOn: true, onChanged: (isOn) {}, style: _style),
+    );
 
     // Act
     await tester.tap(find.byType(RawSwitch));
@@ -188,7 +224,10 @@ void main() {
 
   testWidgets('the track takes the checked layer of its fill while on', (tester) async {
     // Act
-    await pumpSurface(tester, RawSwitch(isOn: true, onChanged: (isOn) {}, style: _style));
+    await pumpSurface(
+      tester: tester,
+      surface: RawSwitch(isOn: true, onChanged: (isOn) {}, style: _style),
+    );
 
     // Assert
     final track = tester.widget<ControlPart>(find.byType(ControlPart).first);
@@ -200,8 +239,8 @@ void main() {
   testWidgets('shows the marks of on and off when the indicator asks for them', (tester) async {
     // Act
     await pumpSurface(
-      tester,
-      RawSwitch(
+      tester: tester,
+      surface: RawSwitch(
         isOn: true,
         onChanged: (isOn) {},
         style: _style.copyWith(

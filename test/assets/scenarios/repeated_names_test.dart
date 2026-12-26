@@ -45,7 +45,7 @@ const String _generated = 'lib/gen/app/assets.g.dart';
 /// An app holding the empty assets [files], paths under `assets/`.
 ScenarioProject _appWith(List<String> files) => ScenarioProject.create()
   ..write(file: 'pubspec.yaml', text: 'name: a\n')
-  ..touch([for (final file in files) 'assets/$file']);
+  ..touch(files.map((file) => 'assets/$file').toList());
 
 /// A `GenAssetBinary` without Flutter, so that the generated file runs
 /// as a plain Dart program.
@@ -538,7 +538,7 @@ void main() {
             "import '../lib/gen/app/assets.g.dart';\n\n"
             'void main() {\n'
             '  for (final file in [\n'
-            '${[for (final chain in paths.keys) '    $chain,\n'].join()}'
+            '${paths.keys.map((chain) => '    $chain,\n').toList().join()}'
             '  ]) {\n'
             '    print(file.path);\n'
             '  }\n'

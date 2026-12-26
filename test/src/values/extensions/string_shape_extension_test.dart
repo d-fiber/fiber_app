@@ -37,7 +37,7 @@ void main() {
       const texts = ['ada', 'e\u0301cole', '', ' ada', 'istanbul', 'ǆemal', '👩‍👩‍👧 family'];
 
       // Act
-      final capitalized = [for (final text in texts) text.capitalized];
+      final capitalized = texts.map((text) => text.capitalized).toList();
 
       // Assert
       expect(capitalized, ['Ada', 'E\u0301cole', '', ' ada', 'Istanbul', 'Ǆemal', '👩‍👩‍👧 family']);
@@ -103,7 +103,7 @@ void main() {
       const names = ['Ada King Lovelace', 'ada', '  grace \t hopper ', 'Jean-Luc Picard', 'élise Ödegaard', '', ' '];
 
       // Act
-      final initials = [for (final name in names) name.initials()];
+      final initials = names.map((name) => name.initials()).toList();
 
       // Assert
       expect(initials, ['AK', 'A', 'GH', 'JP', 'ÉÖ', '', '']);

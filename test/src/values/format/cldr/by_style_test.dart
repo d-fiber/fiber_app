@@ -37,7 +37,7 @@ void main() {
     const forms = ByStyle(long: 'hours', short: 'hr', narrow: 'h');
 
     // Act
-    final texts = [for (final style in FormatStyle.values) forms.of(style)];
+    final texts = FormatStyle.values.map(forms.of).toList();
 
     // Assert
     expect(texts, ['hours', 'hr', 'h']);

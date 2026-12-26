@@ -134,7 +134,7 @@ void _show({required bool isDark, required DevicePlatform platform}) {
   addTearDown(ShownTheme.current.reset);
 }
 
-AppRouter _router({required void Function(BuildContext context) read}) {
+AppRouter _router(void Function(BuildContext context) read) {
   final router = AppRouter(
     initialLocation: '/home',
     routes: [
@@ -202,10 +202,7 @@ void main() {
 
       // Act
       await tester.pumpApp(
-        App(
-          router: _router(read: (context) => style = DefaultTextStyle.of(context).style),
-          title: () => 'Home',
-        ),
+        App(router: _router((context) => style = DefaultTextStyle.of(context).style), title: () => 'Home'),
       );
       await tester.pumpAndSettle();
 
@@ -222,12 +219,10 @@ void main() {
       // Act
       await tester.pumpApp(
         App(
-          router: _router(
-            read: (_) {
-              target = _Theme.interaction.minTarget;
-              price = _Theme.fonts.price.fontSize;
-            },
-          ),
+          router: _router((_) {
+            target = _Theme.interaction.minTarget;
+            price = _Theme.fonts.price.fontSize;
+          }),
           title: () => 'Home',
           theme: const _Theme(),
         ),
@@ -263,7 +258,7 @@ void main() {
       expect(body.fontSize, 18);
     });
 
-    testWidgets('writes the styles in a font of Google Fonts', (tester) async {
+    testWidgets('writes the styles in a font of Google Fonts', (_) async {
       // Act
       final body = const Font(
         size: 18,
@@ -320,9 +315,9 @@ void main() {
 
     test('gives the same style on every system', () {
       // Act
-      final sizes = <double?>[
-        for (final platform in DevicePlatform.values) _sizeOn(platform: platform, read: () => _Theme.fonts.price),
-      ];
+      final sizes = DevicePlatform.values
+          .map((platform) => _sizeOn(platform: platform, read: () => _Theme.fonts.price))
+          .toList();
 
       // Assert
       expect(sizes, everyElement(20));
@@ -330,9 +325,9 @@ void main() {
 
     test('gives the Android font on Android and the iOS font on Apple systems', () {
       // Act
-      final sizes = <double?>[
-        for (final platform in DevicePlatform.values) _sizeOn(platform: platform, read: () => _Theme.fonts.title1),
-      ];
+      final sizes = DevicePlatform.values
+          .map((platform) => _sizeOn(platform: platform, read: () => _Theme.fonts.title1))
+          .toList();
 
       // Assert
       expect(sizes, <double>[28, 34, 34, 28, 28]);
@@ -358,11 +353,7 @@ void main() {
 
       // Act
       await tester.pumpApp(
-        App(
-          router: _router(read: (_) => size = _Theme.fonts.title1.fontSize),
-          title: () => 'Home',
-          theme: const _Theme(),
-        ),
+        App(router: _router((_) => size = _Theme.fonts.title1.fontSize), title: () => 'Home', theme: const _Theme()),
       );
       await tester.pumpAndSettle();
 
@@ -373,7 +364,7 @@ void main() {
     testWidgets('App writes the styles again in the family of a new theme', (tester) async {
       // Arrange
       final families = <String?>[];
-      final router = _router(read: (_) => families.add(_Theme.fonts.price.fontFamily));
+      final router = _router((_) => families.add(_Theme.fonts.price.fontFamily));
       await tester.pumpApp(App(router: router, title: () => 'Home', theme: const _Theme()));
       await tester.pumpAndSettle();
 
@@ -402,7 +393,7 @@ void main() {
   group('BaseInteraction', () {
     test('works out a control of 48 pixels on Android and 44 on Apple systems, with no pointer', () {
       // Act
-      final targets = <double>[for (final platform in DevicePlatform.values) _targetOn(platform: platform)];
+      final targets = DevicePlatform.values.map((platform) => _targetOn(platform: platform)).toList();
 
       // Assert
       expect(DevicePlatform.values, <DevicePlatform>[

@@ -51,7 +51,7 @@ final class _Counter extends ProviderNotifier<_CountState> {
 Widget _wrap(Widget child) => Directionality(textDirection: TextDirection.ltr, child: child);
 
 Widget _shown({required _Counter counter, required Widget child}) =>
-    Provider<_Counter>.value(value: counter, builder: (context, provider, _) => child);
+    Provider<_Counter>.value(value: counter, builder: (_, _, _) => child);
 
 void main() {
   testWidgets('a builder moved with a GlobalKey to another Provider follows the new one only', (tester) async {
@@ -68,7 +68,7 @@ void main() {
         return Text('${p.state.value}');
       },
     );
-    Widget app({required bool isLeft}) => _wrap(
+    Widget app(bool isLeft) => _wrap(
       Column(
         children: [
           _shown(counter: left, child: isLeft ? builder() : const SizedBox()),
@@ -76,10 +76,10 @@ void main() {
         ],
       ),
     );
-    await tester.pumpWidget(app(isLeft: true));
+    await tester.pumpWidget(app(true));
 
     // Act
-    await tester.pumpWidget(app(isLeft: false));
+    await tester.pumpWidget(app(false));
 
     // Assert
     expect(find.text('100'), findsOneWidget);
@@ -144,7 +144,7 @@ void main() {
           counter: counter,
           child: ProviderBuilder<_Counter>(
             select: (p) => p.state.value,
-            builder: (p) {
+            builder: (_) {
               parentBuilds++;
               return ProviderBuilder<_Counter>(
                 select: (p) => p.state.value,
@@ -246,7 +246,7 @@ void main() {
               counter: painted,
               child: ProviderPaint<_Counter>(
                 size: const Size(10, 10),
-                painter: (provider, canvas, size) {
+                painter: (_, _, _) {
                   if (other.state.value < 3) other.increment();
                 },
               ),
@@ -274,7 +274,7 @@ void main() {
   testWidgets('a hidden builder removed before it is shown again leaves no listener', (tester) async {
     // Arrange
     final counter = _Counter();
-    Widget app({required bool isBuilderShown}) => _wrap(
+    Widget app(bool isBuilderShown) => _wrap(
       _shown(
         counter: counter,
         child: TickerMode(
@@ -285,12 +285,12 @@ void main() {
         ),
       ),
     );
-    await tester.pumpWidget(app(isBuilderShown: true));
+    await tester.pumpWidget(app(true));
     counter.increment();
     await tester.pump();
 
     // Act
-    await tester.pumpWidget(app(isBuilderShown: false));
+    await tester.pumpWidget(app(false));
     counter.increment();
     await tester.pump();
 
@@ -303,7 +303,7 @@ void main() {
     // Arrange
     final counter = _Counter();
     var builds = 0;
-    Widget app({required bool isShown}) => _wrap(
+    Widget app(bool isShown) => _wrap(
       _shown(
         counter: counter,
         child: TickerMode(
@@ -318,7 +318,7 @@ void main() {
         ),
       ),
     );
-    await tester.pumpWidget(app(isShown: false));
+    await tester.pumpWidget(app(false));
     builds = 0;
     for (var i = 0; i < 50; i++) {
       counter.increment();
@@ -329,7 +329,7 @@ void main() {
     expect(builds, 0);
 
     // Act
-    await tester.pumpWidget(app(isShown: true));
+    await tester.pumpWidget(app(true));
 
     // Assert
     expect(builds, 1);
@@ -348,7 +348,7 @@ void main() {
           child: ProviderBuilder<_Counter>.child(
             select: (p) => p.state.value,
             child: Builder(
-              builder: (context) {
+              builder: (_) {
                 childBuilds++;
                 return const Text('cover');
               },

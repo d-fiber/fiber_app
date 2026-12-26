@@ -290,7 +290,7 @@ final class World {
         ),
       ],
     );
-    if (isSlottedInLayoutBuilder) return LayoutBuilder(builder: (_, __) => content);
+    if (isSlottedInLayoutBuilder) return LayoutBuilder(builder: (_, _) => content);
     return content;
   }
 
@@ -311,7 +311,7 @@ final class World {
         );
       case 1:
         final nested = inner<FuzzNotifier>();
-        return Provider<FuzzNotifier>.value(key: slot.wKey, value: n, builder: (context, provider, child) => nested);
+        return Provider<FuzzNotifier>.value(key: slot.wKey, value: n, builder: (_, _, _) => nested);
       default:
         return KeyedSubtree(key: slot.wKey, child: inner<FuzzNotifier>());
     }
@@ -320,15 +320,14 @@ final class World {
   /// The select of [slot] (new closures on every build of the slots).
   Widget _builders<T extends ProviderNotifier<FuzzState>>({required Slot slot, required SelectSpec spec}) {
     final id = slot.id;
-    final painter = slot.painters[_PainterKey(type: T, select: slot.select)] ??=
-        (T provider, Canvas canvas, Size size) {
-          stats.paints++;
-          try {
-            painted[id] = spec.render(spec.select(provider.state));
-          } on SelectBoom {
-            painted[id] = absent;
-          }
-        };
+    final painter = slot.painters[_PainterKey(type: T, select: slot.select)] ??= (T provider, Canvas _, Size _) {
+      stats.paints++;
+      try {
+        painted[id] = spec.render(spec.select(provider.state));
+      } on SelectBoom {
+        painted[id] = absent;
+      }
+    };
     Widget leaf() => Stack(
       children: [
         ProviderBuilder<T>(
@@ -579,7 +578,7 @@ final class _HostState extends State<Host> {
   @override
   Widget build(BuildContext context) {
     final layout = LayoutBuilder(
-      builder: (context, _) {
+      builder: (_, _) {
         final action = world.layoutAction;
         world.layoutAction = null;
         if (action != null) {
@@ -596,7 +595,7 @@ final class _HostState extends State<Host> {
         children: [
           if (world.isLayoutFirst) layout,
           Builder(
-            builder: (context) {
+            builder: (_) {
               final action = world.buildAction;
               world.buildAction = null;
               if (action != null) {
@@ -618,7 +617,7 @@ final class _HostState extends State<Host> {
               world.cachedSlots = null;
               return n;
             },
-            builder: (context, provider, state) => world.cachedSlots ??= world.buildSlots(),
+            builder: (_, _, _) => world.cachedSlots ??= world.buildSlots(),
           ),
           if (!world.isLayoutFirst) layout,
         ],

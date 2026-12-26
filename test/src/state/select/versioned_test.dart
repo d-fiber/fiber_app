@@ -238,7 +238,7 @@ void main() {
       await tester.pumpWidget(
         Provider.value(
           value: vm,
-          builder: (context, provider, child) => ProviderBuilder<_FeedVM>(
+          builder: (_, _, _) => ProviderBuilder<_FeedVM>(
             select: (p) => p.state.feed,
             builder: (p) {
               builds++;

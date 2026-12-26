@@ -68,9 +68,10 @@ void main() {
     ];
 
     // Act
-    final texts = [
-      for (final value in values) helper.format(value: value.value, unit: .liter, style: .long, digits: value.digits),
-    ].map(normalize);
+    final texts = values
+        .map((value) => helper.format(value: value.value, unit: .liter, style: .long, digits: value.digits))
+        .toList()
+        .map(normalize);
 
     // Assert
     expect(texts, ['0,5 litre', '1 litre', '1,5 litre', '2 litres', '1,99 litre']);
@@ -82,9 +83,9 @@ void main() {
     const values = [_Written(value: 1, digits: 0), _Written(value: 1, digits: 1), _Written(value: 1.5, digits: 1)];
 
     // Act
-    final texts = [
-      for (final value in values) helper.format(value: value.value, unit: .mile, style: .long, digits: value.digits),
-    ];
+    final texts = values
+        .map((value) => helper.format(value: value.value, unit: .mile, style: .long, digits: value.digits))
+        .toList();
 
     // Assert
     expect(texts, ['1 mile', '1.0 miles', '1.5 miles']);

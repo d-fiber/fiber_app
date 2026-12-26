@@ -206,9 +206,7 @@ final class _OldSelectState<S, V> extends State<_OldSelect<S, V>> {
 
   void _onNotify() {
     if (!mounted || _isScheduled || _isDirty) return;
-    if (_equality.equals(_snapshot, widget.select(widget.notifier.state))) {
-      return;
-    }
+    if (_equality.equals(_snapshot, widget.select(widget.notifier.state))) return;
     if (SchedulerBinding.instance.schedulerPhase == SchedulerPhase.persistentCallbacks) {
       _isScheduled = true;
       SchedulerBinding.instance.addPostFrameCallback((_) {
@@ -237,10 +235,8 @@ final class _OldSelectState<S, V> extends State<_OldSelect<S, V>> {
 }
 
 Object? _deepCopy(Object? value) {
-  if (value is List) return [for (final e in value) _deepCopy(e)];
-  if (value is Set) return {for (final e in value) _deepCopy(e)};
-  if (value is Map) {
-    return {for (final entry in value.entries) _deepCopy(entry.key): _deepCopy(entry.value)};
-  }
+  if (value is List) return value.map(_deepCopy).toList();
+  if (value is Set) return value.map(_deepCopy).toSet();
+  if (value is Map) return {for (final entry in value.entries) _deepCopy(entry.key): _deepCopy(entry.value)};
   return value;
 }

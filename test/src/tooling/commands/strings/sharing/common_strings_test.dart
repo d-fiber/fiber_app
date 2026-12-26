@@ -39,9 +39,10 @@ const String _csv =
     'settings;title;Settings;Réglages\n'
     'settings;sync_now;Sync now;Synchroniser\n';
 
-List<String> _families(String csv) => <String>[
-  for (final string in RepeatedString.allIn(StringTable.parse(csv))) '${string.keys.join(', ')} -> ${string.target}',
-];
+List<String> _families(String csv) =>
+    RepeatedString.allIn(StringTable.parse(csv))
+        .map((string) => '${string.keys.join(', ')} -> ${string.target}')
+        .toList();
 
 void main() {
   test('rows with the same texts in every language are one family', () {

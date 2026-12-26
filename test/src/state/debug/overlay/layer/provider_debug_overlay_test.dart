@@ -68,9 +68,7 @@ Future<List<String>> _captureDebugPrints(Future<void> Function() body) async {
   return logs;
 }
 
-void _resetStatsWithoutTrackingAsTheOverlayEnablesIt() {
-  resetProviderStats(false);
-}
+void _resetStatsWithoutTrackingAsTheOverlayEnablesIt() => resetProviderStats(false);
 
 void main() {
   setUp(_resetStatsWithoutTrackingAsTheOverlayEnablesIt);
@@ -88,18 +86,18 @@ void main() {
     await tester.pumpWidget(
       ProviderDebugOverlay(
         child: Builder(
-          builder: (context) {
+          builder: (_) {
             rootBuilds++;
             return Directionality(
               textDirection: TextDirection.ltr,
               child: Provider<_VM>.value(
                 value: vm,
-                builder: (context, provider, child) => Align(
+                builder: (_, _, _) => Align(
                   alignment: Alignment.topLeft,
                   child: ProviderBuilder<_VM>(
                     debugLabel: 'a',
                     select: (p) => p.a,
-                    builder: (p) => const SizedBox(width: 100, height: 40),
+                    builder: (_) => const SizedBox(width: 100, height: 40),
                   ),
                 ),
               ),

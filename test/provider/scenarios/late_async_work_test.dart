@@ -40,7 +40,7 @@ final class _FeedState {
 }
 
 final class _Feed extends ProviderNotifier<_FeedState> {
-  _Feed({required Stream<String> statuses}) : super(_FeedState()) {
+  _Feed(Stream<String> statuses) : super(_FeedState()) {
     statuses
         .listen(
           (status) {
@@ -57,12 +57,10 @@ final class _Feed extends ProviderNotifier<_FeedState> {
         .store(this);
   }
 
-  void startPolling() {
-    Timer(const Duration(seconds: 1), () {
-      state.status = 'polled';
-      notifyListeners();
-    });
-  }
+  void startPolling() => Timer(const Duration(seconds: 1), () {
+    state.status = 'polled';
+    notifyListeners();
+  });
 
   Future<void> load(Future<String> request) async {
     state.status = await request;
@@ -70,11 +68,11 @@ final class _Feed extends ProviderNotifier<_FeedState> {
   }
 }
 
-Widget _screen({required _Feed Function() create}) => Directionality(
+Widget _screen(_Feed Function() create) => Directionality(
   textDirection: TextDirection.ltr,
   child: Provider<_Feed>(
     create: (_) => create(),
-    builder: (context, provider, child) => ProviderBuilder<_Feed>(
+    builder: (_, _, _) => ProviderBuilder<_Feed>(
       select: (p) => [p.state.status, p.state.error],
       builder: (p) => Text('${p.state.status} ${p.state.error}'),
     ),
@@ -104,7 +102,7 @@ void main() {
   testWidgets('an error of a stored stream is shown, the next value clears it', (tester) async {
     // Arrange
     final statuses = StreamController<String>();
-    await tester.pumpWidget(_screen(create: () => _Feed(statuses: statuses.stream)));
+    await tester.pumpWidget(_screen(() => _Feed(statuses.stream)));
 
     // Act
     statuses.addError('offline');
@@ -126,7 +124,7 @@ void main() {
     // Arrange
     final sites = _recordNotifiesAfterDispose();
     final statuses = StreamController<String>.broadcast();
-    await tester.pumpWidget(_screen(create: () => _Feed(statuses: statuses.stream)));
+    await tester.pumpWidget(_screen(() => _Feed(statuses.stream)));
 
     // Act
     await tester.pumpWidget(const SizedBox());
@@ -146,9 +144,7 @@ void main() {
     // Arrange
     final sites = _recordNotifiesAfterDispose();
     late _Feed feed;
-    await tester.pumpWidget(
-      _screen(create: () => feed = _Feed(statuses: const Stream<String>.empty())..startPolling()),
-    );
+    await tester.pumpWidget(_screen(() => feed = _Feed(const Stream<String>.empty())..startPolling()));
 
     // Act
     await tester.pumpWidget(const SizedBox());
@@ -165,7 +161,7 @@ void main() {
     late _Feed feed;
     final slow = Completer<String>();
     final fast = Completer<String>();
-    await tester.pumpWidget(_screen(create: () => feed = _Feed(statuses: const Stream<String>.empty())));
+    await tester.pumpWidget(_screen(() => feed = _Feed(const Stream<String>.empty())));
     final slowLoad = feed.load(slow.future);
     final fastLoad = feed.load(fast.future);
 
@@ -192,7 +188,7 @@ void main() {
     final sites = _recordNotifiesAfterDispose();
     late _Feed feed;
     final request = Completer<String>();
-    await tester.pumpWidget(_screen(create: () => feed = _Feed(statuses: const Stream<String>.empty())));
+    await tester.pumpWidget(_screen(() => feed = _Feed(const Stream<String>.empty())));
     final loading = feed.load(request.future);
 
     // Act

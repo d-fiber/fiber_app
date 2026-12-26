@@ -43,12 +43,10 @@ final class _CounterViewModel extends ProviderNotifier<_Counter> {
   }
 }
 
-void main() {
-  notifierTest<_CounterViewModel>(
-    'the test kit comes with package:fiber_app/testing.dart',
-    build: _CounterViewModel.new,
-    act: (counter) => counter.increment(),
-    expectNotifies: 1,
-    verify: (counter) => expect(counter.state.value, 1),
-  );
-}
+void main() => notifierTest<_CounterViewModel>(
+  'the test kit comes with package:fiber_app/testing.dart',
+  build: _CounterViewModel.new,
+  act: (counter) => counter.increment(),
+  expectNotifies: 1,
+  verify: (counter) => expect(counter.state.value, 1),
+);

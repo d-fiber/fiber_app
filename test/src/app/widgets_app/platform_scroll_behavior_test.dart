@@ -31,7 +31,11 @@ import 'package:fiber_app/mobile.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-Future<BuildContext> _listIn(WidgetTester tester, DevicePlatform platform, {double? scrollbarThickness}) async {
+Future<BuildContext> _listIn({
+  required WidgetTester tester,
+  required DevicePlatform platform,
+  double? scrollbarThickness,
+}) async {
   await tester.pumpWidget(
     Directionality(
       textDirection: TextDirection.ltr,
@@ -50,7 +54,7 @@ void main() {
   group('PlatformScrollBehavior', () {
     testWidgets('bounces on iOS', (tester) async {
       // Arrange
-      final context = await _listIn(tester, DevicePlatform.ios);
+      final context = await _listIn(tester: tester, platform: DevicePlatform.ios);
 
       // Act
       final physics = const PlatformScrollBehavior(DevicePlatform.ios).getScrollPhysics(context);
@@ -68,7 +72,7 @@ void main() {
 
     testWidgets('bounces with the slowdown of a trackpad on macOS', (tester) async {
       // Arrange
-      final context = await _listIn(tester, DevicePlatform.macos);
+      final context = await _listIn(tester: tester, platform: DevicePlatform.macos);
 
       // Act
       final physics = const PlatformScrollBehavior(DevicePlatform.macos).getScrollPhysics(context);
@@ -87,7 +91,7 @@ void main() {
     for (final platform in <DevicePlatform>[DevicePlatform.android, DevicePlatform.windows, DevicePlatform.linux]) {
       testWidgets('stops at the edges on ${platform.name}', (tester) async {
         // Arrange
-        final context = await _listIn(tester, platform);
+        final context = await _listIn(tester: tester, platform: platform);
 
         // Act
         final physics = PlatformScrollBehavior(platform).getScrollPhysics(context);
@@ -102,7 +106,7 @@ void main() {
       const platform = DevicePlatform.android;
 
       // Act
-      await _listIn(tester, platform);
+      await _listIn(tester: tester, platform: platform);
 
       // Assert
       expect(find.byType(StretchingOverscrollIndicator), findsOneWidget);
@@ -120,7 +124,7 @@ void main() {
         final target = platform;
 
         // Act
-        await _listIn(tester, target);
+        await _listIn(tester: tester, platform: target);
 
         // Assert
         expect(find.byType(StretchingOverscrollIndicator), findsNothing);
@@ -135,7 +139,7 @@ void main() {
         final target = platform;
 
         // Act
-        await _listIn(tester, target);
+        await _listIn(tester: tester, platform: target);
 
         // Assert
         expect(find.byType(RawScrollbar), platform.isDesktop ? findsOneWidget : findsNothing);
@@ -147,7 +151,7 @@ void main() {
       const thickness = 12.0;
 
       // Act
-      await _listIn(tester, DevicePlatform.linux, scrollbarThickness: thickness);
+      await _listIn(tester: tester, platform: DevicePlatform.linux, scrollbarThickness: thickness);
 
       // Assert
       expect(tester.widget<RawScrollbar>(find.byType(RawScrollbar)).thickness, thickness);

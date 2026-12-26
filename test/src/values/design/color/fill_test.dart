@@ -61,7 +61,7 @@ void main() {
       ];
 
       // Act
-      final visible = <bool>[for (final fill in fills) fill.isVisible];
+      final visible = fills.map((fill) => fill.isVisible).toList();
 
       // Assert
       expect(visible, <bool>[
@@ -136,7 +136,7 @@ void main() {
       final spaces = GradientSpace.values.where((space) => space != GradientSpace.srgb);
 
       // Act
-      final gradients = <Gradient>[for (final space in spaces) GradientFill(linear, space: space).resolvedGradient];
+      final gradients = spaces.map((space) => GradientFill(linear, space: space).resolvedGradient).toList();
 
       // Assert
       for (final gradient in gradients) {
@@ -277,7 +277,7 @@ void main() {
       ];
 
       // Act
-      final converted = <ui.ImageFilter>[for (final filter in filters) filter.toImageFilter()];
+      final converted = filters.map((filter) => filter.toImageFilter()).toList();
 
       // Assert
       expect(converted, hasLength(filters.length));

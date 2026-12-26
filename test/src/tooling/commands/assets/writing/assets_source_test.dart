@@ -36,7 +36,7 @@ import '../../../../../assets/support/temporary_app.dart';
 
 /// The source generated for an app holding the empty files [paths],
 /// importing the typed assets from [runtimeImport].
-String _sourceOf(List<String> paths, {String runtimeImport = appLibrary}) => assetsSourceOf(
+String _sourceOf({required List<String> paths, String runtimeImport = appLibrary}) => assetsSourceOf(
   root: readAssetTree(project: appWith(paths), root: 'assets'),
   runtimeImport: runtimeImport,
 );
@@ -53,7 +53,7 @@ void main() {
     ];
 
     // Act
-    final code = _sourceOf(paths);
+    final code = _sourceOf(paths: paths);
 
     // Assert
     expect(
@@ -124,7 +124,7 @@ void main() {
     ];
 
     // Act
-    final code = _sourceOf(paths);
+    final code = _sourceOf(paths: paths);
 
     // Assert
     expect(code, contains("static const GenAssetImage a = GenAssetImage('assets/a.png');"));
@@ -151,7 +151,7 @@ void main() {
     final paths = ['assets/intro.mp4', 'assets/media/click.mp3', 'assets/media/guide.pdf', 'assets/media/README'];
 
     // Act
-    final code = _sourceOf(paths);
+    final code = _sourceOf(paths: paths);
 
     // Assert
     expect(code, contains("static const GenAssetBinary intro = GenAssetBinary('assets/intro.mp4');"));
@@ -167,7 +167,7 @@ void main() {
     final paths = ['assets/intro.mp4', 'assets/intro.png'];
 
     // Act
-    final code = _sourceOf(paths);
+    final code = _sourceOf(paths: paths);
 
     // Assert
     expect(code, contains("GenAssetBinary get mp4 => const GenAssetBinary('assets/intro.mp4');"));
@@ -179,7 +179,7 @@ void main() {
     final paths = ['assets/logo.png'];
 
     // Act
-    final code = _sourceOf(paths, runtimeImport: 'package:design/design.dart');
+    final code = _sourceOf(paths: paths, runtimeImport: 'package:design/design.dart');
 
     // Assert
     expect(
@@ -199,7 +199,7 @@ void main() {
     final paths = ['assets/logo.png', 'assets/logo.svg', 'assets/data/a.json', 'assets/images/b.jpg'];
 
     // Act
-    final code = _sourceOf(paths);
+    final code = _sourceOf(paths: paths);
 
     // Assert
     expect(
@@ -216,7 +216,7 @@ void main() {
     final paths = ['assets/illustrations/onboarding/first_launch/seasonal/welcome_screen.png'];
 
     // Act
-    final code = _sourceOf(paths);
+    final code = _sourceOf(paths: paths);
 
     // Assert
     expect(

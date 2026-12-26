@@ -150,10 +150,18 @@ log.trace(message: 'Cart read.');
     );
 
     // Assert
-    expect(errors, <String>[
-      for (final member in <String>['trace', 'debug', 'info', 'warning', 'error', 'fatal', 'tag'])
-        "The member '$member' isn't defined for the type 'LogGroups'.",
-    ]);
+    expect(
+      errors,
+      <String>[
+        'trace',
+        'debug',
+        'info',
+        'warning',
+        'error',
+        'fatal',
+        'tag',
+      ].map((member) => "The member '$member' isn't defined for the type 'LogGroups'.").toList(),
+    );
   });
 
   test('an app cannot build a writer of its own', () async {

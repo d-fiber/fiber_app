@@ -116,7 +116,7 @@ void main() {
         build: PricedCartVM.new,
         actions: [
           ...pricedCartActions(),
-          NotifierAction(name: 'toggle 3rd', run: (notifier, random) => notifier.toggle(2)),
+          NotifierAction(name: 'toggle 3rd', run: (notifier, _) => notifier.toggle(2)),
         ],
         seed: 2,
       );
@@ -133,7 +133,7 @@ void main() {
       // Act
       final result = await findNotifierModelFailure<_LateVM>(
         build: _LateVM.new,
-        actions: [NotifierAction(name: 'load', run: (notifier, random) => unawaited(notifier.load()))],
+        actions: [NotifierAction(name: 'load', run: (notifier, _) => unawaited(notifier.load()))],
         isFakeAsync: true,
         runs: 5,
         seed: 1,
@@ -161,8 +161,8 @@ void main() {
       Future<ModelTestResult> findAmongNoops() => findNotifierModelFailure<_LateVM>(
         build: _LateVM.new,
         actions: [
-          NotifierAction(name: 'noop', run: (notifier, random) {}, weight: 5),
-          NotifierAction(name: 'load', run: (notifier, random) => unawaited(notifier.load()), when: (vm) => true),
+          NotifierAction(name: 'noop', run: (_, _) {}, weight: 5),
+          NotifierAction(name: 'load', run: (notifier, _) => unawaited(notifier.load()), when: (_) => true),
         ],
         isFakeAsync: true,
         maxSteps: 20,
@@ -170,7 +170,7 @@ void main() {
       );
       Future<ModelTestResult> findAlone() => findNotifierModelFailure<_LateVM>(
         build: _LateVM.new,
-        actions: [NotifierAction(name: 'load', run: (notifier, random) => unawaited(notifier.load()))],
+        actions: [NotifierAction(name: 'load', run: (notifier, _) => unawaited(notifier.load()))],
         isFakeAsync: true,
         runs: 1,
         seed: 1,
@@ -193,8 +193,8 @@ void main() {
         final result = await findNotifierModelFailure<_ParentVM>(
           build: () => _ParentVM(true),
           actions: [
-            NotifierAction(name: 'inc', run: (notifier, random) => notifier.inc()),
-            NotifierAction(name: 'open', run: (notifier, random) => notifier.open()),
+            NotifierAction(name: 'inc', run: (notifier, _) => notifier.inc()),
+            NotifierAction(name: 'open', run: (notifier, _) => notifier.open()),
           ],
           isCheckingLeaks: true,
           seed: 1,
@@ -212,7 +212,7 @@ void main() {
         // Act
         final result = await findNotifierModelFailure<_BrokenVM>(
           build: _BrokenVM.new,
-          actions: [NotifierAction(name: 'noop', run: (notifier, random) {})],
+          actions: [NotifierAction(name: 'noop', run: (_, _) {})],
           isCheckingLeaks: true,
           runs: 1,
           seed: 1,
@@ -230,8 +230,8 @@ void main() {
         final result = await findNotifierModelFailure<_ParentVM>(
           build: _ParentVM.new,
           actions: [
-            NotifierAction(name: 'inc', run: (notifier, random) => notifier.inc()),
-            NotifierAction(name: 'open', run: (notifier, random) => notifier.open()),
+            NotifierAction(name: 'inc', run: (notifier, _) => notifier.inc()),
+            NotifierAction(name: 'open', run: (notifier, _) => notifier.open()),
           ],
           isCheckingLeaks: true,
           runs: 20,
@@ -246,7 +246,7 @@ void main() {
         // Act
         final result = await findNotifierModelFailure<_ParentVM>(
           build: () => _ParentVM(true),
-          actions: [NotifierAction(name: 'open', run: (notifier, random) => notifier.open())],
+          actions: [NotifierAction(name: 'open', run: (notifier, _) => notifier.open())],
           runs: 5,
           seed: 1,
         );
@@ -261,8 +261,8 @@ void main() {
       final result = await findNotifierModelFailure<_SaveVM>(
         build: _SaveVM.new,
         actions: [
-          NotifierAction(name: 'inc', run: (notifier, random) => notifier.inc()),
-          NotifierAction(name: 'save', run: (notifier, random) => notifier.save()),
+          NotifierAction(name: 'inc', run: (notifier, _) => notifier.inc()),
+          NotifierAction(name: 'save', run: (notifier, _) => notifier.save()),
         ],
         seed: 4,
       );
@@ -279,8 +279,8 @@ void main() {
       final result = await findNotifierModelFailure<_PollingVM>(
         build: _PollingVM.new,
         actions: [
-          NotifierAction(name: 'poll', run: (notifier, random) => notifier.startPolling()),
-          NotifierAction(name: 'noop', run: (notifier, random) {}),
+          NotifierAction(name: 'poll', run: (notifier, _) => notifier.startPolling()),
+          NotifierAction(name: 'noop', run: (_, _) {}),
         ],
         isFakeAsync: true,
         seed: 1,
@@ -299,7 +299,7 @@ void main() {
       // Act
       final result = await findNotifierModelFailure<PricedCartVM>(
         build: PricedCartVM.new,
-        actions: [NotifierAction(name: 'hang', run: (notifier, random) => never.future)],
+        actions: [NotifierAction(name: 'hang', run: (_, _) => never.future)],
         isFakeAsync: true,
         runs: 1,
         seed: 1,
@@ -316,7 +316,7 @@ void main() {
       // Act
       final result = await findNotifierModelFailure<DebouncedSearchVM>(
         build: DebouncedSearchVM.new,
-        actions: [NotifierAction(name: 'type', run: (notifier, random) => notifier.type('x'))],
+        actions: [NotifierAction(name: 'type', run: (notifier, _) => notifier.type('x'))],
         invariants: [(vm) => expect(vm.applied, '')],
         isFakeAsync: true,
         maxElapse: const Duration(seconds: 1),
@@ -334,7 +334,7 @@ void main() {
       final result = await findNotifierModelFailure<PricedCartVM>(
         build: PricedCartVM.new,
         actions: [
-          NotifierAction(name: 'add', run: (notifier, random) => notifier.add(CartItem(1))),
+          NotifierAction(name: 'add', run: (notifier, _) => notifier.add(CartItem(1))),
           NotifierAction(name: 'rename', run: (notifier, random) => notifier.rename(random.pick(['cart', 'x']))),
         ],
         uselessNotifySnapshot: (vm) => [vm.state.title, for (final item in vm.state.items) item.price],
@@ -443,7 +443,5 @@ final class _PollingVM extends ProviderNotifier<List<int>> {
 
   _PollingVM() : super([]);
 
-  void startPolling() {
-    Timer.periodic(const Duration(seconds: 1), (_) => ticks++);
-  }
+  void startPolling() => Timer.periodic(const Duration(seconds: 1), (_) => ticks++);
 }

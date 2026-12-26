@@ -36,7 +36,7 @@ void main() {
     const units = DataSizeUnit.values;
 
     // Act
-    final sizes = [for (final unit in units) DataSize.of(value: 1, unit: unit).bytes];
+    final sizes = units.map((unit) => DataSize.of(value: 1, unit: unit).bytes).toList();
 
     // Assert
     expect(sizes, [
@@ -224,7 +224,7 @@ void main() {
     const texts = ['4 KiB', '1.5 GB', '512 B', '2 MiB', '1 kB', '3 bytes'];
 
     // Act
-    final sizes = [for (final text in texts) DataSize.parse(text).bytes];
+    final sizes = texts.map((text) => DataSize.parse(text).bytes).toList();
 
     // Assert
     expect(sizes, [4096, 1500000000, 512, 2097152, 1000, 3]);
@@ -249,7 +249,7 @@ void main() {
     const texts = ['1 kb', '1 Kb', '1 kB', '1 kib', '1 KIB', '1 mb', '1 MIB'];
 
     // Act
-    final sizes = [for (final text in texts) DataSize.parse(text).bytes];
+    final sizes = texts.map((text) => DataSize.parse(text).bytes).toList();
 
     // Assert
     expect(sizes, [1000, 1000, 1000, 1024, 1024, 1000000, 1048576]);

@@ -40,7 +40,7 @@ void main() {
     const commands = [GenerateAssetsCommand(), UnusedAssetsCommand(), CleanAssetsCommand()];
 
     // Act
-    final usages = [for (final command in commands) command.usage];
+    final usages = commands.map((command) => command.usage).toList();
 
     // Assert
     expect(usages, [

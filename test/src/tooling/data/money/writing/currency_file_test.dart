@@ -31,7 +31,7 @@ import 'package:fiber_app/src/tooling/data/money/writing/currency_file.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  CurrencyFile file({required Map<String, String> likely}) => CurrencyFile(
+  CurrencyFile file(Map<String, String> likely) => CurrencyFile(
     currencyData: {
       'fractions': {
         'DEFAULT': {'_digits': '2'},
@@ -59,7 +59,7 @@ void main() {
 
   test('writes the likely country of the languages of CLDR', () {
     // Arrange
-    final currencies = file(likely: {'fr': 'fr-Latn-FR', 'pt': 'pt-Latn-BR'});
+    final currencies = file({'fr': 'fr-Latn-FR', 'pt': 'pt-Latn-BR'});
 
     // Act
     final source = currencies.render();
@@ -72,16 +72,14 @@ void main() {
   test('leaves out regions, areas, unknown languages and countries '
       'without a currency', () {
     // Arrange
-    final currencies = file(
-      likely: {
-        'und': 'en-Latn-US',
-        'und-FR': 'fr-Latn-FR',
-        'fr-CA': 'fr-Latn-CA',
-        'es': 'es-Latn-ES',
-        'pt-Latn': 'pt-Latn-419',
-        'fr-Latn': 'fr-Latn-AQ',
-      },
-    );
+    final currencies = file({
+      'und': 'en-Latn-US',
+      'und-FR': 'fr-Latn-FR',
+      'fr-CA': 'fr-Latn-CA',
+      'es': 'es-Latn-ES',
+      'pt-Latn': 'pt-Latn-419',
+      'fr-Latn': 'fr-Latn-AQ',
+    });
 
     // Act
     final source = currencies.render();
@@ -97,7 +95,7 @@ void main() {
 
   test('gives the enum the members of the currency of the user', () {
     // Arrange
-    final currencies = file(likely: const {});
+    final currencies = file(const {});
 
     // Act
     final source = currencies.render();

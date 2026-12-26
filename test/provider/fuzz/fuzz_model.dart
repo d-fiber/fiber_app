@@ -458,9 +458,7 @@ final List<SelectSpec> catalog = [
   SelectSpec(
     name: 'usersFields',
     kinds: const [38, 39, 40, 41, 42],
-    select: (s) => [
-      for (final u in s.users) [u.name, u.age, u.tags],
-    ],
+    select: (s) => s.users.map((u) => [u.name, u.age, u.tags]).toList(),
   ),
   SelectSpec(name: 'usersLength', kinds: const [38, 39], select: (s) => s.users.length),
   SelectSpec(

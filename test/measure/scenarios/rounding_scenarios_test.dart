@@ -53,12 +53,12 @@ void main() {
   for (final expectation in _expectations) {
     test('${expectation.mode.name} rounds to a whole step like Money', () {
       // Arrange
-      final masses = [for (final value in _values) Mass.kilograms(value)];
+      final masses = _values.map(Mass.kilograms).toList();
 
       // Act
-      final rounded = [
-        for (final mass in masses) mass.roundTo(step: Mass.kilograms(1), rounding: expectation.mode).value,
-      ];
+      final rounded = masses
+          .map((mass) => mass.roundTo(step: Mass.kilograms(1), rounding: expectation.mode).value)
+          .toList();
 
       // Assert
       expect(rounded, expectation.results);
@@ -66,15 +66,15 @@ void main() {
 
     test('${expectation.mode.name} rounds a half step of 0.5 kg', () {
       // Arrange
-      final masses = [for (final value in _values) Mass.kilograms(value / 2)];
+      final masses = _values.map((value) => Mass.kilograms(value / 2)).toList();
 
       // Act
-      final rounded = [
-        for (final mass in masses) mass.roundTo(step: Mass.kilograms(0.5), rounding: expectation.mode).value,
-      ];
+      final rounded = masses
+          .map((mass) => mass.roundTo(step: Mass.kilograms(0.5), rounding: expectation.mode).value)
+          .toList();
 
       // Assert
-      expect(rounded, [for (final result in expectation.results) result / 2]);
+      expect(rounded, expectation.results.map((result) => result / 2).toList());
     });
 
     test('${expectation.mode.name} keeps zero and an exact step', () {
@@ -82,9 +82,9 @@ void main() {
       final measures = [Length.meters(0), Length.meters(-0.0), Length.meters(300)];
 
       // Act
-      final rounded = [
-        for (final measure in measures) measure.roundTo(step: Length.meters(100), rounding: expectation.mode),
-      ];
+      final rounded = measures
+          .map((measure) => measure.roundTo(step: Length.meters(100), rounding: expectation.mode))
+          .toList();
 
       // Assert
       expect(rounded, [Length.zero, Length.zero, Length.meters(300)]);
@@ -95,10 +95,9 @@ void main() {
       final thousandths = [for (var k = -5000; k <= 5000; k += 7) k];
 
       // Act
-      final rounded = [
-        for (final k in thousandths)
-          Length.meters(k / 1000).roundTo(step: Length.meters(0.25), rounding: expectation.mode).value,
-      ];
+      final rounded = thousandths
+          .map((k) => Length.meters(k / 1000).roundTo(step: Length.meters(0.25), rounding: expectation.mode).value)
+          .toList();
 
       // Assert
       for (var index = 0; index < thousandths.length; index++) {

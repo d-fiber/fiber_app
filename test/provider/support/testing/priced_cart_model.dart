@@ -41,7 +41,7 @@ List<NotifierAction<PricedCartVM>> pricedCartActions() => [
     when: (vm) => vm.state.items.isNotEmpty,
   ),
   NotifierAction(name: 'rename', run: (notifier, random) => notifier.rename(random.string())),
-  NotifierAction(name: 'clear', run: (notifier, random) => notifier.clear()),
+  NotifierAction(name: 'clear', run: (notifier, _) => notifier.clear()),
 ];
 
 /// The invariant of [PricedCartVM]: the total is the sum of the prices.

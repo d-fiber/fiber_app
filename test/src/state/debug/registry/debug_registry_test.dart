@@ -102,7 +102,7 @@ Widget _cartApp({required _CartVM vm, Widget? extra}) {
     textDirection: TextDirection.ltr,
     child: Provider.value(
       value: vm,
-      builder: (context, provider, child) => Column(
+      builder: (_, _, _) => Column(
         children: [
           ProviderBuilder<_CartVM>(
             debugLabel: 'cart',
@@ -131,7 +131,7 @@ Widget _outerBuilderAroundTheSameInnerInstance({required _OuterNotifier n, requi
     ProviderMulti2(
       create1: () => n,
       create2: () => m,
-      builder: (context, provider1, provider2) => ProviderBuilder<_OuterNotifier>(
+      builder: (_, _, _) => ProviderBuilder<_OuterNotifier>(
         debugLabel: 'outer',
         select: (p) => p.state.v,
         builder: (p) => Column(children: [Text('n${p.state.v}'), innerNotRebuiltByTheOuter]),
@@ -153,14 +153,14 @@ void main() {
       _wrap(
         Provider<_SelectedNotifier>(
           create: (_) => _SelectedNotifier(),
-          builder: (context, provider, child) => _Rebuilder(
-            (context) => Column(
+          builder: (_, _, _) => _Rebuilder(
+            (_) => Column(
               children: [
                 for (var i = 0; i < _mountedConsumers; i++)
                   ProviderBuilder<_SelectedNotifier>(
                     key: ValueKey('$generation-$i'),
                     select: (p) => p.state.a,
-                    builder: (p) => const SizedBox(),
+                    builder: (_) => const SizedBox(),
                   ),
               ],
             ),
@@ -251,7 +251,7 @@ void main() {
           extra: Column(
             children: [
               ProviderOpacity<_CartVM>(opacity: (p) => p.state.title == 'cart' ? 1 : 0.5, child: const SizedBox()),
-              ProviderPaint<_CartVM>(select: (p) => p.state.counts, painter: (provider, canvas, size) => paints++),
+              ProviderPaint<_CartVM>(select: (p) => p.state.counts, painter: (_, _, _) => paints++),
             ],
           ),
         ),
@@ -310,7 +310,7 @@ void main() {
       Provider<_SelectedNotifier>(
         key: ValueKey(session),
         create: (_) => _SelectedNotifier(),
-        builder: (context, provider, child) =>
+        builder: (_, _, _) =>
             ProviderBuilder<_SelectedNotifier>(select: (p) => p.state.a, builder: (p) => Text('${p.state.a}')),
       ),
     );

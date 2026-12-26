@@ -252,7 +252,7 @@ void main() {
     const texts = ['21 °C', '21°C', '21 ℃', '21 degC', '21 Celsius', '294.15 K'];
 
     // Act
-    final temperatures = [for (final text in texts) Temperature.parse(text)];
+    final temperatures = texts.map(Temperature.parse).toList();
 
     // Assert
     for (final temperature in temperatures) {

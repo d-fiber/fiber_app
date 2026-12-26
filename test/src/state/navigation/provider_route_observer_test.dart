@@ -70,7 +70,7 @@ final class _ThrowingHidden extends ProviderNotifier<_ScreenState> {
 
 Widget _page({required List<String> events, required String name}) => Provider<_Screen>(
   create: (_) => _Screen(events: events, name: name),
-  builder: (context, provider, child) => Text(name),
+  builder: (_, _, _) => Text(name),
 );
 
 Widget _app({required List<String> events, bool isObserved = true}) => MaterialApp(
@@ -186,7 +186,7 @@ void main() {
     await tester.pumpWidget(
       Provider<_Screen>(
         create: (_) => _Screen(events: events, name: 'app'),
-        builder: (context, provider, child) => MaterialApp(
+        builder: (_, _, _) => MaterialApp(
           navigatorObservers: [ProviderRouteObserver()],
           home: _page(events: events, name: 'home'),
         ),
@@ -208,7 +208,7 @@ void main() {
         navigatorObservers: [ProviderRouteObserver()],
         home: Provider<_ThrowingHidden>(
           create: (_) => _ThrowingHidden(),
-          builder: (context, provider, child) => _page(events: events, name: 'home'),
+          builder: (_, _, _) => _page(events: events, name: 'home'),
         ),
       ),
     );

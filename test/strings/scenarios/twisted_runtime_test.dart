@@ -125,7 +125,7 @@ void main() {
     for (final language in names.Language.values) {
       final inLanguage = names.S.languageOf(language);
       final actual = {
-${[for (final key in _keys) "        r'$key': inLanguage.$key,"].join('\n')}
+${_keys.map((key) => "        r'$key': inLanguage.$key,").toList().join('\n')}
       };
       expect(actual, expected[language.tag], reason: language.tag);
     }
@@ -138,7 +138,7 @@ ${[for (final key in _keys) "        r'$key': inLanguage.$key,"].join('\n')}
       names.S.delegate.load(language.locale);
       expect(names.S.current, language);
       final actual = {
-${[for (final key in _keys) "        r'$key': names.S.$key,"].join('\n')}
+${_keys.map((key) => "        r'$key': names.S.$key,").toList().join('\n')}
       };
       expect(actual, expected[language.tag], reason: language.tag);
     }
@@ -152,7 +152,7 @@ void main() {
     final files = {'lib/gen/names.g.dart': generatedOf(_csv()), 'test/names_test.dart': _appTest()};
 
     // Act
-    final output = await runFlutterApp(files);
+    final output = await runFlutterApp(files: files);
 
     // Assert
     expect(output, contains('All tests passed!'));

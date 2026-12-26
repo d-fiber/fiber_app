@@ -58,13 +58,13 @@ void main() {
       const platforms = DevicePlatform.values;
 
       // Act
-      final roundTrip = <DevicePlatform>[for (final platform in platforms) DevicePlatform.of(platform.target)];
+      final roundTrip = platforms.map((platform) => DevicePlatform.of(platform.target)).toList();
 
       // Assert
       expect(roundTrip, platforms);
     });
 
-    testWidgets('reads the device it runs on', (tester) async {
+    testWidgets('reads the device it runs on', (_) async {
       // Arrange
       final expected = DevicePlatform.of(defaultTargetPlatform);
 

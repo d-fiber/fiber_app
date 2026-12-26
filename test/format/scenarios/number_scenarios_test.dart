@@ -123,9 +123,7 @@ void main() {
     final helper = _helper('en');
 
     // Act
-    final texts = [
-      for (final value in [0.5, 1.5, 2.5, -2.5]) helper.integer(value),
-    ];
+    final texts = [0.5, 1.5, 2.5, -2.5].map(helper.integer).toList();
 
     // Assert
     expect(texts, ['1', '2', '3', '-3']);
@@ -324,9 +322,7 @@ void main() {
       final helper = _helper('en');
 
       // Act
-      final texts = [
-        for (final text in ['', '-', '.', '12abc', '1e5', 'NaN', '∞', '50%']) helper.parse(text),
-      ];
+      final texts = ['', '-', '.', '12abc', '1e5', 'NaN', '∞', '50%'].map(helper.parse).toList();
 
       // Assert
       expect(texts, everyElement(isNull));

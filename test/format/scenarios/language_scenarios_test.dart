@@ -66,11 +66,10 @@ void main() {
     final texts = ['pt-BR', 'PT_br', ' pt-BR ', 'pt_BR.UTF-8', 'pt-BR-u-nu-latn'];
 
     // Act
-    final days = {
-      for (final text in texts)
-        RelativeTimeHelper(FormatLanguage.fixed(text)).format(value: -1, unit: .day, numeric: .auto),
-    };
-    final numbers = {for (final text in texts) NumberHelper(FormatLanguage.fixed(text)).decimal(value: 1234.5)};
+    final days = texts
+        .map((text) => RelativeTimeHelper(FormatLanguage.fixed(text)).format(value: -1, unit: .day, numeric: .auto))
+        .toSet();
+    final numbers = texts.map((text) => NumberHelper(FormatLanguage.fixed(text)).decimal(value: 1234.5)).toSet();
 
     // Assert
     expect(days, {'ontem'});
@@ -95,10 +94,9 @@ void main() {
     final texts = ['', 'xx', 'C', '_', '-', '123', 'und'];
 
     // Act
-    final days = {
-      for (final text in texts)
-        RelativeTimeHelper(FormatLanguage.fixed(text)).format(value: -1, unit: .day, numeric: .auto),
-    };
+    final days = texts
+        .map((text) => RelativeTimeHelper(FormatLanguage.fixed(text)).format(value: -1, unit: .day, numeric: .auto))
+        .toSet();
 
     // Assert
     expect(days, {'yesterday'});

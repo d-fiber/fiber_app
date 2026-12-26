@@ -80,9 +80,7 @@ void main() {
       final helper = _helper(locale);
 
       // Act
-      final texts = [
-        for (final value in [1, 2, 5, 22, -5]) normalize(helper.format(value: value, unit: .day)),
-      ];
+      final texts = [1, 2, 5, 22, -5].map((value) => normalize(helper.format(value: value, unit: .day))).toList();
 
       // Assert
       expect(texts, expected);

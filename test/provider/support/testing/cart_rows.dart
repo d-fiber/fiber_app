@@ -53,7 +53,7 @@ final class CartRows extends StatelessWidget {
       textDirection: TextDirection.ltr,
       child: Provider.value(
         value: vm,
-        builder: (context, provider, child) => Column(
+        builder: (_, _, _) => Column(
           children: [
             for (var i = 0; i < 3; i++)
               ProviderBuilder<CartVM>(

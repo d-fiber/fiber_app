@@ -107,7 +107,7 @@ void main() {
     ];
 
     // Act
-    final parsed = [for (final text in texts) Money.tryParse(text: text, currency: .eur)];
+    final parsed = texts.map((text) => Money.tryParse(text: text, currency: .eur)).toList();
 
     // Assert
     expect(parsed, everyElement(isNull));
@@ -165,7 +165,7 @@ void main() {
     const codes = ['eur', 'EUR', 'Eur'];
 
     // Act
-    final byCode = {for (final code in codes) Currency.ofCode(code)};
+    final byCode = codes.map(Currency.ofCode).toSet();
     final byRegion = Currency.ofRegion('fr');
     final unknown = [Currency.ofCode('xxx'), Currency.ofCode(' eur'), Currency.ofRegion(''), Currency.ofRegion('ZZ')];
 

@@ -80,9 +80,7 @@ List<String> _importsOf(String path) => [
 /// the SDK.
 String? _fileOf({required String uri, required String from, required Map<String, String> packages}) {
   if (uri.startsWith('dart:')) return null;
-  if (!uri.startsWith('package:')) {
-    return p.normalize(p.join(p.dirname(from), uri));
-  }
+  if (!uri.startsWith('package:')) return p.normalize(p.join(p.dirname(from), uri));
   final path = uri.substring('package:'.length);
   final slash = path.indexOf('/');
   final root = packages[path.substring(0, slash)];

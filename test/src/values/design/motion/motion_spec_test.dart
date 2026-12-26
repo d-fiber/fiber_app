@@ -151,7 +151,7 @@ void main() {
       ];
 
       // Act
-      final ends = <double>[for (final preset in presets) preset.transform(1)];
+      final ends = presets.map((preset) => preset.transform(1)).toList();
 
       // Assert
       expect(presets, everyElement(isA<CubicEasing>()));

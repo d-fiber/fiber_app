@@ -58,7 +58,7 @@ final class _FailingReady extends ProviderNotifier<_CountState> {
 Widget _wrap(Widget child) => Directionality(textDirection: TextDirection.ltr, child: child);
 
 Widget _shown({required _Counter counter, required Widget child}) =>
-    Provider<_Counter>.value(value: counter, builder: (context, provider, _) => child);
+    Provider<_Counter>.value(value: counter, builder: (_, _, _) => child);
 
 void main() {
   testWidgets('a builder that throws is reported, the next change shows again', (tester) async {
@@ -105,7 +105,7 @@ void main() {
           child: ProviderPaint<_Counter>(
             size: const Size(10, 10),
             select: (p) => p.state.value,
-            painter: (provider, canvas, size) {
+            painter: (provider, _, _) {
               if (provider.state.value == 1) throw StateError('paint failed');
               painted.add(provider.state.value);
             },
@@ -193,7 +193,7 @@ void main() {
       _wrap(
         Provider<_Counter>(
           create: (_) => created = _Counter(),
-          builder: (context, provider, child) => throw StateError('screen failed'),
+          builder: (_, _, _) => throw StateError('screen failed'),
         ),
       ),
     );
@@ -214,7 +214,7 @@ void main() {
         ProviderMulti2<_Counter, _Other>(
           create1: () => first = _Counter(),
           create2: () => throw StateError('second failed'),
-          builder: (context, provider1, provider2) => const SizedBox(),
+          builder: (_, _, _) => const SizedBox(),
         ),
       ),
     );
@@ -230,12 +230,7 @@ void main() {
   testWidgets('a ready that throws is reported and the screen stays', (tester) async {
     // Act
     await tester.pumpWidget(
-      _wrap(
-        Provider<_FailingReady>(
-          create: (_) => _FailingReady(),
-          builder: (context, provider, child) => const Text('screen'),
-        ),
-      ),
+      _wrap(Provider<_FailingReady>(create: (_) => _FailingReady(), builder: (_, _, _) => const Text('screen'))),
     );
     await tester.pump();
 

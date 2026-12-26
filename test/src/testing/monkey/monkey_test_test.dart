@@ -328,7 +328,7 @@ final class _ShopPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Provider<_ShopVM>(
       create: (_) => create(),
-      builder: (context, provider, child) => Scaffold(
+      builder: (_, provider, _) => Scaffold(
         appBar: AppBar(title: const Text('Shop')),
         body: Column(
           children: [
@@ -357,7 +357,7 @@ final class _ShopPage extends StatelessWidget {
                 debugLabel: 'list',
                 select: (p) => p.state.items,
                 builder: (p) => ListView(
-                  children: [for (final item in p.state.items) ListTile(title: Text(item), onTap: () {})],
+                  children: p.state.items.map<Widget>((item) => ListTile(title: Text(item), onTap: () {})).toList(),
                 ),
               ),
             ),

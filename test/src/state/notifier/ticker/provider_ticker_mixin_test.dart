@@ -44,9 +44,8 @@ final class _TabsProvider extends ProviderNotifier<_TabsState> with ProviderTick
   }
 
   @override
-  void initState(BuildContext context) {
-    state.fade = AnimationController(vsync: this, duration: const Duration(seconds: 1));
-  }
+  void initState(BuildContext context) =>
+      state.fade = AnimationController(vsync: this, duration: const Duration(seconds: 1));
 
   @override
   void dispose() {
@@ -62,7 +61,7 @@ Widget _screen({required _TabsProvider Function() create, bool isOn = true}) => 
   textDirection: TextDirection.ltr,
   child: TickerMode(
     enabled: isOn,
-    child: Provider<_TabsProvider>(create: (_) => create(), builder: (context, provider, child) => const SizedBox()),
+    child: Provider<_TabsProvider>(create: (_) => create(), builder: (_, _, _) => const SizedBox()),
   ),
 );
 
@@ -151,9 +150,9 @@ void main() {
     Widget screen() => Provider<_TabsProvider>(
       key: key,
       create: (_) => provider = _TabsProvider(),
-      builder: (context, provider, child) => const SizedBox(),
+      builder: (_, _, _) => const SizedBox(),
     );
-    Widget app({required bool isShown}) => Directionality(
+    Widget app(bool isShown) => Directionality(
       textDirection: TextDirection.ltr,
       child: Column(
         children: [
@@ -162,12 +161,12 @@ void main() {
         ],
       ),
     );
-    await tester.pumpWidget(app(isShown: true));
+    await tester.pumpWidget(app(true));
     provider.state.fade.repeat().ignore();
     await tester.pump();
 
     // Act
-    await tester.pumpWidget(app(isShown: false));
+    await tester.pumpWidget(app(false));
     final valueWhenMoved = provider.state.fade.value;
     await tester.pump(const Duration(milliseconds: 300));
 
