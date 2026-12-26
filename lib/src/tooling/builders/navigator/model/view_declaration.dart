@@ -117,7 +117,7 @@ final class ViewDeclaration {
         library: Uri.parse(library),
         name: name,
         isInitial: isInitial,
-        folders: [for (final folder in folders) '$folder'],
+        folders: folders.map((folder) => '$folder').toList(),
         parameters: [
           for (final parameter in parameters)
             if (parameter case final Map<String, Object?> saved) ViewParameter.fromJson(saved),
@@ -153,7 +153,7 @@ final class ViewDeclaration {
     'name': name,
     'isInitial': isInitial,
     'folders': folders,
-    'parameters': [for (final parameter in parameters) parameter.toJson()],
+    'parameters': parameters.map((parameter) => parameter.toJson()).toList(),
     'transition': transition?.text,
     'gesturePop': isGesturePopAllowed,
   };

@@ -48,11 +48,11 @@ final class Corner with Parity {
   /// How smooth a squircle or a superellipse is, from 0 to 1.
   final double? smoothing;
 
-  /// The values given, the others left unset.
-  const Corner({required this.kind, this.radius, this.smoothing});
-
   /// A sharp corner.
   static const Corner square = Corner(kind: CornerKind.square);
+
+  /// The values given, the others left unset.
+  const Corner({required this.kind, this.radius, this.smoothing});
 
   /// These values with those given changed; a function given sets its value, to null too.
   Corner copyWith({CornerKind? kind, double? Function()? radius, double? Function()? smoothing}) => Corner(

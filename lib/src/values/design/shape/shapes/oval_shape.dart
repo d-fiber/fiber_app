@@ -35,7 +35,7 @@ final class OvalShape extends Shape {
   const OvalShape();
 
   @override
-  Path pathOf(Rect rect, {TextDirection? textDirection}) => Path()..addOval(rect);
+  Path pathOf({required Rect rect, TextDirection? textDirection}) => Path()..addOval(rect);
 
   @override
   OutlinedBorder toBorder([BorderSide side = BorderSide.none]) => OvalBorder(side: side);

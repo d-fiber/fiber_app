@@ -43,9 +43,7 @@ List<String> deleteEmptyFolders({required String project, required String root, 
   final deleted = <String>[];
   for (final folder in _foldersOf(files: deletedFiles, root: root)) {
     final directory = Directory(p.join(project, folder));
-    if (!directory.existsSync() || FileSystemEntity.isLinkSync(directory.path) || _holdsFiles(directory)) {
-      continue;
-    }
+    if (!directory.existsSync() || FileSystemEntity.isLinkSync(directory.path) || _holdsFiles(directory)) continue;
     try {
       directory.deleteSync(recursive: true);
       deleted.add(folder);

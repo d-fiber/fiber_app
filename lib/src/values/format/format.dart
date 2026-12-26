@@ -69,8 +69,6 @@ import 'package:intl/intl.dart';
 /// Format.languageOf(Language.fr).date.long(order.date); // vendredi 27 novembre 2026
 /// ```
 final class Format {
-  const Format._();
-
   static final FormatLanguage _language = FormatLanguage(Intl.getCurrentLocale);
   static final Map<String, FormatIn> _languages = {};
 
@@ -93,6 +91,8 @@ final class Format {
   /// The measures of `measure` and any `MeasureUnit`:
   /// `Format.unit.distance(length: Length.meters(1250))`.
   static final UnitHelper unit = UnitHelper(_language);
+
+  const Format._();
 
   /// Where the helpers read the language of the app: it is asked
   /// again at each call, so a change of language needs nothing more.

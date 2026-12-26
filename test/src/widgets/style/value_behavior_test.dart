@@ -312,9 +312,9 @@ void main() {
       const to = StrokeSide(fill: Fill.color(blue), width: 4, dashOffset: 10, miterLimit: 8);
 
       // Act
-      final between = StrokeSide.lerp(from, to, 0.5)!;
-      final growing = StrokeSide.lerp(null, to, 0.5)!;
-      final shrinking = StrokeSide.lerp(from, null, 0.25)!;
+      final between = StrokeSide.lerp(a: from, b: to, t: 0.5)!;
+      final growing = StrokeSide.lerp(a: null, b: to, t: 0.5)!;
+      final shrinking = StrokeSide.lerp(a: from, b: null, t: 0.25)!;
 
       // Assert
       expect(between.width, 3);
@@ -324,7 +324,7 @@ void main() {
       expect(growing.width, 2);
       expect(shrinking.width, 1.5);
       expect(shrinking.style, StrokeStyle.dashed);
-      expect(StrokeSide.lerp(null, null, 0.5), isNull);
+      expect(StrokeSide.lerp(a: null, b: null, t: 0.5), isNull);
     });
 
     test('the four sides are built all alike or two by two, and blend side by side', () {
@@ -369,19 +369,17 @@ void main() {
   group('the other values', () {
     test('a haptic pattern lasts until its last beat, and an empty one not at all', () {
       // Arrange
-      const pattern = HapticPattern(
-        events: <HapticEvent>[
-          HapticEvent(time: Duration(milliseconds: 90), kind: HapticKind.heavy),
-          HapticEvent(time: Duration.zero, kind: HapticKind.light),
-        ],
-      );
+      const pattern = HapticPattern(<HapticEvent>[
+        HapticEvent(time: Duration(milliseconds: 90), kind: HapticKind.heavy),
+        HapticEvent(time: Duration.zero, kind: HapticKind.light),
+      ]);
 
       // Act
       final duration = pattern.duration;
 
       // Assert
       expect(duration, const Duration(milliseconds: 90));
-      expect(const HapticPattern(events: <HapticEvent>[]).duration, Duration.zero);
+      expect(const HapticPattern(<HapticEvent>[]).duration, Duration.zero);
     });
 
     test('a sound is one of the system or a file of the app', () {

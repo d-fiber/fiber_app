@@ -59,9 +59,7 @@ import 'package:flutter/widgets.dart';
 /// );
 /// ```
 Map<ShortcutActivator, Intent> appShortcutsOf({required DevicePlatform platform, required bool isWeb}) {
-  if (isWeb) {
-    return _webShortcuts;
-  }
+  if (isWeb) return _webShortcuts;
   return switch (platform) {
     DevicePlatform.android => _controlShortcuts,
     DevicePlatform.ios => _commandShortcuts,

@@ -116,30 +116,28 @@ void notifierModelTest<T extends ChangeNotifier>(
   Object? skip,
   Object? tags,
   Timeout? timeout,
-}) {
-  test(
-    description,
-    () => runNotifierModelTest<T>(
-      build: build,
-      actions: actions,
-      invariants: invariants,
-      runs: runs,
-      maxSteps: maxSteps,
-      seed: seed,
-      isFakeAsync: isFakeAsync,
-      maxElapse: maxElapse,
-      isCheckingNotifyAfterDispose: isCheckingNotifyAfterDispose,
-      isCheckingUnhandledErrors: isCheckingUnhandledErrors,
-      isCheckingPendingTimers: isCheckingPendingTimers,
-      isCheckingLeaks: isCheckingLeaks,
-      uselessNotifySnapshot: uselessNotifySnapshot,
-      maxShrinks: maxShrinks,
-    ),
-    skip: skip,
-    tags: tags,
-    timeout: timeout,
-  );
-}
+}) => test(
+  description,
+  () => runNotifierModelTest<T>(
+    build: build,
+    actions: actions,
+    invariants: invariants,
+    runs: runs,
+    maxSteps: maxSteps,
+    seed: seed,
+    isFakeAsync: isFakeAsync,
+    maxElapse: maxElapse,
+    isCheckingNotifyAfterDispose: isCheckingNotifyAfterDispose,
+    isCheckingUnhandledErrors: isCheckingUnhandledErrors,
+    isCheckingPendingTimers: isCheckingPendingTimers,
+    isCheckingLeaks: isCheckingLeaks,
+    uselessNotifySnapshot: uselessNotifySnapshot,
+    maxShrinks: maxShrinks,
+  ),
+  skip: skip,
+  tags: tags,
+  timeout: timeout,
+);
 
 /// Runs the checks of [notifierModelTest] inside a `test` you already wrote,
 /// not a `testWidgets`, and returns the result of the runs.

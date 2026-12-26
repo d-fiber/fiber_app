@@ -213,9 +213,7 @@ final class RawPressable extends StatelessWidget {
       background: color == null ? null : BackgroundFacet(fill: States<Fill>.all(Fill.color(color))),
       feedback: FeedbackFacet(effects: <FeedbackEffect>[overlay]),
       sizing: SizingFacet(width: width, height: height, minWidth: minSize, minHeight: minSize),
-      shape: radius > 0
-          ? ShapeFacet(shape: States<Shape>.all(RoundedShape(radius: BorderRadius.circular(radius))))
-          : null,
+      shape: radius > 0 ? ShapeFacet(shape: States<Shape>.all(RoundedShape(BorderRadius.circular(radius)))) : null,
       effects: EffectsFacet(opacity: States<double>(normal: 1, disabled: disabledOpacity)),
       haptics: HapticsFacet(
         rules: isHapticFeedbackOn

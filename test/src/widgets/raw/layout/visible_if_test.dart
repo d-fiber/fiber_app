@@ -33,7 +33,7 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   testWidgets('visibleIf shows the widget when shown', (tester) async {
     // Act
-    await tester.pumpWidget(const RawGap(12).visibleIf(true));
+    await tester.pumpWidget(const RawGap(extent: 12).visibleIf(true));
 
     // Assert
     expect(find.byType(RawGap), findsOneWidget);
@@ -41,7 +41,7 @@ void main() {
 
   testWidgets('visibleIf leaves an empty box when hidden', (tester) async {
     // Act
-    await tester.pumpWidget(Center(child: const RawGap(12).visibleIf(false)));
+    await tester.pumpWidget(Center(child: const RawGap(extent: 12).visibleIf(false)));
 
     // Assert
     expect(find.byType(RawGap), findsNothing);

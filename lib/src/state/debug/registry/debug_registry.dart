@@ -209,9 +209,7 @@ final class DebugRegistry {
 
   /// Records that a `ProviderOpacity` or `ProviderPaint` of [notifier]
   /// applied a new value: the pending notifies of [notifier] were useful.
-  void onRenderUpdate(ChangeNotifier notifier) {
-    notifierRecords[notifier]?.lastRenderUpdate = ++_sequence;
-  }
+  void onRenderUpdate(ChangeNotifier notifier) => notifierRecords[notifier]?.lastRenderUpdate = ++_sequence;
 
   /// Forgets the `ProviderBuilder` [state], disposed, and judges the notifies
   /// that waited for its check on build.
@@ -267,13 +265,11 @@ final class DebugRegistry {
   }
 
   /// The stats as of now.
-  ProviderStats snapshot() {
-    return ProviderStats(
-      isEnabled: isEnabled,
-      consumers: [for (final consumer in _consumers) consumer.snapshot()],
-      notifiers: [for (final notifier in _notifiers) notifier.snapshot()],
-    );
-  }
+  ProviderStats snapshot() => ProviderStats(
+    isEnabled: isEnabled,
+    consumers: [for (final consumer in _consumers) consumer.snapshot()],
+    notifiers: [for (final notifier in _notifiers) notifier.snapshot()],
+  );
 
   /// Tracks the `ProviderBuilder` [state] and returns its new record.
   ConsumerRecord _addConsumer(State state) {

@@ -52,9 +52,6 @@ import 'package:flutter/widgets.dart';
 /// ```
 @internal
 final class AppStartupStep {
-  /// Creates a step called [name], run by [start] and undone by [stop].
-  const AppStartupStep({required this.name, required this.start, required this.stop});
-
   /// What the step starts, as a report of an error of [stop] names it.
   final String name;
 
@@ -63,6 +60,9 @@ final class AppStartupStep {
 
   /// Undoes [start].
   final Future<void> Function() stop;
+
+  /// Creates a step called [name], run by [start] and undone by [stop].
+  const AppStartupStep({required this.name, required this.start, required this.stop});
 }
 
 /// The start of the app side, which `runApp` runs, and its undoing, which
@@ -73,8 +73,6 @@ final class AppStartupStep {
 @internal
 // The app starts once, from main, so its members are static.
 final class AppStartup {
-  const AppStartup._();
-
   /// The observers that report every screen to the logs and the
   /// analytics, added by [start] and removed by [dispose].
   static final List<NavigatorObserverFactory> _screenObservers = <NavigatorObserverFactory>[
@@ -107,6 +105,8 @@ final class AppStartup {
 
   /// The steps the last start ran, empty until it ended well.
   static List<AppStartupStep> _started = const <AppStartupStep>[];
+
+  const AppStartup._();
 
   /// Makes the app ready for its first frame.
   ///

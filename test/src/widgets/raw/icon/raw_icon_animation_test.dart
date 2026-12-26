@@ -33,9 +33,9 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart' show Icons;
 
-const IconGlyph _heart = IconGlyph(Icons.favorite_border, scale: 1);
+const IconGlyph _heart = IconGlyph(data: Icons.favorite_border, scale: 1);
 
-const IconGlyph _heartFill = IconGlyph(Icons.favorite, scale: 1);
+const IconGlyph _heartFill = IconGlyph(data: Icons.favorite, scale: 1);
 
 const Color _red = Color(0xFFFF0000);
 
@@ -55,7 +55,7 @@ Future<void> _pump(
     child: Directionality(
       textDirection: TextDirection.ltr,
       child: Center(
-        child: RawIcon(icon, size: 24, color: _red, animation: animation, animateOn: animateOn),
+        child: RawIcon(icon: icon, size: 24, color: _red, animation: animation, animateOn: animateOn),
       ),
     ),
   ),

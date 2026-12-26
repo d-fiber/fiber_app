@@ -58,7 +58,7 @@ void main() {
     testWidgets('paints the background, the border and the outer shadow of the style', (tester) async {
       // Arrange
       const style = SurfaceStyle(
-        shape: ShapeFacet(shape: States<Shape>.all(RoundedShape(radius: BorderRadius.all(Radius.circular(8))))),
+        shape: ShapeFacet(shape: States<Shape>.all(RoundedShape(BorderRadius.all(Radius.circular(8))))),
         background: BackgroundFacet(fill: States<Fill>.all(Fill.color(_red))),
         border: BorderFacet(
           sides: States<StrokeSides>.all(StrokeSides.all(StrokeSide(fill: Fill.color(_blue), width: 2))),
@@ -738,12 +738,10 @@ void main() {
       const style = SurfaceStyle(
         haptics: HapticsFacet(
           rules: <HapticRule>[HapticRule(trigger: HapticTrigger.tap, kind: HapticKind.light)],
-          pattern: HapticPattern(
-            events: <HapticEvent>[
-              HapticEvent(time: Duration.zero, kind: HapticKind.medium),
-              HapticEvent(time: Duration(milliseconds: 100), kind: HapticKind.selection),
-            ],
-          ),
+          pattern: HapticPattern(<HapticEvent>[
+            HapticEvent(time: Duration.zero, kind: HapticKind.medium),
+            HapticEvent(time: Duration(milliseconds: 100), kind: HapticKind.selection),
+          ]),
         ),
       );
       await pumpSurface(

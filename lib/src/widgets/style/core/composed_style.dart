@@ -67,9 +67,7 @@ abstract base class ComposedStyle<P extends Enum> extends Style {
   /// The style of the part [name], or null when the style leaves it unset.
   Style? partOf(P name) {
     for (final part in parts) {
-      if (part.name == name) {
-        return part.style;
-      }
+      if (part.name == name) return part.style;
     }
     return null;
   }

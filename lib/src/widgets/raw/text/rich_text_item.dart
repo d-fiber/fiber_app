@@ -76,8 +76,8 @@ final class RichTextItem {
   final bool isHapticFeedbackOn;
 
   /// A piece showing [text].
-  const RichTextItem(
-    this.text, {
+  const RichTextItem({
+    required this.text,
     this.style,
     this.color,
     this.icon,

@@ -53,7 +53,7 @@ String? appendToBlockList({required String yaml, required YamlList list, require
   }
   final newlineAfter = yaml.indexOf('\n', lastEnd);
   final newline = yaml.contains('\r\n') ? '\r\n' : '\n';
-  final item = [for (final line in lines) '$indent$line$newline'].join();
+  final item = lines.map((line) => '$indent$line$newline').toList().join();
   if (newlineAfter == -1) return '$yaml$newline$item';
   return yaml.replaceRange(newlineAfter + 1, newlineAfter + 1, item);
 }

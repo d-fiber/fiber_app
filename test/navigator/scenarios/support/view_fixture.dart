@@ -127,7 +127,7 @@ final class ViewFixture {
         }
       }
       if (views.isEmpty) return BuildOutcome(views: views, error: null, code: null, compileErrors: const []);
-      final code = writeRoutes(views);
+      final code = writeRoutes(found: views);
       _write(relative: '$folder/gen/app/routes.g.dart', content: code);
       if (usage != null) {
         _write(relative: '$folder/usage.dart', content: usage);

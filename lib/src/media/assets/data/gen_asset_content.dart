@@ -123,10 +123,13 @@ final class GenAssetCsv extends GenAssetContent {
   /// Each row as a map from the cell of [header] above it to its own: a
   /// row shorter than the header gives an empty text for the missing
   /// columns, and a cell beyond the header is left out.
-  List<Map<String, String>> get records => [
-    for (final row in rows)
-      {for (var column = 0; column < header.length; column++) header[column]: column < row.length ? row[column] : ''},
-  ];
+  List<Map<String, String>> get records => rows
+      .map(
+        (row) => {
+          for (var column = 0; column < header.length; column++) header[column]: column < row.length ? row[column] : '',
+        },
+      )
+      .toList();
 
   @override
   void props(ParityProps props) {

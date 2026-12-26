@@ -77,21 +77,23 @@ final class _RawPresenceListState extends State<RawPresenceList> {
   @override
   void initState() {
     super.initState();
-    _entries = _merged(const <_Entry>[], widget.children);
+    _entries = _merged(old: const <_Entry>[], children: widget.children);
   }
 
   @override
   void didUpdateWidget(RawPresenceList oldWidget) {
     super.didUpdateWidget(oldWidget);
-    _entries = _merged(_entries, widget.children);
+    _entries = _merged(old: _entries, children: widget.children);
   }
 
-  static Key _keyOf(Widget child, int index) => child.key ?? ValueKey<int>(index);
+  static Key _keyOf({required Widget child, required int index}) => child.key ?? ValueKey<int>(index);
 
   /// The entries once [children] take the place of [old]: the children in their order, and those taken away still in
   /// their place, leaving.
-  static List<_Entry> _merged(List<_Entry> old, List<Widget> children) {
-    final keys = <Key>[for (var index = 0; index < children.length; index++) _keyOf(children[index], index)];
+  static List<_Entry> _merged({required List<_Entry> old, required List<Widget> children}) {
+    final keys = <Key>[
+      for (var index = 0; index < children.length; index++) _keyOf(child: children[index], index: index),
+    ];
     final positions = <Key, int>{for (var index = 0; index < keys.length; index++) keys[index]: index};
     final previous = <Key, _Entry>{for (final entry in old) entry.key: entry};
     final merged = <_Entry>[];
@@ -132,17 +134,21 @@ final class _RawPresenceListState extends State<RawPresenceList> {
   }
 
   @override
-  Widget build(BuildContext context) => widget.builder(context, <Widget>[
-    for (final entry in _entries)
-      RawPresence(
-        key: entry.key,
-        motion: widget.motion,
-        isShown: entry.isShown,
-        index: entry.index,
-        onHidden: () => _drop(entry.key),
-        child: entry.child,
-      ),
-  ]);
+  Widget build(BuildContext context) => widget.builder(
+    context,
+    _entries
+        .map<Widget>(
+          (entry) => RawPresence(
+            key: entry.key,
+            motion: widget.motion,
+            isShown: entry.isShown,
+            index: entry.index,
+            onHidden: () => _drop(entry.key),
+            child: entry.child,
+          ),
+        )
+        .toList(),
+  );
 }
 
 /// A child of the list, with the index it came in at and whether it is still on the screen.

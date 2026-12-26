@@ -42,208 +42,208 @@ import 'package:flutter/semantics.dart';
 /// ```
 enum SemanticRole {
   /// No role: the widget is read by its content alone.
-  none(SemanticsRole.none),
+  none(semanticsRole: SemanticsRole.none),
 
   /// A button.
-  button(SemanticsRole.none, isButton: true),
+  button(semanticsRole: SemanticsRole.none, isButton: true),
 
   /// A link to another place.
-  link(SemanticsRole.none, isLink: true),
+  link(semanticsRole: SemanticsRole.none, isLink: true),
 
   /// A header, which a screen reader lets the user jump between.
-  header(SemanticsRole.none, isHeader: true),
+  header(semanticsRole: SemanticsRole.none, isHeader: true),
 
   /// An image.
-  image(SemanticsRole.none, isImage: true),
+  image(semanticsRole: SemanticsRole.none, isImage: true),
 
   /// A field the user types in.
-  textField(SemanticsRole.none, isTextField: true),
+  textField(semanticsRole: SemanticsRole.none, isTextField: true),
 
   /// A field the user types a search in.
-  searchBox(SemanticsRole.none, isTextField: true),
+  searchBox(semanticsRole: SemanticsRole.none, isTextField: true),
 
   /// A box that is checked or not.
-  checkbox(SemanticsRole.none, isCheckable: true),
+  checkbox(semanticsRole: SemanticsRole.none, isCheckable: true),
 
   /// One choice of a group, of which one only is picked.
-  radio(SemanticsRole.none, isCheckable: true, isInMutuallyExclusiveGroup: true),
+  radio(semanticsRole: SemanticsRole.none, isCheckable: true, isInMutuallyExclusiveGroup: true),
 
   /// A switch, on or off.
-  toggle(SemanticsRole.none, isToggle: true),
+  toggle(semanticsRole: SemanticsRole.none, isToggle: true),
 
   /// A value picked along a track.
-  slider(SemanticsRole.none, isSlider: true),
+  slider(semanticsRole: SemanticsRole.none, isSlider: true),
 
   /// A key of a keyboard drawn on screen.
-  keyboardKey(SemanticsRole.none, isKeyboardKey: true),
+  keyboardKey(semanticsRole: SemanticsRole.none, isKeyboardKey: true),
 
   /// A tab.
-  tab(SemanticsRole.tab),
+  tab(semanticsRole: SemanticsRole.tab),
 
   /// The bar that holds the tabs.
-  tabBar(SemanticsRole.tabBar),
+  tabBar(semanticsRole: SemanticsRole.tabBar),
 
   /// The content a tab shows.
-  tabPanel(SemanticsRole.tabPanel),
+  tabPanel(semanticsRole: SemanticsRole.tabPanel),
 
   /// A dialog.
-  dialog(SemanticsRole.dialog),
+  dialog(semanticsRole: SemanticsRole.dialog),
 
   /// A dialog that asks for an answer at once.
-  alertDialog(SemanticsRole.alertDialog),
+  alertDialog(semanticsRole: SemanticsRole.alertDialog),
 
   /// A menu.
-  menu(SemanticsRole.menu),
+  menu(semanticsRole: SemanticsRole.menu),
 
   /// A bar of menus.
-  menuBar(SemanticsRole.menuBar),
+  menuBar(semanticsRole: SemanticsRole.menuBar),
 
   /// An item of a menu.
-  menuItem(SemanticsRole.menuItem),
+  menuItem(semanticsRole: SemanticsRole.menuItem),
 
   /// An item of a menu that is checked or not.
-  menuItemCheckbox(SemanticsRole.menuItemCheckbox),
+  menuItemCheckbox(semanticsRole: SemanticsRole.menuItemCheckbox),
 
   /// An item of a menu, one of a group of which one only is picked.
-  menuItemRadio(SemanticsRole.menuItemRadio),
+  menuItemRadio(semanticsRole: SemanticsRole.menuItemRadio),
 
   /// A list.
-  list(SemanticsRole.list),
+  list(semanticsRole: SemanticsRole.list),
 
   /// An item of a list.
-  listItem(SemanticsRole.listItem),
+  listItem(semanticsRole: SemanticsRole.listItem),
 
   /// A list the user picks options from.
-  listBox(SemanticsRole.list),
+  listBox(semanticsRole: SemanticsRole.list),
 
   /// An option of a list box.
-  option(SemanticsRole.listItem),
+  option(semanticsRole: SemanticsRole.listItem),
 
   /// A list of articles that grows as the user scrolls.
-  feed(SemanticsRole.list),
+  feed(semanticsRole: SemanticsRole.list),
 
   /// A table.
-  table(SemanticsRole.table),
+  table(semanticsRole: SemanticsRole.table),
 
   /// A row of a table.
-  row(SemanticsRole.row),
+  row(semanticsRole: SemanticsRole.row),
 
   /// A cell of a table.
-  cell(SemanticsRole.cell),
+  cell(semanticsRole: SemanticsRole.cell),
 
   /// The header of a column of a table.
-  columnHeader(SemanticsRole.columnHeader),
+  columnHeader(semanticsRole: SemanticsRole.columnHeader),
 
   /// The header of a row of a table, read as a cell until Flutter knows it.
-  rowHeader(SemanticsRole.cell),
+  rowHeader(semanticsRole: SemanticsRole.cell),
 
   /// A grid the user moves through with the arrow keys, read as a table.
-  grid(SemanticsRole.table),
+  grid(semanticsRole: SemanticsRole.table),
 
   /// A cell of a grid.
-  gridCell(SemanticsRole.cell),
+  gridCell(semanticsRole: SemanticsRole.cell),
 
   /// A field with a list of choices.
-  comboBox(SemanticsRole.comboBox),
+  comboBox(semanticsRole: SemanticsRole.comboBox),
 
   /// A field with buttons that step its value.
-  spinButton(SemanticsRole.spinButton),
+  spinButton(semanticsRole: SemanticsRole.spinButton),
 
   /// A group of radios.
-  radioGroup(SemanticsRole.radioGroup),
+  radioGroup(semanticsRole: SemanticsRole.radioGroup),
 
   /// A form.
-  form(SemanticsRole.form),
+  form(semanticsRole: SemanticsRole.form),
 
   /// A tooltip.
-  tooltip(SemanticsRole.tooltip),
+  tooltip(semanticsRole: SemanticsRole.tooltip),
 
   /// A message about the state of the app, read when it changes.
-  status(SemanticsRole.status),
+  status(semanticsRole: SemanticsRole.status),
 
   /// A message that asks for attention at once.
-  alert(SemanticsRole.alert),
+  alert(semanticsRole: SemanticsRole.alert),
 
   /// A list of messages where new ones come at the end, such as a chat, read as a status.
-  log(SemanticsRole.status),
+  log(semanticsRole: SemanticsRole.status),
 
   /// A count of time that changes, read as a status.
-  timer(SemanticsRole.status),
+  timer(semanticsRole: SemanticsRole.status),
 
   /// A bar that shows how far something has gone.
-  progressBar(SemanticsRole.progressBar),
+  progressBar(semanticsRole: SemanticsRole.progressBar),
 
   /// A value within a known range, such as the charge of a battery.
-  meter(SemanticsRole.progressBar),
+  meter(semanticsRole: SemanticsRole.progressBar),
 
   /// A loader with no end known.
-  loadingSpinner(SemanticsRole.loadingSpinner),
+  loadingSpinner(semanticsRole: SemanticsRole.loadingSpinner),
 
   /// A handle to drag.
-  dragHandle(SemanticsRole.dragHandle),
+  dragHandle(semanticsRole: SemanticsRole.dragHandle),
 
   /// A key shortcut.
-  hotKey(SemanticsRole.hotKey),
+  hotKey(semanticsRole: SemanticsRole.hotKey),
 
   /// The links that move around the app, a landmark a screen reader jumps to.
-  navigation(SemanticsRole.navigation),
+  navigation(semanticsRole: SemanticsRole.navigation),
 
   /// The main content of the screen, a landmark.
-  main(SemanticsRole.main),
+  main(semanticsRole: SemanticsRole.main),
 
   /// Content beside the main one, such as a sidebar, a landmark.
-  complementary(SemanticsRole.complementary),
+  complementary(semanticsRole: SemanticsRole.complementary),
 
   /// The information at the foot of a page, a landmark.
-  contentInfo(SemanticsRole.contentInfo),
+  contentInfo(semanticsRole: SemanticsRole.contentInfo),
 
   /// A part of the screen important enough to be a landmark; it needs a label.
-  region(SemanticsRole.region),
+  region(semanticsRole: SemanticsRole.region),
 
   /// The head of a page, with the name of the app, a landmark on the web.
-  banner(SemanticsRole.none),
+  banner(semanticsRole: SemanticsRole.none),
 
   /// The part of the screen that searches, a landmark on the web.
-  search(SemanticsRole.none),
+  search(semanticsRole: SemanticsRole.none),
 
   /// Widgets that belong together, such as the fields of an address.
-  group(SemanticsRole.none),
+  group(semanticsRole: SemanticsRole.none),
 
   /// A bar of buttons.
-  toolbar(SemanticsRole.none),
+  toolbar(semanticsRole: SemanticsRole.none),
 
   /// A tree of items that open and close.
-  tree(SemanticsRole.none),
+  tree(semanticsRole: SemanticsRole.none),
 
   /// An item of a tree.
-  treeItem(SemanticsRole.none),
+  treeItem(semanticsRole: SemanticsRole.none),
 
   /// A scroll bar.
-  scrollbar(SemanticsRole.none),
+  scrollbar(semanticsRole: SemanticsRole.none),
 
   /// A line between two groups.
-  separator(SemanticsRole.none),
+  separator(semanticsRole: SemanticsRole.none),
 
   /// A remark beside the main content.
-  note(SemanticsRole.none),
+  note(semanticsRole: SemanticsRole.none),
 
   /// An illustration with its caption.
-  figure(SemanticsRole.none, isImage: true),
+  figure(semanticsRole: SemanticsRole.none, isImage: true),
 
   /// A piece of content that stands on its own, such as a post.
-  article(SemanticsRole.none),
+  article(semanticsRole: SemanticsRole.none),
 
   /// A paragraph of text.
-  paragraph(SemanticsRole.none),
+  paragraph(semanticsRole: SemanticsRole.none),
 
   /// A piece of code.
-  code(SemanticsRole.none),
+  code(semanticsRole: SemanticsRole.none),
 
   /// A date or a time.
-  time(SemanticsRole.none),
+  time(semanticsRole: SemanticsRole.none),
 
   /// A widget that only decorates: its role is dropped and its content alone is read.
-  presentation(SemanticsRole.none);
+  presentation(semanticsRole: SemanticsRole.none);
 
   /// The role the systems know it by, [SemanticsRole.none] for the roles
   /// they read from a flag or do not know.
@@ -279,8 +279,8 @@ enum SemanticRole {
   /// Whether it is read as a key of a keyboard.
   final bool isKeyboardKey;
 
-  const SemanticRole(
-    this.semanticsRole, {
+  const SemanticRole({
+    required this.semanticsRole,
     this.isButton = false,
     this.isLink = false,
     this.isHeader = false,

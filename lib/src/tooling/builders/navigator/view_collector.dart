@@ -60,7 +60,7 @@ final class ViewCollector implements Builder {
     if (views.isEmpty) return;
     await buildStep.writeAsString(
       input.changeExtension('.view.json'),
-      jsonEncode([for (final view in views) view.toJson()]),
+      jsonEncode(views.map((view) => view.toJson()).toList()),
     );
   }
 

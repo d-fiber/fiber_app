@@ -76,7 +76,7 @@ final class CleanCodeCommand extends CodeCommand {
     }
     console.writeList(
       title: '${cleaned.length} unused declarations clean changes:',
-      items: <String>[for (final declaration in cleaned) declaration.listed],
+      items: cleaned.map((declaration) => declaration.listed).toList(),
     );
     final mode = CleanMode.of(isDryRun: flags.contains(CodeFlag.dryRun), isConfirmed: flags.contains(CodeFlag.yes));
     if (!ChangeApproval.removal.isGranted(mode: mode, console: console)) return CommandExit.success;

@@ -45,7 +45,7 @@ final class BlobShape extends Shape {
   const BlobShape({required this.seed, this.points, this.irregularity});
 
   @override
-  Path pathOf(Rect rect, {TextDirection? textDirection}) {
+  Path pathOf({required Rect rect, TextDirection? textDirection}) {
     final count = math.max(3, points ?? 8);
     final irregularity = (this.irregularity ?? 0.3).clamp(0.0, 1.0);
     final unit = <Offset>[
@@ -55,7 +55,7 @@ final class BlobShape extends Shape {
           1 - irregularity * seededRandom(seed: seed, index: index),
         ),
     ];
-    return fitPath(smoothClosedCurve(unit), rect: rect);
+    return fitPath(path: smoothClosedCurve(unit), rect: rect);
   }
 
   /// This shape with the values given changed; a function given sets its

@@ -192,7 +192,7 @@ abstract base class Quantity<Q extends Quantity<Q, U>, U extends ScaledUnit> wit
   List<Q> allocate({required List<int> ratios, required Q step, RoundingMode rounding = .halfEven}) {
     final size = _stepSize(step);
     final total = stepCount(value: inUnit(step.unit), step: size, rounding: rounding);
-    return [for (final count in sharesOf(total: total, ratios: ratios)) _ofSteps(count: count, step: step)];
+    return sharesOf(total: total, ratios: ratios).map((count) => _ofSteps(count: count, step: step)).toList();
   }
 
   /// This measure shared in [parts] equal shares of whole [step]s, which

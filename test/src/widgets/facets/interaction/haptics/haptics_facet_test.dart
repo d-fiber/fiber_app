@@ -37,7 +37,7 @@ void main() {
       rules: <HapticRule>[HapticRule(trigger: HapticTrigger.tap, kind: HapticKind.light)],
       sound: SoundRef.system(SystemSoundKind.click),
       minInterval: Duration(milliseconds: 100),
-      pattern: HapticPattern(events: <HapticEvent>[]),
+      pattern: HapticPattern(<HapticEvent>[]),
     );
 
     // Act
@@ -45,7 +45,7 @@ void main() {
       rules: <HapticRule>[HapticRule(trigger: HapticTrigger.tap, kind: HapticKind.light)],
       sound: SoundRef.system(SystemSoundKind.click),
       minInterval: Duration(milliseconds: 100),
-      pattern: HapticPattern(events: <HapticEvent>[]),
+      pattern: HapticPattern(<HapticEvent>[]),
     );
 
     // Assert
@@ -56,9 +56,7 @@ void main() {
         rules: <HapticRule>[HapticRule(trigger: HapticTrigger.longPress, kind: HapticKind.heavy)],
         sound: SoundRef.asset('b'),
         minInterval: Duration(milliseconds: 200),
-        pattern: HapticPattern(
-          events: <HapticEvent>[HapticEvent(time: Duration.zero, kind: HapticKind.light)],
-        ),
+        pattern: HapticPattern(<HapticEvent>[HapticEvent(time: Duration.zero, kind: HapticKind.light)]),
       ),
       isNot(first),
     );
@@ -70,7 +68,7 @@ void main() {
       rules: <HapticRule>[HapticRule(trigger: HapticTrigger.tap, kind: HapticKind.light)],
       sound: SoundRef.system(SystemSoundKind.click),
       minInterval: Duration(milliseconds: 100),
-      pattern: HapticPattern(events: <HapticEvent>[]),
+      pattern: HapticPattern(<HapticEvent>[]),
     );
 
     // Act
@@ -93,7 +91,7 @@ void main() {
       rules: <HapticRule>[HapticRule(trigger: HapticTrigger.tap, kind: HapticKind.light)],
       sound: SoundRef.system(SystemSoundKind.click),
       minInterval: Duration(milliseconds: 100),
-      pattern: HapticPattern(events: <HapticEvent>[]),
+      pattern: HapticPattern(<HapticEvent>[]),
     );
     final other = const HapticsFacet().copyWith(
       rules: () => const <HapticRule>[HapticRule(trigger: HapticTrigger.longPress, kind: HapticKind.heavy)],
@@ -115,7 +113,7 @@ void main() {
       rules: <HapticRule>[HapticRule(trigger: HapticTrigger.tap, kind: HapticKind.light)],
       sound: SoundRef.system(SystemSoundKind.click),
       minInterval: Duration(milliseconds: 100),
-      pattern: HapticPattern(events: <HapticEvent>[]),
+      pattern: HapticPattern(<HapticEvent>[]),
     );
 
     // Act
@@ -136,7 +134,7 @@ void main() {
       rules: <HapticRule>[HapticRule(trigger: HapticTrigger.tap, kind: HapticKind.light)],
       sound: SoundRef.system(SystemSoundKind.click),
       minInterval: Duration(milliseconds: 100),
-      pattern: HapticPattern(events: <HapticEvent>[]),
+      pattern: HapticPattern(<HapticEvent>[]),
     );
     final other = const HapticsFacet().copyWith(sound: () => const SoundRef.asset('b'));
 
@@ -156,7 +154,7 @@ void main() {
       rules: <HapticRule>[HapticRule(trigger: HapticTrigger.tap, kind: HapticKind.light)],
       sound: SoundRef.system(SystemSoundKind.click),
       minInterval: Duration(milliseconds: 100),
-      pattern: HapticPattern(events: <HapticEvent>[]),
+      pattern: HapticPattern(<HapticEvent>[]),
     );
 
     // Act
@@ -177,7 +175,7 @@ void main() {
       rules: <HapticRule>[HapticRule(trigger: HapticTrigger.tap, kind: HapticKind.light)],
       sound: SoundRef.system(SystemSoundKind.click),
       minInterval: Duration(milliseconds: 100),
-      pattern: HapticPattern(events: <HapticEvent>[]),
+      pattern: HapticPattern(<HapticEvent>[]),
     );
     final other = const HapticsFacet().copyWith(minInterval: () => const Duration(milliseconds: 200));
 
@@ -197,23 +195,19 @@ void main() {
       rules: <HapticRule>[HapticRule(trigger: HapticTrigger.tap, kind: HapticKind.light)],
       sound: SoundRef.system(SystemSoundKind.click),
       minInterval: Duration(milliseconds: 100),
-      pattern: HapticPattern(events: <HapticEvent>[]),
+      pattern: HapticPattern(<HapticEvent>[]),
     );
 
     // Act
     final changed = first.copyWith(
-      pattern: () => const HapticPattern(
-        events: <HapticEvent>[HapticEvent(time: Duration.zero, kind: HapticKind.light)],
-      ),
+      pattern: () => const HapticPattern(<HapticEvent>[HapticEvent(time: Duration.zero, kind: HapticKind.light)]),
     );
     final cleared = first.copyWith(pattern: () => null);
 
     // Assert
     expect(
       changed.pattern,
-      const HapticPattern(
-        events: <HapticEvent>[HapticEvent(time: Duration.zero, kind: HapticKind.light)],
-      ),
+      const HapticPattern(<HapticEvent>[HapticEvent(time: Duration.zero, kind: HapticKind.light)]),
     );
     expect(changed.rules, first.rules);
     expect(changed.sound, first.sound);
@@ -227,12 +221,10 @@ void main() {
       rules: <HapticRule>[HapticRule(trigger: HapticTrigger.tap, kind: HapticKind.light)],
       sound: SoundRef.system(SystemSoundKind.click),
       minInterval: Duration(milliseconds: 100),
-      pattern: HapticPattern(events: <HapticEvent>[]),
+      pattern: HapticPattern(<HapticEvent>[]),
     );
     final other = const HapticsFacet().copyWith(
-      pattern: () => const HapticPattern(
-        events: <HapticEvent>[HapticEvent(time: Duration.zero, kind: HapticKind.light)],
-      ),
+      pattern: () => const HapticPattern(<HapticEvent>[HapticEvent(time: Duration.zero, kind: HapticKind.light)]),
     );
 
     // Act
@@ -241,9 +233,7 @@ void main() {
     // Assert
     expect(
       merged.pattern,
-      const HapticPattern(
-        events: <HapticEvent>[HapticEvent(time: Duration.zero, kind: HapticKind.light)],
-      ),
+      const HapticPattern(<HapticEvent>[HapticEvent(time: Duration.zero, kind: HapticKind.light)]),
     );
     expect(merged.rules, first.rules);
     expect(merged.sound, first.sound);
@@ -256,7 +246,7 @@ void main() {
       rules: <HapticRule>[HapticRule(trigger: HapticTrigger.tap, kind: HapticKind.light)],
       sound: SoundRef.system(SystemSoundKind.click),
       minInterval: Duration(milliseconds: 100),
-      pattern: HapticPattern(events: <HapticEvent>[]),
+      pattern: HapticPattern(<HapticEvent>[]),
     );
 
     // Act

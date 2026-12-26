@@ -104,17 +104,17 @@ final class ContextCondition with Parity {
   /// Whether [context] meets every field set.
   bool matches(ResolveContext context) =>
       _isPositionMet(context) &&
-      _isMetBy(windowClasses, context.windowClass) &&
-      _isMetBy(containerClasses, context.containerClass) &&
+      _isMetBy(accepted: windowClasses, actual: context.windowClass) &&
+      _isMetBy(accepted: containerClasses, actual: context.containerClass) &&
       (orientation == null || orientation == context.orientation) &&
       (isAccessibilityTextSize == null || isAccessibilityTextSize == context.isAccessibilityTextSize) &&
       (isButtonShapesShown == null || isButtonShapesShown == context.isButtonShapesShown) &&
       (isDifferentiatedWithoutColor == null || isDifferentiatedWithoutColor == context.isDifferentiatedWithoutColor) &&
-      _isMetBy(pointerKinds, context.pointerKind) &&
+      _isMetBy(accepted: pointerKinds, actual: context.pointerKind) &&
       (isMouseConnected == null || isMouseConnected == context.isMouseConnected) &&
       (isKeyboardConnected == null || isKeyboardConnected == context.isKeyboardConnected) &&
-      _isMetBy(controlSizes, context.controlSize) &&
-      _isMetBy(densities, context.density);
+      _isMetBy(accepted: controlSizes, actual: context.controlSize) &&
+      _isMetBy(accepted: densities, actual: context.density);
 
   /// This condition with those given changed; a function given sets its value, to null too.
   ContextCondition copyWith({
@@ -164,13 +164,11 @@ final class ContextCondition with Parity {
 
   bool _isPositionMet(ResolveContext context) {
     final positions = this.positions;
-    if (positions == null) {
-      return true;
-    }
+    if (positions == null) return true;
     final position = context.position;
     return position != null && positions.any(position.matches);
   }
 
-  static bool _isMetBy<T extends Object>(List<T>? accepted, T? actual) =>
+  static bool _isMetBy<T extends Object>({required List<T>? accepted, required T? actual}) =>
       accepted == null || (actual != null && accepted.contains(actual));
 }

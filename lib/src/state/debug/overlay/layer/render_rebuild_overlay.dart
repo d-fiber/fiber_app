@@ -221,9 +221,7 @@ final class RenderRebuildOverlay extends RenderProxyBox {
   /// The region at [position]: the legend, else the topmost badge there.
   OverlayRegion? _regionAt(Offset position) {
     final legend = _legend;
-    if (legend != null && legend.contains(position)) {
-      return const LegendRegion();
-    }
+    if (legend != null && legend.contains(position)) return const LegendRegion();
     for (final badge in _badges.reversed) {
       if (badge.rect.contains(position)) return BadgeRegion(badge.target);
     }

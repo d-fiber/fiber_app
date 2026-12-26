@@ -69,9 +69,7 @@ sealed class ParseOutcome<U extends NamedUnit> {
     if (match == null) return ParseFailure(MalformedMeasureError(text));
     final unitText = match[_unitGroup] ?? '';
     final unit = units.find(unitText);
-    if (unit == null) {
-      return ParseFailure(UnknownUnitError(text: text, unitText: unitText));
-    }
+    if (unit == null) return ParseFailure(UnknownUnitError(text: text, unitText: unitText));
     final value = double.tryParse(match[_numberGroup] ?? '');
     if (value == null) return ParseFailure(MalformedMeasureError(text));
     if (!value.isFinite) return ParseFailure(NonFiniteMeasureError(value));

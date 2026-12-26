@@ -69,9 +69,7 @@ final class ListPattern {
   String join(List<String> parts) {
     if (parts.isEmpty) return '';
     if (parts.length == 1) return parts.first;
-    if (parts.length == 2) {
-      return _fill(pattern: two, first: parts[0], second: parts[1]);
-    }
+    if (parts.length == 2) return _fill(pattern: two, first: parts[0], second: parts[1]);
     var result = _fill(pattern: end, first: parts[parts.length - 2], second: parts.last);
     for (var index = parts.length - 3; index > 0; index--) {
       result = _fill(pattern: middle, first: parts[index], second: result);

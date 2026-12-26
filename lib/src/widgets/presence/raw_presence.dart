@@ -114,6 +114,8 @@ final class _RawPresenceState extends State<RawPresence> with SingleTickerProvid
   int _parentIndex = 0;
   Duration? _parentStagger;
 
+  static const TransitionValues _fadeOut = TransitionValues(opacity: 0);
+
   /// Whether this presence moves its child itself.
   bool get _isDriving => hasPresence(widget.motion) && !_isParentDriven;
 
@@ -168,28 +170,28 @@ final class _RawPresenceState extends State<RawPresence> with SingleTickerProvid
     if (!_isStarted) {
       _isStarted = true;
       if (isShown) {
-        _appear(isInserted: true);
+        _appear(true);
       } else {
         _isGone = true;
       }
       return;
     }
     if (isShown && (_isLeaving || _isGone)) {
-      _appear(isInserted: _isGone);
+      _appear(_isGone);
     } else if (!isShown && !_isLeaving && !_isGone) {
       _leave();
     }
   }
 
   /// [pace] once the system asks for less motion: none at all, or a plain fade when [isFaded].
-  SurfaceMotion _paceOf(SurfaceMotion pace, {required bool isFaded}) =>
-      _isReduced ? pace.reduced(isFaded: isFaded) : pace;
+  SurfaceMotion _paceOf({required SurfaceMotion pace, required bool isFaded}) =>
+      _isReduced ? pace.reduced(isFaded) : pace;
 
   bool get _isReduced => _isMotionReduced && !(widget.motion?.isEssential ?? false);
 
   bool get _isFadedOnly => _isReduced && widget.motion?.reducedMotion == ReducedMotion.fade;
 
-  void _appear({required bool isInserted}) {
+  void _appear(bool isInserted) {
     _isLeaving = false;
     _isGone = false;
     final motion = widget.motion;
@@ -202,7 +204,7 @@ final class _RawPresenceState extends State<RawPresence> with SingleTickerProvid
     final from = _Pose.of(motion.appearFrom ?? _fadeOut, isFadedOnly: _isFadedOnly);
     _from = isInserted ? from : _current;
     _to = _Pose.shown;
-    final pace = _paceOf(SurfaceMotion.of(motion.appear), isFaded: _isFadedOnly);
+    final pace = _paceOf(pace: SurfaceMotion.of(motion.appear), isFaded: _isFadedOnly);
     final stagger = _stagger;
     _pace = isInserted && stagger != null && !_isReduced ? pace.delayed(stagger * _index) : pace;
     _run();
@@ -222,11 +224,9 @@ final class _RawPresenceState extends State<RawPresence> with SingleTickerProvid
     _isLeaving = true;
     _from = _current;
     _to = _Pose.of(motion.disappearTo ?? _fadeOut, isFadedOnly: _isFadedOnly);
-    _pace = _paceOf(SurfaceMotion.of(motion.disappear), isFaded: _isFadedOnly);
+    _pace = _paceOf(pace: SurfaceMotion.of(motion.disappear), isFaded: _isFadedOnly);
     _run();
   }
-
-  static const TransitionValues _fadeOut = TransitionValues(opacity: 0);
 
   void _run() {
     final controller = _controller ??= AnimationController(vsync: this, value: 1, duration: Duration.zero)
@@ -289,7 +289,7 @@ final class _RawPresenceState extends State<RawPresence> with SingleTickerProvid
     final direction = Directionality.maybeOf(context) ?? TextDirection.ltr;
     return ListenableBuilder(
       listenable: controller,
-      builder: (context, child) => _current.apply(child!, isLeaving: _isLeaving, direction: direction),
+      builder: (_, child) => _current.apply(child: child!, isLeaving: _isLeaving, direction: direction),
       child: child,
     );
   }
@@ -329,6 +329,8 @@ final class _Pose {
   final double blur;
   final double turns;
 
+  static const _Pose shown = _Pose(opacity: 1, scale: 1, offset: AdaptiveOffset.zero, blur: 0, turns: 0);
+
   const _Pose({
     required this.opacity,
     required this.scale,
@@ -336,8 +338,6 @@ final class _Pose {
     required this.blur,
     required this.turns,
   });
-
-  static const _Pose shown = _Pose(opacity: 1, scale: 1, offset: AdaptiveOffset.zero, blur: 0, turns: 0);
 
   factory _Pose.of(TransitionValues values, {required bool isFadedOnly}) => _Pose(
     opacity: values.opacity ?? 1,
@@ -350,14 +350,14 @@ final class _Pose {
   factory _Pose.lerp(_Pose a, _Pose b, double t) => _Pose(
     opacity: a.opacity + (b.opacity - a.opacity) * t,
     scale: a.scale + (b.scale - a.scale) * t,
-    offset: _lerpOffset(a.offset, b.offset, t),
+    offset: _lerpOffset(a: a.offset, b: b.offset, t: t),
     blur: a.blur + (b.blur - a.blur) * t,
     turns: a.turns + (b.turns - a.turns) * t,
   );
 
   /// The move between [a] and [b], keeping the kind of the one that is not zero, so that a share of the size does
   /// not turn into pixels halfway.
-  static AdaptiveOffset _lerpOffset(AdaptiveOffset a, AdaptiveOffset b, double t) {
+  static AdaptiveOffset _lerpOffset({required AdaptiveOffset a, required AdaptiveOffset b, required double t}) {
     final isAZero = a.dx == 0 && a.dy == 0;
     final isBZero = b.dx == 0 && b.dy == 0;
     final kind = isAZero && !isBZero ? b : a;
@@ -369,7 +369,7 @@ final class _Pose {
     );
   }
 
-  Widget apply(Widget child, {required bool isLeaving, required TextDirection direction}) {
+  Widget apply({required Widget child, required bool isLeaving, required TextDirection direction}) {
     final sigma = blur < 0 ? 0.0 : blur;
     final isFractional = offset.isFractional ?? false;
     final move = offset.resolve(size: const Size(1, 1), textDirection: direction);

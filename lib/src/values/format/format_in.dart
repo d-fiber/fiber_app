@@ -64,7 +64,6 @@ final class FormatIn {
 
   /// The measures of `measure`: `unit.distance(length: l)`.
   final UnitHelper unit;
-
   final CurrencyHelper _currency;
   final CurrencyHelper _appCurrency;
 

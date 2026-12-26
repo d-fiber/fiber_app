@@ -35,7 +35,7 @@ final class RectangleShape extends Shape {
   const RectangleShape();
 
   @override
-  Path pathOf(Rect rect, {TextDirection? textDirection}) => Path()..addRect(rect);
+  Path pathOf({required Rect rect, TextDirection? textDirection}) => Path()..addRect(rect);
 
   @override
   OutlinedBorder toBorder([BorderSide side = BorderSide.none]) => RoundedRectangleBorder(side: side);

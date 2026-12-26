@@ -71,8 +71,8 @@ final class ProviderStats {
   /// `ProviderDebug.statsExtension`.
   Map<String, Object?> toJson() => {
     'enabled': isEnabled,
-    'consumers': [for (final consumer in consumers) consumer.toJson()],
-    'notifiers': [for (final notifier in notifiers) notifier.toJson()],
+    'consumers': consumers.map((consumer) => consumer.toJson()).toList(),
+    'notifiers': notifiers.map((notifier) => notifier.toJson()).toList(),
     'hints': hints,
   };
 
@@ -114,9 +114,9 @@ final class ProviderStats {
         '${consumer.builds} builds, ${consumer.skippedNotifies} skipped notifies',
       );
       if (consumer.rebuildReasons.isNotEmpty) {
-        final reasons = [
-          for (final entry in consumer.rebuildReasons.entries) '${entry.key.description} x${entry.value}',
-        ];
+        final reasons = consumer.rebuildReasons.entries
+            .map((entry) => '${entry.key.description} x${entry.value}')
+            .toList();
         buffer.writeln('    reasons: ${reasons.join(', ')}');
       }
       final last = consumer.lastRebuild;

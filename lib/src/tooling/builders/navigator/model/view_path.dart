@@ -51,10 +51,10 @@ final class ViewPath {
   /// of the same shape open the same locations, whatever the names of
   /// their parameters.
   String get shape =>
-      '/${[for (final segment in segments) switch (segment) {
-          FixedSegment(:final text) => text,
-          ParameterSegment() => ':',
-        }].join('/')}';
+      '/${segments.map((segment) => switch (segment) {
+        FixedSegment(:final text) => text,
+        ParameterSegment() => ':',
+      }).toList().join('/')}';
 
   /// How many segments hold a parameter.
   int get parameterCount => segments.whereType<ParameterSegment>().length;

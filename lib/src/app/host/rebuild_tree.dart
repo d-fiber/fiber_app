@@ -38,11 +38,9 @@ import 'package:flutter/widgets.dart';
 /// widget reads them again.
 @internal
 void rebuildTree(Element root) {
-  void mark(Element element) {
-    element
-      ..markNeedsBuild()
-      ..visitChildren(mark);
-  }
+  void mark(Element element) => element
+    ..markNeedsBuild()
+    ..visitChildren(mark);
 
   mark(root);
 }

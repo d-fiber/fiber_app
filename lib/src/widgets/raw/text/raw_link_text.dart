@@ -82,8 +82,8 @@ final class RawLinkText extends StatelessWidget {
   final bool isHapticFeedbackOn;
 
   /// [data] in [style], running [onTap] on a tap.
-  const RawLinkText(
-    this.data, {
+  const RawLinkText({
+    required this.data,
     required this.style,
     required this.onTap,
     super.key,
@@ -101,7 +101,7 @@ final class RawLinkText extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => withClickCursor(
-    IgnorePointer(
+    child: IgnorePointer(
       ignoring: !isEnabled,
       child: Opacity(
         opacity: isEnabled ? 1 : 0.5,

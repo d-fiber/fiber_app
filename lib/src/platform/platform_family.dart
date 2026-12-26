@@ -48,7 +48,7 @@ import 'package:flutter/foundation.dart';
 enum PlatformFamily {
   /// Android and iOS phones and tablets, driven by touch.
   mobile(
-    <DevicePlatform>[DevicePlatform.android, DevicePlatform.ios],
+    platforms: <DevicePlatform>[DevicePlatform.android, DevicePlatform.ios],
     isPointerUsed: false,
     appleMinTarget: 44,
     otherMinTarget: 48,
@@ -56,14 +56,14 @@ enum PlatformFamily {
 
   /// macOS, Windows and Linux computers, driven by a mouse and a keyboard.
   desktop(
-    <DevicePlatform>[DevicePlatform.macos, DevicePlatform.windows, DevicePlatform.linux],
+    platforms: <DevicePlatform>[DevicePlatform.macos, DevicePlatform.windows, DevicePlatform.linux],
     isPointerUsed: true,
     appleMinTarget: 28,
     otherMinTarget: 32,
   ),
 
   /// Chromium, Firefox and Safari browsers, on any of the systems.
-  web(DevicePlatform.values, isPointerUsed: true, appleMinTarget: 40, otherMinTarget: 40);
+  web(platforms: DevicePlatform.values, isPointerUsed: true, appleMinTarget: 40, otherMinTarget: 40);
 
   /// The systems of this family.
   final List<DevicePlatform> platforms;
@@ -81,8 +81,8 @@ enum PlatformFamily {
   /// The smallest side of a control on the other systems.
   final double _otherMinTarget;
 
-  const PlatformFamily(
-    this.platforms, {
+  const PlatformFamily({
+    required this.platforms,
     required this.isPointerUsed,
     required this._appleMinTarget,
     required this._otherMinTarget,

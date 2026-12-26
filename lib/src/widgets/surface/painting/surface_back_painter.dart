@@ -57,7 +57,7 @@ final class SurfaceBackPainter extends CustomPainter {
   final bool isOutsidePainted;
 
   /// A painter of [surface].
-  SurfaceBackPainter(this.surface, {this.isBackgroundPainted = true, this.isOutsidePainted = true});
+  SurfaceBackPainter({required this.surface, this.isBackgroundPainted = true, this.isOutsidePainted = true});
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -65,11 +65,11 @@ final class SurfaceBackPainter extends CustomPainter {
     final look = surface.look;
     final direction = surface.textDirection;
     if (isOutsidePainted) {
-      _paintFocusRing(canvas, rect);
+      _paintFocusRing(canvas: canvas, rect: rect);
       final shadows = look.shadows;
       if (shadows != null) {
         paintOuterShadows(
-          canvas,
+          canvas: canvas,
           layers: shadows.outerLayers,
           shape: look.shape,
           rect: rect,
@@ -88,7 +88,7 @@ final class SurfaceBackPainter extends CustomPainter {
             : Path.combine(PathOperation.intersect, outline, surface.outlineOf(area));
         if (surface.isBackgroundIsolated) canvas.saveLayer(rect, Paint());
         paintFill(
-          canvas,
+          canvas: canvas,
           fill: fill,
           path: path,
           rect: area,
@@ -98,16 +98,22 @@ final class SurfaceBackPainter extends CustomPainter {
         );
         if (surface.isBackgroundIsolated) canvas.restore();
       }
-      _paintShimmer(canvas, rect);
+      _paintShimmer(canvas: canvas, rect: rect);
       final shadows = look.shadows;
       if (shadows != null) {
-        paintInnerShadows(canvas, layers: shadows.innerLayers, shape: look.shape, rect: rect, textDirection: direction);
+        paintInnerShadows(
+          canvas: canvas,
+          layers: shadows.innerLayers,
+          shape: look.shape,
+          rect: rect,
+          textDirection: direction,
+        );
       }
     }
-    if (isOutsidePainted && !surface.isBorderOverContent) paintBorderOf(canvas, surface, rect);
+    if (isOutsidePainted && !surface.isBorderOverContent) paintBorderOf(canvas: canvas, surface: surface, rect: rect);
   }
 
-  void _paintFocusRing(Canvas canvas, Rect rect) {
+  void _paintFocusRing({required Canvas canvas, required Rect rect}) {
     final ring = surface.focusRing;
     final shown = surface.look.focusRing;
     if (ring == null || shown <= 0) return;
@@ -123,7 +129,7 @@ final class SurfaceBackPainter extends CustomPainter {
     final offset = ring.offset ?? 0;
     final shape = ring.shape ?? surface.look.shape;
     Path outline(double inflate) =>
-        (shape ?? const RectangleShape()).pathOf(rect.inflate(inflate), textDirection: surface.textDirection);
+        (shape ?? const RectangleShape()).pathOf(rect: rect.inflate(inflate), textDirection: surface.textDirection);
     canvas.saveLayer(
       rect.inflate(offset + width + innerWidth + (ring.blurRadius ?? 0) * 3 + 1),
       Paint()..color = Color.fromRGBO(0, 0, 0, shown.clamp(0.0, 1.0)),
@@ -131,7 +137,7 @@ final class SurfaceBackPainter extends CustomPainter {
     final innerColor = ring.innerColor;
     if (innerColor != null && innerWidth > 0) {
       strokeOutline(
-        canvas,
+        canvas: canvas,
         side: StrokeSide(fill: Fill.color(innerColor), width: innerWidth, align: StrokeAlign.center),
         path: outline(offset + innerWidth / 2),
         rect: rect,
@@ -142,14 +148,14 @@ final class SurfaceBackPainter extends CustomPainter {
     if (blur > 0) {
       canvas.drawPath(
         outline(offset + innerWidth + width / 2),
-        paintOf(fill, rect: rect, textDirection: surface.textDirection)
+        paintOf(fill: fill, rect: rect, textDirection: surface.textDirection)
           ..style = PaintingStyle.stroke
           ..strokeWidth = width
           ..maskFilter = MaskFilter.blur(BlurStyle.normal, sigmaOf(blur)),
       );
     }
     strokeOutline(
-      canvas,
+      canvas: canvas,
       side: StrokeSide(fill: fill, width: width, style: ring.style, align: StrokeAlign.center),
       path: outline(offset + innerWidth + width / 2),
       rect: rect,
@@ -158,7 +164,7 @@ final class SurfaceBackPainter extends CustomPainter {
     canvas.restore();
   }
 
-  void _paintShimmer(Canvas canvas, Rect rect) {
+  void _paintShimmer({required Canvas canvas, required Rect rect}) {
     final shimmer = surface.shimmer;
     if (shimmer == null) return;
     final base = shimmer.baseColor ?? const Color(0x00000000);

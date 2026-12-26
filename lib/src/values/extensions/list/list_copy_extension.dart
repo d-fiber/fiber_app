@@ -72,6 +72,6 @@ extension ListCopyExtension<T> on List<T> {
         final byKey = keys[first].compareTo(keys[second]) * sign;
         return byKey == 0 ? first - second : byKey;
       });
-    return [for (final index in order) this[index]];
+    return order.map((index) => this[index]).toList();
   }
 }

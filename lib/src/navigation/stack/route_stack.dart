@@ -65,17 +65,14 @@ final class RouteStack {
 
   /// The locations of the stack, saved in the browser history so that back
   /// and forward rebuild the same stack ([locationsSavedIn]).
-  Map<String, Object?> toJson() => {
-    _locationsKey: [for (final entry in entries) '${entry.uri}'],
-  };
+  Map<String, Object?> toJson() => {_locationsKey: entries.map((entry) => '${entry.uri}').toList()};
 
   /// The locations a stack saved in [historyState] with [toJson], bottom
   /// first, `null` when [historyState] holds no saved stack, or an empty
   /// one.
   static List<String>? locationsSavedIn(Object? historyState) => switch (historyState) {
-    {_locationsKey: final List<Object?> locations} when locations.isNotEmpty => [
-      for (final location in locations) '$location',
-    ],
+    {_locationsKey: final List<Object?> locations} when locations.isNotEmpty =>
+      locations.map((location) => '$location').toList(),
     _ => null,
   };
 

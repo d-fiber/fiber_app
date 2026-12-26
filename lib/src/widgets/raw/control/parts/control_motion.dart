@@ -62,7 +62,7 @@ final class ControlMotion {
   double get target => _to;
 
   /// Moves from the value now to [target] along [spec], at once when [isReduced] or when [spec] is null.
-  void moveTo(double target, {required MotionSpec? spec, required bool isReduced}) {
+  void moveTo({required double target, required MotionSpec? spec, required bool isReduced}) {
     _from = value;
     _to = target;
     _motion = isReduced ? SurfaceMotion.instant : SurfaceMotion.of(spec);

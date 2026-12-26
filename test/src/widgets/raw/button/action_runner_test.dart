@@ -48,8 +48,8 @@ void main() {
 
     // Act
     runner
-      ..run(() => runs++, activation: null)
-      ..run(() => runs++, activation: null);
+      ..run(action: () => runs++, activation: null)
+      ..run(action: () => runs++, activation: null);
 
     // Assert
     expect(runs, 2);
@@ -63,7 +63,7 @@ void main() {
     addTearDown(runner.dispose);
 
     // Act
-    runner.run(null, activation: null);
+    runner.run(action: null, activation: null);
 
     // Assert
     expect(runner.isBusy(null), isFalse);
@@ -79,11 +79,14 @@ void main() {
       runner.addListener(() => changes++);
 
       // Act
-      runner.run(() {
-        runs++;
-        return done.future;
-      }, activation: _delayed);
-      runner.run(() => runs++, activation: _delayed);
+      runner.run(
+        action: () {
+          runs++;
+          return done.future;
+        },
+        activation: _delayed,
+      );
+      runner.run(action: () => runs++, activation: _delayed);
       final isShownBeforeDelay = runner.isLoaderShown;
       async.elapse(const Duration(milliseconds: 100));
       final isShownAfterDelay = runner.isLoaderShown;
@@ -114,7 +117,7 @@ void main() {
       runner.addListener(() => changes++);
 
       // Act
-      runner.run(() => Future<void>.delayed(const Duration(milliseconds: 50)), activation: _delayed);
+      runner.run(action: () => Future<void>.delayed(const Duration(milliseconds: 50)), activation: _delayed);
       async.elapse(const Duration(milliseconds: 300));
 
       // Assert
@@ -131,7 +134,7 @@ void main() {
       final done = Completer<void>();
 
       // Act
-      runner.run(() => done.future, activation: null);
+      runner.run(action: () => done.future, activation: null);
       final isShown = runner.isLoaderShown;
       done.complete();
       async.flushMicrotasks();
@@ -153,20 +156,26 @@ void main() {
 
       // Act
       for (var tap = 0; tap < 2; tap++) {
-        runner.run(() {
-          concurrent++;
-          return done.future;
-        }, activation: const ActivationFacet(asyncPolicy: AsyncPolicy.allowConcurrent));
+        runner.run(
+          action: () {
+            concurrent++;
+            return done.future;
+          },
+          activation: const ActivationFacet(asyncPolicy: AsyncPolicy.allowConcurrent),
+        );
       }
       final isShownWhenConcurrent = runner.isLoaderShown;
       done.complete();
       async.flushMicrotasks();
       final other = Completer<void>();
       for (var tap = 0; tap < 2; tap++) {
-        runner.run(() {
-          dropped++;
-          return other.future;
-        }, activation: const ActivationFacet(asyncPolicy: AsyncPolicy.dropUntilDone));
+        runner.run(
+          action: () {
+            dropped++;
+            return other.future;
+          },
+          activation: const ActivationFacet(asyncPolicy: AsyncPolicy.dropUntilDone),
+        );
       }
       final isShownWhenDropped = runner.isLoaderShown;
       other.complete();
@@ -189,7 +198,7 @@ void main() {
     // Act
     fakeAsync((async) {
       runZonedGuarded(() {
-        runner = ActionRunner()..run(() => Future<void>.error(StateError('failed')), activation: null);
+        runner = ActionRunner()..run(action: () => Future<void>.error(StateError('failed')), activation: null);
         async.flushMicrotasks();
       }, (error, stack) => errors.add(error));
     });
@@ -208,7 +217,7 @@ void main() {
       var changes = 0;
       runner
         ..addListener(() => changes++)
-        ..run(() => done.future, activation: _delayed);
+        ..run(action: () => done.future, activation: _delayed);
 
       // Act
       runner.dispose();

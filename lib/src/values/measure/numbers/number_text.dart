@@ -36,9 +36,7 @@ import 'package:meta/meta.dart';
 /// Negative zero is written `0`.
 @internal
 String numberText(double value) {
-  if (value == value.truncateToDouble() && value.abs() < _wholeLimit) {
-    return '${value.toInt()}';
-  }
+  if (value == value.truncateToDouble() && value.abs() < _wholeLimit) return '${value.toInt()}';
   return '$value';
 }
 

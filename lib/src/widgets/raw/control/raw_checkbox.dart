@@ -78,6 +78,9 @@ final class RawCheckbox extends StatefulWidget {
   /// The focus of the checkbox, one of its own when null.
   final FocusNode? focusNode;
 
+  /// The size of the box when the style gives none.
+  static const Size defaultSize = Size(22, 22);
+
   /// A checkbox that shows [isChecked] in [style].
   const RawCheckbox({
     required this.isChecked,
@@ -89,9 +92,6 @@ final class RawCheckbox extends StatefulWidget {
     this.semanticLabel,
     this.focusNode,
   });
-
-  /// The size of the box when the style gives none.
-  static const Size defaultSize = Size(22, 22);
 
   @override
   State<RawCheckbox> createState() => _RawCheckboxState();
@@ -111,7 +111,7 @@ final class _RawCheckboxState extends State<RawCheckbox> with SingleTickerProvid
     final wasMarked = oldWidget.isChecked || oldWidget.isIndeterminate;
     if (wasMarked == _isMarked) return;
     _progress.moveTo(
-      _isMarked ? 1 : 0,
+      target: _isMarked ? 1 : 0,
       spec: _isMarked ? widget.style.motion?.pathMotion ?? widget.style.motion?.effects : widget.style.motion?.effects,
       isReduced: MediaQuery.maybeDisableAnimationsOf(context) ?? false,
     );
@@ -127,7 +127,7 @@ final class _RawCheckboxState extends State<RawCheckbox> with SingleTickerProvid
   void _toggle() {
     final isChecked = widget.isIndeterminate || !widget.isChecked;
     _feedback.play(
-      widget.style,
+      style: widget.style,
       haptic: isChecked ? HapticTrigger.toggleOn : HapticTrigger.toggleOff,
       sound: isChecked ? SoundTrigger.toggleOn : SoundTrigger.toggleOff,
     );
@@ -164,7 +164,8 @@ final class _RawCheckboxState extends State<RawCheckbox> with SingleTickerProvid
     final mark = widget.isIndeterminate ? Mark.dash : indicator?.mark ?? Mark.check;
     return RawSurface(
       style: style.copyWith(
-        accessibility: () => controlAccessibilityOf(style, role: SemanticRole.checkbox, label: widget.semanticLabel),
+        accessibility: () =>
+            controlAccessibilityOf(style: style, role: SemanticRole.checkbox, label: widget.semanticLabel),
       ),
       onTap: _isActive ? _toggle : null,
       isEnabled: widget.isEnabled,
@@ -190,7 +191,7 @@ final class _RawCheckboxState extends State<RawCheckbox> with SingleTickerProvid
             ),
             ListenableBuilder(
               listenable: _progress.listenable,
-              builder: (context, child) => CustomPaint(
+              builder: (context, _) => CustomPaint(
                 size: markSize,
                 painter: MarkPainter(
                   mark: mark,

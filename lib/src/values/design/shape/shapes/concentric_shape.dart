@@ -41,12 +41,12 @@ final class ConcentricShape extends Shape {
   final double minRadius;
 
   /// A shape that follows the corners of its parent.
-  const ConcentricShape({required this.minRadius});
+  const ConcentricShape(this.minRadius);
 
   /// The rounded rectangle inside a parent whose corners have [outer] radii,
   /// [inset] away from its edges.
   RoundedShape within({required BorderRadius outer, required EdgeInsets inset}) => RoundedShape(
-    radius: BorderRadius.only(
+    BorderRadius.only(
       topLeft: Radius.circular(math.max(minRadius, outer.topLeft.x - math.max(inset.left, inset.top))),
       topRight: Radius.circular(math.max(minRadius, outer.topRight.x - math.max(inset.right, inset.top))),
       bottomRight: Radius.circular(math.max(minRadius, outer.bottomRight.x - math.max(inset.right, inset.bottom))),
@@ -55,13 +55,13 @@ final class ConcentricShape extends Shape {
   );
 
   @override
-  Path pathOf(Rect rect, {TextDirection? textDirection}) =>
-      RoundedShape(radius: BorderRadius.circular(minRadius)).pathOf(rect, textDirection: textDirection);
+  Path pathOf({required Rect rect, TextDirection? textDirection}) =>
+      RoundedShape(BorderRadius.circular(minRadius)).pathOf(rect: rect, textDirection: textDirection);
 
   @override
-  Shape blendWith(Shape other, double t) => switch (other) {
-    ConcentricShape(minRadius: final to) => ConcentricShape(minRadius: minRadius + (to - minRadius) * t),
-    _ => super.blendWith(other, t),
+  Shape blendWith({required Shape other, required double t}) => switch (other) {
+    ConcentricShape(minRadius: final to) => ConcentricShape(minRadius + (to - minRadius) * t),
+    _ => super.blendWith(other: other, t: t),
   };
 
   @override

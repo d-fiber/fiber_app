@@ -78,9 +78,7 @@ final class ExactDecimal {
   /// shortest decimal that reads back as the same double, so `0.1` is one
   /// tenth. `null` for a double that is not finite.
   static ExactDecimal? ofNum(num value) {
-    if (value is int) {
-      return ExactDecimal(unscaled: BigInt.from(value), scale: 0);
-    }
+    if (value is int) return ExactDecimal(unscaled: BigInt.from(value), scale: 0);
     if (!value.isFinite) return null;
     return tryParse('$value');
   }
@@ -103,9 +101,7 @@ final class ExactDecimal {
     final digits = BigInt.parse('$whole$fraction');
     final unscaled = match[_signGroup] == '-' ? -digits : digits;
     final scale = fraction.length - exponent;
-    if (scale < 0) {
-      return ExactDecimal(unscaled: unscaled * BigInt.from(10).pow(-scale), scale: 0);
-    }
+    if (scale < 0) return ExactDecimal(unscaled: unscaled * BigInt.from(10).pow(-scale), scale: 0);
     return ExactDecimal(unscaled: unscaled, scale: scale);
   }
 

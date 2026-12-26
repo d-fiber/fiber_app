@@ -55,7 +55,7 @@ abstract base class ShapePath with Parity {
 
   /// The outline of a shape that fills [rect], for content laid out in
   /// [textDirection].
-  Path pathOf(Rect rect, {TextDirection? textDirection});
+  Path pathOf({required Rect rect, TextDirection? textDirection});
 
   /// This outline and [other] blended at [t], from 0, this outline, to 1,
   /// [other], or `null`, the default, to morph one outline into the other
@@ -71,5 +71,5 @@ abstract base class ShapePath with Parity {
   ///   _ => null,
   /// };
   /// ```
-  ShapePath? blendWith(ShapePath other, double t) => null;
+  ShapePath? blendWith({required ShapePath other, required double t}) => null;
 }

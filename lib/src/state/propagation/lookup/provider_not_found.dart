@@ -93,9 +93,7 @@ DiagnosticsNode? _hintFor<T extends ChangeNotifier>({
 }) {
   final widget = scope.widget as NotifierScope<ChangeNotifier>;
   final exposed = widget.debugNotifierType;
-  if (exposed == T) {
-    return _isBelow(element: scope, context: context) ? _belowHint<T>() : _elsewhereHint<T>();
-  }
+  if (exposed == T) return _isBelow(element: scope, context: context) ? _belowHint<T>() : _elsewhereHint<T>();
   if (!ancestors.contains(scope)) return null;
   if (widget.debugExposesSubtypeOf<T>()) {
     return ErrorHint(

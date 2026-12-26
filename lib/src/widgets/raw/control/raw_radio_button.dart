@@ -76,6 +76,9 @@ final class RawRadioButton extends StatefulWidget {
   /// The focus of the radio button, one of its own when null.
   final FocusNode? focusNode;
 
+  /// The size of the ring when the style gives none.
+  static const Size defaultSize = Size(22, 22);
+
   /// A radio button that shows [isSelected] in [style].
   const RawRadioButton({
     required this.isSelected,
@@ -86,9 +89,6 @@ final class RawRadioButton extends StatefulWidget {
     this.semanticLabel,
     this.focusNode,
   });
-
-  /// The size of the ring when the style gives none.
-  static const Size defaultSize = Size(22, 22);
 
   @override
   State<RawRadioButton> createState() => _RawRadioButtonState();
@@ -105,7 +105,7 @@ final class _RawRadioButtonState extends State<RawRadioButton> with SingleTicker
     super.didUpdateWidget(oldWidget);
     if (oldWidget.isSelected == widget.isSelected) return;
     _scale.moveTo(
-      widget.isSelected ? 1 : 0,
+      target: widget.isSelected ? 1 : 0,
       spec: widget.style.motion?.spatial,
       isReduced: MediaQuery.maybeDisableAnimationsOf(context) ?? false,
     );
@@ -120,7 +120,7 @@ final class _RawRadioButtonState extends State<RawRadioButton> with SingleTicker
 
   void _select() {
     if (widget.isSelected) return;
-    _feedback.play(widget.style, haptic: HapticTrigger.select, sound: SoundTrigger.tap);
+    _feedback.play(style: widget.style, haptic: HapticTrigger.select, sound: SoundTrigger.tap);
     widget.onSelected?.call();
   }
 
@@ -168,7 +168,8 @@ final class _RawRadioButtonState extends State<RawRadioButton> with SingleTicker
     }
     return RawSurface(
       style: style.copyWith(
-        accessibility: () => controlAccessibilityOf(style, role: SemanticRole.radio, label: widget.semanticLabel),
+        accessibility: () =>
+            controlAccessibilityOf(style: style, role: SemanticRole.radio, label: widget.semanticLabel),
       ),
       onTap: _isActive ? _select : null,
       isEnabled: widget.isEnabled,
@@ -192,7 +193,7 @@ final class _RawRadioButtonState extends State<RawRadioButton> with SingleTicker
             ),
             ListenableBuilder(
               listenable: _scale.listenable,
-              builder: (context, child) => Transform.scale(scale: _scale.value, child: child),
+              builder: (_, child) => Transform.scale(scale: _scale.value, child: child),
               child: markWidget,
             ),
           ],

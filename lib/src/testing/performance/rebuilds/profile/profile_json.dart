@@ -35,10 +35,8 @@ import 'package:flutter/foundation.dart';
 /// The content of the file of the profile [name] made of [profiles].
 @internal
 String encodeProfile({required String name, required List<StepProfile> profiles}) {
-  final json = const JsonEncoder.withIndent('  ').convert({
-    'name': name,
-    'steps': [for (final profile in profiles) profile.toJson()],
-  });
+  final json = const JsonEncoder.withIndent('  ')
+      .convert({'name': name, 'steps': profiles.map((profile) => profile.toJson()).toList()});
   return '$json\n';
 }
 
@@ -47,6 +45,6 @@ String encodeProfile({required String name, required List<StepProfile> profiles}
 /// Throws a [FormatException] when [content] is not a profile.
 @internal
 List<StepProfile> decodeProfile(String content) => switch (jsonDecode(content)) {
-  {'steps': final List<Object?> steps} => [for (final step in steps) StepProfile.fromJson(step)],
+  {'steps': final List<Object?> steps} => steps.map(StepProfile.fromJson).toList(),
   final other => throw FormatException('No "steps" list in $other'),
 };

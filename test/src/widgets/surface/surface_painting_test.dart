@@ -190,10 +190,10 @@ void main() {
       // Arrange
       const shapes = <Shape?>[
         null,
-        RoundedShape(radius: BorderRadius.all(Radius.circular(8))),
+        RoundedShape(BorderRadius.all(Radius.circular(8))),
         PillShape(),
         OvalShape(),
-        BeveledShape(cut: BorderRadius.all(Radius.circular(6))),
+        BeveledShape(BorderRadius.all(Radius.circular(6))),
       ];
 
       for (final shape in shapes) {
@@ -277,7 +277,7 @@ void main() {
         await pumpSurface(
           tester: tester,
           surface: RawSurface(
-            style: _bordered(side, shape: const RoundedShape(radius: BorderRadius.all(Radius.circular(4)))),
+            style: _bordered(side, shape: const RoundedShape(BorderRadius.all(Radius.circular(4)))),
             child: content,
           ),
         );

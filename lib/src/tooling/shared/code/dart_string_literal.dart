@@ -50,9 +50,6 @@ part 'dart_string_literals/visible_string_literal.dart';
 /// DartStringLiteral.source.of('a\nb'); // 'a\nb'
 /// ```
 sealed class DartStringLiteral {
-  /// A style, for the subclasses.
-  const DartStringLiteral();
-
   /// The style that only escapes `\`, `'` and `$`.
   static const DartStringLiteral plain = PlainStringLiteral();
 
@@ -61,6 +58,9 @@ sealed class DartStringLiteral {
 
   /// The style that also writes the control characters as escapes.
   static const DartStringLiteral source = SourceStringLiteral();
+
+  /// A style, for the subclasses.
+  const DartStringLiteral();
 
   /// [text] as a Dart string literal between single quotes.
   String of(String text) {

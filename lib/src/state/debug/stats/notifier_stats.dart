@@ -73,6 +73,6 @@ final class NotifierStats {
     'notifies': notifies,
     'uselessNotifies': uselessNotifies,
     'consumers': consumers,
-    'uselessSites': [for (final site in uselessSites) site.toJson()],
+    'uselessSites': uselessSites.map((site) => site.toJson()).toList(),
   };
 }

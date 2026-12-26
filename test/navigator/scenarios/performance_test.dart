@@ -84,7 +84,7 @@ void main() {
     final stopwatch = Stopwatch()..start();
 
     // Act
-    final code = writeRoutes(views);
+    final code = writeRoutes(found: views);
 
     // Assert
     debugPrint(

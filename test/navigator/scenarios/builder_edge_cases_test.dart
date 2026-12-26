@@ -300,7 +300,7 @@ void main() {
       ];
 
       // Act
-      String write() => writeRoutes(views);
+      String write() => writeRoutes(found: views);
 
       // Assert
       expect(write, throwsA(isA<FolderNameTakenRefusal>()));
@@ -568,7 +568,7 @@ final class ItemView extends StatelessWidget {
       );
 
       // Act
-      final reversed = writeRoutes(outcome.views.reversed.toList());
+      final reversed = writeRoutes(found: outcome.views.reversed.toList());
 
       // Assert
       expect(reversed, outcome.code);
@@ -620,7 +620,7 @@ final class ItemView extends StatelessWidget {
       final views = [_declaration(className: 'AView', name: 'a', folders: <String>[])];
 
       // Act
-      final code = writeRoutes(views, entryLibrary: 'package:fiber_app/desktop.dart');
+      final code = writeRoutes(found: views, entryLibrary: 'package:fiber_app/desktop.dart');
 
       // Assert
       expect(code, contains("import 'package:fiber_app/desktop.dart';"));

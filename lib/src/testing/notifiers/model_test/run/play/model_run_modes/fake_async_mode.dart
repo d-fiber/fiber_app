@@ -73,7 +73,7 @@ final class FakeAsyncMode extends ModelRunMode {
       ..flushMicrotasks();
     run.checkAfterDispose(
       run.settings.isCheckingPendingTimers && run.isDisposedByRun
-          ? [for (final timer in async.pendingTimers) timer.debugString]
+          ? async.pendingTimers.map((timer) => timer.debugString).toList()
           : const [],
     );
   }

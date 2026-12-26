@@ -35,18 +35,19 @@ final class BeveledShape extends Shape {
   final BorderRadiusGeometry cut;
 
   /// A rectangle with corners cut by [cut].
-  const BeveledShape({required this.cut});
+  const BeveledShape(this.cut);
 
   @override
-  Path pathOf(Rect rect, {TextDirection? textDirection}) => toBorder().getOuterPath(rect, textDirection: textDirection);
+  Path pathOf({required Rect rect, TextDirection? textDirection}) =>
+      toBorder().getOuterPath(rect, textDirection: textDirection);
 
   @override
   OutlinedBorder toBorder([BorderSide side = BorderSide.none]) => BeveledRectangleBorder(side: side, borderRadius: cut);
 
   @override
-  Shape blendWith(Shape other, double t) => switch (other) {
-    BeveledShape(cut: final to) => BeveledShape(cut: BorderRadiusGeometry.lerp(cut, to, t) ?? to),
-    _ => super.blendWith(other, t),
+  Shape blendWith({required Shape other, required double t}) => switch (other) {
+    BeveledShape(cut: final to) => BeveledShape(BorderRadiusGeometry.lerp(cut, to, t) ?? to),
+    _ => super.blendWith(other: other, t: t),
   };
 
   @override

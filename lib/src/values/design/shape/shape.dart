@@ -83,7 +83,7 @@ sealed class Shape with Parity {
 
   /// The outline of the shape when it fills [rect], for content laid out in
   /// [textDirection].
-  Path pathOf(Rect rect, {TextDirection? textDirection});
+  Path pathOf({required Rect rect, TextDirection? textDirection});
 
   /// The border of Flutter that draws this shape with [side]; Fiber uses it
   /// to clip, to test a touch and to draw the focus ring.
@@ -98,9 +98,7 @@ sealed class Shape with Parity {
   /// ```dart
   /// const RoundedShape(BorderRadius.all(Radius.circular(8))).blendWith(const PillShape(), 0.5);
   /// ```
-  Shape blendWith(Shape other, double t) => PathShape(
-    path: _MorphPath(from: this, to: other, t: t),
-  );
+  Shape blendWith({required Shape other, required double t}) => PathShape(_MorphPath(from: this, to: other, t: t));
 
   /// The shape between [a] and [b] at [t], from 0, [a], to 1, [b].
   ///
@@ -110,10 +108,10 @@ sealed class Shape with Parity {
     if (a == null || b == null) return t < 0.5 ? a : b;
     if (a == b || t <= 0) return a;
     if (t >= 1) return b;
-    return a.blendWith(b, t);
+    return a.blendWith(other: b, t: t);
   }
 
-  static double? _lerpNullable(double? a, double? b, double t) =>
+  static double? _lerpNullable({required double? a, required double? b, required double t}) =>
       a == null && b == null ? null : (a ?? 0) + ((b ?? 0) - (a ?? 0)) * t;
 }
 
@@ -130,7 +128,7 @@ final class _Corner {
 }
 
 /// The outline of [rect] with [corners], top left first, clockwise.
-Path _cornersPath(Rect rect, List<_Corner> corners) {
+Path _cornersPath({required Rect rect, required List<_Corner> corners}) {
   final points = <Offset>[rect.topLeft, rect.topRight, rect.bottomRight, rect.bottomLeft];
   const incoming = <Offset>[Offset(0, -1), Offset(1, 0), Offset(0, 1), Offset(-1, 0)];
   const outgoing = <Offset>[Offset(1, 0), Offset(0, 1), Offset(-1, 0), Offset(0, -1)];
@@ -188,9 +186,15 @@ final class _MorphPath extends ShapePath {
   const _MorphPath({required this.from, required this.to, required this.t});
 
   @override
-  Path pathOf(Rect rect, {TextDirection? textDirection}) {
-    final start = samplePath(from.pathOf(rect, textDirection: textDirection), count: Shape._morphPoints);
-    final end = samplePath(to.pathOf(rect, textDirection: textDirection), count: Shape._morphPoints);
+  Path pathOf({required Rect rect, TextDirection? textDirection}) {
+    final start = samplePath(
+      path: from.pathOf(rect: rect, textDirection: textDirection),
+      count: Shape._morphPoints,
+    );
+    final end = samplePath(
+      path: to.pathOf(rect: rect, textDirection: textDirection),
+      count: Shape._morphPoints,
+    );
     return polygonPath(<Offset>[
       for (var index = 0; index < start.length; index++) Offset.lerp(start[index], end[index], t) ?? end[index],
     ]);
@@ -218,15 +222,19 @@ final class _ShapeBorder extends OutlinedBorder {
 
   @override
   Path getInnerPath(Rect rect, {TextDirection? textDirection}) =>
-      shape.pathOf(rect.deflate(side.strokeInset), textDirection: textDirection);
+      shape.pathOf(rect: rect.deflate(side.strokeInset), textDirection: textDirection);
 
   @override
-  Path getOuterPath(Rect rect, {TextDirection? textDirection}) => shape.pathOf(rect, textDirection: textDirection);
+  Path getOuterPath(Rect rect, {TextDirection? textDirection}) =>
+      shape.pathOf(rect: rect, textDirection: textDirection);
 
   @override
   void paint(Canvas canvas, Rect rect, {TextDirection? textDirection}) {
     if (side.style == BorderStyle.none || side.width == 0) return;
-    canvas.drawPath(shape.pathOf(rect.inflate(side.strokeOffset / 2), textDirection: textDirection), side.toPaint());
+    canvas.drawPath(
+      shape.pathOf(rect: rect.inflate(side.strokeOffset / 2), textDirection: textDirection),
+      side.toPaint(),
+    );
   }
 
   @override

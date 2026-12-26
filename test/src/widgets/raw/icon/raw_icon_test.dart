@@ -44,12 +44,15 @@ import '../../../../../tool/icons/glyph_sets.dart';
 import '../../../../../tool/icons/outline_reach.dart';
 
 const MobileValue<IconGlyph> _star = MobileValue<IconGlyph>(
-  android: IconGlyph(Icons.star, scale: 1.5),
-  ios: IconGlyph(IconData(0xf4b3, fontFamily: 'CupertinoIcons', fontPackage: 'cupertino_icons'), scale: 1.2),
+  android: IconGlyph(data: Icons.star, scale: 1.5),
+  ios: IconGlyph(
+    data: IconData(0xf4b3, fontFamily: 'CupertinoIcons', fontPackage: 'cupertino_icons'),
+    scale: 1.2,
+  ),
 );
 
 const IconGlyph _starOnIos = IconGlyph(
-  IconData(0xf4b3, fontFamily: 'CupertinoIcons', fontPackage: 'cupertino_icons'),
+  data: IconData(0xf4b3, fontFamily: 'CupertinoIcons', fontPackage: 'cupertino_icons'),
   scale: 1.2,
 );
 
@@ -70,7 +73,7 @@ void main() {
       variant: TargetPlatformVariant.only(TargetPlatform.iOS),
       (tester) async {
         // Act
-        await _pump(tester, RawIcon(_star.current, size: 30, color: const Color(0xFF112233)));
+        await _pump(tester, RawIcon(icon: _star.current, size: 30, color: const Color(0xFF112233)));
 
         // Assert
         final icon = tester.widget<Icon>(find.byType(Icon));
@@ -85,7 +88,7 @@ void main() {
       tester,
     ) async {
       // Act
-      await _pump(tester, RawIcon(_star.current, size: 24, color: const Color(0xFF000000)));
+      await _pump(tester, RawIcon(icon: _star.current, size: 24, color: const Color(0xFF000000)));
 
       // Assert
       expect(tester.widget<Icon>(find.byType(Icon)).icon, Icons.star);
@@ -94,7 +97,7 @@ void main() {
 
     testWidgets('draws the glyph as its font does when isScaleUsed is off', (tester) async {
       // Arrange
-      const icon = RawIcon(_starOnIos, size: 24, color: Color(0xFF000000), isScaleUsed: false);
+      const icon = RawIcon(icon: _starOnIos, size: 24, color: Color(0xFF000000), isScaleUsed: false);
 
       // Act
       await _pump(tester, icon);
@@ -105,7 +108,7 @@ void main() {
 
     testWidgets('gives a screen reader its label and keeps the square of its size', (tester) async {
       // Arrange
-      const icon = RawIcon(_starOnIos, size: 24, color: Color(0xFF000000), semanticLabel: 'Favorite');
+      const icon = RawIcon(icon: _starOnIos, size: 24, color: Color(0xFF000000), semanticLabel: 'Favorite');
 
       // Act
       await _pump(tester, const Center(child: icon));
@@ -199,7 +202,7 @@ void main() {
           for (final glyph in icons) {
             final ink = await GlyphInk.measure(
               tester,
-              RawIcon(glyph, size: GlyphInk.side, color: const Color(0xFF000000)),
+              RawIcon(icon: glyph, size: GlyphInk.side, color: const Color(0xFF000000)),
             );
             final outline = _reachOf(glyph, fonts: fonts, isApple: Platform.isMacOS);
             if ((ink.reach - outline).abs() > 1.5) {

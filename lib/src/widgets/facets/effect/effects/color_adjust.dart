@@ -69,6 +69,11 @@ final class ColorAdjust with Parity {
   /// The opacity as a factor, from 0, invisible, to 1, as it is.
   final double? opacity;
 
+  /// No change.
+  static const ColorAdjust identity = ColorAdjust();
+
+  static const List<double> _identityMatrix = <double>[1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0];
+
   /// Each value left unset unless given.
   const ColorAdjust({
     this.brightness,
@@ -80,11 +85,6 @@ final class ColorAdjust with Parity {
     this.invert,
     this.opacity,
   });
-
-  /// No change.
-  static const ColorAdjust identity = ColorAdjust();
-
-  static const List<double> _identityMatrix = <double>[1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0];
 
   /// Whether it changes nothing.
   bool get isIdentity {
@@ -100,71 +100,35 @@ final class ColorAdjust with Parity {
   List<double> toMatrix() {
     var matrix = _identityMatrix;
     final brightness = this.brightness;
-    if (brightness != null) matrix = _times(_scale(brightness), matrix);
+    if (brightness != null) matrix = _times(a: _scale(brightness), b: matrix);
     final contrast = this.contrast;
     if (contrast != null) {
       final offset = (0.5 - 0.5 * contrast) * 255;
-      matrix = _times(<double>[
-        contrast,
-        0,
-        0,
-        0,
-        offset,
-        0,
-        contrast,
-        0,
-        0,
-        offset,
-        0,
-        0,
-        contrast,
-        0,
-        offset,
-        0,
-        0,
-        0,
-        1,
-        0,
-      ], matrix);
+      matrix = _times(
+        a: <double>[contrast, 0, 0, 0, offset, 0, contrast, 0, 0, offset, 0, 0, contrast, 0, offset, 0, 0, 0, 1, 0],
+        b: matrix,
+      );
     }
     final saturation = this.saturation;
-    if (saturation != null) matrix = _times(_saturate(saturation), matrix);
+    if (saturation != null) matrix = _times(a: _saturate(saturation), b: matrix);
     final hue = hueRotateTurns;
-    if (hue != null) matrix = _times(_hueRotate(hue * 2 * math.pi), matrix);
+    if (hue != null) matrix = _times(a: _hueRotate(hue * 2 * math.pi), b: matrix);
     final grayscale = this.grayscale;
-    if (grayscale != null) matrix = _times(_saturate(1 - grayscale.clamp(0, 1)), matrix);
+    if (grayscale != null) matrix = _times(a: _saturate(1 - grayscale.clamp(0, 1)), b: matrix);
     final sepia = this.sepia;
-    if (sepia != null) matrix = _times(_sepia(sepia.clamp(0, 1).toDouble()), matrix);
+    if (sepia != null) matrix = _times(a: _sepia(sepia.clamp(0, 1).toDouble()), b: matrix);
     final invert = this.invert;
     if (invert != null) {
       final factor = 1 - 2 * invert;
       final offset = invert * 255;
-      matrix = _times(<double>[
-        factor,
-        0,
-        0,
-        0,
-        offset,
-        0,
-        factor,
-        0,
-        0,
-        offset,
-        0,
-        0,
-        factor,
-        0,
-        offset,
-        0,
-        0,
-        0,
-        1,
-        0,
-      ], matrix);
+      matrix = _times(
+        a: <double>[factor, 0, 0, 0, offset, 0, factor, 0, 0, offset, 0, 0, factor, 0, offset, 0, 0, 0, 1, 0],
+        b: matrix,
+      );
     }
     final opacity = this.opacity;
     if (opacity != null) {
-      matrix = _times(<double>[1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, opacity, 0], matrix);
+      matrix = _times(a: <double>[1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, opacity, 0], b: matrix);
     }
     return matrix;
   }
@@ -174,17 +138,17 @@ final class ColorAdjust with Parity {
 
   /// The change between [a] and [b] at [t], from 0, [a], to 1, [b].
   factory ColorAdjust.lerp(ColorAdjust a, ColorAdjust b, double t) => ColorAdjust(
-    brightness: _lerp(a.brightness, b.brightness, 1, t),
-    contrast: _lerp(a.contrast, b.contrast, 1, t),
-    saturation: _lerp(a.saturation, b.saturation, 1, t),
-    hueRotateTurns: _lerp(a.hueRotateTurns, b.hueRotateTurns, 0, t),
-    grayscale: _lerp(a.grayscale, b.grayscale, 0, t),
-    sepia: _lerp(a.sepia, b.sepia, 0, t),
-    invert: _lerp(a.invert, b.invert, 0, t),
-    opacity: _lerp(a.opacity, b.opacity, 1, t),
+    brightness: _lerp(a: a.brightness, b: b.brightness, neutral: 1, t: t),
+    contrast: _lerp(a: a.contrast, b: b.contrast, neutral: 1, t: t),
+    saturation: _lerp(a: a.saturation, b: b.saturation, neutral: 1, t: t),
+    hueRotateTurns: _lerp(a: a.hueRotateTurns, b: b.hueRotateTurns, neutral: 0, t: t),
+    grayscale: _lerp(a: a.grayscale, b: b.grayscale, neutral: 0, t: t),
+    sepia: _lerp(a: a.sepia, b: b.sepia, neutral: 0, t: t),
+    invert: _lerp(a: a.invert, b: b.invert, neutral: 0, t: t),
+    opacity: _lerp(a: a.opacity, b: b.opacity, neutral: 1, t: t),
   );
 
-  static double? _lerp(double? a, double? b, double neutral, double t) =>
+  static double? _lerp({required double? a, required double? b, required double neutral, required double t}) =>
       a == null && b == null ? null : (a ?? neutral) + ((b ?? neutral) - (a ?? neutral)) * t;
 
   static List<double> _scale(double factor) => <double>[
@@ -285,7 +249,7 @@ final class ColorAdjust with Parity {
 
   /// [a] applied after [b]: both 4 by 5, as rows of a 5 by 5 matrix whose
   /// last row is 0 0 0 0 1.
-  static List<double> _times(List<double> a, List<double> b) => <double>[
+  static List<double> _times({required List<double> a, required List<double> b}) => <double>[
     for (var row = 0; row < 4; row++)
       for (var column = 0; column < 5; column++)
         a[row * 5] * b[column] +

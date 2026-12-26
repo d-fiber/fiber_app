@@ -47,7 +47,7 @@ enum FacetKind {
   ///
   /// Held by `SizingFacet`, set through the mixin `HasSizing`.
   sizing(
-    'sizing',
+    parameterName: 'sizing',
     families: PlatformFamily.values,
     fields: <String>[
       'width',
@@ -80,7 +80,7 @@ enum FacetKind {
   ///
   /// Held by `SpacingFacet`, set through the mixin `HasSpacing`.
   spacing(
-    'spacing',
+    parameterName: 'spacing',
     families: PlatformFamily.values,
     fields: <String>[
       'padding',
@@ -109,7 +109,7 @@ enum FacetKind {
   ///
   /// Held by `LayoutFacet`, set through the mixin `HasLayout`.
   layout(
-    'layout',
+    parameterName: 'layout',
     families: PlatformFamily.values,
     fields: <String>[
       'leadingGap',
@@ -137,13 +137,13 @@ enum FacetKind {
   /// The outline of a widget, which may change with the state and morphs from one to the next.
   ///
   /// Held by `ShapeFacet`, set through the mixin `HasShape`.
-  shape('shape', families: PlatformFamily.values, fields: <String>['shape']),
+  shape(parameterName: 'shape', families: PlatformFamily.values, fields: <String>['shape']),
 
   /// What a widget is painted with under its content, per state: a color, a gradient, an image or several of them.
   ///
   /// Held by `BackgroundFacet`, set through the mixin `HasBackground`.
   background(
-    'background',
+    parameterName: 'background',
     families: PlatformFamily.values,
     fields: <String>['fill', 'blendMode', 'area', 'isIsolated', 'isFixedToViewport'],
   ),
@@ -152,7 +152,7 @@ enum FacetKind {
   ///
   /// Held by `BorderFacet`, set through the mixin `HasBorder`.
   border(
-    'border',
+    parameterName: 'border',
     families: PlatformFamily.values,
     fields: <String>['sides', 'isPaintedOverContent', 'offset', 'rings', 'image'],
   ),
@@ -161,7 +161,7 @@ enum FacetKind {
   ///
   /// Held by `FocusRingFacet`, set through the mixin `HasFocusRing`.
   focusRing(
-    'focusRing',
+    parameterName: 'focusRing',
     families: PlatformFamily.values,
     fields: <String>[
       'color',
@@ -182,14 +182,14 @@ enum FacetKind {
   /// The shadows of a widget, per state: outside of it, inside of it, or from an elevation.
   ///
   /// Held by `ShadowFacet`, set through the mixin `HasShadow`.
-  shadow('shadow', families: PlatformFamily.values, fields: <String>['layers', 'isKnockedOut']),
+  shadow(parameterName: 'shadow', families: PlatformFamily.values, fields: <String>['layers', 'isKnockedOut']),
 
   /// The effects drawn over a widget, per state: its opacity, a change of size or turn, filters, a mask, the frosted
   /// glass behind it, how it cuts its content and a shimmer.
   ///
   /// Held by `EffectsFacet`, set through the mixin `HasEffects`.
   effects(
-    'effects',
+    parameterName: 'effects',
     families: PlatformFamily.values,
     fields: <String>[
       'opacity',
@@ -210,7 +210,7 @@ enum FacetKind {
   ///
   /// Held by `GridFacet`, set through the mixin `HasGrid`.
   grid(
-    'grid',
+    parameterName: 'grid',
     families: PlatformFamily.values,
     fields: <String>[
       'columns',
@@ -232,7 +232,7 @@ enum FacetKind {
   ///
   /// Held by `TableFacet`, set through the mixin `HasTable`.
   table(
-    'table',
+    parameterName: 'table',
     families: PlatformFamily.values,
     fields: <String>[
       'columnWidths',
@@ -251,7 +251,7 @@ enum FacetKind {
   ///
   /// Held by `PlaceholderFacet`, set through the mixin `HasPlaceholder`.
   placeholder(
-    'placeholder',
+    parameterName: 'placeholder',
     families: PlatformFamily.values,
     fields: <String>['isRedacted', 'lineHeightRatio', 'radius', 'fill', 'shimmer', 'isLastLineShortened'],
   ),
@@ -260,7 +260,7 @@ enum FacetKind {
   ///
   /// Held by `ForegroundFacet`, set through the mixin `HasForeground`.
   foreground(
-    'foreground',
+    parameterName: 'foreground',
     families: PlatformFamily.values,
     fields: <String>[
       'color',
@@ -288,7 +288,7 @@ enum FacetKind {
   ///
   /// Held by `TypographyFacet`, set through the mixin `HasTypography`.
   typography(
-    'typography',
+    parameterName: 'typography',
     families: PlatformFamily.values,
     fields: <String>[
       'style',
@@ -326,13 +326,13 @@ enum FacetKind {
   /// The feedback a widget draws while it is touched, as a list of effects that combine; an empty list draws none.
   ///
   /// Held by `FeedbackFacet`, set through the mixin `HasFeedback`.
-  feedback('feedback', families: PlatformFamily.values, fields: <String>['effects']),
+  feedback(parameterName: 'feedback', families: PlatformFamily.values, fields: <String>['effects']),
 
   /// How a widget makes a phone vibrate.
   ///
   /// Held by `HapticsFacet`, set through the mixin `HasHaptics`.
   haptics(
-    'haptics',
+    parameterName: 'haptics',
     families: <PlatformFamily>[PlatformFamily.mobile],
     fields: <String>['rules', 'sound', 'minInterval', 'pattern'],
   ),
@@ -341,7 +341,7 @@ enum FacetKind {
   ///
   /// Held by `MotionFacet`, set through the mixin `HasMotion`.
   motion(
-    'motion',
+    parameterName: 'motion',
     families: PlatformFamily.values,
     fields: <String>[
       'spatial',
@@ -366,7 +366,7 @@ enum FacetKind {
   ///
   /// Held by `PointerFacet`, set through the mixin `HasPointer`.
   pointer(
-    'pointer',
+    parameterName: 'pointer',
     families: <PlatformFamily>[PlatformFamily.desktop, PlatformFamily.web],
     fields: <String>['cursor', 'tooltip', 'isOpaque', 'isContextMenuEnabled'],
   ),
@@ -375,7 +375,7 @@ enum FacetKind {
   ///
   /// Held by `KeyboardFacet`, set through the mixin `HasKeyboard`.
   keyboard(
-    'keyboard',
+    parameterName: 'keyboard',
     families: <PlatformFamily>[PlatformFamily.desktop, PlatformFamily.web],
     fields: <String>[
       'shortcuts',
@@ -400,7 +400,7 @@ enum FacetKind {
   ///
   /// Held by `ActivationFacet`, set through the mixin `HasActivation`.
   activation(
-    'activation',
+    parameterName: 'activation',
     families: PlatformFamily.values,
     fields: <String>[
       'hitTestBehavior',
@@ -429,7 +429,7 @@ enum FacetKind {
   ///
   /// Held by `AccessibilityFacet`, set through the mixin `HasAccessibility`.
   accessibility(
-    'accessibility',
+    parameterName: 'accessibility',
     families: PlatformFamily.values,
     fields: <String>[
       'label',
@@ -461,13 +461,17 @@ enum FacetKind {
   /// The sounds a widget plays, such as a click on a toggle.
   ///
   /// Held by `SoundFacet`, set through the mixin `HasSound`.
-  sound('sound', families: PlatformFamily.values, fields: <String>['rules', 'volume', 'isSilentModeRespected']),
+  sound(
+    parameterName: 'sound',
+    families: PlatformFamily.values,
+    fields: <String>['rules', 'volume', 'isSilentModeRespected'],
+  ),
 
   /// How the icons of a widget move and which form they take.
   ///
   /// Held by `SymbolFacet`, set through the mixin `HasSymbol`.
   symbol(
-    'symbol',
+    parameterName: 'symbol',
     families: PlatformFamily.values,
     fields: <String>['effect', 'effectTrigger', 'repeatCount', 'variant'],
   ),
@@ -476,7 +480,7 @@ enum FacetKind {
   ///
   /// Held by `AttentionFacet`, set through the mixin `HasAttention`.
   attention(
-    'attention',
+    parameterName: 'attention',
     families: PlatformFamily.values,
     fields: <String>['kind', 'interval', 'repeatCount', 'stopAfter', 'isEssential'],
   ),
@@ -485,13 +489,13 @@ enum FacetKind {
   /// well.
   ///
   /// Held by `StateEventFacet`, set through the mixin `HasStateEvent`.
-  stateEvent('stateEvent', families: PlatformFamily.values, fields: <String>['rules']),
+  stateEvent(parameterName: 'stateEvent', families: PlatformFamily.values, fields: <String>['rules']),
 
   /// How a widget flies from one place to another when the screen changes, such as a card that opens into its page.
   ///
   /// Held by `SharedTransitionFacet`, set through the mixin `HasSharedTransition`.
   sharedTransition(
-    'sharedTransition',
+    parameterName: 'sharedTransition',
     families: PlatformFamily.values,
     fields: <String>['id', 'motion', 'isContentMorphed', 'isPlaceholderKept', 'flightZIndex', 'flightClip'],
   ),
@@ -500,7 +504,7 @@ enum FacetKind {
   ///
   /// Held by `ScrollFacet`, set through the mixin `HasScroll`.
   scroll(
-    'scroll',
+    parameterName: 'scroll',
     families: PlatformFamily.values,
     fields: <String>[
       'physics',
@@ -531,7 +535,7 @@ enum FacetKind {
   ///
   /// Held by `ScrollEffectFacet`, set through the mixin `HasScrollEffect`.
   scrollEffect(
-    'scrollEffect',
+    parameterName: 'scrollEffect',
     families: PlatformFamily.values,
     fields: <String>[
       'parallax',
@@ -547,7 +551,7 @@ enum FacetKind {
   ///
   /// Held by `RefreshFacet`, set through the mixin `HasRefresh`.
   refresh(
-    'refresh',
+    parameterName: 'refresh',
     families: PlatformFamily.values,
     fields: <String>[
       'kind',
@@ -565,7 +569,7 @@ enum FacetKind {
   ///
   /// Held by `OverlayFacet`, set through the mixin `HasOverlay`.
   overlay(
-    'overlay',
+    parameterName: 'overlay',
     families: PlatformFamily.values,
     fields: <String>[
       'barrier',
@@ -604,13 +608,13 @@ enum FacetKind {
   /// Where a widget is placed next to the one it follows: a badge, a menu, a popover.
   ///
   /// Held by `AnchorFacet`, set through the mixin `HasAnchor`.
-  anchor('anchor', families: PlatformFamily.values, fields: <String>['anchor']),
+  anchor(parameterName: 'anchor', families: PlatformFamily.values, fields: <String>['anchor']),
 
   /// The track, the thumb and the marks of a switch, a checkbox, a slider, a progress bar or a loader.
   ///
   /// Held by `IndicatorFacet`, set through the mixin `HasIndicator`.
   indicator(
-    'indicator',
+    parameterName: 'indicator',
     families: PlatformFamily.values,
     fields: <String>[
       'trackSize',
@@ -649,7 +653,7 @@ enum FacetKind {
   ///
   /// Held by `PageIndicatorFacet`, set through the mixin `HasPageIndicator`.
   pageIndicator(
-    'pageIndicator',
+    parameterName: 'pageIndicator',
     families: PlatformFamily.values,
     fields: <String>['dotSize', 'activeDotSize', 'dotSpacing', 'dotShape', 'dotFill', 'effect', 'maxVisibleDots'],
   ),
@@ -658,7 +662,7 @@ enum FacetKind {
   ///
   /// Held by `InputFacet`, set through the mixin `HasInput`.
   input(
-    'input',
+    parameterName: 'input',
     families: PlatformFamily.values,
     fields: <String>[
       'cursorColor',
@@ -697,7 +701,7 @@ enum FacetKind {
   ///
   /// Held by `ImageFacet`, set through the mixin `HasImage`.
   image(
-    'image',
+    parameterName: 'image',
     families: PlatformFamily.values,
     fields: <String>[
       'fit',
@@ -720,7 +724,7 @@ enum FacetKind {
   ///
   /// Held by `SeparatorFacet`, set through the mixin `HasSeparator`.
   separator(
-    'separator',
+    parameterName: 'separator',
     families: PlatformFamily.values,
     fields: <String>[
       'color',
@@ -745,7 +749,7 @@ enum FacetKind {
   ///
   /// Held by `DragFacet`, set through the mixin `HasDrag`.
   drag(
-    'drag',
+    parameterName: 'drag',
     families: PlatformFamily.values,
     fields: <String>[
       'directions',
@@ -769,7 +773,7 @@ enum FacetKind {
   ///
   /// Held by `SwipeActionsFacet`, set through the mixin `HasSwipeActions`.
   swipeActions(
-    'swipeActions',
+    parameterName: 'swipeActions',
     families: PlatformFamily.values,
     fields: <String>[
       'revealMode',
@@ -786,7 +790,7 @@ enum FacetKind {
   ///
   /// Held by `PreviewFacet`, set through the mixin `HasPreview`.
   preview(
-    'preview',
+    parameterName: 'preview',
     families: PlatformFamily.values,
     fields: <String>['liftScale', 'background', 'previewShape', 'motion', 'isMenuAttached'],
   ),
@@ -795,7 +799,7 @@ enum FacetKind {
   ///
   /// Held by `CollapseFacet`, set through the mixin `HasCollapse`.
   collapse(
-    'collapse',
+    parameterName: 'collapse',
     families: PlatformFamily.values,
     fields: <String>['chevronRotation', 'chevronPosition', 'isStateKept', 'headerTapArea'],
   ),
@@ -804,7 +808,7 @@ enum FacetKind {
   ///
   /// Held by `WindowFacet`, set through the mixin `HasWindow`.
   window(
-    'window',
+    parameterName: 'window',
     families: <PlatformFamily>[PlatformFamily.desktop],
     fields: <String>['material', 'titleBarStyle', 'isFullSizeContent', 'cornerPreference', 'trafficLightsOffset'],
   ),
@@ -813,7 +817,7 @@ enum FacetKind {
   ///
   /// Held by `SystemBarsFacet`, set through the mixin `HasSystemBars`.
   systemBars(
-    'systemBars',
+    parameterName: 'systemBars',
     families: <PlatformFamily>[PlatformFamily.mobile],
     fields: <String>[
       'statusBarIconBrightness',
@@ -835,7 +839,7 @@ enum FacetKind {
   /// The names of the fields of the facet, in the order they are declared.
   final List<String> fields;
 
-  const FacetKind(this.parameterName, {required this.families, required this.fields});
+  const FacetKind({required this.parameterName, required this.families, required this.fields});
 
   /// Whether the facet is written for an app of [family].
   bool isWrittenFor(PlatformFamily family) => families.contains(family);

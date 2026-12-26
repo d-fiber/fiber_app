@@ -50,12 +50,9 @@ bool get isClickCursorShown => ShownTheme.current.family.isPointerUsed;
 /// withClickCursor(GestureDetector(onTap: onTap, child: label), isEnabled: isEnabled);
 /// ```
 @internal
-Widget withClickCursor(Widget child, {required bool isEnabled}) {
+Widget withClickCursor({required Widget child, required bool isEnabled}) {
   if (!isClickCursorShown) return child;
-  return MouseRegion(
-    cursor: _clickCursor(isEnabled: isEnabled),
-    child: child,
-  );
+  return MouseRegion(cursor: _clickCursor(isEnabled), child: child);
 }
 
 /// The cursor of a link inside a text: the hand when [isEnabled], the
@@ -68,7 +65,6 @@ Widget withClickCursor(Widget child, {required bool isEnabled}) {
 /// TextSpan(text: text, recognizer: recognizer, mouseCursor: spanClickCursor(isEnabled: isEnabled));
 /// ```
 @internal
-MouseCursor spanClickCursor({required bool isEnabled}) =>
-    isClickCursorShown ? _clickCursor(isEnabled: isEnabled) : MouseCursor.defer;
+MouseCursor spanClickCursor(bool isEnabled) => isClickCursorShown ? _clickCursor(isEnabled) : MouseCursor.defer;
 
-MouseCursor _clickCursor({required bool isEnabled}) => isEnabled ? SystemMouseCursors.click : SystemMouseCursors.basic;
+MouseCursor _clickCursor(bool isEnabled) => isEnabled ? SystemMouseCursors.click : SystemMouseCursors.basic;

@@ -60,7 +60,6 @@ final class SurfaceFeedback extends ChangeNotifier {
 
   /// The time a ripple fades in when its effect names no motion: the one of the ripples of Android.
   static const Duration rippleFade = Duration(milliseconds: 150);
-
   late final AnimationController _scale = _controller();
   late final CurvedAnimation _scaleCurve = CurvedAnimation(parent: _scale, curve: Curves.linear);
   late final AnimationController _opacity = _controller();
@@ -83,7 +82,7 @@ final class SurfaceFeedback extends ChangeNotifier {
   double? _scaleTarget;
 
   /// The feedback of a surface, none until [update] gives its effects.
-  SurfaceFeedback({required this.vsync});
+  SurfaceFeedback(this.vsync);
 
   /// Reads [effects], the feedback of the style, and whether the system asks for less motion.
   void update({required List<FeedbackEffect> effects, required bool isMotionReduced}) {
@@ -105,10 +104,10 @@ final class SurfaceFeedback extends ChangeNotifier {
           ? const AlwaysStoppedAnimation<double>(1)
           : Tween<double>(begin: 1, end: target).animate(_scaleCurve);
     }
-    _opacityCurve = _configure(_opacity, _first<OpacityFeedback>()?.motion);
-    _squishCurve = _configure(_squish, _first<SquishFeedback>()?.motion);
-    _tiltCurve = _configure(_tilt, _first<TiltFeedback>()?.motion);
-    _highlightCurve = _configure(_highlight, _first<HighlightFeedback>()?.motion);
+    _opacityCurve = _configure(controller: _opacity, spec: _first<OpacityFeedback>()?.motion);
+    _squishCurve = _configure(controller: _squish, spec: _first<SquishFeedback>()?.motion);
+    _tiltCurve = _configure(controller: _tilt, spec: _first<TiltFeedback>()?.motion);
+    _highlightCurve = _configure(controller: _highlight, spec: _first<HighlightFeedback>()?.motion);
   }
 
   /// The scale of the surface, its bounce; 1 at rest and when the system asks for less motion.
@@ -182,7 +181,7 @@ final class SurfaceFeedback extends ChangeNotifier {
   }
 
   /// Starts the press at [position] on a surface of [size].
-  void pressDown(Offset position, Size size) {
+  void pressDown({required Offset position, required Size size}) {
     _isPressed = true;
     _pressedAt = clock.now();
     _highlightRelease?.cancel();
@@ -288,7 +287,7 @@ final class SurfaceFeedback extends ChangeNotifier {
     return motion.spring == null ? motion : SurfaceMotion(duration: motion.duration, curve: Curves.easeOut);
   }
 
-  Curve _configure(AnimationController controller, MotionSpec? spec) {
+  Curve _configure({required AnimationController controller, required MotionSpec? spec}) {
     final motion = _motionOf(spec);
     controller.duration = motion.duration;
     return motion.curve;

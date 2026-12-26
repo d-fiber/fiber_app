@@ -49,8 +49,8 @@ import 'package:flutter/widgets.dart';
 /// withSurfaceTooltip(context, message: 'Save', style: pointer.tooltip, child: surface);
 /// ```
 @internal
-Widget withSurfaceTooltip(
-  BuildContext context, {
+Widget withSurfaceTooltip({
+  required BuildContext context,
   required String message,
   required TooltipStyle? style,
   required Widget child,
@@ -74,7 +74,7 @@ Widget withSurfaceTooltip(
       verticalOffset: position.targetSize.height / 2 + offset,
       preferBelow: style?.isBelowPreferred ?? true,
     ),
-    tooltipBuilder: (context, animation) => FadeTransition(
+    tooltipBuilder: (_, animation) => FadeTransition(
       opacity: animation,
       child: _TooltipBox(message: message, style: style),
     ),
@@ -93,7 +93,7 @@ final class _TooltipBox extends StatefulWidget {
 }
 
 final class _TooltipBoxState extends State<_TooltipBox> {
-  late final SurfaceImages _images = SurfaceImages(onChanged: () => setState(() {}));
+  late final SurfaceImages _images = SurfaceImages(() => setState(() {}));
 
   @override
   void dispose() {
@@ -120,7 +120,7 @@ final class _TooltipBoxState extends State<_TooltipBox> {
       child: ConstrainedBox(
         constraints: BoxConstraints(maxWidth: style?.maxWidth ?? double.infinity, minHeight: style?.minHeight ?? 0),
         child: CustomPaint(
-          painter: SurfaceBackPainter(surface),
+          painter: SurfaceBackPainter(surface: surface),
           child: Padding(
             padding: style?.padding ?? EdgeInsets.zero,
             child: Text(

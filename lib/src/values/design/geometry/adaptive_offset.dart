@@ -52,11 +52,11 @@ final class AdaptiveOffset with Parity {
   /// Whether the move across follows the reading direction.
   final bool? isDirectional;
 
-  /// The values given, the others left unset.
-  const AdaptiveOffset({required this.dx, required this.dy, this.isFractional, this.isDirectional});
-
   /// No move.
   static const AdaptiveOffset zero = AdaptiveOffset(dx: 0, dy: 0);
+
+  /// The values given, the others left unset.
+  const AdaptiveOffset({required this.dx, required this.dy, this.isFractional, this.isDirectional});
 
   /// The move in logical pixels, for a widget of [size] in [textDirection].
   Offset resolve({required Size size, required TextDirection textDirection}) {

@@ -90,7 +90,7 @@ abstract base class FamilyTheme<F extends FamilyFonts, I extends FamilyInteracti
 
   @override
   TextStyle get textStyle =>
-      DefaultFont.of(_family, platform: ShownTheme.current.platform).copyWith(color: _colors.text.primary);
+      DefaultFont.of(family: _family, platform: ShownTheme.current.platform).copyWith(color: _colors.text.primary);
 
   @override
   ThemeFontFamily get fontFamily => _fonts.family;

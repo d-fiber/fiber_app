@@ -63,7 +63,10 @@ final class UnusedAssetsCommand extends AssetsCommand {
       console.out.writeln('Every asset is used.');
       return CommandExit.success;
     }
-    console.writeList(title: '${unused.length} unused assets:', items: [for (final file in unused) file.path]);
+    console.writeList(
+      title: '${unused.length} unused assets:',
+      items: unused.map<String>((file) => file.path).toList(),
+    );
     return input.options.isFailingOnUnused ? CommandExit.unusedFound : CommandExit.success;
   }
 }

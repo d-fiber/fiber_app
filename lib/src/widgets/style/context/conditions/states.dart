@@ -337,9 +337,7 @@ final class States<T extends Object> with Parity {
     final variants = this.variants;
     if (variants != null) {
       for (final variant in variants) {
-        if (variant.when.matches(context)) {
-          return variant.value.resolve(context);
-        }
+        if (variant.when.matches(context)) return variant.value.resolve(context);
       }
     }
     return resolveStates(context.states);
@@ -349,16 +347,12 @@ final class States<T extends Object> with Parity {
   T resolveStates(ActiveStates states) {
     for (final state in StyleState.layerOrder) {
       final layer = layerOf(state);
-      if (layer != null && states.isActive(state)) {
-        return layer.resolve(states);
-      }
+      if (layer != null && states.isActive(state)) return layer.resolve(states);
     }
     final custom = this.custom;
     if (custom != null) {
       for (final layer in custom) {
-        if (states.isCustomActive(layer.state)) {
-          return layer.values.resolve(states);
-        }
+        if (states.isCustomActive(layer.state)) return layer.values.resolve(states);
       }
     }
     return base.resolve(states);

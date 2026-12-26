@@ -75,8 +75,6 @@ export 'package:fiber_app/src/state/debug/service/service_extensions.dart'
 ///
 /// DevTools reads the same stats through [statsExtension].
 final class ProviderDebug {
-  const ProviderDebug._();
-
   /// The service extension returning [toJson].
   static const statsExtension = providerStatsExtension;
 
@@ -121,6 +119,8 @@ final class ProviderDebug {
   /// The color of the flashes of the `ProviderOpacity` and `ProviderPaint`
   /// updates in the rebuild overlay. Builders use [RebuildReason.color].
   static const Color renderUpdateColor = providerRenderUpdateColor;
+
+  const ProviderDebug._();
 
   /// Whether [isExplainingRebuilds] also prints the first build of each
   /// `ProviderBuilder`. `false` by default: a screen would print one line

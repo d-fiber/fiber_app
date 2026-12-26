@@ -107,8 +107,8 @@ final class RawIcon extends StatefulWidget {
   final Object? animateOn;
 
   /// [icon], [size] wide, in [color].
-  const RawIcon(
-    this.icon, {
+  const RawIcon({
+    required this.icon,
     required this.color,
     double? size,
     super.key,
@@ -174,7 +174,7 @@ final class _RawIconState extends State<RawIcon> with SingleTickerProviderStateM
     final animation = widget.animation;
     final isChanged = widget.animateOn != oldWidget.animateOn;
     if (animation != null && !animation.isRepeating && isChanged && !_isMotionReduced) {
-      _play(animation, leaving: oldWidget);
+      _play(animation: animation, leaving: oldWidget);
     }
     _follow();
   }
@@ -192,13 +192,13 @@ final class _RawIconState extends State<RawIcon> with SingleTickerProviderStateM
     if (!_isPlaying || animation == null || controller == null) return _glyphOf(widget);
     return AnimatedBuilder(
       animation: controller,
-      builder: (context, _) => _frame(animation, progress: controller.value),
+      builder: (_, _) => _frame(animation: animation, progress: controller.value),
     );
   }
 
   /// Plays [animation] once from its start, [leaving] the icon a flip turns
   /// away from.
-  void _play(IconAnimation animation, {required RawIcon leaving}) {
+  void _play({required IconAnimation animation, required RawIcon leaving}) {
     _leaving = leaving;
     _isRepeating = false;
     _isPlaying = true;
@@ -247,7 +247,7 @@ final class _RawIconState extends State<RawIcon> with SingleTickerProviderStateM
   }
 
   /// The icon at [progress] of [animation], from 0 to 1.
-  Widget _frame(IconAnimation animation, {required double progress}) {
+  Widget _frame({required IconAnimation animation, required double progress}) {
     switch (animation.motion) {
       case IconMotion.pop:
         return Transform.scale(scale: _pop.transform(progress), child: _glyphOf(widget));

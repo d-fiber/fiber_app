@@ -51,7 +51,6 @@ import 'package:flutter/painting.dart';
 final class ShownTheme {
   /// What the root of the app shows now.
   static final ShownTheme current = ShownTheme._();
-
   bool _isDark = false;
   bool? _scopedDark;
   InterfaceLevel? _scopedInterfaceLevel;

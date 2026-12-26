@@ -105,10 +105,10 @@ final class RawIconButton extends StatelessWidget {
     isSelected: isSelected,
     tooltip: tooltip,
     focusNode: focusNode,
-    builder: (context, status) => ButtonSwap(
+    builder: (_, status) => ButtonSwap(
       isSecondShown: status.isLoaderShown,
       first: icon,
-      second: loader ?? buttonSpinnerOf(style, context: status.context),
+      second: loader ?? buttonSpinnerOf(style: style, context: status.context),
       motion: style.motion,
       isFirstSizeKept: true,
     ),

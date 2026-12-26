@@ -98,7 +98,7 @@ final class ModelTestFailure {
   ];
 
   /// The minimal failing sequence, one line per step with its random draws.
-  List<String> get steps => [for (final step in _log) step.describe()];
+  List<String> get steps => _log.map((step) => step.describe()).toList();
 
   /// What failed, such as `invariant #1 failed after step 3 (toggle)`.
   String get reason => _failure.reason;

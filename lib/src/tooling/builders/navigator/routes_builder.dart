@@ -60,7 +60,10 @@ final class RoutesBuilder implements Builder {
     final package = buildStep.inputId.package;
     final pubspec = AssetId(package, 'pubspec.yaml');
     final yaml = await buildStep.canRead(pubspec) ? await buildStep.readAsString(pubspec) : null;
-    await buildStep.writeAsString(AssetId(package, _output), writeRoutes(views, entryLibrary: entryLibraryOf(yaml)));
+    await buildStep.writeAsString(
+      AssetId(package, _output),
+      writeRoutes(found: views, entryLibrary: entryLibraryOf(yaml)),
+    );
   }
 
   /// The views saved in [asset] by the first pass.

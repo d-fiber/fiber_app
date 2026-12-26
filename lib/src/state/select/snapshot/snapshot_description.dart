@@ -62,9 +62,7 @@ String _describe({required Object? snapshot, required int depth}) {
     String() => "'$snapshot'",
     _ => _describePlain(snapshot),
   };
-  if (text.length > _maxLength) {
-    return '${text.substring(0, _maxLength - 1)}...';
-  }
+  if (text.length > _maxLength) return '${text.substring(0, _maxLength - 1)}...';
   return text;
 }
 
@@ -75,7 +73,7 @@ String _describeIterable({required Type kind, required String inner}) {
 }
 
 String _describeElements({required List<Object?> elements, required int depth}) {
-  final shown = [for (final element in elements.take(_maxElements)) _describe(snapshot: element, depth: depth + 1)];
+  final shown = elements.take(_maxElements).map((element) => _describe(snapshot: element, depth: depth + 1)).toList();
   if (elements.length > _maxElements) {
     shown.add('... ${elements.length - _maxElements} more');
   }

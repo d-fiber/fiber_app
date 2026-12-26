@@ -39,7 +39,7 @@ import 'package:material_ui/material_ui.dart';
 /// and the thickness of the scroll bars from its interaction, so that a
 /// widget of Material looks like the rest of the app.
 @internal
-ThemeData materialThemeOf(AppTheme theme, {required bool isDark}) => ThemeData(
+ThemeData materialThemeOf({required AppTheme theme, required bool isDark}) => ThemeData(
   colorSchemeSeed: theme.brand,
   brightness: isDark ? Brightness.dark : Brightness.light,
   scaffoldBackgroundColor: theme.pageColor,
