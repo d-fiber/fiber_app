@@ -65,19 +65,3 @@ extension ScopeExtension<T extends Object> on T {
   /// ```
   T? takeUnless(bool Function(T value) test) => test(this) ? null : this;
 }
-
-/// Transforms a value that may be `null` without `?.`.
-extension NullableScopeExtension<T extends Object> on T? {
-  /// What [transform] makes of this value, or `null` when there is none.
-  ///
-  /// Unlike `?.let`, it does not cut the rest of the chain, so a helper
-  /// can follow it:
-  ///
-  /// ```dart
-  /// String get cost => task.let((task) => Format.currency.format(money: task.cost)).orEmpty;
-  /// ```
-  R? let<R>(R Function(T value) transform) {
-    final value = this;
-    return value == null ? null : transform(value);
-  }
-}

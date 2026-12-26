@@ -29,6 +29,10 @@
 
 import 'package:fiber_app/src/values/kit_common/errors/kit_error.dart';
 
+part 'format_errors/invalid_digits_error.dart';
+part 'format_errors/invalid_max_units_error.dart';
+part 'format_errors/unsupported_year_error.dart';
+
 /// A mistake in how the app calls `format`, thrown at once instead of a
 /// text that would look right in one language and wrong in another.
 ///
@@ -41,55 +45,3 @@ import 'package:fiber_app/src/values/kit_common/errors/kit_error.dart';
 /// );
 /// ```
 sealed class FormatError extends KitError {}
-
-/// A count of decimals outside 0 to [maxDigits] was asked.
-///
-/// Beyond 15 decimals a `double` holds no more digits, and the text would
-/// show figures that were never in the number, so the call is refused.
-final class InvalidDigitsError extends FormatError {
-  /// The count of decimals that was asked.
-  final int digits;
-
-  /// The most decimals a helper writes, 15.
-  static const int maxDigits = 15;
-
-  /// An error for the count of decimals [digits].
-  InvalidDigitsError(this.digits);
-
-  @override
-  String get message =>
-      'Cannot write $digits decimals: digits must be between 0 and '
-      '$maxDigits.';
-}
-
-/// A duration was asked with fewer than one unit.
-final class InvalidMaxUnitsError extends FormatError {
-  /// The count of units that was asked.
-  final int maxUnits;
-
-  /// An error for the count of units [maxUnits].
-  InvalidMaxUnitsError(this.maxUnits);
-
-  @override
-  String get message =>
-      'Cannot write a duration in $maxUnits units: maxUnits must be at '
-      'least 1.';
-}
-
-/// A date before the year 1 was formatted.
-///
-/// Such a year would be written without its sign or era, so the year -500
-/// would show as 500, a date fifteen centuries off. The date is refused
-/// rather than written wrong.
-final class UnsupportedYearError extends FormatError {
-  /// The date that was formatted.
-  final DateTime date;
-
-  /// An error for the date [date].
-  UnsupportedYearError(this.date);
-
-  @override
-  String get message =>
-      'Cannot write the year ${date.year}: dates are written from the year 1 '
-      'on, since intl drops the sign and the era of earlier years.';
-}

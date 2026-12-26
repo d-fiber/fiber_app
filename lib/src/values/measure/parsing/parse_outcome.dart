@@ -29,8 +29,11 @@
 
 import 'package:fiber_app/src/values/measure/errors/measure_error.dart';
 import 'package:fiber_app/src/values/measure/parsing/unit_lookup.dart';
-import 'package:fiber_app/src/values/measure/units/named_unit.dart';
+import 'package:fiber_app/src/values/measure/quantity/named_unit.dart';
 import 'package:meta/meta.dart';
+
+part 'parse_outcomes/parse_failure.dart';
+part 'parse_outcomes/parsed_measure.dart';
 
 /// What reading a text such as `12.5 km` gave: a [ParsedMeasure] or a
 /// [ParseFailure].
@@ -74,27 +77,4 @@ sealed class ParseOutcome<U extends NamedUnit> {
     if (!value.isFinite) return ParseFailure(NonFiniteMeasureError(value));
     return ParsedMeasure(value: value, unit: unit);
   }
-}
-
-/// A text that held [value] of [unit].
-@internal
-final class ParsedMeasure<U extends NamedUnit> extends ParseOutcome<U> {
-  /// The number of the text.
-  final double value;
-
-  /// The unit the text named.
-  final U unit;
-
-  /// [value] of [unit].
-  const ParsedMeasure({required this.value, required this.unit});
-}
-
-/// A text that held no measure, for the reason [error] gives.
-@internal
-final class ParseFailure<U extends NamedUnit> extends ParseOutcome<U> {
-  /// The error `parse` throws for the text.
-  final MeasureError error;
-
-  /// A failure for [error].
-  const ParseFailure(this.error);
 }

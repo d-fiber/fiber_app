@@ -39,13 +39,13 @@ import 'package:fiber_app/src/values/format/units/temperature_scale.dart';
 import 'package:fiber_app/src/values/format/units/unit_quantity.dart';
 import 'package:fiber_app/src/values/format/units/unit_rung.dart';
 import 'package:fiber_app/src/values/format/units/unit_system.dart';
-import 'package:fiber_app/src/values/measure/quantities/area.dart';
-import 'package:fiber_app/src/values/measure/quantities/data_size.dart';
-import 'package:fiber_app/src/values/measure/quantities/length.dart';
-import 'package:fiber_app/src/values/measure/quantities/mass.dart';
-import 'package:fiber_app/src/values/measure/quantities/speed.dart';
-import 'package:fiber_app/src/values/measure/quantities/temperature.dart';
-import 'package:fiber_app/src/values/measure/quantities/volume.dart';
+import 'package:fiber_app/src/values/measure/dimensions/area/area.dart';
+import 'package:fiber_app/src/values/measure/dimensions/data_size/data_size.dart';
+import 'package:fiber_app/src/values/measure/dimensions/length/length.dart';
+import 'package:fiber_app/src/values/measure/dimensions/mass/mass.dart';
+import 'package:fiber_app/src/values/measure/dimensions/speed/speed.dart';
+import 'package:fiber_app/src/values/measure/dimensions/temperature/temperature.dart';
+import 'package:fiber_app/src/values/measure/dimensions/volume/volume.dart';
 import 'package:meta/meta.dart';
 
 /// Measures written as the language of the app writes them: the

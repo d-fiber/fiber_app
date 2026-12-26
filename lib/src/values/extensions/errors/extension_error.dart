@@ -29,6 +29,10 @@
 
 import 'package:fiber_app/src/values/kit_common/errors/kit_error.dart';
 
+part 'extension_errors/invalid_chunk_size_error.dart';
+part 'extension_errors/invalid_max_error.dart';
+part 'extension_errors/invalid_weekday_error.dart';
+
 /// A helper of a plain value was given a size it cannot work with.
 ///
 /// `chunked`, `truncated`, `initials` and `startOfWeek` throw it, so one
@@ -42,44 +46,3 @@ import 'package:fiber_app/src/values/kit_common/errors/kit_error.dart';
 /// }
 /// ```
 sealed class ExtensionError extends KitError {}
-
-/// `chunked` was asked for lists of fewer than one item.
-final class InvalidChunkSizeError extends ExtensionError {
-  /// The size that was asked.
-  final int size;
-
-  /// An error for lists of [size] items.
-  InvalidChunkSizeError(this.size);
-
-  @override
-  String get message => 'Cannot cut in lists of $size items: at least 1 is needed.';
-}
-
-/// `truncated` or `initials` was given a `max` below the smallest it
-/// accepts.
-final class InvalidMaxError extends ExtensionError {
-  /// The max that was given.
-  final int max;
-
-  /// The smallest max accepted: 0 for `truncated`, 1 for `initials`.
-  final int minimum;
-
-  /// An error for [max], below [minimum].
-  InvalidMaxError({required this.max, required this.minimum});
-
-  @override
-  String get message => 'Cannot keep at most $max: at least $minimum is needed.';
-}
-
-/// `startOfWeek` was given a first day that is not a weekday, from
-/// `DateTime.monday` (1) to `DateTime.sunday` (7).
-final class InvalidWeekdayError extends ExtensionError {
-  /// The day that was given.
-  final int day;
-
-  /// An error for the day [day].
-  InvalidWeekdayError(this.day);
-
-  @override
-  String get message => 'Cannot start a week on day $day: use DateTime.monday to DateTime.sunday (1 to 7).';
-}

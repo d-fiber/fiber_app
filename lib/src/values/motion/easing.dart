@@ -31,6 +31,11 @@ import 'package:fiber_app/src/values/motion/step_jump.dart';
 import 'package:fiber_parity/fiber_parity.dart';
 import 'package:flutter/animation.dart';
 
+part 'easings/cubic_easing.dart';
+part 'easings/linear_easing.dart';
+part 'easings/piecewise_easing.dart';
+part 'easings/steps_easing.dart';
+
 /// How a change moves over its time: straight, eased, in steps, or along a
 /// line drawn point by point.
 ///
@@ -88,120 +93,4 @@ sealed class Easing extends Curve with Parity {
 
   /// [count] jumps from 0 to 1, as `steps()` of CSS: a clock hand or a sprite.
   const factory Easing.steps(int count, {StepJump? jump}) = StepsEasing;
-}
-
-/// The same speed from start to end.
-final class LinearEasing extends Easing {
-  /// A straight curve.
-  const LinearEasing();
-
-  @override
-  double transformInternal(double t) => t;
-
-  @override
-  void props(ParityProps props) {}
-}
-
-/// A cubic Bézier curve from (0, 0) to (1, 1), shaped by two control points.
-final class CubicEasing extends Easing {
-  /// The time of the first control point, from 0 to 1.
-  final double x1;
-
-  /// The value of the first control point.
-  final double y1;
-
-  /// The time of the second control point, from 0 to 1.
-  final double x2;
-
-  /// The value of the second control point.
-  final double y2;
-
-  /// The curve shaped by (x1, y1) and (x2, y2).
-  const CubicEasing({required this.x1, required this.y1, required this.x2, required this.y2});
-
-  @override
-  double transformInternal(double t) => Cubic(x1, y1, x2, y2).transform(t);
-
-  /// This curve with the control points given changed.
-  CubicEasing copyWith({double? x1, double? y1, double? x2, double? y2}) =>
-      CubicEasing(x1: x1 ?? this.x1, y1: y1 ?? this.y1, x2: x2 ?? this.x2, y2: y2 ?? this.y2);
-
-  @override
-  void props(ParityProps props) => props
-    ..value('x1', x1)
-    ..value('y1', y1)
-    ..value('x2', x2)
-    ..value('y2', y2);
-}
-
-/// A line through points, each a time and a value.
-final class PiecewiseEasing extends Easing {
-  /// The points, in the order of their time: `dx` is the time, from 0 to 1,
-  /// and `dy` the value, which may go past 0 and 1 for a bounce.
-  final List<Offset> points;
-
-  /// The line through [points]; with fewer than two points it is straight.
-  const PiecewiseEasing(this.points);
-
-  @override
-  double transform(double t) => transformInternal(t);
-
-  @override
-  double transformInternal(double t) {
-    if (points.length < 2) return t;
-    if (t <= points.first.dx) return points.first.dy;
-    for (var index = 1; index < points.length; index++) {
-      final from = points[index - 1];
-      final to = points[index];
-      if (t <= to.dx) {
-        final span = to.dx - from.dx;
-        return span <= 0 ? to.dy : from.dy + (to.dy - from.dy) * (t - from.dx) / span;
-      }
-    }
-    return points.last.dy;
-  }
-
-  @override
-  void props(ParityProps props) => props.value('points', points);
-}
-
-/// Jumps from 0 to 1 in steps.
-final class StepsEasing extends Easing {
-  /// The number of steps, 1 or more.
-  final int count;
-
-  /// Where the jumps fall, at the end of each step when null.
-  final StepJump? jump;
-
-  /// [count] steps.
-  const StepsEasing(this.count, {this.jump}) : assert(count >= 1, 'A stepped curve has 1 step or more.');
-
-  @override
-  double transform(double t) => transformInternal(t);
-
-  @override
-  double transformInternal(double t) {
-    final jump = this.jump ?? StepJump.end;
-    final jumps = switch (jump) {
-      StepJump.none => count - 1,
-      StepJump.start || StepJump.end => count,
-      StepJump.both => count + 1,
-    };
-    if (jumps <= 0) return t < 1 ? 0 : 1;
-    var step = (t * count).floor();
-    if (jump == StepJump.start || jump == StepJump.both) step += 1;
-    if (step < 0) step = 0;
-    if (step > jumps) step = jumps;
-    return step / jumps;
-  }
-
-  /// This curve with the values given changed; a function given sets its
-  /// value, to null too.
-  StepsEasing copyWith({int? count, StepJump? Function()? jump}) =>
-      StepsEasing(count ?? this.count, jump: jump == null ? this.jump : jump());
-
-  @override
-  void props(ParityProps props) => props
-    ..value('count', count)
-    ..value('jump', jump);
 }

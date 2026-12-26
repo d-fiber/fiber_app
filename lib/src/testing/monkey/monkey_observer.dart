@@ -30,9 +30,9 @@
 import 'package:fiber_app/src/state/debug/provider_debug.dart' show ProviderDebug;
 import 'package:fiber_app/src/state/notifier/provider_notifier.dart' show ProviderNotifier;
 import 'package:fiber_app/src/testing/common/failure_text.dart';
-import 'package:fiber_app/src/testing/lifecycle/notifier_leaks.dart';
-import 'package:fiber_app/src/testing/lifecycle/run_listeners.dart';
-import 'package:fiber_app/src/testing/stats/tracking_session.dart';
+import 'package:fiber_app/src/testing/notifiers/lifecycle/notifier_leaks.dart';
+import 'package:fiber_app/src/testing/notifiers/lifecycle/run_listeners.dart';
+import 'package:fiber_app/src/testing/performance/stats/tracking_session.dart';
 import 'package:flutter/foundation.dart';
 
 /// Collects what goes wrong while the monkey plays, between [start] and
