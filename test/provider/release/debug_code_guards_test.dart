@@ -89,8 +89,8 @@ void main() {
 
   test('the rebuild overlay is debug only', () {
     // Act
-    final overlay = File('lib/src/state/debug/overlay/provider_debug_overlay.dart').readAsStringSync();
-    final host = File('lib/src/state/debug/overlay/overlay_host.dart').readAsStringSync();
+    final overlay = File('lib/src/state/debug/overlay/layer/provider_debug_overlay.dart').readAsStringSync();
+    final host = File('lib/src/state/debug/overlay/layer/overlay_host.dart').readAsStringSync();
     final debug = File('lib/src/state/debug/provider_debug.dart').readAsStringSync();
 
     // Assert

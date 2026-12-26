@@ -30,6 +30,9 @@
 import 'package:fiber_app/src/state/propagation/scope/create.dart';
 import 'package:flutter/foundation.dart';
 
+part 'notifier_sources/created_notifier.dart';
+part 'notifier_sources/given_notifier.dart';
+
 /// Where the notifier of a scope comes from: created by the scope, or given
 /// by its owner.
 @internal
@@ -40,35 +43,4 @@ sealed class NotifierSource<P> {
 
   /// The property describing this source in the widget inspector.
   DiagnosticsNode toDiagnosticsNode();
-}
-
-/// A notifier created by [create], once, and disposed by the scope.
-@internal
-final class CreatedNotifier<P> extends NotifierSource<P> {
-  /// Creates the notifier.
-  final Create<P> create;
-
-  /// Whether [create] waits for the first read instead of the first build.
-  final bool isLazy;
-
-  /// A notifier created at the first read when [isLazy], at the first build
-  /// otherwise.
-  const CreatedNotifier({required this.create, required this.isLazy});
-
-  @override
-  DiagnosticsNode toDiagnosticsNode() =>
-      FlagProperty('create', value: true, ifTrue: isLazy ? 'created on first read' : 'created on first build');
-}
-
-/// An existing notifier, never disposed by the scope: its owner does it.
-@internal
-final class GivenNotifier<P> extends NotifierSource<P> {
-  /// The exposed notifier.
-  final P value;
-
-  /// The given [value].
-  const GivenNotifier(this.value);
-
-  @override
-  DiagnosticsNode toDiagnosticsNode() => DiagnosticsProperty<P>('value', value);
 }
