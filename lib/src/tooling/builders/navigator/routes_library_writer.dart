@@ -62,7 +62,8 @@ String writeRoutes(List<ViewDeclaration> found, {String entryLibrary = 'package:
   final root = RootViewFolder.of(views);
   checkMemberNames(root);
   checkClassNames(root);
-  final body = DartCode(_bodyOf(views: views, root: root, initialLocation: initialLocationOf(views)));
+  final source = _bodyOf(views: views, root: root, initialLocation: initialLocationOf(views));
+  final body = DartCode(source);
   final imports = ImportPrefixes.of(body);
   final library = StringBuffer()
     ..writeln(generatedCodeWarning)
@@ -72,6 +73,7 @@ String writeRoutes(List<ViewDeclaration> found, {String entryLibrary = 'package:
     ..writeln()
     ..writeln("import 'package:flutter/widgets.dart';")
     ..writeln("import '$entryLibrary';")
+    ..write(source.contains('parseRoute') ? "import 'package:fiber_app/generated.dart';\n" : '')
     ..writeln()
     ..write(imports.directives)
     ..writeln()
