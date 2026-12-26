@@ -37,7 +37,7 @@ import 'package:fiber_app/src/widgets/box/layout/slot_visibility.dart';
 import 'package:fiber_app/src/widgets/box/sizing/size_mode.dart';
 import 'package:fiber_app/src/widgets/box/sizing/sizing_facet.dart';
 import 'package:fiber_app/src/widgets/box/spacing/spacing_facet.dart';
-import 'package:fiber_app/src/widgets/button/button_surface.dart';
+import 'package:fiber_app/src/widgets/button/button_status.dart';
 import 'package:fiber_app/src/widgets/button/button_swap.dart';
 import 'package:fiber_app/src/widgets/content/typography/text_case.dart';
 import 'package:fiber_app/src/widgets/content/typography/typography_facet.dart';

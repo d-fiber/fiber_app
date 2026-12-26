@@ -30,6 +30,7 @@
 import 'package:fiber_app/src/widgets/pointer/click_cursor.dart';
 import 'package:fiber_app/src/widgets/text/closed_text.dart';
 import 'package:fiber_app/src/widgets/text/read_more.dart';
+import 'package:fiber_app/src/widgets/text/read_more_alignment.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 

@@ -30,81 +30,12 @@
 import 'package:fiber_app/src/widgets/icon/icon_glyph.dart';
 import 'package:fiber_app/src/widgets/icon/raw_icon.dart';
 import 'package:fiber_app/src/widgets/pointer/click_cursor.dart';
+import 'package:fiber_app/src/widgets/text/rich_text_icon_position.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
-/// Which side of its text the icon of a [RichTextItem] sits on.
-enum RichTextIconPosition {
-  /// Before the text.
-  left,
-
-  /// After the text.
-  right,
-}
-
-/// One piece of a [RawRichText]: a text, and, when it needs them, its
-/// own style, color, icon or action.
-///
-/// A piece with an [onTap] is a link: a tap runs it, after a brief
-/// vibration, and, on desktop and the web, the pointer becomes a hand over
-/// it, or stays the arrow of the system over a disabled one.
-///
-/// ```dart
-/// RichTextItem(S.signUp.accept);
-/// RichTextItem(S.signUp.terms, onTap: openTerms);
-/// RichTextItem(S.common.next, icon: FamilyIcons.arrowRight.current, iconPosition: RichTextIconPosition.right, onTap: next);
-/// RichTextItem(S.cart.total, style: Theme.fonts.body1Strong);
-/// ```
-final class RichTextItem {
-  /// The text of the piece.
-  final String text;
-
-  /// The style of the piece, such as another font of the theme, the style
-  /// of the line when null.
-  final TextStyle? style;
-
-  /// The color of the text and of the icon; when null, the link color of
-  /// the line for a piece with an [onTap], its text color otherwise.
-  final Color? color;
-
-  /// The glyph of an icon beside the text, at 0.7 of the size of its font,
-  /// such as the `current` glyph of an icon of `FamilyIcons`; none when
-  /// null.
-  final IconGlyph? icon;
-
-  /// The side of the text the [icon] sits on.
-  final RichTextIconPosition iconPosition;
-
-  /// Called on a tap, which makes the piece a link; none when null.
-  final VoidCallback? onTap;
-
-  /// Whether a tap runs [onTap]. A disabled link with no [color] of its
-  /// own is drawn at half opacity.
-  final bool isEnabled;
-
-  /// Whether a tap makes the device vibrate briefly.
-  final bool isHapticFeedbackOn;
-
-  /// A piece showing [text].
-  const RichTextItem(
-    this.text, {
-    this.style,
-    this.color,
-    this.icon,
-    this.iconPosition = RichTextIconPosition.left,
-    this.onTap,
-    this.isEnabled = true,
-    this.isHapticFeedbackOn = true,
-  });
-
-  bool get _isTappable => onTap != null && isEnabled;
-
-  void _tap() {
-    if (isHapticFeedbackOn) HapticFeedback.mediumImpact();
-    onTap?.call();
-  }
-}
+part 'rich_text_item.dart';
 
 /// A line of text made of [items], each with its own style, color, icon
 /// or action, in a style the app gives.
