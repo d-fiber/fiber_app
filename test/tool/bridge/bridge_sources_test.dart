@@ -29,6 +29,7 @@
 
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../../tool/bridge/dart_ignores.dart';
 import '../../../tool/bridge/dart_records.dart';
 import '../../../tool/bridge/native_comments.dart';
 
@@ -78,5 +79,27 @@ interface Api {
 
     // Assert
     expect(rewrite, throwsStateError);
+  });
+
+  test('withOnlyTypeLintIgnore keeps the type=lint header alone and the shown names the bridge uses', () {
+    // Arrange
+    const source =
+        '// ignore_for_file: unused_import, unused_shown_name\n'
+        '// ignore_for_file: type=lint\n'
+        "import 'dart:typed_data' show Float64List, Int32List;\n"
+        "import 'package:meta/meta.dart' show immutable;\n"
+        '  // ignore: avoid_equals_and_hash_code_on_mutable_classes\n'
+        'Int32List? list;\n';
+
+    // Act
+    final rewritten = withOnlyTypeLintIgnore(source);
+
+    // Assert
+    expect(
+      rewritten,
+      '// ignore_for_file: type=lint\n'
+      "import 'dart:typed_data' show Int32List;\n"
+      'Int32List? list;\n',
+    );
   });
 }
