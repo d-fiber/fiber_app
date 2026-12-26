@@ -27,16 +27,14 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'package:fiber_app/src/state/consumer/render/provider_painter_callback.dart';
 import 'package:fiber_app/src/state/consumer/render/render_binding_state.dart';
 import 'package:fiber_app/src/state/debug/hooks/render_debug_hooks.dart';
-import 'package:fiber_app/src/state/debug/records/rebuild_overlay_kind.dart';
+import 'package:fiber_app/src/state/debug/records/overlay/rebuild_overlay_kind.dart';
 import 'package:fiber_app/src/state/select/provider_selector.dart';
 import 'package:fiber_app/src/state/select/snapshot/snapshot.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
-
-/// Paints with the current notifier, see [ProviderPaint.painter].
-typedef ProviderPainterCallback<T> = void Function(T provider, Canvas canvas, Size size);
 
 /// A canvas painted from the nearest `Provider<T>`, repainted without
 /// rebuilding nor laying out again when the notifier changes.

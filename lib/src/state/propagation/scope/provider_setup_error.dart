@@ -27,6 +27,9 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+part 'provider_setup_errors/provider_missing_content_error.dart';
+part 'provider_setup_errors/provider_self_read_error.dart';
+
 /// A mistake in how the app sets up a `Provider`, a `ProviderStateNotifier`
 /// or a `ProviderMultiN`, thrown when the widget builds or the notifier is
 /// created.
@@ -37,35 +40,4 @@
 sealed class ProviderSetupError extends StateError {
   /// Lets the cases give their [message].
   ProviderSetupError(super.message);
-}
-
-/// A `ProviderStateNotifier` built with neither a child nor a builder: it has
-/// nothing to show below the notifier.
-final class ProviderMissingContentError extends ProviderSetupError {
-  /// The type argument of the `ProviderStateNotifier`.
-  final Type notifierType;
-
-  /// The error of a `ProviderStateNotifier` of [notifierType] without content.
-  ProviderMissingContentError(this.notifierType)
-    : super(
-        'ProviderStateNotifier<$notifierType> must specify a child or a '
-        'builder.',
-      );
-}
-
-/// A `create` function that reads, from its own context, the type it is
-/// creating: it would find the notifier being created.
-final class ProviderSelfReadError extends ProviderSetupError {
-  /// The type created by the `create` function.
-  final Type notifierType;
-
-  /// The error of the `create` of a `Provider` of [notifierType] reading its own
-  /// type.
-  ProviderSelfReadError(this.notifierType)
-    : super(
-        'The create function of Provider<$notifierType> read a $notifierType '
-        'from its own context: it found the $notifierType being created. '
-        'Read the $notifierType it depends on from an ancestor scope of '
-        'another type, or pass it to the constructor.',
-      );
 }
