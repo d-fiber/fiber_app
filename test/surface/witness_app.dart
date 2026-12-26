@@ -37,14 +37,14 @@ import 'package:fiber_app/mobile.dart';
 /// as the `TextStyle` a `RawText` takes: a name removed from the surface, or a
 /// widget added without the types it asks for, breaks this file first.
 final class WitnessApp extends StatefulWidget {
-  /// The app, on its one screen.
-  const WitnessApp({super.key});
-
   /// How a `main` starts a Fiber app.
   static const Future<void> Function(App app) start = runApp;
 
   /// The texts of Material an app with Material widgets adds to its own.
   static const delegates = GlobalMaterialLocalizations.delegates;
+
+  /// The app, on its one screen.
+  const WitnessApp({super.key});
 
   @override
   State<WitnessApp> createState() => _WitnessAppState();
@@ -94,6 +94,8 @@ final class WitnessView extends StatelessWidget {
   /// Where the list is scrolled.
   final ScrollController scroll;
 
+  static const Curve _curve = Curves.easeInOut;
+
   /// The screen, whose buttons do nothing.
   const WitnessView({
     super.key,
@@ -102,8 +104,6 @@ final class WitnessView extends StatelessWidget {
     required this.scroll,
     this.onPressed = _nothing,
   });
-
-  static const Curve _curve = Curves.easeInOut;
 
   static void _nothing() {}
 
@@ -122,11 +122,7 @@ final class WitnessView extends StatelessWidget {
       body: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Image.asset(
-            'assets/images/missing.png',
-            fit: BoxFit.contain,
-            errorBuilder: (context, error, stackTrace) => const SizedBox(),
-          ),
+          Image.asset('assets/images/missing.png', fit: BoxFit.contain, errorBuilder: (_, _, _) => const SizedBox()),
           Padding(
             padding: const EdgeInsets.all(8),
             child: RawText(
@@ -141,7 +137,7 @@ final class WitnessView extends StatelessWidget {
             padding: EdgeInsetsDirectional.only(start: 8),
             child: ClipRRect(borderRadius: BorderRadius.all(Radius.circular(8)), child: SizedBox(width: 8, height: 8)),
           ),
-          _WitnessWipe(progress: _curve.transform(0.5)),
+          _WitnessWipe(_curve.transform(0.5)),
           const RawGap(8, axis: Axis.horizontal),
           const Row(
             children: [
@@ -173,8 +169,8 @@ final class WitnessView extends StatelessWidget {
                   key: ValueKey<int>(1),
                   title: RawText('Tile', style: _style),
                 ),
-                RawCheckbox(isChecked: true, onChanged: (isChecked) {}, style: const CheckboxStyle()),
-                RawSwitch(isOn: false, onChanged: (isOn) {}, style: const SwitchStyle()),
+                RawCheckbox(isChecked: true, onChanged: (_) {}, style: const CheckboxStyle()),
+                RawSwitch(isOn: false, onChanged: (_) {}, style: const SwitchStyle()),
                 RawRadioButton(isSelected: true, onSelected: () {}, style: const RadioStyle()),
                 RawSegmentedControl(
                   segments: const <Segment>[
@@ -182,7 +178,7 @@ final class WitnessView extends StatelessWidget {
                     Segment(label: 'Week'),
                   ],
                   selectedIndex: 0,
-                  onSelected: (index) {},
+                  onSelected: (_) {},
                   style: const SegmentedControlStyle(),
                 ),
                 Center(
@@ -295,7 +291,7 @@ T _named<T extends Object>(T value) => value;
 final class _WitnessWipe extends StatelessWidget {
   final double progress;
 
-  const _WitnessWipe({required this.progress});
+  const _WitnessWipe(this.progress);
 
   @override
   Widget build(BuildContext context) {

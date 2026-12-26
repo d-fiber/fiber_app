@@ -37,6 +37,6 @@ Widget stateView<P extends ProviderNotifier<S>, S>({
 }) {
   return Provider<P>(
     create: (_) => create(),
-    builder: (context, provider, child) => builder(context, provider, provider.state),
+    builder: (context, provider, _) => builder(context, provider, provider.state),
   );
 }

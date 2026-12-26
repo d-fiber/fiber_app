@@ -39,7 +39,7 @@ void main() {
     const categories = [PluralCategory.one, PluralCategory.few, PluralCategory.many, PluralCategory.other];
 
     // Act
-    final texts = [for (final category in categories) _years.format(category: category, number: '2')];
+    final texts = categories.map((category) => _years.format(category: category, number: '2')).toList();
 
     // Assert
     expect(texts, ['2 rok', '2 lata', '2 lat', '2 roku']);
@@ -50,7 +50,7 @@ void main() {
     const forms = PluralForms(other: '{0} h');
 
     // Act
-    final texts = [for (final category in PluralCategory.values) forms.select(category)];
+    final texts = PluralCategory.values.map(forms.select).toList();
 
     // Assert
     expect(texts, everyElement('{0} h'));

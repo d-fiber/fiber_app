@@ -110,7 +110,7 @@ final class _StyleApi {
         if (result is NotLibraryButPartResult) continue;
         if (result is! ResolvedLibraryResult) throw StateError('$result');
         _collect(
-          result.element,
+          library: result.element,
           into: types,
           file: p.relative(file.path, from: lib),
         );
@@ -121,7 +121,11 @@ final class _StyleApi {
 
   /// Adds to [into] the Flutter types the public declarations of [library] name, their fields through their
   /// getters, apart from the members that override one of Flutter, which an app never writes.
-  static void _collect(LibraryElement library, {required Map<InterfaceElement, String> into, required String file}) {
+  static void _collect({
+    required LibraryElement library,
+    required Map<InterfaceElement, String> into,
+    required String file,
+  }) {
     void visit(DartType type) {
       if (type is InterfaceType) {
         final element = type.element;

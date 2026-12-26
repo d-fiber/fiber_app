@@ -53,8 +53,8 @@ void main() {
     'percent': (index) => Money.minor(minorUnits: index, currency: Currency.eur).percent(percent: 19.6),
     'split': (index) => Money.minor(minorUnits: index, currency: Currency.eur).split(3),
     'allocate': (index) => Money.minor(minorUnits: index, currency: Currency.eur).allocate(const [5, 3, 2]),
-    'parse': (index) => Money.parse(text: '12.34', currency: .eur),
-    'of': (index) => Money.of(amount: 12.34, currency: .eur),
+    'parse': (_) => Money.parse(text: '12.34', currency: .eur),
+    'of': (_) => Money.of(amount: 12.34, currency: .eur),
     'toString': (index) => Money.minor(minorUnits: index, currency: Currency.eur).toString(),
   };
 

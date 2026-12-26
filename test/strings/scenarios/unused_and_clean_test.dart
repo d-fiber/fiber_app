@@ -48,9 +48,8 @@ const String _csv =
 
 final StringTable _table = StringTable.parse(_csv);
 
-List<String> _unusedIn(String source) => [
-  for (final key in (StringUsages()..addSource(source)).unusedIn(_table)) '$key',
-];
+List<String> _unusedIn(String source) =>
+    (StringUsages()..addSource(source)).unusedIn(_table).map((key) => '$key').toList();
 
 void main() {
   test('a string read through S.group.id is used', () {

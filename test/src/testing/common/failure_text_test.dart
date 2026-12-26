@@ -58,9 +58,7 @@ void main() {
     const word = 'build';
 
     // Act
-    final words = [
-      for (final count in [0, 1, 2]) plural(word: word, count: count),
-    ];
+    final words = [0, 1, 2].map((count) => plural(word: word, count: count)).toList();
 
     // Assert
     expect(words, ['builds', 'build', 'builds']);

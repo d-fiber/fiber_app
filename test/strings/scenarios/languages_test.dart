@@ -80,7 +80,7 @@ void main() {
 
     // Assert
     expect(table.languages, ['pt-BR', 'zh-Hant-TW', 'es-419', 'zh-Hans']);
-    expect([for (final language in table.languages) language.memberName], ['ptBr', 'zhHantTw', 'es419', 'zhHans']);
+    expect(table.languages.map((language) => language.memberName).toList(), ['ptBr', 'zhHantTw', 'es419', 'zhHans']);
     expect(
       generated,
       containsCode(
@@ -145,7 +145,11 @@ void main() {
     final table = StringTable.parse(csv);
 
     // Assert
-    expect([for (final language in table.languages) language.memberName], ['languageTag', 'languageIs', 'languageIn']);
+    expect(table.languages.map((language) => language.memberName).toList(), [
+      'languageTag',
+      'languageIs',
+      'languageIn',
+    ]);
   });
 
   test('a fully empty language column falls back to the row', () {

@@ -47,9 +47,7 @@ final class ProviderMyView extends ChangeNotifier {
     notifyListeners();
   }
 
-  void touch() {
-    notifyListeners();
-  }
+  void touch() => notifyListeners();
 
   bool get isDebugListened => hasListeners;
 }
@@ -75,7 +73,7 @@ Widget _app({required ProviderMyView vm, bool isSelecting = true, String? titleL
     textDirection: TextDirection.ltr,
     child: Provider.value(
       value: vm,
-      builder: (context, provider, child) => Column(
+      builder: (_, _, _) => Column(
         children: [
           ProviderBuilder<ProviderMyView>(
             debugLabel: titleLabel,
@@ -273,12 +271,12 @@ void main() {
             children: [
               Provider.value(
                 value: vm,
-                builder: (context, provider, child) =>
+                builder: (_, _, _) =>
                     ProviderBuilder<ProviderMyView>(select: (p) => p.title, builder: (p) => Text(p.title)),
               ),
               Provider.value(
                 value: other,
-                builder: (context, provider, child) =>
+                builder: (_, _, _) =>
                     ProviderBuilder<ProviderMyView>(select: (p) => p.title, builder: (p) => Text(p.title)),
               ),
             ],

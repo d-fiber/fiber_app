@@ -35,7 +35,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   group('ExitAppAction', () {
-    testWidgets('asks the app, which may say no', (tester) async {
+    testWidgets('asks the app, which may say no', (_) async {
       // Arrange
       final action = ExitAppAction();
 

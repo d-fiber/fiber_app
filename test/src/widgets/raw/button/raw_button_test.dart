@@ -47,15 +47,18 @@ const ButtonStyle _delayed = ButtonStyle(activation: ActivationFacet(loadingDela
 ButtonStyle _layout(LayoutFacet layout) => ButtonStyle(spacing: const SpacingFacet(gap: 8), layout: layout);
 
 Future<void> _pumpLoading(WidgetTester tester, ButtonStyle style, {Widget? leading, Widget? trailing}) => pumpSurface(
-  tester,
-  RawButton('Save', style: style, isLoading: true, onTap: () {}, leading: leading, trailing: trailing),
+  tester: tester,
+  surface: RawButton('Save', style: style, isLoading: true, onTap: () {}, leading: leading, trailing: trailing),
 );
 
 void main() {
   group('content', () {
     testWidgets('shows the label between its leading and trailing slots, apart by the gap', (tester) async {
       // Act
-      await pumpSurface(tester, RawButton('Save', style: _plain, onTap: () {}, leading: _leading, trailing: _trailing));
+      await pumpSurface(
+        tester: tester,
+        surface: RawButton('Save', style: _plain, onTap: () {}, leading: _leading, trailing: _trailing),
+      );
 
       // Assert
       final label = tester.getRect(find.text('Save'));
@@ -76,8 +79,8 @@ void main() {
       for (final MapEntry(key: textCase, value: shown) in cases.entries) {
         // Act
         await pumpSurface(
-          tester,
-          RawButton(
+          tester: tester,
+          surface: RawButton(
             'save the Task',
             style: ButtonStyle(typography: TypographyFacet(textCase: textCase)),
             onTap: () {},
@@ -93,8 +96,8 @@ void main() {
       for (final placement in SlotPlacement.values) {
         // Act
         await pumpSurface(
-          tester,
-          RawButton(
+          tester: tester,
+          surface: RawButton(
             'Save',
             style: _layout(LayoutFacet(slotPlacement: placement)),
             onTap: () {},
@@ -121,8 +124,8 @@ void main() {
     testWidgets('gives each slot its own gap and square, and pins the trailing slot to the end', (tester) async {
       // Act
       await pumpSurface(
-        tester,
-        SizedBox(
+        tester: tester,
+        surface: SizedBox(
           width: 300,
           child: RawButton(
             'Save',
@@ -154,8 +157,8 @@ void main() {
     testWidgets('expands the label and aligns it in its room', (tester) async {
       // Act
       await pumpSurface(
-        tester,
-        SizedBox(
+        tester: tester,
+        surface: SizedBox(
           width: 300,
           child: RawButton(
             'Save',
@@ -173,8 +176,8 @@ void main() {
     testWidgets('fills its row when the sizing asks for it', (tester) async {
       // Act
       await pumpSurface(
-        tester,
-        SizedBox(
+        tester: tester,
+        surface: SizedBox(
           width: 300,
           child: RawButton(
             'Save',
@@ -191,8 +194,8 @@ void main() {
     testWidgets('gives the slots their room first when the layout puts the label first', (tester) async {
       // Act
       await pumpSurface(
-        tester,
-        SizedBox(
+        tester: tester,
+        surface: SizedBox(
           width: 80,
           child: RawButton(
             'Save',
@@ -212,8 +215,8 @@ void main() {
     testWidgets('follows the reading direction of the layout', (tester) async {
       // Act
       await pumpSurface(
-        tester,
-        RawButton(
+        tester: tester,
+        surface: RawButton(
           'Save',
           style: _layout(const LayoutFacet(textDirection: ReadingDirection.rtl)),
           onTap: () {},
@@ -233,8 +236,8 @@ void main() {
 
       // Act
       await pumpSurface(
-        tester,
-        RawButton(
+        tester: tester,
+        surface: RawButton(
           'Save',
           style: _layout(const LayoutFacet(labelVisibility: Responsive.all(States.all(LabelVisibility.hidden)))),
           onTap: () {},
@@ -253,16 +256,16 @@ void main() {
 
       // Act
       await pumpSurface(
-        tester,
-        SizedBox(
+        tester: tester,
+        surface: SizedBox(
           width: 30,
           child: RawButton('A long label', style: style, onTap: () {}, leading: _leading),
         ),
       );
       final isNarrowShown = find.text('A long label').evaluate().isNotEmpty;
       await pumpSurface(
-        tester,
-        SizedBox(
+        tester: tester,
+        surface: SizedBox(
           width: 390,
           child: RawButton('A long label', style: style, onTap: () {}, leading: _leading),
         ),
@@ -276,8 +279,8 @@ void main() {
     testWidgets('an icon-only button when tight keeps its leading slot alone', (tester) async {
       // Act
       await pumpSurface(
-        tester,
-        SizedBox(
+        tester: tester,
+        surface: SizedBox(
           width: 30,
           child: RawButton(
             'A long label',
@@ -312,7 +315,7 @@ void main() {
         leading: _leading,
         trailing: _trailing,
       );
-      await pumpSurface(tester, button);
+      await pumpSurface(tester: tester, surface: button);
       final isShownAtRest = find.byKey(_leadingKey).evaluate().isNotEmpty;
 
       // Act
@@ -331,8 +334,8 @@ void main() {
       // Arrange
       final calls = <String>[];
       await pumpSurface(
-        tester,
-        RawButton('Save', style: _plain, onTap: () => calls.add('tap'), onLongPress: () => calls.add('long')),
+        tester: tester,
+        surface: RawButton('Save', style: _plain, onTap: () => calls.add('tap'), onLongPress: () => calls.add('long')),
       );
 
       // Act
@@ -348,8 +351,8 @@ void main() {
       final done = Completer<void>();
       var taps = 0;
       await pumpSurface(
-        tester,
-        RawButton(
+        tester: tester,
+        surface: RawButton(
           'Save',
           style: _delayed,
           onTap: () {
@@ -381,12 +384,18 @@ void main() {
       // Arrange
       var taps = 0;
       final semantics = tester.ensureSemantics();
-      await pumpSurface(tester, RawButton('Save', style: _plain, isEnabled: false, onTap: () => taps++));
+      await pumpSurface(
+        tester: tester,
+        surface: RawButton('Save', style: _plain, isEnabled: false, onTap: () => taps++),
+      );
 
       // Act
       await tester.tap(find.text('Save'));
       final disabled = tester.getSemantics(find.bySemanticsLabel('Save'));
-      await pumpSurface(tester, const RawButton('Save', style: _plain));
+      await pumpSurface(
+        tester: tester,
+        surface: const RawButton('Save', style: _plain),
+      );
       await tester.tap(find.text('Save'));
 
       // Assert
@@ -400,7 +409,10 @@ void main() {
       final semantics = tester.ensureSemantics();
 
       // Act
-      await pumpSurface(tester, RawButton('Save', style: _plain, isSelected: true, onTap: () {}));
+      await pumpSurface(
+        tester: tester,
+        surface: RawButton('Save', style: _plain, isSelected: true, onTap: () {}),
+      );
 
       // Assert
       expect(
@@ -414,11 +426,17 @@ void main() {
   group('loader', () {
     testWidgets('replaces the content and keeps the width of the button', (tester) async {
       // Arrange
-      await pumpSurface(tester, RawButton('Save the task', style: _plain, onTap: () {}));
+      await pumpSurface(
+        tester: tester,
+        surface: RawButton('Save the task', style: _plain, onTap: () {}),
+      );
       final width = tester.getSize(find.byType(RawButton)).width;
 
       // Act
-      await pumpSurface(tester, RawButton('Save the task', style: _plain, isLoading: true, onTap: () {}));
+      await pumpSurface(
+        tester: tester,
+        surface: RawButton('Save the task', style: _plain, isLoading: true, onTap: () {}),
+      );
 
       // Assert
       expect(find.byType(RawSpinner), findsOneWidget);
@@ -446,8 +464,8 @@ void main() {
     testWidgets('shows a loader given in place of the spinner', (tester) async {
       // Act
       await pumpSurface(
-        tester,
-        RawButton(
+        tester: tester,
+        surface: RawButton(
           'Save',
           style: _plain,
           isLoading: true,
@@ -499,11 +517,17 @@ void main() {
     testWidgets('lets the button shrink to the loader when the layout does not keep its width', (tester) async {
       // Arrange
       final style = _layout(const LayoutFacet(isWidthKeptWhileLoading: false));
-      await pumpSurface(tester, RawButton('Save the task', style: style, onTap: () {}));
+      await pumpSurface(
+        tester: tester,
+        surface: RawButton('Save the task', style: style, onTap: () {}),
+      );
       final width = tester.getSize(find.byType(RawButton)).width;
 
       // Act
-      await pumpSurface(tester, RawButton('Save the task', style: style, isLoading: true, onTap: () {}));
+      await pumpSurface(
+        tester: tester,
+        surface: RawButton('Save the task', style: style, isLoading: true, onTap: () {}),
+      );
 
       // Assert
       expect(tester.getSize(find.byType(RawButton)).width, lessThan(width));
@@ -515,13 +539,13 @@ void main() {
       final style = ButtonStyle(motion: motion);
       final media = MediaQueryData(size: const Size(400, 600), disableAnimations: isReduced);
       await pumpSurface(
-        tester,
-        RawButton('Save', style: style, onTap: () {}),
+        tester: tester,
+        surface: RawButton('Save', style: style, onTap: () {}),
         media: media,
       );
       await pumpSurface(
-        tester,
-        RawButton('Save', style: style, isLoading: true, onTap: () {}),
+        tester: tester,
+        surface: RawButton('Save', style: style, isLoading: true, onTap: () {}),
         media: media,
       );
       await tester.pump(const Duration(milliseconds: 50));
@@ -575,15 +599,15 @@ void main() {
       final ltr = tester.widgetList<FractionalTranslation>(find.byType(FractionalTranslation)).first.translation;
       await tester.pump(const Duration(milliseconds: 200));
       await pumpSurface(
-        tester,
-        const Directionality(
+        tester: tester,
+        surface: const Directionality(
           textDirection: TextDirection.rtl,
           child: RawButton('Save', style: ButtonStyle(motion: motion)),
         ),
       );
       await pumpSurface(
-        tester,
-        const Directionality(
+        tester: tester,
+        surface: const Directionality(
           textDirection: TextDirection.rtl,
           child: RawButton('Save', style: ButtonStyle(motion: motion), isLoading: true),
         ),
@@ -603,8 +627,8 @@ void main() {
       final semantics = tester.ensureSemantics();
       var taps = 0;
       await pumpSurface(
-        tester,
-        RawIconButton(icon: content, style: const IconButtonStyle(), tooltip: 'Close', onTap: () => taps++),
+        tester: tester,
+        surface: RawIconButton(icon: content, style: const IconButtonStyle(), tooltip: 'Close', onTap: () => taps++),
       );
 
       // Act
@@ -618,13 +642,16 @@ void main() {
 
     testWidgets('shows the loader in place of its icon and keeps its size', (tester) async {
       // Arrange
-      await pumpSurface(tester, RawIconButton(icon: content, style: const IconButtonStyle(), onTap: () {}));
+      await pumpSurface(
+        tester: tester,
+        surface: RawIconButton(icon: content, style: const IconButtonStyle(), onTap: () {}),
+      );
       final size = tester.getSize(find.byType(RawIconButton));
 
       // Act
       await pumpSurface(
-        tester,
-        RawIconButton(icon: content, style: const IconButtonStyle(), isLoading: true, onTap: () {}),
+        tester: tester,
+        surface: RawIconButton(icon: content, style: const IconButtonStyle(), isLoading: true, onTap: () {}),
       );
 
       // Assert

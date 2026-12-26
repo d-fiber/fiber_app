@@ -37,7 +37,7 @@ void main() {
     const styles = [DartStringLiteral.plain, DartStringLiteral.visible, DartStringLiteral.source];
 
     // Act
-    final literals = [for (final style in styles) style.of(text)];
+    final literals = styles.map((style) => style.of(text)).toList();
 
     // Assert
     expect(literals, everyElement(r"'l\'an \\ \$5'"));

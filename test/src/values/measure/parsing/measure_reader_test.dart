@@ -55,7 +55,7 @@ void main() {
     const texts = ['3 mm', '3 MM', '3 Kilometres'];
 
     // Act
-    final units = [for (final text in texts) reader.parse(text).unit];
+    final units = texts.map((text) => reader.parse(text).unit).toList();
 
     // Assert
     expect(units, [LengthUnit.millimeter, LengthUnit.millimeter, LengthUnit.kilometer]);
@@ -66,13 +66,14 @@ void main() {
     const texts = ['km', '1,000 m', '12 parsecs', '1e400 m'];
 
     // Act
-    final errors = [
-      for (final text in texts)
-        switch (reader.read(text)) {
-          ParseFailure(:final error) => error.runtimeType,
-          ParsedMeasure() => null,
-        },
-    ];
+    final errors = texts
+        .map(
+          (text) => switch (reader.read(text)) {
+            ParseFailure(:final error) => error.runtimeType,
+            ParsedMeasure() => null,
+          },
+        )
+        .toList();
 
     // Assert
     expect(errors, [MalformedMeasureError, MalformedMeasureError, UnknownUnitError, NonFiniteMeasureError]);
@@ -84,7 +85,7 @@ void main() {
     const texts = ['km', '12 parsecs', ''];
 
     // Act
-    final lengths = [for (final text in texts) reader.tryParse(text)];
+    final lengths = texts.map(reader.tryParse).toList();
 
     // Assert
     expect(lengths, everyElement(isNull));

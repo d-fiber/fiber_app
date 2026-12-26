@@ -162,15 +162,16 @@ void main() {
   group('BaseFonts', () {
     test('writes a text with no style in the body of each computer, in the family and the main text color', () {
       // Act
-      final styles = <TextStyle>[
-        for (final platform in <DevicePlatform>[DevicePlatform.macos, DevicePlatform.windows, DevicePlatform.linux])
-          _defaultStyleOn(platform),
-      ];
+      final styles = <DevicePlatform>[
+        DevicePlatform.macos,
+        DevicePlatform.windows,
+        DevicePlatform.linux,
+      ].map(_defaultStyleOn).toList();
 
       // Assert
-      expect(<double?>[for (final style in styles) style.fontSize], <double>[13, 14, 44 / 3]);
-      expect(<double?>[for (final style in styles) style.height], <double?>[16 / 13, 20 / 14, null]);
-      expect(<double?>[for (final style in styles) style.letterSpacing], <double>[0, 0, 0]);
+      expect(styles.map((style) => style.fontSize).toList(), <double>[13, 14, 44 / 3]);
+      expect(styles.map((style) => style.height).toList(), <double?>[16 / 13, 20 / 14, null]);
+      expect(styles.map((style) => style.letterSpacing).toList(), <double>[0, 0, 0]);
       expect(styles.map((style) => style.fontFamily), everyElement(isNull));
       expect(styles.map((style) => style.color), everyElement(const Color(0xFF1C1D27)));
     });
@@ -190,10 +191,11 @@ void main() {
 
     test('gives the same style on every computer', () {
       // Act
-      final sizes = <double?>[
-        for (final platform in <DevicePlatform>[DevicePlatform.macos, DevicePlatform.windows, DevicePlatform.linux])
-          _titleSizeOn(platform),
-      ];
+      final sizes = <DevicePlatform>[
+        DevicePlatform.macos,
+        DevicePlatform.windows,
+        DevicePlatform.linux,
+      ].map(_titleSizeOn).toList();
 
       // Assert
       expect(sizes, <double>[22, 22, 22]);
@@ -201,7 +203,7 @@ void main() {
 
     test('gives the font of each computer, and the one of the closest computer elsewhere', () {
       // Act
-      final sizes = <double?>[for (final platform in DevicePlatform.values) _bodySizeOn(platform)];
+      final sizes = DevicePlatform.values.map(_bodySizeOn).toList();
 
       // Assert
       expect(sizes, <double>[14, 13, 13, 14, 15]);
@@ -211,7 +213,7 @@ void main() {
   group('BaseInteraction', () {
     test('works out a control of 28 pixels on Apple systems and 32 elsewhere, and answers the pointer', () {
       // Act
-      final targets = <double>[for (final platform in DevicePlatform.values) _targetOn(platform)];
+      final targets = DevicePlatform.values.map(_targetOn).toList();
 
       // Assert
       expect(targets, <double>[32, 28, 28, 32, 32]);
@@ -225,10 +227,11 @@ void main() {
       const interaction = _EmptyInteraction();
 
       // Act
-      final thicknesses = <double>[
-        for (final platform in <DevicePlatform>[DevicePlatform.macos, DevicePlatform.windows, DevicePlatform.linux])
-          _scrollbarOn(platform),
-      ];
+      final thicknesses = <DevicePlatform>[
+        DevicePlatform.macos,
+        DevicePlatform.windows,
+        DevicePlatform.linux,
+      ].map(_scrollbarOn).toList();
 
       // Assert
       expect(thicknesses, <double>[7, 8, 8]);

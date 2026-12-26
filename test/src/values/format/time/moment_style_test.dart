@@ -36,7 +36,7 @@ void main() {
     const styles = <MomentStyle>[DateStyle.yearAbbrMonthDay, TimeStyle.hourMinute];
 
     // Act
-    final skeletons = [for (final style in styles) style.skeleton];
+    final skeletons = styles.map((style) => style.skeleton).toList();
 
     // Assert
     expect(skeletons, ['yMMMd', 'jm']);
@@ -47,7 +47,7 @@ void main() {
     final styles = <MomentStyle>[...DateStyle.values, ...TimeStyle.values];
 
     // Act
-    final skeletons = {for (final style in styles) style.skeleton};
+    final skeletons = styles.map((style) => style.skeleton).toSet();
 
     // Assert
     expect(skeletons, hasLength(styles.length));

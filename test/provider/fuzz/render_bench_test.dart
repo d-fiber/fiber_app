@@ -75,11 +75,9 @@ final class Heavy extends StatelessWidget {
 final _bg = Paint()..color = const Color(0xFFDDDDDD);
 final _fg = Paint()..color = const Color(0xFF2196F3);
 
-void _bar({required double value, required Canvas canvas, required Size size}) {
-  canvas
-    ..drawRect(Offset.zero & size, _bg)
-    ..drawRect(Offset.zero & Size(size.width * value, size.height), _fg);
-}
+void _bar({required double value, required Canvas canvas, required Size size}) => canvas
+  ..drawRect(Offset.zero & size, _bg)
+  ..drawRect(Offset.zero & Size(size.width * value, size.height), _fg);
 
 final class _BarPainter extends CustomPainter {
   final double value;
@@ -96,7 +94,7 @@ final class _BarPainter extends CustomPainter {
 Widget _screen({required Model m, required Widget Function(int i) item}) => MaterialApp(
   home: Provider<Model>.value(
     value: m,
-    builder: (context, provider, child) => Scaffold(
+    builder: (_, _, _) => Scaffold(
       body: SingleChildScrollView(child: Wrap(children: [for (var i = 0; i < _instances; i++) item(i)])),
     ),
   ),
@@ -191,7 +189,7 @@ void main() {
       m: m,
       app: _screen(
         m: m,
-        item: (i) => ProviderBuilder<Model>(
+        item: (_) => ProviderBuilder<Model>(
           select: (m) => m.opacity,
           builder: (m) => Opacity(opacity: m.opacity, child: const Heavy()),
         ),
@@ -204,7 +202,7 @@ void main() {
       m: m,
       app: _screen(
         m: m,
-        item: (i) => ProviderOpacity<Model>(opacity: (m) => m.opacity, child: const Heavy()),
+        item: (_) => ProviderOpacity<Model>(opacity: (m) => m.opacity, child: const Heavy()),
       ),
     );
     _report(label: 'O ProviderOpacity(Heavy)', p: direct, base: rebuild);
@@ -218,7 +216,7 @@ void main() {
       m: m,
       app: _screen(
         m: m,
-        item: (i) => ProviderBuilder<Model>(
+        item: (_) => ProviderBuilder<Model>(
           select: (m) => m.progress,
           builder: (m) => SizedBox(width: 40, height: 4, child: CustomPaint(painter: _BarPainter(m.progress))),
         ),
@@ -231,7 +229,7 @@ void main() {
       m: m,
       app: _screen(
         m: m,
-        item: (i) => ProviderBuilder<Model>(
+        item: (_) => ProviderBuilder<Model>(
           select: (m) => m.progress,
           builder: (m) => SizedBox(width: 40, child: LinearProgressIndicator(value: m.progress)),
         ),
@@ -244,7 +242,7 @@ void main() {
       m: m,
       app: _screen(
         m: m,
-        item: (i) => ProviderPaint<Model>(
+        item: (_) => ProviderPaint<Model>(
           select: (m) => m.progress,
           size: const Size(40, 4),
           painter: (provider, canvas, size) => _bar(value: provider.progress, canvas: canvas, size: size),
@@ -263,7 +261,7 @@ void main() {
       m: m,
       app: _screen(
         m: m,
-        item: (i) => ProviderBuilder<Model>(
+        item: (_) => ProviderBuilder<Model>(
           select: (m) => m.counter,
           builder: (m) => Row(
             mainAxisSize: MainAxisSize.min,
@@ -282,7 +280,7 @@ void main() {
       m: m,
       app: _screen(
         m: m,
-        item: (i) => ProviderBuilder<Model>.child(
+        item: (_) => ProviderBuilder<Model>.child(
           select: (m) => m.counter,
           child: Column(children: [for (var j = 0; j < 5; j++) Heavy(key: ValueKey(j))]),
           builder: (provider, child) =>

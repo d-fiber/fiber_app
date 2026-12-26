@@ -56,10 +56,10 @@ void testFamily<Q extends Quantity<Q, U>, U extends ScaledUnit>({
       for (final to in units) {
         test('${from.symbol} round trips through ${to.symbol}', () {
           // Arrange
-          final measures = [for (final value in familyValues) build(value, from)];
+          final measures = familyValues.map((value) => build(value, from)).toList();
 
           // Act
-          final back = [for (final measure in measures) measure.toUnit(to).inUnit(from)];
+          final back = measures.map((measure) => measure.toUnit(to).inUnit(from)).toList();
 
           // Assert
           for (var index = 0; index < familyValues.length; index++) {
@@ -70,10 +70,10 @@ void testFamily<Q extends Quantity<Q, U>, U extends ScaledUnit>({
 
       test('${from.symbol} reads back exactly in its own unit', () {
         // Arrange
-        final measures = [for (final value in familyValues) build(value, from)];
+        final measures = familyValues.map((value) => build(value, from)).toList();
 
         // Act
-        final values = [for (final measure in measures) measure.inUnit(from)];
+        final values = measures.map((measure) => measure.inUnit(from)).toList();
 
         // Assert
         expect(values, familyValues);
@@ -106,7 +106,7 @@ void testFamily<Q extends Quantity<Q, U>, U extends ScaledUnit>({
         final texts = ['2 ${from.symbol}', for (final name in from.names) '2 $name'];
 
         // Act
-        final measures = [for (final text in texts) parse(text)];
+        final measures = texts.map((text) => parse(text)).toList();
 
         // Assert
         for (final measure in measures) {
@@ -118,7 +118,7 @@ void testFamily<Q extends Quantity<Q, U>, U extends ScaledUnit>({
 
     test('every unit has a distinct symbol', () {
       // Arrange
-      final symbols = [for (final unit in units) unit.symbol];
+      final symbols = units.map((unit) => unit.symbol).toList();
 
       // Act
       final distinct = symbols.toSet();
@@ -143,7 +143,7 @@ void testFamily<Q extends Quantity<Q, U>, U extends ScaledUnit>({
 
     test('a sorted list follows the amounts across units', () {
       // Arrange
-      final measures = [for (final unit in units.reversed) build(1, unit)];
+      final measures = units.reversed.map((unit) => build(1, unit)).toList();
 
       // Act
       final sorted = [...measures]..sort();

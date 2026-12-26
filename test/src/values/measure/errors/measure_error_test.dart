@@ -61,19 +61,20 @@ void main() {
     final all = errors.keys;
 
     // Act
-    final names = [
-      for (final error in all)
-        switch (error) {
-          NonFiniteMeasureError() => 'non finite',
-          MalformedMeasureError() => 'malformed',
-          UnknownUnitError() => 'unknown unit',
-          MeasureDivisionByZeroError() => 'division by zero',
-          InvalidStepError() => 'step',
-          BelowAbsoluteZeroError() => 'absolute zero',
-          DataSizeOverflowError() => 'data size',
-          DurationOverflowError() => 'duration',
-        },
-    ];
+    final names = all
+        .map(
+          (error) => switch (error) {
+            NonFiniteMeasureError() => 'non finite',
+            MalformedMeasureError() => 'malformed',
+            UnknownUnitError() => 'unknown unit',
+            MeasureDivisionByZeroError() => 'division by zero',
+            InvalidStepError() => 'step',
+            BelowAbsoluteZeroError() => 'absolute zero',
+            DataSizeOverflowError() => 'data size',
+            DurationOverflowError() => 'duration',
+          },
+        )
+        .toList();
 
     // Assert
     expect(names.toSet(), hasLength(errors.length));

@@ -51,7 +51,7 @@ List<T> _heard<T>(Observable<T> observable) {
 }
 
 /// The locations of [states], `null` for no screen.
-List<String?> _locations(List<RouteState?> states) => [for (final state in states) state?.location];
+List<String?> _locations(List<RouteState?> states) => states.map((state) => state?.location).toList();
 
 /// A router shown in an app, which the test disposes of itself.
 Future<AppRouter> _pumpOwnRouter(WidgetTester tester) async {
@@ -284,7 +284,7 @@ void main() {
       await tester.pumpAndSettle();
 
       // Assert
-      expect([for (final screens in heard) screens.length], [1, 2]);
+      expect(heard.map((screens) => screens.length).toList(), [1, 2]);
     });
 
     testWidgets('hears a reset once, without the stacks in between', (tester) async {
@@ -300,13 +300,10 @@ void main() {
       await tester.pumpAndSettle();
 
       // Assert
-      expect(
-        [for (final screens in heard) _locations(screens)],
-        [
-          ['/home'],
-          ['/a', '/b', '/c'],
-        ],
-      );
+      expect(heard.map(_locations).toList(), [
+        ['/home'],
+        ['/a', '/b', '/c'],
+      ]);
     });
 
     testWidgets('hears a go that closes several screens once', (tester) async {
@@ -322,13 +319,10 @@ void main() {
       await tester.pumpAndSettle();
 
       // Assert
-      expect(
-        [for (final screens in heard) _locations(screens)],
-        [
-          ['/home', '/a', '/b'],
-          ['/home'],
-        ],
-      );
+      expect(heard.map(_locations).toList(), [
+        ['/home', '/a', '/b'],
+        ['/home'],
+      ]);
     });
   });
 

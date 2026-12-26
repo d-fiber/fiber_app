@@ -96,9 +96,7 @@ void main() {
       final bounds = rect.inflate(1);
 
       // Act
-      final outlines = <Rect>[
-        for (final shape in shapes) shape.pathOf(rect, textDirection: TextDirection.ltr).getBounds(),
-      ];
+      final outlines = shapes.map((shape) => shape.pathOf(rect, textDirection: TextDirection.ltr).getBounds()).toList();
 
       // Assert
       for (var index = 0; index < outlines.length; index++) {
@@ -113,9 +111,9 @@ void main() {
       const square = Rect.fromLTWH(0, 0, 80, 80);
 
       // Act
-      final outlines = <Rect>[
-        for (final preset in MaterialShapePreset.values) MaterialShape(preset).pathOf(square).getBounds(),
-      ];
+      final outlines = MaterialShapePreset.values
+          .map((preset) => MaterialShape(preset).pathOf(square).getBounds())
+          .toList();
 
       // Assert
       for (final outline in outlines) {
@@ -219,7 +217,7 @@ void main() {
       ];
 
       // Act
-      final blended = <Shape?>[for (final pair in pairs) Shape.lerp(pair[0], pair[1], 0.5)];
+      final blended = pairs.map((pair) => Shape.lerp(pair[0], pair[1], 0.5)).toList();
 
       // Assert
       expect(blended[0], RoundedShape(radius: BorderRadius.circular(10)));

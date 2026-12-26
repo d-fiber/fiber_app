@@ -60,8 +60,8 @@ void main() {
     build: CounterProvider.new,
     // Act
     actions: [
-      NotifierAction(name: 'increment', run: (notifier, random) => notifier.increment(), weight: 3),
-      NotifierAction(name: 'reset', run: (notifier, random) => notifier.reset()),
+      NotifierAction(name: 'increment', run: (notifier, _) => notifier.increment(), weight: 3),
+      NotifierAction(name: 'reset', run: (notifier, _) => notifier.reset()),
     ],
     seed: 1,
     isCheckingLeaks: true,

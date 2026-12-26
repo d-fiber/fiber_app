@@ -32,9 +32,8 @@ import 'package:fiber_app/src/values/format/cldr/plural_category.dart';
 import 'package:fiber_app/src/values/format/cldr/plural_operands.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-List<PluralCategory> _categories({required String tag, required List<String> numbers}) => [
-  for (final number in numbers) CldrLocaleData.of(tag).pluralRule(PluralOperands.parse(number)),
-];
+List<PluralCategory> _categories({required String tag, required List<String> numbers}) =>
+    numbers.map((number) => CldrLocaleData.of(tag).pluralRule(PluralOperands.parse(number))).toList();
 
 void main() {
   test('French gives one to every number under 2, decimals included', () {

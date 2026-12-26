@@ -215,7 +215,7 @@ AppRouter _router() {
   return router;
 }
 
-Future<void> _pump(WidgetTester tester, {BaseTheme theme = const _Theme()}) async {
+Future<void> _pump({required WidgetTester tester, BaseTheme theme = const _Theme()}) async {
   _accents.clear();
   _frames.clear();
   _states.clear();
@@ -236,7 +236,7 @@ Color? _shownAccent(WidgetTester tester) => tester.widget<Text>(find.text('home'
 void main() {
   testWidgets('shows the theme of App in the light mode of the system', (tester) async {
     // Act
-    await _pump(tester);
+    await _pump(tester: tester);
 
     // Assert
     expect(_shownAccent(tester), _accent.light);
@@ -250,7 +250,7 @@ void main() {
     addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
 
     // Act
-    await _pump(tester);
+    await _pump(tester: tester);
     final high = ShownTheme.current.contrast;
     tester.platformDispatcher.accessibilityFeaturesTestValue = const FakeAccessibilityFeatures();
     await tester.pumpAndSettle();
@@ -265,7 +265,7 @@ void main() {
     _darkSystem(tester);
 
     // Act
-    await _pump(tester);
+    await _pump(tester: tester);
 
     // Assert
     expect(_shownAccent(tester), _accent.dark);
@@ -274,7 +274,7 @@ void main() {
 
   testWidgets('paints the background and writes the texts in the body style and the text color', (tester) async {
     // Act
-    await _pump(tester);
+    await _pump(tester: tester);
 
     // Assert
     final background = tester.widget<ColoredBox>(find.byType(ColoredBox).first);
@@ -289,7 +289,7 @@ void main() {
     tester,
   ) async {
     // Arrange
-    await _pump(tester);
+    await _pump(tester: tester);
     final state = _states.single;
     final builds = _accents.length;
 
@@ -316,7 +316,7 @@ void main() {
 
   testWidgets('fades the old screen out when the theme asks for it', (tester) async {
     // Arrange
-    await _pump(tester, theme: const _FadingTheme());
+    await _pump(tester: tester, theme: const _FadingTheme());
 
     // Act
     _darkSystem(tester);
@@ -336,7 +336,7 @@ void main() {
 
   testWidgets('plays the change in the duration of the animation of the theme', (tester) async {
     // Arrange
-    await _pump(tester, theme: const _SlowTheme());
+    await _pump(tester: tester, theme: const _SlowTheme());
 
     // Act
     _darkSystem(tester);
@@ -353,7 +353,7 @@ void main() {
 
   testWidgets('draws the old screen with the custom animation of the theme, as the change goes on', (tester) async {
     // Arrange
-    await _pump(tester, theme: const _CustomTheme());
+    await _pump(tester: tester, theme: const _CustomTheme());
 
     // Act
     _darkSystem(tester);
@@ -379,7 +379,7 @@ void main() {
 
   testWidgets('starts the custom animation from the last touch', (tester) async {
     // Arrange
-    await _pump(tester, theme: const _CustomTheme());
+    await _pump(tester: tester, theme: const _CustomTheme());
     await tester.tapAt(const Offset(40, 60));
 
     // Act
@@ -396,7 +396,7 @@ void main() {
     // Arrange
     tester.platformDispatcher.accessibilityFeaturesTestValue = const FakeAccessibilityFeatures(disableAnimations: true);
     addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
-    await _pump(tester, theme: const _CustomTheme());
+    await _pump(tester: tester, theme: const _CustomTheme());
 
     // Act
     _darkSystem(tester);
@@ -410,7 +410,7 @@ void main() {
   testWidgets('goes back to the light mode when the system does', (tester) async {
     // Arrange
     _darkSystem(tester);
-    await _pump(tester);
+    await _pump(tester: tester);
 
     // Act
     tester.platformDispatcher.platformBrightnessTestValue = Brightness.light;
@@ -423,7 +423,7 @@ void main() {
 
   testWidgets('checks the mode of the system again when the app comes back', (tester) async {
     // Arrange
-    await _pump(tester);
+    await _pump(tester: tester);
     ShownTheme.current.isDark = true;
 
     // Act
@@ -436,7 +436,7 @@ void main() {
 
   testWidgets('gives the widgets of Material a theme from the colors, in the mode shown', (tester) async {
     // Arrange
-    await _pump(tester, theme: const _InstantTheme());
+    await _pump(tester: tester, theme: const _InstantTheme());
     final light = Theme.of(tester.element(find.text('home')));
 
     // Act
@@ -453,7 +453,7 @@ void main() {
 
   testWidgets('switches at once when the change of mode takes no time', (tester) async {
     // Arrange
-    await _pump(tester, theme: const _InstantTheme());
+    await _pump(tester: tester, theme: const _InstantTheme());
 
     // Act
     _darkSystem(tester);
@@ -468,7 +468,7 @@ void main() {
     // Arrange
     tester.platformDispatcher.accessibilityFeaturesTestValue = const FakeAccessibilityFeatures(disableAnimations: true);
     addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
-    await _pump(tester);
+    await _pump(tester: tester);
 
     // Act
     _darkSystem(tester);
@@ -481,7 +481,7 @@ void main() {
 
   testWidgets('gives the sizes of the system the app runs on', (tester) async {
     // Act
-    await _pump(tester);
+    await _pump(tester: tester);
 
     // Assert
     expect(const _Theme().textStyle.fontSize, 17);
@@ -496,7 +496,7 @@ void main() {
         router: _router(),
         title: () => 'Home',
         theme: const _InstantTheme(),
-        builder: (context, child) {
+        builder: (_, child) {
           seen.add(_Theme.colors.action.primary);
           return child ?? const SizedBox();
         },
@@ -516,7 +516,7 @@ void main() {
   testWidgets('shows the theme in the light mode again once App is gone', (tester) async {
     // Arrange
     _darkSystem(tester);
-    await _pump(tester);
+    await _pump(tester: tester);
 
     // Act
     await tester.pumpWidget(const SizedBox());

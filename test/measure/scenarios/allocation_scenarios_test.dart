@@ -95,9 +95,7 @@ void main() {
     final weights = [for (var g = 1; g < 3000; g += 37) Mass.grams(g * 1.0)];
 
     // Act
-    final shares = [
-      for (final weight in weights) weight.allocate(ratios: [3, 5, 7, 0, 11], step: Mass.grams(1)),
-    ];
+    final shares = weights.map((weight) => weight.allocate(ratios: [3, 5, 7, 0, 11], step: Mass.grams(1))).toList();
 
     // Assert
     for (var index = 0; index < weights.length; index++) {
@@ -114,7 +112,7 @@ void main() {
     final shares = length.split(parts: 3, step: Length.meters(0.1));
 
     // Assert
-    expect([for (final share in shares) share.value], [0.4, 0.3, 0.3]);
+    expect(shares.map((share) => share.value).toList(), [0.4, 0.3, 0.3]);
   });
 
   test('ratios that share nothing throw an InvalidRatiosError', () {

@@ -48,8 +48,8 @@ void main() {
       const texts = <String?>[null, '', ' ', 'a'];
 
       // Act
-      final empty = [for (final text in texts) text.isNullOrEmpty];
-      final notEmpty = [for (final text in texts) text.isNotNullOrEmpty];
+      final empty = texts.map((text) => text.isNullOrEmpty).toList();
+      final notEmpty = texts.map((text) => text.isNotNullOrEmpty).toList();
 
       // Assert
       expect(empty, [true, true, false, false]);
@@ -61,8 +61,8 @@ void main() {
       const texts = <String?>[null, '', ' \t\n', 'a', ' a '];
 
       // Act
-      final blank = [for (final text in texts) text.isNullOrBlank];
-      final notBlank = [for (final text in texts) text.isNotNullOrBlank];
+      final blank = texts.map((text) => text.isNullOrBlank).toList();
+      final notBlank = texts.map((text) => text.isNotNullOrBlank).toList();
 
       // Assert
       expect(blank, [true, true, true, false, false]);
@@ -74,7 +74,7 @@ void main() {
       const spaces = ['\u00A0', '\u1680', '\u2003', '\u202F', '\u205F', '\u3000', '\uFEFF', '\u2028'];
 
       // Act
-      final blank = [for (final space in spaces) space.isNullOrBlank];
+      final blank = spaces.map((space) => space.isNullOrBlank).toList();
 
       // Assert
       expect(blank, everyElement(isTrue));
@@ -85,7 +85,7 @@ void main() {
       const invisibles = ['\u200B', '\u200C', '\u200D', '\u2060'];
 
       // Act
-      final blank = [for (final invisible in invisibles) invisible.isNullOrBlank];
+      final blank = invisibles.map((invisible) => invisible.isNullOrBlank).toList();
 
       // Assert
       expect(blank, everyElement(isFalse));
@@ -149,8 +149,8 @@ void main() {
       ];
 
       // Act
-      final empty = [for (final list in lists) list.isNullOrEmpty];
-      final notEmpty = [for (final list in lists) list.isNotNullOrEmpty];
+      final empty = lists.map((list) => list.isNullOrEmpty).toList();
+      final notEmpty = lists.map((list) => list.isNotNullOrEmpty).toList();
 
       // Assert
       expect(empty, [true, true, false]);

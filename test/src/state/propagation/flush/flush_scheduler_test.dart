@@ -84,7 +84,7 @@ void main() {
           _wrap(
             Provider.value(
               value: n,
-              builder: (context, provider, child) => ProviderBuilder<_N>(
+              builder: (_, _, _) => ProviderBuilder<_N>(
                 select: computedGetterThatNotifiesOnEachRead,
                 builder: (p) => Text('${p.state.v}'),
               ),
@@ -141,7 +141,7 @@ void main() {
           ProviderMulti2(
             create1: () => a,
             create2: () => b,
-            builder: (context, provider1, provider2) => Column(
+            builder: (_, _, _) => Column(
               children: [
                 ProviderBuilder<_N>(select: (p) => p.state.v, builder: (p) => Text('a${p.state.v}')),
                 ProviderBuilder<_M>(select: (p) => p.state.v, builder: (p) => Text('b${p.state.v}')),

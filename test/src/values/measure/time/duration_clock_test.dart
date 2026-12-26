@@ -44,7 +44,7 @@ void main() {
     ];
 
     // Act
-    final clocks = [for (final duration in durations) duration.clock];
+    final clocks = durations.map((duration) => duration.clock).toList();
 
     // Assert
     expect(clocks, ['00:00', '05:09', '1:05:09', '48:03:00', '-00:01', '00:00', '-1:02:03']);

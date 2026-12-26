@@ -78,7 +78,7 @@ void main() {
     final files = {'lib/gen/variables.g.dart': generatedOf(_csv), 'test/variables_test.dart': _appTest};
 
     // Act
-    final output = await runFlutterApp(files);
+    final output = await runFlutterApp(files: files);
 
     // Assert
     expect(output, contains('All tests passed!'));

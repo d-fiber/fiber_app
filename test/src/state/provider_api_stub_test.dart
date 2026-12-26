@@ -119,9 +119,7 @@ Map<String, String> _declarationsOf(File file) {
 /// The file that [uri] points to, or `null` when it is outside provider or
 /// not mirrored.
 File? _sourceOf(String? uri) {
-  if (uri == null || !uri.startsWith(_mirroredPrefix) || uri.startsWith(_notMirroredPrefix)) {
-    return null;
-  }
+  if (uri == null || !uri.startsWith(_mirroredPrefix) || uri.startsWith(_notMirroredPrefix)) return null;
   return File('$_lib/${uri.substring('package:fiber_app/'.length)}');
 }
 
@@ -179,9 +177,7 @@ Map<String, String> _publicDeclarations(CompilationUnit unit) {
 /// the first identifier after its keyword.
 String? _nameOf(CompilationUnitMember declaration) {
   if (declaration is FunctionDeclaration) return declaration.name.lexeme;
-  if (declaration is TopLevelVariableDeclaration) {
-    return declaration.variables.variables.first.name.lexeme;
-  }
+  if (declaration is TopLevelVariableDeclaration) return declaration.variables.variables.first.name.lexeme;
   const keywords = {'class', 'mixin', 'extension', 'typedef', 'enum', 'type'};
   for (
     Token? token = declaration.firstTokenAfterCommentAndMetadata;

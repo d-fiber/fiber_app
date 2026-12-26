@@ -70,7 +70,7 @@ void main() {
       _wrap(
         Provider<_Auth>(
           create: (_) => auth = _Auth(),
-          builder: (context, provider, child) => Builder(
+          builder: (_, _, _) => Builder(
             builder: (context) {
               below = context;
               return const SizedBox();
@@ -97,7 +97,7 @@ void main() {
       _wrap(
         Provider<_Auth>(
           create: (_) => created = _Auth(),
-          builder: (context, provider, child) => _ReadInInitState((auth) => read = auth),
+          builder: (_, _, _) => _ReadInInitState((auth) => read = auth),
         ),
       ),
     );
@@ -117,9 +117,9 @@ void main() {
       _wrap(
         Provider<_Auth>(
           create: (_) => auth = _Auth(),
-          builder: (context, provider, child) => Provider<_Cart>(
+          builder: (_, _, _) => Provider<_Cart>(
             create: (context) => _Cart(context.read<_Auth>()),
-            builder: (context, provider, child) {
+            builder: (_, provider, _) {
               cart = provider;
               return const SizedBox();
             },
@@ -139,7 +139,7 @@ void main() {
       _wrap(
         Provider<_Auth>(
           create: (_) => _Auth(),
-          builder: (context, provider, child) => Builder(
+          builder: (_, _, _) => Builder(
             builder: (context) {
               context.read<_Auth>();
               return const SizedBox();
@@ -172,7 +172,7 @@ void main() {
       _wrap(
         Provider<_Auth>(
           create: (_) => _Auth(),
-          builder: (context, provider, child) => LayoutBuilder(
+          builder: (_, _, _) => LayoutBuilder(
             builder: (context, _) {
               context.read<_Auth>();
               return const SizedBox();

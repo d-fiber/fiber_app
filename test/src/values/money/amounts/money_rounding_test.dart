@@ -56,7 +56,9 @@ void main() {
       final mode = expectation.mode;
 
       // Act
-      final results = [for (final text in _amounts) Money.parse(text: text, currency: .jpy, rounding: mode).minorUnits];
+      final results = _amounts
+          .map((text) => Money.parse(text: text, currency: .jpy, rounding: mode).minorUnits)
+          .toList();
 
       // Assert
       expect(results, expectation.results);
@@ -68,9 +70,9 @@ void main() {
     const text = '-12.34';
 
     // Act
-    final results = [
-      for (final mode in RoundingMode.values) Money.parse(text: text, currency: .eur, rounding: mode).minorUnits,
-    ];
+    final results = RoundingMode.values
+        .map((mode) => Money.parse(text: text, currency: .eur, rounding: mode).minorUnits)
+        .toList();
 
     // Assert
     expect(results, everyElement(-1234));
@@ -81,7 +83,7 @@ void main() {
     const texts = ['0.125', '0.135', '-0.125', '-0.135'];
 
     // Act
-    final results = [for (final text in texts) Money.parse(text: text, currency: .eur).minorUnits];
+    final results = texts.map((text) => Money.parse(text: text, currency: .eur).minorUnits).toList();
 
     // Assert
     expect(results, [12, 14, -12, -14]);

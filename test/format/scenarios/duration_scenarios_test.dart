@@ -73,10 +73,9 @@ void main() {
       final minus = FormatLanguage.fixed(locale).decimalFormat.symbols.MINUS_SIGN;
 
       // Act
-      final texts = [
-        for (final style in FormatStyle.values)
-          helper.format(duration: const Duration(hours: -1, minutes: -5), style: style),
-      ];
+      final texts = FormatStyle.values
+          .map((style) => helper.format(duration: const Duration(hours: -1, minutes: -5), style: style))
+          .toList();
 
       // Assert
       expect(texts, everyElement(contains(minus)));

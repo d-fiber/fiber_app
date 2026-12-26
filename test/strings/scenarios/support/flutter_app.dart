@@ -59,7 +59,10 @@ String _flutterAbove(String folder) {
 ///
 /// [pathDependencies] gives the app more dependencies, each name with the
 /// folder of its package, such as `fiber_app` and its absolute path.
-Future<String> runFlutterApp(Map<String, String> files, {Map<String, String> pathDependencies = const {}}) async {
+Future<String> runFlutterApp({
+  required Map<String, String> files,
+  Map<String, String> pathDependencies = const {},
+}) async {
   final app = packageWith({
     'pubspec.yaml':
         'name: scenario_app\n'
@@ -86,4 +89,4 @@ Future<String> runFlutterApp(Map<String, String> files, {Map<String, String> pat
 /// The lines of a pubspec that declare [dependencies], each name with the
 /// folder of its package.
 String _pathDependencyLines(Map<String, String> dependencies) =>
-    [for (final name in dependencies.keys) '  $name:\n    path: ${dependencies[name]}\n'].join();
+    dependencies.keys.map((name) => '  $name:\n    path: ${dependencies[name]}\n').toList().join();

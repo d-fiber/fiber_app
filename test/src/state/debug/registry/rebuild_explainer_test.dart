@@ -84,7 +84,7 @@ Widget _app({required CartVM vm, Widget? extra, bool isTitleSelected = true}) {
     textDirection: TextDirection.ltr,
     child: Provider.value(
       value: vm,
-      builder: (context, provider, child) => Column(
+      builder: (_, _, _) => Column(
         children: [
           ProviderBuilder<CartVM>(
             debugLabel: 'cart',
@@ -238,7 +238,7 @@ void main() {
       final sameAppNotRebuiltByTheParent = _app(vm: vm);
       await tester.pumpWidget(
         StatefulBuilder(
-          builder: (context, setState) {
+          builder: (_, setState) {
             setOuter = setState;
             return TickerMode(enabled: isEnabled, child: sameAppNotRebuiltByTheParent);
           },
@@ -285,7 +285,7 @@ void main() {
           debugLabel: 'framed',
           select: (p) => p.state.title,
           child: c,
-          builder: (provider, child) => child,
+          builder: (_, child) => child,
         ),
       );
       await tester.pumpWidget(app(child));
@@ -363,7 +363,7 @@ void main() {
       ProviderDebug.disable();
       final events = <String>[];
       final previous = debugProviderPostEvent;
-      debugProviderPostEvent = (kind, data) => events.add(kind);
+      debugProviderPostEvent = (kind, _) => events.add(kind);
       addTearDown(() => debugProviderPostEvent = previous);
 
       // Act
@@ -397,7 +397,7 @@ void main() {
       expect(ProviderDebug.rebuildLog, hasLength(3));
     });
 
-    testWidgets('setting explainRebuilds to true enables the tracking', (tester) async {
+    testWidgets('setting explainRebuilds to true enables the tracking', (_) async {
       // Arrange
       ProviderDebug.disable();
 

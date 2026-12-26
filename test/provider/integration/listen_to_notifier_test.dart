@@ -36,7 +36,7 @@ void main() {
   notifierTest<_CartVM>(
     'listenTo: reacts to the selected value only',
     build: () => _CartVM(auth),
-    act: (vm) {
+    act: (_) {
       auth
         ..login('u1')
         ..login('u1')

@@ -75,7 +75,7 @@ void main() {
       MaterialApp(
         home: Provider<Model>.value(
           value: m,
-          builder: (context, provider, child) => Scaffold(
+          builder: (_, _, _) => Scaffold(
             body: SingleChildScrollView(
               child: Column(
                 children: [
@@ -166,7 +166,7 @@ void main() {
       MaterialApp(
         home: Provider<Model>.value(
           value: m,
-          builder: (context, provider, child) => Scaffold(
+          builder: (_, _, _) => Scaffold(
             body: SingleChildScrollView(
               child: Column(
                 children: [
@@ -237,7 +237,7 @@ void main() {
           navigatorKey: nav,
           home: Provider<Model>.value(
             value: m,
-            builder: (context, provider, child) => Scaffold(
+            builder: (_, _, _) => Scaffold(
               body: Wrap(
                 children: [
                   for (var i = 0; i < 200; i++)

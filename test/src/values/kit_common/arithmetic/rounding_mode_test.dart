@@ -50,7 +50,7 @@ const List<_Expectation> _expectations = [
 void main() {
   test('every mode has an expectation', () {
     // Arrange
-    final tested = {for (final expectation in _expectations) expectation.mode};
+    final tested = _expectations.map((expectation) => expectation.mode).toSet();
 
     // Act
     final missing = RoundingMode.values.where((mode) => !tested.contains(mode));
@@ -66,10 +66,9 @@ void main() {
       final numerators = [25, 35, 24, 26, -25, -35, -24, -26];
 
       // Act
-      final results = [
-        for (final numerator in numerators)
-          mode.divide(numerator: BigInt.from(numerator), denominator: BigInt.from(10)).toInt(),
-      ];
+      final results = numerators
+          .map((numerator) => mode.divide(numerator: BigInt.from(numerator), denominator: BigInt.from(10)).toInt())
+          .toList();
 
       // Assert
       expect(results, expectation.results);
@@ -91,9 +90,9 @@ void main() {
     final numerator = BigInt.from(-12);
 
     // Act
-    final quotients = {
-      for (final mode in RoundingMode.values) mode.divide(numerator: numerator, denominator: BigInt.from(4)),
-    };
+    final quotients = RoundingMode.values
+        .map((mode) => mode.divide(numerator: numerator, denominator: BigInt.from(4)))
+        .toSet();
 
     // Assert
     expect(quotients, {BigInt.from(-3)});

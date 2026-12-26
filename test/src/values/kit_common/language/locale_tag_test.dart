@@ -36,7 +36,7 @@ void main() {
     const spellings = ['pt-BR', 'pt_BR', 'PT_br', ' pt-BR ', 'pt_BR.UTF-8', 'pt-BR-u-ca-gregory'];
 
     // Act
-    final names = [for (final spelling in spellings) LocaleTag.parse(spelling).name];
+    final names = spellings.map((spelling) => LocaleTag.parse(spelling).name).toList();
 
     // Assert
     expect(names, everyElement('pt_BR'));
@@ -74,7 +74,7 @@ void main() {
     const texts = ['', '  ', 'C', '1'];
 
     // Act
-    final names = [for (final text in texts) LocaleTag.parse(text).name];
+    final names = texts.map((text) => LocaleTag.parse(text).name).toList();
 
     // Assert
     expect(names, everyElement('und'));

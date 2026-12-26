@@ -64,28 +64,29 @@ final class NavigatorView {
 String codeAppWith(Map<String, String> files) {
   final root = Directory.systemTemp.createTempSync('fiber_app_code_');
   addTearDown(() => root.deleteSync(recursive: true));
-  void write(String path, String content) => File(p.join(root.path, path))
+  void write({required String path, required String content}) => File(p.join(root.path, path))
     ..createSync(recursive: true)
     ..writeAsStringSync(content);
-  write('flutter/lib/widgets.dart', _flutter);
-  write('fiber_app/lib/mobile.dart', _fiberApp);
-  write('app/pubspec.yaml', 'name: app\n');
+  write(path: 'flutter/lib/widgets.dart', content: _flutter);
+  write(path: 'fiber_app/lib/mobile.dart', content: _fiberApp);
+  write(path: 'app/pubspec.yaml', content: 'name: app\n');
   write(
-    'app/.dart_tool/package_config.json',
-    jsonEncode(<String, Object>{
+    path: 'app/.dart_tool/package_config.json',
+    content: jsonEncode(<String, Object>{
       'configVersion': 2,
-      'packages': <Object>[
-        for (final name in const <String>['app', 'fiber_app', 'flutter'])
-          <String, String>{
-            'name': name,
-            'rootUri': name == 'app' ? '../' : p.toUri(p.join(root.path, name)).toString(),
-            'packageUri': 'lib/',
-          },
-      ],
+      'packages': const <String>['app', 'fiber_app', 'flutter']
+          .map<Object>(
+            (name) => <String, String>{
+              'name': name,
+              'rootUri': name == 'app' ? '../' : p.toUri(p.join(root.path, name)).toString(),
+              'packageUri': 'lib/',
+            },
+          )
+          .toList(),
     }),
   );
   for (final MapEntry(key: path, value: code) in files.entries) {
-    write('app/$path', code);
+    write(path: 'app/$path', content: code);
   }
   return p.join(root.path, 'app');
 }

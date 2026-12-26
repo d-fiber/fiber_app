@@ -71,7 +71,7 @@ void main() {
               create2: _C2.new,
               create3: _C3.new,
               create4: _C4.new,
-              builder: (context, provider1, provider2, provider3, provider4) {
+              builder: (_, provider1, provider2, provider3, provider4) {
                 seen.add([provider1, provider2, provider3, provider4].map((e) => e.runtimeType).toList());
                 return const SizedBox();
               },

@@ -137,7 +137,7 @@ void main() {
   group('BaseFonts', () {
     test('writes a text with no style in the medium size of a browser, in the family and the main text color', () {
       // Act
-      final styles = <TextStyle>[for (final platform in DevicePlatform.values) _defaultStyleOn(platform)];
+      final styles = DevicePlatform.values.map(_defaultStyleOn).toList();
 
       // Assert
       expect(styles.map((style) => style.fontSize), everyElement(16));
@@ -148,7 +148,7 @@ void main() {
 
     test('gives one style in every browser', () {
       // Act
-      final sizes = <double?>[for (final platform in DevicePlatform.values) _leadSizeOn(platform)];
+      final sizes = DevicePlatform.values.map(_leadSizeOn).toList();
 
       // Assert
       expect(sizes, <double>[18, 18, 18, 18, 18]);
@@ -197,7 +197,7 @@ void main() {
   group('BaseInteraction', () {
     test('works out a control of 40 pixels in every browser, and keeps a color the app overrides', () {
       // Act
-      final targets = <double>[for (final platform in DevicePlatform.values) _targetOn(platform)];
+      final targets = DevicePlatform.values.map(_targetOn).toList();
 
       // Assert
       expect(targets, <double>[40, 40, 40, 40, 40]);
@@ -213,7 +213,7 @@ void main() {
         const interaction = _EmptyInteraction();
 
         // Act
-        final thicknesses = <double>[for (final platform in DevicePlatform.values) _scrollbarOn(platform)];
+        final thicknesses = DevicePlatform.values.map(_scrollbarOn).toList();
 
         // Assert
         expect(thicknesses, <double>[4, 4, 7, 8, 8]);

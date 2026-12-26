@@ -52,15 +52,15 @@ void main() {
   final readings = Temperature.celsius(21);
   final weight = Mass.kilograms(12.5);
   final calls = <String, _Call>{
-    'inUnit': (index) => kilometers.inUnit(.mile),
-    'toUnit': (index) => kilometers.toUnit(.foot),
+    'inUnit': (_) => kilometers.inUnit(.mile),
+    'toUnit': (_) => kilometers.toUnit(.foot),
     'of': (index) => Length.of(value: index, unit: .foot),
     'addition across units': (index) => kilometers + Length.meters(index),
     'comparison': (index) => kilometers < Length.meters(index),
-    'temperature inUnit': (index) => readings.inUnit(.fahrenheit),
-    'derived per': (index) => kilometers.per(const Duration(minutes: 3)),
+    'temperature inUnit': (_) => readings.inUnit(.fahrenheit),
+    'derived per': (_) => kilometers.per(const Duration(minutes: 3)),
     'data size addition': (index) => DataSize.bytes(index) + DataSize.zero,
-    'mass times a factor': (index) => weight * 1.2,
+    'mass times a factor': (_) => weight * 1.2,
   };
 
   for (final MapEntry(key: name, value: call) in calls.entries) {
@@ -77,9 +77,9 @@ void main() {
   }
 
   final slowCalls = <String, _Call>{
-    'roundTo': (index) => weight.roundTo(step: Mass.kilograms(0.5)),
-    'parse': (index) => Length.parse('12.5 km'),
-    'split': (index) => weight.split(parts: 3, step: Mass.grams(1)),
+    'roundTo': (_) => weight.roundTo(step: Mass.kilograms(0.5)),
+    'parse': (_) => Length.parse('12.5 km'),
+    'split': (_) => weight.split(parts: 3, step: Mass.grams(1)),
   };
 
   for (final MapEntry(key: name, value: call) in slowCalls.entries) {

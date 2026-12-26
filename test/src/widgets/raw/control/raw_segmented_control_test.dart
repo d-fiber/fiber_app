@@ -73,7 +73,10 @@ void main() {
   testWidgets('with no selected index, shows no thumb and calls onSelected for every tap', (tester) async {
     // Arrange
     final picked = <int>[];
-    await pumpSurface(tester, _control(selectedIndex: null, onSelected: picked.add));
+    await pumpSurface(
+      tester: tester,
+      surface: _control(selectedIndex: null, onSelected: picked.add),
+    );
 
     // Act
     await tester.tap(find.text('Week'));
@@ -88,10 +91,16 @@ void main() {
 
   testWidgets('shows the thumb at once on the segment given after none', (tester) async {
     // Arrange
-    await pumpSurface(tester, _control(selectedIndex: null, onSelected: (index) {}));
+    await pumpSurface(
+      tester: tester,
+      surface: _control(selectedIndex: null, onSelected: (index) {}),
+    );
 
     // Act
-    await pumpSurface(tester, _control(selectedIndex: 2, onSelected: (index) {}));
+    await pumpSurface(
+      tester: tester,
+      surface: _control(selectedIndex: 2, onSelected: (index) {}),
+    );
     await tester.pump();
 
     // Assert
@@ -100,7 +109,10 @@ void main() {
 
   testWidgets('gives each segment the same width, its label and its icon apart by the gap', (tester) async {
     // Act
-    await pumpSurface(tester, _control(selectedIndex: 0, onSelected: (index) {}));
+    await pumpSurface(
+      tester: tester,
+      surface: _control(selectedIndex: 0, onSelected: (index) {}),
+    );
 
     // Assert
     expect(tester.getSize(find.byType(RawSegmentedControl)).width, 300);
@@ -111,13 +123,19 @@ void main() {
   testWidgets('a tap calls onSelected with the index, and the thumb slides once the screen gives it', (tester) async {
     // Arrange
     final picked = <int>[];
-    await pumpSurface(tester, _control(selectedIndex: 0, onSelected: picked.add));
+    await pumpSurface(
+      tester: tester,
+      surface: _control(selectedIndex: 0, onSelected: picked.add),
+    );
     final start = tester.getCenter(_thumb).dx;
 
     // Act
     await tester.tap(find.text('Month'));
     await tester.tap(find.text('Day'));
-    await pumpSurface(tester, _control(selectedIndex: 2, onSelected: picked.add));
+    await pumpSurface(
+      tester: tester,
+      surface: _control(selectedIndex: 2, onSelected: picked.add),
+    );
     await tester.pump(const Duration(milliseconds: 100));
     final halfway = tester.getCenter(_thumb).dx;
     await tester.pumpAndSettle();
@@ -131,7 +149,10 @@ void main() {
   testWidgets('the arrow keys pick the next and the previous segment', (tester) async {
     // Arrange
     final picked = <int>[];
-    await pumpSurface(tester, _control(selectedIndex: 1, onSelected: picked.add));
+    await pumpSurface(
+      tester: tester,
+      surface: _control(selectedIndex: 1, onSelected: picked.add),
+    );
     await tester.sendKeyEvent(LogicalKeyboardKey.tab);
     await tester.pump();
 
@@ -147,7 +168,10 @@ void main() {
   testWidgets('does not answer when disabled', (tester) async {
     // Arrange
     final picked = <int>[];
-    await pumpSurface(tester, _control(selectedIndex: 0, onSelected: picked.add, isEnabled: false));
+    await pumpSurface(
+      tester: tester,
+      surface: _control(selectedIndex: 0, onSelected: picked.add, isEnabled: false),
+    );
 
     // Act
     await tester.tap(find.text('Week'));
@@ -158,7 +182,10 @@ void main() {
 
   testWidgets('hides the dividers next to the selected segment', (tester) async {
     // Act
-    await pumpSurface(tester, _control(selectedIndex: 0, onSelected: (index) {}));
+    await pumpSurface(
+      tester: tester,
+      surface: _control(selectedIndex: 0, onSelected: (index) {}),
+    );
 
     // Assert
     final opacities = tester
@@ -173,7 +200,10 @@ void main() {
     final semantics = tester.ensureSemantics();
 
     // Act
-    await pumpSurface(tester, _control(selectedIndex: 1, onSelected: (index) {}));
+    await pumpSurface(
+      tester: tester,
+      surface: _control(selectedIndex: 1, onSelected: (index) {}),
+    );
 
     // Assert
     expect(find.semantics.byLabel('Period'), findsOne);
@@ -188,7 +218,10 @@ void main() {
     // Arrange
     showFamily(PlatformFamily.mobile);
     final calls = recordPlatformCalls(tester);
-    await pumpSurface(tester, _control(selectedIndex: 0, onSelected: (index) {}));
+    await pumpSurface(
+      tester: tester,
+      surface: _control(selectedIndex: 0, onSelected: (index) {}),
+    );
 
     // Act
     await tester.tap(find.text('Week'));
@@ -201,8 +234,8 @@ void main() {
   testWidgets('is as wide as its widest segment times their number when its width is free', (tester) async {
     // Act
     await pumpSurface(
-      tester,
-      Row(
+      tester: tester,
+      surface: Row(
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[
           RawSegmentedControl(

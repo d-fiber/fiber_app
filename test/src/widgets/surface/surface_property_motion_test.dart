@@ -65,10 +65,16 @@ void main() {
           ),
         ],
       );
-      await pumpSurface(tester, RawSurface(style: style, child: content));
+      await pumpSurface(
+        tester: tester,
+        surface: RawSurface(style: style, child: content),
+      );
 
       // Act
-      await pumpSurface(tester, RawSurface(style: style, isSelected: true, child: content));
+      await pumpSurface(
+        tester: tester,
+        surface: RawSurface(style: style, isSelected: true, child: content),
+      );
       await tester.pump(const Duration(milliseconds: 100));
       final fill = _red(tester);
       final opacity = paintOf(tester).look.opacity;
@@ -89,10 +95,16 @@ void main() {
           ),
         ],
       );
-      await pumpSurface(tester, RawSurface(style: style, child: content));
+      await pumpSurface(
+        tester: tester,
+        surface: RawSurface(style: style, child: content),
+      );
 
       // Act
-      await pumpSurface(tester, RawSurface(style: style, isSelected: true, child: content));
+      await pumpSurface(
+        tester: tester,
+        surface: RawSurface(style: style, isSelected: true, child: content),
+      );
       await tester.pump(const Duration(milliseconds: 100));
 
       // Assert
@@ -113,12 +125,21 @@ void main() {
           ),
         ],
       );
-      await pumpSurface(tester, RawSurface(style: style, child: content));
-      await pumpSurface(tester, RawSurface(style: style, isSelected: true, child: content));
+      await pumpSurface(
+        tester: tester,
+        surface: RawSurface(style: style, child: content),
+      );
+      await pumpSurface(
+        tester: tester,
+        surface: RawSurface(style: style, isSelected: true, child: content),
+      );
       await tester.pumpAndSettle();
 
       // Act
-      await pumpSurface(tester, RawSurface(style: style, child: content));
+      await pumpSurface(
+        tester: tester,
+        surface: RawSurface(style: style, child: content),
+      );
       await tester.pump(const Duration(milliseconds: 200));
 
       // Assert
@@ -137,15 +158,15 @@ void main() {
       );
       const media = MediaQueryData(size: Size(400, 600), disableAnimations: true);
       await pumpSurface(
-        tester,
-        RawSurface(style: style, child: content),
+        tester: tester,
+        surface: RawSurface(style: style, child: content),
         media: media,
       );
 
       // Act
       await pumpSurface(
-        tester,
-        RawSurface(style: style, isSelected: true, child: content),
+        tester: tester,
+        surface: RawSurface(style: style, isSelected: true, child: content),
         media: media,
       );
 

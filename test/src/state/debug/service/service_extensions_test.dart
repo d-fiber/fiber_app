@@ -62,7 +62,7 @@ final class _ScreenVM extends ChangeNotifier {
 Widget _screen(_ScreenVM vm) {
   return Provider<_ScreenVM>.value(
     value: vm,
-    builder: (context, provider, child) => Column(
+    builder: (_, _, _) => Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         ProviderBuilder<_ScreenVM>(
@@ -73,7 +73,7 @@ Widget _screen(_ScreenVM vm) {
         ),
         ProviderBuilder<_ScreenVM>(
           debugLabel: 'all',
-          builder: (p) => SizedBox(
+          builder: (_) => SizedBox(
             width: 300,
             height: 60,
             child: Align(
@@ -99,7 +99,7 @@ Widget _screen(_ScreenVM vm) {
           offstage: false,
           child: ProviderBuilder<_ScreenVM>(
             debugLabel: 'offstage',
-            builder: (p) => const SizedBox(width: 50, height: 20),
+            builder: (_) => const SizedBox(width: 50, height: 20),
           ),
         ),
         ProviderOpacity<_ScreenVM>(opacity: (p) => p.opacity, child: const SizedBox(width: 80, height: 20)),
@@ -127,9 +127,7 @@ void main() {
       ProviderNotifier.isDebugWarningNotifyAfterDispose = true;
     });
 
-    void restoreDebugPrintBeforeFlutterTestChecksIt() {
-      debugPrint = previousPrint;
-    }
+    void restoreDebugPrintBeforeFlutterTestChecksIt() => debugPrint = previousPrint;
 
     tearDown(() {
       debugPrint = previousPrint;
@@ -182,7 +180,7 @@ void main() {
           textDirection: TextDirection.ltr,
           child: Provider.value(
             value: vm,
-            builder: (context, provider, child) => ProviderBuilder<_CounterVM>(
+            builder: (_, _, _) => ProviderBuilder<_CounterVM>(
               debugLabel: 'n',
               select: (p) => [p.state.value],
               builder: (p) => Text('${p.state.value}'),
@@ -224,9 +222,7 @@ void main() {
   });
 
   group('rebuild overlay extension', () {
-    setUp(() {
-      resetProviderStats(false);
-    });
+    setUp(() => resetProviderStats(false));
 
     tearDown(() {
       ProviderDebug.isRebuildOverlayShown = false;

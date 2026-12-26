@@ -69,18 +69,14 @@ final class ScenarioProject {
   }
 
   /// Writes [text] to [file], a path from the app, creating its folders.
-  void write({required String file, String text = ''}) {
-    File(p.join(path, file))
-      ..createSync(recursive: true)
-      ..writeAsStringSync(text);
-  }
+  void write({required String file, String text = ''}) => File(p.join(path, file))
+    ..createSync(recursive: true)
+    ..writeAsStringSync(text);
 
   /// Writes [bytes] to [file], a path from the app, creating its folders.
-  void writeBytes({required String file, required List<int> bytes}) {
-    File(p.join(path, file))
-      ..createSync(recursive: true)
-      ..writeAsBytesSync(bytes);
-  }
+  void writeBytes({required String file, required List<int> bytes}) => File(p.join(path, file))
+    ..createSync(recursive: true)
+    ..writeAsBytesSync(bytes);
 
   /// Writes each file of [files], a path from the app, with its text.
   void writeAll(Map<String, String> files) {

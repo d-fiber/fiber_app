@@ -97,7 +97,7 @@ final class _Started extends ProviderNotifier<_S> {
 }
 
 Widget _screenOf<T extends ChangeNotifier>(T Function() create) =>
-    Provider<T>(create: (_) => create(), builder: (context, provider, child) => const SizedBox());
+    Provider<T>(create: (_) => create(), builder: (_, _, _) => const SizedBox());
 
 Widget _wrap(Widget child) => Directionality(textDirection: TextDirection.ltr, child: child);
 
@@ -107,7 +107,7 @@ void main() {
     final first = _P()..state.a = 1;
     final second = _P()..state.a = 2;
     final reader = ProviderBuilder<_P>(select: (p) => p.state.a, builder: (p) => Text('${p.state.a}'));
-    Widget app(_P vm) => _wrap(Provider<_P>.value(value: vm, builder: (context, provider, child) => reader));
+    Widget app(_P vm) => _wrap(Provider<_P>.value(value: vm, builder: (_, _, _) => reader));
     await tester.pumpWidget(app(first));
 
     // Assert
@@ -184,8 +184,7 @@ void main() {
       // Arrange
       final first = _P();
       final second = _P();
-      Widget app(_P vm) =>
-          _wrap(Provider<_P>.value(value: vm, builder: (context, provider, child) => const SizedBox()));
+      Widget app(_P vm) => _wrap(Provider<_P>.value(value: vm, builder: (_, _, _) => const SizedBox()));
       await tester.pumpWidget(app(first));
 
       // Act
@@ -209,7 +208,7 @@ void main() {
             context.read<_P>();
             return _P();
           },
-          builder: (context, provider, child) => const SizedBox(),
+          builder: (_, _, _) => const SizedBox(),
         ),
       ),
     );
@@ -239,8 +238,7 @@ void main() {
             creates++;
             return created = _P();
           },
-          builder: (context, provider, child) =>
-              ProviderBuilder<_P>(select: (p) => p.state.a, builder: (p) => Text('${p.state.a}')),
+          builder: (_, _, _) => ProviderBuilder<_P>(select: (p) => p.state.a, builder: (p) => Text('${p.state.a}')),
         ),
       ),
     );
@@ -421,7 +419,7 @@ void main() {
         _wrap(
           Provider<_P>.value(
             value: given,
-            builder: (context, provider, child) => ProviderBuilder<_P>(builder: (p) => const SizedBox()),
+            builder: (_, _, _) => ProviderBuilder<_P>(builder: (_) => const SizedBox()),
           ),
         ),
       );

@@ -53,14 +53,14 @@ void main() {
   const money = Money.minor(minorUnits: 123456, currency: .eur);
 
   final calls = <String, void Function(int index)>{
-    'date.short': (index) => Format.date.short(moment),
-    'date.format': (index) => Format.date.format(moment: moment, date: .yearAbbrMonthDay, time: .hourMinute),
-    'relative.from': (index) => Format.relative.from(time: moment, now: now),
+    'date.short': (_) => Format.date.short(moment),
+    'date.format': (_) => Format.date.format(moment: moment, date: .yearAbbrMonthDay, time: .hourMinute),
+    'relative.from': (_) => Format.relative.from(time: moment, now: now),
     'relative.format': (index) => Format.relative.format(value: -index % 50, unit: .day),
     'number.decimal': (index) => Format.number.decimal(value: index * 1.5),
-    'number.parse': (index) => Format.number.parse('1 234,5'),
+    'number.parse': (_) => Format.number.parse('1 234,5'),
     'currency.price': (index) => Format.currency.price(amount: index * 0.5),
-    'currency.format': (index) => Format.currency.format(money: money),
+    'currency.format': (_) => Format.currency.format(money: money),
     'duration.long': (index) => Format.duration.long(duration: Duration(seconds: index)),
     'unit.fileSize': (index) => Format.unit.fileSize(size: DataSize.bytes(index * 1000)),
     'unit.distance': (index) => Format.unit.distance(length: Length.meters(index), system: .metric),

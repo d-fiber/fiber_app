@@ -103,7 +103,7 @@ void main() {
         _ltr(
           Provider.value(
             value: n,
-            builder: (context, provider, child) => Column(
+            builder: (_, _, _) => Column(
               children: [
                 ProviderOpacity<_ValuesNotifier>(
                   opacity: (p) => p.state.list[1] / 10,
@@ -112,7 +112,7 @@ void main() {
                 ProviderPaint<_ValuesNotifier>(
                   select: (p) => p.state.list[1],
                   size: const Size(1, 1),
-                  painter: (provider, canvas, size) => painted.add(provider.state.list[1]),
+                  painter: (provider, _, _) => painted.add(provider.state.list[1]),
                 ),
               ],
             ),
@@ -148,7 +148,7 @@ void main() {
       await tester.pumpWidget(
         Provider.value(
           value: n,
-          builder: (context, provider, child) => Center(
+          builder: (_, _, _) => Center(
             child: _ParentNotifyingDuringBuild(
               key: key,
               child: () => ProviderPaint<_ValuesNotifier>(
@@ -188,7 +188,7 @@ void main() {
       _painted.clear();
       Widget app(bool isSelecting) => Provider.value(
         value: n,
-        builder: (context, provider, child) => Center(
+        builder: (_, _, _) => Center(
           child: ProviderPaint<_ValuesNotifier>(
             select: isSelecting ? (p) => p.state.v : null,
             size: const Size(10, 10),

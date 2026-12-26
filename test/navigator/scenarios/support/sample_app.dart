@@ -241,4 +241,4 @@ Future<void> openDeepLink({required WidgetTester tester, required String locatio
 }
 
 /// The labels of the screens of [router], bottom first.
-List<String> labelsOf(AppRouter router) => [for (final state in router.stack.value) state.location];
+List<String> labelsOf(AppRouter router) => router.stack.value.map((state) => state.location).toList();

@@ -83,14 +83,15 @@ void main() {
       final now = DateTime(2026, 5, 4, 0, 30);
 
       // Act
-      final days = withClock(Clock.fixed(now), () {
-        return [
+      final days = withClock(
+        Clock.fixed(now),
+        () => [
           DateTime(2026, 5, 4, 23).isToday,
           DateTime(2026, 5, 3, 23).isToday,
           DateTime(2026, 5, 3, 1).isYesterday,
           DateTime(2026, 5, 2).isYesterday,
-        ];
-      });
+        ],
+      );
 
       // Assert
       expect(days, [true, false, true, false]);

@@ -36,8 +36,8 @@ void main() {
     const currencies = [Currency.eur, Currency.jpy, Currency.bhd];
 
     // Act
-    final codes = [for (final currency in currencies) currency.code];
-    final digits = [for (final currency in currencies) currency.digits];
+    final codes = currencies.map((currency) => currency.code).toList();
+    final digits = currencies.map((currency) => currency.digits).toList();
 
     // Assert
     expect(codes, ['EUR', 'JPY', 'BHD']);
@@ -60,7 +60,7 @@ void main() {
     const regions = ['FR', 'ch', 'US', 'JP', 'BR'];
 
     // Act
-    final currencies = [for (final region in regions) Currency.ofRegion(region)];
+    final currencies = regions.map(Currency.ofRegion).toList();
 
     // Assert
     expect(currencies, [Currency.eur, Currency.chf, Currency.usd, Currency.jpy, Currency.brl]);
@@ -81,7 +81,7 @@ void main() {
 
   test('has one value per distinct three letter code', () {
     // Arrange
-    final codes = [for (final currency in Currency.values) currency.code];
+    final codes = Currency.values.map((currency) => currency.code).toList();
 
     // Act
     final distinct = codes.toSet();
