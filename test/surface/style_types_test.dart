@@ -41,6 +41,7 @@ import 'package:path/path.dart' as p;
 const List<String> _styleFolders = <String>[
   'widgets/style',
   'widgets/facets',
+  'widgets/motion',
   'widgets/surface',
   'widgets/raw/interaction',
   'values/design/color',
