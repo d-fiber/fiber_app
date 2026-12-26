@@ -29,7 +29,7 @@
 
 import 'package:fiber_app/src/values/measure/errors/measure_error.dart';
 import 'package:fiber_app/src/values/measure/parsing/unit_lookup.dart';
-import 'package:fiber_app/src/values/measure/units/named_unit.dart';
+import 'package:fiber_app/src/values/measure/quantity/named_unit.dart';
 import 'package:meta/meta.dart';
 
 /// What reading a text such as `12.5 km` gave: a [ParsedMeasure] or a
