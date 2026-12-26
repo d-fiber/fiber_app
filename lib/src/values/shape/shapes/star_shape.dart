@@ -130,6 +130,21 @@ final class StarShape extends Shape {
   );
 
   @override
+  Shape? _blendWith(Shape other, double t) => switch (other) {
+    final StarShape to when to.points == points => StarShape(
+      points: points,
+      innerRadiusRatio: Shape._lerpNullable(innerRadiusRatio, to.innerRadiusRatio, t),
+      rotationTurns: Shape._lerpNullable(rotationTurns, to.rotationTurns, t),
+      pointRounding: Shape._lerpNullable(pointRounding, to.pointRounding, t),
+      valleyRounding: Shape._lerpNullable(valleyRounding, to.valleyRounding, t),
+      squash: Shape._lerpNullable(squash, to.squash, t),
+      smoothing: Shape._lerpNullable(smoothing, to.smoothing, t),
+      perVertexRounding: t < 0.5 ? perVertexRounding : to.perVertexRounding,
+    ),
+    _ => null,
+  };
+
+  @override
   void props(ParityProps props) => props
     ..value('points', points)
     ..value('innerRadiusRatio', innerRadiusRatio)

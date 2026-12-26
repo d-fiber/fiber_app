@@ -46,5 +46,11 @@ final class RoundedShape extends Shape {
       RoundedRectangleBorder(side: side, borderRadius: radius);
 
   @override
+  Shape? _blendWith(Shape other, double t) => switch (other) {
+    RoundedShape(radius: final to) => RoundedShape(radius: BorderRadiusGeometry.lerp(radius, to, t) ?? to),
+    _ => null,
+  };
+
+  @override
   void props(ParityProps props) => props.value('radius', radius);
 }

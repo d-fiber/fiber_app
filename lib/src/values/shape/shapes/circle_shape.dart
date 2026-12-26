@@ -47,5 +47,11 @@ final class CircleShape extends Shape {
       CircleBorder(side: side, eccentricity: eccentricity ?? 0);
 
   @override
+  Shape? _blendWith(Shape other, double t) => switch (other) {
+    CircleShape(eccentricity: final to) => CircleShape(eccentricity: Shape._lerpNullable(eccentricity, to, t)),
+    _ => null,
+  };
+
+  @override
   void props(ParityProps props) => props.value('eccentricity', eccentricity);
 }

@@ -39,4 +39,10 @@ final class NoFill extends Fill {
 
   @override
   void props(ParityProps props) {}
+
+  @override
+  Fill? _blendWith(Fill other, double t) => switch (other) {
+    ColorFill(:final color) => ColorFill(color.withValues(alpha: color.a * t)),
+    _ => null,
+  };
 }

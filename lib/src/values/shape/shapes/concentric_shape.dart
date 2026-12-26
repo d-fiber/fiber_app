@@ -59,5 +59,11 @@ final class ConcentricShape extends Shape {
       RoundedShape(radius: BorderRadius.circular(minRadius)).pathOf(rect, textDirection: textDirection);
 
   @override
+  Shape? _blendWith(Shape other, double t) => switch (other) {
+    ConcentricShape(minRadius: final to) => ConcentricShape(minRadius: minRadius + (to - minRadius) * t),
+    _ => null,
+  };
+
+  @override
   void props(ParityProps props) => props.value('minRadius', minRadius);
 }

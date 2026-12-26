@@ -89,6 +89,10 @@ sealed class Shape with Parity {
   /// to clip, to test a touch and to draw the focus ring.
   OutlinedBorder toBorder([BorderSide side = BorderSide.none]) => _ShapeBorder(shape: this, side: side);
 
+  /// This shape and [other] blended at [t] when they are of the same kind and
+  /// can blend their values, `null` when [lerp] must morph the outlines.
+  Shape? _blendWith(Shape other, double t) => null;
+
   /// The shape between [a] and [b] at [t], from 0, [a], to 1, [b].
   ///
   /// Two shapes of the same kind blend their values; any other pair morphs
@@ -97,58 +101,11 @@ sealed class Shape with Parity {
     if (a == null || b == null) return t < 0.5 ? a : b;
     if (a == b || t <= 0) return a;
     if (t >= 1) return b;
-    final blended = _blend(a, b, t);
+    final blended = a._blendWith(b, t);
     return blended ??
         PathShape(
           path: _MorphPath(from: a, to: b, t: t),
         );
-  }
-
-  static Shape? _blend(Shape a, Shape b, double t) {
-    if (a is RoundedShape && b is RoundedShape) {
-      return RoundedShape(radius: BorderRadiusGeometry.lerp(a.radius, b.radius, t) ?? b.radius);
-    }
-    if (a is ContinuousShape && b is ContinuousShape) {
-      return ContinuousShape(
-        radius: BorderRadiusGeometry.lerp(a.radius, b.radius, t) ?? b.radius,
-        smoothing: _lerpNullable(a.smoothing, b.smoothing, t),
-      );
-    }
-    if (a is BeveledShape && b is BeveledShape) {
-      return BeveledShape(cut: BorderRadiusGeometry.lerp(a.cut, b.cut, t) ?? b.cut);
-    }
-    if (a is CutShape && b is CutShape) {
-      return CutShape(cut: BorderRadiusGeometry.lerp(a.cut, b.cut, t) ?? b.cut);
-    }
-    if (a is CircleShape && b is CircleShape) {
-      return CircleShape(eccentricity: _lerpNullable(a.eccentricity, b.eccentricity, t));
-    }
-    if (a is ConcentricShape && b is ConcentricShape) {
-      return ConcentricShape(minRadius: a.minRadius + (b.minRadius - a.minRadius) * t);
-    }
-    if (a is PolygonShape && b is PolygonShape && a.sides == b.sides) {
-      return PolygonShape(
-        sides: a.sides,
-        rotationTurns: _lerpNullable(a.rotationTurns, b.rotationTurns, t),
-        cornerRounding: _lerpNullable(a.cornerRounding, b.cornerRounding, t),
-        squash: _lerpNullable(a.squash, b.squash, t),
-        smoothing: _lerpNullable(a.smoothing, b.smoothing, t),
-        perVertexRounding: t < 0.5 ? a.perVertexRounding : b.perVertexRounding,
-      );
-    }
-    if (a is StarShape && b is StarShape && a.points == b.points) {
-      return StarShape(
-        points: a.points,
-        innerRadiusRatio: _lerpNullable(a.innerRadiusRatio, b.innerRadiusRatio, t),
-        rotationTurns: _lerpNullable(a.rotationTurns, b.rotationTurns, t),
-        pointRounding: _lerpNullable(a.pointRounding, b.pointRounding, t),
-        valleyRounding: _lerpNullable(a.valleyRounding, b.valleyRounding, t),
-        squash: _lerpNullable(a.squash, b.squash, t),
-        smoothing: _lerpNullable(a.smoothing, b.smoothing, t),
-        perVertexRounding: t < 0.5 ? a.perVertexRounding : b.perVertexRounding,
-      );
-    }
-    return null;
   }
 
   static double? _lerpNullable(double? a, double? b, double t) =>

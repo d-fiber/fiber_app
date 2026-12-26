@@ -114,16 +114,10 @@ sealed class Fill with Parity {
   /// out to nothing; any other pair swaps half way.
   static Fill lerp(Fill a, Fill b, double t) {
     if (a == b) return a;
-    if (a is ColorFill && b is ColorFill) return ColorFill(Color.lerp(a.color, b.color, t) ?? b.color);
-    if (a is NoFill && b is ColorFill) return ColorFill(b.color.withValues(alpha: b.color.a * t));
-    if (a is ColorFill && b is NoFill) return ColorFill(a.color.withValues(alpha: a.color.a * (1 - t)));
-    if (a is GradientFill && b is GradientFill) {
-      return GradientFill(
-        Gradient.lerp(a.gradient, b.gradient, t) ?? b.gradient,
-        space: t < 0.5 ? a.space : b.space,
-        hints: t < 0.5 ? a.hints : b.hints,
-      );
-    }
-    return t < 0.5 ? a : b;
+    return a._blendWith(b, t) ?? (t < 0.5 ? a : b);
   }
+
+  /// This fill and [other] blended at [t] when this kind knows how to blend
+  /// with the kind of [other], `null` when [lerp] swaps them half way.
+  Fill? _blendWith(Fill other, double t) => null;
 }

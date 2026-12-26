@@ -109,6 +109,19 @@ final class PolygonShape extends Shape {
   );
 
   @override
+  Shape? _blendWith(Shape other, double t) => switch (other) {
+    final PolygonShape to when to.sides == sides => PolygonShape(
+      sides: sides,
+      rotationTurns: Shape._lerpNullable(rotationTurns, to.rotationTurns, t),
+      cornerRounding: Shape._lerpNullable(cornerRounding, to.cornerRounding, t),
+      squash: Shape._lerpNullable(squash, to.squash, t),
+      smoothing: Shape._lerpNullable(smoothing, to.smoothing, t),
+      perVertexRounding: t < 0.5 ? perVertexRounding : to.perVertexRounding,
+    ),
+    _ => null,
+  };
+
+  @override
   void props(ParityProps props) => props
     ..value('sides', sides)
     ..value('rotationTurns', rotationTurns)

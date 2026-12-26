@@ -65,6 +65,15 @@ final class ContinuousShape extends Shape {
       ContinuousShape(radius: radius ?? this.radius, smoothing: smoothing == null ? this.smoothing : smoothing());
 
   @override
+  Shape? _blendWith(Shape other, double t) => switch (other) {
+    final ContinuousShape to => ContinuousShape(
+      radius: BorderRadiusGeometry.lerp(radius, to.radius, t) ?? to.radius,
+      smoothing: Shape._lerpNullable(smoothing, to.smoothing, t),
+    ),
+    _ => null,
+  };
+
+  @override
   void props(ParityProps props) => props
     ..value('radius', radius)
     ..value('smoothing', smoothing);

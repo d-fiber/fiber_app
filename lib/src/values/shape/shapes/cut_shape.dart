@@ -50,5 +50,11 @@ final class CutShape extends Shape {
   }
 
   @override
+  Shape? _blendWith(Shape other, double t) => switch (other) {
+    CutShape(cut: final to) => CutShape(cut: BorderRadiusGeometry.lerp(cut, to, t) ?? to),
+    _ => null,
+  };
+
+  @override
   void props(ParityProps props) => props.value('cut', cut);
 }
