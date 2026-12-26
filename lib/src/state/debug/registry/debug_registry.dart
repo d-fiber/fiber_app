@@ -27,14 +27,14 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/state/debug/records/consumer_record.dart';
-import 'package:fiber_app/src/state/debug/records/debug_build.dart';
-import 'package:fiber_app/src/state/debug/records/debug_overlay_changes.dart';
-import 'package:fiber_app/src/state/debug/records/debug_overlay_target.dart';
-import 'package:fiber_app/src/state/debug/records/notifier_record.dart';
-import 'package:fiber_app/src/state/debug/records/pending_notify.dart';
-import 'package:fiber_app/src/state/debug/records/rebuild_overlay_kind.dart';
-import 'package:fiber_app/src/state/debug/records/render_record.dart';
+import 'package:fiber_app/src/state/debug/records/overlay/debug_overlay_changes.dart';
+import 'package:fiber_app/src/state/debug/records/overlay/debug_overlay_target.dart';
+import 'package:fiber_app/src/state/debug/records/overlay/rebuild_overlay_kind.dart';
+import 'package:fiber_app/src/state/debug/records/providers/consumer_record.dart';
+import 'package:fiber_app/src/state/debug/records/providers/notifier_record.dart';
+import 'package:fiber_app/src/state/debug/records/providers/pending_notify.dart';
+import 'package:fiber_app/src/state/debug/records/widgets/debug_build.dart';
+import 'package:fiber_app/src/state/debug/records/widgets/render_record.dart';
 import 'package:fiber_app/src/state/debug/registry/rebuild_explainer.dart';
 import 'package:fiber_app/src/state/debug/registry/rebuild_log.dart';
 import 'package:fiber_app/src/state/debug/registry/useless_notify_judge.dart';

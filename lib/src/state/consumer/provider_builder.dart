@@ -28,23 +28,17 @@
 // in legal action.
 
 import 'package:fiber_app/src/state/consumer/consumer_state.dart';
+import 'package:fiber_app/src/state/consumer/provider_builder_callback.dart';
+import 'package:fiber_app/src/state/consumer/provider_child_builder_callback.dart';
 import 'package:fiber_app/src/state/debug/hooks/consumer_debug_hooks.dart';
-import 'package:fiber_app/src/state/debug/records/debug_build.dart';
-import 'package:fiber_app/src/state/debug/records/rebuild_overlay_kind.dart';
+import 'package:fiber_app/src/state/debug/records/overlay/rebuild_overlay_kind.dart';
+import 'package:fiber_app/src/state/debug/records/widgets/debug_build.dart';
 import 'package:fiber_app/src/state/debug/service/service_extensions.dart';
 import 'package:fiber_app/src/state/debug/support/build_context_dirty.dart';
 import 'package:fiber_app/src/state/select/provider_selector.dart';
 import 'package:fiber_app/src/state/select/snapshot/snapshot.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
-
-/// Builds the part of the screen of [ProviderBuilder.builder] with the
-/// notifier.
-typedef ProviderBuilderCallback<T> = Widget Function(T provider);
-
-/// Builds the part of the screen of [ProviderBuilder.childBuilder] with the
-/// notifier, around a [child] built once by the caller.
-typedef ProviderChildBuilderCallback<T> = Widget Function(T provider, Widget child);
 
 /// The part of a screen that rebuilds when its notifier changes.
 ///

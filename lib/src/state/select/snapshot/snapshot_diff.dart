@@ -64,32 +64,6 @@ final class DebugSnapshotDiff {
   bool get isEmpty => total == 0;
 }
 
-/// Whether two snapshots taken by [snapshotOf] hold the same value.
-bool debugSnapshotsEqual({required Object? a, required Object? b}) {
-  if (a is ChangedSnapshot || b is ChangedSnapshot) return false;
-  if (a is! Snapshot || b is! Snapshot) {
-    return a is! Snapshot && b is! Snapshot && sameLeaf(a: a, b: b);
-  }
-  return switch (a) {
-    IterableSnapshot(:final kind, :final elements) =>
-      b is IterableSnapshot && b.kind == kind && _allEqual(a: elements, b: b.elements),
-    MapSnapshot(:final keysAndValues) => b is MapSnapshot && _allEqual(a: keysAndValues, b: b.keysAndValues),
-    EntrySnapshot(:final key, :final value) =>
-      b is EntrySnapshot && debugSnapshotsEqual(a: key, b: b.key) && debugSnapshotsEqual(a: value, b: b.value),
-    VersionedSnapshot(:final object, :final version) =>
-      b is VersionedSnapshot && identical(b.object, object) && b.version == version,
-    ChangedSnapshot() => false,
-  };
-}
-
-bool _allEqual({required List<Object?> a, required List<Object?> b}) {
-  if (a.length != b.length) return false;
-  for (var i = 0; i < a.length; i++) {
-    if (!debugSnapshotsEqual(a: a[i], b: b[i])) return false;
-  }
-  return true;
-}
-
 /// The path-level differences between the snapshots [before] and [after].
 ///
 /// The paths start at [root] and at most [maxChanges] changes are kept:
