@@ -94,21 +94,25 @@ final class StyleClassSource {
     buffer
       ..write(DocComment.summarized(summary: style.doc, written: written.docOf(name), indent: 0).source)
       ..writeln('final class $name extends $base$mixins {');
-    for (final facet in facets) {
-      buffer
-        ..write(DocComment.kept(written: written.docOf('$name.${facet.name}'), lines: const <String>[]).source)
-        ..writeln('@override')
-        ..writeln('final ${facet.className}? ${facet.name};')
-        ..writeln();
-    }
-    for (final part in parts) {
-      buffer
-        ..write(
+    final fields = <String>[
+      for (final facet in facets)
+        [
+          DocComment.kept(written: written.docOf('$name.${facet.name}'), lines: const <String>[]).source,
+          '@override\n',
+          'final ${facet.className}? ${facet.name};\n',
+        ].join(),
+      for (final part in parts)
+        [
           DocComment.summarized(summary: part.doc, written: written.docOf('$name.${part.name}'), indent: 2).source,
-        )
-        ..writeln('final ${part.style}? ${part.name};')
-        ..writeln();
+          'final ${part.style}? ${part.name};\n',
+        ].join(),
+    ];
+    for (final field in fields) {
+      final isDocumented = field.trimLeft().startsWith('///');
+      if (field != fields.first && isDocumented) buffer.writeln();
+      buffer.write(field);
     }
+    if (fields.isNotEmpty) buffer.writeln();
     final members = <String>[for (final facet in facets) facet.name, for (final part in parts) part.name];
     buffer
       ..write(

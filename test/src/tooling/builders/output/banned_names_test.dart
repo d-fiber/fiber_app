@@ -65,12 +65,19 @@ List<String> _wordsOf(String identifier) => identifier
     .map((word) => word.toLowerCase())
     .toList();
 
-/// Whether [identifier] breaks the naming rules: a word of the watch family, an `open` of setup, or a member named
-/// after its scope.
-bool _isBanned(String identifier) {
+/// The code before an `open` of setup: a static member, or a call on a type such as `Notes.open()`.
+final RegExp _setupOpenPrefix = RegExp(r'(\bstatic\b[^;\n]*\s|\b[A-Z][A-Za-z0-9_$]*\.)$');
+
+/// Whether [identifier], after [prefix], breaks the naming rules: a word of the watch family, an `open` of setup, or a
+/// member named after its scope.
+///
+/// The `open` of the navigation, which shows a route as `_nav.open<T>(location)` does, is no setup and stays.
+bool _isBanned({required String identifier, required String prefix}) {
   final words = _wordsOf(identifier);
   final isRetiredStreamWord = words.any(_retiredStreamWords.contains);
-  final isSetupOpen = words.firstOrNull == 'open' || identifier == 'isOpened';
+  final isSetupOpen = identifier == 'open'
+      ? _setupOpenPrefix.hasMatch(prefix)
+      : words.firstOrNull == 'open' || identifier == 'isOpened';
   final isScoped = RegExp(r'^_?[a-z]+(All|Each|Many)$').hasMatch(identifier) && !_sdkNames.contains(identifier);
   return isRetiredStreamWord || isSetupOpen || isScoped;
 }
@@ -80,7 +87,8 @@ List<String> _bannedNamesOf(String code) {
   final banned = <String>[];
   for (final match in RegExp(r'[A-Za-z_$][A-Za-z0-9_$]*').allMatches(code)) {
     final identifier = match[0]!;
-    if (!banned.contains(identifier) && _isBanned(identifier)) banned.add(identifier);
+    final prefix = code.substring(0, match.start);
+    if (!banned.contains(identifier) && _isBanned(identifier: identifier, prefix: prefix)) banned.add(identifier);
   }
   return banned;
 }
@@ -93,6 +101,7 @@ Stream<List<Note>> watchNotes() => notes.watched;
 static Future<Notes> open() async => Notes.openInMemory(isOpened: true);
 void deleteAll() => upsertEach(insertMany);
 int get hashCode => Object.hashAll([stopwatch, opener, _$noteWatcher]);
+Future<T?> home<T extends Object?>() => _nav.open<T>(location);
 ''';
 
     // Act
