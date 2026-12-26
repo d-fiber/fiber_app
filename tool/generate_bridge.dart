@@ -45,7 +45,7 @@ import 'bridge/native_comments.dart';
 
 const String _contract = 'pigeons/feedback.dart';
 
-const String _dartOutput = 'lib/src/values/feedback/feedback_api.g.dart';
+const String _dartOutput = 'lib/src/values/feedback/native/feedback_api.g.dart';
 
 const List<String> _nativeOutputs = <String>[
   'android/src/main/kotlin/dev/fiber/fiber_app/FeedbackApi.g.kt',

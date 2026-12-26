@@ -30,7 +30,7 @@
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoLocalizations;
 import 'package:fiber_app/mobile.dart';
 import 'package:fiber_app/src/app/app_startup.dart';
-import 'package:fiber_app/src/app/theme/core/shown_theme.dart';
+import 'package:fiber_app/src/theme/core/shown_theme.dart';
 import 'package:fiber_app/testing.dart';
 import 'package:fiber_log/write.dart' show LogNavigatorObserver;
 import 'package:flutter/foundation.dart' show SynchronousFuture;

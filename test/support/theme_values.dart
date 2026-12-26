@@ -27,21 +27,21 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/app/theme/change/theme_change_animation.dart';
-import 'package:fiber_app/src/app/theme/colors/base_action_colors.dart';
-import 'package:fiber_app/src/app/theme/colors/base_background_colors.dart';
-import 'package:fiber_app/src/app/theme/colors/base_colors.dart';
-import 'package:fiber_app/src/app/theme/colors/base_text_colors.dart';
-import 'package:fiber_app/src/app/theme/colors/theme_color.dart';
-import 'package:fiber_app/src/app/theme/easings/base_easings.dart';
-import 'package:fiber_app/src/app/theme/layout/base_layout.dart';
-import 'package:fiber_app/src/app/theme/opacities/base_opacities.dart';
-import 'package:fiber_app/src/app/theme/scales/base_borders.dart';
-import 'package:fiber_app/src/app/theme/scales/base_radii.dart';
-import 'package:fiber_app/src/app/theme/scales/base_spacing.dart';
-import 'package:fiber_app/src/app/theme/shadows/base_shadows.dart';
-import 'package:fiber_app/src/app/theme/sizes/base_sizes.dart';
-import 'package:fiber_app/src/app/theme/transitions/base_transitions.dart';
+import 'package:fiber_app/src/theme/change/theme_change_animation.dart';
+import 'package:fiber_app/src/theme/tokens/color/colors/base_action_colors.dart';
+import 'package:fiber_app/src/theme/tokens/color/colors/base_background_colors.dart';
+import 'package:fiber_app/src/theme/tokens/color/colors/base_colors.dart';
+import 'package:fiber_app/src/theme/tokens/color/colors/base_text_colors.dart';
+import 'package:fiber_app/src/theme/tokens/color/colors/theme_color.dart';
+import 'package:fiber_app/src/theme/tokens/color/opacities/base_opacities.dart';
+import 'package:fiber_app/src/theme/tokens/color/shadows/base_shadows.dart';
+import 'package:fiber_app/src/theme/tokens/motion/easings/base_easings.dart';
+import 'package:fiber_app/src/theme/tokens/motion/transitions/base_transitions.dart';
+import 'package:fiber_app/src/theme/tokens/space/layout/base_layout.dart';
+import 'package:fiber_app/src/theme/tokens/space/scales/base_borders.dart';
+import 'package:fiber_app/src/theme/tokens/space/scales/base_radii.dart';
+import 'package:fiber_app/src/theme/tokens/space/scales/base_spacing.dart';
+import 'package:fiber_app/src/theme/tokens/space/sizes/base_sizes.dart';
 import 'package:flutter/animation.dart';
 import 'package:flutter/painting.dart';
 

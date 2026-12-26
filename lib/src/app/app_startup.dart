@@ -29,9 +29,9 @@
 
 import 'package:fiber_app/src/navigation/platform/navigator_observer_registry.dart';
 import 'package:fiber_app/src/navigation/router/app_router.dart';
+import 'package:fiber_app/src/values/design/icon/icon_fonts.dart';
 import 'package:fiber_app/src/values/format/format.dart';
 import 'package:fiber_app/src/values/money/currency/currency.g.dart';
-import 'package:fiber_app/src/widgets/icon/icon_fonts.dart';
 import 'package:fiber_app_analytika/fiber_app_analytika.dart';
 import 'package:fiber_app_network_media/fiber_app_network_media.dart';
 import 'package:fiber_log/fiber_log.dart' show LogNavigatorObserver;

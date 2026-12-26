@@ -27,7 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/app/platform/platform_family.dart';
+import 'package:fiber_app/src/platform/platform_family.dart';
 
 /// What a facet of a style is about: its size, its border, its feedback and
 /// every other aspect a widget lets the app change.

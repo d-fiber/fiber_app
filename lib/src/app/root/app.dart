@@ -27,10 +27,10 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/app/platform/platform_family.dart';
-import 'package:fiber_app/src/app/platform/screen_orientation.dart';
 import 'package:fiber_app/src/app/root/family_root.dart';
-import 'package:fiber_app/src/app/theme/mobile/base_theme.dart';
+import 'package:fiber_app/src/platform/platform_family.dart';
+import 'package:fiber_app/src/platform/screen_orientation.dart';
+import 'package:fiber_app/src/theme/families/mobile/base_theme.dart';
 import 'package:flutter/foundation.dart';
 
 /// The root of a mobile app, for Android phones and iOS phones and tablets,

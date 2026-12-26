@@ -37,7 +37,7 @@ import 'package:fiber_app_spec/fiber_app_spec.dart';
 /// The library of every type a file of the styles may name, so that the file imports exactly what it uses.
 ///
 /// A value or an enum of fiber_app comes from the file the description gives it. A type of Flutter or Dart comes
-/// from `package:flutter/widgets.dart`, unless `lib/src/flutter/flutter_surface.dart`, the list of the Flutter types
+/// from `package:flutter/widgets.dart`, unless `lib/src/libraries/flutter_surface.dart`, the list of the Flutter types
 /// fiber_app hands to an app, shows it from another library, such as `BoxHeightStyle` from `dart:ui`.
 final class ImportTable {
   /// The library of each type that has one, by name.

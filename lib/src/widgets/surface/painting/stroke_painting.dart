@@ -29,12 +29,12 @@
 
 import 'dart:math' as math;
 
-import 'package:fiber_app/src/values/color/fill.dart';
-import 'package:fiber_app/src/values/shape/shape.dart';
-import 'package:fiber_app/src/values/stroke/stroke_align.dart';
-import 'package:fiber_app/src/values/stroke/stroke_side.dart';
-import 'package:fiber_app/src/values/stroke/stroke_sides.dart';
-import 'package:fiber_app/src/values/stroke/stroke_style.dart';
+import 'package:fiber_app/src/values/design/color/fill.dart';
+import 'package:fiber_app/src/values/design/shape/shape.dart';
+import 'package:fiber_app/src/values/design/stroke/stroke_align.dart';
+import 'package:fiber_app/src/values/design/stroke/stroke_side.dart';
+import 'package:fiber_app/src/values/design/stroke/stroke_sides.dart';
+import 'package:fiber_app/src/values/design/stroke/stroke_style.dart';
 import 'package:fiber_app/src/widgets/surface/painting/fill_painting.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';

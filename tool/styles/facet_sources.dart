@@ -54,7 +54,7 @@ abstract final class CoreFiles {
   static const String part = 'package:fiber_app/src/widgets/style/core/part.dart';
 
   /// The file of `PlatformFamily`.
-  static const String platformFamily = 'package:fiber_app/src/app/platform/platform_family.dart';
+  static const String platformFamily = 'package:fiber_app/src/platform/platform_family.dart';
 
   /// The library of `Parity`, which gives every value its equality.
   static const String parity = 'package:fiber_parity/fiber_parity.dart';

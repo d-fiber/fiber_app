@@ -19,7 +19,7 @@ transforms:
         - 'package:fiber_app/mobile.dart'
         - 'package:fiber_app/desktop.dart'
         - 'package:fiber_app/web.dart'
-        - 'package:fiber_app/src/widgets/loader/raw_spinner.dart'
+        - 'package:fiber_app/src/widgets/raw/loader/raw_spinner.dart'
       class: 'Spinner'
     changes:
       - kind: 'rename'

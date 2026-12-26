@@ -29,15 +29,15 @@
 
 import 'dart:async';
 
+import 'package:fiber_app/src/app/host/theme_host.dart';
 import 'package:fiber_app/src/app/localization/base_strings_delegate.dart';
 import 'package:fiber_app/src/app/localization/localization.dart';
-import 'package:fiber_app/src/app/platform/platform_family.dart';
-import 'package:fiber_app/src/app/platform/screen_orientation.dart';
-import 'package:fiber_app/src/app/theme/core/app_theme.dart';
-import 'package:fiber_app/src/app/theme/host/theme_host.dart';
-import 'package:fiber_app/src/app/theme/standard/standard_theme.dart';
 import 'package:fiber_app/src/app/widgets_app/root_widgets_app.dart';
 import 'package:fiber_app/src/navigation/router/app_router.dart';
+import 'package:fiber_app/src/platform/platform_family.dart';
+import 'package:fiber_app/src/platform/screen_orientation.dart';
+import 'package:fiber_app/src/theme/core/app_theme.dart';
+import 'package:fiber_app/src/theme/standard/standard_theme.dart';
 import 'package:fiber_app_analytika/fiber_app_analytika.dart';
 import 'package:fiber_observable/fiber_observable.dart';
 import 'package:flutter/foundation.dart';

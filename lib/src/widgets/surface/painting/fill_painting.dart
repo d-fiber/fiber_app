@@ -30,9 +30,9 @@
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
-import 'package:fiber_app/src/values/color/fill.dart';
-import 'package:fiber_app/src/values/color/image_paint.dart';
-import 'package:fiber_app/src/values/color/pattern_kind.dart';
+import 'package:fiber_app/src/values/design/color/fill.dart';
+import 'package:fiber_app/src/values/design/color/image_paint.dart';
+import 'package:fiber_app/src/values/design/color/pattern_kind.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 

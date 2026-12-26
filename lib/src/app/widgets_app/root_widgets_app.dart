@@ -28,13 +28,13 @@
 // in legal action.
 
 import 'package:fiber_app/src/app/localization/localization.dart';
-import 'package:fiber_app/src/app/platform/device_platform.dart';
-import 'package:fiber_app/src/app/platform/follows_system.dart';
-import 'package:fiber_app/src/app/platform/platform_scope.dart';
 import 'package:fiber_app/src/app/shortcuts/app_actions.dart';
 import 'package:fiber_app/src/app/shortcuts/app_shortcuts.dart';
 import 'package:fiber_app/src/app/widgets_app/platform_heroes.dart';
 import 'package:fiber_app/src/app/widgets_app/platform_scroll_behavior.dart';
+import 'package:fiber_app/src/platform/device_platform.dart';
+import 'package:fiber_app/src/platform/follows_system.dart';
+import 'package:fiber_app/src/platform/platform_scope.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';

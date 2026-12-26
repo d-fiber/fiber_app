@@ -27,7 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/widgets/effect/motion/motion_facet.dart';
+import 'package:fiber_app/src/widgets/facets/effect/motion/motion_facet.dart';
 import 'package:fiber_app/src/widgets/presence/raw_presence.dart';
 import 'package:flutter/widgets.dart';
 

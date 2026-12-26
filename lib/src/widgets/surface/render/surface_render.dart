@@ -27,8 +27,8 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/values/shape/shape.dart';
-import 'package:fiber_app/src/widgets/effect/effects/transformation.dart';
+import 'package:fiber_app/src/values/design/shape/shape.dart';
+import 'package:fiber_app/src/widgets/facets/effect/effects/transformation.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';

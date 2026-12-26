@@ -27,8 +27,8 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/widgets/style/context/control_size.dart';
-import 'package:fiber_app/src/widgets/style/context/density.dart';
+import 'package:fiber_app/src/widgets/style/context/sizing/control_size.dart';
+import 'package:fiber_app/src/widgets/style/context/sizing/density.dart';
 import 'package:flutter/widgets.dart';
 
 /// Gives a size and a density to the controls of a part of a screen, such as a toolbar whose buttons are all small.
