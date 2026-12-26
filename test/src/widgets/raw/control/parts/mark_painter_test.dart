@@ -92,11 +92,11 @@ void main() {
     final painter = _painter(mark: Mark.check);
 
     // Act
-    final same = painter.shouldRepaint(_painter(mark: Mark.check));
-    final other = painter.shouldRepaint(_painter(mark: Mark.check, progress: 0.5));
+    final isSameRepainted = painter.shouldRepaint(_painter(mark: Mark.check));
+    final isOtherRepainted = painter.shouldRepaint(_painter(mark: Mark.check, progress: 0.5));
 
     // Assert
-    expect(same, isFalse);
-    expect(other, isTrue);
+    expect(isSameRepainted, isFalse);
+    expect(isOtherRepainted, isTrue);
   });
 }

@@ -38,7 +38,7 @@ void main() {
       const written = DocComment(<String>['The exact', 'width.', '', 'Until Fiber draws it, nothing shows.']);
 
       // Act
-      final doc = DocComment.summarized('The exact width.', written: written, indent: 2);
+      final doc = DocComment.summarized(summary: 'The exact width.', written: written, indent: 2);
 
       // Assert
       expect(doc.lines, written.lines);
@@ -49,7 +49,7 @@ void main() {
       const written = DocComment(<String>['The old width.', '', '```dart', 'Sizing(width: 4);', '```']);
 
       // Act
-      final doc = DocComment.summarized('The exact width.', written: written, indent: 2);
+      final doc = DocComment.summarized(summary: 'The exact width.', written: written, indent: 2);
 
       // Assert
       expect(doc.lines, <String>['The exact width.', '', '```dart', 'Sizing(width: 4);', '```']);
@@ -57,7 +57,12 @@ void main() {
 
     test('gives a new declaration its summary, then the paragraphs given', () {
       // Act
-      final doc = DocComment.summarized('The exact width.', written: null, indent: 2, rest: <String>['Held by X.']);
+      final doc = DocComment.summarized(
+        summary: 'The exact width.',
+        written: null,
+        indent: 2,
+        rest: <String>['Held by X.'],
+      );
 
       // Assert
       expect(doc.source, '/// The exact width.\n///\n/// Held by X.\n');

@@ -34,13 +34,14 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../support/test_select.dart';
+import 'fuzz_environment.dart';
 
-/// Whether the benchmark runs, with `--dart-define=BENCH=true`.
+/// Whether the benchmark runs, with `BENCH=true` in the environment.
 ///
 /// It measures the cost of a notify for `provider.select` on large selected
 /// collections, against the naive [_OldSelect]. `flutter test` runs in debug
 /// mode: compare the numbers with each other, not with a release build.
-const _isEnabled = bool.fromEnvironment('BENCH');
+final bool _isEnabled = isEnvironmentFlagOn('BENCH');
 
 /// The notifies measured when the selected value does not change.
 const _unchangedRuns = 200;
@@ -114,7 +115,7 @@ void main() {
         final unchanged = await _unchangedNotifyCost(tester: tester, notifier: notifier);
         final changed = await _changedNotifyCost(tester: tester, notifier: notifier, change: change);
         final pump = await _emptyFrameCost(tester);
-        print(
+        debugPrint(
           '${isOld ? 'OLD' : 'NEW'} | ${name.padRight(40)} | '
           'unchanged notify ${unchanged.toStringAsFixed(0).padLeft(6)} us | '
           'changed notify+frame ${changed.toStringAsFixed(0).padLeft(6)} us '

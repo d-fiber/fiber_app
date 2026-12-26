@@ -49,7 +49,7 @@ final class WrittenFile {
   /// A file holding nothing, for a file not written yet.
   const WrittenFile.empty() : docs = const <String, DocComment>{}, header = '';
 
-  WrittenFile._(this.docs, this.header);
+  WrittenFile._({required this.docs, required this.header});
 
   /// The docs of the Dart [source].
   factory WrittenFile.parse(String source) {
@@ -95,7 +95,7 @@ final class WrittenFile {
       }
     }
     final header = source.split('\n').takeWhile((line) => line.startsWith('//') && !line.startsWith('///'));
-    return WrittenFile._(docs, header.join('\n'));
+    return WrittenFile._(docs: docs, header: header.join('\n'));
   }
 
   /// The doc of [name], or null when the file holds none.

@@ -242,7 +242,7 @@ void main() {
             '  flutter:\n    sdk: flutter\n'
             '  fiber_app:\n    path: ${Directory.current.path}\n',
       )
-      ..writeAll(localOverrides())
+      ..writeFiles(localOverrides())
       ..touch([
         for (final file in names.keys)
           if (names[file] != 'asset') 'assets/$file',

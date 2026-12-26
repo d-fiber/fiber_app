@@ -57,10 +57,10 @@ final class DocComment {
   /// declaration gets after its summary.
   ///
   /// ```dart
-  /// DocComment.summarized('The exact width.', written: null, indent: 2).lines; // ['The exact width.']
+  /// DocComment.summarized(summary: 'The exact width.', written: null, indent: 2).lines; // ['The exact width.']
   /// ```
-  factory DocComment.summarized(
-    String summary, {
+  factory DocComment.summarized({
+    required String summary,
     required DocComment? written,
     required int indent,
     List<String> rest = const <String>[],
@@ -75,7 +75,7 @@ final class DocComment {
 
   /// The doc [written] when the file holds one, else [lines]: the doc of a declaration the description says nothing
   /// about, such as a constructor.
-  factory DocComment.kept(DocComment? written, List<String> lines) => written ?? DocComment(lines);
+  factory DocComment.kept({required DocComment? written, required List<String> lines}) => written ?? DocComment(lines);
 
   /// The lines of the first paragraph.
   List<String> get firstParagraph => lines.takeWhile((line) => line.isNotEmpty).toList();

@@ -56,7 +56,7 @@ double outlineReach({required FontOutlines font, required int codePoint, require
   final ink = font.inkOf(glyph);
   if (ink == null) throw StateError('The glyph of ${codePoint.toRadixString(16)} has no outline.');
   final scale = side / font.unitsPerEm;
-  final metrics = font.metricsOn(isApple: isApple);
+  final metrics = font.metricsOn(isApple);
   final baseline = metrics.ascent * scale + (side - (metrics.ascent + metrics.descent) * scale) / 2;
   final origin = (side - font.advanceOf(glyph) * scale) / 2;
   final middle = side / 2;

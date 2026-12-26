@@ -253,6 +253,33 @@ void main() {
       expect(Shape.lerp(from, null, 0.6), isNull);
     });
 
+    test('blendWith blends a shape with another of its kind and morphs it into any other', () {
+      // Arrange
+      const rounded = RoundedShape(BorderRadius.zero);
+
+      // Act
+      final same = rounded.blendWith(other: RoundedShape(BorderRadius.circular(20)), t: 0.5);
+      final other = rounded.blendWith(other: const CircleShape(), t: 0.5);
+
+      // Assert
+      expect(same, RoundedShape(BorderRadius.circular(10)));
+      expect(other, isA<PathShape>());
+      expect(other.pathOf(rect: rect).contains(rect.center), isTrue);
+    });
+
+    test('an outline of the app blends with nothing by itself, so its shape morphs', () {
+      // Arrange
+      const square = _Square();
+
+      // Act
+      final path = square.blendWith(other: const _Square(), t: 0.5);
+      final shape = const PathShape(square).blendWith(other: const OvalShape(), t: 0.5);
+
+      // Assert
+      expect(path, isNull);
+      expect(shape, isA<PathShape>());
+    });
+
     test('copyWith of each shape changes the values given alone', () {
       // Arrange
       const continuous = ContinuousShape(radius: radius, smoothing: 0.5);

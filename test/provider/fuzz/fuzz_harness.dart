@@ -314,7 +314,7 @@ final class Runner {
         n.dispose();
       }
     }
-    await world.bus.close();
+    await world.close();
     await tester.pump();
     tester.takeException();
   }
@@ -338,8 +338,7 @@ Future<String?> runSeed({
   return 'FUZZ FAILURE seed=$seed (${ops.length} ops): $failure\n'
       'Shrunk to ${shrunk.length} ops (${last ?? 'no longer fails?'}):\n'
       '${[for (var i = 0; i < shrunk.length; i++) '  $i: ${shrunk[i]}'].join('\n')}\n'
-      'Re-run: flutter test test/fuzz/state_select_fuzz_test.dart '
-      '--dart-define=FUZZ_SEED=$seed';
+      'Re-run: FUZZ_SEED=$seed flutter test test/provider/fuzz/state_select_fuzz_test.dart';
 }
 
 /// Greedy delta debugging: removes chunks of ops while the run still fails

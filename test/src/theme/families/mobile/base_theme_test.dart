@@ -393,7 +393,7 @@ void main() {
   group('BaseInteraction', () {
     test('works out a control of 48 pixels on Android and 44 on Apple systems, with no pointer', () {
       // Act
-      final targets = DevicePlatform.values.map((platform) => _targetOn(platform)).toList();
+      final targets = DevicePlatform.values.map(_targetOn).toList();
 
       // Assert
       expect(DevicePlatform.values, <DevicePlatform>[

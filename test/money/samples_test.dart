@@ -27,6 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'package:fiber_app/mobile.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/samples.dart';
@@ -116,9 +117,15 @@ void main() {
     final sample = samples.mixedCurrencies;
 
     // Act
-    final message = sample();
+    final throwsMismatch = throwsA(
+      isA<CurrencyMismatchError>().having(
+        (error) => error.message,
+        'message',
+        'Cannot combine EUR with USD: both amounts must be in the same currency.',
+      ),
+    );
 
     // Assert
-    expect(message, 'Cannot combine EUR with USD: both amounts must be in the same currency.');
+    expect(sample, throwsMismatch);
   });
 }

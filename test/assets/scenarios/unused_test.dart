@@ -40,7 +40,7 @@ import 'scenario_project.dart';
 /// An app with the single asset `assets/images/logo.png` and [code] in
 /// `lib/main.dart`.
 ScenarioProject _appUsing(String code) => ScenarioProject.create()
-  ..writeAll({'pubspec.yaml': 'name: shop\n', 'lib/main.dart': code})
+  ..writeFiles({'pubspec.yaml': 'name: shop\n', 'lib/main.dart': code})
   ..touch(['assets/images/logo.png']);
 
 void main() {
@@ -110,7 +110,7 @@ void main() {
     // Arrange
     final app = _appUsing('')
       ..touch(['assets/images/icon.png'])
-      ..writeAll({
+      ..writeFiles({
         'test/logo_test.dart': 'final a = Assets.images.logo;',
         'integration_test/icon_test.dart': 'final a = Assets.images.icon;',
       });
@@ -127,7 +127,7 @@ void main() {
   test('bin/, tool/ and example/ never count', () async {
     // Arrange
     final app = _appUsing('')
-      ..writeAll({
+      ..writeFiles({
         'bin/main.dart': 'final a = Assets.images.logo;',
         'tool/main.dart': 'final a = Assets.images.logo;',
         'example/lib/main.dart': 'final a = Assets.images.logo;',
@@ -143,7 +143,7 @@ void main() {
   test('another package of the monorepo does not count', () async {
     // Arrange
     final repo = ScenarioProject.create()
-      ..writeAll({
+      ..writeFiles({
         'shop/pubspec.yaml': 'name: shop\n',
         'shop/lib/main.dart': '',
         'admin/pubspec.yaml': 'name: admin\n',
@@ -166,7 +166,7 @@ void main() {
       'family name in the code', () async {
     // Arrange
     final app = ScenarioProject.create()
-      ..writeAll({
+      ..writeFiles({
         'pubspec.yaml':
             'name: shop\nflutter_launcher_icons:\n'
             '  image_path: assets/icon/app.png\nflutter:\n  assets:\n'
@@ -200,7 +200,7 @@ void main() {
       'unused', () async {
     // Arrange
     final app = ScenarioProject.create()
-      ..writeAll({
+      ..writeFiles({
         'pubspec.yaml':
             'name: shop\nflutter:\n  fonts:\n    - family: Inter\n'
             '      fonts:\n        - asset: assets/fonts/Inter.ttf\n',

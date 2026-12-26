@@ -84,7 +84,7 @@ final class FontOutlines {
   /// The size of the em square, in font units.
   final int unitsPerEm;
 
-  FontOutlines._(this._data, {required this._tables, required this.unitsPerEm}) : _glyphs = <int, int>{};
+  FontOutlines._({required this._data, required this._tables, required this.unitsPerEm}) : _glyphs = <int, int>{};
 
   /// The font of [bytes], a `.ttf` or `.otf` file.
   factory FontOutlines.parse(Uint8List bytes) {
@@ -94,7 +94,7 @@ final class FontOutlines {
       for (var index = 0; index < count; index++)
         String.fromCharCodes(bytes.sublist(12 + 16 * index, 16 + 16 * index)): data.getUint32(20 + 16 * index),
     };
-    final font = FontOutlines._(data, tables: tables, unitsPerEm: data.getUint16(tables['head']! + 18));
+    final font = FontOutlines._(data: data, tables: tables, unitsPerEm: data.getUint16(tables['head']! + 18));
     font._readCmap();
     return font;
   }
@@ -119,7 +119,7 @@ final class FontOutlines {
   /// `hhea` on Apple, as Core Text does; elsewhere, as FreeType and
   /// DirectWrite do, those of `OS/2` when [isUsingTypoMetrics], else those
   /// of `hhea`.
-  VerticalMetrics metricsOn({required bool isApple}) => !isApple && isUsingTypoMetrics ? typoMetrics : lineMetrics;
+  VerticalMetrics metricsOn(bool isApple) => !isApple && isUsingTypoMetrics ? typoMetrics : lineMetrics;
 
   /// The glyph of [codePoint], or null when the font has none.
   int? glyphOf(int codePoint) => _glyphs[codePoint];
@@ -134,9 +134,9 @@ final class FontOutlines {
   InkBox? inkOf(int glyph) {
     final bounds = _Bounds();
     if (_tables.containsKey('glyf')) {
-      _TrueTypeOutline(_data, tables: _tables).addGlyph(glyph: glyph, bounds: bounds);
+      _TrueTypeOutline(data: _data, tables: _tables).addGlyph(glyph: glyph, bounds: bounds);
     } else {
-      _CffOutline(_data, start: _tables['CFF ']!).addGlyph(glyph: glyph, bounds: bounds);
+      _CffOutline(data: _data, start: _tables['CFF ']!).addGlyph(glyph: glyph, bounds: bounds);
     }
     return bounds.box;
   }
@@ -278,7 +278,7 @@ final class _TrueTypeOutline {
   final ByteData _data;
   final Map<String, int> _tables;
 
-  _TrueTypeOutline(this._data, {required this._tables});
+  _TrueTypeOutline({required this._data, required this._tables});
 
   /// Adds the outline of [glyph], placed by [matrix] as a composite glyph
   /// places it, to [bounds].
@@ -454,7 +454,7 @@ final class _CffOutline {
   late final List<int> _globalSubroutines;
   late final List<int> _localSubroutines;
 
-  _CffOutline(this._data, {required this._start}) {
+  _CffOutline({required this._data, required this._start}) {
     var offset = _start + _data.getUint8(_start + 2);
     offset = _index(offset: offset, into: <int>[]);
     final topDicts = <int>[];
@@ -479,7 +479,7 @@ final class _CffOutline {
 
   /// Adds the outline of [glyph] to [bounds].
   void addGlyph({required int glyph, required _Bounds bounds}) =>
-      _Charstring(this, bounds: bounds).run(start: _charStrings[glyph], end: _charStrings[glyph + 1]);
+      _Charstring(font: this, bounds: bounds).run(start: _charStrings[glyph], end: _charStrings[glyph + 1]);
 
   /// Reads the INDEX at [offset]: the offsets of its items, and the end,
   /// into [into]. Returns the offset after it.
@@ -554,7 +554,7 @@ final class _Charstring {
   bool _isWidthRead = false;
   bool _isEnded = false;
 
-  _Charstring(this._font, {required this._bounds});
+  _Charstring({required this._font, required this._bounds});
 
   void run({required int start, required int end}) {
     final data = _font._data;

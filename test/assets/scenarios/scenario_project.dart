@@ -79,7 +79,7 @@ final class ScenarioProject {
     ..writeAsBytesSync(bytes);
 
   /// Writes each file of [files], a path from the app, with its text.
-  void writeAll(Map<String, String> files) {
+  void writeFiles(Map<String, String> files) {
     for (final MapEntry(key: file, value: text) in files.entries) {
       write(file: file, text: text);
     }

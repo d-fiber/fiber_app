@@ -1,6 +1,62 @@
-## Unreleased
+## 11.0.0
+
+Follows the naming guide of Fiber, turns on the lint plugin of `fiber_lint` and moves the packages fiber_app re-exports to their latest major versions.
+
+### Breaking changes
+
+* `fiber_parity` 3.0.0, re-exported: `props.value` takes `name:` and `value:`, so a `Parity` of the app writes `props.value(name: 'title', value: title)`. `dart fix` rewrites the calls.
+* `fiber_log` 5.0.0, `fiber_env` 3.0.1 and `fiber_observable` 4.0.1, re-exported: their selectors and annotations follow the naming guide, such as `@Env('.env')` and `ObservableMap.key(key)`. Their changelogs list each rename.
+* The parsers of the routes, `parseRouteInt` and the others, move to `package:fiber_app/generated.dart`, the library for generated code. `dart run fiber_app:build` writes the new import in `lib/gen/app/routes.g.dart`.
+* `ReadMore.fade` takes a `trigger`, a sealed `ReadMoreTrigger`: `ReadMoreTrigger.text()`, the default, `ReadMoreTrigger.icon(glyph)` or `ReadMoreTrigger.custom((isOpen, toggle) => ...)`, which replaces `button`.
+* `BaseTheme` takes only the parts it draws with: `colors`, `fonts`, `interaction`, `transitions` and `springs`. `fiber_forge` writes the new theme.
+* `Format.set(...)` becomes the setter `Format.language = ...`.
+* The parameters follow the lints of `fiber_lint`: a constructor or a method of two parameters or more takes them all named, and one of a single parameter takes it positional. The table below lists each one.
+* `ActiveStates.isDisabled` becomes `isEnabled`, true by default, and `KeyboardFacet.areDescendantsFocusable` becomes `isDescendantFocusable`.
+* `isNotNullOrEmpty`, `isNotNullOrBlank` and `isNotBlank` are removed: write `!isNullOrEmpty`, `!isNullOrBlank` and `!isBlank`.
+* The debug warnings of the state, such as a useless notify, are written in the logs with the tag `provider` instead of `debugPrint`. A debug build still prints them, and `monkeyTest(isLogWritten: true)` writes the actions of a run with the tag `monkey`.
+* `ThemeFontFamily` is a mixin. `implements ThemeFontFamily` keeps working.
+
+| Before | Now |
+| --- | --- |
+| `props.value('title', title)` | `props.value(name: 'title', value: title)` |
+| `parseRoute*` from `package:fiber_app/mobile.dart`, `desktop.dart` or `web.dart` | `parseRoute*` from `package:fiber_app/generated.dart` |
+| `ReadMore.fade(button: ...)`, `FadeReadMore.button` | `ReadMore.fade(trigger: ReadMoreTrigger.custom(...))`, `FadeReadMore.trigger` |
+| `ReadMoreButton` | `ReadMoreTriggerBuilder` |
+| `BaseTheme(spacing:, radii:, borders:, shadows:, opacities:, sizes:, durations:, easings:, layout:, ...)` | `BaseTheme(colors:, fonts:, interaction:, transitions:, springs:)` |
+| `Format.set(() => tag)` | `Format.language = () => tag` |
+| `RawText('Hi')`, `RawLinkText('Hi')` | `RawText(data: 'Hi')`, `RawLinkText(data: 'Hi')` |
+| `RawIcon(glyph)` | `RawIcon(icon: glyph)` |
+| `RawButton(label)` | `RawButton(label: label)` |
+| `RichTextItem('Terms')` | `RichTextItem(text: 'Terms')` |
+| `IconGlyph(data, scale: 1.5)` | `IconGlyph(data: data, scale: 1.5)` |
+| `PlatformScrollBehavior(platform)` | `PlatformScrollBehavior(platform: platform)` |
+| `RoundedShape(radius: r)`, `BeveledShape(cut: c)`, `CutShape(cut: c)`, `ConcentricShape(minRadius: m)`, `PathShape(path: p)` | `RoundedShape(r)`, `BeveledShape(c)`, `CutShape(c)`, `ConcentricShape(m)`, `PathShape(p)` |
+| `HapticPattern(events: e)`, `SurfaceFeedback(vsync: v)`, `SurfaceImages(onChanged: f)` | `HapticPattern(e)`, `SurfaceFeedback(v)`, `SurfaceImages(f)` |
+| `ThemeChangeAnimation.circle(duration: d)`, `.fade(duration: d)` | `ThemeChangeAnimation.circle(d)`, `.fade(d)` |
+| `IconAnimation.pop(duration: d)`, `.flip(duration: d)` | `IconAnimation.pop(d)`, `.flip(d)` |
+| `Fill.gradient(g)`, `GradientFill(g)` | `Fill.gradient(gradient: g)`, `GradientFill(gradient: g)` |
+| `Fill.shader(s, fallback: f)`, `ShaderFill(s, fallback: f)` | `Fill.shader(shader: s, fallback: f)`, `ShaderFill(shader: s, fallback: f)` |
+| `ContentFilter.shader(s, fallback: f)`, `ShaderFilter(s, fallback: f)` | `ContentFilter.shader(shader: s, fallback: f)`, `ShaderFilter(shader: s, fallback: f)` |
+| `Easing.steps(4)`, `StepsEasing(4)` | `Easing.steps(count: 4)`, `StepsEasing(count: 4)` |
+| `AdaptiveOffset.lerp(a, b, t)`, and the `lerp` of `ShadowLayer`, `ShadowLayers`, `StrokeSide`, `StrokeSides`, `Backdrop`, `ColorAdjust` and `Transformation` | `X.lerp(a: a, b: b, t: t)` |
+| `shape.pathOf(rect)` | `shape.pathOf(rect: rect)` |
+| `DefaultFont.of(family, platform: p)` | `DefaultFont.of(family: family, platform: p)` |
+| `ActiveStates.of(states)` | `ActiveStates.of(states: states)` |
+| `SurfaceLook.of(style, ...)`, `SurfaceLook.lerp(a, b, ...)` | `SurfaceLook.of(style: style, ...)`, `SurfaceLook.lerp(a: a, b: b, ...)` |
+| `ClosedText.measure(context, ...)` | `ClosedText.measure(context: context, ...)` |
+| `ActiveStates(isDisabled: true)`, `states.isDisabled` | `ActiveStates(isEnabled: false)`, `!states.isEnabled` |
+| `KeyboardFacet(areDescendantsFocusable: x)` | `KeyboardFacet(isDescendantFocusable: x)` |
+| `text.isNotNullOrEmpty`, `text.isNotNullOrBlank`, `text.isNotBlank` | `!text.isNullOrEmpty`, `!text.isNullOrBlank`, `!text.isBlank` |
+| `monkeyTest(isLogPrinted: true)` | `monkeyTest(isLogWritten: true)` |
+| `ConsumerState.didShow(isNotifyMissed: x)` | `didShow(x)` |
 
 ### Changes
+
+* Adds `Shape.blendWith`, `ShapePath.blendWith` and `Fill.blendWith`, which `lerp` calls, so that a shape or a fill of the app blends with another of its kind: `const Fill.color(red).blendWith(other: const Fill.color(blue), t: 0.5)`.
+* Adds `RichTextItem.isTappable` and `RichTextItem.tap`, and gives `RichTextItem` a library of its own.
+* `package:fiber_app/testing.dart` gives the hooks of the debug protocol, `debugProviderPostEvent`, `debugExplainRebuildsExtension` and `debugRebuildOverlayExtension`, for the tests of a DevTools extension.
+* `analysis_options.yaml` turns on the plugin of `fiber_lint` with `no_watch_word`, `no_scoped_verb`, `root_selectors`, `initialized_flag` and `no_open_word`, and the generated files are analyzed: the builders write `// ignore_for_file: type=lint` and nothing else.
+* Requires `fiber_app_analytika` 2.1.0, `fiber_app_lints` 6.0.0, `fiber_app_network_media` 2.2.1, `fiber_env` 3.0.1, `fiber_lint` 1.6.6, `fiber_log` 5.0.0, `fiber_observable` 4.0.1 and `fiber_parity` 3.0.0 or later, their latest versions, and `build_runner` ^2.17.2. `lints.yaml` turns on `fiber_app_lints` 6.0.0. The DevTools app is 1.0.1 and requires `fiber_parity` 3.0.0.
 
 * The code under `lib/src/testing` is grouped by nature (`notifiers/`, `performance/`, `monkey/`, `common/`, `tester/`), and its sealed families keep one subtype per file. No change to the public API.
 * `lib/src/values/measure` keeps each dimension in its own folder (the quantity, its unit), the sealed families of `lib/src/values` keep one subtype per file, and each extension, error and signature has a file. A shape or a fill of one kind now blends with another of its kind by itself. No change to the public API.

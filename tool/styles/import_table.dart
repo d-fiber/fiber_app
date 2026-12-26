@@ -46,7 +46,7 @@ final class ImportTable {
   const ImportTable._(this.libraries);
 
   /// The libraries of the types of [spec], with those `flutter_surface.dart` shows in [flutterSurface], its source.
-  factory ImportTable.of(Spec spec, {required String flutterSurface}) {
+  factory ImportTable.of({required Spec spec, required String flutterSurface}) {
     final libraries = <String, String>{};
     final unit = parseString(content: flutterSurface, throwIfDiagnostics: false).unit;
     for (final directive in unit.directives.whereType<ExportDirective>()) {
@@ -102,7 +102,7 @@ final class ImportTable {
     final own = packageOf(file);
     final uris = <String>{...extra};
     for (final name in names) {
-      if (DartCoreTypes.builtIn.contains(name)) continue;
+      if (dartCoreTypes.contains(name)) continue;
       uris.add(libraries[name] ?? 'package:flutter/widgets.dart');
     }
     uris.remove(own);
@@ -116,24 +116,21 @@ final class ImportTable {
 }
 
 /// The names of the types every Dart file knows without an import.
-abstract final class DartCoreTypes {
-  /// The built-in types of Dart.
-  static const List<String> builtIn = <String>[
-    'bool',
-    'int',
-    'double',
-    'num',
-    'String',
-    'Object',
-    'List',
-    'Map',
-    'Set',
-    'Iterable',
-    'Duration',
-    'DateTime',
-    'Uri',
-    'Function',
-    'dynamic',
-    'void',
-  ];
-}
+const List<String> dartCoreTypes = <String>[
+  'bool',
+  'int',
+  'double',
+  'num',
+  'String',
+  'Object',
+  'List',
+  'Map',
+  'Set',
+  'Iterable',
+  'Duration',
+  'DateTime',
+  'Uri',
+  'Function',
+  'dynamic',
+  'void',
+];

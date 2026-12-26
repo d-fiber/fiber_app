@@ -244,6 +244,9 @@ final class World {
 
   World(this.stats);
 
+  /// Closes the bus the notifiers of the sequence listen to.
+  Future<void> close() => bus.close();
+
   FuzzNotifier newNotifier() {
     final n = FuzzNotifier(tag: nextTag++, bus: bus.stream);
     n.onNotify = (n) {

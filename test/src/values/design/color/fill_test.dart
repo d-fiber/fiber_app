@@ -102,6 +102,22 @@ void main() {
       expect(Fill.lerp(none, none, 0.5), none);
     });
 
+    test('blendWith blends a fill with another of its kind and swaps half way with any other', () {
+      // Arrange
+      const color = Fill.color(red);
+      const pattern = Fill.pattern(kind: PatternKind.dots, color: blue);
+
+      // Act
+      final blended = color.blendWith(other: const Fill.color(blue), t: 0.5);
+      final early = pattern.blendWith(other: color, t: 0.4);
+      final late = pattern.blendWith(other: color, t: 0.6);
+
+      // Assert
+      expect(blended, Fill.color(Color.lerp(red, blue, 0.5)!));
+      expect(early, pattern);
+      expect(late, color);
+    });
+
     test('two gradients blend and keep the space of the nearest one; other pairs swap half way', () {
       // Arrange
       const from = Fill.gradient(gradient: linear, space: GradientSpace.oklab);

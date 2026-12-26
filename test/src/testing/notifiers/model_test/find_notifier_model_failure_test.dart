@@ -397,14 +397,20 @@ final class _ParentVM extends ProviderNotifier<List<_ChildVM>> {
   }
 }
 
-/// A `dispose` override that forgets `super.dispose()`.
+/// A `dispose` override that returns before `super.dispose()`, as one that leaves early when it thinks there is
+/// nothing to release.
 final class _BrokenVM extends ProviderNotifier<int> {
+  final bool _isReleasing = false;
+
   _BrokenVM() : super(0) {
     StreamController<int>.broadcast().stream.listen((_) {}).store(this);
   }
 
   @override
-  void dispose() {}
+  void dispose() {
+    if (!_isReleasing) return;
+    super.dispose();
+  }
 }
 
 /// Notifies after a delay, without checking `isDisposed`.
