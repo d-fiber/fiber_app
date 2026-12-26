@@ -137,7 +137,7 @@ final class ColorAdjust with Parity {
   ColorFilter toColorFilter() => ColorFilter.matrix(toMatrix());
 
   /// The change between [a] and [b] at [t], from 0, [a], to 1, [b].
-  factory ColorAdjust.lerp(ColorAdjust a, ColorAdjust b, double t) => ColorAdjust(
+  factory ColorAdjust.lerp({required ColorAdjust a, required ColorAdjust b, required double t}) => ColorAdjust(
     brightness: _lerp(a: a.brightness, b: b.brightness, neutral: 1, t: t),
     contrast: _lerp(a: a.contrast, b: b.contrast, neutral: 1, t: t),
     saturation: _lerp(a: a.saturation, b: b.saturation, neutral: 1, t: t),

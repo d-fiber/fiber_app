@@ -40,7 +40,4 @@ extension NullableListExtension<T> on List<T>? {
     final items = this;
     return items == null || items.isEmpty;
   }
-
-  /// Whether there is a list of at least one item.
-  bool get isNotNullOrEmpty => !isNullOrEmpty;
 }

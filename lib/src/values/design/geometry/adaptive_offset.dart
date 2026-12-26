@@ -68,12 +68,13 @@ final class AdaptiveOffset with Parity {
   }
 
   /// The move between [a] and [b] at [t], from 0, [a], to 1, [b].
-  factory AdaptiveOffset.lerp(AdaptiveOffset a, AdaptiveOffset b, double t) => AdaptiveOffset(
-    dx: a.dx + (b.dx - a.dx) * t,
-    dy: a.dy + (b.dy - a.dy) * t,
-    isFractional: t < 0.5 ? a.isFractional : b.isFractional,
-    isDirectional: t < 0.5 ? a.isDirectional : b.isDirectional,
-  );
+  factory AdaptiveOffset.lerp({required AdaptiveOffset a, required AdaptiveOffset b, required double t}) =>
+      AdaptiveOffset(
+        dx: a.dx + (b.dx - a.dx) * t,
+        dy: a.dy + (b.dy - a.dy) * t,
+        isFractional: t < 0.5 ? a.isFractional : b.isFractional,
+        isDirectional: t < 0.5 ? a.isDirectional : b.isDirectional,
+      );
 
   /// These values with those given changed; a function given sets its value, to null too.
   AdaptiveOffset copyWith({double? dx, double? dy, bool? Function()? isFractional, bool? Function()? isDirectional}) =>

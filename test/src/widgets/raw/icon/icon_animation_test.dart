@@ -37,8 +37,8 @@ Duration _ms(int milliseconds) => Duration(milliseconds: milliseconds);
 void main() {
   test('pop, flip and particles play once, in their own motion', () {
     // Act
-    final pop = IconAnimation.pop(duration: _ms(200));
-    final flip = IconAnimation.flip(duration: _ms(300));
+    final pop = IconAnimation.pop(_ms(200));
+    final flip = IconAnimation.flip(_ms(300));
     final particles = IconAnimation.particles(duration: _ms(400), color: _gold);
 
     // Assert
@@ -52,7 +52,7 @@ void main() {
 
   test('only particles take a color, the others take the one of the icon', () {
     // Act
-    final pop = IconAnimation.pop(duration: _ms(200));
+    final pop = IconAnimation.pop(_ms(200));
     final particles = IconAnimation.particles(duration: _ms(400), color: _gold);
 
     // Assert

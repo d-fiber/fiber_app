@@ -43,30 +43,26 @@ void main() {
       expect(values, ['', 'Ada']);
     });
 
-    test('isNullOrEmpty and isNotNullOrEmpty', () {
+    test('isNullOrEmpty', () {
       // Arrange
       const texts = <String?>[null, '', ' ', 'a'];
 
       // Act
       final empty = texts.map((text) => text.isNullOrEmpty).toList();
-      final notEmpty = texts.map((text) => text.isNotNullOrEmpty).toList();
 
       // Assert
       expect(empty, [true, true, false, false]);
-      expect(notEmpty, [false, false, true, true]);
     });
 
-    test('isNullOrBlank and isNotNullOrBlank', () {
+    test('isNullOrBlank', () {
       // Arrange
       const texts = <String?>[null, '', ' \t\n', 'a', ' a '];
 
       // Act
       final blank = texts.map((text) => text.isNullOrBlank).toList();
-      final notBlank = texts.map((text) => text.isNotNullOrBlank).toList();
 
       // Assert
       expect(blank, [true, true, true, false, false]);
-      expect(notBlank, [false, false, false, true, true]);
     });
 
     test('counts the spaces of every script as blank', () {
@@ -113,14 +109,12 @@ void main() {
       expect(values, [null, null, ' Ada ']);
     });
 
-    test('isBlank and isNotBlank on a text', () {
+    test('isBlank on a text', () {
       // Act
       final blank = [''.isBlank, ' '.isBlank, 'a'.isBlank];
-      final notBlank = [''.isNotBlank, ' '.isNotBlank, 'a'.isNotBlank];
 
       // Assert
       expect(blank, [true, true, false]);
-      expect(notBlank, [false, false, true]);
     });
   });
 
@@ -140,7 +134,7 @@ void main() {
       expect(identical(same, items), isTrue);
     });
 
-    test('isNullOrEmpty and isNotNullOrEmpty', () {
+    test('isNullOrEmpty', () {
       // Arrange
       const lists = <List<int>?>[
         null,
@@ -150,11 +144,9 @@ void main() {
 
       // Act
       final empty = lists.map((list) => list.isNullOrEmpty).toList();
-      final notEmpty = lists.map((list) => list.isNotNullOrEmpty).toList();
 
       // Assert
       expect(empty, [true, true, false]);
-      expect(notEmpty, [false, false, true]);
     });
   });
 

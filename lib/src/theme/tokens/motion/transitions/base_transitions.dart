@@ -42,7 +42,7 @@ import 'package:fiber_app/src/theme/change/theme_change_animation.dart';
 ///   const Transitions();
 ///
 ///   @override
-///   ThemeChangeAnimation get themeChange => const ThemeChangeAnimation.circle(duration: Duration(milliseconds: 300));
+///   ThemeChangeAnimation get themeChange => const ThemeChangeAnimation.circle(Duration(milliseconds: 300));
 /// }
 /// ```
 abstract base class BaseTransitions {

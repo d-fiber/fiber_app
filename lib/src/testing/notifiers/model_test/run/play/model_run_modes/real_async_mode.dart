@@ -52,7 +52,7 @@ final class RealAsyncMode extends ModelRunMode {
         } finally {
           done.complete();
         }
-      }, run.reportUncaught),
+      }, (error, stack) => run.reportUncaught(error: error, stack: stack)),
     );
     await done.future;
     run.failOnUnhandledErrors('unhandled error');

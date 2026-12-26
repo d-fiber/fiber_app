@@ -127,9 +127,7 @@ final class _FadingTheme extends BaseTheme {
         colors: _Theme.colors,
         fonts: _Theme.fonts,
         interaction: _Theme.interaction,
-        transitions: const TestTransitions(
-          themeChange: ThemeChangeAnimation.fade(duration: Duration(milliseconds: 300)),
-        ),
+        transitions: const TestTransitions(themeChange: ThemeChangeAnimation.fade(Duration(milliseconds: 300))),
       );
 }
 
@@ -163,7 +161,7 @@ final class _SlowTheme extends BaseTheme {
         colors: _Theme.colors,
         fonts: _Theme.fonts,
         interaction: _Theme.interaction,
-        transitions: const TestTransitions(themeChange: ThemeChangeAnimation.fade(duration: Duration(seconds: 1))),
+        transitions: const TestTransitions(themeChange: ThemeChangeAnimation.fade(Duration(seconds: 1))),
       );
 }
 
@@ -173,7 +171,7 @@ final class _InstantTheme extends BaseTheme {
         colors: _Theme.colors,
         fonts: _Theme.fonts,
         interaction: _Theme.interaction,
-        transitions: const TestTransitions(themeChange: ThemeChangeAnimation.circle(duration: Duration.zero)),
+        transitions: const TestTransitions(themeChange: ThemeChangeAnimation.circle(Duration.zero)),
       );
 }
 

@@ -30,7 +30,7 @@
 /// How a mask joins the masks below it.
 ///
 /// ```dart
-/// Mask(fill: Fill.gradient(fade), composite: MaskComposite.intersect);
+/// Mask(fill: Fill.gradient(gradient: fade), composite: MaskComposite.intersect);
 /// ```
 enum MaskComposite {
   /// What either mask shows.

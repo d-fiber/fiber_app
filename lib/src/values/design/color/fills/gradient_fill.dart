@@ -46,7 +46,7 @@ final class GradientFill extends Fill {
   final List<double>? hints;
 
   /// A fill of [gradient].
-  const GradientFill(this.gradient, {this.space, this.hints});
+  const GradientFill({required this.gradient, this.space, this.hints});
 
   @override
   bool get isVisible => gradient.colors.any((color) => color.a > 0);
@@ -66,7 +66,14 @@ final class GradientFill extends Fill {
       final hint = hints != null && segment < hints.length ? hints[segment] : 0.5;
       for (var step = 1; step <= _stepsPerSegment; step++) {
         final progress = step / _stepsPerSegment;
-        resolvedColors.add(_blend(colors[segment], colors[segment + 1], _hinted(progress, hint), space));
+        resolvedColors.add(
+          _blend(
+            a: colors[segment],
+            b: colors[segment + 1],
+            t: _hinted(progress: progress, hint: hint),
+            space: space,
+          ),
+        );
         resolvedStops.add(stops[segment] + (stops[segment + 1] - stops[segment]) * progress);
       }
     }
@@ -106,7 +113,7 @@ final class GradientFill extends Fill {
   /// value, to null too.
   GradientFill copyWith({Gradient? gradient, GradientSpace? Function()? space, List<double>? Function()? hints}) =>
       GradientFill(
-        gradient ?? this.gradient,
+        gradient: gradient ?? this.gradient,
         space: space == null ? this.space : space(),
         hints: hints == null ? this.hints : hints(),
       );
@@ -117,33 +124,33 @@ final class GradientFill extends Fill {
     ..value(name: 'space', value: space)
     ..value(name: 'hints', value: hints);
 
-  static double _hinted(double progress, double hint) {
+  static double _hinted({required double progress, required double hint}) {
     if (hint <= 0) return 1;
     if (hint >= 1) return 0;
     if (hint == 0.5) return progress;
     return math.pow(progress, math.log(0.5) / math.log(hint)).toDouble();
   }
 
-  static Color _blend(Color a, Color b, double t, GradientSpace space) {
+  static Color _blend({required Color a, required Color b, required double t, required GradientSpace space}) {
     final alpha = a.a + (b.a - a.a) * t;
     switch (space) {
       case GradientSpace.srgb:
         return Color.lerp(a, b, t) ?? b;
       case GradientSpace.linear:
         return _fromLinear(
-          alpha,
-          _toLinear(a.r) + (_toLinear(b.r) - _toLinear(a.r)) * t,
-          _toLinear(a.g) + (_toLinear(b.g) - _toLinear(a.g)) * t,
-          _toLinear(a.b) + (_toLinear(b.b) - _toLinear(a.b)) * t,
+          alpha: alpha,
+          red: _toLinear(a.r) + (_toLinear(b.r) - _toLinear(a.r)) * t,
+          green: _toLinear(a.g) + (_toLinear(b.g) - _toLinear(a.g)) * t,
+          blue: _toLinear(a.b) + (_toLinear(b.b) - _toLinear(a.b)) * t,
         );
       case GradientSpace.oklab:
         final from = _oklab(a);
         final to = _oklab(b);
         return _fromOklab(
-          alpha,
-          from[0] + (to[0] - from[0]) * t,
-          from[1] + (to[1] - from[1]) * t,
-          from[2] + (to[2] - from[2]) * t,
+          alpha: alpha,
+          lightness: from[0] + (to[0] - from[0]) * t,
+          a: from[1] + (to[1] - from[1]) * t,
+          b: from[2] + (to[2] - from[2]) * t,
         );
       case GradientSpace.oklch:
       case GradientSpace.oklchLonger:
@@ -161,7 +168,12 @@ final class GradientFill extends Fill {
         if (toChroma < 1e-4) toHue = fromHue;
         final hue = fromChroma < 1e-4 || toChroma < 1e-4 ? fromHue : fromHue + delta * t;
         final chroma = fromChroma + (toChroma - fromChroma) * t;
-        return _fromOklab(alpha, from[0] + (to[0] - from[0]) * t, chroma * math.cos(hue), chroma * math.sin(hue));
+        return _fromOklab(
+          alpha: alpha,
+          lightness: from[0] + (to[0] - from[0]) * t,
+          a: chroma * math.cos(hue),
+          b: chroma * math.sin(hue),
+        );
     }
   }
 
@@ -173,7 +185,7 @@ final class GradientFill extends Fill {
     return clamped <= 0.0031308 ? clamped * 12.92 : 1.055 * math.pow(clamped, 1 / 2.4) - 0.055;
   }
 
-  static Color _fromLinear(double alpha, double red, double green, double blue) =>
+  static Color _fromLinear({required double alpha, required double red, required double green, required double blue}) =>
       Color.from(alpha: alpha, red: _toGamma(red), green: _toGamma(green), blue: _toGamma(blue));
 
   static List<double> _oklab(Color color) {
@@ -190,15 +202,15 @@ final class GradientFill extends Fill {
     ];
   }
 
-  static Color _fromOklab(double alpha, double lightness, double a, double b) {
+  static Color _fromOklab({required double alpha, required double lightness, required double a, required double b}) {
     final l = math.pow(lightness + 0.3963377774 * a + 0.2158037573 * b, 3).toDouble();
     final m = math.pow(lightness - 0.1055613458 * a - 0.0638541728 * b, 3).toDouble();
     final s = math.pow(lightness - 0.0894841775 * a - 1.2914855480 * b, 3).toDouble();
     return _fromLinear(
-      alpha,
-      4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
-      -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
-      -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s,
+      alpha: alpha,
+      red: 4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
+      green: -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+      blue: -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s,
     );
   }
 
@@ -206,12 +218,12 @@ final class GradientFill extends Fill {
       value < 0 ? -math.pow(-value, 1 / 3).toDouble() : math.pow(value, 1 / 3).toDouble();
 
   @override
-  Fill blendWith(Fill other, double t) => switch (other) {
+  Fill blendWith({required Fill other, required double t}) => switch (other) {
     final GradientFill to => GradientFill(
-      Gradient.lerp(gradient, to.gradient, t) ?? to.gradient,
+      gradient: Gradient.lerp(gradient, to.gradient, t) ?? to.gradient,
       space: t < 0.5 ? space : to.space,
       hints: t < 0.5 ? hints : to.hints,
     ),
-    _ => super.blendWith(other, t),
+    _ => super.blendWith(other: other, t: t),
   };
 }

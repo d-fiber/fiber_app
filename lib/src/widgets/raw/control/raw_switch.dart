@@ -147,7 +147,7 @@ final class _RawSwitchState extends State<RawSwitch> with SingleTickerProviderSt
   Widget build(BuildContext context) {
     final style = widget.style;
     final indicator = style.indicator;
-    final states = ActiveStates(isDisabled: !widget.isEnabled, isChecked: widget.isOn);
+    final states = ActiveStates(isEnabled: widget.isEnabled, isChecked: widget.isOn);
     final resolve = ResolveContext(states: states);
     final trackSize =
         indicator?.trackSize ?? _sizeOf(width: style.track?.sizing?.width, height: style.track?.sizing?.height);

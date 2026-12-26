@@ -33,7 +33,6 @@ import 'package:fiber_app/src/widgets/raw/pointer/click_cursor.dart';
 import 'package:fiber_app/src/widgets/raw/text/rich_text_icon_position.dart';
 import 'package:fiber_app/src/widgets/raw/text/rich_text_item.dart';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 /// A line of text made of [items], each with its own style, color, icon

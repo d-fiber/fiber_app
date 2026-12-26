@@ -385,7 +385,7 @@ enum FacetKind {
       'isSkippedInTraversal',
       'activationKeys',
       'isEscapeDismissing',
-      'areDescendantsFocusable',
+      'isDescendantFocusable',
       'traversalPolicy',
       'isDirectionalNavigation',
       'isFocusWrapped',

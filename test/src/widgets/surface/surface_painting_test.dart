@@ -78,7 +78,7 @@ void main() {
 
     testWidgets('a gradient fills the outline with its shader', (tester) async {
       // Arrange
-      final style = _filled(const Fill.gradient(LinearGradient(colors: <Color>[_red, _blue])));
+      final style = _filled(const Fill.gradient(gradient: LinearGradient(colors: <Color>[_red, _blue])));
 
       // Act
       await pumpSurface(
@@ -110,7 +110,10 @@ void main() {
           ),
         ),
         const Fill.mesh(MeshGradient(columns: 2, rows: 2, points: <Offset>[], colors: <Color>[_green])),
-        const Fill.shader(ShaderRef(asset: 'shaders/glow.frag'), fallback: Fill.color(_green)),
+        const Fill.shader(
+          shader: ShaderRef(asset: 'shaders/glow.frag'),
+          fallback: Fill.color(_green),
+        ),
         const Fill.blended(fill: Fill.color(_blue), blendMode: BlendMode.multiply, opacity: 0.5),
       ];
 
@@ -262,7 +265,7 @@ void main() {
         ),
         const StrokeSides.symmetric(
           vertical: StrokeSide(
-            fill: Fill.gradient(LinearGradient(colors: <Color>[_red, _blue])),
+            fill: Fill.gradient(gradient: LinearGradient(colors: <Color>[_red, _blue])),
             width: 2,
             style: StrokeStyle.dotted,
             dashPattern: <double>[2, 2],
@@ -325,7 +328,7 @@ void main() {
           ShadowLayer(color: _green, isKnockedOut: true, blurRadius: 2),
           ShadowLayer(color: _green, longShadow: LongShadow(angleTurns: 0.125, length: 12)),
           ShadowLayer(
-            fill: Fill.gradient(LinearGradient(colors: <Color>[_red, _blue])),
+            fill: Fill.gradient(gradient: LinearGradient(colors: <Color>[_red, _blue])),
             blurRadius: 4,
             blurStyle: BlurStyle.outer,
             blendMode: BlendMode.multiply,
@@ -395,7 +398,11 @@ void main() {
           ),
           imageFilter: States<ContentFilter>.all(ContentFilter.blur(sigmaX: 1, sigmaY: 1)),
           colorAdjust: States<ColorAdjust>.all(ColorAdjust(grayscale: 1)),
-          mask: States<Mask>.all(Mask(fill: Fill.gradient(LinearGradient(colors: <Color>[_red, Color(0x00000000)])))),
+          mask: States<Mask>.all(
+            Mask(
+              fill: Fill.gradient(gradient: LinearGradient(colors: <Color>[_red, Color(0x00000000)])),
+            ),
+          ),
           clip: Clip.hardEdge,
           opacity: States<double>.all(0.8),
         ),

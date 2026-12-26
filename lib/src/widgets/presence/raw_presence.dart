@@ -201,7 +201,7 @@ final class _RawPresenceState extends State<RawPresence> with SingleTickerProvid
       _pace = SurfaceMotion.instant;
       return;
     }
-    final from = _Pose.of(motion.appearFrom ?? _fadeOut, isFadedOnly: _isFadedOnly);
+    final from = _Pose.of(values: motion.appearFrom ?? _fadeOut, isFadedOnly: _isFadedOnly);
     _from = isInserted ? from : _current;
     _to = _Pose.shown;
     final pace = _paceOf(pace: SurfaceMotion.of(motion.appear), isFaded: _isFadedOnly);
@@ -223,7 +223,7 @@ final class _RawPresenceState extends State<RawPresence> with SingleTickerProvid
     }
     _isLeaving = true;
     _from = _current;
-    _to = _Pose.of(motion.disappearTo ?? _fadeOut, isFadedOnly: _isFadedOnly);
+    _to = _Pose.of(values: motion.disappearTo ?? _fadeOut, isFadedOnly: _isFadedOnly);
     _pace = _paceOf(pace: SurfaceMotion.of(motion.disappear), isFaded: _isFadedOnly);
     _run();
   }
@@ -270,7 +270,7 @@ final class _RawPresenceState extends State<RawPresence> with SingleTickerProvid
   _Pose get _current {
     final controller = _controller;
     if (controller == null) return _to;
-    return _Pose.lerp(_from, _to, _pace.progressOf(controller));
+    return _Pose.lerp(a: _from, b: _to, t: _pace.progressOf(controller));
   }
 
   @override
@@ -339,7 +339,7 @@ final class _Pose {
     required this.turns,
   });
 
-  factory _Pose.of(TransitionValues values, {required bool isFadedOnly}) => _Pose(
+  factory _Pose.of({required TransitionValues values, required bool isFadedOnly}) => _Pose(
     opacity: values.opacity ?? 1,
     scale: isFadedOnly ? 1 : values.scale ?? 1,
     offset: isFadedOnly ? AdaptiveOffset.zero : values.offset ?? AdaptiveOffset.zero,
@@ -347,7 +347,7 @@ final class _Pose {
     turns: isFadedOnly ? 0 : values.rotationTurns ?? 0,
   );
 
-  factory _Pose.lerp(_Pose a, _Pose b, double t) => _Pose(
+  factory _Pose.lerp({required _Pose a, required _Pose b, required double t}) => _Pose(
     opacity: a.opacity + (b.opacity - a.opacity) * t,
     scale: a.scale + (b.scale - a.scale) * t,
     offset: _lerpOffset(a: a.offset, b: b.offset, t: t),

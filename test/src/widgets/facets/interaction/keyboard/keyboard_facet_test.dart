@@ -41,7 +41,7 @@ void main() {
       isSkippedInTraversal: true,
       activationKeys: <ActivationKey>[ActivationKey.enter],
       isEscapeDismissing: true,
-      areDescendantsFocusable: true,
+      isDescendantFocusable: true,
       traversalPolicy: TraversalPolicy.ordered,
       isDirectionalNavigation: true,
       isFocusWrapped: true,
@@ -60,7 +60,7 @@ void main() {
       isSkippedInTraversal: true,
       activationKeys: <ActivationKey>[ActivationKey.enter],
       isEscapeDismissing: true,
-      areDescendantsFocusable: true,
+      isDescendantFocusable: true,
       traversalPolicy: TraversalPolicy.ordered,
       isDirectionalNavigation: true,
       isFocusWrapped: true,
@@ -82,7 +82,7 @@ void main() {
         isSkippedInTraversal: false,
         activationKeys: <ActivationKey>[ActivationKey.gameButtonA],
         isEscapeDismissing: false,
-        areDescendantsFocusable: false,
+        isDescendantFocusable: false,
         traversalPolicy: TraversalPolicy.widgetOrder,
         isDirectionalNavigation: false,
         isFocusWrapped: false,
@@ -105,7 +105,7 @@ void main() {
       isSkippedInTraversal: true,
       activationKeys: <ActivationKey>[ActivationKey.enter],
       isEscapeDismissing: true,
-      areDescendantsFocusable: true,
+      isDescendantFocusable: true,
       traversalPolicy: TraversalPolicy.ordered,
       isDirectionalNavigation: true,
       isFocusWrapped: true,
@@ -129,7 +129,7 @@ void main() {
     expect(changed.isSkippedInTraversal, first.isSkippedInTraversal);
     expect(changed.activationKeys, first.activationKeys);
     expect(changed.isEscapeDismissing, first.isEscapeDismissing);
-    expect(changed.areDescendantsFocusable, first.areDescendantsFocusable);
+    expect(changed.isDescendantFocusable, first.isDescendantFocusable);
     expect(changed.traversalPolicy, first.traversalPolicy);
     expect(changed.isDirectionalNavigation, first.isDirectionalNavigation);
     expect(changed.isFocusWrapped, first.isFocusWrapped);
@@ -150,7 +150,7 @@ void main() {
       isSkippedInTraversal: true,
       activationKeys: <ActivationKey>[ActivationKey.enter],
       isEscapeDismissing: true,
-      areDescendantsFocusable: true,
+      isDescendantFocusable: true,
       traversalPolicy: TraversalPolicy.ordered,
       isDirectionalNavigation: true,
       isFocusWrapped: true,
@@ -174,7 +174,7 @@ void main() {
     expect(merged.isSkippedInTraversal, first.isSkippedInTraversal);
     expect(merged.activationKeys, first.activationKeys);
     expect(merged.isEscapeDismissing, first.isEscapeDismissing);
-    expect(merged.areDescendantsFocusable, first.areDescendantsFocusable);
+    expect(merged.isDescendantFocusable, first.isDescendantFocusable);
     expect(merged.traversalPolicy, first.traversalPolicy);
     expect(merged.isDirectionalNavigation, first.isDirectionalNavigation);
     expect(merged.isFocusWrapped, first.isFocusWrapped);
@@ -194,7 +194,7 @@ void main() {
       isSkippedInTraversal: true,
       activationKeys: <ActivationKey>[ActivationKey.enter],
       isEscapeDismissing: true,
-      areDescendantsFocusable: true,
+      isDescendantFocusable: true,
       traversalPolicy: TraversalPolicy.ordered,
       isDirectionalNavigation: true,
       isFocusWrapped: true,
@@ -216,7 +216,7 @@ void main() {
     expect(changed.isSkippedInTraversal, first.isSkippedInTraversal);
     expect(changed.activationKeys, first.activationKeys);
     expect(changed.isEscapeDismissing, first.isEscapeDismissing);
-    expect(changed.areDescendantsFocusable, first.areDescendantsFocusable);
+    expect(changed.isDescendantFocusable, first.isDescendantFocusable);
     expect(changed.traversalPolicy, first.traversalPolicy);
     expect(changed.isDirectionalNavigation, first.isDirectionalNavigation);
     expect(changed.isFocusWrapped, first.isFocusWrapped);
@@ -237,7 +237,7 @@ void main() {
       isSkippedInTraversal: true,
       activationKeys: <ActivationKey>[ActivationKey.enter],
       isEscapeDismissing: true,
-      areDescendantsFocusable: true,
+      isDescendantFocusable: true,
       traversalPolicy: TraversalPolicy.ordered,
       isDirectionalNavigation: true,
       isFocusWrapped: true,
@@ -259,7 +259,7 @@ void main() {
     expect(merged.isSkippedInTraversal, first.isSkippedInTraversal);
     expect(merged.activationKeys, first.activationKeys);
     expect(merged.isEscapeDismissing, first.isEscapeDismissing);
-    expect(merged.areDescendantsFocusable, first.areDescendantsFocusable);
+    expect(merged.isDescendantFocusable, first.isDescendantFocusable);
     expect(merged.traversalPolicy, first.traversalPolicy);
     expect(merged.isDirectionalNavigation, first.isDirectionalNavigation);
     expect(merged.isFocusWrapped, first.isFocusWrapped);
@@ -279,7 +279,7 @@ void main() {
       isSkippedInTraversal: true,
       activationKeys: <ActivationKey>[ActivationKey.enter],
       isEscapeDismissing: true,
-      areDescendantsFocusable: true,
+      isDescendantFocusable: true,
       traversalPolicy: TraversalPolicy.ordered,
       isDirectionalNavigation: true,
       isFocusWrapped: true,
@@ -301,7 +301,7 @@ void main() {
     expect(changed.isSkippedInTraversal, first.isSkippedInTraversal);
     expect(changed.activationKeys, first.activationKeys);
     expect(changed.isEscapeDismissing, first.isEscapeDismissing);
-    expect(changed.areDescendantsFocusable, first.areDescendantsFocusable);
+    expect(changed.isDescendantFocusable, first.isDescendantFocusable);
     expect(changed.traversalPolicy, first.traversalPolicy);
     expect(changed.isDirectionalNavigation, first.isDirectionalNavigation);
     expect(changed.isFocusWrapped, first.isFocusWrapped);
@@ -322,7 +322,7 @@ void main() {
       isSkippedInTraversal: true,
       activationKeys: <ActivationKey>[ActivationKey.enter],
       isEscapeDismissing: true,
-      areDescendantsFocusable: true,
+      isDescendantFocusable: true,
       traversalPolicy: TraversalPolicy.ordered,
       isDirectionalNavigation: true,
       isFocusWrapped: true,
@@ -344,7 +344,7 @@ void main() {
     expect(merged.isSkippedInTraversal, first.isSkippedInTraversal);
     expect(merged.activationKeys, first.activationKeys);
     expect(merged.isEscapeDismissing, first.isEscapeDismissing);
-    expect(merged.areDescendantsFocusable, first.areDescendantsFocusable);
+    expect(merged.isDescendantFocusable, first.isDescendantFocusable);
     expect(merged.traversalPolicy, first.traversalPolicy);
     expect(merged.isDirectionalNavigation, first.isDirectionalNavigation);
     expect(merged.isFocusWrapped, first.isFocusWrapped);
@@ -364,7 +364,7 @@ void main() {
       isSkippedInTraversal: true,
       activationKeys: <ActivationKey>[ActivationKey.enter],
       isEscapeDismissing: true,
-      areDescendantsFocusable: true,
+      isDescendantFocusable: true,
       traversalPolicy: TraversalPolicy.ordered,
       isDirectionalNavigation: true,
       isFocusWrapped: true,
@@ -386,7 +386,7 @@ void main() {
     expect(changed.isSkippedInTraversal, first.isSkippedInTraversal);
     expect(changed.activationKeys, first.activationKeys);
     expect(changed.isEscapeDismissing, first.isEscapeDismissing);
-    expect(changed.areDescendantsFocusable, first.areDescendantsFocusable);
+    expect(changed.isDescendantFocusable, first.isDescendantFocusable);
     expect(changed.traversalPolicy, first.traversalPolicy);
     expect(changed.isDirectionalNavigation, first.isDirectionalNavigation);
     expect(changed.isFocusWrapped, first.isFocusWrapped);
@@ -407,7 +407,7 @@ void main() {
       isSkippedInTraversal: true,
       activationKeys: <ActivationKey>[ActivationKey.enter],
       isEscapeDismissing: true,
-      areDescendantsFocusable: true,
+      isDescendantFocusable: true,
       traversalPolicy: TraversalPolicy.ordered,
       isDirectionalNavigation: true,
       isFocusWrapped: true,
@@ -429,7 +429,7 @@ void main() {
     expect(merged.isSkippedInTraversal, first.isSkippedInTraversal);
     expect(merged.activationKeys, first.activationKeys);
     expect(merged.isEscapeDismissing, first.isEscapeDismissing);
-    expect(merged.areDescendantsFocusable, first.areDescendantsFocusable);
+    expect(merged.isDescendantFocusable, first.isDescendantFocusable);
     expect(merged.traversalPolicy, first.traversalPolicy);
     expect(merged.isDirectionalNavigation, first.isDirectionalNavigation);
     expect(merged.isFocusWrapped, first.isFocusWrapped);
@@ -449,7 +449,7 @@ void main() {
       isSkippedInTraversal: true,
       activationKeys: <ActivationKey>[ActivationKey.enter],
       isEscapeDismissing: true,
-      areDescendantsFocusable: true,
+      isDescendantFocusable: true,
       traversalPolicy: TraversalPolicy.ordered,
       isDirectionalNavigation: true,
       isFocusWrapped: true,
@@ -471,7 +471,7 @@ void main() {
     expect(changed.isAutofocused, first.isAutofocused);
     expect(changed.activationKeys, first.activationKeys);
     expect(changed.isEscapeDismissing, first.isEscapeDismissing);
-    expect(changed.areDescendantsFocusable, first.areDescendantsFocusable);
+    expect(changed.isDescendantFocusable, first.isDescendantFocusable);
     expect(changed.traversalPolicy, first.traversalPolicy);
     expect(changed.isDirectionalNavigation, first.isDirectionalNavigation);
     expect(changed.isFocusWrapped, first.isFocusWrapped);
@@ -492,7 +492,7 @@ void main() {
       isSkippedInTraversal: true,
       activationKeys: <ActivationKey>[ActivationKey.enter],
       isEscapeDismissing: true,
-      areDescendantsFocusable: true,
+      isDescendantFocusable: true,
       traversalPolicy: TraversalPolicy.ordered,
       isDirectionalNavigation: true,
       isFocusWrapped: true,
@@ -514,7 +514,7 @@ void main() {
     expect(merged.isAutofocused, first.isAutofocused);
     expect(merged.activationKeys, first.activationKeys);
     expect(merged.isEscapeDismissing, first.isEscapeDismissing);
-    expect(merged.areDescendantsFocusable, first.areDescendantsFocusable);
+    expect(merged.isDescendantFocusable, first.isDescendantFocusable);
     expect(merged.traversalPolicy, first.traversalPolicy);
     expect(merged.isDirectionalNavigation, first.isDirectionalNavigation);
     expect(merged.isFocusWrapped, first.isFocusWrapped);
@@ -534,7 +534,7 @@ void main() {
       isSkippedInTraversal: true,
       activationKeys: <ActivationKey>[ActivationKey.enter],
       isEscapeDismissing: true,
-      areDescendantsFocusable: true,
+      isDescendantFocusable: true,
       traversalPolicy: TraversalPolicy.ordered,
       isDirectionalNavigation: true,
       isFocusWrapped: true,
@@ -556,7 +556,7 @@ void main() {
     expect(changed.isAutofocused, first.isAutofocused);
     expect(changed.isSkippedInTraversal, first.isSkippedInTraversal);
     expect(changed.isEscapeDismissing, first.isEscapeDismissing);
-    expect(changed.areDescendantsFocusable, first.areDescendantsFocusable);
+    expect(changed.isDescendantFocusable, first.isDescendantFocusable);
     expect(changed.traversalPolicy, first.traversalPolicy);
     expect(changed.isDirectionalNavigation, first.isDirectionalNavigation);
     expect(changed.isFocusWrapped, first.isFocusWrapped);
@@ -577,7 +577,7 @@ void main() {
       isSkippedInTraversal: true,
       activationKeys: <ActivationKey>[ActivationKey.enter],
       isEscapeDismissing: true,
-      areDescendantsFocusable: true,
+      isDescendantFocusable: true,
       traversalPolicy: TraversalPolicy.ordered,
       isDirectionalNavigation: true,
       isFocusWrapped: true,
@@ -601,7 +601,7 @@ void main() {
     expect(merged.isAutofocused, first.isAutofocused);
     expect(merged.isSkippedInTraversal, first.isSkippedInTraversal);
     expect(merged.isEscapeDismissing, first.isEscapeDismissing);
-    expect(merged.areDescendantsFocusable, first.areDescendantsFocusable);
+    expect(merged.isDescendantFocusable, first.isDescendantFocusable);
     expect(merged.traversalPolicy, first.traversalPolicy);
     expect(merged.isDirectionalNavigation, first.isDirectionalNavigation);
     expect(merged.isFocusWrapped, first.isFocusWrapped);
@@ -621,7 +621,7 @@ void main() {
       isSkippedInTraversal: true,
       activationKeys: <ActivationKey>[ActivationKey.enter],
       isEscapeDismissing: true,
-      areDescendantsFocusable: true,
+      isDescendantFocusable: true,
       traversalPolicy: TraversalPolicy.ordered,
       isDirectionalNavigation: true,
       isFocusWrapped: true,
@@ -643,7 +643,7 @@ void main() {
     expect(changed.isAutofocused, first.isAutofocused);
     expect(changed.isSkippedInTraversal, first.isSkippedInTraversal);
     expect(changed.activationKeys, first.activationKeys);
-    expect(changed.areDescendantsFocusable, first.areDescendantsFocusable);
+    expect(changed.isDescendantFocusable, first.isDescendantFocusable);
     expect(changed.traversalPolicy, first.traversalPolicy);
     expect(changed.isDirectionalNavigation, first.isDirectionalNavigation);
     expect(changed.isFocusWrapped, first.isFocusWrapped);
@@ -664,7 +664,7 @@ void main() {
       isSkippedInTraversal: true,
       activationKeys: <ActivationKey>[ActivationKey.enter],
       isEscapeDismissing: true,
-      areDescendantsFocusable: true,
+      isDescendantFocusable: true,
       traversalPolicy: TraversalPolicy.ordered,
       isDirectionalNavigation: true,
       isFocusWrapped: true,
@@ -686,7 +686,7 @@ void main() {
     expect(merged.isAutofocused, first.isAutofocused);
     expect(merged.isSkippedInTraversal, first.isSkippedInTraversal);
     expect(merged.activationKeys, first.activationKeys);
-    expect(merged.areDescendantsFocusable, first.areDescendantsFocusable);
+    expect(merged.isDescendantFocusable, first.isDescendantFocusable);
     expect(merged.traversalPolicy, first.traversalPolicy);
     expect(merged.isDirectionalNavigation, first.isDirectionalNavigation);
     expect(merged.isFocusWrapped, first.isFocusWrapped);
@@ -696,7 +696,7 @@ void main() {
     expect(merged.focusScrollPadding, first.focusScrollPadding);
   });
 
-  test('copyWith of KeyboardFacet sets and clears areDescendantsFocusable alone', () {
+  test('copyWith of KeyboardFacet sets and clears isDescendantFocusable alone', () {
     // Arrange
     const first = KeyboardFacet(
       shortcuts: <ShortcutActivator>[SingleActivator(LogicalKeyboardKey.keyA)],
@@ -706,7 +706,7 @@ void main() {
       isSkippedInTraversal: true,
       activationKeys: <ActivationKey>[ActivationKey.enter],
       isEscapeDismissing: true,
-      areDescendantsFocusable: true,
+      isDescendantFocusable: true,
       traversalPolicy: TraversalPolicy.ordered,
       isDirectionalNavigation: true,
       isFocusWrapped: true,
@@ -717,11 +717,11 @@ void main() {
     );
 
     // Act
-    final changed = first.copyWith(areDescendantsFocusable: () => false);
-    final cleared = first.copyWith(areDescendantsFocusable: () => null);
+    final changed = first.copyWith(isDescendantFocusable: () => false);
+    final cleared = first.copyWith(isDescendantFocusable: () => null);
 
     // Assert
-    expect(changed.areDescendantsFocusable, false);
+    expect(changed.isDescendantFocusable, false);
     expect(changed.shortcuts, first.shortcuts);
     expect(changed.focusOrder, first.focusOrder);
     expect(changed.isFocusable, first.isFocusable);
@@ -736,10 +736,10 @@ void main() {
     expect(changed.isDefaultAction, first.isDefaultAction);
     expect(changed.isCancelAction, first.isCancelAction);
     expect(changed.focusScrollPadding, first.focusScrollPadding);
-    expect(cleared.areDescendantsFocusable, isNull);
+    expect(cleared.isDescendantFocusable, isNull);
   });
 
-  test('merge of KeyboardFacet takes areDescendantsFocusable from the other when it sets it', () {
+  test('merge of KeyboardFacet takes isDescendantFocusable from the other when it sets it', () {
     // Arrange
     const first = KeyboardFacet(
       shortcuts: <ShortcutActivator>[SingleActivator(LogicalKeyboardKey.keyA)],
@@ -749,7 +749,7 @@ void main() {
       isSkippedInTraversal: true,
       activationKeys: <ActivationKey>[ActivationKey.enter],
       isEscapeDismissing: true,
-      areDescendantsFocusable: true,
+      isDescendantFocusable: true,
       traversalPolicy: TraversalPolicy.ordered,
       isDirectionalNavigation: true,
       isFocusWrapped: true,
@@ -758,13 +758,13 @@ void main() {
       isCancelAction: true,
       focusScrollPadding: EdgeInsets.all(1),
     );
-    final other = const KeyboardFacet().copyWith(areDescendantsFocusable: () => false);
+    final other = const KeyboardFacet().copyWith(isDescendantFocusable: () => false);
 
     // Act
     final merged = first.merge(other);
 
     // Assert
-    expect(merged.areDescendantsFocusable, false);
+    expect(merged.isDescendantFocusable, false);
     expect(merged.shortcuts, first.shortcuts);
     expect(merged.focusOrder, first.focusOrder);
     expect(merged.isFocusable, first.isFocusable);
@@ -791,7 +791,7 @@ void main() {
       isSkippedInTraversal: true,
       activationKeys: <ActivationKey>[ActivationKey.enter],
       isEscapeDismissing: true,
-      areDescendantsFocusable: true,
+      isDescendantFocusable: true,
       traversalPolicy: TraversalPolicy.ordered,
       isDirectionalNavigation: true,
       isFocusWrapped: true,
@@ -814,7 +814,7 @@ void main() {
     expect(changed.isSkippedInTraversal, first.isSkippedInTraversal);
     expect(changed.activationKeys, first.activationKeys);
     expect(changed.isEscapeDismissing, first.isEscapeDismissing);
-    expect(changed.areDescendantsFocusable, first.areDescendantsFocusable);
+    expect(changed.isDescendantFocusable, first.isDescendantFocusable);
     expect(changed.isDirectionalNavigation, first.isDirectionalNavigation);
     expect(changed.isFocusWrapped, first.isFocusWrapped);
     expect(changed.accessKey, first.accessKey);
@@ -834,7 +834,7 @@ void main() {
       isSkippedInTraversal: true,
       activationKeys: <ActivationKey>[ActivationKey.enter],
       isEscapeDismissing: true,
-      areDescendantsFocusable: true,
+      isDescendantFocusable: true,
       traversalPolicy: TraversalPolicy.ordered,
       isDirectionalNavigation: true,
       isFocusWrapped: true,
@@ -857,7 +857,7 @@ void main() {
     expect(merged.isSkippedInTraversal, first.isSkippedInTraversal);
     expect(merged.activationKeys, first.activationKeys);
     expect(merged.isEscapeDismissing, first.isEscapeDismissing);
-    expect(merged.areDescendantsFocusable, first.areDescendantsFocusable);
+    expect(merged.isDescendantFocusable, first.isDescendantFocusable);
     expect(merged.isDirectionalNavigation, first.isDirectionalNavigation);
     expect(merged.isFocusWrapped, first.isFocusWrapped);
     expect(merged.accessKey, first.accessKey);
@@ -876,7 +876,7 @@ void main() {
       isSkippedInTraversal: true,
       activationKeys: <ActivationKey>[ActivationKey.enter],
       isEscapeDismissing: true,
-      areDescendantsFocusable: true,
+      isDescendantFocusable: true,
       traversalPolicy: TraversalPolicy.ordered,
       isDirectionalNavigation: true,
       isFocusWrapped: true,
@@ -899,7 +899,7 @@ void main() {
     expect(changed.isSkippedInTraversal, first.isSkippedInTraversal);
     expect(changed.activationKeys, first.activationKeys);
     expect(changed.isEscapeDismissing, first.isEscapeDismissing);
-    expect(changed.areDescendantsFocusable, first.areDescendantsFocusable);
+    expect(changed.isDescendantFocusable, first.isDescendantFocusable);
     expect(changed.traversalPolicy, first.traversalPolicy);
     expect(changed.isFocusWrapped, first.isFocusWrapped);
     expect(changed.accessKey, first.accessKey);
@@ -919,7 +919,7 @@ void main() {
       isSkippedInTraversal: true,
       activationKeys: <ActivationKey>[ActivationKey.enter],
       isEscapeDismissing: true,
-      areDescendantsFocusable: true,
+      isDescendantFocusable: true,
       traversalPolicy: TraversalPolicy.ordered,
       isDirectionalNavigation: true,
       isFocusWrapped: true,
@@ -942,7 +942,7 @@ void main() {
     expect(merged.isSkippedInTraversal, first.isSkippedInTraversal);
     expect(merged.activationKeys, first.activationKeys);
     expect(merged.isEscapeDismissing, first.isEscapeDismissing);
-    expect(merged.areDescendantsFocusable, first.areDescendantsFocusable);
+    expect(merged.isDescendantFocusable, first.isDescendantFocusable);
     expect(merged.traversalPolicy, first.traversalPolicy);
     expect(merged.isFocusWrapped, first.isFocusWrapped);
     expect(merged.accessKey, first.accessKey);
@@ -961,7 +961,7 @@ void main() {
       isSkippedInTraversal: true,
       activationKeys: <ActivationKey>[ActivationKey.enter],
       isEscapeDismissing: true,
-      areDescendantsFocusable: true,
+      isDescendantFocusable: true,
       traversalPolicy: TraversalPolicy.ordered,
       isDirectionalNavigation: true,
       isFocusWrapped: true,
@@ -984,7 +984,7 @@ void main() {
     expect(changed.isSkippedInTraversal, first.isSkippedInTraversal);
     expect(changed.activationKeys, first.activationKeys);
     expect(changed.isEscapeDismissing, first.isEscapeDismissing);
-    expect(changed.areDescendantsFocusable, first.areDescendantsFocusable);
+    expect(changed.isDescendantFocusable, first.isDescendantFocusable);
     expect(changed.traversalPolicy, first.traversalPolicy);
     expect(changed.isDirectionalNavigation, first.isDirectionalNavigation);
     expect(changed.accessKey, first.accessKey);
@@ -1004,7 +1004,7 @@ void main() {
       isSkippedInTraversal: true,
       activationKeys: <ActivationKey>[ActivationKey.enter],
       isEscapeDismissing: true,
-      areDescendantsFocusable: true,
+      isDescendantFocusable: true,
       traversalPolicy: TraversalPolicy.ordered,
       isDirectionalNavigation: true,
       isFocusWrapped: true,
@@ -1027,7 +1027,7 @@ void main() {
     expect(merged.isSkippedInTraversal, first.isSkippedInTraversal);
     expect(merged.activationKeys, first.activationKeys);
     expect(merged.isEscapeDismissing, first.isEscapeDismissing);
-    expect(merged.areDescendantsFocusable, first.areDescendantsFocusable);
+    expect(merged.isDescendantFocusable, first.isDescendantFocusable);
     expect(merged.traversalPolicy, first.traversalPolicy);
     expect(merged.isDirectionalNavigation, first.isDirectionalNavigation);
     expect(merged.accessKey, first.accessKey);
@@ -1046,7 +1046,7 @@ void main() {
       isSkippedInTraversal: true,
       activationKeys: <ActivationKey>[ActivationKey.enter],
       isEscapeDismissing: true,
-      areDescendantsFocusable: true,
+      isDescendantFocusable: true,
       traversalPolicy: TraversalPolicy.ordered,
       isDirectionalNavigation: true,
       isFocusWrapped: true,
@@ -1069,7 +1069,7 @@ void main() {
     expect(changed.isSkippedInTraversal, first.isSkippedInTraversal);
     expect(changed.activationKeys, first.activationKeys);
     expect(changed.isEscapeDismissing, first.isEscapeDismissing);
-    expect(changed.areDescendantsFocusable, first.areDescendantsFocusable);
+    expect(changed.isDescendantFocusable, first.isDescendantFocusable);
     expect(changed.traversalPolicy, first.traversalPolicy);
     expect(changed.isDirectionalNavigation, first.isDirectionalNavigation);
     expect(changed.isFocusWrapped, first.isFocusWrapped);
@@ -1089,7 +1089,7 @@ void main() {
       isSkippedInTraversal: true,
       activationKeys: <ActivationKey>[ActivationKey.enter],
       isEscapeDismissing: true,
-      areDescendantsFocusable: true,
+      isDescendantFocusable: true,
       traversalPolicy: TraversalPolicy.ordered,
       isDirectionalNavigation: true,
       isFocusWrapped: true,
@@ -1112,7 +1112,7 @@ void main() {
     expect(merged.isSkippedInTraversal, first.isSkippedInTraversal);
     expect(merged.activationKeys, first.activationKeys);
     expect(merged.isEscapeDismissing, first.isEscapeDismissing);
-    expect(merged.areDescendantsFocusable, first.areDescendantsFocusable);
+    expect(merged.isDescendantFocusable, first.isDescendantFocusable);
     expect(merged.traversalPolicy, first.traversalPolicy);
     expect(merged.isDirectionalNavigation, first.isDirectionalNavigation);
     expect(merged.isFocusWrapped, first.isFocusWrapped);
@@ -1131,7 +1131,7 @@ void main() {
       isSkippedInTraversal: true,
       activationKeys: <ActivationKey>[ActivationKey.enter],
       isEscapeDismissing: true,
-      areDescendantsFocusable: true,
+      isDescendantFocusable: true,
       traversalPolicy: TraversalPolicy.ordered,
       isDirectionalNavigation: true,
       isFocusWrapped: true,
@@ -1154,7 +1154,7 @@ void main() {
     expect(changed.isSkippedInTraversal, first.isSkippedInTraversal);
     expect(changed.activationKeys, first.activationKeys);
     expect(changed.isEscapeDismissing, first.isEscapeDismissing);
-    expect(changed.areDescendantsFocusable, first.areDescendantsFocusable);
+    expect(changed.isDescendantFocusable, first.isDescendantFocusable);
     expect(changed.traversalPolicy, first.traversalPolicy);
     expect(changed.isDirectionalNavigation, first.isDirectionalNavigation);
     expect(changed.isFocusWrapped, first.isFocusWrapped);
@@ -1174,7 +1174,7 @@ void main() {
       isSkippedInTraversal: true,
       activationKeys: <ActivationKey>[ActivationKey.enter],
       isEscapeDismissing: true,
-      areDescendantsFocusable: true,
+      isDescendantFocusable: true,
       traversalPolicy: TraversalPolicy.ordered,
       isDirectionalNavigation: true,
       isFocusWrapped: true,
@@ -1197,7 +1197,7 @@ void main() {
     expect(merged.isSkippedInTraversal, first.isSkippedInTraversal);
     expect(merged.activationKeys, first.activationKeys);
     expect(merged.isEscapeDismissing, first.isEscapeDismissing);
-    expect(merged.areDescendantsFocusable, first.areDescendantsFocusable);
+    expect(merged.isDescendantFocusable, first.isDescendantFocusable);
     expect(merged.traversalPolicy, first.traversalPolicy);
     expect(merged.isDirectionalNavigation, first.isDirectionalNavigation);
     expect(merged.isFocusWrapped, first.isFocusWrapped);
@@ -1216,7 +1216,7 @@ void main() {
       isSkippedInTraversal: true,
       activationKeys: <ActivationKey>[ActivationKey.enter],
       isEscapeDismissing: true,
-      areDescendantsFocusable: true,
+      isDescendantFocusable: true,
       traversalPolicy: TraversalPolicy.ordered,
       isDirectionalNavigation: true,
       isFocusWrapped: true,
@@ -1239,7 +1239,7 @@ void main() {
     expect(changed.isSkippedInTraversal, first.isSkippedInTraversal);
     expect(changed.activationKeys, first.activationKeys);
     expect(changed.isEscapeDismissing, first.isEscapeDismissing);
-    expect(changed.areDescendantsFocusable, first.areDescendantsFocusable);
+    expect(changed.isDescendantFocusable, first.isDescendantFocusable);
     expect(changed.traversalPolicy, first.traversalPolicy);
     expect(changed.isDirectionalNavigation, first.isDirectionalNavigation);
     expect(changed.isFocusWrapped, first.isFocusWrapped);
@@ -1259,7 +1259,7 @@ void main() {
       isSkippedInTraversal: true,
       activationKeys: <ActivationKey>[ActivationKey.enter],
       isEscapeDismissing: true,
-      areDescendantsFocusable: true,
+      isDescendantFocusable: true,
       traversalPolicy: TraversalPolicy.ordered,
       isDirectionalNavigation: true,
       isFocusWrapped: true,
@@ -1282,7 +1282,7 @@ void main() {
     expect(merged.isSkippedInTraversal, first.isSkippedInTraversal);
     expect(merged.activationKeys, first.activationKeys);
     expect(merged.isEscapeDismissing, first.isEscapeDismissing);
-    expect(merged.areDescendantsFocusable, first.areDescendantsFocusable);
+    expect(merged.isDescendantFocusable, first.isDescendantFocusable);
     expect(merged.traversalPolicy, first.traversalPolicy);
     expect(merged.isDirectionalNavigation, first.isDirectionalNavigation);
     expect(merged.isFocusWrapped, first.isFocusWrapped);
@@ -1301,7 +1301,7 @@ void main() {
       isSkippedInTraversal: true,
       activationKeys: <ActivationKey>[ActivationKey.enter],
       isEscapeDismissing: true,
-      areDescendantsFocusable: true,
+      isDescendantFocusable: true,
       traversalPolicy: TraversalPolicy.ordered,
       isDirectionalNavigation: true,
       isFocusWrapped: true,
@@ -1324,7 +1324,7 @@ void main() {
     expect(changed.isSkippedInTraversal, first.isSkippedInTraversal);
     expect(changed.activationKeys, first.activationKeys);
     expect(changed.isEscapeDismissing, first.isEscapeDismissing);
-    expect(changed.areDescendantsFocusable, first.areDescendantsFocusable);
+    expect(changed.isDescendantFocusable, first.isDescendantFocusable);
     expect(changed.traversalPolicy, first.traversalPolicy);
     expect(changed.isDirectionalNavigation, first.isDirectionalNavigation);
     expect(changed.isFocusWrapped, first.isFocusWrapped);
@@ -1344,7 +1344,7 @@ void main() {
       isSkippedInTraversal: true,
       activationKeys: <ActivationKey>[ActivationKey.enter],
       isEscapeDismissing: true,
-      areDescendantsFocusable: true,
+      isDescendantFocusable: true,
       traversalPolicy: TraversalPolicy.ordered,
       isDirectionalNavigation: true,
       isFocusWrapped: true,
@@ -1367,7 +1367,7 @@ void main() {
     expect(merged.isSkippedInTraversal, first.isSkippedInTraversal);
     expect(merged.activationKeys, first.activationKeys);
     expect(merged.isEscapeDismissing, first.isEscapeDismissing);
-    expect(merged.areDescendantsFocusable, first.areDescendantsFocusable);
+    expect(merged.isDescendantFocusable, first.isDescendantFocusable);
     expect(merged.traversalPolicy, first.traversalPolicy);
     expect(merged.isDirectionalNavigation, first.isDirectionalNavigation);
     expect(merged.isFocusWrapped, first.isFocusWrapped);
@@ -1386,7 +1386,7 @@ void main() {
       isSkippedInTraversal: true,
       activationKeys: <ActivationKey>[ActivationKey.enter],
       isEscapeDismissing: true,
-      areDescendantsFocusable: true,
+      isDescendantFocusable: true,
       traversalPolicy: TraversalPolicy.ordered,
       isDirectionalNavigation: true,
       isFocusWrapped: true,

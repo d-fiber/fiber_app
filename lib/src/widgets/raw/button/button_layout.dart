@@ -305,8 +305,8 @@ final class ButtonLayout extends StatelessWidget {
     final slots =
         (leading == null ? 0 : (layout?.leadingSize ?? icon) + leading) +
         (trailing == null ? 0 : (layout?.trailingSize ?? icon) + trailing);
-    final fits = painter.width + slots <= width;
+    final isFitting = painter.width + slots <= width;
     painter.dispose();
-    return fits;
+    return isFitting;
   }
 }

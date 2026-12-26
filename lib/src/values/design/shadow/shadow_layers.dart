@@ -85,7 +85,7 @@ final class ShadowLayers with Parity {
   ];
 
   /// The shadows between [a] and [b] at [t], from 0, [a], to 1, [b]; a shadow with no match fades in or out.
-  factory ShadowLayers.lerp(ShadowLayers a, ShadowLayers b, double t) {
+  factory ShadowLayers.lerp({required ShadowLayers a, required ShadowLayers b, required double t}) {
     final from = a.resolvedLayers;
     final to = b.resolvedLayers;
     final count = from.length > to.length ? from.length : to.length;
@@ -93,9 +93,9 @@ final class ShadowLayers with Parity {
       layers: <ShadowLayer>[
         for (var index = 0; index < count; index++)
           ShadowLayer.lerp(
-            index < from.length ? from[index] : _faded(to[index]),
-            index < to.length ? to[index] : _faded(from[index]),
-            t,
+            a: index < from.length ? from[index] : _faded(to[index]),
+            b: index < to.length ? to[index] : _faded(from[index]),
+            t: t,
           ),
       ],
     );

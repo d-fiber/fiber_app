@@ -44,9 +44,9 @@ final class ColorFill extends Fill {
   void props(ParityProps props) => props.value(name: 'color', value: color);
 
   @override
-  Fill blendWith(Fill other, double t) => switch (other) {
+  Fill blendWith({required Fill other, required double t}) => switch (other) {
     ColorFill(color: final to) => ColorFill(Color.lerp(color, to, t) ?? to),
     NoFill() => ColorFill(color.withValues(alpha: color.a * (1 - t))),
-    _ => super.blendWith(other, t),
+    _ => super.blendWith(other: other, t: t),
   };
 }

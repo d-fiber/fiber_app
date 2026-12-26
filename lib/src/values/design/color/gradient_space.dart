@@ -33,7 +33,7 @@
 /// itself, computed in the space asked, so that the middle of the gradient keeps its life:
 ///
 /// ```dart
-/// Fill.gradient(gradient, space: GradientSpace.oklch);
+/// Fill.gradient(gradient: gradient, space: GradientSpace.oklch);
 /// ```
 enum GradientSpace {
   /// The colors as they are written: what Flutter does alone.

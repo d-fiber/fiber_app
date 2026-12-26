@@ -32,7 +32,4 @@ extension StringBlankExtension on String {
   /// Whether this text is empty or holds only white space, as `trim` sees
   /// it.
   bool get isBlank => trim().isEmpty;
-
-  /// Whether this text holds something else than white space.
-  bool get isNotBlank => trim().isNotEmpty;
 }

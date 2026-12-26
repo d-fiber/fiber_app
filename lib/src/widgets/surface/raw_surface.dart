@@ -236,7 +236,7 @@ final class RawSurface extends StatefulWidget {
   });
 
   /// Whether an action is given, which turns the surface into a button.
-  bool get _hasAction =>
+  bool get _isActionable =>
       onTap != null ||
       onDoubleTap != null ||
       onLongPress != null ||
@@ -276,7 +276,7 @@ final class _RawSurfaceState extends State<RawSurface> with TickerProviderStateM
   Timer? _singleTap;
   DateTime? _lastRun;
   DateTime? _lastTap;
-  bool _hasRepeated = false;
+  bool _isRepeated = false;
   bool _isKeyHandlerAdded = false;
 
   static const double _textScaleProbe = 16;
@@ -347,7 +347,7 @@ final class _RawSurfaceState extends State<RawSurface> with TickerProviderStateM
 
   bool get _isPointerFamily => _family.isPointerUsed;
 
-  bool get _isActive => widget.isEnabled && !widget.isLoading && widget._hasAction;
+  bool get _isActive => widget.isEnabled && !widget.isLoading && widget._isActionable;
 
   FocusNode get _focusNode => widget.focusNode ?? (_ownFocusNode ??= FocusNode(debugLabel: 'RawSurface'));
 
@@ -355,7 +355,7 @@ final class _RawSurfaceState extends State<RawSurface> with TickerProviderStateM
   ActiveStates get _states {
     final isActive = _isActive;
     return ActiveStates(
-      isDisabled: !widget.isEnabled,
+      isEnabled: widget.isEnabled,
       isLoading: widget.isLoading,
       isPressed: isActive && _isPressed,
       isHovered: isActive && _isHovered,
@@ -377,8 +377,8 @@ final class _RawSurfaceState extends State<RawSurface> with TickerProviderStateM
   bool get _isFocusRingShown {
     final ring = _focusRing;
     if (ring == null) return false;
-    final hasFocus = ring.trigger == FocusRingTrigger.within ? _isFocusWithin || _isFocused : _isFocused;
-    return hasFocus && (_isKeyboardFocus || (ring.isShownForPointerFocus ?? false));
+    final isRingFocused = ring.trigger == FocusRingTrigger.within ? _isFocusWithin || _isFocused : _isFocused;
+    return isRingFocused && (_isKeyboardFocus || (ring.isShownForPointerFocus ?? false));
   }
 
   @override
@@ -527,10 +527,10 @@ final class _RawSurfaceState extends State<RawSurface> with TickerProviderStateM
   }
 
   void _onTap() {
-    final hasRepeated = _hasRepeated;
-    _hasRepeated = false;
+    final isRepeated = _isRepeated;
+    _isRepeated = false;
     _feedback.bounce();
-    if (_activation?.triggerPhase == TriggerPhase.down || hasRepeated) return;
+    if (_activation?.triggerPhase == TriggerPhase.down || isRepeated) return;
     if (_isDoubleTapOwned) {
       _tapForDouble();
       return;
@@ -588,7 +588,7 @@ final class _RawSurfaceState extends State<RawSurface> with TickerProviderStateM
     _repeat = Timer(repeat.delay ?? kLongPressTimeout, () {
       if (!mounted) return;
       void run() {
-        _hasRepeated = true;
+        _isRepeated = true;
         _vibrate(HapticTrigger.tap);
         widget.onTap?.call();
       }
@@ -671,8 +671,8 @@ final class _RawSurfaceState extends State<RawSurface> with TickerProviderStateM
     final to = _to;
     if (from == null || to == null) return to ?? const SurfaceLook();
     return SurfaceLook.lerp(
-      from,
-      to,
+      a: from,
+      b: to,
       spatial: _spatialMotion.progressOf(_spatial),
       effects: _effectsMotion.progressOf(_effects),
       properties: _properties.progress,
@@ -712,7 +712,7 @@ final class _RawSurfaceState extends State<RawSurface> with TickerProviderStateM
     final isMotionReduced = media?.disableAnimations ?? false;
     final direction = Directionality.maybeOf(context) ?? TextDirection.ltr;
     _moveTo(
-      target: SurfaceLook.of(_style, context: _resolveContext(media), isFocusRingShown: _isFocusRingShown),
+      target: SurfaceLook.of(style: _style, context: _resolveContext(media), isFocusRingShown: _isFocusRingShown),
       isMotionReduced: isMotionReduced,
     );
     _feedback.update(effects: _feedbackEffects, isMotionReduced: isMotionReduced);
@@ -1081,7 +1081,7 @@ final class _RawSurfaceState extends State<RawSurface> with TickerProviderStateM
     final keyboard = _keyboard;
     final pointer = _pointer;
     final isPointer = _isPointerFamily;
-    final hasLongPressDuration = activation?.longPressDuration != null;
+    final isLongPressTimed = activation?.longPressDuration != null;
     final supported = activation?.allowedPointerKinds;
     Widget child = GestureDetector(
       behavior: activation?.hitTestBehavior ?? HitTestBehavior.opaque,
@@ -1094,10 +1094,10 @@ final class _RawSurfaceState extends State<RawSurface> with TickerProviderStateM
       onTapCancel: isActive ? _onTapCancel : null,
       onTap: isActive && (widget.onTap != null || _isDoubleTapOwned) ? _onTap : null,
       onDoubleTap: isActive && widget.onDoubleTap != null && !_isDoubleTapOwned ? _onDoubleTap : null,
-      onLongPress: isActive && widget.onLongPress != null && !hasLongPressDuration ? _onLongPress : null,
+      onLongPress: isActive && widget.onLongPress != null && !isLongPressTimed ? _onLongPress : null,
       child: boxed,
     );
-    if (isActive && widget.onLongPress != null && hasLongPressDuration) {
+    if (isActive && widget.onLongPress != null && isLongPressTimed) {
       child = RawGestureDetector(
         gestures: <Type, GestureRecognizerFactory>{
           LongPressGestureRecognizer: GestureRecognizerFactoryWithHandlers<LongPressGestureRecognizer>(
@@ -1121,13 +1121,13 @@ final class _RawSurfaceState extends State<RawSurface> with TickerProviderStateM
       PointerPassThrough.none || null => child,
     };
     if (isPointer) {
-      final hasGlow = _feedbackEffects.any((effect) => effect is PointerGlowFeedback);
+      final isGlowing = _feedbackEffects.any((effect) => effect is PointerGlowFeedback);
       child = MouseRegion(
         cursor: _cursor,
         opaque: pointer?.isOpaque ?? true,
         onEnter: (_) => _onHover(_isActive),
         onExit: (_) => _onHover(false),
-        onHover: hasGlow && isActive ? (event) => _feedback.hover(event.localPosition) : null,
+        onHover: isGlowing && isActive ? (event) => _feedback.hover(event.localPosition) : null,
         child: child,
       );
       final message = widget.tooltip;
@@ -1146,7 +1146,7 @@ final class _RawSurfaceState extends State<RawSurface> with TickerProviderStateM
         canRequestFocus: isActive && (keyboard?.isFocusable ?? true),
         skipTraversal: !isActive || (keyboard?.isSkippedInTraversal ?? false),
         autofocus: keyboard?.isAutofocused ?? false,
-        descendantsAreFocusable: keyboard?.areDescendantsFocusable ?? true,
+        descendantsAreFocusable: keyboard?.isDescendantFocusable ?? true,
         onFocusChange: _onFocusChange,
         child: child,
       ),
@@ -1196,8 +1196,8 @@ final class _RawSurfaceState extends State<RawSurface> with TickerProviderStateM
   /// it is disabled, the wait cursor while it loads, and the one of the widgets under it when it has no action.
   MouseCursor get _cursor {
     final cursor = _pointer?.cursor?.resolve(ResolveContext(states: _states));
-    if (cursor != null && widget._hasAction) return cursor;
-    if (!widget._hasAction) return MouseCursor.defer;
+    if (cursor != null && widget._isActionable) return cursor;
+    if (!widget._isActionable) return MouseCursor.defer;
     if (widget.isLoading) return SystemMouseCursors.wait;
     return _isActive ? SystemMouseCursors.click : SystemMouseCursors.basic;
   }
@@ -1207,8 +1207,8 @@ final class _RawSurfaceState extends State<RawSurface> with TickerProviderStateM
   Widget _semantics(Widget child) {
     final accessibility = _accessibility;
     final role = accessibility?.role;
-    final hasAction = widget._hasAction;
-    final isButton = role?.isButton ?? (role == null && hasAction);
+    final isActionable = widget._isActionable;
+    final isButton = role?.isButton ?? (role == null && isActionable);
     final label = accessibility?.label;
     final attributes = <StringAttribute>[
       if (label != null && (accessibility?.isSpelledOut ?? false))
@@ -1257,7 +1257,7 @@ final class _RawSurfaceState extends State<RawSurface> with TickerProviderStateM
           ? AccessibilityFocusBlockType.blockNode
           : null,
       localeForSubtree: accessibility?.labelLocale,
-      enabled: hasAction ? widget.isEnabled : null,
+      enabled: isActionable ? widget.isEnabled : null,
       selected: widget.isSelected && !(role?.isCheckable ?? false) && !(role?.isToggle ?? false) ? true : null,
       onTapHint: accessibility?.tapHint,
       onLongPressHint: accessibility?.longPressHint,

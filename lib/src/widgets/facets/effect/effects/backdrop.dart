@@ -115,7 +115,7 @@ final class Backdrop with Parity {
   });
 
   /// The glass between [a] and [b] at [t], from 0, [a], to 1, [b].
-  factory Backdrop.lerp(Backdrop a, Backdrop b, double t) {
+  factory Backdrop.lerp({required Backdrop a, required Backdrop b, required double t}) {
     final isFirstHalf = t < 0.5;
     final fromTint = a.tint;
     final toTint = b.tint;

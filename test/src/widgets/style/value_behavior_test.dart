@@ -100,7 +100,7 @@ void main() {
       const to = ColorAdjust(grayscale: 1, brightness: 0.5);
 
       // Act
-      final between = ColorAdjust.lerp(from, to, 0.5);
+      final between = ColorAdjust.lerp(a: from, b: to, t: 0.5);
 
       // Assert
       expect(between.grayscale, 0.5);
@@ -139,8 +139,8 @@ void main() {
       const to = AdaptiveOffset(dx: 10, dy: 20, isFractional: true);
 
       // Act
-      final early = AdaptiveOffset.lerp(AdaptiveOffset.zero, to, 0.25);
-      final late = AdaptiveOffset.lerp(AdaptiveOffset.zero, to, 0.75);
+      final early = AdaptiveOffset.lerp(a: AdaptiveOffset.zero, b: to, t: 0.25);
+      final late = AdaptiveOffset.lerp(a: AdaptiveOffset.zero, b: to, t: 0.75);
 
       // Assert
       expect(early, const AdaptiveOffset(dx: 2.5, dy: 5));
@@ -203,9 +203,9 @@ void main() {
       );
 
       // Act
-      final early = Transformation.lerp(from, to, 0.25);
-      final late = Transformation.lerp(from, to, 0.75);
-      final none = Transformation.lerp(from, from, 0.5);
+      final early = Transformation.lerp(a: from, b: to, t: 0.25);
+      final late = Transformation.lerp(a: from, b: to, t: 0.75);
+      final none = Transformation.lerp(a: from, b: from, t: 0.5);
 
       // Assert
       expect(early.scale, 0.875);
@@ -239,8 +239,8 @@ void main() {
       const noFill = ShadowLayer(longShadow: LongShadow(angleTurns: 0, length: 4));
 
       // Act
-      final between = ShadowLayer.lerp(from, to, 0.5);
-      final swapped = ShadowLayer.lerp(from, noFill, 0.75);
+      final between = ShadowLayer.lerp(a: from, b: to, t: 0.5);
+      final swapped = ShadowLayer.lerp(a: from, b: noFill, t: 0.75);
 
       // Assert
       expect(between.blurRadius, 4);
@@ -276,8 +276,8 @@ void main() {
       const single = ShadowLayers(layers: <ShadowLayer>[ShadowLayer(blurRadius: 2)]);
 
       // Act
-      final grown = ShadowLayers.lerp(single, layers, 0.5);
-      final shrunk = ShadowLayers.lerp(layers, single, 0.5);
+      final grown = ShadowLayers.lerp(a: single, b: layers, t: 0.5);
+      final shrunk = ShadowLayers.lerp(a: layers, b: single, t: 0.5);
 
       // Assert
       expect(layers.outerLayers, <ShadowLayer>[const ShadowLayer(color: red)]);
@@ -335,7 +335,7 @@ void main() {
       // Act
       const all = StrokeSides.all(side);
       const symmetric = StrokeSides.symmetric(vertical: side, horizontal: other);
-      final between = StrokeSides.lerp(all, const StrokeSides.all(other), 0.5);
+      final between = StrokeSides.lerp(a: all, b: const StrokeSides.all(other), t: 0.5);
 
       // Assert
       expect(all.isUniform, isTrue);
@@ -353,8 +353,8 @@ void main() {
       const to = Backdrop(blurSigma: 20, tint: Fill.color(blue), refraction: 1, groupId: 'b');
 
       // Act
-      final early = Backdrop.lerp(from, to, 0.25);
-      final late = Backdrop.lerp(from, const Backdrop(blurSigma: 20), 0.75);
+      final early = Backdrop.lerp(a: from, b: to, t: 0.25);
+      final late = Backdrop.lerp(a: from, b: const Backdrop(blurSigma: 20), t: 0.75);
 
       // Assert
       expect(early.blurSigma, 5);

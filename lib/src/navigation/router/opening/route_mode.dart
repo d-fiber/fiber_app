@@ -40,24 +40,13 @@ import 'package:fiber_app/src/navigation/transitions/navigator_transition.dart';
 /// ```
 enum RouteMode {
   /// On top of the current screen (`context.navigator.store(...)`).
-  push(_push),
+  push,
 
   /// In place of the current screen (`context.navigator.replace.store(...)`).
-  replace(_replace),
+  replace,
 
   /// Alone, every other screen closed (`context.navigator.reset.app()`).
-  reset(_reset);
-
-  /// How this mode opens a location.
-  final Future<T?> Function<T extends Object?>({
-    required AppRouter router,
-    required String location,
-    required NavigatorTransition? transition,
-  })
-  _opener;
-
-  /// The mode that opens a location with [_opener].
-  const RouteMode(this._opener);
+  reset;
 
   /// Opens [location] with [router], animated with [transition] (the one
   /// of the screen when `null`), and completes with the result of the
@@ -66,21 +55,11 @@ enum RouteMode {
     required AppRouter router,
     required String location,
     NavigatorTransition? transition,
-  }) => _opener<T>(router: router, location: location, transition: transition);
-
-  /// Opens [location] on top of the current screen.
-  static Future<T?> _push<T extends Object?>({
-    required AppRouter router,
-    required String location,
-    required NavigatorTransition? transition,
-  }) => router.push<T>(location: location, transition: transition);
-
-  /// Opens [location] in place of the current screen.
-  static Future<T?> _replace<T extends Object?>({
-    required AppRouter router,
-    required String location,
-    required NavigatorTransition? transition,
-  }) => router.replace<T>(location: location, transition: transition);
+  }) => switch (this) {
+    RouteMode.push => router.push<T>(location: location, transition: transition),
+    RouteMode.replace => router.replace<T>(location: location, transition: transition),
+    RouteMode.reset => _reset<T>(router: router, location: location, transition: transition),
+  };
 
   /// Opens [location] alone, which gives no result back.
   static Future<T?> _reset<T extends Object?>({

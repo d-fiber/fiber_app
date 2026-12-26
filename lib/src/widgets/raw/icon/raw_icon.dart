@@ -66,7 +66,7 @@ import 'package:flutter/widgets.dart';
 ///   FamilyIcons.heartFill.current,
 ///   size: 24,
 ///   color: Theme.colors.action.primary,
-///   animation: IconAnimation.pop(duration: Theme.durations.normal),
+///   animation: IconAnimation.pop(Theme.durations.normal),
 ///   animateOn: post.likes,
 /// );
 /// ```

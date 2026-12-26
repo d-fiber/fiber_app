@@ -228,7 +228,10 @@ const SurfaceStyle witnessSurface = SurfaceStyle(
     runAlignment: WrapAlignment.start,
     textBaseline: TextBaseline.alphabetic,
   ),
-  background: BackgroundFacet(fill: States<Fill>.all(Fill.gradient(_gradient)), blendMode: BlendMode.srcOver),
+  background: BackgroundFacet(
+    fill: States<Fill>.all(Fill.gradient(gradient: _gradient)),
+    blendMode: BlendMode.srcOver,
+  ),
   border: BorderFacet(
     sides: States<StrokeSides>.all(
       StrokeSides.all(

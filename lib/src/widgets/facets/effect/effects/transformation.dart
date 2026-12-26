@@ -127,7 +127,7 @@ final class Transformation with Parity {
   static bool isBackfaceShown(Matrix4 matrix) => matrix.entry(2, 2) < 0;
 
   /// The change between [a] and [b] at [t], from 0, [a], to 1, [b].
-  factory Transformation.lerp(Transformation a, Transformation b, double t) {
+  factory Transformation.lerp({required Transformation a, required Transformation b, required double t}) {
     final isFirstHalf = t < 0.5;
     final fromMove = a.translation;
     final toMove = b.translation;
@@ -142,7 +142,7 @@ final class Transformation with Parity {
       skewY: _lerp(a: a.skewY, b: b.skewY, neutral: 0, t: t),
       translation: fromMove == null && toMove == null
           ? null
-          : AdaptiveOffset.lerp(fromMove ?? AdaptiveOffset.zero, toMove ?? AdaptiveOffset.zero, t),
+          : AdaptiveOffset.lerp(a: fromMove ?? AdaptiveOffset.zero, b: toMove ?? AdaptiveOffset.zero, t: t),
       translationZ: _lerp(a: a.translationZ, b: b.translationZ, neutral: 0, t: t),
       perspective: _lerp(a: a.perspective, b: b.perspective, neutral: 0, t: t),
       origin: AlignmentGeometry.lerp(a.origin, b.origin, t),

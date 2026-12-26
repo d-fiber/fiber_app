@@ -88,7 +88,7 @@ final class MonkeyObserver {
   }
 
   /// Records an asynchronous error of the screen that nothing caught.
-  void reportUncaught(Object error, StackTrace stack) => _errors.add(
+  void reportUncaught({required Object error, required StackTrace stack}) => _errors.add(
     FlutterErrorDetails(
       exception: error,
       stack: stack,

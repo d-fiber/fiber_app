@@ -35,7 +35,7 @@ import 'package:fiber_parity/fiber_parity.dart';
 /// A mask that shows part of a widget and hides the rest: its fill decides how much shows at each point.
 ///
 /// ```dart
-/// Mask(fill: Fill.gradient(LinearGradient(colors: <Color>[opaque, clear])), mode: MaskMode.alpha);
+/// Mask(fill: Fill.gradient(gradient: LinearGradient(colors: <Color>[opaque, clear])), mode: MaskMode.alpha);
 /// ```
 final class Mask with Parity {
   /// The mask: a gradient for a fading edge, an image for a cut-out.

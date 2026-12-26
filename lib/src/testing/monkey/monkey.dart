@@ -100,7 +100,7 @@ final class Monkey {
           } on Object catch (error, stack) {
             result.complete('monkeyTest failed (seed: $seed): $error\n$stack');
           }
-        }, _observer.reportUncaught),
+        }, (error, stack) => _observer.reportUncaught(error: error, stack: stack)),
       );
       return await result.future;
     } finally {

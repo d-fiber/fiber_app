@@ -52,7 +52,7 @@ typedef ThemeChangeBuilder = Widget Function(ThemeChangeFrame frame);
 ///   const Transitions();
 ///
 ///   @override
-///   ThemeChangeAnimation get themeChange => const ThemeChangeAnimation.fade(duration: Duration(milliseconds: 400));
+///   ThemeChangeAnimation get themeChange => const ThemeChangeAnimation.fade(Duration(milliseconds: 400));
 /// }
 /// ```
 final class ThemeChangeAnimation {
@@ -69,10 +69,10 @@ final class ThemeChangeAnimation {
   /// A circle of the new mode grows from the last place the user touched,
   /// or from the middle of the screen, until it covers the whole screen,
   /// in [duration].
-  const ThemeChangeAnimation.circle({required Duration duration}) : this.custom(builder: _circle, duration: duration);
+  const ThemeChangeAnimation.circle(Duration duration) : this.custom(builder: _circle, duration: duration);
 
   /// The old mode fades out over the new one, in [duration].
-  const ThemeChangeAnimation.fade({required Duration duration}) : this.custom(builder: _fade, duration: duration);
+  const ThemeChangeAnimation.fade(Duration duration) : this.custom(builder: _fade, duration: duration);
 
   /// A change the app draws itself.
   ///

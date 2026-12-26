@@ -79,7 +79,7 @@ sealed class ContentFilter with Parity {
   const factory ContentFilter.color(ColorAdjust adjust) = ColorAdjustFilter;
 
   /// A fragment shader of the app, run where it can, [fallback] elsewhere.
-  const factory ContentFilter.shader(ShaderRef shader, {required ContentFilter fallback}) = ShaderFilter;
+  const factory ContentFilter.shader({required ShaderRef shader, required ContentFilter fallback}) = ShaderFilter;
 
   /// A shadow of the content itself, of its silhouette rather than its box,
   /// as under an icon or a cut-out picture.

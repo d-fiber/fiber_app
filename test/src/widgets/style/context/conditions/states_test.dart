@@ -36,7 +36,7 @@ void main() {
   const unread = CustomState('unread');
   const pinned = CustomState('pinned');
 
-  ResolveContext contextOf(List<StyleState> states) => ResolveContext(states: ActiveStates.of(states));
+  ResolveContext contextOf(List<StyleState> states) => ResolveContext(states: ActiveStates.of(states: states));
 
   test('each value layer wins over every layer after it', () {
     const order = StyleState.layerOrder;

@@ -78,7 +78,7 @@ Finder get _burst =>
 void main() {
   group('RawIcon animations', () {
     group('pop', () {
-      const pop = IconAnimation.pop(duration: _duration);
+      const pop = IconAnimation.pop(_duration);
 
       testWidgets('stays still on its first build', (tester) async {
         // Act
@@ -198,7 +198,7 @@ void main() {
     });
 
     group('flip', () {
-      const flip = IconAnimation.flip(duration: _duration);
+      const flip = IconAnimation.flip(_duration);
 
       testWidgets('turns the icon before away, then the new icon in', (tester) async {
         // Arrange
@@ -298,7 +298,7 @@ void main() {
     group('when the system asks for less motion', () {
       testWidgets('shows the final state of a pop at once', (tester) async {
         // Arrange
-        const pop = IconAnimation.pop(duration: _duration);
+        const pop = IconAnimation.pop(_duration);
         await _pump(tester, animation: pop, animateOn: 0, isMotionReduced: true);
 
         // Act
@@ -311,7 +311,7 @@ void main() {
 
       testWidgets('shows the new icon of a flip at once', (tester) async {
         // Arrange
-        const flip = IconAnimation.flip(duration: _duration);
+        const flip = IconAnimation.flip(_duration);
         await _pump(tester, animation: flip, animateOn: false, isMotionReduced: true);
 
         // Act
@@ -364,7 +364,7 @@ void main() {
 
     testWidgets('lets its animation go when it leaves the screen while it plays', (tester) async {
       // Arrange
-      const pop = IconAnimation.pop(duration: _duration);
+      const pop = IconAnimation.pop(_duration);
       await _pump(tester, animation: pop, animateOn: 0);
       await _pump(tester, animation: pop, animateOn: 1);
       await tester.pump(_duration * 0.5);
@@ -401,7 +401,7 @@ void main() {
       // Assert
       expect(isEqual, isTrue);
       expect(first, isNot(const IconAnimation.pulse(duration: _duration)));
-      expect(const IconAnimation.flip(duration: _duration).motion, IconMotion.flip);
+      expect(const IconAnimation.flip(_duration).motion, IconMotion.flip);
     });
   });
 }
