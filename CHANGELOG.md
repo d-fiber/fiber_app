@@ -1,3 +1,9 @@
+## Unreleased
+
+### Changes
+
+* The sealed families of `lib/src/widgets` keep one subtype per file, and the painters, render objects, enums and signatures that shared a file with a widget each have a file. No change to the public API.
+
 ## 10.0.0
 
 Moves the packages fiber_app re-exports to their latest major versions, so that an app has one dependency to raise.
