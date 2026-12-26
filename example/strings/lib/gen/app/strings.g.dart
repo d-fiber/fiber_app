@@ -5,8 +5,6 @@
 
 // ignore_for_file: type=lint
 
-import 'dart:ui' show PlatformDispatcher;
-
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
