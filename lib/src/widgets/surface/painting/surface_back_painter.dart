@@ -30,119 +30,17 @@
 import 'dart:math' as math;
 
 import 'package:fiber_app/src/values/design/color/fill.dart';
-import 'package:fiber_app/src/values/design/color/shimmer.dart';
 import 'package:fiber_app/src/values/design/color/shimmer_mode.dart';
 import 'package:fiber_app/src/values/design/shape/shape.dart';
 import 'package:fiber_app/src/values/design/stroke/stroke_align.dart';
 import 'package:fiber_app/src/values/design/stroke/stroke_side.dart';
-import 'package:fiber_app/src/values/design/stroke/stroke_sides.dart';
-import 'package:fiber_app/src/widgets/facets/box/focus_ring/focus_ring_facet.dart';
-import 'package:fiber_app/src/widgets/surface/look/surface_look.dart';
 import 'package:fiber_app/src/widgets/surface/painting/fill_painting.dart';
 import 'package:fiber_app/src/widgets/surface/painting/shadow_painting.dart';
 import 'package:fiber_app/src/widgets/surface/painting/stroke_painting.dart';
+import 'package:fiber_app/src/widgets/surface/painting/surface_front_painter.dart';
+import 'package:fiber_app/src/widgets/surface/painting/surface_paint.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/rendering.dart';
-
-/// A spot of feedback a surface paints over its content: a ripple, the glow under the pointer.
-@internal
-final class SurfaceSpot {
-  /// Where the spot is centered.
-  final Offset center;
-
-  /// How far the spot reaches, the shorter side of the surface when null.
-  final double? radius;
-
-  /// The color of the spot, its opacity included.
-  final Color color;
-
-  /// Whether the spot fades out toward its edge, as a glow.
-  final bool isSoft;
-
-  /// Whether the spot is cut to the outline of the surface.
-  final bool isClipped;
-
-  /// The spot given.
-  const SurfaceSpot({
-    required this.center,
-    required this.radius,
-    required this.color,
-    this.isSoft = false,
-    this.isClipped = true,
-  });
-}
-
-/// What the painters of a surface draw, worked out by the surface on each frame.
-@internal
-final class SurfacePaint {
-  /// The values of the states the surface is in.
-  final SurfaceLook look;
-
-  /// The ring drawn around the surface while it shows its focus.
-  final FocusRingFacet? focusRing;
-
-  /// The blend of the background with what lies under it.
-  final BlendMode? backgroundBlendMode;
-
-  /// Whether the background is painted in a layer of its own.
-  final bool isBackgroundIsolated;
-
-  /// How far inside the surface its background starts, for a background painted inside its border or its padding.
-  final EdgeInsets backgroundInset;
-
-  /// Whether the border is painted over the content rather than under it.
-  final bool isBorderOverContent;
-
-  /// How far outside the surface its border is drawn.
-  final double borderOffset;
-
-  /// More outlines drawn outside of the border, each outside the one before.
-  final List<StrokeSides> rings;
-
-  /// Whether no outer shadow shows under the surface.
-  final bool isShadowKnockedOut;
-
-  /// The light that sweeps over the surface while it loads, and where the sweep is, from 0 to 1, or null to show it
-  /// still.
-  final Shimmer? shimmer;
-
-  /// Where the sweep of [shimmer] is, from 0 to 1.
-  final double shimmerProgress;
-
-  /// The spots of feedback, painted over the content.
-  final List<SurfaceSpot> spots;
-
-  /// The color of the highlight laid over the content.
-  final Color? highlight;
-
-  /// The direction the surface is laid out in.
-  final TextDirection textDirection;
-
-  /// The images the fills paint.
-  final SurfaceImages images;
-
-  /// What the painters draw.
-  const SurfacePaint({
-    required this.look,
-    required this.textDirection,
-    required this.images,
-    this.focusRing,
-    this.backgroundBlendMode,
-    this.isBackgroundIsolated = false,
-    this.backgroundInset = EdgeInsets.zero,
-    this.isBorderOverContent = false,
-    this.borderOffset = 0,
-    this.rings = const <StrokeSides>[],
-    this.isShadowKnockedOut = false,
-    this.shimmer,
-    this.shimmerProgress = 0,
-    this.spots = const <SurfaceSpot>[],
-    this.highlight,
-  });
-
-  /// The outline of the surface over [rect].
-  Path outlineOf(Rect rect) => (look.shape ?? const RectangleShape()).pathOf(rect, textDirection: textDirection);
-}
 
 /// Paints what lies under the content of a surface: its focus ring and its outer shadows, its background, its
 /// light, its inner shadows and, unless it goes over the content, its border.
@@ -285,90 +183,4 @@ final class SurfaceBackPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(SurfaceBackPainter oldDelegate) => true;
-}
-
-/// Paints what lies over the content of a surface: its highlight, its ripples and the glow under the pointer, cut to
-/// its outline, and its border when it goes over the content.
-@internal
-final class SurfaceFrontPainter extends CustomPainter {
-  /// What to paint.
-  final SurfacePaint surface;
-
-  /// Whether the border over the content is painted, left to an outer painter otherwise.
-  final bool isBorderPainted;
-
-  /// A painter of [surface].
-  SurfaceFrontPainter(this.surface, {this.isBorderPainted = true});
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final rect = Offset.zero & size;
-    final overlay = surface.look.overlay;
-    final highlight = surface.highlight;
-    if ((overlay != null && overlay.a > 0) || (highlight != null && highlight.a > 0) || surface.spots.isNotEmpty) {
-      final outline = surface.outlineOf(rect);
-      canvas
-        ..save()
-        ..clipPath(outline);
-      if (overlay != null && overlay.a > 0) canvas.drawPath(outline, Paint()..color = overlay);
-      if (highlight != null && highlight.a > 0) canvas.drawPath(outline, Paint()..color = highlight);
-      for (final spot in surface.spots.where((spot) => spot.isClipped)) {
-        final radius = spot.radius ?? size.shortestSide;
-        final paint = Paint()..color = spot.color;
-        if (spot.isSoft) {
-          paint.shader = RadialGradient(colors: <Color>[spot.color, spot.color.withValues(alpha: 0)])
-              .createShader(Rect.fromCircle(center: spot.center, radius: radius));
-        }
-        canvas.drawCircle(spot.center, radius, paint);
-      }
-      canvas.restore();
-      for (final spot in surface.spots.where((spot) => !spot.isClipped)) {
-        canvas.drawCircle(spot.center, spot.radius ?? size.shortestSide, Paint()..color = spot.color);
-      }
-    }
-    if (isBorderPainted && surface.isBorderOverContent) paintBorderOf(canvas, surface, rect);
-  }
-
-  @override
-  bool shouldRepaint(SurfaceFrontPainter oldDelegate) => true;
-}
-
-/// Paints the border of [surface] over [rect], and its rings outside of it.
-@internal
-void paintBorderOf(Canvas canvas, SurfacePaint surface, Rect rect) {
-  final sides = surface.look.sides;
-  if (sides == null) return;
-  final area = rect.inflate(surface.borderOffset);
-  paintSides(canvas, sides: sides, shape: surface.look.shape, rect: area, textDirection: surface.textDirection);
-  var reach = area;
-  final widest = <double>[
-    for (final side in <StrokeSide?>[sides.top, sides.bottom, sides.start, sides.end])
-      if (side != null && side.isVisible && side.align != StrokeAlign.inside) side.width ?? 0,
-  ].fold<double>(0, math.max);
-  reach = reach.inflate(widest);
-  for (final ring in surface.rings) {
-    final first = ring.top ?? ring.start ?? ring.bottom ?? ring.end;
-    if (first == null) continue;
-    final side = first.copyWith(align: () => StrokeAlign.outside);
-    final path = surface.outlineOf(reach);
-    strokeOutline(canvas, side: side, path: path, rect: reach, textDirection: surface.textDirection);
-    reach = reach.inflate(side.width ?? 0);
-  }
-}
-
-/// The widths of the sides of [look], for a background painted inside its border.
-@internal
-EdgeInsets insetOfSides({required SurfaceLook look, required TextDirection textDirection}) {
-  final sides = look.sides;
-  if (sides == null) return EdgeInsets.zero;
-  double widthOf(StrokeSide? side) =>
-      side == null || !side.isVisible || side.align == StrokeAlign.outside ? 0 : side.width ?? 0;
-  final start = widthOf(sides.start);
-  final end = widthOf(sides.end);
-  return EdgeInsets.fromLTRB(
-    textDirection == TextDirection.ltr ? start : end,
-    widthOf(sides.top),
-    textDirection == TextDirection.ltr ? end : start,
-    widthOf(sides.bottom),
-  );
 }

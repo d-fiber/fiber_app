@@ -35,7 +35,8 @@ import 'package:fiber_app/src/widgets/facets/interaction/pointer/tooltip_trigger
 import 'package:fiber_app/src/widgets/motion/surface_motion.dart';
 import 'package:fiber_app/src/widgets/surface/look/surface_look.dart';
 import 'package:fiber_app/src/widgets/surface/painting/fill_painting.dart';
-import 'package:fiber_app/src/widgets/surface/painting/surface_painters.dart';
+import 'package:fiber_app/src/widgets/surface/painting/surface_back_painter.dart';
+import 'package:fiber_app/src/widgets/surface/painting/surface_paint.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 

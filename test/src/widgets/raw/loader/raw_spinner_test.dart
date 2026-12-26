@@ -28,7 +28,7 @@
 // in legal action.
 
 import 'package:fiber_app/mobile.dart';
-import 'package:fiber_app/src/widgets/raw/loader/raw_spinner.dart';
+import 'package:fiber_app/src/widgets/raw/loader/raw_spinner_painter.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 

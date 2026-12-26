@@ -28,7 +28,8 @@
 // in legal action.
 
 import 'package:fiber_app/mobile.dart';
-import 'package:fiber_app/src/widgets/surface/painting/surface_painters.dart';
+import 'package:fiber_app/src/widgets/surface/painting/surface_front_painter.dart';
+import 'package:fiber_app/src/widgets/surface/painting/surface_paint.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';

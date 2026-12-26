@@ -34,6 +34,7 @@ import 'package:fiber_app/src/widgets/facets/family/inputs/indicator/has_indicat
 import 'package:fiber_app/src/widgets/facets/interaction/activation/activation_facet.dart';
 import 'package:fiber_app/src/widgets/facets/interaction/activation/has_activation.dart';
 import 'package:fiber_app/src/widgets/raw/button/action_runner.dart';
+import 'package:fiber_app/src/widgets/raw/button/button_status.dart';
 import 'package:fiber_app/src/widgets/raw/loader/raw_spinner.dart';
 import 'package:fiber_app/src/widgets/style/context/resolve_context.dart';
 import 'package:fiber_app/src/widgets/style/context/sizing/size_class.dart';
@@ -42,22 +43,6 @@ import 'package:fiber_app/src/widgets/style/state/active_states.dart';
 import 'package:fiber_app/src/widgets/surface/raw_surface.dart';
 import 'package:flutter/widgets.dart';
 import 'package:meta/meta.dart';
-
-/// What the content of a button knows as it builds: the states the button is in and whether its loader shows.
-@internal
-final class ButtonStatus {
-  /// The context the facets of the content are resolved in: the states of the button, the size of the window.
-  final ResolveContext context;
-
-  /// Whether the loader shows, given by the button or by an action that runs.
-  final bool isLoaderShown;
-
-  /// Whether the button has the focus.
-  final bool isFocused;
-
-  /// The status of a button.
-  const ButtonStatus({required this.context, required this.isLoaderShown, required this.isFocused});
-}
 
 /// The surface of a button, shared by `RawButton` and `RawIconButton`: it runs the actions through an
 /// [ActionRunner], shows the loading state while the loader shows, and builds the content with the states of the

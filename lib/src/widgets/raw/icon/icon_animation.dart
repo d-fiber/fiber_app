@@ -27,24 +27,9 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'package:fiber_app/src/widgets/raw/icon/icon_motion.dart';
 import 'package:fiber_parity/fiber_parity.dart';
 import 'package:flutter/widgets.dart';
-
-/// The ways an icon can move, one per constructor of [IconAnimation].
-enum IconMotion {
-  /// The icon grows, dips below its size and settles, like a press.
-  pop,
-
-  /// The icon swells and fades a little, then comes back.
-  pulse,
-
-  /// The icon turns around its vertical axis, and shows its new glyph from
-  /// the middle of the turn.
-  flip,
-
-  /// A ring and two rings of dots burst out around the icon.
-  particles,
-}
 
 /// How an icon moves when the value it follows changes.
 ///

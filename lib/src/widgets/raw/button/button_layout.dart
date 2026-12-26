@@ -40,7 +40,7 @@ import 'package:fiber_app/src/widgets/facets/box/spacing/spacing_facet.dart';
 import 'package:fiber_app/src/widgets/facets/content/typography/text_case.dart';
 import 'package:fiber_app/src/widgets/facets/content/typography/typography_facet.dart';
 import 'package:fiber_app/src/widgets/facets/effect/motion/motion_facet.dart';
-import 'package:fiber_app/src/widgets/raw/button/button_surface.dart';
+import 'package:fiber_app/src/widgets/raw/button/button_status.dart';
 import 'package:fiber_app/src/widgets/raw/button/button_swap.dart';
 import 'package:flutter/widgets.dart';
 import 'package:meta/meta.dart';
