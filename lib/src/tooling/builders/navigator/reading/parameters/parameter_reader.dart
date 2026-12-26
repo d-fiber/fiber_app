@@ -59,7 +59,7 @@ final class ParameterReader {
   /// pass.
   List<ViewParameter> read(ConstructorElement constructor) => [
     for (final parameter in constructor.formalParameters)
-      if (!_isKey(parameter)) read(parameter),
+      if (!_isKey(parameter)) parameterOf(parameter),
   ];
 
   /// [parameter] as its route passes it: in the path when it is required
@@ -68,7 +68,7 @@ final class ParameterReader {
   /// Throws a `ParameterRefusal` when the route cannot pass it: positional,
   /// named like the generated code needs, or of a type a URL cannot hold or
   /// the generated file cannot name.
-  ViewParameter read(FormalParameterElement parameter) {
+  ViewParameter parameterOf(FormalParameterElement parameter) {
     checkParameter(parameter: parameter, view: view);
     final urlType = UrlType.of(parameter: parameter, view: view);
     final namer = TypeNamer(parameter: parameter, view: view);

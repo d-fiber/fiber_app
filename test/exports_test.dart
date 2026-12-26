@@ -29,6 +29,7 @@
 
 import 'dart:io';
 
+import 'package:fiber_app/generated.dart' as generated;
 import 'package:fiber_app/mobile.dart';
 import 'package:fiber_app/strings.dart' as strings;
 import 'package:flutter_test/flutter_test.dart';
@@ -332,23 +333,32 @@ void main() {
       SystemNavigatorTransition,
       Observable<int>,
     ];
-    const functions = <Function>[
-      encodeRouteValue,
-      parseRouteBool,
-      parseRouteDateTime,
-      parseRouteDouble,
-      parseRouteDuration,
-      parseRouteEnum,
-      parseRouteInt,
-      parseRouteNum,
-      parseRouteUri,
-      routeLocation,
-      routeSegment,
-    ];
+    const functions = <Function>[encodeRouteValue, routeLocation, routeSegment];
 
     // Assert
     expect(types, hasLength(28));
-    expect(functions, hasLength(11));
+    expect(functions, hasLength(3));
+  });
+
+  test('of generated code, the library exports the parsers of the routes', () {
+    // Arrange
+    const parsers = <Function>[
+      generated.parseRouteBool,
+      generated.parseRouteDateTime,
+      generated.parseRouteDouble,
+      generated.parseRouteDuration,
+      generated.parseRouteEnum,
+      generated.parseRouteInt,
+      generated.parseRouteNum,
+      generated.parseRouteUri,
+    ];
+
+    // Act
+    final value = generated.parseRouteInt('42');
+
+    // Assert
+    expect(parsers, hasLength(8));
+    expect(value, 42);
   });
 
   test('Material and Cupertino come from material_ui and cupertino_ui, which Flutter deprecates its own for', () {
