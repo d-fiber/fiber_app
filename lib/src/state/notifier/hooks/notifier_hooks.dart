@@ -29,7 +29,7 @@
 
 import 'package:fiber_app/src/state/navigation/provider_route_observer.dart';
 import 'package:fiber_app/src/state/navigation/route_subscribers.dart';
-import 'package:fiber_app/src/state/notifier/notifier_hook.dart';
+import 'package:fiber_app/src/state/notifier/hooks/notifier_hook.dart';
 import 'package:fiber_app/src/state/notifier/provider_notifier.dart';
 import 'package:fiber_app/src/state/notifier/ticker/provider_ticker_mixin.dart';
 import 'package:flutter/foundation.dart';

@@ -28,10 +28,10 @@
 // in legal action.
 
 import 'package:fiber_app/src/state/debug/control/debug_settings.dart';
-import 'package:fiber_app/src/state/debug/overlay/overlay_entries.dart';
-import 'package:fiber_app/src/state/debug/overlay/overlay_host.dart';
-import 'package:fiber_app/src/state/debug/overlay/rebuild_overlay_entry.dart';
-import 'package:fiber_app/src/state/debug/records/debug_overlay_changes.dart';
+import 'package:fiber_app/src/state/debug/overlay/layer/overlay_host.dart';
+import 'package:fiber_app/src/state/debug/overlay/painting/overlay_entries.dart';
+import 'package:fiber_app/src/state/debug/overlay/painting/rebuild_overlay_entry.dart';
+import 'package:fiber_app/src/state/debug/records/overlay/debug_overlay_changes.dart';
 import 'package:fiber_app/src/state/debug/registry/debug_registry.dart';
 import 'package:fiber_app/src/state/debug/stats/provider_stats.dart';
 import 'package:flutter/foundation.dart';
