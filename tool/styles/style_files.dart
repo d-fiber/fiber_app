@@ -119,7 +119,7 @@ final class StyleFiles {
     }
     for (final value in spec.values) {
       if (value.file.isEmpty || _exists(value.file)) continue;
-      if (value.kind != ValueKind.data) {
+      if (value is! DataValueSpec) {
         faults.add('${value.name}: write lib/${value.file} by hand, the generator only starts values with fields.');
         continue;
       }

@@ -23,7 +23,7 @@ dependencies:
   fiber_app_lints: ^6.0.0
   fiber_app_network_media: ^2.2.1
   fiber_env: ^3.0.1
-  fiber_lint: ^1.6.5
+  fiber_lint: ^1.6.6
   fiber_log: ^5.0.0
   fiber_observable: ^4.0.1
   fiber_parity: ^3.0.0
@@ -51,7 +51,10 @@ dependencies:
 
 dev_dependencies:
   collection: ^1.19.1
-  fiber_app_spec: ^7.0.0
+  fiber_app_spec:
+    git:
+      url: https://github.com/d-fiber/fiber_app_spec.git
+      ref: feat/parity-3-8.0.0
   pigeon: ^31.1.0
   sqlite3: ^3.9.4
 

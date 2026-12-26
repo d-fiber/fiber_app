@@ -60,8 +60,10 @@ final class ImportTable {
     }
     for (final value in spec.values) {
       if (value.file.isNotEmpty) libraries[value.name] = packageOf(value.file);
-      for (final variant in value.variants) {
-        libraries[variant.name] = packageOf(value.file);
+      if (value is SealedValueSpec) {
+        for (final variant in value.variants) {
+          libraries[variant.name] = packageOf(value.file);
+        }
       }
     }
     for (final value in spec.enums) {
