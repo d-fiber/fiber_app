@@ -2,6 +2,7 @@
 
 ### Changes
 
+* The code under `lib/src` is layered, each folder importing only the ones below it: `platform/`, `theme/` (`core/`, `foundation/`, `tokens/`, `families/`, `values/`) and `libraries/` come out of `app/`; `values/design/` and `values/feedback/` group the values of the styles; `widgets/` holds `style/`, `facets/`, `motion/`, `presence/`, `surface/` and `raw/`, the raw widgets keeping the name of their folder. The files `fiber_app_spec` 7.0.0 names are at their new paths. No change to the public API.
 * The code under `lib/src/tooling` is grouped by nature (`builders/`, `commands/`, `data/`, `shared/`), and its sealed families keep one subtype per file. No change to the public API, the builders or the commands.
 
 ## 10.0.0
