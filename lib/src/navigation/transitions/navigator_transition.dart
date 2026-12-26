@@ -37,6 +37,13 @@ import 'package:fiber_app/src/navigation/transitions/routes/material_entry_route
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
+part 'navigator_transitions/cupertino_navigator_transition.dart';
+part 'navigator_transitions/custom_navigator_transition.dart';
+part 'navigator_transitions/fade_navigator_transition.dart';
+part 'navigator_transitions/instant_navigator_transition.dart';
+part 'navigator_transitions/material_navigator_transition.dart';
+part 'navigator_transitions/system_navigator_transition.dart';
+
 /// How a screen comes in and goes out.
 ///
 /// Set for one navigation with
@@ -97,100 +104,4 @@ sealed class NavigatorTransition {
   /// The route that shows [page] with this animation.
   @internal
   Route<Object?> createRoute(EntryRoutePage page);
-}
-
-/// The animation of the platform, see [NavigatorTransition.system].
-final class SystemNavigatorTransition extends NavigatorTransition {
-  /// The animation of the platform.
-  const SystemNavigatorTransition();
-
-  @override
-  Route<Object?> createRoute(EntryRoutePage page) =>
-      _isApple ? AppleSystemEntryRoute(page) : FadeEntryRoute(page: page, curve: Curves.linear);
-
-  /// iOS only: the web on an iPhone keeps the gestures of the browser.
-  static bool get _isApple => !kIsWeb && defaultTargetPlatform == TargetPlatform.iOS;
-
-  @override
-  String toString() => 'NavigatorTransition.system';
-}
-
-/// A fade of 250 ms, see [NavigatorTransition.fade].
-final class FadeNavigatorTransition extends NavigatorTransition {
-  /// A fade, easing in.
-  const FadeNavigatorTransition();
-
-  @override
-  Route<Object?> createRoute(EntryRoutePage page) => FadeEntryRoute(page: page, curve: Curves.easeInCubic);
-
-  @override
-  String toString() => 'NavigatorTransition.fade';
-}
-
-/// No animation, see [NavigatorTransition.none].
-final class InstantNavigatorTransition extends NavigatorTransition {
-  /// No animation.
-  const InstantNavigatorTransition();
-
-  @override
-  Route<Object?> createRoute(EntryRoutePage page) => InstantEntryRoute(page);
-
-  @override
-  String toString() => 'NavigatorTransition.none';
-}
-
-/// The Material animation, see [NavigatorTransition.material].
-final class MaterialNavigatorTransition extends NavigatorTransition {
-  /// The Material animation.
-  const MaterialNavigatorTransition();
-
-  @override
-  Route<Object?> createRoute(EntryRoutePage page) => MaterialEntryRoute(page);
-
-  @override
-  String toString() => 'NavigatorTransition.material';
-}
-
-/// The Cupertino slide, see [NavigatorTransition.cupertino].
-final class CupertinoNavigatorTransition extends NavigatorTransition {
-  /// The Cupertino slide.
-  const CupertinoNavigatorTransition();
-
-  @override
-  Route<Object?> createRoute(EntryRoutePage page) => CupertinoEntryRoute(page);
-
-  @override
-  String toString() => 'NavigatorTransition.cupertino';
-}
-
-/// An animation of your own, see [NavigatorTransition.custom].
-final class CustomNavigatorTransition extends NavigatorTransition {
-  /// Builds the animation around the screen.
-  final RouteTransitionsBuilder builder;
-
-  /// How long the screen takes to come in.
-  final Duration duration;
-  final Duration? _reverseDuration;
-
-  /// The animation [builder], [duration] long to come in and
-  /// `reverseDuration` (or [duration]) long to go out.
-  const CustomNavigatorTransition({
-    required this.builder,
-    this.duration = const Duration(milliseconds: 300),
-    this._reverseDuration,
-  });
-
-  /// How long the screen takes to go out, [duration] by default.
-  Duration get reverseDuration => _reverseDuration ?? duration;
-
-  @override
-  Route<Object?> createRoute(EntryRoutePage page) => CustomEntryRoute(
-    page: page,
-    builder: builder,
-    transitionDuration: duration,
-    reverseTransitionDuration: reverseDuration,
-  );
-
-  @override
-  String toString() => 'NavigatorTransition.custom($duration)';
 }

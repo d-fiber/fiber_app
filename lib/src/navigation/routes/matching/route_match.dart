@@ -27,38 +27,25 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/navigation/opening/route_mode.dart';
-import 'package:fiber_app/src/navigation/router/app_router.dart';
-import 'package:fiber_app/src/navigation/transitions/navigator_transition.dart';
+import 'package:fiber_app/src/navigation/locations/route_state.dart';
+import 'package:fiber_app/src/navigation/routes/views/view_route.dart';
 import 'package:flutter/foundation.dart';
 
-/// The router, the mode and the animation the generated methods of
-/// `context.navigator` open their screen with.
+/// The route a location opens, and the parameters its path gave.
+@internal
 @immutable
-final class RouteNavigation {
-  /// The router of the app.
-  final AppRouter router;
+final class RouteMatch {
+  /// The route of the location.
+  final ViewRoute route;
 
-  /// How the screen is opened.
-  final RouteMode mode;
+  /// The parameters of its path (`storeId` in `/store/:storeId`),
+  /// decoded.
+  final Map<String, String> pathParameters;
 
-  /// The animation, which wins over the one of the screen; the one of the
-  /// screen when `null`.
-  final NavigatorTransition? transition;
+  /// [route] matched, with [pathParameters] read from the path.
+  const RouteMatch({required this.route, required this.pathParameters});
 
-  /// Opens with [router], as [mode] says, animated with [transition]
-  /// (the one of the screen when `null`).
-  const RouteNavigation({required this.router, this.mode = RouteMode.push, this.transition});
-
-  /// This navigation in another [mode].
-  RouteNavigation withMode(RouteMode mode) => RouteNavigation(router: router, mode: mode, transition: transition);
-
-  /// This navigation with another [transition].
-  RouteNavigation withTransition(NavigatorTransition transition) =>
-      RouteNavigation(router: router, mode: mode, transition: transition);
-
-  /// Opens [location], and completes with the result of the screen
-  /// (`null` for [RouteMode.reset]).
-  Future<T?> open<T extends Object?>(String location) =>
-      mode.open<T>(router: router, location: location, transition: transition);
+  /// The state of [uri], the location this match was found for.
+  RouteState stateOf(Uri uri) =>
+      RouteState(uri: uri, pathParameters: pathParameters, view: route.view, pattern: route.pattern);
 }
