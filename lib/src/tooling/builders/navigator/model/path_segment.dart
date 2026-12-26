@@ -29,6 +29,9 @@
 
 import 'package:fiber_app/src/tooling/builders/navigator/model/view_parameter.dart';
 
+part 'path_segments/fixed_segment.dart';
+part 'path_segments/parameter_segment.dart';
+
 /// One segment of the path of a view, the text between two `/`.
 ///
 /// A segment is the same in every location of the view
@@ -40,29 +43,4 @@ sealed class PathSegment {
 
   /// This segment as the pattern of its route writes it: `product`, `:id`.
   String get pattern;
-}
-
-/// A segment written as is in every location of its view: a folder or the
-/// name of the view, in kebab-case (`shop-cart`).
-final class FixedSegment extends PathSegment {
-  /// The text of the segment, without `/`.
-  final String text;
-
-  /// The segment [text].
-  const FixedSegment(this.text);
-
-  @override
-  String get pattern => text;
-}
-
-/// A segment that holds the value of [parameter] (`:id`).
-final class ParameterSegment extends PathSegment {
-  /// The path parameter whose value the segment holds.
-  final PathParameter parameter;
-
-  /// The segment of [parameter].
-  const ParameterSegment(this.parameter);
-
-  @override
-  String get pattern => ':${parameter.name}';
 }

@@ -28,6 +28,7 @@
 // in legal action.
 
 import 'package:fiber_app/src/tooling/data/format/errors/cldr_data_exception.dart';
+import 'package:fiber_app/src/tooling/data/format/errors/cldr_data_problem.dart';
 import 'package:fiber_app/src/tooling/data/format/writing/plural_rule_compiler.dart';
 import 'package:flutter_test/flutter_test.dart';
 

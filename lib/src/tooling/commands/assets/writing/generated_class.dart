@@ -32,6 +32,9 @@ import 'package:fiber_app/src/tooling/commands/assets/writing/generated_imports.
 import 'package:fiber_app/src/tooling/shared/code/dart_string_literal.dart';
 import 'package:fiber_app_lints/assets.dart';
 
+part 'generated_classes/assets_class.dart';
+part 'generated_classes/private_class.dart';
+
 /// One class of the generated file: the class `Assets` of the root folder,
 /// or the private class of a sub-folder or of a group.
 ///
@@ -66,116 +69,6 @@ sealed class GeneratedClass {
 
   /// Writes what comes after the members, up to the closing brace.
   void _writeClosing(StringBuffer buffer);
-}
-
-/// The class `Assets` of the root folder, which opens the file: a constant
-/// per member, the list of every asset, and the list of every image.
-final class AssetsClass extends GeneratedClass {
-  /// The root folder of the assets.
-  final AssetFolder root;
-
-  /// The imports of the file, by which the getters name their types.
-  final GeneratedImports imports;
-
-  /// Creates the class `Assets` of [root], whose types come from
-  /// [imports].
-  const AssetsClass({required this.root, required this.imports});
-
-  @override
-  AssetContainer get container => root;
-
-  @override
-  void _writeOpening(StringBuffer buffer) => buffer
-    ..writeln('$assetsGeneratedHeader from ${root.path}/: run')
-    ..writeln('// dart run fiber_app:assets')
-    ..writeln('// again after adding or removing an asset.')
-    ..writeln()
-    ..writeln('// ignore_for_file: type=lint')
-    ..writeln()
-    ..write(imports.lines)
-    ..writeln('/// The assets of the app, by folder: each file gives a typed asset')
-    ..writeln('/// that does what its kind of file is for.')
-    ..writeln('///')
-    ..writeln('/// ```dart')
-    ..writeln('/// Assets.images.logo.image(height: 48)')
-    ..writeln('/// ```')
-    ..writeln('abstract final class Assets {');
-
-  @override
-  String _declarationOf(AssetMember member) => switch (member) {
-    AssetFile(:final name) =>
-      'static const ${imports.typeOf(member)} $name = '
-          '${imports.valueOf(member)};',
-    AssetFontFamily(:final name, :final family) =>
-      'static const ${AssetKind.font.typeName} $name = '
-          '${AssetKind.font.valueOf(DartStringLiteral.plain.of(family))};',
-    AssetContainer(:final name, :final className) => 'static const $className $name = $className._();',
-  };
-
-  @override
-  void _writeClosing(StringBuffer buffer) {
-    buffer
-      ..writeln('  /// Every asset, to precache them for instance.')
-      ..writeln('  static const List<String> all = [');
-    for (final file in root.allFiles) {
-      buffer.writeln('    ${DartStringLiteral.plain.of(file.path)},');
-    }
-    buffer.writeln('  ];');
-    _writeImages(buffer);
-    buffer.writeln('}');
-  }
-
-  /// Writes the list of every image to [buffer], when there is one.
-  void _writeImages(StringBuffer buffer) {
-    final images = [
-      for (final file in root.allFiles)
-        if (file.kind == AssetKind.image) file,
-    ];
-    if (images.isEmpty) return;
-    buffer
-      ..writeln()
-      ..writeln('  /// Every image, to precache them before a screen opens.')
-      ..writeln('  static const List<GenAssetImage> allImages = [');
-    for (final image in images) {
-      buffer.writeln('    ${AssetKind.image.valueOf(DartStringLiteral.plain.of(image.path))},');
-    }
-    buffer.writeln('  ];');
-  }
-}
-
-/// The private class of a sub-folder or of a group: a getter per member,
-/// reached through an instance the class of its parent creates.
-final class PrivateClass extends GeneratedClass {
-  @override
-  final AssetContainer container;
-
-  /// The imports of the file, by which the getters name their types.
-  final GeneratedImports imports;
-
-  /// Creates the private class of [container], whose types come from
-  /// [imports].
-  const PrivateClass({required this.container, required this.imports});
-
-  @override
-  void _writeOpening(StringBuffer buffer) => buffer
-    ..writeln('/// ${container.classDocumentation}')
-    ..writeln('final class ${container.className} {')
-    ..writeln('  const ${container.className}._();')
-    ..writeln();
-
-  @override
-  String _declarationOf(AssetMember member) => switch (member) {
-    AssetFile(:final name) =>
-      '${imports.typeOf(member)} get $name => '
-          'const ${imports.valueOf(member)};',
-    AssetFontFamily(:final name, :final family) =>
-      '${AssetKind.font.typeName} get $name => '
-          'const ${AssetKind.font.valueOf(DartStringLiteral.plain.of(family))};',
-    AssetContainer(:final name, :final className) => '$className get $name => const $className._();',
-  };
-
-  @override
-  void _writeClosing(StringBuffer buffer) => buffer.writeln('}');
 }
 
 extension on AssetMember {

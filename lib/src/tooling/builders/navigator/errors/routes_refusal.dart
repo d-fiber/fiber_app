@@ -33,6 +33,14 @@ import 'package:fiber_app/src/tooling/builders/navigator/model/view_folder.dart'
 import 'package:fiber_app/src/tooling/builders/navigator/naming/identifier_problem.dart';
 import 'package:source_gen/source_gen.dart';
 
+part 'routes_refusals/folder_name_taken_refusal.dart';
+part 'routes_refusals/initial_view_with_path_parameters_refusal.dart';
+part 'routes_refusals/invalid_folder_name_refusal.dart';
+part 'routes_refusals/several_initial_views_refusal.dart';
+part 'routes_refusals/shared_class_name_refusal.dart';
+part 'routes_refusals/shared_path_refusal.dart';
+part 'routes_refusals/view_name_taken_refusal.dart';
+
 /// Views that are each fine, but cannot become routes together: two of
 /// them open the same path, or their folders clash in the generated
 /// classes.
@@ -42,81 +50,4 @@ import 'package:source_gen/source_gen.dart';
 sealed class RoutesRefusal extends InvalidGenerationSource {
   /// The refusal with [message].
   RoutesRefusal(super.message);
-}
-
-/// Two views open the same path, whatever the names of their parameters.
-final class SharedPathRefusal extends RoutesRefusal {
-  /// The refusal of [view], whose path [other] already opens.
-  SharedPathRefusal({required ViewDeclaration view, required ViewDeclaration other})
-    : super(
-        '${view.description} and ${other.description} open the same path '
-        '(${view.path}): rename one of them or move it to another folder.',
-      );
-}
-
-/// The initial view has path parameters, whose values nothing gives at
-/// start.
-final class InitialViewWithPathParametersRefusal extends RoutesRefusal {
-  /// The refusal of the initial [view].
-  InitialViewWithPathParametersRefusal(ViewDeclaration view)
-    : super(
-        '${view.description} is the initial view, so it cannot have path '
-        'parameters: the app would not know their values at start.',
-      );
-}
-
-/// More than one view is initial.
-final class SeveralInitialViewsRefusal extends RoutesRefusal {
-  /// The refusal of the initial [views].
-  SeveralInitialViewsRefusal(List<ViewDeclaration> views)
-    : super(
-        'Only one view can be initial: '
-        '${views.map((view) => view.description).join(', ')}.',
-      );
-}
-
-/// A folder whose name, once in camelCase, Dart does not accept as a
-/// member.
-final class InvalidFolderNameRefusal extends RoutesRefusal {
-  /// The refusal of [folder], whose member would be named with [problem].
-  InvalidFolderNameRefusal({required NestedViewFolder folder, required IdentifierProblem problem})
-    : super(
-        'The folder "${folder.name}" cannot name a member of '
-        'context.navigator: once in camelCase, "${folder.memberName}" '
-        '${problem.description}. Rename the folder.',
-      );
-}
-
-/// A folder whose member takes a name already held in its parent.
-final class FolderNameTakenRefusal extends RoutesRefusal {
-  /// The refusal of [folder], whose name [holder] already holds in
-  /// [parent].
-  FolderNameTakenRefusal({required NestedViewFolder folder, required MemberHolder holder, required ViewFolder parent})
-    : super(
-        'The folder "${folder.name}" and $holder share the name '
-        '"${folder.memberName}" in context.navigator${parent.navigatorPath}.',
-      );
-}
-
-/// A view whose method takes a name already held in its folder.
-final class ViewNameTakenRefusal extends RoutesRefusal {
-  /// The refusal of [view], whose name [holder] already holds in
-  /// [folder].
-  ViewNameTakenRefusal({required ViewDeclaration view, required MemberHolder holder, required ViewFolder folder})
-    : super(
-        '${view.description} and $holder share the name "${view.memberName}" in '
-        'context.navigator${folder.navigatorPath}: rename the view.',
-      );
-}
-
-/// Two folders whose classes would have the same name (`a/b_c` and
-/// `a_b/c` both give `AppNavigatorABC`).
-final class SharedClassNameRefusal extends RoutesRefusal {
-  /// The refusal of [folder], whose classes [other] already writes.
-  SharedClassNameRefusal({required NestedViewFolder folder, required NestedViewFolder other})
-    : super(
-        'The folders ${other.displayPath} and ${folder.displayPath} would '
-        'both write the class AppNavigator${folder.classSuffix}: rename one '
-        'of them.',
-      );
 }

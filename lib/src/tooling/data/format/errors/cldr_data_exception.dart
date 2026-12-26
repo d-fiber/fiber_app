@@ -27,23 +27,8 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'package:fiber_app/src/tooling/data/format/errors/cldr_data_problem.dart';
 import 'package:meta/meta.dart';
-
-/// What the CLDR data lacked or held that the generator cannot write.
-@internal
-enum CldrDataProblem {
-  /// The English folder, which every locale falls back on, did not download.
-  englishMissing,
-
-  /// A plural rule holds a relation the compiler does not know.
-  unknownPluralRelation,
-
-  /// A region prefers no unit that `MeasureUnit` has for one quantity.
-  unitMissing,
-
-  /// The world, region `001`, would land in a set of imperial regions.
-  worldInRegionSet,
-}
 
 /// Thrown when the CLDR data cannot be written as it is, so that the
 /// generator stops instead of writing a file with a hole in it.

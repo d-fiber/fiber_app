@@ -30,6 +30,9 @@
 import 'package:fiber_app/src/tooling/builders/navigator/model/view_declaration.dart';
 import 'package:fiber_app/src/tooling/builders/navigator/naming/name_cases.dart';
 
+part 'view_folders/nested_view_folder.dart';
+part 'view_folders/root_view_folder.dart';
+
 /// A folder of views, from which the builder writes one class of
 /// `context.navigator` and one class of `AppLocations`.
 ///
@@ -97,50 +100,4 @@ sealed class ViewFolder {
     final name = view.folders[depth];
     _subfolders.putIfAbsent(name, () => NestedViewFolder([...folders, name])).add(view);
   }
-}
-
-/// The root of the routes: the views right in it, and the classes
-/// `AppNavigator` and `AppLocations`, which also hold the members of the
-/// router.
-final class RootViewFolder extends ViewFolder {
-  /// An empty root, before any view is added.
-  RootViewFolder() : super(const []);
-
-  /// The root of [views], each in its folder.
-  factory RootViewFolder.of(Iterable<ViewDeclaration> views) {
-    final root = RootViewFolder();
-    views.forEach(root.add);
-    return root;
-  }
-
-  @override
-  String get description => 'the app';
-
-  @override
-  String get navigatorPath => '';
-}
-
-/// A folder under the root, whose classes are reached through a member of
-/// the classes of its parent.
-final class NestedViewFolder extends ViewFolder {
-  /// The folder at [folders] from the root, before any view is added.
-  NestedViewFolder(super.folders);
-
-  /// The name of this folder on disk (`shop_cart`).
-  String get name => folders.last;
-
-  /// The member of its parent that reaches it: `shopCart`.
-  String get memberName => name.camelCase;
-
-  /// The folders from the root, as a path on disk: `shop/cart`.
-  String get displayPath => folders.join('/');
-
-  /// The path every location of this folder starts with: `/shop/cart`.
-  String get locationPath => '/${folders.map((folder) => folder.kebabCase).join('/')}';
-
-  @override
-  String get description => 'the folder $displayPath';
-
-  @override
-  String get navigatorPath => '.${folders.map((folder) => folder.camelCase).join('.')}';
 }

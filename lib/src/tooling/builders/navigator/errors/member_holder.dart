@@ -29,6 +29,11 @@
 
 import 'package:fiber_app/src/tooling/builders/navigator/model/view_declaration.dart';
 
+part 'member_holders/folder_member.dart';
+part 'member_holders/generated_code_member.dart';
+part 'member_holders/router_member.dart';
+part 'member_holders/view_member.dart';
+
 /// What already holds a name in a class of `context.navigator`, as the
 /// message of a clash names it.
 sealed class MemberHolder {
@@ -40,46 +45,4 @@ sealed class MemberHolder {
 
   @override
   String toString() => description;
-}
-
-/// A member every generated class has, such as `call` or `toString`.
-final class GeneratedCodeMember extends MemberHolder {
-  /// The holder of the members of the generated code.
-  const GeneratedCodeMember();
-
-  @override
-  String get description => 'the generated code';
-}
-
-/// A member `AppNavigator` adds for the router, such as `pop`.
-final class RouterMember extends MemberHolder {
-  /// The holder of the members of the router.
-  const RouterMember();
-
-  @override
-  String get description => 'the router';
-}
-
-/// The member that reaches a subfolder.
-final class FolderMember extends MemberHolder {
-  /// The name of the folder on disk.
-  final String folder;
-
-  /// The member of the folder [folder].
-  const FolderMember(this.folder);
-
-  @override
-  String get description => 'the folder "$folder"';
-}
-
-/// The method that opens a view.
-final class ViewMember extends MemberHolder {
-  /// The view the method opens.
-  final ViewDeclaration view;
-
-  /// The method of [view].
-  const ViewMember(this.view);
-
-  @override
-  String get description => view.description;
 }

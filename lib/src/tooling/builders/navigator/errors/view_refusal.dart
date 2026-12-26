@@ -33,6 +33,13 @@ import 'package:fiber_app/src/tooling/builders/navigator/naming/identifier_probl
 import 'package:fiber_app/src/tooling/builders/navigator/naming/name_cases.dart';
 import 'package:source_gen/source_gen.dart';
 
+part 'view_refusals/invalid_view_name_refusal.dart';
+part 'view_refusals/missing_constructor_refusal.dart';
+part 'view_refusals/repeated_annotation_refusal.dart';
+part 'view_refusals/unsupported_transition_refusal.dart';
+part 'view_refusals/unsupported_view_class_refusal.dart';
+part 'view_refusals/view_outside_root_refusal.dart';
+
 /// A class marked `@NavigatorView` that the builder cannot turn into a
 /// route, found while reading it.
 ///
@@ -42,91 +49,4 @@ import 'package:source_gen/source_gen.dart';
 sealed class ViewRefusal extends InvalidGenerationSource {
   /// The refusal of [view] with [message].
   ViewRefusal({required String message, required Element view}) : super(message, element: view);
-}
-
-/// The `name` of the annotation is not in snake_case, or its
-/// lowerCamelCase form would not name the method of `context.navigator`.
-///
-/// The message gives the name to write when the builder can tell it:
-/// `cartReview` asks for `cart_review`.
-final class InvalidViewNameRefusal extends ViewRefusal {
-  /// The refusal of [view], whose annotation says [name].
-  InvalidViewNameRefusal({required ClassElement view, required String name})
-    : super(message: _messageOf(name), view: view);
-
-  /// The message for [name]: the name to write, and the method it gives.
-  static String _messageOf(String name) {
-    final fixed = name.snakeCase;
-    final problem = IdentifierProblem.of(fixed.camelCase);
-    final advice = fixed.isSnakeCase && problem == null
-        ? "write @NavigatorView(name: '$fixed'), which becomes the method context.navigator.${fixed.camelCase}()"
-        : "write lowercase letters, digits and underscores, starting with a letter, such as 'cart_review'"
-              '${problem == null ? '' : " ('${fixed.camelCase}' ${problem.description})"}';
-    return "@NavigatorView(name: '$name') must be a snake_case name: $advice.";
-  }
-}
-
-/// The declaration is not a public, concrete, non-generic widget class,
-/// which the route could build.
-final class UnsupportedViewClassRefusal extends ViewRefusal {
-  /// The refusal of [view], for [problem].
-  UnsupportedViewClassRefusal({required Element view, required ViewClassProblem problem})
-    : super(
-        message:
-            '@NavigatorView goes on a public, concrete, non-generic widget: '
-            '${view.name ?? ''} ${problem.description}.',
-        view: view,
-      );
-}
-
-/// The class has `@NavigatorView` more than once, which would give it two
-/// names and two paths.
-final class RepeatedAnnotationRefusal extends ViewRefusal {
-  /// The refusal of [view].
-  RepeatedAnnotationRefusal(Element view)
-    : super(
-        message:
-            '${view.name ?? ''} has @NavigatorView more than once: keep one, '
-            'a view has one name and one path.',
-        view: view,
-      );
-}
-
-/// The class has no public unnamed constructor, which the route builds the
-/// screen with.
-final class MissingConstructorRefusal extends ViewRefusal {
-  /// The refusal of [view].
-  MissingConstructorRefusal(ClassElement view)
-    : super(
-        message:
-            '${view.name ?? ''} needs a public unnamed constructor: the route '
-            'builds the screen with it.',
-        view: view,
-      );
-}
-
-/// The `transition` of the annotation is a custom one whose builder the
-/// generated file cannot name.
-final class UnsupportedTransitionRefusal extends ViewRefusal {
-  /// The refusal of [view].
-  UnsupportedTransitionRefusal(ClassElement view)
-    : super(
-        message:
-            'transition: give NavigatorTransition.system, fade, none, material, '
-            'cupertino, or NavigatorTransition.custom with a public top-level or '
-            'static builder function.',
-        view: view,
-      );
-}
-
-/// The file of the view is outside the folder the routes start from.
-final class ViewOutsideRootRefusal extends ViewRefusal {
-  /// The refusal of [view], whose file is in [folder], outside of [root].
-  ViewOutsideRootRefusal({required ClassElement view, required String folder, required String root})
-    : super(
-        message:
-            'This view is in $folder, outside of the root of the routes '
-            '($root, the "root" option of fiber_app|views in build.yaml).',
-        view: view,
-      );
 }

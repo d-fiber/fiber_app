@@ -30,6 +30,9 @@
 import 'package:fiber_app/src/tooling/builders/navigator/model/dart_code.dart';
 import 'package:fiber_app/src/tooling/builders/navigator/model/url_value_kind.dart';
 
+part 'view_parameters/path_parameter.dart';
+part 'view_parameters/query_parameter.dart';
+
 /// One parameter of the constructor of a view, as the routes pass it: by
 /// its name, through the URL.
 ///
@@ -130,50 +133,5 @@ sealed class ViewParameter {
     'type': type.text,
     'valueType': valueType.text,
     'representationField': representationField,
-  };
-}
-
-/// A parameter that goes in the path of the URL (`/product/:id`): it is
-/// required and not nullable, so it never has a default value.
-final class PathParameter extends ViewParameter {
-  /// The path parameter [name] holding a value of [kind].
-  const PathParameter({
-    required super.name,
-    required super.kind,
-    required super.type,
-    required super.valueType,
-    super.representationField,
-  });
-
-  @override
-  Map<String, Object?> toJson() => {...super.toJson(), ViewParameter._sourceKey: ViewParameter._pathSource};
-}
-
-/// A parameter that goes in the query of the URL (`?tab=2`): it is
-/// optional, or nullable.
-final class QueryParameter extends ViewParameter {
-  /// The default value of the constructor, used when the URL lacks the
-  /// parameter, `null` when there is none or it is `null`.
-  ///
-  /// Written from the value of the constant rather than copied from the
-  /// source, so that a private constant or one the view imports still
-  /// works in the generated file.
-  final DartCode? defaultValue;
-
-  /// The query parameter [name] holding a value of [kind].
-  const QueryParameter({
-    required super.name,
-    required super.kind,
-    required super.type,
-    required super.valueType,
-    super.representationField,
-    this.defaultValue,
-  });
-
-  @override
-  Map<String, Object?> toJson() => {
-    ...super.toJson(),
-    ViewParameter._sourceKey: ViewParameter._querySource,
-    'defaultValue': defaultValue?.text,
   };
 }

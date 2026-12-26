@@ -29,6 +29,11 @@
 
 import 'package:fiber_app/src/tooling/commands/strings/options/string_option.dart';
 
+part 'command_line_exceptions/missing_csv_file.dart';
+part 'command_line_exceptions/missing_option_value.dart';
+part 'command_line_exceptions/second_csv_file.dart';
+part 'command_line_exceptions/unknown_option.dart';
+
 /// A command line the commands of `strings` cannot run: no CSV file, two
 /// of them, an option the command does not have, or an option without its
 /// value.
@@ -37,37 +42,4 @@ import 'package:fiber_app/src/tooling/commands/strings/options/string_option.dar
 /// line, and exits with 64.
 sealed class CommandLineException extends FormatException {
   CommandLineException(super.message);
-}
-
-/// A command line without the CSV file.
-final class MissingCsvFile extends CommandLineException {
-  /// The refusal of a command line without CSV file.
-  MissingCsvFile() : super('Give the CSV file of the strings.');
-}
-
-/// A command line with a second CSV file, or a value without its option.
-final class SecondCsvFile extends CommandLineException {
-  /// The argument read as a second file.
-  final String argument;
-
-  /// The refusal of [argument], given after the CSV file.
-  SecondCsvFile(this.argument) : super('One CSV file only, not also $argument.');
-}
-
-/// An argument starting with `--` that is not an option of the command.
-final class UnknownOption extends CommandLineException {
-  /// The refused argument, as written.
-  final String argument;
-
-  /// The refusal of [argument].
-  UnknownOption(this.argument) : super('Unknown option: $argument.');
-}
-
-/// An option that takes a value, last on the command line.
-final class MissingOptionValue extends CommandLineException {
-  /// The option whose value is missing.
-  final StringOption option;
-
-  /// The refusal of [option], given without its value.
-  MissingOptionValue(this.option) : super('${option.flag} needs a value.');
 }
