@@ -51,10 +51,7 @@ dependencies:
 
 dev_dependencies:
   collection: ^1.19.1
-  fiber_app_spec:
-    git:
-      url: https://github.com/d-fiber/fiber_app_spec.git
-      ref: feat/parity-3-8.0.0
+  fiber_app_spec: ^8.0.0
   pigeon: ^31.1.0
   sqlite3: ^3.9.4
 

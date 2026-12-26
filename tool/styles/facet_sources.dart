@@ -269,7 +269,7 @@ final class FacetKindSource {
           : '<PlatformFamily>[${facet.families.map((family) => 'PlatformFamily.${family.name}').join(', ')}]';
       buffer
         ..write(doc.source)
-        ..write("${facet.name}('${facet.name}', families: $families, fields: <String>[")
+        ..write("${facet.name}(parameterName: '${facet.name}', families: $families, fields: <String>[")
         ..write(facet.fields.map((field) => "'${field.name}'").join(', '))
         ..writeln(facet == facets.last ? ']);' : ']),')
         ..writeln();
@@ -306,7 +306,7 @@ final class FacetKindSource {
       ..writeln('final List<String> fields;')
       ..writeln()
       ..write(DocComment.kept(written: written.docOf('FacetKind.new'), lines: const <String>[]).source)
-      ..writeln('const FacetKind(this.parameterName, {required this.families, required this.fields});')
+      ..writeln('const FacetKind({required this.parameterName, required this.families, required this.fields});')
       ..writeln()
       ..write(
         DocComment.kept(
