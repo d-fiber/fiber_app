@@ -29,8 +29,8 @@
 
 import 'package:fiber_app/src/state/debug/control/debug_protocol.dart';
 import 'package:fiber_app/src/state/debug/control/debug_settings.dart';
-import 'package:fiber_app/src/state/debug/overlay/rebuild_overlay_entry.dart';
-import 'package:fiber_app/src/state/debug/records/render_update_color.dart';
+import 'package:fiber_app/src/state/debug/overlay/painting/rebuild_overlay_entry.dart';
+import 'package:fiber_app/src/state/debug/records/overlay/render_update_color.dart';
 import 'package:fiber_app/src/state/debug/registry/debug_registry.dart';
 import 'package:fiber_app/src/state/debug/service/service_extensions.dart';
 import 'package:fiber_app/src/state/debug/service/tracking_control.dart';

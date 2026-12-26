@@ -28,7 +28,7 @@
 // in legal action.
 
 import 'package:fiber_app/mobile.dart';
-import 'package:fiber_app/src/state/debug/overlay/rebuild_overlay_layer.dart';
+import 'package:fiber_app/src/state/debug/overlay/layer/rebuild_overlay_layer.dart';
 import 'package:fiber_app/src/state/debug/service/service_extensions.dart'
     show debugExplainRebuildsExtension, debugRebuildOverlayExtension, debugWarnOnUselessNotifyExtension;
 import 'package:fiber_app/testing.dart';

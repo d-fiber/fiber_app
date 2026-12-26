@@ -30,11 +30,9 @@
 import 'package:fiber_app/src/state/propagation/lookup/notifier_lookup.dart';
 import 'package:fiber_app/src/state/propagation/scope/create.dart';
 import 'package:fiber_app/src/state/scope/provider_state_notifier.dart';
+import 'package:fiber_app/src/state/scope/provider_widget_builder.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
-
-/// The signature of [Provider.builder].
-typedef ProviderWidgetBuilder<T> = Widget Function(BuildContext context, T provider, Widget? child);
 
 /// Creates the view model of a screen and builds the screen once.
 ///
