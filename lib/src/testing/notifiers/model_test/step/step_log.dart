@@ -30,6 +30,9 @@
 import 'package:fiber_app/src/testing/common/failure_text.dart';
 import 'package:flutter/foundation.dart';
 
+part 'step_logs/played_step_log.dart';
+part 'step_logs/skipped_step_log.dart';
+
 /// What a step of a model test run did, printed in the failing sequence.
 @internal
 sealed class StepLog {
@@ -38,37 +41,9 @@ sealed class StepLog {
 
   StepLog(this.action);
 
+  /// Whether the step was skipped, its action having done nothing.
+  bool get isSkipped;
+
   /// The step on one line, e.g. `toggle [index(3)=1] +120ms`.
   String describe();
-}
-
-/// A replayed step skipped because the precondition of its action was
-/// false.
-@internal
-final class SkippedStepLog extends StepLog {
-  /// The skipped step of [action].
-  SkippedStepLog(super.action);
-
-  @override
-  String describe() => '$action (skipped: when() is false)';
-}
-
-/// A step whose action ran.
-@internal
-final class PlayedStepLog extends StepLog {
-  /// The values the action drew from its `ModelRandom`.
-  List<String> draws = const [];
-
-  /// The fake time elapsed after the action, or `null` without `maxElapse`.
-  Duration? elapsed;
-
-  /// The step of [action], before it runs.
-  PlayedStepLog(super.action);
-
-  @override
-  String describe() => [
-    action,
-    if (draws.isNotEmpty) '[${draws.join(', ')}]',
-    if (elapsed case final elapsed? when elapsed > Duration.zero) '+${formatMilliseconds(elapsed)}',
-  ].join(' ');
 }

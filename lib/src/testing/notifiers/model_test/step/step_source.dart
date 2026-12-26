@@ -35,6 +35,9 @@ import 'package:fiber_app/src/testing/notifiers/model_test/step/model_step.dart'
 import 'package:fiber_app/src/testing/notifiers/model_test/step/step_player.dart';
 import 'package:flutter/foundation.dart';
 
+part 'step_sources/generated_steps.dart';
+part 'step_sources/replayed_steps.dart';
+
 /// Where the steps of a model test run come from: drawn at random, or
 /// replayed from an earlier run.
 @internal
@@ -49,55 +52,4 @@ sealed class StepSource<T extends ChangeNotifier> {
   ///
   /// Throws the `ModelRunFailure` of a step that fails.
   Future<bool> playStep({required StepPlayer<T> run, required T notifier, required int index});
-}
-
-/// Steps drawn with [random] among the actions enabled at each step.
-///
-/// The run stops early when no action is enabled.
-@internal
-final class GeneratedSteps<T extends ChangeNotifier> extends StepSource<T> {
-  /// The generator choosing the actions and the seed of each step.
-  final math.Random random;
-  @override
-  final int length;
-
-  /// Up to [length] steps drawn with [random].
-  const GeneratedSteps({required this.random, required this.length});
-
-  @override
-  Future<bool> playStep({required StepPlayer<T> run, required T notifier, required int index}) async {
-    final enabled = run.enabledActions(notifier);
-    if (enabled.isEmpty) return false;
-    final action = pickWeighted(random: random, choices: enabled, weightOf: (action) => action.weight);
-    final step = ModelStep<T>(action: action, seed: nextSeed(random));
-    await run.playAction(notifier: notifier, action: action, step: step);
-    return true;
-  }
-}
-
-/// The [steps] of an earlier run, replayed in order.
-///
-/// A step whose action is not enabled any more is skipped.
-@internal
-final class ReplayedSteps<T extends ChangeNotifier> extends StepSource<T> {
-  /// The steps to replay.
-  final List<ModelStep<T>> steps;
-
-  /// A replay of [steps].
-  const ReplayedSteps(this.steps);
-
-  @override
-  int get length => steps.length;
-
-  @override
-  Future<bool> playStep({required StepPlayer<T> run, required T notifier, required int index}) async {
-    final step = steps[index];
-    final action = step.action;
-    if (run.isEnabled(action: action, notifier: notifier)) {
-      await run.playAction(notifier: notifier, action: action, step: step);
-    } else {
-      run.skip(step: step, action: action);
-    }
-    return true;
-  }
 }

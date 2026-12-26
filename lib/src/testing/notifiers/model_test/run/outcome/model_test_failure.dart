@@ -94,7 +94,7 @@ final class ModelTestFailure {
   /// excluded.
   List<String> get sequence => [
     for (final step in _log)
-      if (step is PlayedStepLog) step.action,
+      if (!step.isSkipped) step.action,
   ];
 
   /// The minimal failing sequence, one line per step with its random draws.

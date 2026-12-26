@@ -34,6 +34,9 @@ import 'package:fiber_app/src/testing/notifiers/model_test/run/outcome/model_run
 import 'package:fiber_app/src/testing/notifiers/model_test/run/play/model_run.dart';
 import 'package:flutter/foundation.dart';
 
+part 'model_run_modes/fake_async_mode.dart';
+part 'model_run_modes/real_async_mode.dart';
+
 /// How the runs of a model test treat time: in a `FakeAsync` zone, or with
 /// the real clock.
 @internal
@@ -49,86 +52,6 @@ sealed class ModelRunMode {
 
   /// Plays [run] to its end in this mode, checks after dispose included.
   Future<void> execute<T extends ChangeNotifier>(ModelRun<T> run);
-}
-
-/// Runs in a `FakeAsync` zone: the clock advances only as needed, a step
-/// that never completes fails instead of hanging, and the timers still
-/// pending after dispose are seen.
-@internal
-final class FakeAsyncMode extends ModelRunMode {
-  @override
-  final Duration? maxElapse;
-
-  /// The fake async mode, letting up to [maxElapse] elapse after each step.
-  const FakeAsyncMode(this.maxElapse);
-
-  @override
-  Future<void> execute<T extends ChangeNotifier>(ModelRun<T> run) async {
-    runZonedGuarded(() => FakeAsync().run((async) => _play(run: run, async: async)), run.reportUncaught);
-    run.failOnUnhandledErrors('unhandled error after dispose');
-  }
-
-  void _play<T extends ChangeNotifier>({required ModelRun<T> run, required FakeAsync async}) {
-    var isDone = false;
-    unawaited(run.play().whenComplete(() => isDone = true));
-    try {
-      async.flushTimers(flushPeriodicTimers: false);
-    } on Object catch (error) {
-      // flushTimers throws a StateError when timers keep coming for an hour
-      // of fake time.
-      run.outcome.recordFailure(
-        failure: ModelRunFailure(reason: 'timers did not settle within an hour of fake time', details: '$error'),
-      );
-      return;
-    }
-    if (!isDone) {
-      run.outcome.recordFailure(
-        failure: const ModelRunFailure(reason: 'a step never completed (awaiting a future that never completes?)'),
-      );
-      return;
-    }
-    if (run.outcome.isFailed) return;
-    // Periodic timers fire once after dispose, so that one still running is
-    // seen as pending.
-    async
-      ..elapse(const Duration(minutes: 1))
-      ..flushMicrotasks();
-    run.checkAfterDispose(
-      run.settings.isCheckingPendingTimers && run.isDisposedByRun
-          ? [for (final timer in async.pendingTimers) timer.debugString]
-          : const [],
-    );
-  }
-}
-
-/// Runs with the real clock; no time elapses between the steps.
-@internal
-final class RealAsyncMode extends ModelRunMode {
-  /// The real async mode.
-  const RealAsyncMode();
-
-  @override
-  Duration? get maxElapse => null;
-
-  @override
-  Future<void> execute<T extends ChangeNotifier>(ModelRun<T> run) async {
-    final done = Completer<void>();
-    unawaited(
-      runZonedGuarded(() async {
-        try {
-          await run.play();
-          if (!run.outcome.isFailed) {
-            await _letContinuationsRun();
-            run.checkAfterDispose(const []);
-          }
-        } finally {
-          done.complete();
-        }
-      }, run.reportUncaught),
-    );
-    await done.future;
-    run.failOnUnhandledErrors('unhandled error');
-  }
 }
 
 /// Lets the `await something; notifyListeners();` continuations left by the

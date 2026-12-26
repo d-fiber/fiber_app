@@ -101,7 +101,7 @@ final class ModelShrinker<T extends ChangeNotifier> {
   /// Drops the skipped steps, which did nothing, if the sequence still
   /// fails without them.
   Future<void> _dropSkippedSteps() async {
-    if (_isExhausted || !_best.log.any((log) => log is SkippedStepLog)) return;
+    if (_isExhausted || !_best.log.any((log) => log.isSkipped)) return;
     await _attempt([
       for (var i = 0; i < _best.steps.length; i++)
         if (_best.log[i] is! SkippedStepLog) _best.steps[i],
