@@ -1,3 +1,9 @@
+## Unreleased
+
+### Changes
+
+* `lib/src/values/measure` keeps each dimension in its own folder (the quantity, its unit), the sealed families of `lib/src/values` keep one subtype per file, and each extension, error and signature has a file. A shape or a fill of one kind now blends with another of its kind by itself. No change to the public API.
+
 ## 10.0.0
 
 Moves the packages fiber_app re-exports to their latest major versions, so that an app has one dependency to raise.
