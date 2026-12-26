@@ -433,7 +433,8 @@ void main() {
     expect(paths, everyElement(isNot(contains('/testing/'))));
     expect(paths.where((path) => path.startsWith('lib/src/values/kit_common/')), [
       'lib/src/values/kit_common/arithmetic/rounding_mode.dart',
-      'lib/src/values/kit_common/errors/share_error.dart',
+      'lib/src/values/kit_common/errors/invalid_parts_error.dart',
+      'lib/src/values/kit_common/errors/invalid_ratios_error.dart',
       'lib/src/values/kit_common/language/tagged_language.dart',
     ]);
     for (final path in paths) {
