@@ -44,16 +44,12 @@ import 'package:fiber_app/src/widgets/style/core/style.dart';
 final class ControlPartStyle extends Style with HasSizing, HasShape, HasBackground, HasBorder, HasShadow {
   @override
   final SizingFacet? sizing;
-
   @override
   final ShapeFacet? shape;
-
   @override
   final BackgroundFacet? background;
-
   @override
   final BorderFacet? border;
-
   @override
   final ShadowFacet? shadow;
 

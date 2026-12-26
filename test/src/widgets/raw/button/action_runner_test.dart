@@ -196,12 +196,12 @@ void main() {
     late ActionRunner runner;
 
     // Act
-    fakeAsync((async) {
-      runZonedGuarded(() {
+    fakeAsync(
+      (async) => runZonedGuarded(() {
         runner = ActionRunner()..run(action: () => Future<void>.error(StateError('failed')), activation: null);
         async.flushMicrotasks();
-      }, (error, stack) => errors.add(error));
-    });
+      }, (error, _) => errors.add(error)),
+    );
 
     // Assert
     expect(errors.single, isA<StateError>());

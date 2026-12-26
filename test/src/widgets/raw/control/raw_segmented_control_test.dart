@@ -93,13 +93,13 @@ void main() {
     // Arrange
     await pumpSurface(
       tester: tester,
-      surface: _control(selectedIndex: null, onSelected: (index) {}),
+      surface: _control(selectedIndex: null, onSelected: (_) {}),
     );
 
     // Act
     await pumpSurface(
       tester: tester,
-      surface: _control(selectedIndex: 2, onSelected: (index) {}),
+      surface: _control(selectedIndex: 2, onSelected: (_) {}),
     );
     await tester.pump();
 
@@ -111,7 +111,7 @@ void main() {
     // Act
     await pumpSurface(
       tester: tester,
-      surface: _control(selectedIndex: 0, onSelected: (index) {}),
+      surface: _control(selectedIndex: 0, onSelected: (_) {}),
     );
 
     // Assert
@@ -184,7 +184,7 @@ void main() {
     // Act
     await pumpSurface(
       tester: tester,
-      surface: _control(selectedIndex: 0, onSelected: (index) {}),
+      surface: _control(selectedIndex: 0, onSelected: (_) {}),
     );
 
     // Assert
@@ -202,7 +202,7 @@ void main() {
     // Act
     await pumpSurface(
       tester: tester,
-      surface: _control(selectedIndex: 1, onSelected: (index) {}),
+      surface: _control(selectedIndex: 1, onSelected: (_) {}),
     );
 
     // Assert
@@ -220,7 +220,7 @@ void main() {
     final calls = recordPlatformCalls(tester);
     await pumpSurface(
       tester: tester,
-      surface: _control(selectedIndex: 0, onSelected: (index) {}),
+      surface: _control(selectedIndex: 0, onSelected: (_) {}),
     );
 
     // Act
@@ -244,7 +244,7 @@ void main() {
               Segment(label: 'Longer'),
             ],
             selectedIndex: 0,
-            onSelected: (index) {},
+            onSelected: (_) {},
             style: _style,
           ),
         ],

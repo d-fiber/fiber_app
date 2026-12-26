@@ -59,7 +59,7 @@ void main() {
     // Act
     await pumpSurface(
       tester: tester,
-      surface: RawCheckbox(isChecked: true, onChanged: (isChecked) {}, style: _style),
+      surface: RawCheckbox(isChecked: true, onChanged: (_) {}, style: _style),
     );
 
     // Assert
@@ -149,7 +149,7 @@ void main() {
     // Act
     await pumpSurface(
       tester: tester,
-      surface: RawCheckbox(isChecked: true, onChanged: (isChecked) {}, style: _style, semanticLabel: 'Done'),
+      surface: RawCheckbox(isChecked: true, onChanged: (_) {}, style: _style, semanticLabel: 'Done'),
     );
 
     // Assert
@@ -167,7 +167,7 @@ void main() {
     // Act
     await pumpSurface(
       tester: tester,
-      surface: RawCheckbox(isChecked: false, isIndeterminate: true, onChanged: (isChecked) {}, style: _style),
+      surface: RawCheckbox(isChecked: false, isIndeterminate: true, onChanged: (_) {}, style: _style),
     );
 
     // Assert
@@ -184,7 +184,7 @@ void main() {
     final calls = recordPlatformCalls(tester);
     await pumpSurface(
       tester: tester,
-      surface: RawCheckbox(isChecked: false, onChanged: (isChecked) {}, style: _style),
+      surface: RawCheckbox(isChecked: false, onChanged: (_) {}, style: _style),
     );
 
     // Act
@@ -199,7 +199,7 @@ void main() {
     // Act
     await pumpSurface(
       tester: tester,
-      surface: RawCheckbox(isChecked: true, isIndeterminate: true, onChanged: (isChecked) {}, style: _style),
+      surface: RawCheckbox(isChecked: true, isIndeterminate: true, onChanged: (_) {}, style: _style),
     );
 
     // Assert

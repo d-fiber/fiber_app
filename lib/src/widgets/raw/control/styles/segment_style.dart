@@ -42,13 +42,10 @@ import 'package:fiber_app/src/widgets/style/core/style.dart';
 final class SegmentStyle extends Style with HasSpacing, HasTypography, HasForeground, HasFeedback {
   @override
   final SpacingFacet? spacing;
-
   @override
   final TypographyFacet? typography;
-
   @override
   final ForegroundFacet? foreground;
-
   @override
   final FeedbackFacet? feedback;
 

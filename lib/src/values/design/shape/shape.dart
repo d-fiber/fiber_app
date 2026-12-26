@@ -66,7 +66,7 @@ part 'shapes/svg_path_shape.dart';
 /// its ripple and its focus ring all follow, and which cuts its content.
 ///
 /// ```dart
-/// RoundedShape(radius: BorderRadius.circular(Theme.radii.medium));
+/// RoundedShape(BorderRadius.circular(Theme.radii.medium));
 /// const PillShape();
 /// ContinuousShape(radius: BorderRadius.circular(Theme.radii.large));
 /// MaterialShape(MaterialShapePreset.cookie9Sided);

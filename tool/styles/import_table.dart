@@ -94,7 +94,11 @@ final class ImportTable {
   ///
   /// A name of a built-in type, such as `double`, imports nothing; any other name without a library of its own
   /// imports `package:flutter/widgets.dart`. The file never imports itself.
-  String directivesFor(Iterable<String> names, {required String file, Iterable<String> extra = const <String>[]}) {
+  String directivesFor({
+    required Iterable<String> names,
+    required String file,
+    Iterable<String> extra = const <String>[],
+  }) {
     final own = packageOf(file);
     final uris = <String>{...extra};
     for (final name in names) {

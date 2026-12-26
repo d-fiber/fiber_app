@@ -69,7 +69,7 @@ void main() {
     final words = List<String>.filled(40, 'word').join(' ');
 
     // Act
-    final lines = DocComment.wrap(words, indent: 2);
+    final lines = DocComment.wrap(text: words, indent: 2);
 
     // Assert
     expect(lines.every((line) => line.length + 2 + 4 <= pageWidth), isTrue);

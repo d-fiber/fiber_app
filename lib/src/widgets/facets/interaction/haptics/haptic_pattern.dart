@@ -35,7 +35,7 @@ import 'package:fiber_parity/fiber_parity.dart';
 /// Each beat plays its kind at its time, as `HapticKind.play` does:
 ///
 /// ```dart
-/// HapticPattern(events: <HapticEvent>[
+/// HapticPattern(<HapticEvent>[
 ///   HapticEvent(time: Duration.zero, kind: HapticKind.light),
 ///   HapticEvent(time: Duration(milliseconds: 90), kind: HapticKind.heavy),
 /// ]);

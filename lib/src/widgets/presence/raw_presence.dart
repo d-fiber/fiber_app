@@ -113,7 +113,6 @@ final class _RawPresenceState extends State<RawPresence> with SingleTickerProvid
   bool _isParentDriven = false;
   int _parentIndex = 0;
   Duration? _parentStagger;
-
   static const TransitionValues _fadeOut = TransitionValues(opacity: 0);
 
   /// Whether this presence moves its child itself.
@@ -328,7 +327,6 @@ final class _Pose {
   final AdaptiveOffset offset;
   final double blur;
   final double turns;
-
   static const _Pose shown = _Pose(opacity: 1, scale: 1, offset: AdaptiveOffset.zero, blur: 0, turns: 0);
 
   const _Pose({

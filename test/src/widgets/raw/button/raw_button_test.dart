@@ -46,7 +46,12 @@ const ButtonStyle _delayed = ButtonStyle(activation: ActivationFacet(loadingDela
 
 ButtonStyle _layout(LayoutFacet layout) => ButtonStyle(spacing: const SpacingFacet(gap: 8), layout: layout);
 
-Future<void> _pumpLoading(WidgetTester tester, ButtonStyle style, {Widget? leading, Widget? trailing}) => pumpSurface(
+Future<void> _pumpLoading({
+  required WidgetTester tester,
+  required ButtonStyle style,
+  Widget? leading,
+  Widget? trailing,
+}) => pumpSurface(
   tester: tester,
   surface: RawButton(label: 'Save', style: style, isLoading: true, onTap: () {}, leading: leading, trailing: trailing),
 );
@@ -451,8 +456,8 @@ void main() {
     testWidgets('takes the indicator of the style and the loader color of its foreground', (tester) async {
       // Act
       await _pumpLoading(
-        tester,
-        const ButtonStyle(
+        tester: tester,
+        style: const ButtonStyle(
           indicator: IndicatorFacet(loaderKind: LoaderKind.dots, size: 18, strokeWidth: 3),
           foreground: ForegroundFacet(loaderColor: States.all(Color(0xFF00FF00))),
         ),
@@ -491,7 +496,11 @@ void main() {
         LoaderPlacement.overlay,
       ]) {
         // Act
-        await _pumpLoading(tester, _layout(LayoutFacet(loaderPlacement: placement)), leading: _leading);
+        await _pumpLoading(
+          tester: tester,
+          style: _layout(LayoutFacet(loaderPlacement: placement)),
+          leading: _leading,
+        );
 
         // Assert
         expect(find.byType(RawSpinner), findsOneWidget, reason: '$placement');
@@ -502,8 +511,8 @@ void main() {
     testWidgets('hides the slots the layout hides while it loads', (tester) async {
       // Act
       await _pumpLoading(
-        tester,
-        _layout(
+        tester: tester,
+        style: _layout(
           const LayoutFacet(
             loaderPlacement: LoaderPlacement.overlay,
             isLeadingHiddenWhileLoading: true,
@@ -540,7 +549,7 @@ void main() {
   });
 
   group('swap', () {
-    Future<void> swap(WidgetTester tester, MotionFacet motion, {bool isReduced = false}) async {
+    Future<void> swap({required WidgetTester tester, required MotionFacet motion, bool isReduced = false}) async {
       final style = ButtonStyle(motion: motion);
       final media = MediaQueryData(size: const Size(400, 600), disableAnimations: isReduced);
       await pumpSurface(
@@ -560,8 +569,8 @@ void main() {
       for (final kind in ContentSwap.values) {
         // Act
         await swap(
-          tester,
-          MotionFacet(
+          tester: tester,
+          motion: MotionFacet(
             contentSwap: const MotionSpec.timing(duration: Duration(milliseconds: 200), curve: Easing.linear),
             contentSwapKind: kind,
           ),
@@ -578,8 +587,8 @@ void main() {
     testWidgets('fades when the system asks for less motion', (tester) async {
       // Act
       await swap(
-        tester,
-        const MotionFacet(
+        tester: tester,
+        motion: const MotionFacet(
           contentSwap: MotionSpec.timing(duration: Duration(milliseconds: 200), curve: Easing.linear),
           contentSwapKind: ContentSwap.slideUp,
           reducedMotion: ReducedMotion.fade,
@@ -600,7 +609,7 @@ void main() {
       );
 
       // Act
-      await swap(tester, motion);
+      await swap(tester: tester, motion: motion);
       final ltr = tester.widgetList<FractionalTranslation>(find.byType(FractionalTranslation)).first.translation;
       await tester.pump(const Duration(milliseconds: 200));
       await pumpSurface(

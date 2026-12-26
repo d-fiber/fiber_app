@@ -32,7 +32,7 @@ import 'package:fiber_app/src/widgets/raw/text/rich_text_icon_position.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
-/// One piece of a [RawRichText]: a text, and, when it needs them, its
+/// One piece of a `RawRichText`: a text, and, when it needs them, its
 /// own style, color, icon or action.
 ///
 /// A piece with an [onTap] is a link: a tap runs it, after a brief
@@ -40,10 +40,10 @@ import 'package:flutter/widgets.dart';
 /// it, or stays the arrow of the system over a disabled one.
 ///
 /// ```dart
-/// RichTextItem(S.signUp.accept);
-/// RichTextItem(S.signUp.terms, onTap: openTerms);
-/// RichTextItem(S.common.next, icon: FamilyIcons.arrowRight.current, iconPosition: RichTextIconPosition.right, onTap: next);
-/// RichTextItem(S.cart.total, style: Theme.fonts.body1Strong);
+/// RichTextItem(text: S.signUp.accept);
+/// RichTextItem(text: S.signUp.terms, onTap: openTerms);
+/// RichTextItem(text: S.common.next, icon: FamilyIcons.arrowRight.current, iconPosition: RichTextIconPosition.right, onTap: next);
+/// RichTextItem(text: S.cart.total, style: Theme.fonts.body1Strong);
 /// ```
 final class RichTextItem {
   /// The text of the piece.
@@ -91,7 +91,7 @@ final class RichTextItem {
   /// enabled.
   ///
   /// ```dart
-  /// RichTextItem('Terms', onTap: openTerms).isTappable; // true
+  /// RichTextItem(text: 'Terms', onTap: openTerms).isTappable; // true
   /// ```
   bool get isTappable => onTap != null && isEnabled;
 

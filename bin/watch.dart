@@ -39,6 +39,4 @@ import 'package:fiber_app/src/tooling/commands/build/build_runner_command.dart';
 /// ```sh
 /// dart run fiber_app:watch
 /// ```
-Future<void> main(List<String> arguments) async {
-  exitCode = await BuildRunnerCommand.rebuild.run(arguments);
-}
+Future<void> main(List<String> arguments) async => exitCode = await BuildRunnerCommand.rebuild.run(arguments);

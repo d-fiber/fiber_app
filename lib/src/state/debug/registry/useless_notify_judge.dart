@@ -33,10 +33,10 @@ import 'package:fiber_app/src/state/debug/records/providers/consumer_record.dart
 import 'package:fiber_app/src/state/debug/records/providers/notifier_record.dart';
 import 'package:fiber_app/src/state/debug/records/providers/pending_notify.dart';
 import 'package:fiber_app/src/state/debug/records/providers/useless_site_count.dart';
-import 'package:fiber_app/src/state/debug/trace/stack_frames.dart';
-import 'package:flutter/foundation.dart';
 import 'package:fiber_app/src/state/debug/support/provider_log_tag.dart';
+import 'package:fiber_app/src/state/debug/trace/stack_frames.dart';
 import 'package:fiber_log/write.dart' show log;
+import 'package:flutter/foundation.dart';
 
 /// Decides which notifies were useless, because no `ProviderBuilder`
 /// rebuilt for them, and reports them. Used in debug mode only.

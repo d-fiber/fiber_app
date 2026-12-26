@@ -97,7 +97,7 @@ final class _Generator {
     final source = _downloads.source;
     final resolver = LocaleResolver(available: await source.availableLocales(), likely: await source.likelySubtags());
     final locales = dateTimeSymbolMap().keys.toList()..sort();
-    final resolutions = [for (final locale in locales) resolver.resolve(locale)];
+    final resolutions = locales.map(resolver.resolve).toList();
     final folderNames = {for (final resolution in resolutions) ?resolution.folder, 'en'};
     final folders = await _downloads.folders(folderNames.toList()..sort());
     final english = folders['en'] ?? (throw const CldrDataException(problem: .englishMissing, detail: 'en'));
@@ -164,7 +164,7 @@ final class _CldrDownloads {
     final result = <String, CldrFolder>{};
     for (var start = 0; start < names.length; start += _foldersAtOnce) {
       final batch = names.skip(start).take(_foldersAtOnce).toList();
-      final downloads = await Future.wait([for (final name in batch) _folder(name)]);
+      final downloads = await Future.wait(batch.map(_folder).toList());
       for (var index = 0; index < batch.length; index++) {
         if (downloads[index] case final CldrFolder folder) {
           result[batch[index]] = folder;

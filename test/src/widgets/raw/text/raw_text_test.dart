@@ -37,18 +37,19 @@ const TextStyle _style = TextStyle(fontSize: 14, color: Color(0xFF111111));
 const Color _link = Color(0xFF1680D1);
 final String _long = List<String>.filled(60, 'word').join(' ');
 
-Future<void> _pump(WidgetTester tester, Widget text, {bool isMotionReduced = false}) => tester.pumpWidget(
-  MediaQuery(
-    data: MediaQueryData(size: const Size(200, 600), disableAnimations: isMotionReduced),
-    child: Directionality(
-      textDirection: TextDirection.ltr,
-      child: Align(
-        alignment: Alignment.topLeft,
-        child: SizedBox(width: 200, child: text),
+Future<void> _pump({required WidgetTester tester, required Widget text, bool isMotionReduced = false}) =>
+    tester.pumpWidget(
+      MediaQuery(
+        data: MediaQueryData(size: const Size(200, 600), disableAnimations: isMotionReduced),
+        child: Directionality(
+          textDirection: TextDirection.ltr,
+          child: Align(
+            alignment: Alignment.topLeft,
+            child: SizedBox(width: 200, child: text),
+          ),
+        ),
       ),
-    ),
-  ),
-);
+    );
 
 void main() {
   testWidgets('draws the text in the style it is given, in the color given over the one of the style', (tester) async {
@@ -56,7 +57,7 @@ void main() {
     const text = RawText(data: 'Tasks', style: _style, color: Color(0xFF00FF00), decoration: TextDecoration.underline);
 
     // Act
-    await _pump(tester, text);
+    await _pump(tester: tester, text: text);
 
     // Assert
     final drawn = tester.widget<Text>(find.text('Tasks'));
@@ -67,7 +68,10 @@ void main() {
 
   testWidgets('keeps the color of the style when it is given none', (tester) async {
     // Act
-    await _pump(tester, const RawText(data: 'Tasks', style: _style));
+    await _pump(
+      tester: tester,
+      text: const RawText(data: 'Tasks', style: _style),
+    );
 
     // Assert
     expect(tester.widget<Text>(find.text('Tasks')).style?.color, const Color(0xFF111111));
@@ -75,7 +79,10 @@ void main() {
 
   testWidgets('cuts the text to its most characters without splitting an emoji', (tester) async {
     // Act
-    await _pump(tester, const RawText(data: 'ab👍🏽cd', style: _style, maxLength: 3));
+    await _pump(
+      tester: tester,
+      text: const RawText(data: 'ab👍🏽cd', style: _style, maxLength: 3),
+    );
 
     // Assert
     expect(find.text('ab👍🏽'), findsOneWidget);
@@ -84,8 +91,8 @@ void main() {
   testWidgets('shows a short text whole with no button', (tester) async {
     // Act
     await _pump(
-      tester,
-      const RawText(
+      tester: tester,
+      text: const RawText(
         data: 'Short',
         style: _style,
         readMore: ReadMore.inline(more: 'More', less: 'Less'),
@@ -100,8 +107,8 @@ void main() {
   testWidgets('ends a long text with the inline button in its color, and opens it on a tap', (tester) async {
     // Arrange
     await _pump(
-      tester,
-      RawText(
+      tester: tester,
+      text: RawText(
         data: _long,
         style: _style,
         readMore: const ReadMore.inline(more: 'More', less: 'Less', maxLines: 2),
@@ -125,8 +132,8 @@ void main() {
   testWidgets('fades a long text under the button, and opens it on a tap of the button', (tester) async {
     // Arrange
     await _pump(
-      tester,
-      RawText(
+      tester: tester,
+      text: RawText(
         data: _long,
         style: _style,
         readMore: const ReadMore.fade(more: 'Read more', maxLines: 2),
@@ -148,7 +155,11 @@ void main() {
   ]) {
     testWidgets('opens at once when the system asks for less motion, with ${readMore.runtimeType}', (tester) async {
       // Arrange
-      await _pump(tester, RawText(data: _long, style: _style, readMore: readMore), isMotionReduced: true);
+      await _pump(
+        tester: tester,
+        text: RawText(data: _long, style: _style, readMore: readMore),
+        isMotionReduced: true,
+      );
       final closedHeight = tester.getSize(find.byType(RawText)).height;
 
       // Act
@@ -165,16 +176,14 @@ void main() {
   testWidgets('shows the button of the app instead of its words', (tester) async {
     // Arrange
     await _pump(
-      tester,
-      RawText(
+      tester: tester,
+      text: RawText(
         data: _long,
         style: _style,
         readMore: ReadMore.fade(
           more: 'Read more',
           maxLines: 2,
-          trigger: ReadMoreTrigger.custom(
-            (isOpen, toggle) => GestureDetector(onTap: toggle, child: const Text('Open')),
-          ),
+          trigger: ReadMoreTrigger.custom((_, toggle) => GestureDetector(onTap: toggle, child: const Text('Open'))),
         ),
       ),
     );
@@ -195,8 +204,8 @@ void main() {
 
     // Act
     await _pump(
-      tester,
-      Column(
+      tester: tester,
+      text: Column(
         children: [
           RawText(
             data: _long,
@@ -226,8 +235,8 @@ void main() {
 
       // Act
       await _pump(
-        tester,
-        RawText(
+        tester: tester,
+        text: RawText(
           data: _long,
           style: _style,
           readMore: const ReadMore.inline(more: 'More', less: 'Less', maxLines: 2),
@@ -241,7 +250,7 @@ void main() {
         find.descendant(of: find.byType(RawText), matching: find.byType(MouseRegion)),
       );
       expect(button.mouseCursor, SystemMouseCursors.click);
-      expect([for (final region in regions) region.cursor], [SystemMouseCursors.click]);
+      expect(regions.map((region) => region.cursor).toList(), [SystemMouseCursors.click]);
     });
 
     testWidgets('shows a hand over a fading text and its button on ${family.name}', (tester) async {
@@ -250,8 +259,8 @@ void main() {
 
       // Act
       await _pump(
-        tester,
-        RawText(
+        tester: tester,
+        text: RawText(
           data: _long,
           style: _style,
           readMore: const ReadMore.fade(more: 'Read more', maxLines: 2),
@@ -262,7 +271,7 @@ void main() {
       final regions = tester.widgetList<MouseRegion>(
         find.descendant(of: find.byType(RawText), matching: find.byType(MouseRegion)),
       );
-      expect([for (final region in regions) region.cursor], [SystemMouseCursors.click, SystemMouseCursors.click]);
+      expect(regions.map((region) => region.cursor).toList(), [SystemMouseCursors.click, SystemMouseCursors.click]);
     });
   }
 }

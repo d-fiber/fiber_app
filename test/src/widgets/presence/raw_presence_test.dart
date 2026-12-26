@@ -42,15 +42,16 @@ const MotionFacet _fadeAndGrow = MotionFacet(
   disappearTo: TransitionValues(opacity: 0, scale: 0.5),
 );
 
-Future<void> _pump(WidgetTester tester, Widget widget, {bool isMotionReduced = false}) => tester.pumpWidget(
-  MediaQuery(
-    data: MediaQueryData(size: const Size(400, 600), disableAnimations: isMotionReduced),
-    child: Directionality(
-      textDirection: TextDirection.ltr,
-      child: Center(child: widget),
-    ),
-  ),
-);
+Future<void> _pump({required WidgetTester tester, required Widget widget, bool isMotionReduced = false}) =>
+    tester.pumpWidget(
+      MediaQuery(
+        data: MediaQueryData(size: const Size(400, 600), disableAnimations: isMotionReduced),
+        child: Directionality(
+          textDirection: TextDirection.ltr,
+          child: Center(child: widget),
+        ),
+      ),
+    );
 
 Finder _posed(Type type) => find.descendant(of: find.byType(RawPresence).first, matching: find.byType(type)).first;
 
@@ -62,7 +63,10 @@ void main() {
   group('RawPresence', () {
     testWidgets('comes in from appearFrom along appear', (tester) async {
       // Act
-      await _pump(tester, const RawPresence(motion: _fadeAndGrow, child: _child));
+      await _pump(
+        tester: tester,
+        widget: const RawPresence(motion: _fadeAndGrow, child: _child),
+      );
       final start = _opacity(tester);
       final startScale = _scale(tester);
       await tester.pump(_step ~/ 2);
@@ -80,11 +84,17 @@ void main() {
     testWidgets('plays disappear once hidden, then leaves and says so', (tester) async {
       // Arrange
       var hidden = 0;
-      await _pump(tester, const RawPresence(motion: _fadeAndGrow, child: _child));
+      await _pump(
+        tester: tester,
+        widget: const RawPresence(motion: _fadeAndGrow, child: _child),
+      );
       await tester.pump(_step);
 
       // Act
-      await _pump(tester, RawPresence(motion: _fadeAndGrow, isShown: false, onHidden: () => hidden++, child: _child));
+      await _pump(
+        tester: tester,
+        widget: RawPresence(motion: _fadeAndGrow, isShown: false, onHidden: () => hidden++, child: _child),
+      );
       await tester.pump(_step ~/ 2);
       final half = _opacity(tester);
       final isStillThere = find.byKey(_childKey).evaluate().isNotEmpty;
@@ -100,11 +110,17 @@ void main() {
 
     testWidgets('ignores taps while it leaves', (tester) async {
       // Arrange
-      await _pump(tester, const RawPresence(motion: _fadeAndGrow, child: _child));
+      await _pump(
+        tester: tester,
+        widget: const RawPresence(motion: _fadeAndGrow, child: _child),
+      );
       await tester.pump(_step);
 
       // Act
-      await _pump(tester, const RawPresence(motion: _fadeAndGrow, isShown: false, child: _child));
+      await _pump(
+        tester: tester,
+        widget: const RawPresence(motion: _fadeAndGrow, isShown: false, child: _child),
+      );
       await tester.pump(_step ~/ 2);
 
       // Assert
@@ -113,13 +129,22 @@ void main() {
 
     testWidgets('comes back from where it is when shown again while it leaves', (tester) async {
       // Arrange
-      await _pump(tester, const RawPresence(motion: _fadeAndGrow, child: _child));
+      await _pump(
+        tester: tester,
+        widget: const RawPresence(motion: _fadeAndGrow, child: _child),
+      );
       await tester.pump(_step);
-      await _pump(tester, const RawPresence(motion: _fadeAndGrow, isShown: false, child: _child));
+      await _pump(
+        tester: tester,
+        widget: const RawPresence(motion: _fadeAndGrow, isShown: false, child: _child),
+      );
       await tester.pump(_step ~/ 2);
 
       // Act
-      await _pump(tester, const RawPresence(motion: _fadeAndGrow, child: _child));
+      await _pump(
+        tester: tester,
+        widget: const RawPresence(motion: _fadeAndGrow, child: _child),
+      );
       final resumed = _opacity(tester);
       await tester.pump(_step);
 
@@ -130,11 +155,17 @@ void main() {
 
     testWidgets('comes in again from appearFrom once shown after it left', (tester) async {
       // Arrange
-      await _pump(tester, const RawPresence(motion: _fadeAndGrow, isShown: false, child: _child));
+      await _pump(
+        tester: tester,
+        widget: const RawPresence(motion: _fadeAndGrow, isShown: false, child: _child),
+      );
       final isHiddenAtFirst = find.byKey(_childKey).evaluate().isEmpty;
 
       // Act
-      await _pump(tester, const RawPresence(motion: _fadeAndGrow, child: _child));
+      await _pump(
+        tester: tester,
+        widget: const RawPresence(motion: _fadeAndGrow, child: _child),
+      );
       final start = _opacity(tester);
       await tester.pump(_step);
 
@@ -147,11 +178,17 @@ void main() {
     testWidgets('shows and hides at once with no motion', (tester) async {
       // Arrange
       var hidden = 0;
-      await _pump(tester, const RawPresence(child: _child));
+      await _pump(
+        tester: tester,
+        widget: const RawPresence(child: _child),
+      );
       final isShownAtOnce = find.byKey(_childKey).evaluate().isNotEmpty;
 
       // Act
-      await _pump(tester, RawPresence(isShown: false, onHidden: () => hidden++, child: _child));
+      await _pump(
+        tester: tester,
+        widget: RawPresence(isShown: false, onHidden: () => hidden++, child: _child),
+      );
       await tester.pump();
 
       // Assert
@@ -171,11 +208,17 @@ void main() {
       );
 
       // Act
-      await _pump(tester, const RawPresence(motion: motion, child: _child));
+      await _pump(
+        tester: tester,
+        widget: const RawPresence(motion: motion, child: _child),
+      );
       final start = _opacity(tester);
       final startScale = _scale(tester);
       await tester.pump(_step);
-      await _pump(tester, const RawPresence(motion: motion, isShown: false, child: _child));
+      await _pump(
+        tester: tester,
+        widget: const RawPresence(motion: motion, isShown: false, child: _child),
+      );
       await tester.pump(_step ~/ 2);
 
       // Assert
@@ -192,7 +235,10 @@ void main() {
       );
 
       // Act
-      await _pump(tester, const RawPresence(motion: motion, index: 2, child: _child));
+      await _pump(
+        tester: tester,
+        widget: const RawPresence(motion: motion, index: 2, child: _child),
+      );
       await tester.pump(_step * 1.5);
       final waiting = _opacity(tester);
       await tester.pump(_step);
@@ -213,7 +259,10 @@ void main() {
       );
 
       // Act
-      await _pump(tester, const RawPresence(motion: motion, index: 1, child: _child));
+      await _pump(
+        tester: tester,
+        widget: const RawPresence(motion: motion, index: 1, child: _child),
+      );
       await tester.pump(_step);
       final waiting = _opacity(tester);
       await tester.pump(_step * 3);
@@ -267,7 +316,10 @@ void main() {
       );
 
       // Act
-      await _pump(tester, const RawPresence(motion: motion, child: _child));
+      await _pump(
+        tester: tester,
+        widget: const RawPresence(motion: motion, child: _child),
+      );
 
       // Assert
       expect(tester.widget<Transform>(_posed(Transform)).transform.getTranslation().y, 20);
@@ -278,11 +330,15 @@ void main() {
       var hidden = 0;
 
       // Act
-      await _pump(tester, const RawPresence(motion: _fadeAndGrow, child: _child), isMotionReduced: true);
+      await _pump(
+        tester: tester,
+        widget: const RawPresence(motion: _fadeAndGrow, child: _child),
+        isMotionReduced: true,
+      );
       final shown = _opacity(tester);
       await _pump(
-        tester,
-        RawPresence(motion: _fadeAndGrow, isShown: false, onHidden: () => hidden++, child: _child),
+        tester: tester,
+        widget: RawPresence(motion: _fadeAndGrow, isShown: false, onHidden: () => hidden++, child: _child),
         isMotionReduced: true,
       );
       await tester.pump();
@@ -300,7 +356,11 @@ void main() {
       final motion = _fadeAndGrow.copyWith(reducedMotion: () => ReducedMotion.fade, stagger: () => _step);
 
       // Act
-      await _pump(tester, RawPresence(motion: motion, index: 3, child: _child), isMotionReduced: true);
+      await _pump(
+        tester: tester,
+        widget: RawPresence(motion: motion, index: 3, child: _child),
+        isMotionReduced: true,
+      );
       final startScale = _scale(tester);
       await tester.pump(_step ~/ 2);
 
@@ -314,7 +374,11 @@ void main() {
       final motion = _fadeAndGrow.copyWith(isEssential: () => true);
 
       // Act
-      await _pump(tester, RawPresence(motion: motion, child: _child), isMotionReduced: true);
+      await _pump(
+        tester: tester,
+        widget: RawPresence(motion: motion, child: _child),
+        isMotionReduced: true,
+      );
 
       // Assert
       expect(_scale(tester), closeTo(0.5, 0.001));
@@ -325,7 +389,10 @@ void main() {
       const style = SurfaceStyle(motion: _fadeAndGrow);
 
       // Act
-      await _pump(tester, const RawSurface(style: style, child: _child));
+      await _pump(
+        tester: tester,
+        widget: const RawSurface(style: style, child: _child),
+      );
       final start = _opacity(tester);
       await tester.pump(_step);
 
@@ -336,7 +403,10 @@ void main() {
 
     testWidgets('a surface with no appear nor disappear is not wrapped', (tester) async {
       // Act
-      await _pump(tester, const RawSurface(style: SurfaceStyle(), child: _child));
+      await _pump(
+        tester: tester,
+        widget: const RawSurface(style: SurfaceStyle(), child: _child),
+      );
 
       // Assert
       expect(find.byType(RawPresence), findsNothing);
@@ -349,13 +419,19 @@ void main() {
         style: SurfaceStyle(motion: _fadeAndGrow),
         child: _child,
       );
-      await _pump(tester, const RawPresence(child: surface));
+      await _pump(
+        tester: tester,
+        widget: const RawPresence(child: surface),
+      );
       await tester.pump(_step);
 
       // Act
-      await _pump(tester, RawPresence(isShown: false, onHidden: () => hidden++, child: surface));
+      await _pump(
+        tester: tester,
+        widget: RawPresence(isShown: false, onHidden: () => hidden++, child: surface),
+      );
       await tester.pump(_step ~/ 2);
-      final half = _opacityIn(tester, find.byType(RawPresence).last);
+      final half = _opacityIn(tester: tester, presence: find.byType(RawPresence).last);
       final hiddenHalfway = hidden;
       await tester.pump(_step);
       await tester.pump();
@@ -375,7 +451,10 @@ void main() {
       );
 
       // Act
-      await _pump(tester, const RawPresence(motion: _fadeAndGrow, child: surface));
+      await _pump(
+        tester: tester,
+        widget: const RawPresence(motion: _fadeAndGrow, child: surface),
+      );
       await tester.pump(_step ~/ 2);
 
       // Assert
@@ -389,8 +468,8 @@ void main() {
       // Arrange
       var hidden = 0;
       await _pump(
-        tester,
-        const RawPresence(
+        tester: tester,
+        widget: const RawPresence(
           motion: _fadeAndGrow,
           child: RawPresence(motion: _fadeAndGrow, child: _child),
         ),
@@ -399,8 +478,8 @@ void main() {
 
       // Act
       await _pump(
-        tester,
-        RawPresence(
+        tester: tester,
+        widget: RawPresence(
           motion: _fadeAndGrow,
           child: RawPresence(motion: _fadeAndGrow, isShown: false, onHidden: () => hidden++, child: _child),
         ),
@@ -414,10 +493,10 @@ void main() {
   });
 
   group('RawPresenceList', () {
-    Widget list(List<int> ids, {MotionFacet? motion}) => RawPresenceList(
+    Widget list({required List<int> ids, MotionFacet? motion}) => RawPresenceList(
       motion: motion,
-      builder: (context, children) => Column(mainAxisSize: MainAxisSize.min, children: children),
-      children: <Widget>[for (final id in ids) SizedBox(key: ValueKey<int>(id), width: 10, height: 10)],
+      builder: (_, children) => Column(mainAxisSize: MainAxisSize.min, children: children),
+      children: ids.map<Widget>((id) => SizedBox(key: ValueKey<int>(id), width: 10, height: 10)).toList(),
     );
 
     const motion = MotionFacet(
@@ -426,39 +505,48 @@ void main() {
       stagger: _step,
     );
 
-    double opacityOf(WidgetTester tester, int id) => tester
+    double opacityOf({required WidgetTester tester, required int id}) => tester
         .widget<Opacity>(find.ancestor(of: find.byKey(ValueKey<int>(id)), matching: find.byType(Opacity)).first)
         .opacity;
 
     testWidgets('brings its children in one after the other', (tester) async {
       // Act
-      await _pump(tester, list(<int>[1, 2, 3], motion: motion));
+      await _pump(
+        tester: tester,
+        widget: list(ids: <int>[1, 2, 3], motion: motion),
+      );
       await tester.pump(_step);
-      final first = opacityOf(tester, 1);
-      final second = opacityOf(tester, 2);
-      final third = opacityOf(tester, 3);
+      final first = opacityOf(tester: tester, id: 1);
+      final second = opacityOf(tester: tester, id: 2);
+      final third = opacityOf(tester: tester, id: 3);
       await tester.pump(_step * 2);
 
       // Assert
       expect(first, 1);
       expect(second, 0);
       expect(third, 0);
-      expect(opacityOf(tester, 3), 1);
+      expect(opacityOf(tester: tester, id: 3), 1);
     });
 
     testWidgets('keeps a child taken away in its place while it leaves, then drops it', (tester) async {
       // Arrange
-      await _pump(tester, list(<int>[1, 2, 3], motion: motion));
+      await _pump(
+        tester: tester,
+        widget: list(ids: <int>[1, 2, 3], motion: motion),
+      );
       await tester.pumpAndSettle();
 
       // Act
-      await _pump(tester, list(<int>[1, 3], motion: motion));
+      await _pump(
+        tester: tester,
+        widget: list(ids: <int>[1, 3], motion: motion),
+      );
       await tester.pump(_step ~/ 2);
       final order = <Key?>[
         for (final element in find.byType(SizedBox).evaluate())
           if (element.widget.key is ValueKey<int>) element.widget.key,
       ];
-      final leaving = opacityOf(tester, 2);
+      final leaving = opacityOf(tester: tester, id: 2);
       await tester.pump(_step);
       await tester.pump();
 
@@ -471,25 +559,37 @@ void main() {
 
     testWidgets('brings a child added later in at once, with no wait for its place', (tester) async {
       // Arrange
-      await _pump(tester, list(<int>[1, 2], motion: motion));
+      await _pump(
+        tester: tester,
+        widget: list(ids: <int>[1, 2], motion: motion),
+      );
       await tester.pumpAndSettle();
 
       // Act
-      await _pump(tester, list(<int>[3, 1, 2, 4], motion: motion));
+      await _pump(
+        tester: tester,
+        widget: list(ids: <int>[3, 1, 2, 4], motion: motion),
+      );
       await tester.pump(_step ~/ 2);
 
       // Assert
-      expect(opacityOf(tester, 3), closeTo(0.5, 0.01));
-      expect(opacityOf(tester, 4), 0);
-      expect(opacityOf(tester, 1), 1);
+      expect(opacityOf(tester: tester, id: 3), closeTo(0.5, 0.01));
+      expect(opacityOf(tester: tester, id: 4), 0);
+      expect(opacityOf(tester: tester, id: 1), 1);
     });
 
     testWidgets('keeps its children when they change order', (tester) async {
       // Arrange
-      await _pump(tester, list(<int>[1, 2, 3]));
+      await _pump(
+        tester: tester,
+        widget: list(ids: <int>[1, 2, 3]),
+      );
 
       // Act
-      await _pump(tester, list(<int>[3, 1, 2]));
+      await _pump(
+        tester: tester,
+        widget: list(ids: <int>[3, 1, 2]),
+      );
 
       // Assert
       final order = <Key?>[
@@ -501,17 +601,26 @@ void main() {
 
     testWidgets('brings a child back that was leaving', (tester) async {
       // Arrange
-      await _pump(tester, list(<int>[1, 2], motion: motion));
+      await _pump(
+        tester: tester,
+        widget: list(ids: <int>[1, 2], motion: motion),
+      );
       await tester.pumpAndSettle();
-      await _pump(tester, list(<int>[1], motion: motion));
+      await _pump(
+        tester: tester,
+        widget: list(ids: <int>[1], motion: motion),
+      );
       await tester.pump(_step ~/ 2);
 
       // Act
-      await _pump(tester, list(<int>[1, 2], motion: motion));
+      await _pump(
+        tester: tester,
+        widget: list(ids: <int>[1, 2], motion: motion),
+      );
       await tester.pumpAndSettle();
 
       // Assert
-      expect(opacityOf(tester, 2), 1);
+      expect(opacityOf(tester: tester, id: 2), 1);
     });
 
     testWidgets('lets surfaces play their own motion one after the other with a list that only staggers', (
@@ -522,10 +631,10 @@ void main() {
 
       // Act
       await _pump(
-        tester,
-        RawPresenceList(
+        tester: tester,
+        widget: RawPresenceList(
           motion: const MotionFacet(stagger: _step),
-          builder: (context, children) => Column(mainAxisSize: MainAxisSize.min, children: children),
+          builder: (_, children) => Column(mainAxisSize: MainAxisSize.min, children: children),
           children: const <Widget>[
             RawSurface(
               key: ValueKey<int>(1),
@@ -543,8 +652,8 @@ void main() {
       await tester.pump(_step ~/ 2);
 
       // Assert
-      expect(_opacityIn(tester, find.byType(RawPresence).at(1)), closeTo(0.5, 0.01));
-      expect(_opacityIn(tester, find.byType(RawPresence).at(3)), 0);
+      expect(_opacityIn(tester: tester, presence: find.byType(RawPresence).at(1)), closeTo(0.5, 0.01));
+      expect(_opacityIn(tester: tester, presence: find.byType(RawPresence).at(3)), 0);
     });
   });
 
@@ -554,10 +663,16 @@ void main() {
       const style = SurfaceStyle(
         motion: MotionFacet(sizeChange: TimingMotion(duration: _step)),
       );
-      await _pump(tester, const RawSurface(style: style, child: SizedBox(width: 100, height: 40)));
+      await _pump(
+        tester: tester,
+        widget: const RawSurface(style: style, child: SizedBox(width: 100, height: 40)),
+      );
 
       // Act
-      await _pump(tester, const RawSurface(style: style, child: SizedBox(width: 200, height: 40)));
+      await _pump(
+        tester: tester,
+        widget: const RawSurface(style: style, child: SizedBox(width: 200, height: 40)),
+      );
       await tester.pump(_step ~/ 2);
       final half = tester.getSize(find.byType(AnimatedSize)).width;
       await tester.pump(_step);
@@ -571,15 +686,15 @@ void main() {
       // Arrange
       const style = SurfaceStyle(motion: MotionFacet(sizeChange: SpringMotion()));
       await _pump(
-        tester,
-        const RawSurface(style: style, child: SizedBox(width: 100, height: 40)),
+        tester: tester,
+        widget: const RawSurface(style: style, child: SizedBox(width: 100, height: 40)),
         isMotionReduced: true,
       );
 
       // Act
       await _pump(
-        tester,
-        const RawSurface(style: style, child: SizedBox(width: 200, height: 40)),
+        tester: tester,
+        widget: const RawSurface(style: style, child: SizedBox(width: 200, height: 40)),
         isMotionReduced: true,
       );
       await tester.pump();
@@ -593,10 +708,16 @@ void main() {
       const style = SurfaceStyle(
         motion: MotionFacet(sizeChange: SpringMotion(duration: Duration(milliseconds: 300))),
       );
-      await _pump(tester, const RawSurface(style: style, child: SizedBox(width: 100, height: 40)));
+      await _pump(
+        tester: tester,
+        widget: const RawSurface(style: style, child: SizedBox(width: 100, height: 40)),
+      );
 
       // Act
-      await _pump(tester, const RawSurface(style: style, child: SizedBox(width: 200, height: 40)));
+      await _pump(
+        tester: tester,
+        widget: const RawSurface(style: style, child: SizedBox(width: 200, height: 40)),
+      );
       await tester.pump(const Duration(milliseconds: 100));
       final moving = tester.getSize(find.byType(AnimatedSize)).width;
       await tester.pumpAndSettle();
@@ -608,5 +729,5 @@ void main() {
   });
 }
 
-double _opacityIn(WidgetTester tester, Finder presence) =>
+double _opacityIn({required WidgetTester tester, required Finder presence}) =>
     tester.widget<Opacity>(find.descendant(of: presence, matching: find.byType(Opacity)).first).opacity;

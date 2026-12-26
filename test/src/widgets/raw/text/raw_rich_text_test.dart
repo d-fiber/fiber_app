@@ -39,7 +39,7 @@ const TextStyle _style = TextStyle(fontSize: 20, color: Color(0xFF111111));
 const Color _text = Color(0xFF222222);
 const Color _link = Color(0xFF1680D1);
 
-Future<void> _pump(WidgetTester tester, Widget text) => tester.pumpWidget(
+Future<void> _pump({required WidgetTester tester, required Widget text}) => tester.pumpWidget(
   MediaQuery(
     data: const MediaQueryData(size: Size(400, 600)),
     child: Directionality(
@@ -62,8 +62,8 @@ void main() {
   testWidgets('joins the pieces by a space, unless one already ends with one', (tester) async {
     // Act
     await _pump(
-      tester,
-      const RawRichText(
+      tester: tester,
+      text: const RawRichText(
         items: [
           RichTextItem(text: 'Accept the'),
           RichTextItem(text: 'terms '),
@@ -80,8 +80,8 @@ void main() {
   testWidgets('draws a piece in the text color, a link in the link color, a piece in its own color', (tester) async {
     // Act
     await _pump(
-      tester,
-      RawRichText(
+      tester: tester,
+      text: RawRichText(
         items: [
           const RichTextItem(text: 'Plain'),
           RichTextItem(text: 'Link', onTap: () {}),
@@ -103,8 +103,8 @@ void main() {
   testWidgets('draws a piece in its own style over the one of the line', (tester) async {
     // Act
     await _pump(
-      tester,
-      const RawRichText(
+      tester: tester,
+      text: const RawRichText(
         items: [
           RichTextItem(text: 'Small'),
           RichTextItem(text: 'Big', style: TextStyle(fontSize: 40)),
@@ -125,8 +125,8 @@ void main() {
     // Arrange
     var taps = 0;
     await _pump(
-      tester,
-      RawRichText(
+      tester: tester,
+      text: RawRichText(
         items: [RichTextItem(text: 'Link', onTap: () => taps++, isHapticFeedbackOn: false)],
         style: _style,
       ),
@@ -143,8 +143,8 @@ void main() {
   testWidgets('draws a disabled link at half opacity, with no action', (tester) async {
     // Act
     await _pump(
-      tester,
-      RawRichText(
+      tester: tester,
+      text: RawRichText(
         items: [RichTextItem(text: 'Link', onTap: () {}, isEnabled: false)],
         style: _style,
         linkColor: _link,
@@ -163,8 +163,8 @@ void main() {
 
     // Act
     await _pump(
-      tester,
-      RawRichText(
+      tester: tester,
+      text: RawRichText(
         items: [
           RichTextItem(text: 'Link', onTap: () {}),
           RichTextItem(text: 'Off', onTap: () {}, isEnabled: false),
@@ -192,8 +192,8 @@ void main() {
 
       // Act
       await _pump(
-        tester,
-        RawRichText(
+        tester: tester,
+        text: RawRichText(
           items: [
             const RichTextItem(text: 'Plain'),
             RichTextItem(text: 'Link', onTap: () {}),
@@ -219,8 +219,8 @@ void main() {
 
       // Act
       await _pump(
-        tester,
-        RawRichText(
+        tester: tester,
+        text: RawRichText(
           items: [
             RichTextItem(text: 'Next', icon: icon, onTap: () {}),
             RichTextItem(text: 'Off', icon: icon, onTap: () {}, isEnabled: false),
@@ -234,7 +234,7 @@ void main() {
       final regions = tester.widgetList<MouseRegion>(
         find.descendant(of: find.byType(RawRichText), matching: find.byType(MouseRegion)),
       );
-      expect([for (final region in regions) region.cursor], [SystemMouseCursors.click, SystemMouseCursors.basic]);
+      expect(regions.map((region) => region.cursor).toList(), [SystemMouseCursors.click, SystemMouseCursors.basic]);
     });
   }
 
@@ -242,8 +242,8 @@ void main() {
     // Arrange
     var taps = 0;
     await _pump(
-      tester,
-      RawRichText(
+      tester: tester,
+      text: RawRichText(
         items: [
           RichTextItem(
             text: 'Next',
@@ -285,11 +285,11 @@ void main() {
       items: [RichTextItem(text: text, onTap: () {})],
       style: _style,
     );
-    await _pump(tester, line('One'));
-    await _pump(tester, line('Two'));
+    await _pump(tester: tester, text: line('One'));
+    await _pump(tester: tester, text: line('Two'));
 
     // Act
-    await _pump(tester, const SizedBox());
+    await _pump(tester: tester, text: const SizedBox());
 
     // Assert
     expect(created, hasLength(2));

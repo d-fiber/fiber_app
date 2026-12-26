@@ -27,7 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-/// Which side of its text the icon of a [RichTextItem] sits on.
+/// Which side of its text the icon of a `RichTextItem` sits on.
 enum RichTextIconPosition {
   /// Before the text.
   left,

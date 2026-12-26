@@ -100,7 +100,6 @@ final class AppStartup {
       stop: _keepLicenses,
     ),
   ];
-
   static Future<void>? _starting;
 
   /// The steps the last start ran, empty until it ended well.

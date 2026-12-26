@@ -49,8 +49,8 @@ import 'package:flutter/widgets.dart';
 /// ```dart
 /// RichText.caption1(
 ///   items: [
-///     RichTextItem(S.signUp.accept),
-///     RichTextItem(S.signUp.terms, onTap: openTerms),
+///     RichTextItem(text: S.signUp.accept),
+///     RichTextItem(text: S.signUp.terms, onTap: openTerms),
 ///   ],
 /// );
 /// ```

@@ -137,9 +137,7 @@ final class BudgetMeter {
     }
     final buffer = StringBuffer();
     reasonsByLabel.forEach(
-      (label, reasons) => reasons.forEach((message, count) {
-        buffer.writeln('$indent$label x$count: $message');
-      }),
+      (label, reasons) => reasons.forEach((message, count) => buffer.writeln('$indent$label x$count: $message')),
     );
     return buffer.toString();
   }

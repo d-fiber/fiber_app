@@ -33,9 +33,7 @@ part of '../shape.dart';
 final class MaterialShape extends Shape {
   /// The shape of the set.
   final MaterialShapePreset preset;
-
   static const List<Offset> _square = <Offset>[Offset(0, 0), Offset(1, 0), Offset(1, 1), Offset(0, 1)];
-
   static const List<Offset> _pixelCircle = <Offset>[
     Offset(0.3, 0),
     Offset(0.7, 0),
@@ -58,7 +56,6 @@ final class MaterialShape extends Shape {
     Offset(0.1, 0.1),
     Offset(0.3, 0.1),
   ];
-
   static const List<Offset> _pixelTriangle = <Offset>[
     Offset(0.4, 0),
     Offset(0.6, 0),

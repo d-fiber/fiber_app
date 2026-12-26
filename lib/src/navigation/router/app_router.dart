@@ -133,7 +133,7 @@ final class AppRouter implements RouterConfig<RouteStack> {
   /// appRouter.stack.stream.listen((screens) => print(screens.length));
   /// ```
   late final Observable<List<RouteState>> stack = _follow<List<RouteState>>(
-    read: () => List.unmodifiable([for (final entry in _stack.entries) entry.state]),
+    read: () => List.unmodifiable(_stack.entries.map((entry) => entry.state)),
     same: _sameScreens,
   );
 
@@ -157,7 +157,6 @@ final class AppRouter implements RouterConfig<RouteStack> {
 
   /// The number of screens in the stack, dialogs not counted.
   late final Observable<int> depth = _follow<int>(read: () => _stack.entries.length);
-
   final StreamController<void> _changes = StreamController<void>.broadcast(sync: true);
   final Map<Type, Observable<bool>> _isOn = {};
   final Map<Type, Observable<bool>> _contains = {};

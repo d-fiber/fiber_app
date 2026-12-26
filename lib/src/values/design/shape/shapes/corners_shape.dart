@@ -59,14 +59,15 @@ final class CornersShape extends Shape {
     final bottomLeft = isRtl ? bottomEnd : bottomStart;
     return _cornersPath(
       rect: rect,
-      corners: <_Corner>[
-        for (final corner in <Corner?>[topLeft, topRight, bottomRight, bottomLeft])
-          _Corner(
-            kind: corner?.kind ?? CornerKind.square,
-            radius: corner?.radius ?? 0,
-            smoothing: corner?.smoothing ?? 0,
-          ),
-      ],
+      corners: <Corner?>[topLeft, topRight, bottomRight, bottomLeft]
+          .map(
+            (corner) => _Corner(
+              kind: corner?.kind ?? CornerKind.square,
+              radius: corner?.radius ?? 0,
+              smoothing: corner?.smoothing ?? 0,
+            ),
+          )
+          .toList(),
     );
   }
 

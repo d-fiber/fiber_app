@@ -47,12 +47,12 @@ final Uint8List _pixel = Uint8List.fromList(<int>[
   0x4E, 0x44, 0xAE, 0x42, 0x60, 0x82,
 ]);
 
-SurfaceStyle _filled(Fill fill, {Shape? shape}) => SurfaceStyle(
+SurfaceStyle _filled({required Fill fill, Shape? shape}) => SurfaceStyle(
   shape: shape == null ? null : ShapeFacet(shape: States<Shape>.all(shape)),
   background: BackgroundFacet(fill: States<Fill>.all(fill)),
 );
 
-SurfaceStyle _bordered(StrokeSides sides, {Shape? shape}) => SurfaceStyle(
+SurfaceStyle _bordered({required StrokeSides sides, Shape? shape}) => SurfaceStyle(
   shape: shape == null ? null : ShapeFacet(shape: States<Shape>.all(shape)),
   border: BorderFacet(sides: States<StrokeSides>.all(sides)),
 );
@@ -64,7 +64,7 @@ void main() {
   group('fills', () {
     testWidgets('a color fills the outline', (tester) async {
       // Arrange
-      final style = _filled(const Fill.color(_red));
+      final style = _filled(fill: const Fill.color(_red));
 
       // Act
       await pumpSurface(
@@ -78,7 +78,9 @@ void main() {
 
     testWidgets('a gradient fills the outline with its shader', (tester) async {
       // Arrange
-      final style = _filled(const Fill.gradient(gradient: LinearGradient(colors: <Color>[_red, _blue])));
+      final style = _filled(
+        fill: const Fill.gradient(gradient: LinearGradient(colors: <Color>[_red, _blue])),
+      );
 
       // Act
       await pumpSurface(
@@ -89,7 +91,7 @@ void main() {
       // Assert
       expect(
         _painted(tester),
-        paints..something((method, arguments) => arguments.whereType<Paint>().any((paint) => paint.shader != null)),
+        paints..something((_, arguments) => arguments.whereType<Paint>().any((paint) => paint.shader != null)),
       );
     });
 
@@ -121,7 +123,10 @@ void main() {
         // Act
         await pumpSurface(
           tester: tester,
-          surface: RawSurface(style: _filled(fill), child: content),
+          surface: RawSurface(
+            style: _filled(fill: fill),
+            child: content,
+          ),
         );
 
         // Assert
@@ -139,7 +144,7 @@ void main() {
         await pumpSurface(
           tester: tester,
           surface: RawSurface(
-            style: _filled(image, shape: const OvalShape()),
+            style: _filled(fill: image, shape: const OvalShape()),
             child: content,
           ),
         );
@@ -207,7 +212,7 @@ void main() {
               tester: tester,
               surface: RawSurface(
                 style: _bordered(
-                  StrokeSides.all(
+                  sides: StrokeSides.all(
                     StrokeSide(
                       fill: const Fill.color(_blue),
                       width: 3,
@@ -233,7 +238,7 @@ void main() {
     testWidgets('a wavy line follows its wave along the outline', (tester) async {
       // Arrange
       final style = _bordered(
-        const StrokeSides.all(
+        sides: const StrokeSides.all(
           StrokeSide(
             fill: Fill.color(_blue),
             width: 1,
@@ -280,7 +285,7 @@ void main() {
         await pumpSurface(
           tester: tester,
           surface: RawSurface(
-            style: _bordered(side, shape: const RoundedShape(BorderRadius.all(Radius.circular(4)))),
+            style: _bordered(sides: side, shape: const RoundedShape(BorderRadius.all(Radius.circular(4)))),
             child: content,
           ),
         );

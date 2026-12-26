@@ -33,9 +33,9 @@ import 'package:fiber_app/src/testing/monkey/monkey.dart';
 import 'package:fiber_app/src/testing/monkey/monkey_observer.dart';
 import 'package:fiber_app/src/testing/monkey/monkey_report.dart';
 import 'package:fiber_app/src/testing/monkey/settings/monkey_weights.dart';
+import 'package:fiber_log/write.dart' show LogTag, log;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:fiber_log/write.dart' show LogTag, log;
 
 /// Pumps [widget], then does [steps] random actions on it, and fails on
 /// the first error.

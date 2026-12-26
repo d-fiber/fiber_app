@@ -393,7 +393,7 @@ void main() {
   group('BaseInteraction', () {
     test('works out a control of 48 pixels on Android and 44 on Apple systems, with no pointer', () {
       // Act
-      final targets = DevicePlatform.values.map((platform) => _targetOn(platform: platform)).toList();
+      final targets = DevicePlatform.values.map((platform) => _targetOn(platform)).toList();
 
       // Assert
       expect(DevicePlatform.values, <DevicePlatform>[
@@ -480,7 +480,7 @@ double? _sizeOn({required DevicePlatform platform, required TextStyle Function()
   return read().fontSize;
 }
 
-double _targetOn({required DevicePlatform platform}) {
+double _targetOn(DevicePlatform platform) {
   ShownTheme.current.adaptedPlatform = platform;
   addTearDown(ShownTheme.current.reset);
   return const _StandardInteraction().minTarget;

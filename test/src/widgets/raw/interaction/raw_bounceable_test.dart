@@ -35,15 +35,16 @@ import 'package:flutter_test/flutter_test.dart';
 
 const Key _child = Key('child');
 
-Future<void> _pump(WidgetTester tester, RawBounceable bounceable, {bool isMotionReduced = false}) => tester.pumpWidget(
-  MediaQuery(
-    data: MediaQueryData(size: const Size(400, 600), disableAnimations: isMotionReduced),
-    child: Directionality(
-      textDirection: TextDirection.ltr,
-      child: Center(child: bounceable),
-    ),
-  ),
-);
+Future<void> _pump({required WidgetTester tester, required RawBounceable bounceable, bool isMotionReduced = false}) =>
+    tester.pumpWidget(
+      MediaQuery(
+        data: MediaQueryData(size: const Size(400, 600), disableAnimations: isMotionReduced),
+        child: Directionality(
+          textDirection: TextDirection.ltr,
+          child: Center(child: bounceable),
+        ),
+      ),
+    );
 
 RawBounceable _bounceable({
   VoidCallback? onTap,
@@ -82,7 +83,10 @@ void main() {
   testWidgets('onTapDown and onTapUp are called without onTap', (tester) async {
     // Arrange
     final calls = <String>[];
-    await _pump(tester, _bounceable(onTapDown: () => calls.add('down'), onTapUp: () => calls.add('up')));
+    await _pump(
+      tester: tester,
+      bounceable: _bounceable(onTapDown: () => calls.add('down'), onTapUp: () => calls.add('up')),
+    );
 
     // Act
     await tester.tap(find.byKey(_child));
@@ -94,7 +98,10 @@ void main() {
 
   testWidgets('a held press shrinks the child to its scale, and the release brings it back', (tester) async {
     // Arrange
-    await _pump(tester, _bounceable(onTap: () {}, scale: 0.9));
+    await _pump(
+      tester: tester,
+      bounceable: _bounceable(onTap: () {}, scale: 0.9),
+    );
 
     // Act
     final gesture = await _hold(tester);
@@ -109,7 +116,10 @@ void main() {
 
   testWidgets('shrinks in the duration it is given', (tester) async {
     // Arrange
-    await _pump(tester, _bounceable(onTap: () {}, duration: const Duration(milliseconds: 400)));
+    await _pump(
+      tester: tester,
+      bounceable: _bounceable(onTap: () {}, duration: const Duration(milliseconds: 400)),
+    );
     final gesture = await tester.startGesture(tester.getCenter(find.byKey(_child)));
     await tester.pump(kPressTimeout);
 
@@ -129,7 +139,10 @@ void main() {
   testWidgets('a quick tap runs onTap and bounces back to rest', (tester) async {
     // Arrange
     var taps = 0;
-    await _pump(tester, _bounceable(onTap: () => taps++));
+    await _pump(
+      tester: tester,
+      bounceable: _bounceable(onTap: () => taps++),
+    );
 
     // Act
     await tester.tap(find.byKey(_child));
@@ -147,7 +160,10 @@ void main() {
   testWidgets('a long press calls onLongPress and ends at rest', (tester) async {
     // Arrange
     var longPresses = 0;
-    await _pump(tester, _bounceable(onLongPress: () => longPresses++));
+    await _pump(
+      tester: tester,
+      bounceable: _bounceable(onLongPress: () => longPresses++),
+    );
 
     // Act
     await tester.longPress(find.byKey(_child));
@@ -160,7 +176,7 @@ void main() {
 
   testWidgets('without callbacks the child ignores presses and keeps its size', (tester) async {
     // Arrange
-    await _pump(tester, _bounceable());
+    await _pump(tester: tester, bounceable: _bounceable());
 
     // Act
     final gesture = await _hold(tester);
@@ -174,7 +190,10 @@ void main() {
   testWidgets('a disabled child fades, keeps its size and runs nothing', (tester) async {
     // Arrange
     var taps = 0;
-    await _pump(tester, _bounceable(onTap: () => taps++, isEnabled: false));
+    await _pump(
+      tester: tester,
+      bounceable: _bounceable(onTap: () => taps++, isEnabled: false),
+    );
 
     // Act
     final gesture = await _hold(tester);
@@ -191,7 +210,11 @@ void main() {
   testWidgets('keeps its size when the system asks for less motion, and still runs onTap', (tester) async {
     // Arrange
     var taps = 0;
-    await _pump(tester, _bounceable(onTap: () => taps++), isMotionReduced: true);
+    await _pump(
+      tester: tester,
+      bounceable: _bounceable(onTap: () => taps++),
+      isMotionReduced: true,
+    );
 
     // Act
     final gesture = await _hold(tester);
@@ -206,7 +229,10 @@ void main() {
 
   testWidgets('shows a hand on a computer, and the disabled cursor it is given once disabled', (tester) async {
     // Arrange
-    await _pump(tester, _bounceable(onTap: () {}));
+    await _pump(
+      tester: tester,
+      bounceable: _bounceable(onTap: () {}),
+    );
     final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
     addTearDown(mouse.removePointer);
     await mouse.addPointer(location: Offset.zero);
@@ -216,8 +242,8 @@ void main() {
 
     // Act
     await _pump(
-      tester,
-      RawBounceable(
+      tester: tester,
+      bounceable: RawBounceable(
         onTap: () {},
         isEnabled: false,
         disabledCursor: SystemMouseCursors.forbidden,
@@ -233,7 +259,10 @@ void main() {
 
   testWidgets('handles no mouse and no cursor on a phone', (tester) async {
     // Act
-    await _pump(tester, _bounceable(onTap: () {}));
+    await _pump(
+      tester: tester,
+      bounceable: _bounceable(onTap: () {}),
+    );
 
     // Assert
     expect(find.descendant(of: find.byType(RawBounceable), matching: find.byType(MouseRegion)), findsNothing);
@@ -252,8 +281,8 @@ void main() {
       ),
     );
     await _pump(
-      tester,
-      RawBounceable(
+      tester: tester,
+      bounceable: RawBounceable(
         onTap: () {},
         isHapticFeedbackOn: false,
         style: style,
@@ -286,7 +315,7 @@ void main() {
       ),
       child: const ColoredBox(key: _child, color: Color(0xFF000000), child: SizedBox.square(dimension: 100)),
     );
-    await _pump(tester, bounceable(const MotionSpec.themed(SpringToken.slowSpatial)));
+    await _pump(tester: tester, bounceable: bounceable(const MotionSpec.themed(SpringToken.slowSpatial)));
 
     // Act
     final themed = tester.state<State<RawSurface>>(find.byType(RawSurface));
@@ -295,7 +324,10 @@ void main() {
     await tester.pumpAndSettle();
     await gesture.up();
     await tester.pumpAndSettle();
-    await _pump(tester, bounceable(const MotionSpec.spring(duration: Duration(milliseconds: 300))));
+    await _pump(
+      tester: tester,
+      bounceable: bounceable(const MotionSpec.spring(duration: Duration(milliseconds: 300))),
+    );
 
     // Assert
     expect(themed.mounted, isTrue);

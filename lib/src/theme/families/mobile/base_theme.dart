@@ -100,11 +100,8 @@ abstract base class BaseTheme extends FamilyTheme<BaseFonts, BaseInteraction> {
   /// the system.
   static const BaseTheme standard = _StandardTheme();
 
-  /// The theme of the app, from its thirteen parts: its [colors], its
-  /// [fonts], its [interaction], its [spacing], its [radii], its
-  /// [borders], its [shadows], its [opacities], its [sizes], its
-  /// [durations], its [easings], its [layout] and its [transitions],
-  /// and its [springs], the springs of Material 3 when not given.
+  /// The theme of the app, from the parts it draws with: its `colors`, its `fonts`, its `interaction` and its
+  /// `transitions`, and its `springs`, the springs of Material 3 when not given.
   const BaseTheme({
     required super.colors,
     required super.fonts,

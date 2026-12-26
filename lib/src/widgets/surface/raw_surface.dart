@@ -278,7 +278,6 @@ final class _RawSurfaceState extends State<RawSurface> with TickerProviderStateM
   DateTime? _lastTap;
   bool _isRepeated = false;
   bool _isKeyHandlerAdded = false;
-
   static const double _textScaleProbe = 16;
 
   Style get _style => widget.style;

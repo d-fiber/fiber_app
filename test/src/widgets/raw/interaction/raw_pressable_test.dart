@@ -44,7 +44,7 @@ const Color _hovered = Color(0x14FA062B);
 const Color _focused = Color(0x1FFA062B);
 const Color _none = Color(0x00000000);
 
-Future<void> _pump(WidgetTester tester, Widget pressable) => tester.pumpWidget(
+Future<void> _pump({required WidgetTester tester, required Widget pressable}) => tester.pumpWidget(
   MediaQuery(
     data: const MediaQueryData(size: Size(400, 600)),
     child: Directionality(
@@ -126,8 +126,8 @@ void main() {
     // Arrange
     final calls = <String>[];
     await _pump(
-      tester,
-      _pressable(
+      tester: tester,
+      pressable: _pressable(
         onTap: () => calls.add('tap'),
         onLongPress: () => calls.add('long'),
         onDoubleTap: () => calls.add('double'),
@@ -150,7 +150,10 @@ void main() {
 
   testWidgets('lays the pressed color over the child while it is held, and nothing once released', (tester) async {
     // Arrange
-    await _pump(tester, _pressable(onTap: () {}));
+    await _pump(
+      tester: tester,
+      pressable: _pressable(onTap: () {}),
+    );
     final before = _overlayOf(tester);
 
     // Act
@@ -168,7 +171,10 @@ void main() {
 
   testWidgets('lays the hovered color while the mouse is over it, and shows a hand', (tester) async {
     // Arrange
-    await _pump(tester, _pressable(onTap: () {}));
+    await _pump(
+      tester: tester,
+      pressable: _pressable(onTap: () {}),
+    );
     final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
     addTearDown(mouse.removePointer);
     await mouse.addPointer(location: Offset.zero);
@@ -185,7 +191,10 @@ void main() {
   testWidgets('lays the focused color once the keyboard reaches it, and runs onTap with Enter', (tester) async {
     // Arrange
     var taps = 0;
-    await _pump(tester, _pressable(onTap: () => taps++));
+    await _pump(
+      tester: tester,
+      pressable: _pressable(onTap: () => taps++),
+    );
 
     // Act
     await tester.sendKeyEvent(LogicalKeyboardKey.tab);
@@ -201,11 +210,17 @@ void main() {
 
   testWidgets('a disabled surface shows the arrow on a computer, or the cursor it is given', (tester) async {
     // Arrange
-    await _pump(tester, _pressable(onTap: () {}, isEnabled: false));
+    await _pump(
+      tester: tester,
+      pressable: _pressable(onTap: () {}, isEnabled: false),
+    );
     final basic = await _cursorOver(tester);
 
     // Act
-    await _pump(tester, _pressable(onTap: () {}, isEnabled: false, disabledCursor: SystemMouseCursors.forbidden));
+    await _pump(
+      tester: tester,
+      pressable: _pressable(onTap: () {}, isEnabled: false, disabledCursor: SystemMouseCursors.forbidden),
+    );
     await tester.pump();
 
     // Assert
@@ -215,7 +230,7 @@ void main() {
 
   testWidgets('a surface without any action leaves the cursor of the widgets under it', (tester) async {
     // Arrange
-    await _pump(tester, _pressable());
+    await _pump(tester: tester, pressable: _pressable());
 
     // Act
     final cursor = await _cursorOver(tester);
@@ -233,8 +248,8 @@ void main() {
   testWidgets('a phone handles no mouse and no cursor, enabled or not', (tester) async {
     // Act
     await _pump(
-      tester,
-      Column(
+      tester: tester,
+      pressable: Column(
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[
           _pressable(onTap: () {}),
@@ -254,7 +269,10 @@ void main() {
   testWidgets('a phone with a keyboard still shows the focus and runs onTap with Enter', (tester) async {
     // Arrange
     var taps = 0;
-    await _pump(tester, _pressable(onTap: () => taps++));
+    await _pump(
+      tester: tester,
+      pressable: _pressable(onTap: () => taps++),
+    );
 
     // Act
     await tester.sendKeyEvent(LogicalKeyboardKey.tab);
@@ -272,7 +290,10 @@ void main() {
     // Arrange
     final semantics = tester.ensureSemantics();
     var taps = 0;
-    await _pump(tester, _pressable(onTap: () => taps++, isEnabled: false));
+    await _pump(
+      tester: tester,
+      pressable: _pressable(onTap: () => taps++, isEnabled: false),
+    );
 
     // Act
     await tester.tap(find.byKey(_child), warnIfMissed: false);
@@ -290,7 +311,10 @@ void main() {
     // Arrange
     final semantics = tester.ensureSemantics();
     var taps = 0;
-    await _pump(tester, _pressable(onTap: () => taps++));
+    await _pump(
+      tester: tester,
+      pressable: _pressable(onTap: () => taps++),
+    );
 
     // Act
     tester.semantics.tap(find.semantics.byAction(SemanticsAction.tap));
@@ -306,7 +330,7 @@ void main() {
 
   testWidgets('without any action it does not react and keeps its look', (tester) async {
     // Arrange
-    await _pump(tester, _pressable());
+    await _pump(tester: tester, pressable: _pressable());
 
     // Act
     final gesture = await tester.startGesture(tester.getCenter(find.byKey(_child)));
@@ -322,7 +346,10 @@ void main() {
   testWidgets('a tap makes a phone vibrate', (tester) async {
     // Arrange
     final vibrations = _recordVibrations(tester);
-    await _pump(tester, _pressable(onTap: () {}, isHapticFeedbackOn: true));
+    await _pump(
+      tester: tester,
+      pressable: _pressable(onTap: () {}, isHapticFeedbackOn: true),
+    );
 
     // Act
     await tester.tap(find.byKey(_child));
@@ -334,7 +361,10 @@ void main() {
   testWidgets('a tap makes no computer vibrate', (tester) async {
     // Arrange
     final vibrations = _recordVibrations(tester);
-    await _pump(tester, _pressable(onTap: () {}, isHapticFeedbackOn: true));
+    await _pump(
+      tester: tester,
+      pressable: _pressable(onTap: () {}, isHapticFeedbackOn: true),
+    );
 
     // Act
     await tester.tap(find.byKey(_child));
@@ -346,7 +376,10 @@ void main() {
   testWidgets('a surface that asks for no vibration gives none', (tester) async {
     // Arrange
     final vibrations = _recordVibrations(tester);
-    await _pump(tester, _pressable(onTap: () {}));
+    await _pump(
+      tester: tester,
+      pressable: _pressable(onTap: () {}),
+    );
 
     // Act
     await tester.tap(find.byKey(_child));
@@ -358,8 +391,8 @@ void main() {
   testWidgets('takes the size given, else the one of its child, at least its smallest side', (tester) async {
     // Act
     await _pump(
-      tester,
-      Column(
+      tester: tester,
+      pressable: Column(
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[
           _pressable(width: 200, height: 60, color: const Color(0xFF00FF00)),
@@ -384,7 +417,10 @@ void main() {
     ) async {
       // Arrange
       showFamily(family);
-      await _pump(tester, _pressable(onTap: () {}));
+      await _pump(
+        tester: tester,
+        pressable: _pressable(onTap: () {}),
+      );
 
       // Act
       final cursor = await _cursorOver(tester);
@@ -400,7 +436,10 @@ void main() {
     // Arrange
     showFamily(PlatformFamily.mobile);
     final vibrations = _recordVibrations(tester);
-    await _pump(tester, _pressable(onTap: () {}, isHapticFeedbackOn: true));
+    await _pump(
+      tester: tester,
+      pressable: _pressable(onTap: () {}, isHapticFeedbackOn: true),
+    );
 
     // Act
     await tester.tap(find.byKey(_child));
@@ -427,8 +466,8 @@ void main() {
       effects: EffectsFacet(opacity: States(normal: 1, disabled: 0.2)),
     );
     await _pump(
-      tester,
-      RawPressable(
+      tester: tester,
+      pressable: RawPressable(
         onTap: () {},
         style: style,
         child: const SizedBox(key: _child, width: 10, height: 10),
@@ -442,8 +481,8 @@ void main() {
     await gesture.up();
     await tester.pump();
     await _pump(
-      tester,
-      RawPressable(
+      tester: tester,
+      pressable: RawPressable(
         onTap: () {},
         isEnabled: false,
         style: style,
@@ -470,8 +509,8 @@ void main() {
       ),
     );
     await _pump(
-      tester,
-      RawPressable(
+      tester: tester,
+      pressable: RawPressable(
         onTap: () {},
         onLongPress: () {},
         style: style,
@@ -496,17 +535,17 @@ void main() {
         cursor: States(normal: SystemMouseCursors.grab, disabled: SystemMouseCursors.forbidden),
       ),
     );
-    Widget pressable({required bool isEnabled}) => RawPressable(
+    Widget pressable(bool isEnabled) => RawPressable(
       onTap: () {},
       isEnabled: isEnabled,
       style: style,
       child: const SizedBox(key: _child, width: 100, height: 40),
     );
-    await _pump(tester, pressable(isEnabled: true));
+    await _pump(tester: tester, pressable: pressable(true));
 
     // Act
     final enabled = await _cursorOver(tester);
-    await _pump(tester, pressable(isEnabled: false));
+    await _pump(tester: tester, pressable: pressable(false));
     await tester.pump();
     final disabled = RendererBinding.instance.mouseTracker.debugDeviceActiveCursor(1);
 

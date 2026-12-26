@@ -33,7 +33,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 const Color _line = Color(0xFF2B303B);
 
-Future<void> _pump(WidgetTester tester, Widget child) => tester.pumpWidget(
+Future<void> _pump({required WidgetTester tester, required Widget child}) => tester.pumpWidget(
   Directionality(
     textDirection: TextDirection.ltr,
     child: Center(child: SizedBox(width: 200, height: 100, child: child)),
@@ -44,7 +44,10 @@ void main() {
   group('RawGap', () {
     testWidgets('takes its extent down a column and no width', (tester) async {
       // Act
-      await _pump(tester, const Column(mainAxisSize: MainAxisSize.min, children: <Widget>[RawGap(extent: 12)]));
+      await _pump(
+        tester: tester,
+        child: const Column(mainAxisSize: MainAxisSize.min, children: <Widget>[RawGap(extent: 12)]),
+      );
 
       // Assert
       expect(tester.getSize(find.byType(RawGap)), const Size(0, 12));
@@ -53,8 +56,8 @@ void main() {
     testWidgets('takes its extent along a row when horizontal', (tester) async {
       // Act
       await _pump(
-        tester,
-        const Row(
+        tester: tester,
+        child: const Row(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[RawGap(extent: 8, axis: Axis.horizontal)],
         ),
@@ -69,8 +72,8 @@ void main() {
     testWidgets('draws a line across a column with its space above and under it', (tester) async {
       // Act
       await _pump(
-        tester,
-        const Column(
+        tester: tester,
+        child: const Column(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[RawSeparator(color: _line, space: 16, indent: 10)],
         ),
@@ -86,8 +89,8 @@ void main() {
     testWidgets('draws a line down a row when horizontal', (tester) async {
       // Act
       await _pump(
-        tester,
-        const Row(
+        tester: tester,
+        child: const Row(
           children: <Widget>[RawSeparator(color: _line, thickness: 2, space: 4, axis: Axis.horizontal)],
         ),
       );

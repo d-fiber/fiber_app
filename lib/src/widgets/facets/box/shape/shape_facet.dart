@@ -36,7 +36,7 @@ import 'package:fiber_parity/fiber_parity.dart';
 /// The outline also cuts the content, draws the border and the focus ring, and answers a touch:
 ///
 /// ```dart
-/// ShapeFacet(shape: States<Shape>.all(RoundedShape(radius: BorderRadius.circular(Theme.radii.medium))));
+/// ShapeFacet(shape: States<Shape>.all(RoundedShape(BorderRadius.circular(Theme.radii.medium))));
 /// ```
 final class ShapeFacet with Parity {
   /// The outline, per state.
