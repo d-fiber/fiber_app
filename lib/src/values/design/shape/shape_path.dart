@@ -47,7 +47,7 @@ import 'package:flutter/widgets.dart';
 ///   void props(ParityProps props) {}
 /// }
 ///
-/// const PathShape(path: TicketPath());
+/// const PathShape(TicketPath());
 /// ```
 abstract base class ShapePath with Parity {
   /// An outline.

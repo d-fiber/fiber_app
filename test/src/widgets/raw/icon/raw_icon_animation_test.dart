@@ -43,8 +43,8 @@ const Duration _duration = Duration(milliseconds: 300);
 
 /// The icon [icon] with [animation], played by [animateOn], under a system
 /// that asks for less motion when [isMotionReduced].
-Future<void> _pump(
-  WidgetTester tester, {
+Future<void> _pump({
+  required WidgetTester tester,
   required IconAnimation? animation,
   Object? animateOn,
   IconGlyph icon = _heart,
@@ -82,7 +82,7 @@ void main() {
 
       testWidgets('stays still on its first build', (tester) async {
         // Act
-        await _pump(tester, animation: pop, animateOn: 0);
+        await _pump(tester: tester, animation: pop, animateOn: 0);
 
         // Assert
         expect(_transforms, findsOneWidget);
@@ -91,10 +91,10 @@ void main() {
 
       testWidgets('grows to 125 %, dips to 95 % and settles when the value changes', (tester) async {
         // Arrange
-        await _pump(tester, animation: pop, animateOn: 0);
+        await _pump(tester: tester, animation: pop, animateOn: 0);
 
         // Act
-        await _pump(tester, animation: pop, animateOn: 1);
+        await _pump(tester: tester, animation: pop, animateOn: 1);
         await tester.pump(_duration * 0.35);
         final peak = _motionScaleOf(tester);
         await tester.pump(_duration * 0.3);
@@ -110,10 +110,10 @@ void main() {
 
       testWidgets('does not play when the value stays the same', (tester) async {
         // Arrange
-        await _pump(tester, animation: pop, animateOn: 0);
+        await _pump(tester: tester, animation: pop, animateOn: 0);
 
         // Act
-        await _pump(tester, animation: pop, animateOn: 0, icon: _heartFill);
+        await _pump(tester: tester, animation: pop, animateOn: 0, icon: _heartFill);
 
         // Assert
         expect(tester.hasRunningAnimations, isFalse);
@@ -122,12 +122,12 @@ void main() {
 
       testWidgets('plays again from its start when the value changes while it plays', (tester) async {
         // Arrange
-        await _pump(tester, animation: pop, animateOn: 0);
-        await _pump(tester, animation: pop, animateOn: 1);
+        await _pump(tester: tester, animation: pop, animateOn: 0);
+        await _pump(tester: tester, animation: pop, animateOn: 1);
         await tester.pump(_duration * 0.8);
 
         // Act
-        await _pump(tester, animation: pop, animateOn: 2);
+        await _pump(tester: tester, animation: pop, animateOn: 2);
         await tester.pump(_duration * 0.35);
 
         // Assert
@@ -139,10 +139,10 @@ void main() {
       testWidgets('swells to 115 % and fades to 60 % once, then rests', (tester) async {
         // Arrange
         const pulse = IconAnimation.pulse(duration: _duration);
-        await _pump(tester, animation: pulse, animateOn: false);
+        await _pump(tester: tester, animation: pulse, animateOn: false);
 
         // Act
-        await _pump(tester, animation: pulse, animateOn: true);
+        await _pump(tester: tester, animation: pulse, animateOn: true);
         await tester.pump(_duration * 0.5);
         final scale = _motionScaleOf(tester);
         final opacity = tester.widget<Opacity>(find.byType(Opacity)).opacity;
@@ -160,7 +160,7 @@ void main() {
         const pulse = IconAnimation.pulse(duration: _duration, isRepeating: true);
 
         // Act
-        await _pump(tester, animation: pulse);
+        await _pump(tester: tester, animation: pulse);
         await tester.pump(_duration * 2.5);
 
         // Assert
@@ -170,11 +170,14 @@ void main() {
 
       testWidgets('stops at rest once the icon is given no repeating pulse', (tester) async {
         // Arrange
-        await _pump(tester, animation: const IconAnimation.pulse(duration: _duration, isRepeating: true));
+        await _pump(
+          tester: tester,
+          animation: const IconAnimation.pulse(duration: _duration, isRepeating: true),
+        );
         await tester.pump(_duration * 0.5);
 
         // Act
-        await _pump(tester, animation: null);
+        await _pump(tester: tester, animation: null);
 
         // Assert
         expect(tester.hasRunningAnimations, isFalse);
@@ -184,11 +187,17 @@ void main() {
 
       testWidgets('stops at rest once the icon is given a pulse that plays once', (tester) async {
         // Arrange
-        await _pump(tester, animation: const IconAnimation.pulse(duration: _duration, isRepeating: true));
+        await _pump(
+          tester: tester,
+          animation: const IconAnimation.pulse(duration: _duration, isRepeating: true),
+        );
         await tester.pump(_duration * 0.5);
 
         // Act
-        await _pump(tester, animation: const IconAnimation.pulse(duration: _duration));
+        await _pump(
+          tester: tester,
+          animation: const IconAnimation.pulse(duration: _duration),
+        );
 
         // Assert
         expect(tester.hasRunningAnimations, isFalse);
@@ -202,10 +211,10 @@ void main() {
 
       testWidgets('turns the icon before away, then the new icon in', (tester) async {
         // Arrange
-        await _pump(tester, animation: flip, animateOn: false);
+        await _pump(tester: tester, animation: flip, animateOn: false);
 
         // Act
-        await _pump(tester, animation: flip, animateOn: true, icon: _heartFill);
+        await _pump(tester: tester, animation: flip, animateOn: true, icon: _heartFill);
         await tester.pump(_duration * 0.25);
         final leaving = _glyphOf(tester);
         await tester.pump(_duration * 0.5);
@@ -221,10 +230,10 @@ void main() {
 
       testWidgets('turns the icon around its vertical axis', (tester) async {
         // Arrange
-        await _pump(tester, animation: flip, animateOn: false);
+        await _pump(tester: tester, animation: flip, animateOn: false);
 
         // Act
-        await _pump(tester, animation: flip, animateOn: true, icon: _heartFill);
+        await _pump(tester: tester, animation: flip, animateOn: true, icon: _heartFill);
         await tester.pump(_duration * 0.25);
 
         // Assert
@@ -237,10 +246,10 @@ void main() {
       testWidgets('bursts in the color of the icon behind it', (tester) async {
         // Arrange
         const particles = IconAnimation.particles(duration: _duration);
-        await _pump(tester, animation: particles, animateOn: false);
+        await _pump(tester: tester, animation: particles, animateOn: false);
 
         // Act
-        await _pump(tester, animation: particles, animateOn: true);
+        await _pump(tester: tester, animation: particles, animateOn: true);
         await tester.pump(_duration * 0.4);
 
         // Assert
@@ -254,8 +263,8 @@ void main() {
       testWidgets('takes the burst away once it ends', (tester) async {
         // Arrange
         const particles = IconAnimation.particles(duration: _duration);
-        await _pump(tester, animation: particles, animateOn: false);
-        await _pump(tester, animation: particles, animateOn: true);
+        await _pump(tester: tester, animation: particles, animateOn: false);
+        await _pump(tester: tester, animation: particles, animateOn: true);
         await tester.pump(_duration * 0.5);
 
         // Act
@@ -269,10 +278,10 @@ void main() {
       testWidgets('bursts in the color it is given', (tester) async {
         // Arrange
         const particles = IconAnimation.particles(duration: _duration, color: Color(0xFF00FF00));
-        await _pump(tester, animation: particles, animateOn: 0);
+        await _pump(tester: tester, animation: particles, animateOn: 0);
 
         // Act
-        await _pump(tester, animation: particles, animateOn: 1);
+        await _pump(tester: tester, animation: particles, animateOn: 1);
         await tester.pump(_duration * 0.5);
 
         // Assert
@@ -299,10 +308,10 @@ void main() {
       testWidgets('shows the final state of a pop at once', (tester) async {
         // Arrange
         const pop = IconAnimation.pop(_duration);
-        await _pump(tester, animation: pop, animateOn: 0, isMotionReduced: true);
+        await _pump(tester: tester, animation: pop, animateOn: 0, isMotionReduced: true);
 
         // Act
-        await _pump(tester, animation: pop, animateOn: 1, isMotionReduced: true);
+        await _pump(tester: tester, animation: pop, animateOn: 1, isMotionReduced: true);
 
         // Assert
         expect(tester.hasRunningAnimations, isFalse);
@@ -312,10 +321,10 @@ void main() {
       testWidgets('shows the new icon of a flip at once', (tester) async {
         // Arrange
         const flip = IconAnimation.flip(_duration);
-        await _pump(tester, animation: flip, animateOn: false, isMotionReduced: true);
+        await _pump(tester: tester, animation: flip, animateOn: false, isMotionReduced: true);
 
         // Act
-        await _pump(tester, animation: flip, animateOn: true, icon: _heartFill, isMotionReduced: true);
+        await _pump(tester: tester, animation: flip, animateOn: true, icon: _heartFill, isMotionReduced: true);
 
         // Assert
         expect(tester.hasRunningAnimations, isFalse);
@@ -325,10 +334,10 @@ void main() {
       testWidgets('bursts no particles', (tester) async {
         // Arrange
         const particles = IconAnimation.particles(duration: _duration);
-        await _pump(tester, animation: particles, animateOn: false, isMotionReduced: true);
+        await _pump(tester: tester, animation: particles, animateOn: false, isMotionReduced: true);
 
         // Act
-        await _pump(tester, animation: particles, animateOn: true, isMotionReduced: true);
+        await _pump(tester: tester, animation: particles, animateOn: true, isMotionReduced: true);
 
         // Assert
         expect(_burst, findsNothing);
@@ -337,7 +346,7 @@ void main() {
       testWidgets('plays no repeating pulse', (tester) async {
         // Act
         await _pump(
-          tester,
+          tester: tester,
           animation: const IconAnimation.pulse(duration: _duration, isRepeating: true),
           isMotionReduced: true,
         );
@@ -350,11 +359,11 @@ void main() {
       testWidgets('stops a play at rest once the system asks for it', (tester) async {
         // Arrange
         const pulse = IconAnimation.pulse(duration: _duration, isRepeating: true);
-        await _pump(tester, animation: pulse);
+        await _pump(tester: tester, animation: pulse);
         await tester.pump(_duration * 0.5);
 
         // Act
-        await _pump(tester, animation: pulse, isMotionReduced: true);
+        await _pump(tester: tester, animation: pulse, isMotionReduced: true);
 
         // Assert
         expect(tester.hasRunningAnimations, isFalse);
@@ -365,8 +374,8 @@ void main() {
     testWidgets('lets its animation go when it leaves the screen while it plays', (tester) async {
       // Arrange
       const pop = IconAnimation.pop(_duration);
-      await _pump(tester, animation: pop, animateOn: 0);
-      await _pump(tester, animation: pop, animateOn: 1);
+      await _pump(tester: tester, animation: pop, animateOn: 0);
+      await _pump(tester: tester, animation: pop, animateOn: 1);
       await tester.pump(_duration * 0.5);
 
       // Act
@@ -379,7 +388,10 @@ void main() {
 
     testWidgets('lets a repeating pulse go when it leaves the screen', (tester) async {
       // Arrange
-      await _pump(tester, animation: const IconAnimation.pulse(duration: _duration, isRepeating: true));
+      await _pump(
+        tester: tester,
+        animation: const IconAnimation.pulse(duration: _duration, isRepeating: true),
+      );
       await tester.pump(_duration * 0.5);
 
       // Act

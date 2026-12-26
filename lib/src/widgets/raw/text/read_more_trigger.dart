@@ -34,7 +34,7 @@ part 'read_more_triggers/custom_read_more_trigger.dart';
 part 'read_more_triggers/icon_read_more_trigger.dart';
 part 'read_more_triggers/text_read_more_trigger.dart';
 
-/// What a [ReadMore.fade] shows under the text to open it: the words of
+/// What a `ReadMore.fade` shows under the text to open it: the words of
 /// `more`, an icon, or a widget of the app.
 ///
 /// ```dart

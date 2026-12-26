@@ -86,52 +86,36 @@ final class IconButtonStyle extends Style
         HasIndicator {
   @override
   final SizingFacet? sizing;
-
   @override
   final SpacingFacet? spacing;
-
   @override
   final ShapeFacet? shape;
-
   @override
   final BackgroundFacet? background;
-
   @override
   final BorderFacet? border;
-
   @override
   final FocusRingFacet? focusRing;
-
   @override
   final ShadowFacet? shadow;
-
   @override
   final ForegroundFacet? foreground;
-
   @override
   final EffectsFacet? effects;
-
   @override
   final FeedbackFacet? feedback;
-
   @override
   final HapticsFacet? haptics;
-
   @override
   final MotionFacet? motion;
-
   @override
   final PointerFacet? pointer;
-
   @override
   final KeyboardFacet? keyboard;
-
   @override
   final ActivationFacet? activation;
-
   @override
   final AccessibilityFacet? accessibility;
-
   @override
   final IndicatorFacet? indicator;
 

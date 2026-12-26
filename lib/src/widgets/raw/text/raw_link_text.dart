@@ -50,7 +50,7 @@ import 'package:flutter/widgets.dart';
 /// and reaches `RawLinkText` only for a style the theme has no name for:
 ///
 /// ```dart
-/// RawLinkText(S.login.help, style: Theme.fonts.body1.copyWith(fontSize: 40), color: Theme.colors.action.link, onTap: openHelp);
+/// RawLinkText(data: S.login.help, style: Theme.fonts.body1.copyWith(fontSize: 40), color: Theme.colors.action.link, onTap: openHelp);
 /// ```
 ///
 /// A disabled link is drawn at half opacity and ignores taps; on desktop

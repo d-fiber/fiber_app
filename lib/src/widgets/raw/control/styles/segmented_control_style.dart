@@ -93,43 +93,30 @@ final class SegmentedControlStyle extends ComposedStyle<SegmentedControlPart>
         HasAccessibility {
   @override
   final SizingFacet? sizing;
-
   @override
   final SpacingFacet? spacing;
-
   @override
   final ShapeFacet? shape;
-
   @override
   final BackgroundFacet? background;
-
   @override
   final BorderFacet? border;
-
   @override
   final FocusRingFacet? focusRing;
-
   @override
   final EffectsFacet? effects;
-
   @override
   final IndicatorFacet? indicator;
-
   @override
   final MotionFacet? motion;
-
   @override
   final HapticsFacet? haptics;
-
   @override
   final SoundFacet? sound;
-
   @override
   final PointerFacet? pointer;
-
   @override
   final KeyboardFacet? keyboard;
-
   @override
   final AccessibilityFacet? accessibility;
 

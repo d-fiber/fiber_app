@@ -55,7 +55,7 @@ import 'package:flutter/painting.dart';
 ///   (success criterion 1.4.8).
 ///
 /// ```dart
-/// DefaultFont.of(PlatformFamily.mobile, platform: DevicePlatform.ios); // 17/22
+/// DefaultFont.of(family: PlatformFamily.mobile, platform: DevicePlatform.ios); // 17/22
 /// ```
 @internal
 final class DefaultFont {

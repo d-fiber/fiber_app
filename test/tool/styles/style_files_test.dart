@@ -37,7 +37,7 @@ import '../../../tool/styles/style_files.dart';
 void main() {
   test('the facets, their mixins, FacetKind and the styles are what fiber_app_spec describes', () {
     // Arrange
-    final styles = StyleFiles(Spec.current, root: Directory.current.path);
+    final styles = StyleFiles(spec: Spec.current, root: Directory.current.path);
 
     // Act
     final files = styles.render();
@@ -51,7 +51,7 @@ void main() {
 
   test('a facet of the description is written with its mixin and exported', () {
     // Arrange
-    final styles = StyleFiles(Spec.current, root: Directory.current.path);
+    final styles = StyleFiles(spec: Spec.current, root: Directory.current.path);
 
     // Act
     final files = styles.render();
@@ -74,7 +74,7 @@ void main() {
 
   test('a composed style extends ComposedStyle after the enum of its parts, and merges and lists each part', () {
     // Arrange
-    final styles = StyleFiles(Spec.current, root: Directory.current.path);
+    final styles = StyleFiles(spec: Spec.current, root: Directory.current.path);
 
     // Act
     final source = styles.render()['lib/src/widgets/raw/control/styles/switch_style.dart']!;

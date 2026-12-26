@@ -44,7 +44,7 @@ import 'package:flutter/widgets.dart';
 /// writes one only for an icon of its own font:
 ///
 /// ```dart
-/// const IconGlyph(IconData(0xe001, fontFamily: 'BrandIcons'), scale: 1.2);
+/// const IconGlyph(data: IconData(0xe001, fontFamily: 'BrandIcons'), scale: 1.2);
 /// ```
 final class IconGlyph with Parity {
   /// The glyph, in its font.

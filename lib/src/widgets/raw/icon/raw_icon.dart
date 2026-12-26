@@ -45,7 +45,7 @@ import 'package:flutter/widgets.dart';
 /// or an icon the generated widget does not give:
 ///
 /// ```dart
-/// RawIcon(FamilyIcons.heartFill.current, size: 64, color: Theme.colors.action.primary);
+/// RawIcon(icon: FamilyIcons.heartFill.current, size: 64, color: Theme.colors.action.primary);
 /// ```
 ///
 /// On mobile and desktop, each icon of `FamilyIcons` is a `MobileValue` or a
@@ -63,7 +63,7 @@ import 'package:flutter/widgets.dart';
 ///
 /// ```dart
 /// RawIcon(
-///   FamilyIcons.heartFill.current,
+///   icon: FamilyIcons.heartFill.current,
 ///   size: 24,
 ///   color: Theme.colors.action.primary,
 ///   animation: IconAnimation.pop(Theme.durations.normal),

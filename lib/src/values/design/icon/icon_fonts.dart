@@ -56,13 +56,10 @@ final class IconFonts {
     IconData(0xe29f, fontFamily: 'YaruIcons', fontPackage: 'fiber_app'),
     IconData(0xe13d, fontFamily: 'lucide', fontPackage: 'flutter_lucide'),
   ];
-
   static bool _isRegistered = false;
-
   static const String _yaruSource =
       'The Yaru icons, drawn by the Ubuntu Yaru team, https://github.com/ubuntu/yaru.dart. '
       'The font is unchanged, except that a release build keeps only the glyphs the app uses.';
-
   static const String _lucideSource = 'The Lucide icons, https://lucide.dev.';
 
   const IconFonts._();

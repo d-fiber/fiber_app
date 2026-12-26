@@ -71,7 +71,6 @@ final class ColorAdjust with Parity {
 
   /// No change.
   static const ColorAdjust identity = ColorAdjust();
-
   static const List<double> _identityMatrix = <double>[1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0];
 
   /// Each value left unset unless given.

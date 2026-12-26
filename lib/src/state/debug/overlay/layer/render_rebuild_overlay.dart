@@ -38,11 +38,11 @@ import 'package:fiber_app/src/state/debug/overlay/painting/overlay_visible_targe
 import 'package:fiber_app/src/state/debug/records/overlay/debug_overlay_changes.dart';
 import 'package:fiber_app/src/state/debug/records/overlay/overlay_events.dart';
 import 'package:fiber_app/src/state/debug/registry/debug_registry.dart';
+import 'package:fiber_app/src/state/debug/support/provider_log_tag.dart';
+import 'package:fiber_log/write.dart' show log;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/rendering.dart';
-import 'package:fiber_app/src/state/debug/support/provider_log_tag.dart';
-import 'package:fiber_log/write.dart' show log;
 
 /// Paints the badges of the rebuild overlay above its child, or alone in an
 /// `OverlayEntry`.

@@ -98,7 +98,7 @@ final class DataClassSource {
         ]).source,
       )
       ..writeln('const $name({')
-      ..writeAll(<String>[for (final field in fields) '${field.isRequired ? 'required ' : ''}this.${field.name},\n'])
+      ..writeAll(fields.map((field) => '${field.isRequired ? 'required ' : ''}this.${field.name},\n').toList())
       ..writeln('});')
       ..writeln()
       ..write(
@@ -130,16 +130,17 @@ final class DataClassSource {
         ]).source,
       )
       ..writeln('$name merge($name? other) => other == null ? this : $name(')
-      ..writeAll(<String>[
-        for (final field in fields)
-          '${field.name}: other.${field.name}${field.isRequired ? '' : ' ?? ${field.name}'},\n',
-      ])
+      ..writeAll(
+        fields
+            .map((field) => '${field.name}: other.${field.name}${field.isRequired ? '' : ' ?? ${field.name}'},\n')
+            .toList(),
+      )
       ..writeln(');')
       ..writeln()
       ..write(DocComment.kept(written.docOf('$name.props'), const <String>[]).source)
       ..writeln('@override')
       ..write('void props(ParityProps props) => props')
-      ..writeAll(<String>[for (final field in fields) "..value(name: '${field.name}', value: ${field.name})"])
+      ..writeAll(fields.map((field) => "..value(name: '${field.name}', value: ${field.name})").toList())
       ..writeln(';')
       ..writeln('}');
     return buffer.toString();
@@ -162,7 +163,7 @@ final class FacetMixinSource {
   final WrittenFile written;
 
   /// The mixin of [facet].
-  const FacetMixinSource(this.facet, {required this.written});
+  const FacetMixinSource({required this.facet, required this.written});
 
   /// The declaration of the mixin, without the imports.
   String get declaration {
@@ -220,7 +221,7 @@ final class FacetKindSource {
   final WrittenFile written;
 
   /// The enum of [facets].
-  const FacetKindSource(this.facets, {required this.written});
+  const FacetKindSource({required this.facets, required this.written});
 
   /// The declaration of the enum, without the imports.
   String get declaration {

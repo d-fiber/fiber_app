@@ -63,12 +63,12 @@ void main() {
     // Act
     await pumpSurface(
       tester: tester,
-      surface: RawSwitch(isOn: false, onChanged: (isOn) {}, style: _style),
+      surface: RawSwitch(isOn: false, onChanged: (_) {}, style: _style),
     );
     final sized = tester.getSize(find.byType(RawSwitch));
     await pumpSurface(
       tester: tester,
-      surface: RawSwitch(isOn: false, onChanged: (isOn) {}, style: const SwitchStyle()),
+      surface: RawSwitch(isOn: false, onChanged: (_) {}, style: const SwitchStyle()),
     );
 
     // Assert
@@ -168,7 +168,7 @@ void main() {
     // Act
     await pumpSurface(
       tester: tester,
-      surface: RawSwitch(isOn: true, onChanged: (isOn) {}, style: _style, semanticLabel: 'Sync'),
+      surface: RawSwitch(isOn: true, onChanged: (_) {}, style: _style, semanticLabel: 'Sync'),
     );
 
     // Assert
@@ -185,14 +185,14 @@ void main() {
     final calls = recordPlatformCalls(tester);
     await pumpSurface(
       tester: tester,
-      surface: RawSwitch(isOn: false, onChanged: (isOn) {}, style: _style),
+      surface: RawSwitch(isOn: false, onChanged: (_) {}, style: _style),
     );
 
     // Act
     await tester.tap(find.byType(RawSwitch));
     await pumpSurface(
       tester: tester,
-      surface: RawSwitch(isOn: true, onChanged: (isOn) {}, style: _style),
+      surface: RawSwitch(isOn: true, onChanged: (_) {}, style: _style),
     );
     await tester.tap(find.byType(RawSwitch));
     await tester.pumpAndSettle();
@@ -211,7 +211,7 @@ void main() {
     final calls = recordPlatformCalls(tester);
     await pumpSurface(
       tester: tester,
-      surface: RawSwitch(isOn: true, onChanged: (isOn) {}, style: _style),
+      surface: RawSwitch(isOn: true, onChanged: (_) {}, style: _style),
     );
 
     // Act
@@ -226,7 +226,7 @@ void main() {
     // Act
     await pumpSurface(
       tester: tester,
-      surface: RawSwitch(isOn: true, onChanged: (isOn) {}, style: _style),
+      surface: RawSwitch(isOn: true, onChanged: (_) {}, style: _style),
     );
 
     // Assert
@@ -242,7 +242,7 @@ void main() {
       tester: tester,
       surface: RawSwitch(
         isOn: true,
-        onChanged: (isOn) {},
+        onChanged: (_) {},
         style: _style.copyWith(
           indicator: () => const IndicatorFacet(isOnOffLabelsShown: true),
           mark: () => const ControlPartStyle(sizing: SizingFacet(width: 2, height: 10)),

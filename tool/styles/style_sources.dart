@@ -52,7 +52,7 @@ final class StyleClassSource {
   final WrittenFile written;
 
   /// The class of [style], whose facets are [facets].
-  const StyleClassSource(this.style, {required this.facets, required this.written});
+  const StyleClassSource({required this.style, required this.facets, required this.written});
 
   /// The name of the enum of the parts of a composed style: `SwitchPart` for `SwitchStyle`.
   static String partEnumOf(StyleSpec style) =>
@@ -66,7 +66,9 @@ final class StyleClassSource {
     final buffer = StringBuffer();
     if (style.isComposed) {
       buffer
-        ..write(DocComment.kept(written.docOf(partEnum), DocComment.wrap('The parts of a [$name].', indent: 0)).source)
+        ..write(
+          DocComment.kept(written.docOf(partEnum), DocComment.wrap(text: 'The parts of a [$name].', indent: 0)).source,
+        )
         ..writeln('enum $partEnum {');
       for (final part in parts) {
         buffer
@@ -107,7 +109,7 @@ final class StyleClassSource {
         ]).source,
       )
       ..writeln('const $name({')
-      ..writeAll(<String>[for (final member in members) 'this.$member,\n'])
+      ..writeAll(members.map((member) => 'this.$member,\n').toList())
       ..writeln('});')
       ..writeln()
       ..write(
@@ -121,30 +123,31 @@ final class StyleClassSource {
         for (final part in parts) '${part.style}? Function()? ${part.name},\n',
       ])
       ..writeln('}) => $name(')
-      ..writeAll(<String>[for (final member in members) '$member: $member == null ? this.$member : $member(),\n'])
+      ..writeAll(members.map((member) => '$member: $member == null ? this.$member : $member(),\n').toList())
       ..writeln(');')
       ..writeln()
       ..write(
         DocComment.kept(
           written.docOf('$name.merge'),
           DocComment.wrap(
-            'This style with the facets of [other] merged over it, field by field: a field [other] sets wins, a '
-            'field it leaves null keeps this one.',
+            text:
+                'This style with the facets of [other] merged over it, field by field: a field [other] sets wins, a '
+                'field it leaves null keeps this one.',
             indent: 2,
           ),
         ).source,
       )
       ..writeln('$name merge($name? other) => other == null ? this : $name(')
-      ..writeAll(<String>[for (final member in members) '$member: $member?.merge(other.$member) ?? other.$member,\n'])
+      ..writeAll(members.map((member) => '$member: $member?.merge(other.$member) ?? other.$member,\n').toList())
       ..writeln(');');
     if (style.isComposed) {
       buffer
         ..writeln()
         ..writeln('@override')
         ..writeln('List<Part<$partEnum>> get parts => <Part<$partEnum>>[')
-        ..writeAll(<String>[
-          for (final part in parts) 'if (${part.name} case final ${part.name}?) ${_partOf(partEnum, part.name)},\n',
-        ])
+        ..writeAll(
+          parts.map((part) => 'if (${part.name} case final ${part.name}?) ${_partOf(partEnum, part.name)},\n').toList(),
+        )
         ..writeln('];');
     }
     buffer.writeln('}');
@@ -179,11 +182,11 @@ final class NewEnumSource {
   /// The declaration of the enum.
   String get declaration {
     final buffer = StringBuffer()
-      ..write(DocComment(DocComment.wrap(value.doc, indent: 0)).source)
+      ..write(DocComment(DocComment.wrap(text: value.doc, indent: 0)).source)
       ..writeln('enum ${value.name} {');
     for (final constant in value.values) {
       buffer
-        ..write(DocComment(DocComment.wrap(constant.doc, indent: 2)).source)
+        ..write(DocComment(DocComment.wrap(text: constant.doc, indent: 2)).source)
         ..writeln('${constant.name},')
         ..writeln();
     }

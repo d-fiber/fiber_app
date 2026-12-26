@@ -33,14 +33,21 @@ import 'package:flutter_test/flutter_test.dart';
 final class _BadgeStyle extends Style with HasShape, HasBackground, HasBorder {
   @override
   final ShapeFacet? shape;
-
   @override
   final BackgroundFacet? background;
-
   @override
   final BorderFacet? border;
 
   const _BadgeStyle({this.shape, this.background, this.border});
+
+  @override
+  void props(ParityProps props) {
+    super.props(props);
+    props
+      ..value(name: 'shape', value: shape)
+      ..value(name: 'background', value: background)
+      ..value(name: 'border', value: border);
+  }
 }
 
 final class _EveryStyle extends Style
@@ -59,37 +66,26 @@ final class _EveryStyle extends Style
         HasPlaceholder {
   @override
   final SizingFacet? sizing;
-
   @override
   final SpacingFacet? spacing;
-
   @override
   final LayoutFacet? layout;
-
   @override
   final ShapeFacet? shape;
-
   @override
   final BackgroundFacet? background;
-
   @override
   final BorderFacet? border;
-
   @override
   final FocusRingFacet? focusRing;
-
   @override
   final ShadowFacet? shadow;
-
   @override
   final EffectsFacet? effects;
-
   @override
   final GridFacet? grid;
-
   @override
   final TableFacet? table;
-
   @override
   final PlaceholderFacet? placeholder;
 
@@ -107,6 +103,24 @@ final class _EveryStyle extends Style
     this.table,
     this.placeholder,
   });
+
+  @override
+  void props(ParityProps props) {
+    super.props(props);
+    props
+      ..value(name: 'sizing', value: sizing)
+      ..value(name: 'spacing', value: spacing)
+      ..value(name: 'layout', value: layout)
+      ..value(name: 'shape', value: shape)
+      ..value(name: 'background', value: background)
+      ..value(name: 'border', value: border)
+      ..value(name: 'focusRing', value: focusRing)
+      ..value(name: 'shadow', value: shadow)
+      ..value(name: 'effects', value: effects)
+      ..value(name: 'grid', value: grid)
+      ..value(name: 'table', value: table)
+      ..value(name: 'placeholder', value: placeholder);
+  }
 }
 
 final class _EveryContentStyle extends Style
@@ -127,43 +141,30 @@ final class _EveryContentStyle extends Style
         HasSharedTransition {
   @override
   final ForegroundFacet? foreground;
-
   @override
   final TypographyFacet? typography;
-
   @override
   final FeedbackFacet? feedback;
-
   @override
   final HapticsFacet? haptics;
-
   @override
   final MotionFacet? motion;
-
   @override
   final PointerFacet? pointer;
-
   @override
   final KeyboardFacet? keyboard;
-
   @override
   final ActivationFacet? activation;
-
   @override
   final AccessibilityFacet? accessibility;
-
   @override
   final SoundFacet? sound;
-
   @override
   final SymbolFacet? symbol;
-
   @override
   final AttentionFacet? attention;
-
   @override
   final StateEventFacet? stateEvent;
-
   @override
   final SharedTransitionFacet? sharedTransition;
 
@@ -183,6 +184,26 @@ final class _EveryContentStyle extends Style
     this.stateEvent,
     this.sharedTransition,
   });
+
+  @override
+  void props(ParityProps props) {
+    super.props(props);
+    props
+      ..value(name: 'foreground', value: foreground)
+      ..value(name: 'typography', value: typography)
+      ..value(name: 'feedback', value: feedback)
+      ..value(name: 'haptics', value: haptics)
+      ..value(name: 'motion', value: motion)
+      ..value(name: 'pointer', value: pointer)
+      ..value(name: 'keyboard', value: keyboard)
+      ..value(name: 'activation', value: activation)
+      ..value(name: 'accessibility', value: accessibility)
+      ..value(name: 'sound', value: sound)
+      ..value(name: 'symbol', value: symbol)
+      ..value(name: 'attention', value: attention)
+      ..value(name: 'stateEvent', value: stateEvent)
+      ..value(name: 'sharedTransition', value: sharedTransition);
+  }
 }
 
 final class _EveryFamilyStyle extends Style
@@ -205,49 +226,34 @@ final class _EveryFamilyStyle extends Style
         HasSystemBars {
   @override
   final ScrollFacet? scroll;
-
   @override
   final ScrollEffectFacet? scrollEffect;
-
   @override
   final RefreshFacet? refresh;
-
   @override
   final OverlayFacet? overlay;
-
   @override
   final AnchorFacet? anchor;
-
   @override
   final IndicatorFacet? indicator;
-
   @override
   final PageIndicatorFacet? pageIndicator;
-
   @override
   final InputFacet? input;
-
   @override
   final ImageFacet? image;
-
   @override
   final SeparatorFacet? separator;
-
   @override
   final DragFacet? drag;
-
   @override
   final SwipeActionsFacet? swipeActions;
-
   @override
   final PreviewFacet? preview;
-
   @override
   final CollapseFacet? collapse;
-
   @override
   final WindowFacet? window;
-
   @override
   final SystemBarsFacet? systemBars;
 
@@ -269,19 +275,48 @@ final class _EveryFamilyStyle extends Style
     this.window,
     this.systemBars,
   });
+
+  @override
+  void props(ParityProps props) {
+    super.props(props);
+    props
+      ..value(name: 'scroll', value: scroll)
+      ..value(name: 'scrollEffect', value: scrollEffect)
+      ..value(name: 'refresh', value: refresh)
+      ..value(name: 'overlay', value: overlay)
+      ..value(name: 'anchor', value: anchor)
+      ..value(name: 'indicator', value: indicator)
+      ..value(name: 'pageIndicator', value: pageIndicator)
+      ..value(name: 'input', value: input)
+      ..value(name: 'image', value: image)
+      ..value(name: 'separator', value: separator)
+      ..value(name: 'drag', value: drag)
+      ..value(name: 'swipeActions', value: swipeActions)
+      ..value(name: 'preview', value: preview)
+      ..value(name: 'collapse', value: collapse)
+      ..value(name: 'window', value: window)
+      ..value(name: 'systemBars', value: systemBars);
+  }
 }
 
 enum _GalleryPart { tile, caption }
 
 final class _GalleryStyle extends ComposedStyle<_GalleryPart> with HasGrid {
   final _BadgeStyle? tile;
-
   final _BadgeStyle? caption;
-
   @override
   final GridFacet? grid;
 
   const _GalleryStyle({this.tile, this.caption, this.grid});
+
+  @override
+  void props(ParityProps props) {
+    super.props(props);
+    props
+      ..value(name: 'tile', value: tile)
+      ..value(name: 'caption', value: caption)
+      ..value(name: 'grid', value: grid);
+  }
 
   @override
   List<Part<_GalleryPart>> get parts => <Part<_GalleryPart>>[
@@ -388,10 +423,10 @@ void main() {
     const kinds = FacetKind.values;
 
     // Act
-    final names = <String>[for (final kind in kinds) kind.parameterName];
+    final names = kinds.map((kind) => kind.parameterName).toList();
 
     // Assert
-    expect(names, <String>[for (final kind in kinds) kind.name]);
+    expect(names, kinds.map((kind) => kind.name).toList());
     expect(names.toSet(), hasLength(kinds.length));
     expect(kinds.map((kind) => kind.name), <String>[
       'sizing', 'spacing', 'layout', 'shape', 'background', 'border', 'focusRing', 'shadow', 'effects', 'grid', //

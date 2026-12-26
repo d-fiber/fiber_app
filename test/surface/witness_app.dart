@@ -93,7 +93,6 @@ final class WitnessView extends StatelessWidget {
 
   /// Where the list is scrolled.
   final ScrollController scroll;
-
   static const Curve _curve = Curves.easeInOut;
 
   /// The screen, whose buttons do nothing.

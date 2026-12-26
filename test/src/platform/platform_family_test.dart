@@ -59,7 +59,7 @@ void main() {
   test('each family gives the smallest control its systems ask for, and says whether it points', () {
     // Act
     final targets = PlatformFamily.values
-        .map((family) => [for (final platform in DevicePlatform.values) family.minTargetOn(platform)])
+        .map((family) => DevicePlatform.values.map((platform) => family.minTargetOn(platform)).toList())
         .toList();
 
     // Assert

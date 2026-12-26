@@ -50,7 +50,7 @@ import 'package:intl/intl.dart';
 ///
 /// The `S.delegate` that strings generates ties it to the language of the
 /// app when the app loads, so there is nothing to set up: call a helper.
-/// An app without strings calls [set] once in `main`.
+/// An app without strings sets [language] once in `main`.
 ///
 /// ```dart
 /// Format.date.long(order.date);                      // vendredi 27 novembre 2026

@@ -106,7 +106,7 @@ final class NamedGlyph {
   final int codePoint;
 
   /// The glyph [name] of [set], at [codePoint].
-  const NamedGlyph(this.set, {required this.name, required this.codePoint});
+  const NamedGlyph({required this.set, required this.name, required this.codePoint});
 
   /// The glyph, ready for an `Icon`.
   IconData get data => set.glyph(codePoint);
@@ -145,10 +145,10 @@ final class GlyphSets {
   /// [GlyphSet.material].
   ///
   /// Throws a [StateError] when the set has no glyph of that name.
-  NamedGlyph named(GlyphSet set, String name) {
+  NamedGlyph named({required GlyphSet set, required String name}) {
     final codePoint = _codePoints[set]![name];
     if (codePoint == null) throw StateError('${set.name} has no glyph named $name.');
-    return NamedGlyph(set, name: name, codePoint: codePoint);
+    return NamedGlyph(set: set, name: name, codePoint: codePoint);
   }
 
   /// The glyph of Android of [row], in [GlyphSet.material] or
@@ -160,14 +160,14 @@ final class GlyphSets {
       'Symbols' => GlyphSet.symbols,
       _ => GlyphSet.material,
     };
-    return named(set, parts.last);
+    return named(set: set, name: parts.last);
   }
 
   /// The glyph of Windows of [row], regular or filled, or null.
   NamedGlyph? windows(IconRow row) {
     final name = row.windows;
     if (name == null) return null;
-    return named(name.endsWith('_filled') ? GlyphSet.fluentFilled : GlyphSet.fluentRegular, name);
+    return named(set: name.endsWith('_filled') ? GlyphSet.fluentFilled : GlyphSet.fluentRegular, name: name);
   }
 
   /// Loads the font of every set into the engine, so that the glyphs draw

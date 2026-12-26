@@ -116,6 +116,7 @@ Map<String, Object?> _setEnabled(Map<String, String> params) {
 /// Registers the service extension [method], answering the JSON encoding of
 /// what [handle] returns for the parameters.
 void _register({required String method, required Map<String, Object?> Function(Map<String, String> params) handle}) =>
-    developer.registerExtension(method, (_, params) async {
-      return developer.ServiceExtensionResponse.result(jsonEncode(handle(params)));
-    });
+    developer.registerExtension(
+      method,
+      (_, params) async => developer.ServiceExtensionResponse.result(jsonEncode(handle(params))),
+    );

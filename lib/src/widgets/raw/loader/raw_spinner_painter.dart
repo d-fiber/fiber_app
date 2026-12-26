@@ -57,7 +57,6 @@ final class RawSpinnerPainter extends CustomPainter {
 
   /// The direction gradients follow.
   final TextDirection textDirection;
-
   static const int _dots = 3;
   static const int _bars = 3;
   static const int _ticks = 8;

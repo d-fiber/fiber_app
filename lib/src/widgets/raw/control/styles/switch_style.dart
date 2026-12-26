@@ -81,34 +81,24 @@ final class SwitchStyle extends ComposedStyle<SwitchPart>
         HasAccessibility {
   @override
   final IndicatorFacet? indicator;
-
   @override
   final FocusRingFacet? focusRing;
-
   @override
   final EffectsFacet? effects;
-
   @override
   final FeedbackFacet? feedback;
-
   @override
   final HapticsFacet? haptics;
-
   @override
   final SoundFacet? sound;
-
   @override
   final MotionFacet? motion;
-
   @override
   final PointerFacet? pointer;
-
   @override
   final KeyboardFacet? keyboard;
-
   @override
   final ActivationFacet? activation;
-
   @override
   final AccessibilityFacet? accessibility;
 

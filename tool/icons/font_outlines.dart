@@ -78,9 +78,7 @@ final class VerticalMetrics {
 /// A font file and the tables it holds.
 final class FontOutlines {
   final ByteData _data;
-
   final Map<String, int> _tables;
-
   final Map<int, int> _glyphs;
 
   /// The size of the em square, in font units.
@@ -136,9 +134,9 @@ final class FontOutlines {
   InkBox? inkOf(int glyph) {
     final bounds = _Bounds();
     if (_tables.containsKey('glyf')) {
-      _TrueTypeOutline(_data, tables: _tables).addGlyph(glyph, bounds: bounds);
+      _TrueTypeOutline(_data, tables: _tables).addGlyph(glyph: glyph, bounds: bounds);
     } else {
-      _CffOutline(_data, start: _tables['CFF ']!).addGlyph(glyph, bounds: bounds);
+      _CffOutline(_data, start: _tables['CFF ']!).addGlyph(glyph: glyph, bounds: bounds);
     }
     return bounds.box;
   }
@@ -278,14 +276,13 @@ final class _Bounds {
 /// The quadratic outlines of the `glyf` table.
 final class _TrueTypeOutline {
   final ByteData _data;
-
   final Map<String, int> _tables;
 
   _TrueTypeOutline(this._data, {required this._tables});
 
   /// Adds the outline of [glyph], placed by [matrix] as a composite glyph
   /// places it, to [bounds].
-  void addGlyph(int glyph, {required _Bounds bounds, List<double> matrix = const <double>[1, 0, 0, 1, 0, 0]}) {
+  void addGlyph({required int glyph, required _Bounds bounds, List<double> matrix = const <double>[1, 0, 0, 1, 0, 0]}) {
     final isLong = _data.getInt16(_tables['head']! + 50) == 1;
     final loca = _tables['loca']!;
     final start = isLong ? _data.getUint32(loca + 4 * glyph) : 2 * _data.getUint16(loca + 2 * glyph);
@@ -294,13 +291,13 @@ final class _TrueTypeOutline {
     final offset = _tables['glyf']! + start;
     final contours = _data.getInt16(offset);
     if (contours < 0) {
-      _addComposite(offset + 10, bounds: bounds, matrix: matrix);
+      _addComposite(start: offset + 10, bounds: bounds, matrix: matrix);
     } else {
-      _addSimple(offset, bounds: bounds, matrix: matrix);
+      _addSimple(start: offset, bounds: bounds, matrix: matrix);
     }
   }
 
-  void _addComposite(int start, {required _Bounds bounds, required List<double> matrix}) {
+  void _addComposite({required int start, required _Bounds bounds, required List<double> matrix}) {
     var offset = start;
     var flags = 0x20;
     while (flags & 0x20 != 0) {
@@ -332,14 +329,14 @@ final class _TrueTypeOutline {
       }
       final local = <double>[xx, xy, yx, yy, if (isOffset) dx else 0, if (isOffset) dy else 0];
       addGlyph(
-        glyph,
+        glyph: glyph,
         bounds: bounds,
         matrix: _compose(outer: matrix, inner: local),
       );
     }
   }
 
-  void _addSimple(int start, {required _Bounds bounds, required List<double> matrix}) {
+  void _addSimple({required int start, required _Bounds bounds, required List<double> matrix}) {
     final contours = _data.getInt16(start);
     final ends = <int>[for (var index = 0; index < contours; index++) _data.getUint16(start + 10 + 2 * index)];
     var offset = start + 10 + 2 * contours;
@@ -386,14 +383,14 @@ final class _TrueTypeOutline {
         for (var index = first; index <= last; index++)
           _Point.of(x: xs[index], y: ys[index], isOnCurve: flags[index] & 1 != 0, matrix: matrix),
       ];
-      _addContour(points, bounds: bounds);
+      _addContour(points: points, bounds: bounds);
       first = last + 1;
     }
   }
 
   /// A closed contour of on-curve and off-curve points, two off-curve
   /// points in a row meeting at their middle.
-  static void _addContour(List<_Point> points, {required _Bounds bounds}) {
+  static void _addContour({required List<_Point> points, required _Bounds bounds}) {
     if (points.isEmpty) return;
     final expanded = <_Point>[];
     for (var index = 0; index < points.length; index++) {
@@ -436,9 +433,7 @@ final class _TrueTypeOutline {
 /// A point of a TrueType contour, placed by the matrix of its glyph.
 final class _Point {
   final double x;
-
   final double y;
-
   final bool isOnCurve;
 
   const _Point({required this.x, required this.y, required this.isOnCurve});
@@ -454,46 +449,41 @@ final class _Point {
 /// The cubic outlines of the Type 2 charstrings of a `CFF ` table.
 final class _CffOutline {
   final ByteData _data;
-
   final int _start;
-
   late final List<int> _charStrings;
-
   late final List<int> _globalSubroutines;
-
   late final List<int> _localSubroutines;
 
   _CffOutline(this._data, {required this._start}) {
     var offset = _start + _data.getUint8(_start + 2);
-    offset = _index(offset, into: <int>[]);
+    offset = _index(offset: offset, into: <int>[]);
     final topDicts = <int>[];
-    offset = _index(offset, into: topDicts);
-    offset = _index(offset, into: <int>[]);
+    offset = _index(offset: offset, into: topDicts);
+    offset = _index(offset: offset, into: <int>[]);
     final global = <int>[];
-    _index(offset, into: global);
+    _index(offset: offset, into: global);
     _globalSubroutines = global;
     final top = _dict(start: topDicts[0], end: topDicts[1]);
     if (top.containsKey(1230)) throw UnsupportedError('A CID-keyed CFF font is not read.');
     final charStrings = <int>[];
-    _index(_start + top[17]!.single.toInt(), into: charStrings);
+    _index(offset: _start + top[17]!.single.toInt(), into: charStrings);
     _charStrings = charStrings;
     final private = top[18]!;
     final privateStart = _start + private[1].toInt();
     final privateDict = _dict(start: privateStart, end: privateStart + private[0].toInt());
     final local = <int>[];
     final subroutines = privateDict[19];
-    if (subroutines != null) _index(privateStart + subroutines.single.toInt(), into: local);
+    if (subroutines != null) _index(offset: privateStart + subroutines.single.toInt(), into: local);
     _localSubroutines = local;
   }
 
   /// Adds the outline of [glyph] to [bounds].
-  void addGlyph(int glyph, {required _Bounds bounds}) {
-    _Charstring(this, bounds: bounds).run(start: _charStrings[glyph], end: _charStrings[glyph + 1]);
-  }
+  void addGlyph({required int glyph, required _Bounds bounds}) =>
+      _Charstring(this, bounds: bounds).run(start: _charStrings[glyph], end: _charStrings[glyph + 1]);
 
   /// Reads the INDEX at [offset]: the offsets of its items, and the end,
   /// into [into]. Returns the offset after it.
-  int _index(int offset, {required List<int> into}) {
+  int _index({required int offset, required List<int> into}) {
     final count = _data.getUint16(offset);
     if (count == 0) return offset + 2;
     final size = _data.getUint8(offset + 2);
@@ -556,19 +546,12 @@ final class _CffOutline {
 /// The run of one Type 2 charstring, with the subroutines it calls.
 final class _Charstring {
   final _CffOutline _font;
-
   final _Bounds _bounds;
-
   final List<double> _stack = <double>[];
-
   double _x = 0;
-
   double _y = 0;
-
   int _stems = 0;
-
   bool _isWidthRead = false;
-
   bool _isEnded = false;
 
   _Charstring(this._font, {required this._bounds});
@@ -600,22 +583,22 @@ final class _Charstring {
       offset++;
       switch (byte) {
         case 1 || 3 || 18 || 23:
-          _readWidth(isPresent: _stack.length.isOdd);
+          _readWidth(_stack.length.isOdd);
           _stems += _stack.length ~/ 2;
           _stack.clear();
         case 19 || 20:
-          _readWidth(isPresent: _stack.length.isOdd);
+          _readWidth(_stack.length.isOdd);
           _stems += _stack.length ~/ 2;
           _stack.clear();
           offset += (_stems + 7) ~/ 8;
         case 21:
-          _readWidth(isPresent: _stack.length > 2);
+          _readWidth(_stack.length > 2);
           _moveTo(dx: _stack[0], dy: _stack[1]);
         case 22:
-          _readWidth(isPresent: _stack.length > 1);
+          _readWidth(_stack.length > 1);
           _moveTo(dx: _stack[0], dy: 0);
         case 4:
-          _readWidth(isPresent: _stack.length > 1);
+          _readWidth(_stack.length > 1);
           _moveTo(dx: 0, dy: _stack[0]);
         case 5:
           for (var index = 0; index + 1 < _stack.length; index += 2) {
@@ -667,7 +650,7 @@ final class _Charstring {
           }
           _stack.clear();
         case 30 || 31:
-          _alternatingCurves(isHorizontalFirst: byte == 31);
+          _alternatingCurves(byte == 31);
         case 10 || 29:
           final subroutines = byte == 10 ? _font._localSubroutines : _font._globalSubroutines;
           final index = _stack.removeLast().toInt() + _CffOutline._bias(subroutines);
@@ -675,7 +658,7 @@ final class _Charstring {
         case 11:
           return;
         case 14:
-          _readWidth(isPresent: _stack.length.isOdd);
+          _readWidth(_stack.length.isOdd);
           _isEnded = true;
         case 12:
           final escaped = data.getUint8(offset++);
@@ -688,7 +671,7 @@ final class _Charstring {
 
   /// Drops the advance width a charstring may give before its first stem
   /// or move, when [isPresent].
-  void _readWidth({required bool isPresent}) {
+  void _readWidth(bool isPresent) {
     if (_isWidthRead) return;
     _isWidthRead = true;
     if (isPresent) _stack.removeAt(0);
@@ -727,7 +710,7 @@ final class _Charstring {
 
   /// `hvcurveto` and `vhcurveto`: curves that start and end along the axes
   /// in turn.
-  void _alternatingCurves({required bool isHorizontalFirst}) {
+  void _alternatingCurves(bool isHorizontalFirst) {
     var isHorizontal = isHorizontalFirst;
     var index = 0;
     while (index + 3 < _stack.length) {

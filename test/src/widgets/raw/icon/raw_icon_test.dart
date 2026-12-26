@@ -56,7 +56,7 @@ const IconGlyph _starOnIos = IconGlyph(
   scale: 1.2,
 );
 
-Future<void> _pump(WidgetTester tester, Widget icon) =>
+Future<void> _pump({required WidgetTester tester, required Widget icon}) =>
     tester.pumpWidget(Directionality(textDirection: TextDirection.ltr, child: icon));
 
 double _scaleOf(WidgetTester tester) => tester.widget<Transform>(find.byType(Transform)).transform.getMaxScaleOnAxis();
@@ -73,7 +73,10 @@ void main() {
       variant: TargetPlatformVariant.only(TargetPlatform.iOS),
       (tester) async {
         // Act
-        await _pump(tester, RawIcon(icon: _star.current, size: 30, color: const Color(0xFF112233)));
+        await _pump(
+          tester: tester,
+          icon: RawIcon(icon: _star.current, size: 30, color: const Color(0xFF112233)),
+        );
 
         // Assert
         final icon = tester.widget<Icon>(find.byType(Icon));
@@ -88,7 +91,10 @@ void main() {
       tester,
     ) async {
       // Act
-      await _pump(tester, RawIcon(icon: _star.current, size: 24, color: const Color(0xFF000000)));
+      await _pump(
+        tester: tester,
+        icon: RawIcon(icon: _star.current, size: 24, color: const Color(0xFF000000)),
+      );
 
       // Assert
       expect(tester.widget<Icon>(find.byType(Icon)).icon, Icons.star);
@@ -100,7 +106,7 @@ void main() {
       const icon = RawIcon(icon: _starOnIos, size: 24, color: Color(0xFF000000), isScaleUsed: false);
 
       // Act
-      await _pump(tester, icon);
+      await _pump(tester: tester, icon: icon);
 
       // Assert
       expect(_scaleOf(tester), 1);
@@ -111,7 +117,10 @@ void main() {
       const icon = RawIcon(icon: _starOnIos, size: 24, color: Color(0xFF000000), semanticLabel: 'Favorite');
 
       // Act
-      await _pump(tester, const Center(child: icon));
+      await _pump(
+        tester: tester,
+        icon: const Center(child: icon),
+      );
 
       // Assert
       expect(find.bySemanticsLabel('Favorite'), findsOneWidget);
@@ -130,9 +139,9 @@ void main() {
       /// The glyphs of [glyphs] whose outline, grown by their scale, ends
       /// further than 1 % of the side from the edge of the square, on a
       /// system that lays lines out as Apple does when [isApple].
-      List<String> astray(Iterable<IconGlyph> glyphs, {required bool isApple}) => <String>[
+      List<String> astray({required Iterable<IconGlyph> glyphs, required bool isApple}) => <String>[
         for (final glyph in glyphs)
-          if (_reachOf(glyph, fonts: fonts, isApple: isApple) case final reach
+          if (_reachOf(glyph: glyph, fonts: fonts, isApple: isApple) case final reach
               when (reach - GlyphInk.side / 2).abs() > GlyphInk.side * 0.01)
             '${glyph.data.fontFamily} ${glyph.data.codePoint.toRadixString(16)}: $reach',
       ];
@@ -142,8 +151,8 @@ void main() {
         const icons = mobile.FamilyIcons.values;
 
         // Act
-        final android = astray(icons.map((icon) => icon.android), isApple: false);
-        final ios = astray(icons.map((icon) => icon.ios), isApple: true);
+        final android = astray(glyphs: icons.map((icon) => icon.android), isApple: false);
+        final ios = astray(glyphs: icons.map((icon) => icon.ios), isApple: true);
 
         // Assert
         expect(android, isEmpty);
@@ -155,9 +164,9 @@ void main() {
         const icons = desktop.FamilyIcons.values;
 
         // Act
-        final macos = astray(icons.map((icon) => icon.macos), isApple: true);
-        final windows = astray(icons.map((icon) => icon.windows), isApple: false);
-        final linux = astray(icons.map((icon) => icon.linux), isApple: false);
+        final macos = astray(glyphs: icons.map((icon) => icon.macos), isApple: true);
+        final windows = astray(glyphs: icons.map((icon) => icon.windows), isApple: false);
+        final linux = astray(glyphs: icons.map((icon) => icon.linux), isApple: false);
 
         // Assert
         expect(macos, isEmpty);
@@ -170,7 +179,7 @@ void main() {
         const icons = web.FamilyIcons.values;
 
         // Act
-        final browsers = astray(icons, isApple: false);
+        final browsers = astray(glyphs: icons, isApple: false);
 
         // Assert
         expect(browsers, isEmpty);
@@ -204,7 +213,7 @@ void main() {
               tester,
               RawIcon(icon: glyph, size: GlyphInk.side, color: const Color(0xFF000000)),
             );
-            final outline = _reachOf(glyph, fonts: fonts, isApple: Platform.isMacOS);
+            final outline = _reachOf(glyph: glyph, fonts: fonts, isApple: Platform.isMacOS);
             if ((ink.reach - outline).abs() > 1.5) {
               gaps.add('${glyph.data.codePoint.toRadixString(16)}: ${ink.reach}, $outline');
             }
@@ -220,7 +229,7 @@ void main() {
 
 /// How far the outline of [glyph], grown by its scale, reaches from the
 /// middle of the square of [GlyphInk.side] pixels, from its font in [fonts].
-double _reachOf(IconGlyph glyph, {required Map<GlyphSet, FontOutlines> fonts, required bool isApple}) =>
+double _reachOf({required IconGlyph glyph, required Map<GlyphSet, FontOutlines> fonts, required bool isApple}) =>
     outlineReach(
       font: fonts[GlyphSet.of(glyph.data)]!,
       codePoint: glyph.data.codePoint,

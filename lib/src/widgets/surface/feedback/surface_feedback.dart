@@ -47,7 +47,7 @@ import 'package:flutter/rendering.dart' show Matrix4;
 /// held.
 ///
 /// ```dart
-/// late final SurfaceFeedback _feedback = SurfaceFeedback(vsync: this);
+/// late final SurfaceFeedback _feedback = SurfaceFeedback(this);
 /// _feedback.update(effects: style.feedback?.effects ?? const [], isMotionReduced: false);
 /// ```
 @internal

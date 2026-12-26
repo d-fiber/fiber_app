@@ -267,8 +267,8 @@ final class DebugRegistry {
   /// The stats as of now.
   ProviderStats snapshot() => ProviderStats(
     isEnabled: isEnabled,
-    consumers: [for (final consumer in _consumers) consumer.snapshot()],
-    notifiers: [for (final notifier in _notifiers) notifier.snapshot()],
+    consumers: _consumers.map((consumer) => consumer.snapshot()).toList(),
+    notifiers: _notifiers.map((notifier) => notifier.snapshot()).toList(),
   );
 
   /// Tracks the `ProviderBuilder` [state] and returns its new record.

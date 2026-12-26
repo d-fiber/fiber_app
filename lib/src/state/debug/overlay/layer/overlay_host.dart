@@ -33,11 +33,11 @@ import 'package:fiber_app/src/state/debug/overlay/layer/provider_debug_overlay.d
 import 'package:fiber_app/src/state/debug/overlay/layer/rebuild_overlay_layer.dart';
 import 'package:fiber_app/src/state/debug/overlay/layer/render_rebuild_overlay.dart';
 import 'package:fiber_app/src/state/debug/overlay/painting/overlay_entries.dart';
+import 'package:fiber_app/src/state/debug/support/provider_log_tag.dart';
+import 'package:fiber_log/write.dart' show log;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
-import 'package:fiber_app/src/state/debug/support/provider_log_tag.dart';
-import 'package:fiber_log/write.dart' show log;
 
 bool _isFrameCallbackAdded = false;
 bool _isSyncScheduled = false;

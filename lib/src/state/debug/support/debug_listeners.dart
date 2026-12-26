@@ -33,7 +33,7 @@ import 'package:flutter/foundation.dart';
 ///
 /// Each `debugAdd...Listener` function of the package keeps its listeners
 /// here: [add] returns the function that removes the listener, and
-/// [forEach] calls them on a copy, so that a listener may remove itself.
+/// [notify] calls them on a copy, so that a listener may remove itself.
 ///
 /// ```dart
 /// final listeners = DebugListeners<void Function(String site)>();

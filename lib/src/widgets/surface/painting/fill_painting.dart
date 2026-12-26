@@ -41,7 +41,7 @@ import 'package:flutter/painting.dart';
 /// An image arrives after the first frame: [onChanged] asks the surface to paint again once it has.
 ///
 /// ```dart
-/// late final SurfaceImages _images = SurfaceImages(onChanged: () => setState(() {}));
+/// late final SurfaceImages _images = SurfaceImages(() => setState(() {}));
 /// ```
 @internal
 final class SurfaceImages {

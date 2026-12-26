@@ -53,7 +53,7 @@ import 'package:flutter/widgets.dart';
 ///
 /// ```dart
 /// ScrollConfiguration(
-///   behavior: const PlatformScrollBehavior(DevicePlatform.macos, scrollbarThickness: 8),
+///   behavior: const PlatformScrollBehavior(platform: DevicePlatform.macos, scrollbarThickness: 8),
 ///   child: ListView(children: rows),
 /// );
 /// ```

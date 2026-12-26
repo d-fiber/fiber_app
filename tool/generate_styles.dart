@@ -49,7 +49,7 @@ import 'styles/style_files.dart';
 
 void main(List<String> arguments) {
   final isCheck = arguments.contains('--check');
-  final styles = StyleFiles(Spec.current, root: Directory.current.path);
+  final styles = StyleFiles(spec: Spec.current, root: Directory.current.path);
   final files = styles.render();
   final differing = <String>[
     for (final MapEntry(key: path, value: source) in files.entries)

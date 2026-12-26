@@ -35,3 +35,55 @@ transforms:
     changes:
       - kind: 'rename'
         newName: 'pumpApp'
+  - title: "Rename 'areDescendantsFocusable' to 'isDescendantFocusable'"
+    date: 2026-12-26
+    element:
+      uris:
+        - 'package:fiber_app/mobile.dart'
+        - 'package:fiber_app/desktop.dart'
+        - 'package:fiber_app/web.dart'
+        - 'package:fiber_app/src/widgets/facets/interaction/keyboard/keyboard_facet.dart'
+      field: 'areDescendantsFocusable'
+      inClass: 'KeyboardFacet'
+    changes:
+      - kind: 'rename'
+        newName: 'isDescendantFocusable'
+  - title: "Rename 'areDescendantsFocusable' to 'isDescendantFocusable'"
+    date: 2026-12-26
+    element:
+      uris:
+        - 'package:fiber_app/mobile.dart'
+        - 'package:fiber_app/desktop.dart'
+        - 'package:fiber_app/web.dart'
+        - 'package:fiber_app/src/widgets/facets/interaction/keyboard/keyboard_facet.dart'
+      constructor: ''
+      inClass: 'KeyboardFacet'
+    changes:
+      - kind: 'renameParameter'
+        oldName: 'areDescendantsFocusable'
+        newName: 'isDescendantFocusable'
+  - title: "Rename 'areDescendantsFocusable' to 'isDescendantFocusable'"
+    date: 2026-12-26
+    element:
+      uris:
+        - 'package:fiber_app/mobile.dart'
+        - 'package:fiber_app/desktop.dart'
+        - 'package:fiber_app/web.dart'
+        - 'package:fiber_app/src/widgets/facets/interaction/keyboard/keyboard_facet.dart'
+      method: 'copyWith'
+      inClass: 'KeyboardFacet'
+    changes:
+      - kind: 'renameParameter'
+        oldName: 'areDescendantsFocusable'
+        newName: 'isDescendantFocusable'
+  - title: "Rename 'isLogPrinted' to 'isLogWritten'"
+    date: 2026-12-26
+    element:
+      uris:
+        - 'package:fiber_app/testing.dart'
+        - 'package:fiber_app/src/testing/monkey/monkey_test.dart'
+      function: 'monkeyTest'
+    changes:
+      - kind: 'renameParameter'
+        oldName: 'isLogPrinted'
+        newName: 'isLogWritten'

@@ -189,7 +189,7 @@ void main() {
       final products = await file.get(bundle: bundle);
 
       // Assert
-      expect([for (final product in products) product.name], ['tea', 'cake']);
+      expect(products.map((product) => product.name).toList(), ['tea', 'cake']);
       expect(() => products.add(products.first), throwsUnsupportedError);
     });
 
