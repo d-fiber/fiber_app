@@ -44,15 +44,3 @@ extension NullableListExtension<T> on List<T>? {
   /// Whether there is a list of at least one item.
   bool get isNotNullOrEmpty => !isNullOrEmpty;
 }
-
-/// The fallback of a whole number that may be `null`.
-extension NullableIntExtension on int? {
-  /// This number, or `0` when there is none.
-  int get orZero => this ?? 0;
-}
-
-/// The fallback of a decimal number that may be `null`.
-extension NullableDoubleExtension on double? {
-  /// This number, or `0.0` when there is none.
-  double get orZero => this ?? 0.0;
-}

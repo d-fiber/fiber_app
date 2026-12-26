@@ -31,6 +31,11 @@ import 'package:fiber_app/src/values/kit_common/errors/kit_error.dart';
 import 'package:fiber_app/src/values/money/amounts/money_text.dart';
 import 'package:fiber_app/src/values/money/currency/currency.g.dart';
 
+part 'money_errors/currency_mismatch_error.dart';
+part 'money_errors/invalid_amount_error.dart';
+part 'money_errors/money_division_by_zero_error.dart';
+part 'money_errors/money_overflow_error.dart';
+
 /// A mistake in a computation on `Money`, thrown instead of a wrong amount.
 ///
 /// Money that silently mixes euros with dollars, divides by zero or reads
@@ -47,71 +52,3 @@ import 'package:fiber_app/src/values/money/currency/currency.g.dart';
 /// }
 /// ```
 sealed class MoneyError extends KitError {}
-
-/// Two amounts in different currencies were added, subtracted or compared.
-///
-/// Converting one into the other needs an exchange rate, which only the
-/// caller knows, so the computation stops here.
-final class CurrencyMismatchError extends MoneyError {
-  /// The currency of the amount on the left of the operation.
-  final Currency left;
-
-  /// The currency of the amount on the right of the operation.
-  final Currency right;
-
-  /// An error for an amount in [right] combined with one in [left].
-  CurrencyMismatchError({required this.left, required this.right});
-
-  @override
-  String get message =>
-      'Cannot combine ${left.code} with ${right.code}: both amounts must be '
-      'in the same currency.';
-}
-
-/// An amount was divided by zero.
-final class MoneyDivisionByZeroError extends MoneyError {
-  /// The count of minor units of the amount that was divided.
-  final int minorUnits;
-
-  /// The currency of the amount that was divided.
-  final Currency currency;
-
-  /// An error for a division by zero of [minorUnits] minor units of
-  /// [currency].
-  MoneyDivisionByZeroError({required this.minorUnits, required this.currency});
-
-  @override
-  String get message => 'Cannot divide ${moneyText(minorUnits: minorUnits, currency: currency)} by zero.';
-}
-
-/// A text or a number does not hold a finite decimal amount.
-///
-/// `Money.parse` throws it for a text such as `12,50`, `1.2.3` or an empty
-/// one, and `Money.of` for a number that is not finite (`double.nan`,
-/// `double.infinity`).
-final class InvalidAmountError extends MoneyError {
-  /// The text, or the number written as text, that holds no amount.
-  final String text;
-
-  /// An error for the amount written [text].
-  InvalidAmountError(this.text);
-
-  @override
-  String get message => "'$text' is not a decimal amount such as '19.99' or '-0.5'.";
-}
-
-/// A result has more minor units than a 64-bit integer can count, about
-/// 92 million billion cents.
-final class MoneyOverflowError extends MoneyError {
-  /// The count of minor units the result would have had.
-  final BigInt minorUnits;
-
-  /// The currency of the result.
-  final Currency currency;
-
-  /// An error for a result of [minorUnits] minor units of [currency].
-  MoneyOverflowError({required this.minorUnits, required this.currency});
-
-  @override
-  String get message => '$minorUnits minor units of ${currency.code} do not fit in an integer.';
-}

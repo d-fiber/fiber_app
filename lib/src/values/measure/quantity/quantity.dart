@@ -29,7 +29,8 @@
 
 import 'package:fiber_app/src/values/kit_common/arithmetic/rounding_mode.dart';
 import 'package:fiber_app/src/values/kit_common/comparison/ordered.dart';
-import 'package:fiber_app/src/values/kit_common/errors/share_error.dart';
+import 'package:fiber_app/src/values/kit_common/errors/invalid_parts_error.dart';
+import 'package:fiber_app/src/values/kit_common/errors/invalid_ratios_error.dart';
 import 'package:fiber_app/src/values/measure/errors/measure_error.dart';
 import 'package:fiber_app/src/values/measure/numbers/finite_value.dart';
 import 'package:fiber_app/src/values/measure/numbers/number_text.dart';

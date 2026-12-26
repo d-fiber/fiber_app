@@ -33,6 +33,9 @@ import 'package:fiber_app/src/values/feedback/native_feedback.dart';
 import 'package:fiber_app/src/values/sound/system_sound_kind.dart';
 import 'package:fiber_parity/fiber_parity.dart';
 
+part 'sound_refs/asset_sound_ref.dart';
+part 'sound_refs/system_sound_ref.dart';
+
 /// A sound a widget plays: one of the system, or a file of the app.
 ///
 /// ```dart
@@ -53,44 +56,4 @@ sealed class SoundRef with Parity {
   /// silent, it stays quiet when [isSilentModeRespected] is true, and plays
   /// anyway when it is false.
   Future<void> play({double volume = 1, bool isSilentModeRespected = true});
-}
-
-/// A sound of the system.
-final class SystemSoundRef extends SoundRef {
-  /// The sound.
-  final SystemSoundKind sound;
-
-  /// The system [sound].
-  const SystemSoundRef(this.sound);
-
-  /// Plays the sound as the system does: at the volume of the system, and
-  /// quiet in silent mode on the systems that have one, whatever is given.
-  @override
-  Future<void> play({double volume = 1, bool isSilentModeRespected = true}) => sound.play();
-
-  @override
-  void props(ParityProps props) => props.value('sound', sound);
-}
-
-/// A sound file of the app.
-final class AssetSoundRef extends SoundRef {
-  /// The path of the file in the assets of the app.
-  final String path;
-
-  /// The sound at [path].
-  const AssetSoundRef(this.path);
-
-  /// Plays the file on iOS, Android and in a browser, where silent mode does
-  /// not exist. On a desktop it plays nothing yet.
-  ///
-  /// On iOS, a sound that plays in silent mode sets the audio session of the
-  /// app to playback, mixed with the sounds of other apps, unless the app
-  /// already set one that plays through the silent switch.
-  @override
-  Future<void> play({double volume = 1, bool isSilentModeRespected = true}) =>
-      playNativeSound(SoundMessage(asset: path, volume: volume, isSilentModeRespected: isSilentModeRespected)) ??
-      playBrowserSound(asset: path, volume: volume);
-
-  @override
-  void props(ParityProps props) => props.value('path', path);
 }

@@ -27,46 +27,32 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/values/kit_common/errors/kit_error.dart';
+part of '../shape.dart';
 
-/// The ratios given to `allocate` share nothing: the list is empty, holds a
-/// negative ratio or adds up to zero.
-///
-/// `allocate` on a `Money`, a `Quantity`, a `DataSize` or a `Duration`
-/// throws it, so one `on` clause catches a bad share of an amount and of a
-/// measure alike:
-///
-/// ```dart
-/// try {
-///   bill.allocate(shares);
-/// } on InvalidRatiosError catch (error) {
-///   showError('Cannot share by ${error.ratios}');
-/// }
-/// ```
-final class InvalidRatiosError extends KitError {
-  /// The ratios that were given, in their order.
-  final List<int> ratios;
+/// An outline written as the `d` attribute of an SVG path, so that it can
+/// be copied from a design tool and edited in forge.
+final class SvgPathShape extends Shape {
+  /// The outline, in the commands of SVG: M, L, H, V, C, S, Q, T, A and Z.
+  final String pathData;
 
-  /// An error for the ratios [ratios].
-  InvalidRatiosError(this.ratios);
+  /// The area the outline is drawn in, stretched to fill the widget; the
+  /// bounds of the outline when null.
+  final Rect? viewBox;
+
+  /// The outline of [pathData].
+  const SvgPathShape({required this.pathData, this.viewBox});
 
   @override
-  String get message =>
-      'Cannot allocate by $ratios: the ratios must not be negative and must '
-      'add up to more than 0.';
-}
+  Path pathOf(Rect rect, {TextDirection? textDirection}) =>
+      fitPath(parseSvgPath(pathData), rect: rect, viewBox: viewBox);
 
-/// `split` was asked for fewer than one part.
-///
-/// `split` on a `Money`, a `Quantity`, a `DataSize` or a `Duration` throws
-/// it.
-final class InvalidPartsError extends KitError {
-  /// The count of parts that was asked.
-  final int parts;
-
-  /// An error for a split in [parts] parts.
-  InvalidPartsError(this.parts);
+  /// This shape with the values given changed; a function given sets its
+  /// value, to null too.
+  SvgPathShape copyWith({String? pathData, Rect? Function()? viewBox}) =>
+      SvgPathShape(pathData: pathData ?? this.pathData, viewBox: viewBox == null ? this.viewBox : viewBox());
 
   @override
-  String get message => 'Cannot split in $parts parts: at least 1 is needed.';
+  void props(ParityProps props) => props
+    ..value('pathData', pathData)
+    ..value('viewBox', viewBox);
 }
