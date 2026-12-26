@@ -29,7 +29,7 @@
 
 import 'dart:async';
 
-import 'package:fiber_app/src/navigation/resolution/route_resolver.dart';
+import 'package:fiber_app/src/navigation/router/resolution/route_resolver.dart';
 import 'package:fiber_app/src/navigation/stack/route_entry.dart';
 import 'package:fiber_app/src/navigation/stack/route_stack.dart';
 import 'package:fiber_app/src/navigation/transitions/navigator_transition.dart';

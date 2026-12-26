@@ -30,18 +30,18 @@
 import 'dart:async';
 
 import 'package:fiber_app/src/navigation/errors/app_router_error.dart';
-import 'package:fiber_app/src/navigation/intents/navigation_intent.dart';
 import 'package:fiber_app/src/navigation/locations/route_folder.dart';
 import 'package:fiber_app/src/navigation/locations/route_state.dart';
-import 'package:fiber_app/src/navigation/matching/route_matcher.dart';
-import 'package:fiber_app/src/navigation/platform/app_route_information_provider.dart';
-import 'package:fiber_app/src/navigation/platform/app_route_parser.dart';
-import 'package:fiber_app/src/navigation/platform/app_router_delegate.dart';
-import 'package:fiber_app/src/navigation/platform/navigator_observer_registry.dart';
-import 'package:fiber_app/src/navigation/resolution/route_redirector.dart';
-import 'package:fiber_app/src/navigation/resolution/route_resolver.dart';
+import 'package:fiber_app/src/navigation/router/intents/navigation_intent.dart';
+import 'package:fiber_app/src/navigation/router/platform/app_route_information_provider.dart';
+import 'package:fiber_app/src/navigation/router/platform/app_route_parser.dart';
+import 'package:fiber_app/src/navigation/router/platform/app_router_delegate.dart';
+import 'package:fiber_app/src/navigation/router/platform/navigator_observer_registry.dart';
+import 'package:fiber_app/src/navigation/router/resolution/route_redirector.dart';
+import 'package:fiber_app/src/navigation/router/resolution/route_resolver.dart';
 import 'package:fiber_app/src/navigation/router/route_changes_observer.dart';
-import 'package:fiber_app/src/navigation/routes/view_route.dart';
+import 'package:fiber_app/src/navigation/routes/matching/route_matcher.dart';
+import 'package:fiber_app/src/navigation/routes/views/view_route.dart';
 import 'package:fiber_app/src/navigation/stack/route_stack.dart';
 import 'package:fiber_app/src/navigation/transitions/navigator_transition.dart';
 import 'package:fiber_observable/fiber_observable.dart';

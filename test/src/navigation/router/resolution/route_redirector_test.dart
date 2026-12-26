@@ -28,8 +28,8 @@
 // in legal action.
 
 import 'package:fiber_app/mobile.dart';
-import 'package:fiber_app/src/navigation/matching/route_matcher.dart';
-import 'package:fiber_app/src/navigation/resolution/route_redirector.dart';
+import 'package:fiber_app/src/navigation/router/resolution/route_redirector.dart';
+import 'package:fiber_app/src/navigation/routes/matching/route_matcher.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

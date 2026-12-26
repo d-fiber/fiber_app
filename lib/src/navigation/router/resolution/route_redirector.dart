@@ -27,38 +27,42 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'package:fiber_app/src/navigation/errors/app_router_error.dart';
 import 'package:fiber_app/src/navigation/locations/route_state.dart';
-import 'package:fiber_app/src/navigation/matching/route_match.dart';
-import 'package:fiber_app/src/navigation/routes/view_route.dart';
+import 'package:fiber_app/src/navigation/routes/matching/route_matcher.dart';
 import 'package:flutter/foundation.dart';
 
-/// Finds the route of a location among the routes of the app, in their
-/// order (the generated routes come most precise path first).
+/// Sends a navigation elsewhere: returns the location to open instead of
+/// [state] (`AppLocations.auth.welcome()`), or `null` to let it through.
+typedef RouteRedirect = String? Function(RouteState state);
+
+/// Runs the redirect of the app on a location, as many times as it asks,
+/// and stops a redirect that loops.
 @internal
-final class RouteMatcher {
-  final List<ViewRoute> _routes;
+final class RouteRedirector {
+  /// How many redirects in a row are allowed before giving up.
+  static const int maxRedirects = 10;
+  final RouteMatcher _matcher;
+  final RouteRedirect? _redirect;
 
-  /// A matcher of [routes], tried in their order.
-  RouteMatcher(List<ViewRoute> routes) : _routes = List.unmodifiable(routes);
+  /// Runs `redirect` on the states `matcher` finds; lets every location
+  /// through when `redirect` is `null`.
+  RouteRedirector({required this._matcher, this._redirect});
 
-  /// The route [uri] opens and its path parameters, `null` when no route
-  /// matches.
-  RouteMatch? match(Uri uri) {
-    final path = uri.path.isEmpty ? '/' : uri.path;
-    for (final route in _routes) {
-      if (route.pattern.match(path) case final parameters?) {
-        return RouteMatch(route: route, pathParameters: parameters);
+  /// The location [uri] ends on after the redirects, `null` when it stays.
+  ///
+  /// Throws a [RedirectLoopError] after [maxRedirects] redirects in a row.
+  Uri? targetOf(Uri uri) {
+    final redirect = _redirect;
+    if (redirect == null) return null;
+    var target = uri;
+    for (var count = 0; count < maxRedirects; count++) {
+      final next = redirect(_matcher.stateOf(target));
+      if (next == null || Uri.parse(next) == target) {
+        return target == uri ? null : target;
       }
+      target = Uri.parse(next);
     }
-    return null;
+    throw RedirectLoopError(uri: uri, maxRedirects: maxRedirects);
   }
-
-  /// The state of [uri]: its view and path parameters when a route
-  /// matches.
-  RouteState stateOf(Uri uri) => match(uri)?.stateOf(uri) ?? unmatchedState(uri);
 }
-
-/// The state of [uri] when no route opens it: no view, no pattern, no path
-/// parameter.
-@internal
-RouteState unmatchedState(Uri uri) => RouteState(uri: uri, pathParameters: const {});

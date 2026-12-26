@@ -33,7 +33,7 @@
 library;
 
 import 'package:fiber_app/mobile.dart';
-import 'package:fiber_app/src/navigation/matching/route_matcher.dart';
+import 'package:fiber_app/src/navigation/routes/matching/route_matcher.dart';
 import 'package:fiber_app/src/tooling/navigator/builders/routes_library_writer.dart';
 import 'package:fiber_app/src/tooling/navigator/errors/routes_refusal.dart';
 import 'package:fiber_app/src/tooling/navigator/model/view_declaration.dart';

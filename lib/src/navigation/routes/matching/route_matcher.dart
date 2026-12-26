@@ -27,37 +27,38 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/navigation/platform/navigator_observer_registry.dart';
+import 'package:fiber_app/src/navigation/locations/route_state.dart';
+import 'package:fiber_app/src/navigation/routes/matching/route_match.dart';
+import 'package:fiber_app/src/navigation/routes/views/view_route.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/widgets.dart';
 
-/// The observers of the navigator of one router: one per factory of the
-/// defaults as they are when the navigator builds, then the own observers
-/// of the router.
+/// Finds the route of a location among the routes of the app, in their
+/// order (the generated routes come most precise path first).
 @internal
-final class NavigatorObservers {
-  final NavigatorObserverRegistry _defaults;
-  final List<NavigatorObserver> _own;
-  final Map<NavigatorObserverFactory, NavigatorObserver> _created = {};
-  List<NavigatorObserver> _current = const [];
+final class RouteMatcher {
+  final List<ViewRoute> _routes;
 
-  /// The observers made from the factories of `defaults`, followed by
-  /// `own`.
-  NavigatorObservers({required this._defaults, required this._own});
+  /// A matcher of [routes], tried in their order.
+  RouteMatcher(List<ViewRoute> routes) : _routes = List.unmodifiable(routes);
 
-  /// The observers to give the navigator now.
-  ///
-  /// An observer made for a factory is kept for as long as the factory
-  /// stays, so that a rebuild never makes a second one, and the list stays
-  /// the same object while nothing changed, so that the navigator keeps its
-  /// observers attached.
-  List<NavigatorObserver> current() {
-    final factories = _defaults.factories;
-    _created.removeWhere((factory, _) => !factories.contains(factory));
-    final observers = [for (final factory in factories) _created[factory] ??= factory(), ..._own];
-    if (!listEquals(observers, _current)) {
-      _current = observers;
+  /// The route [uri] opens and its path parameters, `null` when no route
+  /// matches.
+  RouteMatch? match(Uri uri) {
+    final path = uri.path.isEmpty ? '/' : uri.path;
+    for (final route in _routes) {
+      if (route.pattern.match(path) case final parameters?) {
+        return RouteMatch(route: route, pathParameters: parameters);
+      }
     }
-    return _current;
+    return null;
   }
+
+  /// The state of [uri]: its view and path parameters when a route
+  /// matches.
+  RouteState stateOf(Uri uri) => match(uri)?.stateOf(uri) ?? unmatchedState(uri);
 }
+
+/// The state of [uri] when no route opens it: no view, no pattern, no path
+/// parameter.
+@internal
+RouteState unmatchedState(Uri uri) => RouteState(uri: uri, pathParameters: const {});
