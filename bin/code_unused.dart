@@ -27,7 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/tooling/code/command/unused_code_command.dart';
+import 'package:fiber_app/src/tooling/commands/code/command/unused_code_command.dart';
 
 /// Lists the views no file opens, the providers no view creates, the
 /// public members of a provider no view reads, the widgets no screen

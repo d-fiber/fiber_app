@@ -39,17 +39,17 @@
 /// that `Currency.current` and `Currency.languageOf` read.
 ///
 /// This file only downloads, writes and reports; turning the CLDR data into
-/// Dart lives in `CurrencyFile`, under `lib/src/tooling/money/`, and the
-/// download of the release in `lib/src/tooling/shared/cldr/`, which the
+/// Dart lives in `CurrencyFile`, under `lib/src/tooling/data/money/`, and the
+/// download of the release in `lib/src/tooling/data/cldr/`, which the
 /// generator of format uses too.
 library;
 
 import 'dart:async';
 import 'dart:io';
 
-import 'package:fiber_app/src/tooling/money/writing/currency_file.dart';
-import 'package:fiber_app/src/tooling/shared/cldr/cldr_source.dart';
-import 'package:fiber_app/src/tooling/shared/cldr/json_values.dart';
+import 'package:fiber_app/src/tooling/data/cldr/cldr_source.dart';
+import 'package:fiber_app/src/tooling/data/cldr/json_values.dart';
+import 'package:fiber_app/src/tooling/data/money/writing/currency_file.dart';
 import 'package:fiber_app/src/tooling/shared/files/generated_files.dart';
 
 /// The file of the `Currency` enum, from the folder of `fiber_app`.

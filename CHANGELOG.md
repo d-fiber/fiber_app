@@ -2,6 +2,7 @@
 
 ### Changes
 
+* The code under `lib/src/tooling` is grouped by nature (`builders/`, `commands/`, `data/`, `shared/`), and its sealed families keep one subtype per file. No change to the public API, the builders or the commands.
 * The code under `lib/src/testing` is grouped by nature (`notifiers/`, `performance/`, `monkey/`, `common/`, `tester/`), and its sealed families keep one subtype per file. No change to the public API.
 
 ## 10.0.0
