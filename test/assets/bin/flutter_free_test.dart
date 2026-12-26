@@ -59,6 +59,6 @@ void main() {
       ),
       isEmpty,
     );
-    expect(imports, contains('package:fiber_app/src/tooling/assets/command/generate_assets_command.dart'));
+    expect(imports, contains('package:fiber_app/src/tooling/commands/assets/command/generate_assets_command.dart'));
   });
 }

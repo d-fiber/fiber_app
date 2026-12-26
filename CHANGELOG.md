@@ -2,6 +2,7 @@
 
 ### Changes
 
+* The code under `lib/src/tooling` is grouped by nature (`builders/`, `commands/`, `data/`, `shared/`), and its sealed families keep one subtype per file. No change to the public API, the builders or the commands.
 * The sealed families of `lib/src/widgets` keep one subtype per file, and the painters, render objects, enums and signatures that shared a file with a widget each have a file. No change to the public API.
 
 ## 10.0.0

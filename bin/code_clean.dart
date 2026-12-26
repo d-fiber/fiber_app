@@ -27,7 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/tooling/code/command/clean_code_command.dart';
+import 'package:fiber_app/src/tooling/commands/code/command/clean_code_command.dart';
 
 /// Removes the widgets no screen builds and the constants no code reads,
 /// and makes private the constants only their file reads, after asking.

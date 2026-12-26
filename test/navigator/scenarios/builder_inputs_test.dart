@@ -32,7 +32,7 @@
 @Timeout(Duration(minutes: 2))
 library;
 
-import 'package:fiber_app/src/tooling/navigator/model/view_parameter.dart';
+import 'package:fiber_app/src/tooling/builders/navigator/model/view_parameter.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/view_fixture.dart';
