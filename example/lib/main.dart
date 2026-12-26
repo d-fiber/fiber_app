@@ -36,7 +36,7 @@ Future<void> main() => runApp(widgetsExample());
 App widgetsExample() => App(
   router: rowsRouter(),
   title: () => 'Fiber widgets',
-  builder: (context, child) => ColoredBox(
+  builder: (_, child) => ColoredBox(
     color: const Color(0xFFFFFFFF),
     child: DefaultTextStyle(
       style: const TextStyle(color: Color(0xFF1C1B1F), fontSize: 16),

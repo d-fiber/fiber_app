@@ -41,9 +41,7 @@ Future<void> main() async {
 
 final class ExampleApp extends StatelessWidget {
   final GenAssetText message;
-
   final GenAssetJson products;
-
   final GenAssetCsv cities;
 
   const ExampleApp({required this.message, required this.products, required this.cities, super.key});

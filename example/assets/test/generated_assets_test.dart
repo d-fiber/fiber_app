@@ -102,8 +102,9 @@ void main() {
 
     final variants = manifest.getAssetVariants(Assets.images.logo.png.path)!;
 
-    expect([
-      for (final variant in variants) variant.key,
-    ], containsAll(['assets/images/logo.png', 'assets/images/2.0x/logo.png']));
+    expect(
+      variants.map((variant) => variant.key).toList(),
+      containsAll(['assets/images/logo.png', 'assets/images/2.0x/logo.png']),
+    );
   });
 }

@@ -31,7 +31,6 @@ import 'package:material_ui/material_ui.dart';
 
 enum Shade {
   teal(Colors.teal),
-
   amber(Colors.amber);
 
   final Color color;

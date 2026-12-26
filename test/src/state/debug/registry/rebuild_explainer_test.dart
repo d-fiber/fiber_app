@@ -31,6 +31,8 @@ import 'package:fiber_app/mobile.dart';
 import 'package:fiber_app/testing.dart';
 import 'package:flutter/widgets.dart';
 
+import '../support/console_message.dart';
+
 const _oneMinuteInMicroseconds = 60000000;
 
 final class CartState {
@@ -57,7 +59,7 @@ final class CartVM extends ProviderNotifier<CartState> {
 List<String> _captureLogs(void Function() body) {
   final logs = <String>[];
   final previous = debugPrint;
-  debugPrint = (message, {wrapWidth}) => logs.add(message ?? '');
+  debugPrint = (message, {wrapWidth}) => logs.add(consoleMessageOf(message ?? ''));
   try {
     body();
   } finally {
@@ -69,7 +71,7 @@ List<String> _captureLogs(void Function() body) {
 Future<List<String>> _captureLogsAsync(Future<void> Function() body) async {
   final logs = <String>[];
   final previous = debugPrint;
-  debugPrint = (message, {wrapWidth}) => logs.add(message ?? '');
+  debugPrint = (message, {wrapWidth}) => logs.add(consoleMessageOf(message ?? ''));
   try {
     await body();
   } finally {

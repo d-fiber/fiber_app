@@ -40,7 +40,7 @@ AppRouter rowsRouter() => AppRouter(
       path: '/rows/:row',
       view: RowPage,
       build: (state) => switch (int.tryParse(state.pathParameters['row'] ?? '')) {
-        final row? => RowPage(row),
+        final row? => RowPage(row: row),
         null => null,
       },
     ),

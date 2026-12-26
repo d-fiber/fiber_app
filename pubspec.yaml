@@ -23,7 +23,7 @@ dependencies:
   fiber_app_lints: ^6.0.0
   fiber_app_network_media: ^2.2.1
   fiber_env: ^3.0.1
-  fiber_lint: ^1.6.7
+  fiber_lint: ^1.6.8
   fiber_log: ^5.0.0
   fiber_observable: ^4.0.1
   fiber_parity: ^3.0.0

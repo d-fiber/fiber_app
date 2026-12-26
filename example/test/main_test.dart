@@ -32,65 +32,63 @@ import 'package:fiber_app_example/main.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
-void main() {
-  group('widgetsExample', () {
-    testWidgets('names the system it behaves like', (tester) async {
+void main() => group('widgetsExample', () {
+  testWidgets('names the system it behaves like', (tester) async {
+    await tester.pumpApp(widgetsExample());
+    await tester.pumpAndSettle();
+
+    expect(find.text('Behaves like linux'), findsOneWidget);
+  }, variant: TargetPlatformVariant.only(TargetPlatform.linux));
+
+  testWidgets(
+    'opens a row and goes back with Command+[ on macOS',
+    (tester) async {
       await tester.pumpApp(widgetsExample());
       await tester.pumpAndSettle();
-
-      expect(find.text('Behaves like linux'), findsOneWidget);
-    }, variant: TargetPlatformVariant.only(TargetPlatform.linux));
-
-    testWidgets(
-      'opens a row and goes back with Command+[ on macOS',
-      (tester) async {
-        await tester.pumpApp(widgetsExample());
-        await tester.pumpAndSettle();
-        await tester.tap(find.text('Row 3'));
-        await tester.pumpAndSettle();
-        final opened = find.text('Go back with ⌘[, or tap here').evaluate().length;
-
-        await tester.sendKeyDownEvent(LogicalKeyboardKey.metaLeft);
-        await tester.sendKeyEvent(LogicalKeyboardKey.bracketLeft);
-        await tester.sendKeyUpEvent(LogicalKeyboardKey.metaLeft);
-        await tester.pumpAndSettle();
-
-        expect(opened, 1);
-        expect(find.text('Row 3'), findsOneWidget);
-        expect(find.textContaining('Go back'), findsNothing);
-      },
-      variant: TargetPlatformVariant.only(TargetPlatform.macOS),
-      skip: kIsWeb,
-    );
-
-    testWidgets('plays a haptic of the list of haptics and sounds', (tester) async {
-      final calls = <String>[];
-      tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
-        if (call.method == 'HapticFeedback.vibrate') calls.add('${call.arguments}');
-        return null;
-      });
-      addTearDown(() => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, null));
-      await tester.pumpApp(widgetsExample());
+      await tester.tap(find.text('Row 3'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Haptics and sounds'));
+      final opened = find.text('Go back with ⌘[, or tap here').evaluate().length;
+
+      await tester.sendKeyDownEvent(LogicalKeyboardKey.metaLeft);
+      await tester.sendKeyEvent(LogicalKeyboardKey.bracketLeft);
+      await tester.sendKeyUpEvent(LogicalKeyboardKey.metaLeft);
       await tester.pumpAndSettle();
 
-      await tester.tap(find.text('Haptic heavy'));
-      await tester.pump();
-
-      expect(calls, <String>['HapticFeedbackType.heavyImpact']);
-    }, variant: TargetPlatformVariant.only(TargetPlatform.android));
-
-    testWidgets('goes back with a tap on iOS', (tester) async {
-      await tester.pumpApp(widgetsExample());
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('Row 2'));
-      await tester.pumpAndSettle();
-
-      await tester.tap(find.text('Go back with a tap here'));
-      await tester.pumpAndSettle();
-
+      expect(opened, 1);
+      expect(find.text('Row 3'), findsOneWidget);
       expect(find.textContaining('Go back'), findsNothing);
-    }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
-  });
-}
+    },
+    variant: TargetPlatformVariant.only(TargetPlatform.macOS),
+    skip: kIsWeb,
+  );
+
+  testWidgets('plays a haptic of the list of haptics and sounds', (tester) async {
+    final calls = <String>[];
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
+      if (call.method == 'HapticFeedback.vibrate') calls.add('${call.arguments}');
+      return null;
+    });
+    addTearDown(() => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, null));
+    await tester.pumpApp(widgetsExample());
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Haptics and sounds'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Haptic heavy'));
+    await tester.pump();
+
+    expect(calls, <String>['HapticFeedbackType.heavyImpact']);
+  }, variant: TargetPlatformVariant.only(TargetPlatform.android));
+
+  testWidgets('goes back with a tap on iOS', (tester) async {
+    await tester.pumpApp(widgetsExample());
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Row 2'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Go back with a tap here'));
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('Go back'), findsNothing);
+  }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
+});

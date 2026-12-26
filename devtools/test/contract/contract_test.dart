@@ -111,9 +111,9 @@ Widget _app({required CartVM cart, required CounterVM counter}) {
   return MaterialApp(
     home: Provider<CartVM>.value(
       value: cart,
-      builder: (context, provider, child) => Provider<CounterVM>.value(
+      builder: (_, _, _) => Provider<CounterVM>.value(
         value: counter,
-        builder: (context, provider, child) => Column(
+        builder: (_, _, _) => Column(
           children: [
             ProviderBuilder<CartVM>(
               debugLabel: 'cart',
@@ -166,16 +166,12 @@ void _writeSessionIfAsked({
   required Map<String, Object?> overlay,
   required List<RecordedEvent> events,
 }) {
-  if (file.existsSync() && Platform.environment['UPDATE_RECORDED'] != '1') {
-    return;
-  }
+  if (file.existsSync() && Platform.environment['UPDATE_RECORDED'] != '1') return;
   file.writeAsStringSync(
     const JsonEncoder.withIndent('  ').convert({
       'stats': stats,
       'overlay': overlay,
-      'events': [
-        for (final e in events) {'kind': e.kind, 'offsetMs': e.offset.inMilliseconds, 'data': e.data},
-      ],
+      'events': events.map((e) => {'kind': e.kind, 'offsetMs': e.offset.inMilliseconds, 'data': e.data}).toList(),
     }),
   );
 }
@@ -262,7 +258,7 @@ void main() {
     final overlayJson = _json(debugRebuildOverlayExtension(const {}));
     final statsJson = _json(ProviderDebug.toJson());
     final stats = StatsSnapshot.fromJson(statsJson);
-    final parsed = [for (final e in events) e.toEvent(DateTime(2026))];
+    final parsed = events.map((e) => e.toEvent(DateTime(2026))).toList();
     final overlay = OverlayStatus.fromJson(overlayJson);
 
     // Assert
