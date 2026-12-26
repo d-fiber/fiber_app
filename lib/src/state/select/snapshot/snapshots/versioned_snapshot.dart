@@ -43,4 +43,8 @@ final class VersionedSnapshot extends Snapshot {
 
   @override
   bool matches(Object? value) => identical(value, object) && object.version == version;
+
+  @override
+  bool isSameAs(Object? other) =>
+      other is VersionedSnapshot && identical(other.object, object) && other.version == version;
 }

@@ -64,4 +64,8 @@ final class IterableSnapshot extends Snapshot {
     }
     return true;
   }
+
+  @override
+  bool isSameAs(Object? other) =>
+      other is IterableSnapshot && other.kind == kind && _allEqual(a: elements, b: other.elements);
 }

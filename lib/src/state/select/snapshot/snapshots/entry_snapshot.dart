@@ -46,4 +46,10 @@ final class EntrySnapshot extends Snapshot {
       value is MapEntry &&
       snapshotMatches(snapshot: key, value: value.key) &&
       snapshotMatches(snapshot: this.value, value: value.value);
+
+  @override
+  bool isSameAs(Object? other) =>
+      other is EntrySnapshot &&
+      debugSnapshotsEqual(a: key, b: other.key) &&
+      debugSnapshotsEqual(a: value, b: other.value);
 }

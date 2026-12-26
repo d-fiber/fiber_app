@@ -53,4 +53,7 @@ final class MapSnapshot extends Snapshot {
     }
     return i == keysAndValues.length;
   }
+
+  @override
+  bool isSameAs(Object? other) => other is MapSnapshot && _allEqual(a: keysAndValues, b: other.keysAndValues);
 }

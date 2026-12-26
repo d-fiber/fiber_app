@@ -74,6 +74,25 @@ sealed class Snapshot {
 
   /// Whether [value] renders like the value this snapshot was taken from.
   bool matches(Object? value);
+
+  /// Whether [other], another snapshot or a leaf value, holds the same value
+  /// as this snapshot, see [debugSnapshotsEqual].
+  bool isSameAs(Object? other);
+}
+
+/// Whether two snapshots taken by [snapshotOf] hold the same value.
+bool debugSnapshotsEqual({required Object? a, required Object? b}) => switch (a) {
+  final Snapshot snapshot => snapshot.isSameAs(b),
+  _ => b is! Snapshot && sameLeaf(a: a, b: b),
+};
+
+/// Whether the snapshots [a] and [b] hold the same values, in the same order.
+bool _allEqual({required List<Object?> a, required List<Object?> b}) {
+  if (a.length != b.length) return false;
+  for (var i = 0; i < a.length; i++) {
+    if (!debugSnapshotsEqual(a: a[i], b: b[i])) return false;
+  }
+  return true;
 }
 
 /// What sets apart iterables with the same elements: a list and a set

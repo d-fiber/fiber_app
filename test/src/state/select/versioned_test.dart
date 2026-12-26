@@ -30,8 +30,9 @@
 import 'dart:math';
 
 import 'package:fiber_app/mobile.dart';
-import 'package:fiber_app/src/state/select/snapshot/snapshot.dart' show snapshotMatches, snapshotOf;
-import 'package:fiber_app/src/state/select/snapshot/snapshot_diff.dart' show debugSnapshotDiff, debugSnapshotsEqual;
+import 'package:fiber_app/src/state/select/snapshot/snapshot.dart'
+    show debugSnapshotsEqual, snapshotMatches, snapshotOf;
+import 'package:fiber_app/src/state/select/snapshot/snapshot_diff.dart' show debugSnapshotDiff;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 

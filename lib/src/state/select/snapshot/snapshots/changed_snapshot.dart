@@ -37,4 +37,7 @@ final class ChangedSnapshot extends Snapshot {
 
   @override
   bool matches(Object? value) => false;
+
+  @override
+  bool isSameAs(Object? other) => false;
 }
