@@ -27,7 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/tooling/strings/command/common_strings_command.dart';
+import 'package:fiber_app/src/tooling/commands/strings/command/common_strings_command.dart';
 
 /// Moves each text written on more than one row of the CSV file, such as
 /// `tasks;settings;Settings;Réglages` and `settings;title;Settings;Réglages`,

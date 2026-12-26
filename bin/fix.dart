@@ -29,7 +29,7 @@
 
 import 'dart:io';
 
-import 'package:fiber_app/src/tooling/strings/csv/string_keys_migration.dart';
+import 'package:fiber_app/src/tooling/commands/strings/csv/string_keys_migration.dart';
 import 'package:fiber_app_lints/fiber_app_lints.dart';
 import 'package:fiber_app_lints/strings.dart';
 import 'package:fiber_lint/fiber_lint.dart';

@@ -2,6 +2,7 @@
 
 ### Changes
 
+* The code under `lib/src/tooling` is grouped by nature (`builders/`, `commands/`, `data/`, `shared/`), and its sealed families keep one subtype per file. No change to the public API, the builders or the commands.
 * The debug records and overlay under `lib/src/state` are grouped by nature, its sealed families keep one subtype per file, and the signatures of a builder (`ProviderWidgetBuilder`, `ProviderBuilderCallback`, `ProviderChildBuilderCallback`, `ProviderPainterCallback`) each have a file. No change to the public API.
 
 ## 10.0.0
