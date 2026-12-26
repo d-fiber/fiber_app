@@ -36,6 +36,8 @@ import 'package:fiber_app/testing.dart';
 import 'package:flutter/rendering.dart' show RenderConstrainedBox;
 import 'package:material_ui/material_ui.dart';
 
+import '../../support/console_message.dart';
+
 const _heatColorAtTenRebuildsPerSecond = Color(0xEED50000);
 const _fadedFlashes = Duration(seconds: 2);
 
@@ -167,7 +169,7 @@ Future<void> _show(WidgetTester tester) async {
 Future<List<String>> _captureDebugPrints(Future<void> Function() body) async {
   final logs = <String>[];
   final previous = debugPrint;
-  debugPrint = (message, {wrapWidth}) => logs.add(message ?? '');
+  debugPrint = (message, {wrapWidth}) => logs.add(consoleMessageOf(message ?? ''));
   try {
     await body();
   } finally {

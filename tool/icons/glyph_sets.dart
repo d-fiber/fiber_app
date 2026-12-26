@@ -83,7 +83,8 @@ enum GlyphSet {
 
   const GlyphSet({required this.family, required this.package, required this.className});
 
-  /// The glyph at [codePoint] drawn black in a square [side] wide, as `Icon` draws it.
+  /// The glyph at [codePoint] drawn black in a square [side] wide, as `Icon` draws it with the variations of
+  /// `IconThemeData.fallback`.
   ///
   /// The measuring reads its code points at run time, where an `IconData` takes constants only, so that a release
   /// build keeps the glyphs an app names.
@@ -97,6 +98,12 @@ enum GlyphSet {
         text: TextSpan(
           text: String.fromCharCode(codePoint),
           style: TextStyle(
+            fontVariations: const <FontVariation>[
+              FontVariation('FILL', 0),
+              FontVariation('wght', 400),
+              FontVariation('GRAD', 0),
+              FontVariation('opsz', 48),
+            ],
             inherit: false,
             color: const Color(0xFF000000),
             fontSize: side,

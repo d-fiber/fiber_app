@@ -29,6 +29,5 @@
 
 final class CounterState {
   int count = 0;
-
   String name = 'Taps';
 }

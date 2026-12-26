@@ -33,7 +33,7 @@ import 'package:flutter/widgets.dart';
 final class RowPage extends StatelessWidget {
   final int row;
 
-  const RowPage(this.row, {super.key});
+  const RowPage({required this.row, super.key});
 
   @override
   Widget build(BuildContext context) {

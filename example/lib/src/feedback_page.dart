@@ -46,7 +46,7 @@ final class FeedbackPage extends StatelessWidget {
     return SafeArea(
       child: ListView.builder(
         itemCount: rows.length,
-        itemBuilder: (context, index) => GestureDetector(
+        itemBuilder: (_, index) => GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: rows[index].play,
           child: Container(

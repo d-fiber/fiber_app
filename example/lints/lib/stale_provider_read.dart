@@ -38,7 +38,7 @@ final class StaleProviderReadDemo extends StatelessWidget {
   Widget build(BuildContext context) {
     return Provider(
       create: (_) => ProviderCounter(),
-      builder: (context, provider, child) => Column(
+      builder: (_, provider, _) => Column(
         children: [
           Text('${provider.state.count}'),
           ProviderBuilder<ProviderCounter>(
