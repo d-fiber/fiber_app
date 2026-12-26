@@ -43,9 +43,9 @@
 /// `tool/generate_currencies.dart`, on the same release.
 ///
 /// This file only downloads, writes and reports; turning the CLDR data into
-/// Dart lives in `lib/src/tooling/format/`, which runs here and never in
+/// Dart lives in `lib/src/tooling/data/format/`, which runs here and never in
 /// an app, and the download of the release in
-/// `lib/src/tooling/shared/cldr/`.
+/// `lib/src/tooling/data/cldr/`.
 ///
 /// It prints the locales that use the data of their language for want of
 /// their own, the ones that fall back to English, the ones without plural
@@ -55,15 +55,15 @@ library;
 import 'dart:async';
 import 'dart:io';
 
-import 'package:fiber_app/src/tooling/format/errors/cldr_data_exception.dart';
-import 'package:fiber_app/src/tooling/format/locales/locale_resolution.dart';
-import 'package:fiber_app/src/tooling/format/locales/locale_resolver.dart';
-import 'package:fiber_app/src/tooling/format/source/cldr_folder.dart';
-import 'package:fiber_app/src/tooling/format/writing/locales_file.dart';
-import 'package:fiber_app/src/tooling/format/writing/plural_rule_compiler.dart';
-import 'package:fiber_app/src/tooling/format/writing/unit_preferences_file.dart';
-import 'package:fiber_app/src/tooling/shared/cldr/cldr_source.dart';
-import 'package:fiber_app/src/tooling/shared/cldr/json_values.dart';
+import 'package:fiber_app/src/tooling/data/cldr/cldr_source.dart';
+import 'package:fiber_app/src/tooling/data/cldr/json_values.dart';
+import 'package:fiber_app/src/tooling/data/format/errors/cldr_data_exception.dart';
+import 'package:fiber_app/src/tooling/data/format/locales/locale_resolution.dart';
+import 'package:fiber_app/src/tooling/data/format/locales/locale_resolver.dart';
+import 'package:fiber_app/src/tooling/data/format/source/cldr_folder.dart';
+import 'package:fiber_app/src/tooling/data/format/writing/locales_file.dart';
+import 'package:fiber_app/src/tooling/data/format/writing/plural_rule_compiler.dart';
+import 'package:fiber_app/src/tooling/data/format/writing/unit_preferences_file.dart';
 import 'package:fiber_app/src/tooling/shared/files/generated_files.dart';
 import 'package:intl/date_symbol_data_local.dart';
 

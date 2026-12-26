@@ -27,7 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/tooling/theme/command/unused_theme_command.dart';
+import 'package:fiber_app/src/tooling/commands/theme/command/unused_theme_command.dart';
 
 /// Lists the values of the theme no file of the app reads.
 ///

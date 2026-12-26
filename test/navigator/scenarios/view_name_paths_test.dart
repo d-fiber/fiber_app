@@ -27,8 +27,8 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/tooling/navigator/model/view_declaration.dart';
-import 'package:fiber_app/src/tooling/navigator/naming/name_cases.dart';
+import 'package:fiber_app/src/tooling/builders/navigator/model/view_declaration.dart';
+import 'package:fiber_app/src/tooling/builders/navigator/naming/name_cases.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 ViewDeclaration _view({required String name, required List<String> folders}) => ViewDeclaration(
