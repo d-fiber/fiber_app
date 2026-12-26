@@ -7,7 +7,7 @@ analyzer:
 
 plugins:
   fiber_app_lints:
-    version: ^6.0.1
+    version: ^6.0.2
     diagnostics:
       unguarded_notify: true
       unremoved_listener: true

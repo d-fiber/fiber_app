@@ -1,3 +1,8 @@
+## 11.0.2
+
+* Requires `fiber_app_analytika` 2.1.1, `fiber_app_lints` 6.0.2, `fiber_app_network_media` 2.2.2 and `fiber_log` 5.0.1 or later, their latest versions.
+* `lints.yaml` turns on `fiber_app_lints` 6.0.2.
+
 ## 11.0.1
 
 * The 11.0.0 table now lists three calls it missed: `RawGap(8)` is `RawGap(extent: 8)`, and `copyWith` of `ActiveStates` and `KeyboardFacet` takes `isEnabled` and `isDescendantFocusable`. They changed in 11.0.0; nothing changes in this version.
