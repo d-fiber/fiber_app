@@ -51,6 +51,12 @@ final class QueryParameter extends ViewParameter {
   });
 
   @override
+  String get namedParameterCode => '$type? $name';
+
+  @override
+  String get fieldAccess => '?.';
+
+  @override
   Map<String, Object?> toJson() => {
     ...super.toJson(),
     ViewParameter._sourceKey: ViewParameter._querySource,

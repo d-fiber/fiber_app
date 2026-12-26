@@ -42,5 +42,11 @@ final class PathParameter extends ViewParameter {
   });
 
   @override
+  String get namedParameterCode => 'required $type $name';
+
+  @override
+  String get fieldAccess => '.';
+
+  @override
   Map<String, Object?> toJson() => {...super.toJson(), ViewParameter._sourceKey: ViewParameter._pathSource};
 }

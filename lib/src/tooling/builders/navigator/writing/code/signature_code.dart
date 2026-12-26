@@ -40,11 +40,5 @@ String signatureCode(ViewDeclaration view) => switch (view.parameters) {
   [] => '',
   [final PathParameter single] => '${single.type} ${single.name}',
   [final single] => '[${single.type}? ${single.name}]',
-  final parameters => '{${parameters.map(_namedParameterCode).join(', ')}}',
-};
-
-/// [parameter] as a named parameter of the method.
-String _namedParameterCode(ViewParameter parameter) => switch (parameter) {
-  PathParameter() => 'required ${parameter.type} ${parameter.name}',
-  QueryParameter() => '${parameter.type}? ${parameter.name}',
+  final parameters => '{${parameters.map((parameter) => parameter.namedParameterCode).join(', ')}}',
 };

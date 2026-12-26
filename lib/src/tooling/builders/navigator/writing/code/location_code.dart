@@ -65,9 +65,6 @@ String _valueCode(ViewParameter parameter) {
   final name = parameter.name;
   return switch (parameter.representationField) {
     null => name,
-    final field => switch (parameter) {
-      PathParameter() => '$name.$field',
-      QueryParameter() => '$name?.$field',
-    },
+    final field => '$name${parameter.fieldAccess}$field',
   };
 }

@@ -125,6 +125,14 @@ sealed class ViewParameter {
     _ => null,
   };
 
+  /// This parameter as a named parameter of a method that opens the view:
+  /// `required ProductId id` in the path, `int? tab` in the query.
+  String get namedParameterCode;
+
+  /// The operator that reads the representation field of this parameter:
+  /// `.` in the path, `?.` in the query, whose value may be `null`.
+  String get fieldAccess;
+
   /// This parameter as the first pass of the builder saves it for the
   /// second one.
   Map<String, Object?> toJson() => {
