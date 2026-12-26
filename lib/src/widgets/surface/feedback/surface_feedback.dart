@@ -34,7 +34,7 @@ import 'package:clock/clock.dart';
 import 'package:fiber_app/src/values/motion/motion_spec.dart';
 import 'package:fiber_app/src/widgets/effect/feedback/feedback_effect.dart';
 import 'package:fiber_app/src/widgets/surface/motion/surface_motion.dart';
-import 'package:fiber_app/src/widgets/surface/painting/surface_painters.dart';
+import 'package:fiber_app/src/widgets/surface/painting/surface_spot.dart';
 import 'package:flutter/animation.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/rendering.dart' show Matrix4;

@@ -27,32 +27,11 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:flutter/widgets.dart';
+import 'package:fiber_app/src/widgets/text/read_more_alignment.dart';
+import 'package:fiber_app/src/widgets/text/read_more_button.dart';
 
-/// Where the button of a [ReadMore.fade] sits under the text, at the
-/// start or at the end of the line as the language reads.
-enum ReadMoreAlignment {
-  /// At the start of the line: on the left in English.
-  start,
-
-  /// In the middle of the line.
-  center,
-
-  /// At the end of the line: on the right in English.
-  end,
-}
-
-/// The button a [ReadMore.fade] shows under the text instead of its
-/// own: [isOpen] says whether the text is open, and [toggle] opens or
-/// closes it.
-///
-/// ```dart
-/// ReadMore.fade(
-///   more: S.common.readMore,
-///   button: ({required isOpen, required toggle}) => Button.text(S.common.readMore, onTap: toggle),
-/// );
-/// ```
-typedef ReadMoreButton = Widget Function({required bool isOpen, required VoidCallback toggle});
+part 'read_mores/fade_read_more.dart';
+part 'read_mores/inline_read_more.dart';
 
 /// How a long `RawText` opens on a tap instead of being cut.
 ///
@@ -105,40 +84,4 @@ sealed class ReadMore {
     Duration duration,
     ReadMoreButton? button,
   }) = FadeReadMore;
-}
-
-/// A [ReadMore.inline]: the last closed line ends with [more], the
-/// open text with [less].
-final class InlineReadMore extends ReadMore {
-  /// The words that close the text once open, such as "Read less".
-  final String less;
-
-  /// A text cut at [maxLines] lines, which ends with [more] until a tap
-  /// opens it.
-  const InlineReadMore({
-    required super.more,
-    required this.less,
-    super.maxLines = 4,
-    super.duration = const Duration(milliseconds: 250),
-  }) : super._();
-}
-
-/// A [ReadMore.fade]: the last closed lines fade out above the button.
-final class FadeReadMore extends ReadMore {
-  /// Where the button sits under the text.
-  final ReadMoreAlignment alignment;
-
-  /// The widget shown instead of the words of [more], `null` for the
-  /// words.
-  final ReadMoreButton? button;
-
-  /// A text cut at [maxLines] lines that fade out, above the button that
-  /// opens it.
-  const FadeReadMore({
-    required super.more,
-    super.maxLines = 4,
-    this.alignment = ReadMoreAlignment.start,
-    super.duration = const Duration(milliseconds: 250),
-    this.button,
-  }) : super._();
 }

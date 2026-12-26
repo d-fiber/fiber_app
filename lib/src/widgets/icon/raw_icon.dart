@@ -31,6 +31,7 @@ import 'dart:math' as math;
 
 import 'package:fiber_app/src/widgets/icon/icon_animation.dart';
 import 'package:fiber_app/src/widgets/icon/icon_glyph.dart';
+import 'package:fiber_app/src/widgets/icon/icon_motion.dart';
 import 'package:fiber_app/src/widgets/icon/icon_particles_painter.dart';
 import 'package:flutter/widgets.dart';
 

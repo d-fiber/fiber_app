@@ -27,93 +27,10 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/values/shape/shape.dart';
 import 'package:fiber_app/src/widgets/effect/effects/transformation.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
-
-/// Answers touches over a larger area than [child], or only inside [shape].
-///
-/// A touch outside [child] but within [insets] reaches [child] at its nearest point, so that a small control is easy
-/// to hit; a touch outside [shape], laid over that larger area, reaches nothing.
-///
-/// ```dart
-/// SurfaceHitArea(insets: const EdgeInsets.all(8), child: detector);
-/// ```
-@internal
-final class SurfaceHitArea extends SingleChildRenderObjectWidget {
-  /// How far around [child] a touch still reaches it.
-  final EdgeInsetsGeometry insets;
-
-  /// The outline a touch must fall in, any point of the area when null.
-  final Shape? shape;
-
-  /// An area around [child].
-  const SurfaceHitArea({required this.insets, required super.child, super.key, this.shape});
-
-  @override
-  RenderObject createRenderObject(BuildContext context) => _RenderSurfaceHitArea(
-    insets: insets.resolve(Directionality.maybeOf(context) ?? TextDirection.ltr),
-    shape: shape,
-    textDirection: Directionality.maybeOf(context) ?? TextDirection.ltr,
-  );
-
-  @override
-  void updateRenderObject(BuildContext context, _RenderSurfaceHitArea renderObject) => renderObject
-    ..insets = insets.resolve(Directionality.maybeOf(context) ?? TextDirection.ltr)
-    ..shape = shape
-    ..textDirection = Directionality.maybeOf(context) ?? TextDirection.ltr;
-}
-
-final class _RenderSurfaceHitArea extends RenderProxyBox {
-  EdgeInsets insets;
-  Shape? shape;
-  TextDirection textDirection;
-
-  _RenderSurfaceHitArea({required this.insets, required this.shape, required this.textDirection});
-
-  @override
-  bool hitTest(BoxHitTestResult result, {required Offset position}) {
-    final area = insets.inflateRect(Offset.zero & size);
-    if (!area.contains(position)) return false;
-    final shape = this.shape;
-    if (shape != null && !shape.pathOf(area, textDirection: textDirection).contains(position)) {
-      return false;
-    }
-    final inside = Offset(
-      position.dx.clamp(0, size.width > 0 ? size.width - 0.001 : 0),
-      position.dy.clamp(0, size.height > 0 ? size.height - 0.001 : 0),
-    );
-    final isHit = hitTestChildren(result, position: inside);
-    if (isHit) result.add(BoxHitTestEntry(this, position));
-    return isHit;
-  }
-}
-
-/// Lays [child] out at its smallest width that does not cut its content, such as the longest word of a text.
-@internal
-final class SurfaceMinContentWidth extends SingleChildRenderObjectWidget {
-  /// [child] at its smallest width.
-  const SurfaceMinContentWidth({required super.child, super.key});
-
-  @override
-  RenderObject createRenderObject(BuildContext context) => _RenderMinContentWidth();
-}
-
-final class _RenderMinContentWidth extends RenderProxyBox {
-  @override
-  void performLayout() {
-    final child = this.child;
-    if (child == null) {
-      size = constraints.smallest;
-      return;
-    }
-    final width = constraints.constrainWidth(child.getMinIntrinsicWidth(constraints.maxHeight));
-    child.layout(constraints.tighten(width: width), parentUsesSize: true);
-    size = child.size;
-  }
-}
 
 /// Transforms [child] by [transform] and then by [extra], both worked out at the size of [child], so that a
 /// translation or an origin given as a fraction follows it.
@@ -224,24 +141,4 @@ final class _RenderSurfaceTransform extends RenderProxyBox {
     final matrix = _matrix;
     if (matrix != null) transform.multiply(matrix);
   }
-}
-
-/// Cuts [Shape] out of the area it clips, a rectangle when null.
-@internal
-final class SurfaceShapeClipper extends CustomClipper<Path> {
-  /// The outline kept.
-  final Shape? shape;
-
-  /// The direction the outline is laid out in.
-  final TextDirection textDirection;
-
-  /// A clipper to [shape].
-  const SurfaceShapeClipper({required this.shape, required this.textDirection});
-
-  @override
-  Path getClip(Size size) => (shape ?? const RectangleShape()).pathOf(Offset.zero & size, textDirection: textDirection);
-
-  @override
-  bool shouldReclip(SurfaceShapeClipper oldClipper) =>
-      oldClipper.shape != shape || oldClipper.textDirection != textDirection;
 }
