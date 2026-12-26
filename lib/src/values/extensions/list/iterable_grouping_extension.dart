@@ -37,7 +37,7 @@ extension IterableGroupingExtension<T> on Iterable<T> {
   /// widgets as such.
   ///
   /// ```dart
-  /// Column(children: tasks.map<Widget>((task) => TaskTile(task)).separatedBy(const RawGap(8)));
+  /// Column(children: tasks.map<Widget>((task) => TaskTile(task)).separatedBy(const RawGap(extent: 8)));
   /// ['Paris', 'Lyon'].separatedBy('·'); // [Paris, ·, Lyon]
   /// ```
   List<T> separatedBy(T separator) {
