@@ -109,6 +109,7 @@ final class _StyleApi {
       final files = Directory(p.join(lib, 'src', folder)).listSync(recursive: true).whereType<File>();
       for (final file in files.where((file) => file.path.endsWith('.dart'))) {
         final result = await session.getResolvedLibrary(file.path);
+        if (result is NotLibraryButPartResult) continue;
         if (result is! ResolvedLibraryResult) throw StateError('$result');
         _collect(
           result.element,

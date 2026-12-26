@@ -27,7 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/values/measure/units/named_unit.dart';
+import 'package:fiber_app/src/values/measure/quantity/named_unit.dart';
 import 'package:meta/meta.dart';
 
 /// The units of one quantity found by the text a measure gives them.

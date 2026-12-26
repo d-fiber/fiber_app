@@ -33,6 +33,12 @@ import 'package:fiber_app/src/values/motion/spring_token.dart';
 import 'package:fiber_parity/fiber_parity.dart';
 import 'package:flutter/animation.dart';
 
+part 'motion_specs/keyframes_motion.dart';
+part 'motion_specs/repeat_motion.dart';
+part 'motion_specs/spring_motion.dart';
+part 'motion_specs/themed_motion.dart';
+part 'motion_specs/timing_motion.dart';
+
 /// How a change moves: a duration and a curve, a spring, keyframes, a motion
 /// repeated, or a spring of the theme.
 ///
@@ -71,163 +77,6 @@ sealed class MotionSpec with Parity {
   /// The spring the theme names [token], so that every widget moves alike
   /// and the theme changes them all at once.
   const factory MotionSpec.themed(SpringToken token) = ThemedMotion;
-}
-
-/// A change over a duration along a curve.
-final class TimingMotion extends MotionSpec {
-  /// How long the change takes.
-  final Duration? duration;
-
-  /// How long the change back takes, [duration] when null.
-  final Duration? reverseDuration;
-
-  /// How the change moves over its time, straight when null.
-  final Easing? curve;
-
-  /// How the change back moves, [curve] when null.
-  final Easing? reverseCurve;
-
-  /// How long the change waits before it starts.
-  final Duration? delay;
-
-  /// Each value left unset unless given.
-  const TimingMotion({this.duration, this.reverseDuration, this.curve, this.reverseCurve, this.delay});
-
-  /// These values with those given changed; a function given sets its value,
-  /// to null too.
-  TimingMotion copyWith({
-    Duration? Function()? duration,
-    Duration? Function()? reverseDuration,
-    Easing? Function()? curve,
-    Easing? Function()? reverseCurve,
-    Duration? Function()? delay,
-  }) => TimingMotion(
-    duration: duration == null ? this.duration : duration(),
-    reverseDuration: reverseDuration == null ? this.reverseDuration : reverseDuration(),
-    curve: curve == null ? this.curve : curve(),
-    reverseCurve: reverseCurve == null ? this.reverseCurve : reverseCurve(),
-    delay: delay == null ? this.delay : delay(),
-  );
-
-  @override
-  void props(ParityProps props) => props
-    ..value('duration', duration)
-    ..value('reverseDuration', reverseDuration)
-    ..value('curve', curve)
-    ..value('reverseCurve', reverseCurve)
-    ..value('delay', delay);
-}
-
-/// A spring, described by the time it takes to settle and its bounce.
-final class SpringMotion extends MotionSpec {
-  static const Duration _defaultDuration = Duration(milliseconds: 500);
-
-  /// About how long the spring takes to settle, half a second when null.
-  final Duration? duration;
-
-  /// How much the spring bounces, from 0, none, toward 1, a lot; below 0 it
-  /// settles more slowly with no bounce. No bounce when null.
-  final double? bounce;
-
-  /// How long the spring waits before it starts.
-  final Duration? delay;
-
-  /// Each value left unset unless given.
-  const SpringMotion({this.duration, this.bounce, this.delay});
-
-  /// The spring Flutter simulates.
-  SpringDescription toSpringDescription() =>
-      SpringDescription.withDurationAndBounce(duration: duration ?? _defaultDuration, bounce: bounce ?? 0);
-
-  /// These values with those given changed; a function given sets its value,
-  /// to null too.
-  SpringMotion copyWith({Duration? Function()? duration, double? Function()? bounce, Duration? Function()? delay}) =>
-      SpringMotion(
-        duration: duration == null ? this.duration : duration(),
-        bounce: bounce == null ? this.bounce : bounce(),
-        delay: delay == null ? this.delay : delay(),
-      );
-
-  @override
-  void props(ParityProps props) => props
-    ..value('duration', duration)
-    ..value('bounce', bounce)
-    ..value('delay', delay);
-}
-
-/// A change through keyframes: a shake, a bounce in several beats.
-final class KeyframesMotion extends MotionSpec {
-  /// The keyframes, in order; the change starts from 0.
-  final List<Keyframe> keyframes;
-
-  /// How long the whole change takes.
-  final Duration? duration;
-
-  /// How long the change waits before it starts.
-  final Duration? delay;
-
-  /// A change through [keyframes].
-  const KeyframesMotion({required this.keyframes, this.duration, this.delay});
-
-  /// The curve that passes through each keyframe, each taking its share of
-  /// the time by its weight.
-  Curve toCurve() => _KeyframesCurve(keyframes);
-
-  /// These values with those given changed; a function given sets its value,
-  /// to null too.
-  KeyframesMotion copyWith({List<Keyframe>? keyframes, Duration? Function()? duration, Duration? Function()? delay}) =>
-      KeyframesMotion(
-        keyframes: keyframes ?? this.keyframes,
-        duration: duration == null ? this.duration : duration(),
-        delay: delay == null ? this.delay : delay(),
-      );
-
-  @override
-  void props(ParityProps props) => props
-    ..value('keyframes', keyframes)
-    ..value('duration', duration)
-    ..value('delay', delay);
-}
-
-/// A motion played again and again.
-final class RepeatMotion extends MotionSpec {
-  /// The motion played each time.
-  final MotionSpec spec;
-
-  /// How many times it plays, forever when null.
-  final int? count;
-
-  /// Whether every other time plays backward, so that it goes to and fro.
-  final bool? isReversed;
-
-  /// [spec] repeated.
-  const RepeatMotion({required this.spec, this.count, this.isReversed});
-
-  /// These values with those given changed; a function given sets its value,
-  /// to null too.
-  RepeatMotion copyWith({MotionSpec? spec, int? Function()? count, bool? Function()? isReversed}) => RepeatMotion(
-    spec: spec ?? this.spec,
-    count: count == null ? this.count : count(),
-    isReversed: isReversed == null ? this.isReversed : isReversed(),
-  );
-
-  @override
-  void props(ParityProps props) => props
-    ..value('spec', spec)
-    ..value('count', count)
-    ..value('isReversed', isReversed);
-}
-
-/// A spring of the theme, read when the widget builds.
-final class ThemedMotion extends MotionSpec {
-  /// The spring of the theme.
-  final SpringToken token;
-
-  /// The spring of the theme named [token].
-  const ThemedMotion(this.token);
-
-  @override
-  void props(ParityProps props) => props.value('token', token);
 }
 
 /// The curve through keyframes.

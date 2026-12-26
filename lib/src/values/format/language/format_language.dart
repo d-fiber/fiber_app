@@ -28,17 +28,13 @@
 // in legal action.
 
 import 'package:fiber_app/src/values/format/cldr/cldr_locale_data.dart';
+import 'package:fiber_app/src/values/format/language/language_source.dart';
 import 'package:fiber_app/src/values/kit_common/language/locale_tag.dart';
 import 'package:intl/date_symbol_data_custom.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:intl/date_time_patterns.dart';
 import 'package:intl/intl.dart';
 import 'package:meta/meta.dart';
-
-/// A function that returns the language tag of the app, such as
-/// `() => S.current.tag`, asked at each call so the helpers follow a change
-/// of language.
-typedef LanguageSource = String Function();
 
 /// The language a helper writes in: the one of the app for the helpers of
 /// `Format`, a fixed one for those of `Format.languageOf`.

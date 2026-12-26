@@ -28,14 +28,11 @@
 // in legal action.
 
 import 'package:fiber_app/src/values/measure/errors/measure_error.dart';
+import 'package:fiber_app/src/values/measure/parsing/measure_builder.dart';
 import 'package:fiber_app/src/values/measure/parsing/parse_outcome.dart';
 import 'package:fiber_app/src/values/measure/parsing/unit_lookup.dart';
-import 'package:fiber_app/src/values/measure/units/named_unit.dart';
+import 'package:fiber_app/src/values/measure/quantity/named_unit.dart';
 import 'package:meta/meta.dart';
-
-/// A function that builds a measure of [value] in [unit], such as the
-/// constructor `Length.of`.
-typedef MeasureBuilder<M, U extends NamedUnit> = M Function(double value, U unit);
 
 /// Reads the measures of one quantity from texts such as `12.5 km`.
 ///
