@@ -97,11 +97,15 @@ Future<String> _providerApiStub() async {
   return (variable.initializer! as StringLiteral).stringValue!;
 }
 
-/// The public declarations of [file] and the ones it exports from the
-/// libraries of provider (not the debug tooling), by name.
+/// The public declarations of [file], of its `part` files, and the ones it
+/// exports from the libraries of provider (not the debug tooling), by name.
 Map<String, String> _declarationsOf(File file) {
   final unit = _parse(file);
   final declarations = _publicDeclarations(unit);
+  for (final directive in unit.directives.whereType<PartDirective>()) {
+    final part = File.fromUri(file.absolute.uri.resolve(directive.uri.stringValue!));
+    declarations.addAll(_publicDeclarations(_parse(part)));
+  }
   for (final directive in unit.directives.whereType<ExportDirective>()) {
     final source = _sourceOf(directive.uri.stringValue);
     if (source == null) continue;
