@@ -134,7 +134,7 @@ void main() {
   test('an app generates, compiles and reads its typed assets', () async {
     // Arrange
     final app = ScenarioProject.create()
-      ..writeAll({
+      ..writeFiles({
         ...localOverrides(),
         'pubspec.yaml':
             'name: shop\n'

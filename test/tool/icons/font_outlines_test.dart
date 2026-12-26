@@ -74,8 +74,8 @@ void main() {
 
     test('reads the two vertical metrics and which one the font asks for', () {
       // Act
-      final apple = cupertino.metricsOn(isApple: true);
-      final elsewhere = cupertino.metricsOn(isApple: false);
+      final apple = cupertino.metricsOn(true);
+      final elsewhere = cupertino.metricsOn(false);
 
       // Assert
       expect(cupertino.isUsingTypoMetrics, isTrue);
@@ -136,10 +136,7 @@ void main() {
         final font = FontOutlines.parse(sets.fontOf(set));
         for (final codePoint in codePoints) {
           final reach = outlineReach(font: font, codePoint: codePoint, side: GlyphInk.side, isApple: false);
-          final ink = await GlyphInk.measure(
-            tester,
-            Icon(set.glyph(codePoint), size: GlyphInk.side, color: const Color(0xFF000000)),
-          );
+          final ink = await GlyphInk.measure(tester, set.drawn(codePoint: codePoint, side: GlyphInk.side));
           if ((ink.reach - reach).abs() > 1)
             gaps.add('${set.name} ${codePoint.toRadixString(16)}: $reach, ${ink.reach}');
         }

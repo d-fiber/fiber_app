@@ -45,7 +45,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:fiber_app/mobile.dart';
-import 'package:fiber_app/src/state/debug/provider_debug.dart'
+import 'package:fiber_app/testing.dart'
     show debugExplainRebuildsExtension, debugProviderPostEvent, debugRebuildOverlayExtension;
 import 'package:fiber_provider_devtools/src/model/events/provider_event.dart';
 import 'package:fiber_provider_devtools/src/model/events/rebuild_time_source.dart';

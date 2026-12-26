@@ -31,14 +31,15 @@ import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
 
+import 'fuzz_environment.dart';
 import 'fuzz_harness.dart';
 import 'fuzz_model.dart';
 import 'fuzz_ops.dart';
 import 'fuzz_world.dart';
 
 /// Restricts the generated selects, such as
-/// `--dart-define=FUZZ_SELECTS=set,map`.
-const _selectFilter = String.fromEnvironment('FUZZ_SELECTS');
+/// `FUZZ_SELECTS=set,map` in the environment.
+final String _selectFilter = textFromEnvironment('FUZZ_SELECTS');
 
 final List<int> _selects = [
   for (var i = 0; i < catalog.length; i++)

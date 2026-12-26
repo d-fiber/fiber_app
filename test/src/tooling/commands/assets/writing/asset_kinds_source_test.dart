@@ -110,7 +110,7 @@ void main() {
     final app = _appWith()
       ..writeBytes(file: 'assets/animations/dot.json', bytes: fixtureBytes('lottie/dot.json'))
       ..writeBytes(file: 'assets/animations/dot_archive.lottie', bytes: fixtureBytes('lottie/dot.lottie'))
-      ..writeAll({'assets/data/menu.json': '{"v": 1, "layers": []}'})
+      ..writeFiles({'assets/data/menu.json': '{"v": 1, "layers": []}'})
       ..touch([
         'assets/shaders/ripple.frag',
         'assets/sounds/ding.mp3',
@@ -157,7 +157,7 @@ void main() {
               '      assets/data/products.json:\n'
               '        model: Product\n'
               '        import: package:shop/src/product.dart\n',
-        )..writeAll({
+        )..writeFiles({
           'assets/data/shop.json': '{"name": "Tea"}',
           'assets/data/products.json': '[{"id": 1}]',
           'assets/data/raw.json': '[{"id": 1}]',
@@ -198,7 +198,7 @@ void main() {
       pubspec:
           'name: shop\nfiber_app:\n  assets:\n    json:\n      assets/count.json:\n'
           '        model: Count\n        import: package:shop/count.dart\n',
-    )..writeAll({'assets/count.json': '42'});
+    )..writeFiles({'assets/count.json': '42'});
 
     // Act
     String generate() => _sourceOf(app);
@@ -222,7 +222,7 @@ void main() {
       pubspec:
           'name: shop\nfiber_app:\n  assets:\n    json:\n      assets/gone.json:\n'
           '        model: Gone\n        import: package:shop/gone.dart\n',
-    )..writeAll({'assets/here.json': '{}'});
+    )..writeFiles({'assets/here.json': '{}'});
 
     // Act
     String generate() => _sourceOf(app);

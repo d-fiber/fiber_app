@@ -45,6 +45,9 @@ final class _ProviderMyView extends ChangeNotifier {
   _ViewState state = const _ViewState();
   bool isDisposed = false;
 
+  /// Whether a widget listens to this view.
+  bool get isListened => hasListeners;
+
   void setTitle(String title) {
     state = _ViewState(title: title, subtitle: state.subtitle);
     notifyListeners();
@@ -311,7 +314,7 @@ void main() {
     // Assert
     expect(find.text('second'), findsOneWidget);
     expect(builds, 2);
-    expect(first.hasListeners, isFalse, reason: 'the old instance is no longer listened to');
+    expect(first.isListened, isFalse, reason: 'the old instance is no longer listened to');
 
     // Act
     first.setTitle('ignored');
@@ -332,7 +335,7 @@ void main() {
     await tester.pumpWidget(const SizedBox());
 
     // Assert
-    expect(second.hasListeners, isFalse);
+    expect(second.isListened, isFalse);
     first.dispose();
     second.dispose();
   });

@@ -149,6 +149,28 @@ void main() {
     expect(tester.getSize(find.byType(RawText)).height, greaterThan(closedHeight));
   });
 
+  testWidgets('shows an icon under the text with the icon trigger, and opens the text on a tap of it', (tester) async {
+    // Arrange
+    const glyph = IconGlyph(data: IconData(0xe5c8), scale: 1.5);
+    await _pump(
+      tester: tester,
+      text: RawText(
+        data: _long,
+        style: _style,
+        readMore: const ReadMore.fade(more: 'Read more', maxLines: 2, trigger: ReadMoreTrigger.icon(glyph)),
+      ),
+    );
+    final closedHeight = tester.getSize(find.byType(RawText)).height;
+
+    // Act
+    await tester.tap(find.byType(RawIcon));
+    await tester.pumpAndSettle();
+
+    // Assert
+    expect(find.text('Read more'), findsNothing);
+    expect(tester.getSize(find.byType(RawText)).height, greaterThan(closedHeight));
+  });
+
   for (final readMore in const <ReadMore>[
     ReadMore.inline(more: 'More', less: 'Less', maxLines: 2),
     ReadMore.fade(more: 'More', maxLines: 2),

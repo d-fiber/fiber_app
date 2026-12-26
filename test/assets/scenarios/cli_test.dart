@@ -55,7 +55,7 @@ Future<ScenarioProject> _appWithAssets(Map<String, String> files) async {
           'name: shop\nenvironment:\n  sdk: ">=3.13.0 <4.0.0"\n'
           'dependencies:\n  fiber_app:\n    path: $fiberApp\n',
     )
-    ..writeAll({...localOverrides(), ...files});
+    ..writeFiles({...localOverrides(), ...files});
   final get = await _runDart(arguments: ['pub', 'get', '--offline'], folder: app.path);
   expect(get.exitCode, 0, reason: '${get.stdout}${get.stderr}');
   return app;

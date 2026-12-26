@@ -57,7 +57,7 @@ final class StyleFiles {
   /// Why a file of the description cannot be written, such as a sealed value whose file is missing.
   final List<String> faults = <String>[];
   late final ImportTable _imports = ImportTable.of(
-    spec,
+    spec: spec,
     flutterSurface: _read('lib/src/libraries/flutter_surface.dart') ?? '',
   );
   late final String _header = WrittenFile.parse(_read(_library) ?? '').header;
@@ -134,7 +134,7 @@ final class StyleFiles {
     }
     files[_library] = _exported(
       library: _read(_library) ?? '',
-      files: <String>[for (final path in files.keys) path.substring('lib/'.length)],
+      files: files.keys.map((path) => path.substring('lib/'.length)).toList(),
     );
     return files;
   }

@@ -117,6 +117,10 @@ final class _Ping extends ProviderNotifier<List<int>> {
     state[0] = v;
     notifyListeners();
   }
+
+  /// Follows the parity of [source], adding its value to [seen] when the parity changes.
+  void followParity({required ValueNotifier<int> source, required List<int> seen}) =>
+      listenTo(source: source, select: (s) => s.value.isEven, onChange: (_) => seen.add(source.value));
 }
 
 void main() {
@@ -248,7 +252,7 @@ void main() {
       final source = ValueNotifier<int>(0);
       final ping = _Ping();
       final seen = <int>[];
-      ping.listenTo(source: source, select: (s) => s.value.isEven, onChange: (_) => seen.add(source.value));
+      ping.followParity(source: source, seen: seen);
 
       // Act
       source

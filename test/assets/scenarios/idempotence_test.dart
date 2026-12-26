@@ -37,7 +37,7 @@ const String _generated = 'lib/gen/app/assets.g.dart';
 /// An app with folders, a group, variants, unicode names and code that
 /// uses part of them.
 ScenarioProject _mixedApp() => ScenarioProject.create()
-  ..writeAll({
+  ..writeFiles({
     'pubspec.yaml': 'name: shop\nflutter:\n  assets:\n    - assets/images/\n',
     'lib/main.dart':
         'final a = [Assets.images.logo.png, Assets.data.menu, '

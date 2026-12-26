@@ -31,14 +31,16 @@ import 'package:fiber_app/mobile.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Whether the benchmarks run, with `--dart-define=BENCH=true`.
+import 'fuzz_environment.dart';
+
+/// Whether the benchmarks run, with `BENCH=true` in the environment.
 ///
 /// They compare the render-level widgets (`ProviderOpacity`,
 /// `ProviderPaint`) and `ProviderBuilder.child` with the equivalent
 /// `ProviderBuilder` rebuild, with 200 instances on screen and one notify
 /// per frame that changes every value. `flutter test` runs in debug mode:
 /// compare the numbers with each other, not with a release build.
-const _isEnabled = bool.fromEnvironment('BENCH');
+final bool _isEnabled = isEnvironmentFlagOn('BENCH');
 
 final class Model extends ChangeNotifier {
   int counter = 0;
@@ -171,13 +173,13 @@ void _report({required String label, required _Phases p, _Phases? base}) {
       '${p.total.toStringAsFixed(0).padLeft(6)} us  pump() ${f(p.frame)} us'
       '$ratio';
   _rows.add(row);
-  print(row);
+  debugPrint(row);
 }
 
 void main() {
   tearDownAll(() {
     if (_rows.isNotEmpty) {
-      print('\n${_rows.join('\n')}');
+      debugPrint('\n${_rows.join('\n')}');
     }
   });
 

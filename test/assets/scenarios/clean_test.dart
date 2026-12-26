@@ -40,7 +40,7 @@ const String _generated = 'lib/gen/app/assets.g.dart';
 /// An app with `assets/images/logo.png`, used by `lib/main.dart`, and the
 /// unused `assets/images/old.png`.
 ScenarioProject _appWithOneUnused() => ScenarioProject.create()
-  ..writeAll({'pubspec.yaml': 'name: shop\n', 'lib/main.dart': 'final logo = Assets.images.logo;\n'})
+  ..writeFiles({'pubspec.yaml': 'name: shop\n', 'lib/main.dart': 'final logo = Assets.images.logo;\n'})
   ..touch(['assets/images/logo.png', 'assets/images/old.png']);
 
 void main() {
@@ -105,7 +105,7 @@ void main() {
     test('nothing to clean says so and writes nothing', () async {
       // Arrange
       final app = ScenarioProject.create()
-        ..writeAll({'pubspec.yaml': 'name: shop\n', 'lib/main.dart': 'final logo = Assets.images.logo;\n'})
+        ..writeFiles({'pubspec.yaml': 'name: shop\n', 'lib/main.dart': 'final logo = Assets.images.logo;\n'})
         ..touch(['assets/images/logo.png']);
 
       // Act
@@ -146,7 +146,7 @@ void main() {
     test('a folder emptied goes, with its line in the pubspec', () async {
       // Arrange
       final app = ScenarioProject.create()
-        ..writeAll({
+        ..writeFiles({
           'pubspec.yaml':
               'name: shop\nflutter:\n  assets:\n    - assets/images/\n'
               '    # old icons\n    - assets/images/icons/ # to drop\n'
@@ -176,7 +176,7 @@ void main() {
     test('the pubspec keeps CRLF and a flow list when a line goes', () async {
       // Arrange
       final app = ScenarioProject.create()
-        ..writeAll({
+        ..writeFiles({
           'pubspec.yaml': 'name: shop\r\nflutter:\r\n  assets: [assets/old/, assets/keep/]\r\n',
           'lib/main.dart': 'final a = Assets.keep.y;\n',
         })
@@ -193,7 +193,7 @@ void main() {
     test('the last line going takes the assets key with it', () async {
       // Arrange
       final app = ScenarioProject.create()
-        ..writeAll({
+        ..writeFiles({
           'pubspec.yaml':
               'name: shop\nflutter:\n  uses-material-design: true\n'
               '  assets:\n    - assets/old/\n',
@@ -237,7 +237,7 @@ void main() {
     test('every way of writing a chain is renamed, comments kept', () async {
       // Arrange
       final app = ScenarioProject.create()
-        ..writeAll({
+        ..writeFiles({
           'pubspec.yaml': 'name: shop\n',
           'lib/main.dart':
               "import 'gen/app/assets.g.dart' as gen;\n"
@@ -273,7 +273,7 @@ void main() {
       // Arrange
       const use = 'final a = Assets.logo.png;\n';
       final app = ScenarioProject.create()
-        ..writeAll({
+        ..writeFiles({
           'pubspec.yaml': 'name: shop\n',
           'lib/main.dart': use,
           'test/main_test.dart': use,
@@ -308,7 +308,7 @@ void main() {
     test('a folder going drops the extension of the file of its name', () async {
       // Arrange
       final app = ScenarioProject.create()
-        ..writeAll({'pubspec.yaml': 'name: shop\n', 'lib/main.dart': 'final a = Assets.logoPng;\n'})
+        ..writeFiles({'pubspec.yaml': 'name: shop\n', 'lib/main.dart': 'final a = Assets.logoPng;\n'})
         ..touch(['assets/logo.png', 'assets/logo/old.png']);
 
       // Act
@@ -323,7 +323,7 @@ void main() {
     test('a file under a link to a folder is kept, its target too', () async {
       // Arrange
       final app = ScenarioProject.create()
-        ..writeAll({'pubspec.yaml': 'name: shop\n', 'lib/main.dart': ''})
+        ..writeFiles({'pubspec.yaml': 'name: shop\n', 'lib/main.dart': ''})
         ..touch(['shared/brand/mark.png', 'shared/icon.png'])
         ..link(link: 'assets/brand', target: '../shared/brand')
         ..link(link: 'assets/icon.png', target: '../shared/icon.png');
@@ -343,7 +343,7 @@ void main() {
     test('a file it cannot delete is reported, the rest is cleaned', () async {
       // Arrange
       final app = ScenarioProject.create()
-        ..writeAll({
+        ..writeFiles({
           'pubspec.yaml':
               'name: shop\nflutter:\n  assets:\n    - assets/\n'
               '    - assets/locked/\n    - assets/old/\n',

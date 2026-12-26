@@ -96,12 +96,6 @@ final class Samples {
     ];
   }
 
-  /// The message of the error thrown when euros and dollars are added.
-  String mixedCurrencies() {
-    try {
-      return '${Money.parse(text: '1', currency: .eur) + Money.parse(text: '1', currency: .usd)}';
-    } on CurrencyMismatchError catch (error) {
-      return error.message;
-    }
-  }
+  /// Euros and dollars added, which throws a `CurrencyMismatchError`.
+  Money mixedCurrencies() => Money.parse(text: '1', currency: .eur) + Money.parse(text: '1', currency: .usd);
 }

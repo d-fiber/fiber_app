@@ -295,4 +295,31 @@ void main() {
     expect(created, hasLength(2));
     expect(disposed, created);
   });
+
+  test('an item is tappable when it has an action and is enabled', () {
+    // Arrange
+    void open() {}
+
+    // Act
+    final tappable = <bool>[
+      RichTextItem(text: 'Terms', onTap: open).isTappable,
+      RichTextItem(text: 'Terms', onTap: open, isEnabled: false).isTappable,
+      const RichTextItem(text: 'Terms').isTappable,
+    ];
+
+    // Assert
+    expect(tappable, <bool>[true, false, false]);
+  });
+
+  test('tap runs the action of the item', () {
+    // Arrange
+    var taps = 0;
+    final item = RichTextItem(text: 'Terms', onTap: () => taps++, isHapticFeedbackOn: false);
+
+    // Act
+    item.tap();
+
+    // Assert
+    expect(taps, 1);
+  });
 }
