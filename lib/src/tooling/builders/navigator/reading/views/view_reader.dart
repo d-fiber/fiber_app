@@ -100,7 +100,7 @@ final class ViewReader {
     final name = annotation.name;
     checkViewName(view: view, name: name);
     final className = view.name ?? '';
-    final parameters = ParameterReader(className).readAll(publicConstructorOf(view));
+    final parameters = ParameterReader(className).read(publicConstructorOf(view));
     final transition = switch (annotation.transition) {
       final constant? => transitionCodeOf(constant: constant, view: view),
       null => null,

@@ -132,7 +132,7 @@ final class _ThemeHostState extends State<ThemeHost>
       ..adaptedPlatform = platform
       ..contrast = contrast;
     _locale = locale;
-    if (isChanged) _rebuildAll();
+    if (isChanged) _rebuild();
   }
 
   @override
@@ -140,7 +140,7 @@ final class _ThemeHostState extends State<ThemeHost>
     super.didUpdateWidget(oldWidget);
     if (identical(widget.theme, oldWidget.theme)) return;
     ShownTheme.current.theme = widget.theme;
-    _rebuildAll();
+    _rebuild();
   }
 
   @override
@@ -235,12 +235,12 @@ final class _ThemeHostState extends State<ThemeHost>
   /// below again.
   void _show({required bool isDark}) {
     ShownTheme.current.isDark = isDark;
-    _rebuildAll();
+    _rebuild();
   }
 
   /// Builds the theme of Material again, then every widget below, each
   /// keeping its state.
-  void _rebuildAll() {
+  void _rebuild() {
     _material = null;
     rebuildTree(context as Element);
   }

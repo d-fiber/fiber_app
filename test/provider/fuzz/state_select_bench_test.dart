@@ -35,12 +35,12 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../support/test_watch.dart';
+import '../support/test_select.dart';
 
 /// Whether the benchmark runs, with `--dart-define=BENCH=true`.
 ///
-/// It measures the cost of a notify for `provider.watch` on large selected
-/// collections, against the naive [_OldWatch]. `flutter test` runs in debug
+/// It measures the cost of a notify for `provider.select` on large selected
+/// collections, against the naive [_OldSelect]. `flutter test` runs in debug
 /// mode: compare the numbers with each other, not with a release build.
 const _isEnabled = bool.fromEnvironment('BENCH');
 
@@ -104,13 +104,13 @@ final List<_BenchCase> cases = [
 void main() {
   for (final _BenchCase(:name, :select, :change) in cases) {
     for (final isOld in [false, true]) {
-      testWidgets('${isOld ? 'old' : 'new'} watch, $name', skip: !_isEnabled, (tester) async {
+      testWidgets('${isOld ? 'old' : 'new'} select, $name', skip: !_isEnabled, (tester) async {
         // Arrange
         final notifier = BigNotifier();
         await tester.pumpWidget(
           isOld
-              ? _OldWatch<BigState, Object?>(notifier: notifier, select: select, builder: (_) => const SizedBox())
-              : notifier.watch(select: select, builder: (_) => const SizedBox()),
+              ? _OldSelect<BigState, Object?>(notifier: notifier, select: select, builder: (_) => const SizedBox())
+              : notifier.select(select: select, builder: (_) => const SizedBox()),
         );
 
         // Act
@@ -178,20 +178,20 @@ Future<double> _emptyFrameCost(WidgetTester tester) async {
   return stopwatch.elapsedMicroseconds / _changedRuns;
 }
 
-/// A naive `watch`, for comparison only: it copies the selected
+/// A naive `select`, for comparison only: it copies the selected
 /// collections and compares them deeply.
-final class _OldWatch<S, V> extends StatefulWidget {
+final class _OldSelect<S, V> extends StatefulWidget {
   final ProviderNotifier<S> notifier;
   final V Function(S state) select;
   final Widget Function(V value) builder;
 
-  const _OldWatch({required this.notifier, required this.select, required this.builder});
+  const _OldSelect({required this.notifier, required this.select, required this.builder});
 
   @override
-  State<_OldWatch<S, V>> createState() => _OldWatchState<S, V>();
+  State<_OldSelect<S, V>> createState() => _OldSelectState<S, V>();
 }
 
-final class _OldWatchState<S, V> extends State<_OldWatch<S, V>> {
+final class _OldSelectState<S, V> extends State<_OldSelect<S, V>> {
   static const _equality = DeepCollectionEquality();
   Object? _snapshot;
   bool _isScheduled = false;

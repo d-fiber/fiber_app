@@ -57,7 +57,7 @@ final class RebuildLog {
     if (entries.length > _maxEntries) {
       entries.removeRange(0, entries.length - _maxEntries);
     }
-    listeners.forEach((listener) => listener(explanation));
+    listeners.notify((listener) => listener(explanation));
     postProviderEvent(eventKind: providerRebuildEvent, eventData: explanation.toJson());
     if (isDebugExplainingRebuilds && (explanation.reason != RebuildReason.firstBuild || isDebugExplainingFirstBuilds)) {
       debugPrint('provider: $explanation');

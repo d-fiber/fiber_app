@@ -38,7 +38,7 @@ import 'package:flutter/foundation.dart';
 /// nothing. Snapshots are compared with deep equality on lists, sets and
 /// maps, and with `==` otherwise.
 @internal
-final class UselessNotifyWatcher<T extends ChangeNotifier> {
+final class UselessNotifyFollower<T extends ChangeNotifier> {
   final T _notifier;
   final NotifierSnapshot<T> _snapshot;
   Object? _last;
@@ -48,7 +48,7 @@ final class UselessNotifyWatcher<T extends ChangeNotifier> {
   final List<String> origins = [];
 
   /// Starts watching a notifier, whose state the snapshot function copies.
-  UselessNotifyWatcher({required T notifier, required NotifierSnapshot<T> snapshot})
+  UselessNotifyFollower({required T notifier, required NotifierSnapshot<T> snapshot})
     : _notifier = notifier,
       _snapshot = snapshot,
       _last = snapshot(notifier) {

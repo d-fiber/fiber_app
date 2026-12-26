@@ -38,7 +38,7 @@ import 'package:flutter/foundation.dart';
 /// ```dart
 /// final listeners = DebugListeners<void Function(String site)>();
 /// final remove = listeners.add((site) => debugPrint(site));
-/// listeners.forEach((listener) => listener('cart_vm.dart:42:5'));
+/// listeners.notify((listener) => listener('cart_vm.dart:42:5'));
 /// remove();
 /// ```
 @internal
@@ -61,7 +61,7 @@ final class DebugListeners<L extends Function> {
   void remove(L listener) => _listeners.remove(listener);
 
   /// Calls [call] with each listener, in the order they were added.
-  void forEach(void Function(L listener) call) => List.of(_listeners).forEach(call);
+  void notify(void Function(L listener) call) => List.of(_listeners).forEach(call);
 
   /// The function a `debugAdd...Listener` returns outside debug mode.
   static void doNothing() {}

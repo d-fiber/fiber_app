@@ -246,7 +246,7 @@ final class DebugRegistry {
   /// Stops tracking, after judging the notifies not evaluated yet. The stats
   /// are kept.
   void disable() {
-    _judge.resolveAll(_notifiers);
+    _judge.settle(_notifiers);
     isEnabled = false;
     for (final notifier in _notifiers) {
       notifier.stopListening();
@@ -259,7 +259,7 @@ final class DebugRegistry {
   /// Resets the counters, after judging the notifies not evaluated yet. The
   /// builders and notifiers still in use stay tracked.
   void reset() {
-    _judge.resolveAll(_notifiers);
+    _judge.settle(_notifiers);
     rebuildLog.clear();
     _resetConsumers();
     _resetRenderTargets();

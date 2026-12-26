@@ -36,17 +36,17 @@ import 'fuzz_model.dart';
 import 'fuzz_ops.dart';
 import 'fuzz_world.dart';
 
-/// Restricts the generated watches, such as
-/// `--dart-define=FUZZ_WATCHES=set,map`.
+/// Restricts the generated selects, such as
+/// `--dart-define=FUZZ_SELECTS=set,map`.
 // ignore: do_not_use_environment
-const _watchFilter = String.fromEnvironment('FUZZ_WATCHES');
+const _selectFilter = String.fromEnvironment('FUZZ_SELECTS');
 
-final List<int> _watches = [
+final List<int> _selects = [
   for (var i = 0; i < catalog.length; i++)
-    if (_watchFilter.isEmpty || _watchFilter.split(',').contains(catalog[i].name)) i,
+    if (_selectFilter.isEmpty || _selectFilter.split(',').contains(catalog[i].name)) i,
 ];
 
-/// Starts the per-watch counters of [Stats] (precision run).
+/// Starts the per-select counters of [Stats] (precision run).
 final class StartCountingOp extends Op {
   const StartCountingOp();
 
@@ -58,15 +58,15 @@ final class StartCountingOp extends Op {
 }
 
 /// [precision]: after the initial slots, only notifies (sync and deferred,
-/// never during a build) and pumps, so that every rebuild of a watch is
+/// never during a build) and pumps, so that every rebuild of a select is
 /// caused by a notify.
 List<Op> generateOps({required int seed, int minOps = 20, int maxOps = 100, bool isPrecise = false}) {
   final rng = Rng(seed);
-  // Each sequence focuses on a few watches: most slots use them and most
+  // Each sequence focuses on a few selects: most slots use them and most
   // mutations change what they read.
-  final focus = [for (var i = 1 + rng.next(3); i > 0; i--) _watches[rng.next(_watches.length)]];
+  final focus = [for (var i = 1 + rng.next(3); i > 0; i--) _selects[rng.next(_selects.length)]];
   final focusKinds = [for (final w in focus) ...catalog[w].kinds];
-  int watch() => rng.chance(0.75) ? focus[rng.next(focus.length)] : _watches[rng.next(_watches.length)];
+  int select() => rng.chance(0.75) ? focus[rng.next(focus.length)] : _selects[rng.next(_selects.length)];
   int mutationKind() => rng.chance(0.75) ? focusKinds[rng.next(focusKinds.length)] : rng.next(mutationKinds);
   final count = minOps + rng.next(maxOps - minOps + 1);
   final ops = <Op>[];
@@ -76,7 +76,7 @@ List<Op> generateOps({required int seed, int minOps = 20, int maxOps = 100, bool
   for (var i = 0; i < initial; i++) {
     ops.add(
       AddSlotOp(
-        watch: watch(),
+        select: select(),
         notifier: notifier(),
         side: rng.next(2),
         hide: rng.chance(0.7) ? 0 : rng.next(hideModes.length),
@@ -137,7 +137,7 @@ List<Op> generateOps({required int seed, int minOps = 20, int maxOps = 100, bool
     } else if (roll < 79) {
       ops.add(
         AddSlotOp(
-          watch: watch(),
+          select: select(),
           notifier: k,
           side: rng.next(2),
           hide: rng.chance(0.6) ? 0 : rng.next(hideModes.length),
@@ -146,7 +146,7 @@ List<Op> generateOps({required int seed, int minOps = 20, int maxOps = 100, bool
       );
     } else if (roll < 93) {
       final what = rng.next(11);
-      ops.add(SlotOp(what: what, index: rng.next(8), value: what == 2 ? watch() : rng.next(1000)));
+      ops.add(SlotOp(what: what, index: rng.next(8), value: what == 2 ? select() : rng.next(1000)));
     } else if (roll < 96) {
       ops.add(SwapNotifierOp(k: rng.next(2), seed: rng.next(1 << 30), mutations: rng.next(12)));
     } else {

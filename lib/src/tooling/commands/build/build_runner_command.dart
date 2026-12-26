@@ -27,23 +27,48 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/mobile.dart';
+import 'dart:io';
+import 'dart:isolate';
 
-/// A shorthand for `ProviderBuilder<T>(select:)` used by the tests and the
-/// fuzz harness: `provider.watch(select, builder)`.
-extension TestWatchExtension<S> on ProviderNotifier<S> {
-  /// A [ProviderBuilder] of this notifier that rebuilds [builder] when
-  /// [select] changes.
-  ///
-  /// The notifier is looked up as `ProviderNotifier<S>`.
-  Widget watch<V>({required V Function(S state) select, required Widget Function(V value) builder, Key? key}) {
-    return ProviderStateNotifier<ProviderNotifier<S>>.value(
-      key: key,
-      value: this,
-      child: ProviderBuilder<ProviderNotifier<S>>(
-        select: (p) => select(p.state),
-        builder: (p) => builder(select(p.state)),
-      ),
+/// A run of `build_runner` in the package it is called from.
+///
+/// `dart run fiber_app:build` runs [build] and `dart run fiber_app:watch`
+/// runs [rebuild]:
+///
+/// ```dart
+/// exitCode = await BuildRunnerCommand.build.run(const <String>['--verbose']);
+/// ```
+enum BuildRunnerCommand {
+  /// Writes the generated files once, then stops.
+  build('build'),
+
+  /// Writes the generated files, then writes them again each time a source
+  /// file changes, until the process is stopped.
+  rebuild('watch');
+
+  /// The command of `build_runner` it runs.
+  final String command;
+
+  const BuildRunnerCommand(this.command);
+
+  /// Runs this command with the extra [arguments], such as `--verbose`,
+  /// through the executable of `build_runner`, a dependency of fiber_app,
+  /// in an isolate of this process, and returns its exit code.
+  Future<int> run(List<String> arguments) async {
+    final library = await Isolate.resolvePackageUri(Uri.parse('package:build_runner/'));
+    if (library == null) {
+      stderr.writeln('fiber_app: build_runner is not resolved; run `dart pub get` first.');
+      return 1;
+    }
+    final exited = ReceivePort();
+    await Isolate.spawnUri(
+      library.resolve('../bin/build_runner.dart'),
+      <String>[command, ...arguments],
+      null,
+      onExit: exited.sendPort,
     );
+    await exited.first;
+    exited.close();
+    return exitCode;
   }
 }

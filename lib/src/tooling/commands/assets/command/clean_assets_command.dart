@@ -93,7 +93,7 @@ final class CleanAssetsCommand extends AssetsCommand {
     if (!ChangeApproval.deletion.isGranted(mode: input.options.cleanMode, console: console)) {
       return CommandExit.success;
     }
-    return AssetCleanup(input: input, console: console).deleteAll(files);
+    return AssetCleanup(input: input, console: console).delete(files);
   }
 
   /// Lists on [console] the unused files [kept] since they are under a

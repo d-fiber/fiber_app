@@ -32,7 +32,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../../provider/support/state_view.dart';
-import '../../../provider/support/test_watch.dart';
+import '../../../provider/support/test_select.dart';
 
 Widget _ltr(Widget child) => Directionality(textDirection: TextDirection.ltr, child: child);
 
@@ -156,7 +156,7 @@ final class _ProviderServer extends ProviderNotifier<_ServerState> {
     notifyListeners();
   }
 
-  void openPort({required String host, required int port}) {
+  void bindPort({required String host, required int port}) {
     state.ports.putIfAbsent(host, () => []).add(port);
     notifyListeners();
   }
@@ -484,21 +484,21 @@ void main() {
           screenBuilds++;
           return Column(
             children: [
-              provider.watch(
+              provider.select(
                 select: (s) => s.status,
                 builder: (status) {
                   statusBuilds++;
                   return Text('status ${status.name}');
                 },
               ),
-              provider.watch(
+              provider.select(
                 select: (s) => s.name,
                 builder: (name) {
                   nameBuilds++;
                   return Text('name $name');
                 },
               ),
-              provider.watch(
+              provider.select(
                 select: (s) => s.logs,
                 builder: (logs) {
                   logsBuilds++;
@@ -555,7 +555,7 @@ void main() {
         _ltr(
           stateView<_ProviderServer, _ServerState>(
             create: () => vm = _ProviderServer(),
-            builder: (context, provider, state) => provider.watch(
+            builder: (context, provider, state) => provider.select(
               select: (s) => s.ports,
               builder: (ports) {
                 builds++;
@@ -567,9 +567,9 @@ void main() {
       );
 
       // Act
-      vm.openPort(host: 'a', port: 80);
+      vm.bindPort(host: 'a', port: 80);
       await tester.pump();
-      vm.openPort(host: 'a', port: 443);
+      vm.bindPort(host: 'a', port: 443);
       await tester.pump();
 
       // Assert
@@ -584,7 +584,7 @@ void main() {
         _ltr(
           stateView<_ProviderServer, _ServerState>(
             create: () => vm = _ProviderServer(),
-            builder: (context, provider, state) => provider.watch(
+            builder: (context, provider, state) => provider.select(
               select: (s) => [s.status, s.logs],
               builder: (values) {
                 builds++;
@@ -655,7 +655,7 @@ void main() {
         _ltr(
           Column(
             children: [
-              notifierWithoutProvider.watch(select: (s) => s.status, builder: (s) => Text('status ${s.name}')),
+              notifierWithoutProvider.select(select: (s) => s.status, builder: (s) => Text('status ${s.name}')),
               LayoutBuilder(
                 builder: (context, _) {
                   if (notifierWithoutProvider.state.status == Status.idle) {
@@ -692,7 +692,7 @@ void main() {
           _ltr(
             stateView<_ProviderServer, _ServerState>(
               create: () => vm = _ProviderServer(),
-              builder: (context, provider, state) => provider.watch(
+              builder: (context, provider, state) => provider.select(
                 select: (s) {
                   if (s.status == Status.stopped) {
                     throw StateError('boom');
@@ -776,7 +776,7 @@ void main() {
           StatefulBuilder(
             builder: (context, setState) {
               setOuter = setState;
-              return isShown ? notifier.watch(select: (s) => s.status, builder: (s) => Text('$s')) : const SizedBox();
+              return isShown ? notifier.select(select: (s) => s.status, builder: (s) => Text('$s')) : const SizedBox();
             },
           ),
         ),
@@ -798,7 +798,7 @@ void main() {
       // Arrange
       final first = _ProviderServer();
       final second = _ProviderServer()..state.name = 'second';
-      Widget app(_ProviderServer n) => _ltr(n.watch(select: (s) => s.name, builder: Text.new));
+      Widget app(_ProviderServer n) => _ltr(n.select(select: (s) => s.name, builder: Text.new));
       await tester.pumpWidget(app(first));
 
       // Act
@@ -838,7 +838,7 @@ void main() {
     }) {
       return tester.pumpWidget(
         _ltr(
-          bag.watch<V>(
+          bag.select<V>(
             select: select,
             builder: (value) {
               builds++;
@@ -1024,7 +1024,7 @@ void main() {
               StatefulBuilder(
                 builder: (context, setState) {
                   setOuter = setState;
-                  return bag.watch(
+                  return bag.select(
                     select: (b) => b.i,
                     builder: (i) {
                       if (isFailing) {
@@ -1069,7 +1069,7 @@ void main() {
               create: () => created = _BagNotifier(),
               builder: (context, provider, state) => Column(
                 children: [
-                  provider.watch(select: (b) => b.i, builder: (i) => Text('watch $i')),
+                  provider.select(select: (b) => b.i, builder: (i) => Text('watch $i')),
                   LayoutBuilder(
                     builder: (context, _) {
                       if (provider.state.i == 0) {

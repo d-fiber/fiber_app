@@ -40,9 +40,9 @@ import 'scenario_project.dart';
 /// The time [action] takes, written to stdout under [label] for the
 /// report of the run.
 Future<T> _timed<T>({required String label, required Future<T> Function() action}) async {
-  final watch = Stopwatch()..start();
+  final stopwatch = Stopwatch()..start();
   final result = await action();
-  stdout.writeln('$label: ${watch.elapsedMilliseconds} ms');
+  stdout.writeln('$label: ${stopwatch.elapsedMilliseconds} ms');
   return result;
 }
 

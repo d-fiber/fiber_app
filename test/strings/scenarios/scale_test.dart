@@ -62,31 +62,31 @@ void main() {
   test('10,000 rows parse and generate in a few seconds', () {
     // Arrange
     final csv = _bigCsv();
-    final watch = Stopwatch()..start();
+    final stopwatch = Stopwatch()..start();
 
     // Act
     final table = StringTable.parse(csv);
-    final parsed = watch.elapsedMilliseconds;
+    final parsed = stopwatch.elapsedMilliseconds;
     final generated = writeStrings(table: table, csvPath: 'strings.csv');
-    final written = watch.elapsedMilliseconds - parsed;
+    final written = stopwatch.elapsedMilliseconds - parsed;
     stdout.writeln('10,000 rows: parse $parsed ms, generate $written ms');
 
     // Assert
     expect(table.stringCount, _rowCount);
     expect(generated, contains('String get id9999 => switch'));
-    expect(watch.elapsed, lessThan(const Duration(seconds: 30)));
+    expect(stopwatch.elapsed, lessThan(const Duration(seconds: 30)));
   });
 
   test('10,000 rows go through unused and clean', () async {
     // Arrange
     final app = packageWith({'strings.csv': _bigCsv(), 'lib/main.dart': _bigApp()});
-    final watch = Stopwatch()..start();
+    final stopwatch = Stopwatch()..start();
 
     // Act
     final unused = await runScript(script: 'strings_unused', arguments: ['strings.csv'], package: app);
-    final unusedTime = watch.elapsedMilliseconds;
+    final unusedTime = stopwatch.elapsedMilliseconds;
     final clean = await runScript(script: 'strings_clean', arguments: ['strings.csv', '--yes'], package: app);
-    final cleanTime = watch.elapsedMilliseconds - unusedTime;
+    final cleanTime = stopwatch.elapsedMilliseconds - unusedTime;
     stdout.writeln('10,000 rows: unused $unusedTime ms, clean $cleanTime ms');
 
     // Assert

@@ -62,7 +62,7 @@ final class AssetCleanup {
   /// A file that cannot be deleted does not stop the rest, which is done
   /// for the files deleted, so the generated file and the pubspec match
   /// the disk; it is reported and gives [CommandExit.cannotWrite].
-  Future<CommandExit> deleteAll(List<String> files) async {
+  Future<CommandExit> delete(List<String> files) async {
     final failures = deleteFiles(project: input.project, files: files);
     final failed = [for (final failure in failures) failure.path];
     final deleted = [
@@ -70,7 +70,7 @@ final class AssetCleanup {
         if (!failed.contains(file)) file,
     ];
     _deleteEmptyFolders(deleted);
-    await _removeFromPubspec();
+    await _prunePubspec();
     final assetsAfter = readAssetTree(project: input.project, root: input.options.root);
     await _renameInCode(renamedChains(before: input.assets, after: assetsAfter));
     await writeProjectFile(
@@ -95,7 +95,7 @@ final class AssetCleanup {
 
   /// Removes from `pubspec.yaml` the lines of the assets that no longer
   /// exist, and lists them.
-  Future<void> _removeFromPubspec() async {
+  Future<void> _prunePubspec() async {
     final cleanup = removeMissingAssets(
       yaml: await pubspecFileOf(input.project).readAsString(),
       project: input.project,

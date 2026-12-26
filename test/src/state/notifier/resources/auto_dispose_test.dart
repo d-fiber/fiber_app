@@ -34,7 +34,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../../../provider/support/state_view.dart';
-import '../../../../provider/support/test_watch.dart';
+import '../../../../provider/support/test_select.dart';
 
 enum _Status { idle, running }
 
@@ -70,7 +70,7 @@ void main() {
           stateView<_ProviderServer, _ServerState>(
             create: () => _ProviderServer(controller.stream),
             builder: (context, provider, state) =>
-                provider.watch(select: (s) => s.status, builder: (s) => Text(s.name)),
+                provider.select(select: (s) => s.status, builder: (s) => Text(s.name)),
           ),
         ),
       );

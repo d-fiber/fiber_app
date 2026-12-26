@@ -65,7 +65,7 @@ final class UselessNotifyJudge {
 
   /// Judges the notifies of [notifiers] not evaluated yet as if they were
   /// now.
-  void resolveAll(Iterable<NotifierRecord> notifiers) {
+  void settle(List<NotifierRecord> notifiers) {
     for (final notifier in notifiers) {
       if (notifier.pending.isNotEmpty) {
         resolve(notifier: notifier);

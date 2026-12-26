@@ -46,7 +46,7 @@ final class AssetsClass extends GeneratedClass {
   AssetContainer get container => root;
 
   @override
-  void _writeOpening(StringBuffer buffer) => buffer
+  void _writeStart(StringBuffer buffer) => buffer
     ..writeln('$assetsGeneratedHeader from ${root.path}/: run')
     ..writeln('// dart run fiber_app:assets')
     ..writeln('// again after adding or removing an asset.')
