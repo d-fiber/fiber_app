@@ -74,8 +74,9 @@ export 'package:fiber_app/src/state/debug/service/service_extensions.dart'
 /// (see `ProviderBuilder.isUpdatingWhenHidden`) never make a notify useless.
 ///
 /// DevTools reads the same stats through [statsExtension].
-// ignore: avoid_classes_with_only_static_members, the public entry point
-abstract final class ProviderDebug {
+final class ProviderDebug {
+  const ProviderDebug._();
+
   /// The service extension returning [toJson].
   static const statsExtension = providerStatsExtension;
 

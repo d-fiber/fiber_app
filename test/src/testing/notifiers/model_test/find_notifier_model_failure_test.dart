@@ -404,7 +404,6 @@ final class _BrokenVM extends ProviderNotifier<int> {
   }
 
   @override
-  // ignore: must_call_super
   void dispose() {}
 }
 

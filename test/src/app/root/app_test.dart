@@ -87,7 +87,7 @@ final class _GermanDelegate extends BaseStringsDelegate<_German> {
 
   @override
   Future<_German> load(Locale locale) {
-    Format.set(() => 'de');
+    Format.language = () => 'de';
     return SynchronousFuture<_German>(const _German());
   }
 
@@ -348,7 +348,7 @@ void main() {
       tester.platformDispatcher.localeTestValue = const Locale('fr', 'FR');
       addTearDown(tester.platformDispatcher.clearLocaleTestValue);
       final app = App(router: _router(), title: _title, strings: const _GermanDelegate());
-      addTearDown(() => Format.set(() => tester.platformDispatcher.locale.toLanguageTag()));
+      addTearDown(() => Format.language = () => tester.platformDispatcher.locale.toLanguageTag());
 
       // Act
       await _run(tester, app);
@@ -362,7 +362,7 @@ void main() {
       // Arrange
       tester.platformDispatcher.localeTestValue = const Locale('fr', 'FR');
       addTearDown(tester.platformDispatcher.clearLocaleTestValue);
-      Format.set(() => 'de');
+      Format.language = () => 'de';
 
       // Act
       await _run(tester, _app());

@@ -250,7 +250,6 @@ void main() {
       final source = ValueNotifier<int>(0);
       final ping = _Ping();
       final seen = <int>[];
-      // ignore: invalid_use_of_protected_member
       ping.listenTo(
         source: source,
         select: (s) => s.value.isEven,

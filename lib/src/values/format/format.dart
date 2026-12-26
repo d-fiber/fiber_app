@@ -29,6 +29,7 @@
 
 import 'package:fiber_app/src/values/format/format_in.dart';
 import 'package:fiber_app/src/values/format/language/format_language.dart';
+import 'package:fiber_app/src/values/format/language/language_source.dart';
 import 'package:fiber_app/src/values/format/numbers/currency_helper.dart';
 import 'package:fiber_app/src/values/format/numbers/number_helper.dart';
 import 'package:fiber_app/src/values/format/time/date_helper.dart';
@@ -67,8 +68,9 @@ import 'package:intl/intl.dart';
 /// ```dart
 /// Format.languageOf(Language.fr).date.long(order.date); // vendredi 27 novembre 2026
 /// ```
-// ignore: avoid_classes_with_only_static_members
-abstract final class Format {
+final class Format {
+  const Format._();
+
   static final FormatLanguage _language = FormatLanguage(Intl.getCurrentLocale);
   static final Map<String, FormatIn> _languages = {};
 
@@ -92,23 +94,24 @@ abstract final class Format {
   /// `Format.unit.distance(length: Length.meters(1250))`.
   static final UnitHelper unit = UnitHelper(_language);
 
-  /// Ties the helpers to the language of the app: [language] is asked
+  /// Where the helpers read the language of the app: it is asked
   /// again at each call, so a change of language needs nothing more.
   ///
-  /// The `S.delegate` that strings generates already calls it with
+  /// The `S.delegate` that strings generates already sets it to
   /// `() => S.current.tag` each time the app resolves its language, so an
-  /// app with strings never does. An app without strings calls it once in
+  /// app with strings never does. An app without strings sets it once in
   /// `main`; with fiber_app, after `runApp`, which points the helpers to the
   /// language of the device first. It is not the way to write one text in
   /// another language: that is [languageOf].
   ///
   /// ```dart
-  /// Format.set(() => settings.language);
+  /// Format.language = () => settings.language;
   /// Format.date.long(order.date); // vendredi 27 novembre 2026
   /// ```
-  // A call, `Format.set(...)`, reads as the one step that ties the language.
-  // ignore: use_setters_to_change_properties
-  static void set(String Function() language) => _language.source = language;
+  static LanguageSource get language => _language.source;
+
+  /// Ties the helpers to the language that [source] gives at each call.
+  static set language(LanguageSource source) => _language.source = source;
 
   /// The helpers in [language], whatever the language of the app is: for a
   /// text that must not follow the app, such as an email to a customer in

@@ -40,8 +40,9 @@ import 'package:meta/meta.dart';
 /// device or a settings screen uses gives the same country: `pt-BR`,
 /// `pt_BR`, `PT_br`, `pt_BR.UTF-8` or `pt-BR-u-ca-gregory`.
 @internal
-// ignore: avoid_classes_with_only_static_members
-abstract final class CurrencyLocale {
+final class CurrencyLocale {
+  const CurrencyLocale._();
+
   /// The region of the device, such as `FR`, `null` when it gives none.
   static String? Function() region = _deviceRegion;
 

@@ -87,7 +87,6 @@ enum GlyphSet {
   ///
   /// Only the measuring builds a glyph from a code point it reads; an app
   /// names its glyphs in constants, which its release build keeps.
-  // ignore: non_const_argument_for_const_parameter, the code point is read from the sources of the set
   IconData glyph(int codePoint) => IconData(codePoint, fontFamily: family, fontPackage: package);
 
   /// The set [data] draws from.

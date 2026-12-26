@@ -141,7 +141,7 @@ void main() {
 
   test('Format.unit writes a typed measure in the language of the app', () {
     // Arrange
-    Format.set(() => 'fr');
+    Format.language = () => 'fr';
 
     // Act
     final text = Format.unit.distance(length: Length.meters(1500));
