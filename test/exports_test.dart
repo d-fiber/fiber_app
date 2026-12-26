@@ -96,8 +96,8 @@ final class _CartLine with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('product', product)
-    ..value('sizes', sizes);
+    ..value(name: 'product', value: product)
+    ..value(name: 'sizes', value: sizes);
 }
 
 void main() {
@@ -150,10 +150,10 @@ void main() {
 
   test('of env, the library exports the annotations of the @Env classes', () {
     // Arrange
-    const env = Env(path: '.env');
+    const env = Env('.env');
 
     // Act
-    const key = EnvKey('API_URL', defaultValue: 'http://localhost');
+    const key = EnvKey(name: 'API_URL', defaultValue: 'http://localhost');
 
     // Assert
     expect(env.path, '.env');

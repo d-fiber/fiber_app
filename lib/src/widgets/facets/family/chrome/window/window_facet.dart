@@ -93,9 +93,9 @@ final class WindowFacet with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('material', material)
-    ..value('titleBarStyle', titleBarStyle)
-    ..value('isFullSizeContent', isFullSizeContent)
-    ..value('cornerPreference', cornerPreference)
-    ..value('trafficLightsOffset', trafficLightsOffset);
+    ..value(name: 'material', value: material)
+    ..value(name: 'titleBarStyle', value: titleBarStyle)
+    ..value(name: 'isFullSizeContent', value: isFullSizeContent)
+    ..value(name: 'cornerPreference', value: cornerPreference)
+    ..value(name: 'trafficLightsOffset', value: trafficLightsOffset);
 }

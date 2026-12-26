@@ -55,6 +55,6 @@ base mixin HasLayout on Style {
   @override
   void props(ParityProps props) {
     super.props(props);
-    props.value('layout', layout);
+    props.value(name: 'layout', value: layout);
   }
 }

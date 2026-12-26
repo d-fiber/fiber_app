@@ -42,5 +42,5 @@ final class ShimmerPlaceholder extends ImagePlaceholder {
       ShimmerPlaceholder(shimmer: shimmer == null ? this.shimmer : shimmer());
 
   @override
-  void props(ParityProps props) => props..value('shimmer', shimmer);
+  void props(ParityProps props) => props..value(name: 'shimmer', value: shimmer);
 }

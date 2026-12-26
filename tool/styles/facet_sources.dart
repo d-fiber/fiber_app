@@ -139,7 +139,7 @@ final class DataClassSource {
       ..write(DocComment.kept(written.docOf('$name.props'), const <String>[]).source)
       ..writeln('@override')
       ..write('void props(ParityProps props) => props')
-      ..writeAll(<String>[for (final field in fields) "..value('${field.name}', ${field.name})"])
+      ..writeAll(<String>[for (final field in fields) "..value(name: '${field.name}', value: ${field.name})"])
       ..writeln(';')
       ..writeln('}');
     return buffer.toString();
@@ -196,7 +196,7 @@ final class FacetMixinSource {
         '@override\n'
         'void props(ParityProps props) {\n'
         'super.props(props);\n'
-        "props.value('$field', $field);\n"
+        "props.value(name: '$field', value: $field);\n"
         '}\n'
         '}\n';
   }

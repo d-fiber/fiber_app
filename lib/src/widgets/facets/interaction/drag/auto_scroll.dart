@@ -54,6 +54,6 @@ final class AutoScroll with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('edgeSize', edgeSize)
-    ..value('speed', speed);
+    ..value(name: 'edgeSize', value: edgeSize)
+    ..value(name: 'speed', value: speed);
 }

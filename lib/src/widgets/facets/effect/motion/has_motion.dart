@@ -55,6 +55,6 @@ base mixin HasMotion on Style {
   @override
   void props(ParityProps props) {
     super.props(props);
-    props.value('motion', motion);
+    props.value(name: 'motion', value: motion);
   }
 }

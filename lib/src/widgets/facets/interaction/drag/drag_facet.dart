@@ -158,18 +158,18 @@ final class DragFacet with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('directions', directions)
-    ..value('dismissThreshold', dismissThreshold)
-    ..value('flingVelocity', flingVelocity)
-    ..value('resistance', resistance)
-    ..value('isEnabled', isEnabled)
-    ..value('snapPoints', snapPoints)
-    ..value('isHandleShown', isHandleShown)
-    ..value('thresholds', thresholds)
-    ..value('startDelay', startDelay)
-    ..value('lift', lift)
-    ..value('sourceOpacity', sourceOpacity)
-    ..value('autoScroll', autoScroll)
-    ..value('handle', handle)
-    ..value('isSystemGestureEdgeAvoided', isSystemGestureEdgeAvoided);
+    ..value(name: 'directions', value: directions)
+    ..value(name: 'dismissThreshold', value: dismissThreshold)
+    ..value(name: 'flingVelocity', value: flingVelocity)
+    ..value(name: 'resistance', value: resistance)
+    ..value(name: 'isEnabled', value: isEnabled)
+    ..value(name: 'snapPoints', value: snapPoints)
+    ..value(name: 'isHandleShown', value: isHandleShown)
+    ..value(name: 'thresholds', value: thresholds)
+    ..value(name: 'startDelay', value: startDelay)
+    ..value(name: 'lift', value: lift)
+    ..value(name: 'sourceOpacity', value: sourceOpacity)
+    ..value(name: 'autoScroll', value: autoScroll)
+    ..value(name: 'handle', value: handle)
+    ..value(name: 'isSystemGestureEdgeAvoided', value: isSystemGestureEdgeAvoided);
 }

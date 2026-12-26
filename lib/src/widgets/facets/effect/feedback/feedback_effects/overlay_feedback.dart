@@ -42,5 +42,5 @@ final class OverlayFeedback extends FeedbackEffect {
       OverlayFeedback(color: color == null ? this.color : color());
 
   @override
-  void props(ParityProps props) => props..value('color', color);
+  void props(ParityProps props) => props..value(name: 'color', value: color);
 }

@@ -55,6 +55,6 @@ base mixin HasBackground on Style {
   @override
   void props(ParityProps props) {
     super.props(props);
-    props.value('background', background);
+    props.value(name: 'background', value: background);
   }
 }

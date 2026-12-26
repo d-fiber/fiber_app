@@ -74,5 +74,5 @@ abstract base class CodeCommand extends ToolCommand {
   /// The declarations of the app in the current folder nothing uses.
   @protected
   Future<List<UnusedDeclaration>> unusedDeclarations(List<CodeFlag> flags) =>
-      UnusedCode.find(package: Directory.current.path, includeTest: flags.contains(CodeFlag.includeTest));
+      UnusedCode.find(package: Directory.current.path, isTestIncluded: flags.contains(CodeFlag.includeTest));
 }

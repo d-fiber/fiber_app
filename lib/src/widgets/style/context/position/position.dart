@@ -79,6 +79,6 @@ final class Position with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('index', index)
-    ..value('count', count);
+    ..value(name: 'index', value: index)
+    ..value(name: 'count', value: count);
 }

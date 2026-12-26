@@ -78,8 +78,8 @@ final class SymbolFacet with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('effect', effect)
-    ..value('effectTrigger', effectTrigger)
-    ..value('repeatCount', repeatCount)
-    ..value('variant', variant);
+    ..value(name: 'effect', value: effect)
+    ..value(name: 'effectTrigger', value: effectTrigger)
+    ..value(name: 'repeatCount', value: repeatCount)
+    ..value(name: 'variant', value: variant);
 }

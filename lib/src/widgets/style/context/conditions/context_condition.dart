@@ -149,18 +149,18 @@ final class ContextCondition with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('positions', positions)
-    ..value('windowClasses', windowClasses)
-    ..value('containerClasses', containerClasses)
-    ..value('orientation', orientation)
-    ..value('isAccessibilityTextSize', isAccessibilityTextSize)
-    ..value('isButtonShapesShown', isButtonShapesShown)
-    ..value('isDifferentiatedWithoutColor', isDifferentiatedWithoutColor)
-    ..value('pointerKinds', pointerKinds)
-    ..value('isMouseConnected', isMouseConnected)
-    ..value('isKeyboardConnected', isKeyboardConnected)
-    ..value('controlSizes', controlSizes)
-    ..value('densities', densities);
+    ..value(name: 'positions', value: positions)
+    ..value(name: 'windowClasses', value: windowClasses)
+    ..value(name: 'containerClasses', value: containerClasses)
+    ..value(name: 'orientation', value: orientation)
+    ..value(name: 'isAccessibilityTextSize', value: isAccessibilityTextSize)
+    ..value(name: 'isButtonShapesShown', value: isButtonShapesShown)
+    ..value(name: 'isDifferentiatedWithoutColor', value: isDifferentiatedWithoutColor)
+    ..value(name: 'pointerKinds', value: pointerKinds)
+    ..value(name: 'isMouseConnected', value: isMouseConnected)
+    ..value(name: 'isKeyboardConnected', value: isKeyboardConnected)
+    ..value(name: 'controlSizes', value: controlSizes)
+    ..value(name: 'densities', value: densities);
 
   bool _isPositionMet(ResolveContext context) {
     final positions = this.positions;

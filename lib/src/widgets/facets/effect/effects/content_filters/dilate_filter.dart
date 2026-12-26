@@ -49,6 +49,6 @@ final class DilateFilter extends ContentFilter {
 
   @override
   void props(ParityProps props) => props
-    ..value('radiusX', radiusX)
-    ..value('radiusY', radiusY);
+    ..value(name: 'radiusX', value: radiusX)
+    ..value(name: 'radiusY', value: radiusY);
 }

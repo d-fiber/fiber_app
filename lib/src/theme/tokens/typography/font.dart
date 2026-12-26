@@ -101,9 +101,9 @@ final class Font with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('size', size)
-    ..value('weight', weight)
-    ..value('height', height)
-    ..value('letterSpacing', letterSpacing)
-    ..value('family', family);
+    ..value(name: 'size', value: size)
+    ..value(name: 'weight', value: weight)
+    ..value(name: 'height', value: height)
+    ..value(name: 'letterSpacing', value: letterSpacing)
+    ..value(name: 'family', value: family);
 }

@@ -209,18 +209,18 @@ final class Transformation with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('scale', scale)
-    ..value('scaleX', scaleX)
-    ..value('scaleY', scaleY)
-    ..value('rotationTurns', rotationTurns)
-    ..value('rotationX', rotationX)
-    ..value('rotationY', rotationY)
-    ..value('skewX', skewX)
-    ..value('skewY', skewY)
-    ..value('translation', translation)
-    ..value('translationZ', translationZ)
-    ..value('perspective', perspective)
-    ..value('origin', origin)
-    ..value('isHitTestTransformed', isHitTestTransformed)
-    ..value('isBackfaceVisible', isBackfaceVisible);
+    ..value(name: 'scale', value: scale)
+    ..value(name: 'scaleX', value: scaleX)
+    ..value(name: 'scaleY', value: scaleY)
+    ..value(name: 'rotationTurns', value: rotationTurns)
+    ..value(name: 'rotationX', value: rotationX)
+    ..value(name: 'rotationY', value: rotationY)
+    ..value(name: 'skewX', value: skewX)
+    ..value(name: 'skewY', value: skewY)
+    ..value(name: 'translation', value: translation)
+    ..value(name: 'translationZ', value: translationZ)
+    ..value(name: 'perspective', value: perspective)
+    ..value(name: 'origin', value: origin)
+    ..value(name: 'isHitTestTransformed', value: isHitTestTransformed)
+    ..value(name: 'isBackfaceVisible', value: isBackfaceVisible);
 }

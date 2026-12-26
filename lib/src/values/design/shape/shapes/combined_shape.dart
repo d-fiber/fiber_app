@@ -90,9 +90,9 @@ final class CombinedShape extends Shape {
 
   @override
   void props(ParityProps props) => props
-    ..value('first', first)
-    ..value('second', second)
-    ..value('secondSize', secondSize)
-    ..value('secondAlignment', secondAlignment)
-    ..value('operation', operation);
+    ..value(name: 'first', value: first)
+    ..value(name: 'second', value: second)
+    ..value(name: 'secondSize', value: secondSize)
+    ..value(name: 'secondAlignment', value: secondAlignment)
+    ..value(name: 'operation', value: operation);
 }

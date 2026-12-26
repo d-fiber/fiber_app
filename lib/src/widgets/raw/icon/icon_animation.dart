@@ -102,8 +102,8 @@ final class IconAnimation with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('motion', motion)
-    ..value('duration', duration)
-    ..value('isRepeating', isRepeating)
-    ..value('color', color);
+    ..value(name: 'motion', value: motion)
+    ..value(name: 'duration', value: duration)
+    ..value(name: 'isRepeating', value: isRepeating)
+    ..value(name: 'color', value: color);
 }

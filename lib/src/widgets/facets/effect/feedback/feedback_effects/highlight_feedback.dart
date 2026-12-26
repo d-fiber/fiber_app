@@ -56,7 +56,7 @@ final class HighlightFeedback extends FeedbackEffect {
 
   @override
   void props(ParityProps props) => props
-    ..value('color', color)
-    ..value('motion', motion)
-    ..value('minDuration', minDuration);
+    ..value(name: 'color', value: color)
+    ..value(name: 'motion', value: motion)
+    ..value(name: 'minDuration', value: minDuration);
 }

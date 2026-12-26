@@ -142,15 +142,15 @@ final class EffectsFacet with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('opacity', opacity)
-    ..value('transform', transform)
-    ..value('imageFilter', imageFilter)
-    ..value('colorAdjust', colorAdjust)
-    ..value('backdrop', backdrop)
-    ..value('clip', clip)
-    ..value('shimmer', shimmer)
-    ..value('mask', mask)
-    ..value('blendMode', blendMode)
-    ..value('contentShadow', contentShadow)
-    ..value('isBackfaceHidden', isBackfaceHidden);
+    ..value(name: 'opacity', value: opacity)
+    ..value(name: 'transform', value: transform)
+    ..value(name: 'imageFilter', value: imageFilter)
+    ..value(name: 'colorAdjust', value: colorAdjust)
+    ..value(name: 'backdrop', value: backdrop)
+    ..value(name: 'clip', value: clip)
+    ..value(name: 'shimmer', value: shimmer)
+    ..value(name: 'mask', value: mask)
+    ..value(name: 'blendMode', value: blendMode)
+    ..value(name: 'contentShadow', value: contentShadow)
+    ..value(name: 'isBackfaceHidden', value: isBackfaceHidden);
 }

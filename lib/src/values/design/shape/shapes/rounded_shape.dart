@@ -52,5 +52,5 @@ final class RoundedShape extends Shape {
   };
 
   @override
-  void props(ParityProps props) => props.value('radius', radius);
+  void props(ParityProps props) => props.value(name: 'radius', value: radius);
 }

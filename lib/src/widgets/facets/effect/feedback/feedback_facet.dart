@@ -51,5 +51,5 @@ final class FeedbackFacet with Parity {
   FeedbackFacet merge(FeedbackFacet? other) => other == null ? this : FeedbackFacet(effects: other.effects ?? effects);
 
   @override
-  void props(ParityProps props) => props..value('effects', effects);
+  void props(ParityProps props) => props..value(name: 'effects', value: effects);
 }

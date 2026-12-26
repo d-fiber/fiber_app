@@ -178,21 +178,21 @@ final class ForegroundFacet with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('color', color)
-    ..value('iconColor', iconColor)
-    ..value('iconSize', iconSize)
-    ..value('opacity', opacity)
-    ..value('iconFill', iconFill)
-    ..value('iconWeight', iconWeight)
-    ..value('iconGrade', iconGrade)
-    ..value('iconOpticalSize', iconOpticalSize)
-    ..value('iconShadows', iconShadows)
-    ..value('isIconTextScaled', isIconTextScaled)
-    ..value('loaderColor', loaderColor)
-    ..value('secondaryColor', secondaryColor)
-    ..value('tertiaryColor', tertiaryColor)
-    ..value('blendMode', blendMode)
-    ..value('iconRenderingMode', iconRenderingMode)
-    ..value('iconPalette', iconPalette)
-    ..value('isIconMirroredInRtl', isIconMirroredInRtl);
+    ..value(name: 'color', value: color)
+    ..value(name: 'iconColor', value: iconColor)
+    ..value(name: 'iconSize', value: iconSize)
+    ..value(name: 'opacity', value: opacity)
+    ..value(name: 'iconFill', value: iconFill)
+    ..value(name: 'iconWeight', value: iconWeight)
+    ..value(name: 'iconGrade', value: iconGrade)
+    ..value(name: 'iconOpticalSize', value: iconOpticalSize)
+    ..value(name: 'iconShadows', value: iconShadows)
+    ..value(name: 'isIconTextScaled', value: isIconTextScaled)
+    ..value(name: 'loaderColor', value: loaderColor)
+    ..value(name: 'secondaryColor', value: secondaryColor)
+    ..value(name: 'tertiaryColor', value: tertiaryColor)
+    ..value(name: 'blendMode', value: blendMode)
+    ..value(name: 'iconRenderingMode', value: iconRenderingMode)
+    ..value(name: 'iconPalette', value: iconPalette)
+    ..value(name: 'isIconMirroredInRtl', value: isIconMirroredInRtl);
 }

@@ -53,5 +53,5 @@ final class StateEventFacet with Parity {
   StateEventFacet merge(StateEventFacet? other) => other == null ? this : StateEventFacet(rules: other.rules ?? rules);
 
   @override
-  void props(ParityProps props) => props..value('rules', rules);
+  void props(ParityProps props) => props..value(name: 'rules', value: rules);
 }

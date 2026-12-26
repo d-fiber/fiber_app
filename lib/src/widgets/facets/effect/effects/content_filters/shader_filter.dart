@@ -52,6 +52,6 @@ final class ShaderFilter extends ContentFilter {
 
   @override
   void props(ParityProps props) => props
-    ..value('shader', shader)
-    ..value('fallback', fallback);
+    ..value(name: 'shader', value: shader)
+    ..value(name: 'fallback', value: fallback);
 }

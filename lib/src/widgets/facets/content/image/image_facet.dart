@@ -149,17 +149,17 @@ final class ImageFacet with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('fit', fit)
-    ..value('alignment', alignment)
-    ..value('repeat', repeat)
-    ..value('filterQuality', filterQuality)
-    ..value('isAntiAliased', isAntiAliased)
-    ..value('centerSlice', centerSlice)
-    ..value('isTextDirectionMatched', isTextDirectionMatched)
-    ..value('placeholder', placeholder)
-    ..value('fadeIn', fadeIn)
-    ..value('isGaplessPlayback', isGaplessPlayback)
-    ..value('errorPlaceholder', errorPlaceholder)
-    ..value('isAnimationPausedWhenReducedMotion', isAnimationPausedWhenReducedMotion)
-    ..value('loopCount', loopCount);
+    ..value(name: 'fit', value: fit)
+    ..value(name: 'alignment', value: alignment)
+    ..value(name: 'repeat', value: repeat)
+    ..value(name: 'filterQuality', value: filterQuality)
+    ..value(name: 'isAntiAliased', value: isAntiAliased)
+    ..value(name: 'centerSlice', value: centerSlice)
+    ..value(name: 'isTextDirectionMatched', value: isTextDirectionMatched)
+    ..value(name: 'placeholder', value: placeholder)
+    ..value(name: 'fadeIn', value: fadeIn)
+    ..value(name: 'isGaplessPlayback', value: isGaplessPlayback)
+    ..value(name: 'errorPlaceholder', value: errorPlaceholder)
+    ..value(name: 'isAnimationPausedWhenReducedMotion', value: isAnimationPausedWhenReducedMotion)
+    ..value(name: 'loopCount', value: loopCount);
 }

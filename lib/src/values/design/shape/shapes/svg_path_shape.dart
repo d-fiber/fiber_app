@@ -53,6 +53,6 @@ final class SvgPathShape extends Shape {
 
   @override
   void props(ParityProps props) => props
-    ..value('pathData', pathData)
-    ..value('viewBox', viewBox);
+    ..value(name: 'pathData', value: pathData)
+    ..value(name: 'viewBox', value: viewBox);
 }

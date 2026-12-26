@@ -63,7 +63,7 @@ final class DragLift with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('scale', scale)
-    ..value('shadow', shadow)
-    ..value('opacity', opacity);
+    ..value(name: 'scale', value: scale)
+    ..value(name: 'shadow', value: shadow)
+    ..value(name: 'opacity', value: opacity);
 }

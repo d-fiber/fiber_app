@@ -55,6 +55,6 @@ base mixin HasOverlay on Style {
   @override
   void props(ParityProps props) {
     super.props(props);
-    props.value('overlay', overlay);
+    props.value(name: 'overlay', value: overlay);
   }
 }

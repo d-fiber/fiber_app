@@ -55,6 +55,6 @@ base mixin HasAttention on Style {
   @override
   void props(ParityProps props) {
     super.props(props);
-    props.value('attention', attention);
+    props.value(name: 'attention', value: attention);
   }
 }

@@ -126,7 +126,7 @@ final class ShadowLayers with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('layers', layers)
-    ..value('elevation', elevation)
-    ..value('elevationColor', elevationColor);
+    ..value(name: 'layers', value: layers)
+    ..value(name: 'elevation', value: elevation)
+    ..value(name: 'elevationColor', value: elevationColor);
 }

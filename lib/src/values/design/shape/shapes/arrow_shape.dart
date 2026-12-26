@@ -109,7 +109,7 @@ final class ArrowShape extends Shape {
 
   @override
   void props(ParityProps props) => props
-    ..value('edge', edge)
-    ..value('arrow', arrow)
-    ..value('radius', radius);
+    ..value(name: 'edge', value: edge)
+    ..value(name: 'arrow', value: arrow)
+    ..value(name: 'radius', value: radius);
 }

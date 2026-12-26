@@ -98,10 +98,10 @@ final class PlaceholderFacet with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('isRedacted', isRedacted)
-    ..value('lineHeightRatio', lineHeightRatio)
-    ..value('radius', radius)
-    ..value('fill', fill)
-    ..value('shimmer', shimmer)
-    ..value('isLastLineShortened', isLastLineShortened);
+    ..value(name: 'isRedacted', value: isRedacted)
+    ..value(name: 'lineHeightRatio', value: lineHeightRatio)
+    ..value(name: 'radius', value: radius)
+    ..value(name: 'fill', value: fill)
+    ..value(name: 'shimmer', value: shimmer)
+    ..value(name: 'isLastLineShortened', value: isLastLineShortened);
 }

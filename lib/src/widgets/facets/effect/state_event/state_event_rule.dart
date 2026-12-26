@@ -79,8 +79,8 @@ final class StateEventRule with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('event', event)
-    ..value('effect', effect)
-    ..value('haptic', haptic)
-    ..value('sound', sound);
+    ..value(name: 'event', value: event)
+    ..value(name: 'effect', value: effect)
+    ..value(name: 'haptic', value: haptic)
+    ..value(name: 'sound', value: sound);
 }

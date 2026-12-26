@@ -55,6 +55,6 @@ base mixin HasPointer on Style {
   @override
   void props(ParityProps props) {
     super.props(props);
-    props.value('pointer', pointer);
+    props.value(name: 'pointer', value: pointer);
   }
 }

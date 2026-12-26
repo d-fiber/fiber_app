@@ -55,6 +55,6 @@ base mixin HasTypography on Style {
   @override
   void props(ParityProps props) {
     super.props(props);
-    props.value('typography', typography);
+    props.value(name: 'typography', value: typography);
   }
 }

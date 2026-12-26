@@ -83,8 +83,8 @@ final class CornersShape extends Shape {
 
   @override
   void props(ParityProps props) => props
-    ..value('topStart', topStart)
-    ..value('topEnd', topEnd)
-    ..value('bottomStart', bottomStart)
-    ..value('bottomEnd', bottomEnd);
+    ..value(name: 'topStart', value: topStart)
+    ..value(name: 'topEnd', value: topEnd)
+    ..value(name: 'bottomStart', value: bottomStart)
+    ..value(name: 'bottomEnd', value: bottomEnd);
 }

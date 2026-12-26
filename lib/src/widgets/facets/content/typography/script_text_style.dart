@@ -55,6 +55,6 @@ final class ScriptTextStyle with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('script', script)
-    ..value('style', style);
+    ..value(name: 'script', value: script)
+    ..value(name: 'style', value: style);
 }

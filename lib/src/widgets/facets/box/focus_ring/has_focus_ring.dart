@@ -55,6 +55,6 @@ base mixin HasFocusRing on Style {
   @override
   void props(ParityProps props) {
     super.props(props);
-    props.value('focusRing', focusRing);
+    props.value(name: 'focusRing', value: focusRing);
   }
 }

@@ -55,6 +55,6 @@ base mixin HasPlaceholder on Style {
   @override
   void props(ParityProps props) {
     super.props(props);
-    props.value('placeholder', placeholder);
+    props.value(name: 'placeholder', value: placeholder);
   }
 }

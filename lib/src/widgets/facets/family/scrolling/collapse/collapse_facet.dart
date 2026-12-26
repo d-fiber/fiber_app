@@ -78,8 +78,8 @@ final class CollapseFacet with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('chevronRotation', chevronRotation)
-    ..value('chevronPosition', chevronPosition)
-    ..value('isStateKept', isStateKept)
-    ..value('headerTapArea', headerTapArea);
+    ..value(name: 'chevronRotation', value: chevronRotation)
+    ..value(name: 'chevronPosition', value: chevronPosition)
+    ..value(name: 'isStateKept', value: isStateKept)
+    ..value(name: 'headerTapArea', value: headerTapArea);
 }

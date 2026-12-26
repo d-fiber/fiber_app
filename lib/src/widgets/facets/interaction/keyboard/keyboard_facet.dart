@@ -160,19 +160,19 @@ final class KeyboardFacet with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('shortcuts', shortcuts)
-    ..value('focusOrder', focusOrder)
-    ..value('isFocusable', isFocusable)
-    ..value('isAutofocused', isAutofocused)
-    ..value('isSkippedInTraversal', isSkippedInTraversal)
-    ..value('activationKeys', activationKeys)
-    ..value('isEscapeDismissing', isEscapeDismissing)
-    ..value('areDescendantsFocusable', areDescendantsFocusable)
-    ..value('traversalPolicy', traversalPolicy)
-    ..value('isDirectionalNavigation', isDirectionalNavigation)
-    ..value('isFocusWrapped', isFocusWrapped)
-    ..value('accessKey', accessKey)
-    ..value('isDefaultAction', isDefaultAction)
-    ..value('isCancelAction', isCancelAction)
-    ..value('focusScrollPadding', focusScrollPadding);
+    ..value(name: 'shortcuts', value: shortcuts)
+    ..value(name: 'focusOrder', value: focusOrder)
+    ..value(name: 'isFocusable', value: isFocusable)
+    ..value(name: 'isAutofocused', value: isAutofocused)
+    ..value(name: 'isSkippedInTraversal', value: isSkippedInTraversal)
+    ..value(name: 'activationKeys', value: activationKeys)
+    ..value(name: 'isEscapeDismissing', value: isEscapeDismissing)
+    ..value(name: 'areDescendantsFocusable', value: areDescendantsFocusable)
+    ..value(name: 'traversalPolicy', value: traversalPolicy)
+    ..value(name: 'isDirectionalNavigation', value: isDirectionalNavigation)
+    ..value(name: 'isFocusWrapped', value: isFocusWrapped)
+    ..value(name: 'accessKey', value: accessKey)
+    ..value(name: 'isDefaultAction', value: isDefaultAction)
+    ..value(name: 'isCancelAction', value: isCancelAction)
+    ..value(name: 'focusScrollPadding', value: focusScrollPadding);
 }

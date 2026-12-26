@@ -55,6 +55,6 @@ final class ThresholdFill with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('threshold', threshold)
-    ..value('fill', fill);
+    ..value(name: 'threshold', value: threshold)
+    ..value(name: 'fill', value: fill);
 }

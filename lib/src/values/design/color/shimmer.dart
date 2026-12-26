@@ -89,10 +89,10 @@ final class Shimmer with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('baseColor', baseColor)
-    ..value('highlightColor', highlightColor)
-    ..value('period', period)
-    ..value('direction', direction)
-    ..value('isReversed', isReversed)
-    ..value('mode', mode);
+    ..value(name: 'baseColor', value: baseColor)
+    ..value(name: 'highlightColor', value: highlightColor)
+    ..value(name: 'period', value: period)
+    ..value(name: 'direction', value: direction)
+    ..value(name: 'isReversed', value: isReversed)
+    ..value(name: 'mode', value: mode);
 }

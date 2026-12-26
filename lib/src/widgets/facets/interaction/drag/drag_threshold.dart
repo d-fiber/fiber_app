@@ -55,6 +55,6 @@ final class DragThreshold with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('direction', direction)
-    ..value('threshold', threshold);
+    ..value(name: 'direction', value: direction)
+    ..value(name: 'threshold', value: threshold);
 }

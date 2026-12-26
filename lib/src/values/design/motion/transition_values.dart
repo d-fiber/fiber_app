@@ -82,9 +82,9 @@ final class TransitionValues with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('opacity', opacity)
-    ..value('scale', scale)
-    ..value('offset', offset)
-    ..value('blur', blur)
-    ..value('rotationTurns', rotationTurns);
+    ..value(name: 'opacity', value: opacity)
+    ..value(name: 'scale', value: scale)
+    ..value(name: 'offset', value: offset)
+    ..value(name: 'blur', value: blur)
+    ..value(name: 'rotationTurns', value: rotationTurns);
 }

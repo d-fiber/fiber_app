@@ -76,8 +76,8 @@ final class HapticEvent with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('time', time)
-    ..value('kind', kind)
-    ..value('intensity', intensity)
-    ..value('sharpness', sharpness);
+    ..value(name: 'time', value: time)
+    ..value(name: 'kind', value: kind)
+    ..value(name: 'intensity', value: intensity)
+    ..value(name: 'sharpness', value: sharpness);
 }

@@ -88,7 +88,7 @@ final class FlaredShape extends Shape {
 
   @override
   void props(ParityProps props) => props
-    ..value('edge', edge)
-    ..value('radius', radius)
-    ..value('flareRadius', flareRadius);
+    ..value(name: 'edge', value: edge)
+    ..value(name: 'radius', value: radius)
+    ..value(name: 'flareRadius', value: flareRadius);
 }

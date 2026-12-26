@@ -75,8 +75,8 @@ final class Arrow with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('width', width)
-    ..value('height', height)
-    ..value('radius', radius)
-    ..value('position', position);
+    ..value(name: 'width', value: width)
+    ..value(name: 'height', value: height)
+    ..value(name: 'radius', value: radius)
+    ..value(name: 'position', value: position);
 }

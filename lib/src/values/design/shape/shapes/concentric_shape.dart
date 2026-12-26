@@ -65,5 +65,5 @@ final class ConcentricShape extends Shape {
   };
 
   @override
-  void props(ParityProps props) => props.value('minRadius', minRadius);
+  void props(ParityProps props) => props.value(name: 'minRadius', value: minRadius);
 }

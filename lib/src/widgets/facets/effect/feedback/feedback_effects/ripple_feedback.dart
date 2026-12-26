@@ -84,11 +84,11 @@ final class RippleFeedback extends FeedbackEffect {
 
   @override
   void props(ParityProps props) => props
-    ..value('color', color)
-    ..value('highlightColor', highlightColor)
-    ..value('radius', radius)
-    ..value('isBounded', isBounded)
-    ..value('isCentered', isCentered)
-    ..value('motion', motion)
-    ..value('fadeMotion', fadeMotion);
+    ..value(name: 'color', value: color)
+    ..value(name: 'highlightColor', value: highlightColor)
+    ..value(name: 'radius', value: radius)
+    ..value(name: 'isBounded', value: isBounded)
+    ..value(name: 'isCentered', value: isCentered)
+    ..value(name: 'motion', value: motion)
+    ..value(name: 'fadeMotion', value: fadeMotion);
 }

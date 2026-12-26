@@ -176,21 +176,21 @@ final class ScrollbarStyle with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('thickness', thickness)
-    ..value('hoverThickness', hoverThickness)
-    ..value('radius', radius)
-    ..value('thumbColor', thumbColor)
-    ..value('trackColor', trackColor)
-    ..value('trackBorderColor', trackBorderColor)
-    ..value('visibility', visibility)
-    ..value('isInteractive', isInteractive)
-    ..value('minThumbLength', minThumbLength)
-    ..value('mainAxisMargin', mainAxisMargin)
-    ..value('crossAxisMargin', crossAxisMargin)
-    ..value('shape', shape)
-    ..value('isOnStart', isOnStart)
-    ..value('padding', padding)
-    ..value('isTrackShown', isTrackShown)
-    ..value('timeToFade', timeToFade)
-    ..value('fadeMotion', fadeMotion);
+    ..value(name: 'thickness', value: thickness)
+    ..value(name: 'hoverThickness', value: hoverThickness)
+    ..value(name: 'radius', value: radius)
+    ..value(name: 'thumbColor', value: thumbColor)
+    ..value(name: 'trackColor', value: trackColor)
+    ..value(name: 'trackBorderColor', value: trackBorderColor)
+    ..value(name: 'visibility', value: visibility)
+    ..value(name: 'isInteractive', value: isInteractive)
+    ..value(name: 'minThumbLength', value: minThumbLength)
+    ..value(name: 'mainAxisMargin', value: mainAxisMargin)
+    ..value(name: 'crossAxisMargin', value: crossAxisMargin)
+    ..value(name: 'shape', value: shape)
+    ..value(name: 'isOnStart', value: isOnStart)
+    ..value(name: 'padding', value: padding)
+    ..value(name: 'isTrackShown', value: isTrackShown)
+    ..value(name: 'timeToFade', value: timeToFade)
+    ..value(name: 'fadeMotion', value: fadeMotion);
 }

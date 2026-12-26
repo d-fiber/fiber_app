@@ -123,10 +123,10 @@ final class PolygonShape extends Shape {
 
   @override
   void props(ParityProps props) => props
-    ..value('sides', sides)
-    ..value('rotationTurns', rotationTurns)
-    ..value('cornerRounding', cornerRounding)
-    ..value('squash', squash)
-    ..value('smoothing', smoothing)
-    ..value('perVertexRounding', perVertexRounding);
+    ..value(name: 'sides', value: sides)
+    ..value(name: 'rotationTurns', value: rotationTurns)
+    ..value(name: 'cornerRounding', value: cornerRounding)
+    ..value(name: 'squash', value: squash)
+    ..value(name: 'smoothing', value: smoothing)
+    ..value(name: 'perVertexRounding', value: perVertexRounding);
 }

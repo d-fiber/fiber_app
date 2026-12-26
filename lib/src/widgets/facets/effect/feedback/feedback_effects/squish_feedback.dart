@@ -46,6 +46,6 @@ final class SquishFeedback extends FeedbackEffect {
 
   @override
   void props(ParityProps props) => props
-    ..value('amount', amount)
-    ..value('motion', motion);
+    ..value(name: 'amount', value: amount)
+    ..value(name: 'motion', value: motion);
 }

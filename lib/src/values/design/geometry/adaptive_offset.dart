@@ -96,8 +96,8 @@ final class AdaptiveOffset with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('dx', dx)
-    ..value('dy', dy)
-    ..value('isFractional', isFractional)
-    ..value('isDirectional', isDirectional);
+    ..value(name: 'dx', value: dx)
+    ..value(name: 'dy', value: dy)
+    ..value(name: 'isFractional', value: isFractional)
+    ..value(name: 'isDirectional', value: isDirectional);
 }

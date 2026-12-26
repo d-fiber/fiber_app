@@ -159,13 +159,13 @@ final class Responsive<T extends Object> with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('compact', compact)
-    ..value('medium', medium)
-    ..value('expanded', expanded)
-    ..value('large', large)
-    ..value('extraLarge', extraLarge)
-    ..value('basis', basis)
-    ..value('variants', variants);
+    ..value(name: 'compact', value: compact)
+    ..value(name: 'medium', value: medium)
+    ..value(name: 'expanded', value: expanded)
+    ..value(name: 'large', value: large)
+    ..value(name: 'extraLarge', value: extraLarge)
+    ..value(name: 'basis', value: basis)
+    ..value(name: 'variants', value: variants);
 
   static R? _mapped<T extends Object, R extends Object>(T? value, R Function(T value) convert) =>
       value == null ? null : convert(value);

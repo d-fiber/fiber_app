@@ -68,7 +68,7 @@ final class BlobShape extends Shape {
 
   @override
   void props(ParityProps props) => props
-    ..value('seed', seed)
-    ..value('points', points)
-    ..value('irregularity', irregularity);
+    ..value(name: 'seed', value: seed)
+    ..value(name: 'points', value: points)
+    ..value(name: 'irregularity', value: irregularity);
 }

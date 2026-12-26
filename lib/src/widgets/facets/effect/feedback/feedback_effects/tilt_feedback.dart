@@ -48,6 +48,6 @@ final class TiltFeedback extends FeedbackEffect {
 
   @override
   void props(ParityProps props) => props
-    ..value('maxAngleTurns', maxAngleTurns)
-    ..value('motion', motion);
+    ..value(name: 'maxAngleTurns', value: maxAngleTurns)
+    ..value(name: 'motion', value: motion);
 }

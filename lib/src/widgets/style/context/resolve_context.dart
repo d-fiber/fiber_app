@@ -144,17 +144,17 @@ final class ResolveContext with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('states', states)
-    ..value('position', position)
-    ..value('windowClass', windowClass)
-    ..value('containerClass', containerClass)
-    ..value('orientation', orientation)
-    ..value('isAccessibilityTextSize', isAccessibilityTextSize)
-    ..value('isButtonShapesShown', isButtonShapesShown)
-    ..value('isDifferentiatedWithoutColor', isDifferentiatedWithoutColor)
-    ..value('pointerKind', pointerKind)
-    ..value('isMouseConnected', isMouseConnected)
-    ..value('isKeyboardConnected', isKeyboardConnected)
-    ..value('controlSize', controlSize)
-    ..value('density', density);
+    ..value(name: 'states', value: states)
+    ..value(name: 'position', value: position)
+    ..value(name: 'windowClass', value: windowClass)
+    ..value(name: 'containerClass', value: containerClass)
+    ..value(name: 'orientation', value: orientation)
+    ..value(name: 'isAccessibilityTextSize', value: isAccessibilityTextSize)
+    ..value(name: 'isButtonShapesShown', value: isButtonShapesShown)
+    ..value(name: 'isDifferentiatedWithoutColor', value: isDifferentiatedWithoutColor)
+    ..value(name: 'pointerKind', value: pointerKind)
+    ..value(name: 'isMouseConnected', value: isMouseConnected)
+    ..value(name: 'isKeyboardConnected', value: isKeyboardConnected)
+    ..value(name: 'controlSize', value: controlSize)
+    ..value(name: 'density', value: density);
 }

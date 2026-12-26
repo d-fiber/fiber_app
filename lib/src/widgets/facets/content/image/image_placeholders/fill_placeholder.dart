@@ -41,5 +41,5 @@ final class FillPlaceholder extends ImagePlaceholder {
   FillPlaceholder copyWith({Fill? Function()? fill}) => FillPlaceholder(fill: fill == null ? this.fill : fill());
 
   @override
-  void props(ParityProps props) => props..value('fill', fill);
+  void props(ParityProps props) => props..value(name: 'fill', value: fill);
 }

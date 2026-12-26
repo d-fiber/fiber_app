@@ -86,7 +86,7 @@ final class GenAssetJson extends GenAssetContent {
   @override
   void props(ParityProps props) {
     super.props(props);
-    props.value('value', value);
+    props.value(name: 'value', value: value);
   }
 
   /// The JSON name of the shape of [value]: `an object`, `a string`.
@@ -132,8 +132,8 @@ final class GenAssetCsv extends GenAssetContent {
   void props(ParityProps props) {
     super.props(props);
     props
-      ..value('header', header)
-      ..value('rows', rows);
+      ..value(name: 'header', value: header)
+      ..value(name: 'rows', value: rows);
   }
 }
 
@@ -162,6 +162,6 @@ final class GenAssetText extends GenAssetContent {
   @override
   void props(ParityProps props) {
     super.props(props);
-    props.value('text', text);
+    props.value(name: 'text', value: text);
   }
 }

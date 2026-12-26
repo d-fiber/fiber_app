@@ -86,9 +86,9 @@ final class BorderImage with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('source', source)
-    ..value('slice', slice)
-    ..value('width', width)
-    ..value('outset', outset)
-    ..value('repeat', repeat);
+    ..value(name: 'source', value: source)
+    ..value(name: 'slice', value: slice)
+    ..value(name: 'width', value: width)
+    ..value(name: 'outset', value: outset)
+    ..value(name: 'repeat', value: repeat);
 }

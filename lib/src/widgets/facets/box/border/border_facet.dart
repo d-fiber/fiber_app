@@ -87,9 +87,9 @@ final class BorderFacet with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('sides', sides)
-    ..value('isPaintedOverContent', isPaintedOverContent)
-    ..value('offset', offset)
-    ..value('rings', rings)
-    ..value('image', image);
+    ..value(name: 'sides', value: sides)
+    ..value(name: 'isPaintedOverContent', value: isPaintedOverContent)
+    ..value(name: 'offset', value: offset)
+    ..value(name: 'rings', value: rings)
+    ..value(name: 'image', value: image);
 }

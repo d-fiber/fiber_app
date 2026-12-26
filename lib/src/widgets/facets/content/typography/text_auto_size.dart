@@ -56,6 +56,6 @@ final class TextAutoSize with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('minFontSize', minFontSize)
-    ..value('step', step);
+    ..value(name: 'minFontSize', value: minFontSize)
+    ..value(name: 'step', value: step);
 }

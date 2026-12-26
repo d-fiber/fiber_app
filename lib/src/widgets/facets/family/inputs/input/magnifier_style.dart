@@ -91,10 +91,10 @@ final class MagnifierStyle with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('size', size)
-    ..value('zoom', zoom)
-    ..value('shape', shape)
-    ..value('border', border)
-    ..value('shadow', shadow)
-    ..value('offset', offset);
+    ..value(name: 'size', value: size)
+    ..value(name: 'zoom', value: zoom)
+    ..value(name: 'shape', value: shape)
+    ..value(name: 'border', value: border)
+    ..value(name: 'shadow', value: shadow)
+    ..value(name: 'offset', value: offset);
 }

@@ -77,8 +77,8 @@ final class _PainterKey with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('type', type)
-    ..value('watch', watch);
+    ..value(name: 'type', value: type)
+    ..value(name: 'watch', value: watch);
 }
 
 final class Slot {

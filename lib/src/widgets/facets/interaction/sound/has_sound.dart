@@ -55,6 +55,6 @@ base mixin HasSound on Style {
   @override
   void props(ParityProps props) {
     super.props(props);
-    props.value('sound', sound);
+    props.value(name: 'sound', value: sound);
   }
 }

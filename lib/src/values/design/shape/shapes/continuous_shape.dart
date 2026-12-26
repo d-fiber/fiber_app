@@ -75,6 +75,6 @@ final class ContinuousShape extends Shape {
 
   @override
   void props(ParityProps props) => props
-    ..value('radius', radius)
-    ..value('smoothing', smoothing);
+    ..value(name: 'radius', value: radius)
+    ..value(name: 'smoothing', value: smoothing);
 }

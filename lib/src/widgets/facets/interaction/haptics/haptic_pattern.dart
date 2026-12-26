@@ -58,5 +58,5 @@ final class HapticPattern with Parity {
   HapticPattern merge(HapticPattern? other) => other == null ? this : HapticPattern(events: other.events);
 
   @override
-  void props(ParityProps props) => props..value('events', events);
+  void props(ParityProps props) => props..value(name: 'events', value: events);
 }

@@ -111,12 +111,12 @@ final class RefreshFacet with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('kind', kind)
-    ..value('color', color)
-    ..value('backgroundColor', backgroundColor)
-    ..value('displacement', displacement)
-    ..value('edgeOffset', edgeOffset)
-    ..value('triggerDistance', triggerDistance)
-    ..value('strokeWidth', strokeWidth)
-    ..value('triggerMode', triggerMode);
+    ..value(name: 'kind', value: kind)
+    ..value(name: 'color', value: color)
+    ..value(name: 'backgroundColor', value: backgroundColor)
+    ..value(name: 'displacement', value: displacement)
+    ..value(name: 'edgeOffset', value: edgeOffset)
+    ..value(name: 'triggerDistance', value: triggerDistance)
+    ..value(name: 'strokeWidth', value: strokeWidth)
+    ..value(name: 'triggerMode', value: triggerMode);
 }

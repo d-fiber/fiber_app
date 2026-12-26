@@ -100,8 +100,8 @@ final class StrokeSides with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('top', top)
-    ..value('bottom', bottom)
-    ..value('start', start)
-    ..value('end', end);
+    ..value(name: 'top', value: top)
+    ..value(name: 'bottom', value: bottom)
+    ..value(name: 'start', value: start)
+    ..value(name: 'end', value: end);
 }

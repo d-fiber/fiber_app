@@ -45,7 +45,7 @@ import 'package:fiber_lint/fixer.dart';
 /// ```
 Future<void> main(List<String> arguments) async {
   if (StringKeysMigration(Directory.current).run()) {
-    stdout.writeln('The groups and the ids of ${StringsLocation.path} are now written in snake_case.');
+    stdout.writeln('The groups and the ids of $stringsCsvPath are now written in snake_case.');
   }
   exitCode = await runFixCommand(arguments: arguments, lints: <Lint>[...commonLints, ...appLints]);
 }

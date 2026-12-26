@@ -42,5 +42,5 @@ final class PathShape extends Shape {
   Path pathOf(Rect rect, {TextDirection? textDirection}) => path.pathOf(rect, textDirection: textDirection);
 
   @override
-  void props(ParityProps props) => props.value('path', path);
+  void props(ParityProps props) => props.value(name: 'path', value: path);
 }

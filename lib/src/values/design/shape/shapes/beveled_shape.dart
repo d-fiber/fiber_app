@@ -50,5 +50,5 @@ final class BeveledShape extends Shape {
   };
 
   @override
-  void props(ParityProps props) => props.value('cut', cut);
+  void props(ParityProps props) => props.value(name: 'cut', value: cut);
 }

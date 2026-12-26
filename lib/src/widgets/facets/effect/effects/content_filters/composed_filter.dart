@@ -49,6 +49,6 @@ final class ComposedFilter extends ContentFilter {
 
   @override
   void props(ParityProps props) => props
-    ..value('outer', outer)
-    ..value('inner', inner);
+    ..value(name: 'outer', value: outer)
+    ..value(name: 'inner', value: inner);
 }

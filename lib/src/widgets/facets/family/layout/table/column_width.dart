@@ -58,6 +58,6 @@ final class ColumnWidth with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('kind', kind)
-    ..value('value', value);
+    ..value(name: 'kind', value: kind)
+    ..value(name: 'value', value: value);
 }
