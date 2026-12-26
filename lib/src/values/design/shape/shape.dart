@@ -89,9 +89,18 @@ sealed class Shape with Parity {
   /// to clip, to test a touch and to draw the focus ring.
   OutlinedBorder toBorder([BorderSide side = BorderSide.none]) => _ShapeBorder(shape: this, side: side);
 
-  /// This shape and [other] blended at [t] when they are of the same kind and
-  /// can blend their values, `null` when [lerp] must morph the outlines.
-  Shape? _blendWith(Shape other, double t) => null;
+  /// This shape and [other] blended at [t], from 0, this shape, to 1,
+  /// [other]: two shapes of the same kind blend their values, and any other
+  /// pair morphs from one outline to the other.
+  ///
+  /// [lerp] calls it, so a theme change animates the shape of a style:
+  ///
+  /// ```dart
+  /// const RoundedShape(BorderRadius.all(Radius.circular(8))).blendWith(const PillShape(), 0.5);
+  /// ```
+  Shape blendWith(Shape other, double t) => PathShape(
+    path: _MorphPath(from: this, to: other, t: t),
+  );
 
   /// The shape between [a] and [b] at [t], from 0, [a], to 1, [b].
   ///
@@ -101,11 +110,7 @@ sealed class Shape with Parity {
     if (a == null || b == null) return t < 0.5 ? a : b;
     if (a == b || t <= 0) return a;
     if (t >= 1) return b;
-    final blended = a._blendWith(b, t);
-    return blended ??
-        PathShape(
-          path: _MorphPath(from: a, to: b, t: t),
-        );
+    return a.blendWith(b, t);
   }
 
   static double? _lerpNullable(double? a, double? b, double t) =>

@@ -27,10 +27,12 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'package:fiber_app/src/widgets/raw/icon/raw_icon.dart';
 import 'package:fiber_app/src/widgets/raw/pointer/click_cursor.dart';
 import 'package:fiber_app/src/widgets/raw/text/closed_text.dart';
 import 'package:fiber_app/src/widgets/raw/text/read_more.dart';
 import 'package:fiber_app/src/widgets/raw/text/read_more_alignment.dart';
+import 'package:fiber_app/src/widgets/raw/text/read_more_trigger.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
@@ -71,6 +73,10 @@ final class FadeReadMoreText extends StatefulWidget {
 final class _FadeReadMoreTextState extends State<FadeReadMoreText> with SingleTickerProviderStateMixin {
   /// How far the button rises into the faded lines.
   static const Offset _buttonRise = Offset(0, -20);
+
+  /// The color of an icon trigger when neither its style nor the text
+  /// around gives one.
+  static const Color _iconColor = Color(0xFF000000);
 
   late final AnimationController _controller = AnimationController(vsync: this, duration: widget.readMore.duration);
   late final Animation<double> _opening = CurvedAnimation(parent: _controller, curve: Curves.easeInOut);
@@ -190,7 +196,7 @@ final class _FadeReadMoreTextState extends State<FadeReadMoreText> with SingleTi
   /// The button, which fades out as the text opens and no longer takes
   /// taps once it is open.
   Widget _button() {
-    final custom = widget.readMore.button;
+    final readMore = widget.readMore;
     return IgnorePointer(
       ignoring: _isOpen,
       child: FadeTransition(
@@ -198,23 +204,29 @@ final class _FadeReadMoreTextState extends State<FadeReadMoreText> with SingleTi
         child: Transform.translate(
           offset: _buttonRise,
           child: Align(
-            alignment: switch (widget.readMore.alignment) {
+            alignment: switch (readMore.alignment) {
               ReadMoreAlignment.start => AlignmentDirectional.centerStart,
               ReadMoreAlignment.center => AlignmentDirectional.center,
               ReadMoreAlignment.end => AlignmentDirectional.centerEnd,
             },
-            child: custom != null
-                ? custom(isOpen: _isOpen, toggle: _toggle)
-                : withClickCursor(
-                    GestureDetector(
-                      onTap: _toggle,
-                      child: Text(widget.readMore.more, style: widget.buttonStyle),
-                    ),
-                    isEnabled: true,
-                  ),
+            child: switch (readMore.trigger) {
+              TextReadMoreTrigger() => _tappable(Text(readMore.more, style: widget.buttonStyle)),
+              IconReadMoreTrigger(:final glyph) => _tappable(
+                RawIcon(
+                  glyph,
+                  color: widget.buttonStyle.color ?? DefaultTextStyle.of(context).style.color ?? _iconColor,
+                  size: widget.buttonStyle.fontSize,
+                  semanticLabel: readMore.more,
+                ),
+              ),
+              CustomReadMoreTrigger(:final builder) => builder(_isOpen, _toggle),
+            },
           ),
         ),
       ),
     );
   }
+
+  /// [child], which opens or closes the text on a tap.
+  Widget _tappable(Widget child) => withClickCursor(GestureDetector(onTap: _toggle, child: child), isEnabled: true);
 }

@@ -114,10 +114,17 @@ sealed class Fill with Parity {
   /// out to nothing; any other pair swaps half way.
   static Fill lerp(Fill a, Fill b, double t) {
     if (a == b) return a;
-    return a._blendWith(b, t) ?? (t < 0.5 ? a : b);
+    return a.blendWith(b, t);
   }
 
-  /// This fill and [other] blended at [t] when this kind knows how to blend
-  /// with the kind of [other], `null` when [lerp] swaps them half way.
-  Fill? _blendWith(Fill other, double t) => null;
+  /// This fill and [other] blended at [t], from 0, this fill, to 1, [other]:
+  /// two colors or two gradients blend, a color fades in from nothing and
+  /// out to nothing, and any other pair swaps half way.
+  ///
+  /// [lerp] calls it, so a theme change animates the fill of a style:
+  ///
+  /// ```dart
+  /// const Fill.color(Color(0xFF000000)).blendWith(const Fill.color(Color(0xFFFFFFFF)), 0.5);
+  /// ```
+  Fill blendWith(Fill other, double t) => t < 0.5 ? this : other;
 }

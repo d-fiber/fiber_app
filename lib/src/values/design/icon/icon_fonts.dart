@@ -41,8 +41,9 @@ import 'package:flutter/widgets.dart';
 /// glyph of each, so that the build cuts every font to what the app uses.
 @internal
 // The fonts are the same for the whole app, so their members are static.
-// ignore: avoid_classes_with_only_static_members
-abstract final class IconFonts {
+final class IconFonts {
+  const IconFonts._();
+
   /// One glyph of each icon font, the plus of each set, which no build
   /// removes.
   @pragma('vm:entry-point')

@@ -172,7 +172,9 @@ void main() {
         readMore: ReadMore.fade(
           more: 'Read more',
           maxLines: 2,
-          button: ({required isOpen, required toggle}) => GestureDetector(onTap: toggle, child: const Text('Open')),
+          trigger: ReadMoreTrigger.custom(
+            (isOpen, toggle) => GestureDetector(onTap: toggle, child: const Text('Open')),
+          ),
         ),
       ),
     );

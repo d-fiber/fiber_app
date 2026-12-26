@@ -44,9 +44,9 @@ final class BeveledShape extends Shape {
   OutlinedBorder toBorder([BorderSide side = BorderSide.none]) => BeveledRectangleBorder(side: side, borderRadius: cut);
 
   @override
-  Shape? _blendWith(Shape other, double t) => switch (other) {
+  Shape blendWith(Shape other, double t) => switch (other) {
     BeveledShape(cut: final to) => BeveledShape(cut: BorderRadiusGeometry.lerp(cut, to, t) ?? to),
-    _ => null,
+    _ => super.blendWith(other, t),
   };
 
   @override

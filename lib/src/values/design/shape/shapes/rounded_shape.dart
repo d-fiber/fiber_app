@@ -46,9 +46,9 @@ final class RoundedShape extends Shape {
       RoundedRectangleBorder(side: side, borderRadius: radius);
 
   @override
-  Shape? _blendWith(Shape other, double t) => switch (other) {
+  Shape blendWith(Shape other, double t) => switch (other) {
     RoundedShape(radius: final to) => RoundedShape(radius: BorderRadiusGeometry.lerp(radius, to, t) ?? to),
-    _ => null,
+    _ => super.blendWith(other, t),
   };
 
   @override
