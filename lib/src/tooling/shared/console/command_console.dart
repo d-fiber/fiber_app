@@ -29,10 +29,9 @@
 
 import 'dart:io';
 
-import 'package:fiber_app/src/tooling/shared/console/terminal_confirmation.dart';
+import 'package:fiber_app/src/tooling/shared/console/confirmation.dart';
 
-/// Asks the user [question] and tells whether the answer is yes.
-typedef Confirmation = bool Function(String question);
+import 'package:fiber_app/src/tooling/shared/console/terminal_confirmation.dart';
 
 /// Where a command writes and how it asks: the terminal for
 /// `dart run fiber_app:assets_clean`, buffers and a fixed answer in a test.

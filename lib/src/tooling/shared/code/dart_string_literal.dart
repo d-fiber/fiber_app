@@ -27,6 +27,10 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+part 'dart_string_literals/plain_string_literal.dart';
+part 'dart_string_literals/source_string_literal.dart';
+part 'dart_string_literals/visible_string_literal.dart';
+
 /// How a generated file writes a text as a Dart string literal between
 /// single quotes.
 ///
@@ -75,54 +79,6 @@ sealed class DartStringLiteral {
   /// How this style writes [rune], a character other than `\`, `'` and
   /// `$`: its escape, or `null` to write it as it is.
   String? escapeOf(int rune);
-}
-
-/// The style of [DartStringLiteral.plain]: every other character as it is.
-final class PlainStringLiteral extends DartStringLiteral {
-  /// The plain style.
-  const PlainStringLiteral();
-
-  @override
-  String? escapeOf(int rune) => null;
-}
-
-/// The style of [DartStringLiteral.visible]: a character that shows
-/// nothing on screen written as its code point in upper case hexadecimal,
-/// `\u{200F}`.
-final class VisibleStringLiteral extends DartStringLiteral {
-  /// The visible style.
-  const VisibleStringLiteral();
-
-  @override
-  String? escapeOf(int rune) => _isInvisible(rune) ? '\\u{${rune.toRadixString(16).toUpperCase()}}' : null;
-
-  /// Whether [rune] shows nothing on screen: a control character, a
-  /// no-break or a zero-width space, a joiner, a direction mark or a byte
-  /// order mark.
-  static bool _isInvisible(int rune) =>
-      rune < _space ||
-      (rune >= 0x7F && rune <= 0xA0) ||
-      rune == 0xAD ||
-      (rune >= 0x200B && rune <= 0x200F) ||
-      (rune >= 0x2028 && rune <= 0x202F) ||
-      (rune >= 0x2060 && rune <= 0x206F) ||
-      rune == 0xFEFF;
-}
-
-/// The style of [DartStringLiteral.source]: a line feed as `\n`, a
-/// carriage return as `\r`, any other control character as its code point
-/// in lower case hexadecimal, `\u{7}`.
-final class SourceStringLiteral extends DartStringLiteral {
-  /// The source style.
-  const SourceStringLiteral();
-
-  @override
-  String? escapeOf(int rune) => switch (rune) {
-    _lineFeed => r'\n',
-    _carriageReturn => r'\r',
-    < _space => '\\u{${rune.toRadixString(16)}}',
-    _ => null,
-  };
 }
 
 /// The escape of the characters every style escapes, by code point: `\`,

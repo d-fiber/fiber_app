@@ -31,8 +31,8 @@ import 'dart:io';
 
 // ignore: implementation_imports
 import 'package:build_runner/src/build_runner.dart';
+import 'package:fiber_app/src/tooling/commands/strings/command/generate_strings_command.dart';
 import 'package:fiber_app/src/tooling/shared/console/command_console.dart';
-import 'package:fiber_app/src/tooling/strings/command/generate_strings_command.dart';
 
 /// Writes the generated files of the app once: the strings of
 /// `lib/src/common/strings/strings.csv` into `lib/gen/app/strings.g.dart`,

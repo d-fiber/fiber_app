@@ -38,8 +38,8 @@
 library;
 
 import 'package:build/build.dart';
-import 'package:fiber_app/src/tooling/navigator/builders/routes_builder.dart';
-import 'package:fiber_app/src/tooling/navigator/builders/view_collector.dart';
+import 'package:fiber_app/src/tooling/builders/navigator/routes_builder.dart';
+import 'package:fiber_app/src/tooling/builders/navigator/view_collector.dart';
 
 /// Reads the `@NavigatorView` classes of each library. The `root` option
 /// sets the folder the routes start from (`lib` by default).

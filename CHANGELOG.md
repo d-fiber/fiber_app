@@ -2,6 +2,7 @@
 
 ### Changes
 
+* The code under `lib/src/tooling` is grouped by nature (`builders/`, `commands/`, `data/`, `shared/`), and its sealed families keep one subtype per file. No change to the public API, the builders or the commands.
 * The code under `lib/src/navigation` is grouped into `router/`, `routes/` and `stack/` next to `errors/`, `locations/` and `transitions/`, its sealed families keep one subtype per file, and `RouteViewBuilder`, `RouteRedirect` and `NavigatorObserverFactory` each have a file. No change to the public API.
 
 ## 10.0.0

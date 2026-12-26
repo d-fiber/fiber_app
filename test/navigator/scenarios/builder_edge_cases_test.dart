@@ -34,10 +34,10 @@ library;
 
 import 'package:fiber_app/mobile.dart';
 import 'package:fiber_app/src/navigation/routes/matching/route_matcher.dart';
-import 'package:fiber_app/src/tooling/navigator/builders/routes_library_writer.dart';
-import 'package:fiber_app/src/tooling/navigator/errors/routes_refusal.dart';
-import 'package:fiber_app/src/tooling/navigator/model/view_declaration.dart';
-import 'package:fiber_app/src/tooling/navigator/naming/name_cases.dart';
+import 'package:fiber_app/src/tooling/builders/navigator/errors/routes_refusal.dart';
+import 'package:fiber_app/src/tooling/builders/navigator/model/view_declaration.dart';
+import 'package:fiber_app/src/tooling/builders/navigator/naming/name_cases.dart';
+import 'package:fiber_app/src/tooling/builders/navigator/routes_library_writer.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/view_fixture.dart';
