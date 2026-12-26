@@ -2,6 +2,9 @@
 
 ### Changes
 
+* The code under `lib/src/testing` is grouped by nature (`notifiers/`, `performance/`, `monkey/`, `common/`, `tester/`), and its sealed families keep one subtype per file. No change to the public API.
+* `lib/src/values/measure` keeps each dimension in its own folder (the quantity, its unit), the sealed families of `lib/src/values` keep one subtype per file, and each extension, error and signature has a file. A shape or a fill of one kind now blends with another of its kind by itself. No change to the public API.
+* The sealed families of `lib/src/widgets` keep one subtype per file, and the painters, render objects, enums and signatures that shared a file with a widget each have a file. No change to the public API.
 * The code under `lib/src` is layered, each folder importing only the ones below it: `platform/`, `theme/` (`core/`, `foundation/`, `tokens/`, `families/`, `values/`) and `libraries/` come out of `app/`; `values/design/` and `values/feedback/` group the values of the styles; `widgets/` holds `style/`, `facets/`, `motion/`, `presence/`, `surface/` and `raw/`, the raw widgets keeping the name of their folder. The files `fiber_app_spec` 7.0.0 names are at their new paths. No change to the public API.
 * The code under `lib/src/tooling` is grouped by nature (`builders/`, `commands/`, `data/`, `shared/`), and its sealed families keep one subtype per file. No change to the public API, the builders or the commands.
 * The debug records and overlay under `lib/src/state` are grouped by nature, its sealed families keep one subtype per file, and the signatures of a builder (`ProviderWidgetBuilder`, `ProviderBuilderCallback`, `ProviderChildBuilderCallback`, `ProviderPainterCallback`) each have a file. No change to the public API.
