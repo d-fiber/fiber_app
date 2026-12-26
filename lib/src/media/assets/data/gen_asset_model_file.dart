@@ -31,6 +31,7 @@ import 'package:fiber_app/src/media/assets/asset_at_path.dart';
 import 'package:fiber_app/src/media/assets/data/gen_asset_content.dart';
 import 'package:fiber_app/src/media/assets/errors/gen_asset_exception.dart';
 import 'package:fiber_app/src/media/assets/reading/asset_text.dart';
+import 'package:fiber_parity/fiber_parity.dart';
 import 'package:flutter/services.dart';
 
 /// A JSON file of the app read into one of its models, whose `get()`
@@ -115,6 +116,12 @@ abstract base class _JsonModelFile<M> extends AssetAtPath {
 
   /// The JSON file at [path], read by `decode`.
   const _JsonModelFile(super.path, {required this._decode});
+
+  @override
+  void props(ParityProps props) {
+    super.props(props);
+    props.value(name: '_decode', value: _decode);
+  }
 
   /// The model of [json], the item at [index] of an array when it is
   /// given, else the whole file.

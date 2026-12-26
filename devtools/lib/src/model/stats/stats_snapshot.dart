@@ -120,8 +120,8 @@ final class StatsSnapshot with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('isTracking', isTracking)
-    ..value('consumers', consumers)
-    ..value('notifiers', notifiers)
-    ..value('hints', hints);
+    ..value(name: 'isTracking', value: isTracking)
+    ..value(name: 'consumers', value: consumers)
+    ..value(name: 'notifiers', value: notifiers)
+    ..value(name: 'hints', value: hints);
 }

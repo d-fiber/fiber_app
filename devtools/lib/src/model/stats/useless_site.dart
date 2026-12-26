@@ -55,7 +55,7 @@ final class UselessSite with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('origin', origin)
-    ..value('count', count)
-    ..value('stack', stack);
+    ..value(name: 'origin', value: origin)
+    ..value(name: 'count', value: count)
+    ..value(name: 'stack', value: stack);
 }
