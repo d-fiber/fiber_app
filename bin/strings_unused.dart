@@ -27,7 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/tooling/strings/command/unused_strings_command.dart';
+import 'package:fiber_app/src/tooling/commands/strings/command/unused_strings_command.dart';
 
 /// Lists the strings of the CSV file that the code never uses.
 ///
