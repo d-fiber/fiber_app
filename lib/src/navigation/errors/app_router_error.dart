@@ -27,6 +27,11 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+part 'app_router_errors/disposed_app_router_error.dart';
+part 'app_router_errors/missing_app_router_error.dart';
+part 'app_router_errors/redirect_loop_error.dart';
+part 'app_router_errors/unwritable_path_value_error.dart';
+
 /// A mistake in how the app sets up or uses its `AppRouter`, found at run
 /// time.
 ///
@@ -41,70 +46,4 @@ sealed class AppRouterError extends Error {
 
   @override
   String toString() => message;
-}
-
-/// `AppRouter.of` was called from a context with no `AppRouter` above it.
-final class MissingAppRouterError extends AppRouterError {
-  /// Creates the error.
-  MissingAppRouterError();
-
-  @override
-  String get message =>
-      'No AppRouter above this context.\n'
-      'Build the app with MaterialApp.router(routerConfig: router).';
-}
-
-/// A navigation was asked of an `AppRouter` after its `dispose`.
-///
-/// A disposed router shows nothing and would never complete the navigation.
-/// This is usually a callback (a timer, a stream) that outlives the widget
-/// owning the router: cancel it in the same `dispose`.
-final class DisposedAppRouterError extends AppRouterError {
-  /// Creates the error.
-  DisposedAppRouterError();
-
-  @override
-  String get message =>
-      'This AppRouter was disposed: it cannot navigate any more.\n'
-      'Cancel the timers and subscriptions that navigate when you dispose '
-      'of the router.';
-}
-
-/// The `redirect` of the router kept sending [uri] elsewhere, more than
-/// [maxRedirects] times in a row.
-final class RedirectLoopError extends AppRouterError {
-  /// The location the redirects started from.
-  final Uri uri;
-
-  /// How many redirects in a row the router allows.
-  final int maxRedirects;
-
-  /// Creates the error for [uri], redirected more than [maxRedirects]
-  /// times.
-  RedirectLoopError({required this.uri, required this.maxRedirects});
-
-  @override
-  String get message =>
-      'The redirect of AppRouter sent $uri more than $maxRedirects times in '
-      'a row: it loops.';
-}
-
-/// A generated method was given a path parameter whose text a URL cannot
-/// hold: empty, `.` or `..`.
-///
-/// A URL drops such a segment, so the location would open another screen
-/// or none. Give a value with text, or make the parameter nullable so that
-/// it goes in the query, where any text is kept.
-final class UnwritablePathValueError extends AppRouterError {
-  /// The text of the value.
-  final String text;
-
-  /// Creates the error for the path parameter whose text is [text].
-  UnwritablePathValueError(this.text);
-
-  @override
-  String get message =>
-      'A path parameter cannot be "$text": a URL drops an empty, "." or ".." '
-      'segment. Give a value with text, or make the parameter nullable so '
-      'that it goes in the query.';
 }

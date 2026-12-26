@@ -27,42 +27,8 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/navigation/errors/app_router_error.dart';
 import 'package:fiber_app/src/navigation/locations/route_state.dart';
-import 'package:fiber_app/src/navigation/matching/route_matcher.dart';
-import 'package:flutter/foundation.dart';
 
 /// Sends a navigation elsewhere: returns the location to open instead of
 /// [state] (`AppLocations.auth.welcome()`), or `null` to let it through.
 typedef RouteRedirect = String? Function(RouteState state);
-
-/// Runs the redirect of the app on a location, as many times as it asks,
-/// and stops a redirect that loops.
-@internal
-final class RouteRedirector {
-  /// How many redirects in a row are allowed before giving up.
-  static const int maxRedirects = 10;
-  final RouteMatcher _matcher;
-  final RouteRedirect? _redirect;
-
-  /// Runs `redirect` on the states `matcher` finds; lets every location
-  /// through when `redirect` is `null`.
-  RouteRedirector({required this._matcher, this._redirect});
-
-  /// The location [uri] ends on after the redirects, `null` when it stays.
-  ///
-  /// Throws a [RedirectLoopError] after [maxRedirects] redirects in a row.
-  Uri? targetOf(Uri uri) {
-    final redirect = _redirect;
-    if (redirect == null) return null;
-    var target = uri;
-    for (var count = 0; count < maxRedirects; count++) {
-      final next = redirect(_matcher.stateOf(target));
-      if (next == null || Uri.parse(next) == target) {
-        return target == uri ? null : target;
-      }
-      target = Uri.parse(next);
-    }
-    throw RedirectLoopError(uri: uri, maxRedirects: maxRedirects);
-  }
-}

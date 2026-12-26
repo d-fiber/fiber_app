@@ -4,7 +4,7 @@
 
 * The code under `lib/src/tooling` is grouped by nature (`builders/`, `commands/`, `data/`, `shared/`), and its sealed families keep one subtype per file. No change to the public API, the builders or the commands.
 * The debug records and overlay under `lib/src/state` are grouped by nature, its sealed families keep one subtype per file, and the signatures of a builder (`ProviderWidgetBuilder`, `ProviderBuilderCallback`, `ProviderChildBuilderCallback`, `ProviderPainterCallback`) each have a file. No change to the public API.
-* `lib/src/values/measure` keeps each dimension in its own folder (the quantity, its unit), the sealed families of `lib/src/values` keep one subtype per file, and each extension, error and signature has a file. A shape or a fill of one kind now blends with another of its kind by itself. No change to the public API.
+* The code under `lib/src/navigation` is grouped into `router/`, `routes/` and `stack/` next to `errors/`, `locations/` and `transitions/`, its sealed families keep one subtype per file, and `RouteViewBuilder`, `RouteRedirect` and `NavigatorObserverFactory` each have a file. No change to the public API.
 
 ## 10.0.0
 
