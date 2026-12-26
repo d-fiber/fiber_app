@@ -1,3 +1,9 @@
+## Unreleased
+
+### Changes
+
+* The code under `lib/src/navigation` is grouped into `router/`, `routes/` and `stack/` next to `errors/`, `locations/` and `transitions/`, its sealed families keep one subtype per file, and `RouteViewBuilder`, `RouteRedirect` and `NavigatorObserverFactory` each have a file. No change to the public API.
+
 ## 10.0.0
 
 Moves the packages fiber_app re-exports to their latest major versions, so that an app has one dependency to raise.
