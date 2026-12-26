@@ -50,9 +50,9 @@ final class CutShape extends Shape {
   }
 
   @override
-  Shape? _blendWith(Shape other, double t) => switch (other) {
+  Shape blendWith(Shape other, double t) => switch (other) {
     CutShape(cut: final to) => CutShape(cut: BorderRadiusGeometry.lerp(cut, to, t) ?? to),
-    _ => null,
+    _ => super.blendWith(other, t),
   };
 
   @override

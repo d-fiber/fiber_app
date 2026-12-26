@@ -206,12 +206,12 @@ final class GradientFill extends Fill {
       value < 0 ? -math.pow(-value, 1 / 3).toDouble() : math.pow(value, 1 / 3).toDouble();
 
   @override
-  Fill? _blendWith(Fill other, double t) => switch (other) {
+  Fill blendWith(Fill other, double t) => switch (other) {
     final GradientFill to => GradientFill(
       Gradient.lerp(gradient, to.gradient, t) ?? to.gradient,
       space: t < 0.5 ? space : to.space,
       hints: t < 0.5 ? hints : to.hints,
     ),
-    _ => null,
+    _ => super.blendWith(other, t),
   };
 }

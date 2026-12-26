@@ -27,7 +27,10 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-part of 'raw_rich_text.dart';
+import 'package:fiber_app/src/values/design/icon/icon_glyph.dart';
+import 'package:fiber_app/src/widgets/raw/text/rich_text_icon_position.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
 
 /// One piece of a [RawRichText]: a text, and, when it needs them, its
 /// own style, color, icon or action.
@@ -84,9 +87,20 @@ final class RichTextItem {
     this.isHapticFeedbackOn = true,
   });
 
-  bool get _isTappable => onTap != null && isEnabled;
+  /// Whether a tap on the item does something: it has an [onTap] and is
+  /// enabled.
+  ///
+  /// ```dart
+  /// RichTextItem('Terms', onTap: openTerms).isTappable; // true
+  /// ```
+  bool get isTappable => onTap != null && isEnabled;
 
-  void _tap() {
+  /// Runs [onTap], after a haptic feedback when [isHapticFeedbackOn].
+  ///
+  /// ```dart
+  /// GestureDetector(onTap: item.isTappable ? item.tap : null, child: label);
+  /// ```
+  void tap() {
     if (isHapticFeedbackOn) HapticFeedback.mediumImpact();
     onTap?.call();
   }

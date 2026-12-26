@@ -109,7 +109,7 @@ final class PolygonShape extends Shape {
   );
 
   @override
-  Shape? _blendWith(Shape other, double t) => switch (other) {
+  Shape blendWith(Shape other, double t) => switch (other) {
     final PolygonShape to when to.sides == sides => PolygonShape(
       sides: sides,
       rotationTurns: Shape._lerpNullable(rotationTurns, to.rotationTurns, t),
@@ -118,7 +118,7 @@ final class PolygonShape extends Shape {
       smoothing: Shape._lerpNullable(smoothing, to.smoothing, t),
       perVertexRounding: t < 0.5 ? perVertexRounding : to.perVertexRounding,
     ),
-    _ => null,
+    _ => super.blendWith(other, t),
   };
 
   @override

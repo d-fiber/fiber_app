@@ -42,5 +42,14 @@ final class PathShape extends Shape {
   Path pathOf(Rect rect, {TextDirection? textDirection}) => path.pathOf(rect, textDirection: textDirection);
 
   @override
+  Shape blendWith(Shape other, double t) {
+    if (other is PathShape) {
+      final blended = path.blendWith(other.path, t);
+      if (blended != null) return PathShape(path: blended);
+    }
+    return super.blendWith(other, t);
+  }
+
+  @override
   void props(ParityProps props) => props.value(name: 'path', value: path);
 }

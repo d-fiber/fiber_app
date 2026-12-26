@@ -130,7 +130,7 @@ final class StarShape extends Shape {
   );
 
   @override
-  Shape? _blendWith(Shape other, double t) => switch (other) {
+  Shape blendWith(Shape other, double t) => switch (other) {
     final StarShape to when to.points == points => StarShape(
       points: points,
       innerRadiusRatio: Shape._lerpNullable(innerRadiusRatio, to.innerRadiusRatio, t),
@@ -141,7 +141,7 @@ final class StarShape extends Shape {
       smoothing: Shape._lerpNullable(smoothing, to.smoothing, t),
       perVertexRounding: t < 0.5 ? perVertexRounding : to.perVertexRounding,
     ),
-    _ => null,
+    _ => super.blendWith(other, t),
   };
 
   @override
