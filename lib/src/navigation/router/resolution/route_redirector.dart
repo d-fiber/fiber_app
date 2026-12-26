@@ -28,13 +28,9 @@
 // in legal action.
 
 import 'package:fiber_app/src/navigation/errors/app_router_error.dart';
-import 'package:fiber_app/src/navigation/locations/route_state.dart';
+import 'package:fiber_app/src/navigation/router/resolution/route_redirect.dart';
 import 'package:fiber_app/src/navigation/routes/matching/route_matcher.dart';
 import 'package:flutter/foundation.dart';
-
-/// Sends a navigation elsewhere: returns the location to open instead of
-/// [state] (`AppLocations.auth.welcome()`), or `null` to let it through.
-typedef RouteRedirect = String? Function(RouteState state);
 
 /// Runs the redirect of the app on a location, as many times as it asks,
 /// and stops a redirect that loops.

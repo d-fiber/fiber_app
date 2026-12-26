@@ -37,10 +37,12 @@ import 'package:fiber_app/src/navigation/router/platform/app_route_information_p
 import 'package:fiber_app/src/navigation/router/platform/app_route_parser.dart';
 import 'package:fiber_app/src/navigation/router/platform/app_router_delegate.dart';
 import 'package:fiber_app/src/navigation/router/platform/navigator_observer_registry.dart';
+import 'package:fiber_app/src/navigation/router/resolution/route_redirect.dart';
 import 'package:fiber_app/src/navigation/router/resolution/route_redirector.dart';
 import 'package:fiber_app/src/navigation/router/resolution/route_resolver.dart';
 import 'package:fiber_app/src/navigation/router/route_changes_observer.dart';
 import 'package:fiber_app/src/navigation/routes/matching/route_matcher.dart';
+import 'package:fiber_app/src/navigation/routes/views/route_view_builder.dart';
 import 'package:fiber_app/src/navigation/routes/views/view_route.dart';
 import 'package:fiber_app/src/navigation/stack/route_stack.dart';
 import 'package:fiber_app/src/navigation/transitions/navigator_transition.dart';

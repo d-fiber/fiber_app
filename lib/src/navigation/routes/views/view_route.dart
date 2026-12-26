@@ -28,13 +28,8 @@
 // in legal action.
 
 import 'package:fiber_app/src/navigation/locations/route_pattern.dart';
-import 'package:fiber_app/src/navigation/locations/route_state.dart';
+import 'package:fiber_app/src/navigation/routes/views/route_view_builder.dart';
 import 'package:fiber_app/src/navigation/transitions/navigator_transition.dart';
-import 'package:flutter/widgets.dart';
-
-/// Builds the screen of a route from its URL, `null` when a parameter of
-/// the URL cannot be read (the not found screen is shown instead).
-typedef RouteViewBuilder = Widget? Function(RouteState state);
 
 /// One screen of the app and the path that opens it. The builder of
 /// `navigator` generates one per `@NavigatorView`.
