@@ -27,25 +27,15 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/navigation/locations/route_state.dart';
-import 'package:fiber_app/src/navigation/routes/view_route.dart';
-import 'package:flutter/foundation.dart';
+part of '../navigation_intent.dart';
 
-/// The route a location opens, and the parameters its path gave.
+/// The location goes on top of the stack.
 @internal
-@immutable
-final class RouteMatch {
-  /// The route of the location.
-  final ViewRoute route;
+final class PushIntent extends AwaitedIntent {
+  /// Opens the location on top of the stack.
+  PushIntent({required super.base, super.transition});
 
-  /// The parameters of its path (`storeId` in `/store/:storeId`),
-  /// decoded.
-  final Map<String, String> pathParameters;
-
-  /// [route] matched, with [pathParameters] read from the path.
-  const RouteMatch({required this.route, required this.pathParameters});
-
-  /// The state of [uri], the location this match was found for.
-  RouteState stateOf(Uri uri) =>
-      RouteState(uri: uri, pathParameters: pathParameters, view: route.view, pattern: route.pattern);
+  @override
+  RouteStack stackFor({required Uri uri, required RouteResolver resolver, required RouteStack current}) =>
+      base.pushed(_resolve(uri: uri, resolver: resolver));
 }

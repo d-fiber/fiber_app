@@ -27,57 +27,15 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/mobile.dart';
-import 'package:fiber_app/src/navigation/matching/route_matcher.dart';
-import 'package:fiber_app/src/navigation/resolution/route_redirector.dart';
-import 'package:flutter_test/flutter_test.dart';
+part of '../app_router_error.dart';
 
-void main() {
-  test('a redirect to the location itself lets the navigation through', () {
-    // Arrange
-    final redirector = RouteRedirector(matcher: RouteMatcher(const []), redirect: (state) => '${state.uri}');
+/// `AppRouter.of` was called from a context with no `AppRouter` above it.
+final class MissingAppRouterError extends AppRouterError {
+  /// Creates the error.
+  MissingAppRouterError();
 
-    // Act
-    final target = redirector.targetOf(Uri.parse('/a'));
-
-    // Assert
-    expect(target, isNull);
-  });
-
-  test('a chain of redirects ends on its last location', () {
-    // Arrange
-    final redirector = RouteRedirector(
-      matcher: RouteMatcher(const []),
-      redirect: (state) => switch (state.uri.path) {
-        '/a' => '/b',
-        '/b' => '/c',
-        _ => null,
-      },
-    );
-
-    // Act
-    final target = redirector.targetOf(Uri.parse('/a'));
-
-    // Assert
-    expect(target, Uri.parse('/c'));
-  });
-
-  test('a redirect that loops throws a RedirectLoopError', () {
-    // Arrange
-    final redirector = RouteRedirector(
-      matcher: RouteMatcher(const []),
-      redirect: (state) => state.uri.path == '/a' ? '/b' : '/a',
-    );
-
-    // Act
-    Uri? targetOf() => redirector.targetOf(Uri.parse('/a'));
-
-    // Assert
-    expect(
-      targetOf,
-      throwsA(
-        isA<RedirectLoopError>().having((error) => error.maxRedirects, 'maxRedirects', RouteRedirector.maxRedirects),
-      ),
-    );
-  });
+  @override
+  String get message =>
+      'No AppRouter above this context.\n'
+      'Build the app with MaterialApp.router(routerConfig: router).';
 }

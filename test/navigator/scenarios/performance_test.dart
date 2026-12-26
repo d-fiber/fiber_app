@@ -28,7 +28,7 @@
 // in legal action.
 
 import 'package:fiber_app/mobile.dart';
-import 'package:fiber_app/src/navigation/matching/route_matcher.dart';
+import 'package:fiber_app/src/navigation/routes/matching/route_matcher.dart';
 import 'package:fiber_app/src/tooling/builders/navigator/model/dart_code.dart';
 import 'package:fiber_app/src/tooling/builders/navigator/model/url_value_kind.dart';
 import 'package:fiber_app/src/tooling/builders/navigator/model/view_declaration.dart';

@@ -29,9 +29,9 @@
 
 import 'dart:async';
 
-import 'package:fiber_app/src/navigation/matching/route_matcher.dart';
-import 'package:fiber_app/src/navigation/routes/not_found_view.dart';
-import 'package:fiber_app/src/navigation/routes/view_route.dart';
+import 'package:fiber_app/src/navigation/routes/matching/route_matcher.dart';
+import 'package:fiber_app/src/navigation/routes/views/not_found_view.dart';
+import 'package:fiber_app/src/navigation/routes/views/route_view_builder.dart';
 import 'package:fiber_app/src/navigation/stack/route_entry.dart';
 import 'package:fiber_app/src/navigation/transitions/navigator_transition.dart';
 import 'package:flutter/foundation.dart';
