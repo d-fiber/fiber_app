@@ -29,9 +29,9 @@
 
 import 'dart:io';
 
-import 'package:fiber_app/src/tooling/assets/command/clean_assets_command.dart';
-import 'package:fiber_app/src/tooling/assets/command/generate_assets_command.dart';
-import 'package:fiber_app/src/tooling/assets/command/unused_assets_command.dart';
+import 'package:fiber_app/src/tooling/commands/assets/command/clean_assets_command.dart';
+import 'package:fiber_app/src/tooling/commands/assets/command/generate_assets_command.dart';
+import 'package:fiber_app/src/tooling/commands/assets/command/unused_assets_command.dart';
 import 'package:fiber_app/src/tooling/shared/console/command_console.dart';
 import 'package:fiber_app_lints/assets.dart';
 import 'package:flutter_test/flutter_test.dart';
