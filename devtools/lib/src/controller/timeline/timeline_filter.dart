@@ -88,11 +88,10 @@ final class TimelineFilter {
     required ProviderEvent event,
     required String normalizedQuery,
     required EventNotifierResolver resolver,
-  }) {
-    return normalizedQuery.isEmpty ||
-        _searchTextOf(event).contains(normalizedQuery) ||
-        resolver.notifierLabelOf(event).toLowerCase().contains(normalizedQuery);
-  }
+  }) =>
+      normalizedQuery.isEmpty ||
+      _searchTextOf(event).contains(normalizedQuery) ||
+      resolver.notifierLabelOf(event).toLowerCase().contains(normalizedQuery);
 
   /// The [ProviderEvent.searchableTexts] of [event], lowercased and joined by a
   /// character no query contains, so that a match never spans two texts.

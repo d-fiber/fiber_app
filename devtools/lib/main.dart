@@ -39,9 +39,7 @@ import 'package:material_ui/material_ui.dart';
 /// without starting an app.
 const isDemo = bool.fromEnvironment('provider_demo');
 
-void main() {
-  runApp(const ProviderDevToolsExtension());
-}
+void main() => runApp(const ProviderDevToolsExtension());
 
 /// The `provider` tab of DevTools.
 ///

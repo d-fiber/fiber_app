@@ -160,7 +160,7 @@ void main() {
       MaterialApp(
         home: Provider<CounterVM>.value(
           value: counter,
-          builder: (context, provider, child) => ProviderBuilder<CounterVM>(
+          builder: (_, _, _) => ProviderBuilder<CounterVM>(
             debugLabel: 'tens',
             select: (c) => c.value ~/ 10,
             builder: (c) => Text('${c.value ~/ 10}'),

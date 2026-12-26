@@ -56,19 +56,20 @@ final class NotifiersTable extends StatelessWidget {
         DataColumn(label: Text('Consumers'), numeric: true),
         DataColumn(label: Text('Useless notify sites')),
       ],
-      rows: [
-        for (final notifier in notifiers)
-          DataRow(
-            cells: [
-              DataCell(Text(notifier.label)),
-              DataCell(Text('${notifier.notifies}')),
-              DataCell(_UselessCount(notifier)),
-              DataCell(Text(formatPercent(notifier.uselessRate))),
-              DataCell(Text('${notifier.consumers}')),
-              DataCell(_UselessSites(notifier)),
-            ],
-          ),
-      ],
+      rows: notifiers
+          .map(
+            (notifier) => DataRow(
+              cells: [
+                DataCell(Text(notifier.label)),
+                DataCell(Text('${notifier.notifies}')),
+                DataCell(_UselessCount(notifier)),
+                DataCell(Text(formatPercent(notifier.uselessRate))),
+                DataCell(Text('${notifier.consumers}')),
+                DataCell(_UselessSites(notifier)),
+              ],
+            ),
+          )
+          .toList(),
     );
   }
 }
@@ -100,13 +101,14 @@ final class _UselessSites extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
-        children: [
-          for (final site in notifier.uselessSites)
-            Tooltip(
-              message: site.stack.join('\n'),
-              child: Text('×${site.count}  ${site.origin}', style: monospace),
-            ),
-        ],
+        children: notifier.uselessSites
+            .map(
+              (site) => Tooltip(
+                message: site.stack.join('\n'),
+                child: Text('×${site.count}  ${site.origin}', style: monospace),
+              ),
+            )
+            .toList(),
       ),
     );
   }

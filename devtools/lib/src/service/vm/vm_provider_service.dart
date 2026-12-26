@@ -139,21 +139,19 @@ final class VmProviderService implements ProviderService {
   }
 
   /// Forwards the `provider` events of [service] to [events].
-  void _listenToExtensionEvents(VmService service) {
-    _subscription = service.onExtensionEvent.listen((event) {
-      final parsed = ProviderEvent.fromExtensionEvent(
-        kind: event.extensionKind,
-        data: event.extensionData?.data.cast<String, Object?>(),
-        timestamp: switch (event.timestamp) {
-          final milliseconds? => DateTime.fromMillisecondsSinceEpoch(milliseconds),
-          null => null,
-        },
-      );
-      if (parsed != null) {
-        _events.add(parsed);
-      }
-    });
-  }
+  void _listenToExtensionEvents(VmService service) => _subscription = service.onExtensionEvent.listen((event) {
+    final parsed = ProviderEvent.fromExtensionEvent(
+      kind: event.extensionKind,
+      data: event.extensionData?.data.cast<String, Object?>(),
+      timestamp: switch (event.timestamp) {
+        final milliseconds? => DateTime.fromMillisecondsSinceEpoch(milliseconds),
+        null => null,
+      },
+    );
+    if (parsed != null) {
+      _events.add(parsed);
+    }
+  });
 
   /// The answer of [extension] called with [arguments], or a
   /// [ProviderUnavailable] thrown when the app cannot answer.

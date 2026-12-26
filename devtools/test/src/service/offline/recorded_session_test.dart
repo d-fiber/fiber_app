@@ -61,7 +61,7 @@ void main() {
       final start = DateTime(2026, 1, 1, 12);
 
       // Act
-      final events = [for (final e in session.events) e.toEvent(start)];
+      final events = session.events.map((e) => e.toEvent(start)).toList();
 
       // Assert
       expect(events, everyElement(isNotNull));

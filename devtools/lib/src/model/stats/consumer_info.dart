@@ -174,9 +174,7 @@ final class ConsumerInfo with Parity {
       return notified >= hotNoSelectBuilds ? Efficacy.noSelectHot : Efficacy.noSelect;
     }
     final rate = filterRate;
-    if (rate == null || selectEvaluations < minEvaluationsToJudge) {
-      return Efficacy.unknown;
-    }
+    if (rate == null || selectEvaluations < minEvaluationsToJudge) return Efficacy.unknown;
     return rate >= goodFilterRate ? Efficacy.good : Efficacy.fair;
   }
 
@@ -187,7 +185,7 @@ final class ConsumerInfo with Parity {
     ..value(name: 'widgetType', value: widgetType)
     ..value(name: 'location', value: location)
     ..value(name: 'notifierId', value: notifierId)
-    ..value(name: 'hasSelect', value: isSelecting)
+    ..value(name: 'isSelecting', value: isSelecting)
     ..value(name: 'isMounted', value: isMounted)
     ..value(name: 'builds', value: builds)
     ..value(name: 'skippedNotifies', value: skippedNotifies)
