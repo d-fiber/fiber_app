@@ -38,7 +38,6 @@ import 'fuzz_world.dart';
 
 /// Restricts the generated selects, such as
 /// `--dart-define=FUZZ_SELECTS=set,map`.
-// ignore: do_not_use_environment
 const _selectFilter = String.fromEnvironment('FUZZ_SELECTS');
 
 final List<int> _selects = [

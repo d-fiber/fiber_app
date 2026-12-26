@@ -72,8 +72,9 @@ final class AppStartupStep {
 /// share one state without importing each other.
 @internal
 // The app starts once, from main, so its members are static.
-// ignore: avoid_classes_with_only_static_members
-abstract final class AppStartup {
+final class AppStartup {
+  const AppStartup._();
+
   /// The observers that report every screen to the logs and the
   /// analytics, added by [start] and removed by [dispose].
   static final List<NavigatorObserverFactory> _screenObservers = <NavigatorObserverFactory>[
@@ -218,7 +219,7 @@ abstract final class AppStartup {
   static void _followDeviceLocale() {
     final binding = WidgetsBinding.instance;
     String deviceLanguage() => binding.platformDispatcher.locale.toLanguageTag();
-    Format.set(deviceLanguage);
+    Format.language = deviceLanguage;
     Currency.useLocale(region: () => binding.platformDispatcher.locale.countryCode, language: deviceLanguage);
   }
 

@@ -30,7 +30,6 @@
 import 'package:fiber_app/desktop.dart';
 import 'package:fiber_app/src/theme/core/shown_theme.dart';
 import 'package:fiber_app/src/theme/families/desktop/standard_fonts.dart';
-import 'package:fiber_app/src/theme/tokens/space/scales/standard_durations.dart';
 import 'package:fiber_app/testing.dart';
 import 'package:flutter/foundation.dart' show TargetPlatform;
 import 'package:flutter/widgets.dart' show Builder, DefaultTextStyle, Text;
@@ -97,22 +96,7 @@ final class _Theme extends BaseTheme {
   static const _Fonts fonts = _Fonts();
   static const _Interaction interaction = _Interaction();
 
-  const _Theme()
-    : super(
-        colors: colors,
-        fonts: fonts,
-        interaction: interaction,
-        spacing: const TestSpacing(),
-        radii: const TestRadii(),
-        borders: const TestBorders(),
-        shadows: const TestShadows(),
-        opacities: const TestOpacities(),
-        sizes: const TestSizes(),
-        durations: const StandardDurations(),
-        easings: const TestEasings(),
-        layout: const TestLayout(),
-        transitions: const TestTransitions(),
-      );
+  const _Theme() : super(colors: colors, fonts: fonts, interaction: interaction, transitions: const TestTransitions());
 }
 
 /// Shows [_Theme] in the dark mode when [isDark], on [platform], as `App` would.
@@ -285,15 +269,6 @@ final class _InterTheme extends BaseTheme {
         colors: const _Colors(),
         fonts: const _InterFonts(),
         interaction: const _EmptyInteraction(),
-        spacing: const TestSpacing(),
-        radii: const TestRadii(),
-        borders: const TestBorders(),
-        shadows: const TestShadows(),
-        opacities: const TestOpacities(),
-        sizes: const TestSizes(),
-        durations: const StandardDurations(),
-        easings: const TestEasings(),
-        layout: const TestLayout(),
         transitions: const TestTransitions(),
       );
 }

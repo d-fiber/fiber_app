@@ -46,7 +46,7 @@ Duration _timeOf(void Function(int index) call) {
 }
 
 void main() {
-  setUpAll(() => Format.set(() => 'fr_FR'));
+  setUpAll(() => Format.language = () => 'fr_FR');
 
   final moment = DateTime(2026, 11, 27, 14, 5);
   final now = DateTime(2026, 11, 28, 9);

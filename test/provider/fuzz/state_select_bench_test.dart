@@ -27,8 +27,6 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-// ignore_for_file: avoid_print, do_not_use_environment
-
 import 'package:collection/collection.dart';
 import 'package:fiber_app/mobile.dart';
 import 'package:flutter/scheduler.dart';
@@ -69,7 +67,6 @@ final class BigState {
 final class BigNotifier extends ProviderNotifier<BigState> {
   BigNotifier() : super(BigState());
 
-  // ignore: invalid_use_of_protected_member, invalid_use_of_visible_for_testing_member
   void notify() => notifyListeners();
 }
 

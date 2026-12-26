@@ -161,7 +161,6 @@ final class _ProviderServer extends ProviderNotifier<_ServerState> {
     notifyListeners();
   }
 
-  // ignore: invalid_use_of_protected_member
   bool get isListened => hasListeners;
 }
 
@@ -619,7 +618,6 @@ void main() {
       vm
         ..setStatus(Status.idle)
         ..rename('server')
-        // ignore: invalid_use_of_protected_member, invalid_use_of_visible_for_testing_member
         ..notifyListeners();
       await tester.pump();
 

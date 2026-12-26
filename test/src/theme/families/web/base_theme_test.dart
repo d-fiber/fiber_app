@@ -29,7 +29,6 @@
 
 import 'package:fiber_app/src/theme/core/shown_theme.dart';
 import 'package:fiber_app/src/theme/families/web/standard_fonts.dart';
-import 'package:fiber_app/src/theme/tokens/space/scales/standard_durations.dart';
 import 'package:fiber_app/web.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -103,15 +102,6 @@ final class _Theme extends BaseTheme {
         colors: colors,
         fonts: fonts,
         interaction: interaction,
-        spacing: spacing,
-        radii: const TestRadii(),
-        borders: const TestBorders(),
-        shadows: const TestShadows(),
-        opacities: const TestOpacities(),
-        sizes: const TestSizes(),
-        durations: const StandardDurations(),
-        easings: const TestEasings(),
-        layout: layout,
         transitions: const TestTransitions(
           themeChange: ThemeChangeAnimation.fade(duration: Duration(milliseconds: 300)),
         ),

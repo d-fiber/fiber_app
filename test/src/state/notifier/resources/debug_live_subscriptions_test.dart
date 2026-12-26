@@ -51,7 +51,6 @@ final class _DisposeWithoutSuperVM extends ProviderNotifier<_Counter> {
   }
 
   @override
-  // ignore: must_call_super
   void dispose() {}
 }
 

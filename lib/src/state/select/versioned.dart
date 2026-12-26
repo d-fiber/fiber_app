@@ -62,7 +62,6 @@
 /// It works the same when selected inside a list
 /// (`[p.state.feed, p.state.title]`), and wins over the content comparison
 /// of a `List`, `Map` or `Iterable` that implements it.
-// ignore: one_member_abstracts, a capability implemented by user classes
 abstract interface class Versioned {
   /// The number of changes made to the content so far.
   ///

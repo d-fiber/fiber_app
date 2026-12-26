@@ -32,7 +32,7 @@ import 'package:fiber_app/src/values/format/language/format_language.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  tearDown(() => Format.set(() => 'en'));
+  tearDown(() => Format.language = () => 'en');
 
   const spellings = {
     'pt-BR': 'pt_BR',
@@ -143,13 +143,13 @@ void main() {
   test('a change of source applies to the very next call', () {
     // Arrange
     var tag = 'fr';
-    Format.set(() => tag);
+    Format.language = () => tag;
 
     // Act
     final french = Format.relative.format(value: -1, unit: .day, numeric: .auto);
     tag = 'de';
     final german = Format.relative.format(value: -1, unit: .day, numeric: .auto);
-    Format.set(() => 'it');
+    Format.language = () => 'it';
     final italian = Format.relative.format(value: -1, unit: .day, numeric: .auto);
 
     // Assert
@@ -161,7 +161,7 @@ void main() {
   test('a source that alternates languages is followed at each call', () {
     // Arrange
     var calls = 0;
-    Format.set(() => (calls++).isEven ? 'fr' : 'en');
+    Format.language = () => (calls++).isEven ? 'fr' : 'en';
 
     // Act
     final texts = [

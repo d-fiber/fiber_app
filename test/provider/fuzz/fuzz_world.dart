@@ -203,7 +203,6 @@ final class Stats {
 
 final class World {
   final Stats stats;
-  // ignore: close_sinks, closed at the end of Runner.run
   final StreamController<BusEvent> bus = StreamController.broadcast();
   final List<FuzzNotifier?> ns = [null, null, null];
   final List<FuzzNotifier> retired = [];

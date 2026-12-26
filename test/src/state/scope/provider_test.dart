@@ -311,12 +311,7 @@ void main() {
     // Assert
     expect(find.text('second'), findsOneWidget);
     expect(builds, 2);
-    expect(
-      // ignore: invalid_use_of_protected_member
-      first.hasListeners,
-      isFalse,
-      reason: 'the old instance is no longer listened to',
-    );
+    expect(first.hasListeners, isFalse, reason: 'the old instance is no longer listened to');
 
     // Act
     first.setTitle('ignored');
@@ -337,7 +332,6 @@ void main() {
     await tester.pumpWidget(const SizedBox());
 
     // Assert
-    // ignore: invalid_use_of_protected_member
     expect(second.hasListeners, isFalse);
     first.dispose();
     second.dispose();

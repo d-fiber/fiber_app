@@ -37,7 +37,7 @@ void main() {
   var language = 'fr';
   final samples = Samples(DateTime(2026, 11, 27, 14, 5));
 
-  setUpAll(() => Format.set(() => language));
+  setUpAll(() => Format.language = () => language);
 
   setUp(() => language = 'fr');
 

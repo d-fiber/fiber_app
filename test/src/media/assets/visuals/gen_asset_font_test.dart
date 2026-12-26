@@ -32,14 +32,8 @@ import 'package:fiber_app/src/theme/families/web/standard_fonts.dart';
 import 'package:fiber_app/src/theme/families/web/standard_interaction.dart';
 import 'package:fiber_app/src/theme/tokens/color/colors/standard_colors.dart';
 import 'package:fiber_app/src/theme/tokens/motion/transitions/standard_transitions.dart';
-import 'package:fiber_app/src/theme/tokens/space/layout/standard_layout.dart';
-import 'package:fiber_app/src/theme/tokens/space/scales/standard_durations.dart';
-import 'package:fiber_app/src/theme/tokens/space/scales/standard_radii.dart';
-import 'package:fiber_app/src/theme/tokens/space/scales/standard_spacing.dart';
 import 'package:fiber_app/web.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import '../../../../support/theme_values.dart';
 
 final class _Fonts extends StandardFonts {
   const _Fonts();
@@ -56,15 +50,6 @@ final class _Theme extends BaseTheme {
         colors: const StandardColors(),
         fonts: fonts,
         interaction: const StandardInteraction(),
-        spacing: const StandardSpacing(),
-        radii: const StandardRadii(),
-        borders: const TestBorders(),
-        shadows: const TestShadows(),
-        opacities: const TestOpacities(),
-        sizes: const TestSizes(),
-        durations: const StandardDurations(),
-        easings: const TestEasings(),
-        layout: const StandardLayout(),
         transitions: const StandardTransitions(),
       );
 }

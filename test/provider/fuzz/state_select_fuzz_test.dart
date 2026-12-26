@@ -27,8 +27,6 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-// ignore_for_file: avoid_print, do_not_use_environment, avoid_redundant_argument_values
-
 import 'package:flutter_test/flutter_test.dart';
 
 import 'fuzz_harness.dart';

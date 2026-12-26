@@ -27,8 +27,6 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-// ignore_for_file: avoid_classes_with_only_static_members
-
 import 'dart:math';
 
 import 'package:fiber_app/mobile.dart';
@@ -113,7 +111,6 @@ final class FuzzNotifier extends ProviderNotifier<FuzzState> {
 
   int get listenerCount => _mirror.length;
 
-  // ignore: invalid_use_of_protected_member
   bool get isListened => hasListeners;
 
   @override
@@ -137,7 +134,6 @@ final class FuzzNotifier extends ProviderNotifier<FuzzState> {
     super.notifyListeners();
   }
 
-  // ignore: invalid_use_of_protected_member, invalid_use_of_visible_for_testing_member
   void notify() => notifyListeners();
 }
 

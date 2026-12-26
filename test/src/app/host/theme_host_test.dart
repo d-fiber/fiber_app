@@ -31,7 +31,6 @@ import 'package:fiber_app/mobile.dart';
 import 'package:fiber_app/src/theme/change/theme_change_overlay.dart';
 import 'package:fiber_app/src/theme/core/shown_theme.dart';
 import 'package:fiber_app/src/theme/families/mobile/standard_fonts.dart';
-import 'package:fiber_app/src/theme/tokens/space/scales/standard_durations.dart';
 import 'package:fiber_app/testing.dart';
 import 'package:flutter/foundation.dart' show TargetPlatform;
 import 'package:flutter/widgets.dart'
@@ -119,22 +118,7 @@ final class _Theme extends BaseTheme {
   static const _Fonts fonts = _Fonts();
   static const _Interaction interaction = _Interaction();
 
-  const _Theme()
-    : super(
-        colors: colors,
-        fonts: fonts,
-        interaction: interaction,
-        spacing: const TestSpacing(),
-        radii: const TestRadii(),
-        borders: const TestBorders(),
-        shadows: const TestShadows(),
-        opacities: const TestOpacities(),
-        sizes: const TestSizes(),
-        durations: const StandardDurations(),
-        easings: const TestEasings(),
-        layout: const TestLayout(),
-        transitions: const TestTransitions(),
-      );
+  const _Theme() : super(colors: colors, fonts: fonts, interaction: interaction, transitions: const TestTransitions());
 }
 
 final class _FadingTheme extends BaseTheme {
@@ -143,15 +127,6 @@ final class _FadingTheme extends BaseTheme {
         colors: _Theme.colors,
         fonts: _Theme.fonts,
         interaction: _Theme.interaction,
-        spacing: const TestSpacing(),
-        radii: const TestRadii(),
-        borders: const TestBorders(),
-        shadows: const TestShadows(),
-        opacities: const TestOpacities(),
-        sizes: const TestSizes(),
-        durations: const StandardDurations(),
-        easings: const TestEasings(),
-        layout: const TestLayout(),
         transitions: const TestTransitions(
           themeChange: ThemeChangeAnimation.fade(duration: Duration(milliseconds: 300)),
         ),
@@ -164,15 +139,6 @@ final class _CustomTheme extends BaseTheme {
         colors: _Theme.colors,
         fonts: _Theme.fonts,
         interaction: _Theme.interaction,
-        spacing: const TestSpacing(),
-        radii: const TestRadii(),
-        borders: const TestBorders(),
-        shadows: const TestShadows(),
-        opacities: const TestOpacities(),
-        sizes: const TestSizes(),
-        durations: const StandardDurations(),
-        easings: const TestEasings(),
-        layout: const TestLayout(),
         transitions: const TestTransitions(
           themeChange: ThemeChangeAnimation.custom(
             builder: _recordFrame,
@@ -197,15 +163,6 @@ final class _SlowTheme extends BaseTheme {
         colors: _Theme.colors,
         fonts: _Theme.fonts,
         interaction: _Theme.interaction,
-        spacing: const TestSpacing(),
-        radii: const TestRadii(),
-        borders: const TestBorders(),
-        shadows: const TestShadows(),
-        opacities: const TestOpacities(),
-        sizes: const TestSizes(),
-        durations: const StandardDurations(),
-        easings: const TestEasings(),
-        layout: const TestLayout(),
         transitions: const TestTransitions(themeChange: ThemeChangeAnimation.fade(duration: Duration(seconds: 1))),
       );
 }
@@ -216,15 +173,6 @@ final class _InstantTheme extends BaseTheme {
         colors: _Theme.colors,
         fonts: _Theme.fonts,
         interaction: _Theme.interaction,
-        spacing: const TestSpacing(),
-        radii: const TestRadii(),
-        borders: const TestBorders(),
-        shadows: const TestShadows(),
-        opacities: const TestOpacities(),
-        sizes: const TestSizes(),
-        durations: const StandardDurations(),
-        easings: const TestEasings(),
-        layout: const TestLayout(),
         transitions: const TestTransitions(themeChange: ThemeChangeAnimation.circle(duration: Duration.zero)),
       );
 }

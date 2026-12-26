@@ -45,12 +45,12 @@ enum _Language implements TaggedLanguage {
 }
 
 void main() {
-  tearDown(() => Format.set(() => 'en'));
+  tearDown(() => Format.language = () => 'en');
 
   test('makes every helper follow the language it is given', () {
     // Arrange
     var language = 'fr';
-    Format.set(() => language);
+    Format.language = () => language;
 
     // Act
     final french = Format.relative.format(value: -1, unit: .day, numeric: .auto);
@@ -64,7 +64,7 @@ void main() {
 
   test('formats with each helper of the facade', () {
     // Arrange
-    Format.set(() => 'fr');
+    Format.language = () => 'fr';
 
     // Act
     final date = Format.date.short(DateTime(2026, 11, 27));
@@ -84,7 +84,7 @@ void main() {
   test('writes in the language given to languageOf, whatever the app', () {
     // Arrange
     var language = 'de';
-    Format.set(() => language);
+    Format.language = () => language;
     final french = Format.languageOf(_Language.fr);
 
     // Act
@@ -113,7 +113,7 @@ void main() {
 
   test('formats with each helper of languageOf', () {
     // Arrange
-    Format.set(() => 'en');
+    Format.language = () => 'en';
     final french = Format.languageOf(_Language.fr);
 
     // Act
@@ -150,7 +150,7 @@ void main() {
 
   test('keeps the facade on the language of the app after languageOf', () {
     // Arrange
-    Format.set(() => 'de');
+    Format.language = () => 'de';
     Format.languageOf(_Language.fr).date.long(DateTime(2026, 11, 27));
 
     // Act

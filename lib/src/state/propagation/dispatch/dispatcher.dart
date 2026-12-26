@@ -74,7 +74,6 @@ final class Dispatcher implements Flushable {
   Dispatcher._(this.notifier);
 
   /// The dispatcher of [notifier], created if needed.
-  // ignore: prefer_constructors_over_static_methods, one per notifier
   static Dispatcher of(ChangeNotifier notifier) => _dispatchers[notifier] ??= Dispatcher._(notifier);
 
   /// Starts evaluating [member] after the notifies.

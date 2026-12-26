@@ -44,23 +44,18 @@ bool _isRegistered = false;
 void debugEnsureProviderServiceExtensions() {
   if (!kDebugMode || _isRegistered) return;
   _isRegistered = true;
-  try {
-    _register(method: providerStatsExtension, handle: (_) => debugProviderStats().toJson());
-    _register(
-      method: providerResetExtension,
-      handle: (_) {
-        debugResetTracking();
-        return const {};
-      },
-    );
-    _register(method: providerSetEnabledExtension, handle: _setEnabled);
-    _register(method: providerOverlayExtension, handle: debugRebuildOverlayExtension);
-    _register(method: providerExplainRebuildsExtension, handle: debugExplainRebuildsExtension);
-    _register(method: providerWarnOnUselessNotifyExtension, handle: debugWarnOnUselessNotifyExtension);
-    // ignore: avoid_catching_errors, registerExtension throws it for a taken name
-  } on ArgumentError {
-    // Already registered, by another copy of this library for example.
-  }
+  _register(method: providerStatsExtension, handle: (_) => debugProviderStats().toJson());
+  _register(
+    method: providerResetExtension,
+    handle: (_) {
+      debugResetTracking();
+      return const {};
+    },
+  );
+  _register(method: providerSetEnabledExtension, handle: _setEnabled);
+  _register(method: providerOverlayExtension, handle: debugRebuildOverlayExtension);
+  _register(method: providerExplainRebuildsExtension, handle: debugExplainRebuildsExtension);
+  _register(method: providerWarnOnUselessNotifyExtension, handle: debugWarnOnUselessNotifyExtension);
 }
 
 /// The handler of `ProviderDebug.overlayExtension`.

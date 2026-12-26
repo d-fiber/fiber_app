@@ -99,7 +99,6 @@ final class Samples {
   String mixedCurrencies() {
     try {
       return '${Money.parse(text: '1', currency: .eur) + Money.parse(text: '1', currency: .usd)}';
-      // ignore: avoid_catching_errors, `money` throws a typed Error to match
     } on CurrencyMismatchError catch (error) {
       return error.message;
     }
