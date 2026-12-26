@@ -57,7 +57,7 @@ abstract base class ThemeCommand extends ToolCommand {
       if (flag == null) {
         stderr
           ..writeln('Unknown argument: $argument.')
-          ..writeln(usageWith(<String>[for (final accepted in acceptedFlags) '[${accepted.flag}]'].join(' ')));
+          ..writeln(usageWith(acceptedFlags.map((accepted) => '[${accepted.flag}]').toList().join(' ')));
         exitCode = CommandExit.usage.code;
         return;
       }

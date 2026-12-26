@@ -50,7 +50,6 @@ abstract base class TrackedWidgetRecord with OverlayEvents implements DebugOverl
 
   /// Where the widget was created, see [debugCreationLocation].
   final String? location;
-
   @override
   State? state;
 

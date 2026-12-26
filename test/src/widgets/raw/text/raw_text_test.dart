@@ -53,7 +53,7 @@ Future<void> _pump(WidgetTester tester, Widget text, {bool isMotionReduced = fal
 void main() {
   testWidgets('draws the text in the style it is given, in the color given over the one of the style', (tester) async {
     // Arrange
-    const text = RawText('Tasks', style: _style, color: Color(0xFF00FF00), decoration: TextDecoration.underline);
+    const text = RawText(data: 'Tasks', style: _style, color: Color(0xFF00FF00), decoration: TextDecoration.underline);
 
     // Act
     await _pump(tester, text);
@@ -67,7 +67,7 @@ void main() {
 
   testWidgets('keeps the color of the style when it is given none', (tester) async {
     // Act
-    await _pump(tester, const RawText('Tasks', style: _style));
+    await _pump(tester, const RawText(data: 'Tasks', style: _style));
 
     // Assert
     expect(tester.widget<Text>(find.text('Tasks')).style?.color, const Color(0xFF111111));
@@ -75,7 +75,7 @@ void main() {
 
   testWidgets('cuts the text to its most characters without splitting an emoji', (tester) async {
     // Act
-    await _pump(tester, const RawText('ab👍🏽cd', style: _style, maxLength: 3));
+    await _pump(tester, const RawText(data: 'ab👍🏽cd', style: _style, maxLength: 3));
 
     // Assert
     expect(find.text('ab👍🏽'), findsOneWidget);
@@ -86,7 +86,7 @@ void main() {
     await _pump(
       tester,
       const RawText(
-        'Short',
+        data: 'Short',
         style: _style,
         readMore: ReadMore.inline(more: 'More', less: 'Less'),
       ),
@@ -102,7 +102,7 @@ void main() {
     await _pump(
       tester,
       RawText(
-        _long,
+        data: _long,
         style: _style,
         readMore: const ReadMore.inline(more: 'More', less: 'Less', maxLines: 2),
         readMoreColor: _link,
@@ -127,7 +127,7 @@ void main() {
     await _pump(
       tester,
       RawText(
-        _long,
+        data: _long,
         style: _style,
         readMore: const ReadMore.fade(more: 'Read more', maxLines: 2),
       ),
@@ -148,7 +148,7 @@ void main() {
   ]) {
     testWidgets('opens at once when the system asks for less motion, with ${readMore.runtimeType}', (tester) async {
       // Arrange
-      await _pump(tester, RawText(_long, style: _style, readMore: readMore), isMotionReduced: true);
+      await _pump(tester, RawText(data: _long, style: _style, readMore: readMore), isMotionReduced: true);
       final closedHeight = tester.getSize(find.byType(RawText)).height;
 
       // Act
@@ -167,7 +167,7 @@ void main() {
     await _pump(
       tester,
       RawText(
-        _long,
+        data: _long,
         style: _style,
         readMore: ReadMore.fade(
           more: 'Read more',
@@ -199,12 +199,12 @@ void main() {
       Column(
         children: [
           RawText(
-            _long,
+            data: _long,
             style: _style,
             readMore: const ReadMore.inline(more: 'More', less: 'Less', maxLines: 2),
           ),
           RawText(
-            _long,
+            data: _long,
             style: _style,
             readMore: const ReadMore.fade(more: 'Read more', maxLines: 2),
           ),
@@ -228,7 +228,7 @@ void main() {
       await _pump(
         tester,
         RawText(
-          _long,
+          data: _long,
           style: _style,
           readMore: const ReadMore.inline(more: 'More', less: 'Less', maxLines: 2),
         ),
@@ -252,7 +252,7 @@ void main() {
       await _pump(
         tester,
         RawText(
-          _long,
+          data: _long,
           style: _style,
           readMore: const ReadMore.fade(more: 'Read more', maxLines: 2),
         ),

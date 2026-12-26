@@ -39,7 +39,7 @@ final class _Square extends ShapePath {
   const _Square();
 
   @override
-  Path pathOf(Rect rect, {TextDirection? textDirection}) => Path()..addRect(rect);
+  Path pathOf({required Rect rect, TextDirection? textDirection}) => Path()..addRect(rect);
 
   @override
   void props(ParityProps props) {}

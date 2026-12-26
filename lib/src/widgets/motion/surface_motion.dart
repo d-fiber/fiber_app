@@ -59,11 +59,11 @@ final class SurfaceMotion {
   /// The time waited before a spring starts.
   final Duration delay;
 
-  /// A move of [duration] along [curve].
-  const SurfaceMotion({required this.duration, required this.curve, this.spring, this.delay = Duration.zero});
-
   /// A move that ends at once.
   static const SurfaceMotion instant = SurfaceMotion(duration: Duration.zero, curve: Curves.linear);
+
+  /// A move of [duration] along [curve].
+  const SurfaceMotion({required this.duration, required this.curve, this.spring, this.delay = Duration.zero});
 
   /// The move [spec] describes, at once when null.
   factory SurfaceMotion.of(MotionSpec? spec) => switch (spec) {
@@ -90,8 +90,7 @@ final class SurfaceMotion {
 
   /// The same move once the system asks for less motion: none at all, or a plain fade over the same time when
   /// [isFaded].
-  SurfaceMotion reduced({required bool isFaded}) =>
-      isFaded ? SurfaceMotion(duration: duration, curve: Curves.linear) : instant;
+  SurfaceMotion reduced(bool isFaded) => isFaded ? SurfaceMotion(duration: duration, curve: Curves.linear) : instant;
 
   /// The same move, started [wait] later, such as the next child of a list that comes in after the one before.
   SurfaceMotion delayed(Duration wait) {
@@ -106,7 +105,7 @@ final class SurfaceMotion {
   Curve get asCurve {
     final spring = this.spring;
     if (spring == null || duration == Duration.zero) return curve;
-    return _SpringCurve(spring, duration: duration);
+    return _SpringCurve(spring: spring, duration: duration);
   }
 
   /// Runs [controller] from 0 to 1 along this move; a move with no time sets it to 1 at once.
@@ -157,7 +156,7 @@ final class _SpringCurve extends Curve {
   final SpringDescription spring;
   final Duration duration;
 
-  const _SpringCurve(this.spring, {required this.duration});
+  const _SpringCurve({required this.spring, required this.duration});
 
   @override
   double transformInternal(double t) =>

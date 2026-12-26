@@ -80,8 +80,8 @@ final class _RouteEntryCode {
   /// parsed path parameters when there are some.
   String get _buildBody {
     if (_parsedPathParameters.isEmpty) return '=> $_screen';
-    final locals = [for (final parameter in _parsedPathParameters) _localDeclarationOf(parameter)];
-    final missing = [for (final parameter in _parsedPathParameters) '${_localOf(parameter)} == null'];
+    final locals = _parsedPathParameters.map(_localDeclarationOf).toList();
+    final missing = _parsedPathParameters.map((parameter) => '${_localOf(parameter)} == null').toList();
     return '{ ${locals.join(' ')} '
         'if (${missing.join(' || ')}) { return null; } '
         'return $_screen; }';

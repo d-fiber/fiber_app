@@ -44,9 +44,9 @@ const List<String> locationHelperNames = ['routeLocation', 'routeSegment', 'enco
 /// ```
 String locationCode(ViewDeclaration view) {
   final path = view.path.segments.map(_segmentCode).join('/');
-  final query = [
-    for (final parameter in view.queryParameters) "'${parameter.name}': encodeRouteValue(${_valueCode(parameter)})",
-  ];
+  final query = view.queryParameters
+      .map((parameter) => "'${parameter.name}': encodeRouteValue(${_valueCode(parameter)})")
+      .toList();
   return "routeLocation(path: '/$path', "
       'query: ${query.isEmpty ? 'const {}' : '{${query.join(', ')}}'})';
 }

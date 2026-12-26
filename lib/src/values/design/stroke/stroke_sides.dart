@@ -69,10 +69,10 @@ final class StrokeSides with Parity {
 
   /// The sides between [a] and [b] at [t], from 0, [a], to 1, [b].
   factory StrokeSides.lerp(StrokeSides a, StrokeSides b, double t) => StrokeSides(
-    top: StrokeSide.lerp(a.top, b.top, t),
-    bottom: StrokeSide.lerp(a.bottom, b.bottom, t),
-    start: StrokeSide.lerp(a.start, b.start, t),
-    end: StrokeSide.lerp(a.end, b.end, t),
+    top: StrokeSide.lerp(a: a.top, b: b.top, t: t),
+    bottom: StrokeSide.lerp(a: a.bottom, b: b.bottom, t: t),
+    start: StrokeSide.lerp(a: a.start, b: b.start, t: t),
+    end: StrokeSide.lerp(a: a.end, b: b.end, t: t),
   );
 
   /// These values with those given changed; a function given sets its value, to null too.

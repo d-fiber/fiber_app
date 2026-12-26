@@ -53,7 +53,7 @@ void main() {
     await _pump(
       tester,
       RawLinkText(
-        'Forgot password?',
+        data: 'Forgot password?',
         style: _style,
         color: _link,
         decoration: TextDecoration.underline,
@@ -74,7 +74,7 @@ void main() {
 
   testWidgets('keeps the color of the style when it is given none', (tester) async {
     // Act
-    await _pump(tester, RawLinkText('Help', style: _style, onTap: () {}));
+    await _pump(tester, RawLinkText(data: 'Help', style: _style, onTap: () {}));
 
     // Assert
     expect(tester.widget<Text>(find.text('Help')).style?.color, const Color(0xFF111111));
@@ -85,7 +85,7 @@ void main() {
     showFamily(PlatformFamily.mobile);
 
     // Act
-    await _pump(tester, RawLinkText('Help', style: _style, onTap: () {}));
+    await _pump(tester, RawLinkText(data: 'Help', style: _style, onTap: () {}));
 
     // Assert
     expect(find.descendant(of: find.byType(RawLinkText), matching: find.byType(MouseRegion)), findsNothing);
@@ -97,7 +97,7 @@ void main() {
       showFamily(family);
 
       // Act
-      await _pump(tester, RawLinkText('Help', style: _style, onTap: () {}));
+      await _pump(tester, RawLinkText(data: 'Help', style: _style, onTap: () {}));
 
       // Assert
       final region = tester.widget<MouseRegion>(
@@ -111,7 +111,7 @@ void main() {
       showFamily(family);
 
       // Act
-      await _pump(tester, RawLinkText('Help', style: _style, onTap: () {}, isEnabled: false));
+      await _pump(tester, RawLinkText(data: 'Help', style: _style, onTap: () {}, isEnabled: false));
 
       // Assert
       final region = tester.widget<MouseRegion>(
@@ -126,7 +126,7 @@ void main() {
     var taps = 0;
     await _pump(
       tester,
-      RawLinkText('Help', style: _style, onTap: () => taps++, isEnabled: false, isHapticFeedbackOn: false),
+      RawLinkText(data: 'Help', style: _style, onTap: () => taps++, isEnabled: false, isHapticFeedbackOn: false),
     );
 
     // Act

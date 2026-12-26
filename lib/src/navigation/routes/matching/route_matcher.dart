@@ -46,9 +46,7 @@ final class RouteMatcher {
   RouteMatch? match(Uri uri) {
     final path = uri.path.isEmpty ? '/' : uri.path;
     for (final route in _routes) {
-      if (route.pattern.match(path) case final parameters?) {
-        return RouteMatch(route: route, pathParameters: parameters);
-      }
+      if (route.pattern.match(path) case final parameters?) return RouteMatch(route: route, pathParameters: parameters);
     }
     return null;
   }

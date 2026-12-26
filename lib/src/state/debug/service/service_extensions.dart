@@ -67,7 +67,7 @@ Map<String, Object?> debugRebuildOverlayExtension(Map<String, String> params) {
   }
   return {
     'enabled': isDebugRebuildOverlayShown.value,
-    'entries': [for (final entry in debugProviderOverlayEntries()) entry.toJson()],
+    'entries': debugProviderOverlayEntries().map((entry) => entry.toJson()).toList(),
   };
 }
 
@@ -115,8 +115,7 @@ Map<String, Object?> _setEnabled(Map<String, String> params) {
 
 /// Registers the service extension [method], answering the JSON encoding of
 /// what [handle] returns for the parameters.
-void _register({required String method, required Map<String, Object?> Function(Map<String, String> params) handle}) {
-  developer.registerExtension(method, (_, params) async {
-    return developer.ServiceExtensionResponse.result(jsonEncode(handle(params)));
-  });
-}
+void _register({required String method, required Map<String, Object?> Function(Map<String, String> params) handle}) =>
+    developer.registerExtension(method, (_, params) async {
+      return developer.ServiceExtensionResponse.result(jsonEncode(handle(params)));
+    });

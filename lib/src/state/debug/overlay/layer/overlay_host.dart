@@ -124,9 +124,7 @@ void _insertAutoEntry() {
 /// Warns once that there is no `Overlay` to show the badges in, only when
 /// there is something to show: not while the app is torn down.
 void _warnNoHost() {
-  if (_isMissingHostWarned || RenderRebuildOverlay.hosts.isNotEmpty || debugOverlayTargets().isEmpty) {
-    return;
-  }
+  if (_isMissingHostWarned || RenderRebuildOverlay.hosts.isNotEmpty || debugOverlayTargets().isEmpty) return;
   _isMissingHostWarned = true;
   debugPrint(
     'provider: showRebuildOverlay is on, but there is no Overlay '

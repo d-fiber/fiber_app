@@ -72,6 +72,9 @@ final class RawSwitch extends StatefulWidget {
   /// The focus of the switch, one of its own when null.
   final FocusNode? focusNode;
 
+  /// The size of the track when the style gives none: the one of the switch of iOS.
+  static const Size defaultTrackSize = Size(51, 31);
+
   /// A switch that shows [isOn] in [style].
   const RawSwitch({
     required this.isOn,
@@ -82,9 +85,6 @@ final class RawSwitch extends StatefulWidget {
     this.semanticLabel,
     this.focusNode,
   });
-
-  /// The size of the track when the style gives none: the one of the switch of iOS.
-  static const Size defaultTrackSize = Size(51, 31);
 
   @override
   State<RawSwitch> createState() => _RawSwitchState();
@@ -111,14 +111,14 @@ final class _RawSwitchState extends State<RawSwitch> with SingleTickerProviderSt
   }
 
   void _settle() => _position.moveTo(
-    widget.isOn ? 1 : 0,
+    target: widget.isOn ? 1 : 0,
     spec: widget.style.motion?.spatial,
     isReduced: MediaQuery.maybeDisableAnimationsOf(context) ?? false,
   );
 
   void _change(bool isOn) {
     _feedback.play(
-      widget.style,
+      style: widget.style,
       haptic: isOn ? HapticTrigger.toggleOn : HapticTrigger.toggleOff,
       sound: isOn ? SoundTrigger.toggleOn : SoundTrigger.toggleOff,
     );
@@ -127,7 +127,7 @@ final class _RawSwitchState extends State<RawSwitch> with SingleTickerProviderSt
 
   void _dragStart(DragStartDetails details) => _isDragging = true;
 
-  void _dragUpdate(DragUpdateDetails details, {required double travel}) {
+  void _dragUpdate({required DragUpdateDetails details, required double travel}) {
     if (travel <= 0) return;
     final isRtl = Directionality.maybeOf(context) == TextDirection.rtl;
     final delta = (details.primaryDelta ?? 0) / travel;
@@ -149,13 +149,14 @@ final class _RawSwitchState extends State<RawSwitch> with SingleTickerProviderSt
     final indicator = style.indicator;
     final states = ActiveStates(isDisabled: !widget.isEnabled, isChecked: widget.isOn);
     final resolve = ResolveContext(states: states);
-    final trackSize = indicator?.trackSize ?? _sizeOf(style.track?.sizing?.width, style.track?.sizing?.height);
+    final trackSize =
+        indicator?.trackSize ?? _sizeOf(width: style.track?.sizing?.width, height: style.track?.sizing?.height);
     final track = trackSize ?? RawSwitch.defaultTrackSize;
     final inset = indicator?.thumbInset ?? 2;
     final thumbSide = track.height - inset * 2;
     final thumb =
         indicator?.thumbSize?.resolve(resolve) ??
-        _sizeOf(style.thumb?.sizing?.width, style.thumb?.sizing?.height) ??
+        _sizeOf(width: style.thumb?.sizing?.width, height: style.thumb?.sizing?.height) ??
         Size(thumbSide, thumbSide);
     final travel = track.width - inset * 2 - thumb.width;
     final motion = style.motion;
@@ -190,7 +191,7 @@ final class _RawSwitchState extends State<RawSwitch> with SingleTickerProviderSt
             ),
           ListenableBuilder(
             listenable: _position.listenable,
-            builder: (context, child) => Align(
+            builder: (_, child) => Align(
               alignment: AlignmentDirectional.lerp(
                 AlignmentDirectional.centerStart,
                 AlignmentDirectional.centerEnd,
@@ -215,7 +216,8 @@ final class _RawSwitchState extends State<RawSwitch> with SingleTickerProviderSt
     );
     return RawSurface(
       style: style.copyWith(
-        accessibility: () => controlAccessibilityOf(style, role: SemanticRole.toggle, label: widget.semanticLabel),
+        accessibility: () =>
+            controlAccessibilityOf(style: style, role: SemanticRole.toggle, label: widget.semanticLabel),
       ),
       onTap: _isActive ? () => _change(!widget.isOn) : null,
       isEnabled: widget.isEnabled,
@@ -223,12 +225,13 @@ final class _RawSwitchState extends State<RawSwitch> with SingleTickerProviderSt
       focusNode: widget.focusNode,
       child: GestureDetector(
         onHorizontalDragStart: _isActive ? _dragStart : null,
-        onHorizontalDragUpdate: _isActive ? (details) => _dragUpdate(details, travel: travel) : null,
+        onHorizontalDragUpdate: _isActive ? (details) => _dragUpdate(details: details, travel: travel) : null,
         onHorizontalDragEnd: _isActive ? _dragEnd : null,
         child: body,
       ),
     );
   }
 
-  static Size? _sizeOf(double? width, double? height) => width == null || height == null ? null : Size(width, height);
+  static Size? _sizeOf({required double? width, required double? height}) =>
+      width == null || height == null ? null : Size(width, height);
 }

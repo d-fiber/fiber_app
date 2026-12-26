@@ -72,11 +72,11 @@ abstract base class ProviderMulti extends StatelessWidget {
   /// Whether each slot has its own type: `context.read<P>()` could not tell
   /// two notifiers of the same type apart.
   static bool _hasDistinctTypes(List<ProviderMultiSlot<ChangeNotifier>> slots) =>
-      {for (final slot in slots) slot.type}.length == slots.length;
+      slots.map((slot) => slot.type).toSet().length == slots.length;
 
   static String _distinctTypesMessage(List<ProviderMultiSlot<ChangeNotifier>> slots) {
     final names = [for (var i = 1; i <= slots.length; i++) 'P$i'];
-    final types = [for (final slot in slots) slot.type];
+    final types = slots.map((slot) => slot.type).toList();
     return 'ProviderMulti${slots.length}: each Provider must have its own '
         'type, got <${names.join(', ')}> = <${types.join(', ')}>.';
   }

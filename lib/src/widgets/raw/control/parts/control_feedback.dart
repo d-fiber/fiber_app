@@ -54,10 +54,10 @@ final class ControlFeedback {
   final SurfaceHaptics _haptics = SurfaceHaptics();
 
   /// Plays what [style] gives for [haptic] and for [sound].
-  void play(Style style, {required HapticTrigger haptic, required SoundTrigger sound}) {
+  void play({required Style style, required HapticTrigger haptic, required SoundTrigger sound}) {
     if (ShownTheme.current.family == PlatformFamily.mobile) {
       _haptics.play(
-        haptic,
+        trigger: haptic,
         facet: switch (style) {
           final HasHaptics style => style.haptics,
           _ => null,
@@ -84,7 +84,7 @@ final class ControlFeedback {
 /// The accessibility of a control: the one of [style], with [role] when the style gives none and [label] when the
 /// widget gives one.
 @internal
-AccessibilityFacet controlAccessibilityOf(Style style, {required SemanticRole role, required String? label}) {
+AccessibilityFacet controlAccessibilityOf({required Style style, required SemanticRole role, required String? label}) {
   final accessibility = switch (style) {
     final HasAccessibility style => style.accessibility,
     _ => null,

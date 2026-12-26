@@ -51,20 +51,23 @@ final class CornersShape extends Shape {
   const CornersShape.all(Corner corner) : topStart = corner, topEnd = corner, bottomStart = corner, bottomEnd = corner;
 
   @override
-  Path pathOf(Rect rect, {TextDirection? textDirection}) {
+  Path pathOf({required Rect rect, TextDirection? textDirection}) {
     final isRtl = textDirection == TextDirection.rtl;
     final topLeft = isRtl ? topEnd : topStart;
     final topRight = isRtl ? topStart : topEnd;
     final bottomRight = isRtl ? bottomStart : bottomEnd;
     final bottomLeft = isRtl ? bottomEnd : bottomStart;
-    return _cornersPath(rect, <_Corner>[
-      for (final corner in <Corner?>[topLeft, topRight, bottomRight, bottomLeft])
-        _Corner(
-          kind: corner?.kind ?? CornerKind.square,
-          radius: corner?.radius ?? 0,
-          smoothing: corner?.smoothing ?? 0,
-        ),
-    ]);
+    return _cornersPath(
+      rect: rect,
+      corners: <_Corner>[
+        for (final corner in <Corner?>[topLeft, topRight, bottomRight, bottomLeft])
+          _Corner(
+            kind: corner?.kind ?? CornerKind.square,
+            radius: corner?.radius ?? 0,
+            smoothing: corner?.smoothing ?? 0,
+          ),
+      ],
+    );
   }
 
   /// This shape with the corners given changed; a function given sets its

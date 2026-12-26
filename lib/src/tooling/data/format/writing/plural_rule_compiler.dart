@@ -101,9 +101,7 @@ final class PluralRuleCompiler {
     final subtags = [cldrLanguageOf(parts.first), ...parts.skip(1)];
     for (var length = subtags.length; length > 0; length--) {
       final tag = subtags.take(length).join('-');
-      if (_rulesByLanguage[tag] case final Map<String, Object?> found) {
-        return found;
-      }
+      if (_rulesByLanguage[tag] case final Map<String, Object?> found) return found;
     }
     return null;
   }
@@ -139,9 +137,7 @@ final class PluralRuleCompiler {
     final wholeCheck = name == 'n' ? ' && $value % 1 == 0' : '';
     final items = (match[4] ?? '').split(',');
     final isEqual = match[3] == '=';
-    if (items.length == 1 && !items.first.contains('..')) {
-      return '$value ${isEqual ? '==' : '!='} ${items.first}';
-    }
+    if (items.length == 1 && !items.first.contains('..')) return '$value ${isEqual ? '==' : '!='} ${items.first}';
     final alternatives = items
         .map((item) {
           final bounds = item.split('..');

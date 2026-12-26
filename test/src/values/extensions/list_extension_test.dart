@@ -57,7 +57,7 @@ void main() {
 
     test('separates widgets of a typed list', () {
       // Arrange
-      const gap = RawGap(8);
+      const gap = RawGap(extent: 8);
       final tiles = [for (var index = 0; index < 3; index++) SizedBox(width: index.toDouble())];
 
       // Act

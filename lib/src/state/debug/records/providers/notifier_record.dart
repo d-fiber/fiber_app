@@ -120,15 +120,14 @@ final class NotifierRecord {
   /// every notify), or if a `ProviderOpacity` or `ProviderPaint` applied a
   /// new value since. [settled] is a builder that is still dirty but will
   /// not rebuild because of these notifies.
-  bool isUseful({required PendingNotify notify, TrackedConsumer? settled}) {
-    return lastRenderUpdate > notify.sequence ||
-        consumers.any(
-          (consumer) =>
-              (consumer.state != null && !consumer.isSelecting) ||
-              consumer.lastBuild > notify.sequence ||
-              (consumer.isRebuilding && !identical(consumer, settled)),
-        );
-  }
+  bool isUseful({required PendingNotify notify, TrackedConsumer? settled}) =>
+      lastRenderUpdate > notify.sequence ||
+      consumers.any(
+        (consumer) =>
+            (consumer.state != null && !consumer.isSelecting) ||
+            consumer.lastBuild > notify.sequence ||
+            (consumer.isRebuilding && !identical(consumer, settled)),
+      );
 
   /// Its stats as of now.
   NotifierStats snapshot() {
@@ -139,10 +138,9 @@ final class NotifierRecord {
       notifies: notifies,
       uselessNotifies: uselessNotifies,
       consumers: consumers.where((consumer) => consumer.state != null).length,
-      uselessSites: [
-        for (final entry in sites)
-          UselessNotifySite(origin: entry.key, count: entry.value.count, stack: entry.value.stack),
-      ],
+      uselessSites: sites
+          .map((entry) => UselessNotifySite(origin: entry.key, count: entry.value.count, stack: entry.value.stack))
+          .toList(),
     );
   }
 

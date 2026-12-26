@@ -63,17 +63,17 @@ final class PolygonShape extends Shape {
   }) : assert(sides >= 3, 'A polygon has 3 sides or more.');
 
   @override
-  Path pathOf(Rect rect, {TextDirection? textDirection}) {
+  Path pathOf({required Rect rect, TextDirection? textDirection}) {
     if (smoothing == null && perVertexRounding == null) {
       return toBorder().getOuterPath(rect, textDirection: textDirection);
     }
     final vertices = fitVertices(
-      regularVertices(count: sides, rotationTurns: rotationTurns ?? 0),
-      rect,
+      vertices: regularVertices(count: sides, rotationTurns: rotationTurns ?? 0),
+      rect: rect,
       squash: squash ?? 0,
     );
     return roundedPolygon(
-      vertices,
+      vertices: vertices,
       roundings: perVertexRounding ?? List<double>.filled(sides, cornerRounding ?? 0),
       smoothing: smoothing ?? 0,
     );
@@ -109,16 +109,16 @@ final class PolygonShape extends Shape {
   );
 
   @override
-  Shape blendWith(Shape other, double t) => switch (other) {
+  Shape blendWith({required Shape other, required double t}) => switch (other) {
     final PolygonShape to when to.sides == sides => PolygonShape(
       sides: sides,
-      rotationTurns: Shape._lerpNullable(rotationTurns, to.rotationTurns, t),
-      cornerRounding: Shape._lerpNullable(cornerRounding, to.cornerRounding, t),
-      squash: Shape._lerpNullable(squash, to.squash, t),
-      smoothing: Shape._lerpNullable(smoothing, to.smoothing, t),
+      rotationTurns: Shape._lerpNullable(a: rotationTurns, b: to.rotationTurns, t: t),
+      cornerRounding: Shape._lerpNullable(a: cornerRounding, b: to.cornerRounding, t: t),
+      squash: Shape._lerpNullable(a: squash, b: to.squash, t: t),
+      smoothing: Shape._lerpNullable(a: smoothing, b: to.smoothing, t: t),
       perVertexRounding: t < 0.5 ? perVertexRounding : to.perVertexRounding,
     ),
-    _ => super.blendWith(other, t),
+    _ => super.blendWith(other: other, t: t),
   };
 
   @override

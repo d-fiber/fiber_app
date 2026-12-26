@@ -52,14 +52,14 @@ final class NotchShape extends Shape {
   const NotchShape({required this.host, required this.guest, this.guestSize, this.guestAlignment, this.margin});
 
   @override
-  Path pathOf(Rect rect, {TextDirection? textDirection}) {
+  Path pathOf({required Rect rect, TextDirection? textDirection}) {
     final size = guestSize ?? Size.square(rect.height);
     final center = (guestAlignment ?? Alignment.topCenter).resolve(textDirection).withinRect(rect);
     final guestRect = Rect.fromCenter(center: center, width: size.width, height: size.height).inflate(margin ?? 0);
     return Path.combine(
       PathOperation.difference,
-      host.pathOf(rect, textDirection: textDirection),
-      guest.pathOf(guestRect, textDirection: textDirection),
+      host.pathOf(rect: rect, textDirection: textDirection),
+      guest.pathOf(rect: guestRect, textDirection: textDirection),
     );
   }
 

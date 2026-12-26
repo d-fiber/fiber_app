@@ -155,7 +155,7 @@ final class _RawRichTextState extends State<RawRichText> {
       text: text,
       style: style,
       recognizer: _recognizerOf(item),
-      mouseCursor: item.onTap == null ? null : spanClickCursor(isEnabled: item.isEnabled),
+      mouseCursor: item.onTap == null ? null : spanClickCursor(item.isEnabled),
     );
   }
 
@@ -175,7 +175,7 @@ final class _RawRichTextState extends State<RawRichText> {
     required TextStyle style,
   }) {
     final drawn = RawIcon(
-      icon,
+      icon: icon,
       size: (style.fontSize ?? 14) * 0.7,
       color: style.color ?? DefaultTextStyle.of(context).style.color ?? const Color(0xFF000000),
     );
@@ -192,7 +192,7 @@ final class _RawRichTextState extends State<RawRichText> {
     final tappable = GestureDetector(onTap: item.isTappable ? item.tap : null, child: content);
     return WidgetSpan(
       alignment: PlaceholderAlignment.middle,
-      child: item.onTap == null ? content : withClickCursor(tappable, isEnabled: item.isEnabled),
+      child: item.onTap == null ? content : withClickCursor(child: tappable, isEnabled: item.isEnabled),
     );
   }
 }

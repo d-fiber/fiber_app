@@ -52,7 +52,7 @@ final class RawGap extends StatelessWidget {
   final Axis axis;
 
   /// A space of [extent] along [axis].
-  const RawGap(this.extent, {super.key, Axis? axis}) : axis = axis ?? Axis.vertical;
+  const RawGap({required this.extent, super.key, Axis? axis}) : axis = axis ?? Axis.vertical;
 
   @override
   Widget build(BuildContext context) => switch (axis) {

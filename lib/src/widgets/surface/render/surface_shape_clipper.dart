@@ -45,7 +45,8 @@ final class SurfaceShapeClipper extends CustomClipper<Path> {
   const SurfaceShapeClipper({required this.shape, required this.textDirection});
 
   @override
-  Path getClip(Size size) => (shape ?? const RectangleShape()).pathOf(Offset.zero & size, textDirection: textDirection);
+  Path getClip(Size size) =>
+      (shape ?? const RectangleShape()).pathOf(rect: Offset.zero & size, textDirection: textDirection);
 
   @override
   bool shouldReclip(SurfaceShapeClipper oldClipper) =>

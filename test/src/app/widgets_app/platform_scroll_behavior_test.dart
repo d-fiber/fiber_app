@@ -40,7 +40,7 @@ Future<BuildContext> _listIn({
     Directionality(
       textDirection: TextDirection.ltr,
       child: ScrollConfiguration(
-        behavior: PlatformScrollBehavior(platform, scrollbarThickness: scrollbarThickness),
+        behavior: PlatformScrollBehavior(platform: platform, scrollbarThickness: scrollbarThickness),
         child: ListView(
           children: <Widget>[for (var row = 0; row < 50; row++) SizedBox(height: 40, child: Text('$row'))],
         ),
@@ -57,7 +57,7 @@ void main() {
       final context = await _listIn(tester: tester, platform: DevicePlatform.ios);
 
       // Act
-      final physics = const PlatformScrollBehavior(DevicePlatform.ios).getScrollPhysics(context);
+      final physics = const PlatformScrollBehavior(platform: DevicePlatform.ios).getScrollPhysics(context);
 
       // Assert
       expect(
@@ -75,7 +75,7 @@ void main() {
       final context = await _listIn(tester: tester, platform: DevicePlatform.macos);
 
       // Act
-      final physics = const PlatformScrollBehavior(DevicePlatform.macos).getScrollPhysics(context);
+      final physics = const PlatformScrollBehavior(platform: DevicePlatform.macos).getScrollPhysics(context);
 
       // Assert
       expect(
@@ -94,7 +94,7 @@ void main() {
         final context = await _listIn(tester: tester, platform: platform);
 
         // Act
-        final physics = PlatformScrollBehavior(platform).getScrollPhysics(context);
+        final physics = PlatformScrollBehavior(platform: platform).getScrollPhysics(context);
 
         // Assert
         expect(physics, isA<ClampingScrollPhysics>());
@@ -159,10 +159,13 @@ void main() {
 
     test('tells the lists when the thickness of the scrollbars changes', () {
       // Arrange
-      const before = PlatformScrollBehavior(DevicePlatform.macos, scrollbarThickness: 6);
+      const before = PlatformScrollBehavior(platform: DevicePlatform.macos, scrollbarThickness: 6);
 
       // Act
-      final isChanging = const PlatformScrollBehavior(DevicePlatform.macos, scrollbarThickness: 8).shouldNotify(before);
+      final isChanging = const PlatformScrollBehavior(
+        platform: DevicePlatform.macos,
+        scrollbarThickness: 8,
+      ).shouldNotify(before);
 
       // Assert
       expect(isChanging, isTrue);
@@ -170,7 +173,7 @@ void main() {
 
     test('drags with touch, a stylus and a trackpad, not a mouse', () {
       // Arrange
-      const behavior = PlatformScrollBehavior(DevicePlatform.windows);
+      const behavior = PlatformScrollBehavior(platform: DevicePlatform.windows);
 
       // Act
       final devices = behavior.dragDevices;
@@ -184,11 +187,11 @@ void main() {
 
     test('tells its lists only when the platform changes', () {
       // Arrange
-      const before = PlatformScrollBehavior(DevicePlatform.ios);
+      const before = PlatformScrollBehavior(platform: DevicePlatform.ios);
 
       // Act
-      final isSame = const PlatformScrollBehavior(DevicePlatform.ios).shouldNotify(before);
-      final isNotifyingOther = const PlatformScrollBehavior(DevicePlatform.linux).shouldNotify(before);
+      final isSame = const PlatformScrollBehavior(platform: DevicePlatform.ios).shouldNotify(before);
+      final isNotifyingOther = const PlatformScrollBehavior(platform: DevicePlatform.linux).shouldNotify(before);
 
       // Assert
       expect(isSame, isFalse);

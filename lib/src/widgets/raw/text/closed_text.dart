@@ -54,7 +54,7 @@ final class ClosedText {
     required TextAlign textAlign,
   }) {
     final painter = layOutText(
-      context,
+      context: context,
       text: text,
       style: style,
       maxWidth: maxWidth,
@@ -72,8 +72,8 @@ final class ClosedText {
 ///
 /// The caller disposes the painter once it has read the measure.
 @internal
-TextPainter layOutText(
-  BuildContext context, {
+TextPainter layOutText({
+  required BuildContext context,
   required String text,
   required TextStyle style,
   required double maxWidth,

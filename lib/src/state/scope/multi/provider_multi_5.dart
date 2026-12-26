@@ -64,31 +64,26 @@ final class ProviderMulti5<
   /// Creates notifier 1, once, or null when the screen is built with
   /// [ProviderMulti5.withContext].
   final P1 Function()? create1;
-
   final P1 Function(BuildContext context)? _create1WithContext;
 
   /// Creates notifier 2, once, or null when the screen is built with
   /// [ProviderMulti5.withContext].
   final P2 Function()? create2;
-
   final P2 Function(BuildContext context)? _create2WithContext;
 
   /// Creates notifier 3, once, or null when the screen is built with
   /// [ProviderMulti5.withContext].
   final P3 Function()? create3;
-
   final P3 Function(BuildContext context)? _create3WithContext;
 
   /// Creates notifier 4, once, or null when the screen is built with
   /// [ProviderMulti5.withContext].
   final P4 Function()? create4;
-
   final P4 Function(BuildContext context)? _create4WithContext;
 
   /// Creates notifier 5, once, or null when the screen is built with
   /// [ProviderMulti5.withContext].
   final P5 Function()? create5;
-
   final P5 Function(BuildContext context)? _create5WithContext;
 
   /// Builds the screen once. Never rebuilt by `notifyListeners()`.

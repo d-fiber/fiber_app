@@ -40,16 +40,19 @@ final class CircleShape extends Shape {
   const CircleShape({this.eccentricity});
 
   @override
-  Path pathOf(Rect rect, {TextDirection? textDirection}) => toBorder().getOuterPath(rect, textDirection: textDirection);
+  Path pathOf({required Rect rect, TextDirection? textDirection}) =>
+      toBorder().getOuterPath(rect, textDirection: textDirection);
 
   @override
   OutlinedBorder toBorder([BorderSide side = BorderSide.none]) =>
       CircleBorder(side: side, eccentricity: eccentricity ?? 0);
 
   @override
-  Shape blendWith(Shape other, double t) => switch (other) {
-    CircleShape(eccentricity: final to) => CircleShape(eccentricity: Shape._lerpNullable(eccentricity, to, t)),
-    _ => super.blendWith(other, t),
+  Shape blendWith({required Shape other, required double t}) => switch (other) {
+    CircleShape(eccentricity: final to) => CircleShape(
+      eccentricity: Shape._lerpNullable(a: eccentricity, b: to, t: t),
+    ),
+    _ => super.blendWith(other: other, t: t),
   };
 
   @override

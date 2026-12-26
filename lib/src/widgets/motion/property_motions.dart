@@ -52,7 +52,6 @@ final class PropertyMotions {
     AnimatedProperty.shape,
     AnimatedProperty.transform,
   ];
-
   final TickerProvider _vsync;
   final Map<AnimatedProperty, AnimationController> _controllers = <AnimatedProperty, AnimationController>{};
   final Map<AnimatedProperty, SurfaceMotion> _moving = <AnimatedProperty, SurfaceMotion>{};
@@ -92,9 +91,7 @@ final class PropertyMotions {
         isLeaving = isLeft && !isEntered;
       }
       final move = SurfaceMotion.of(isLeaving ? reversed(motion.motion) : motion.motion);
-      final shown = isMotionReduced
-          ? move.reduced(isFaded: isFaded && !spatialProperties.contains(motion.property))
-          : move;
+      final shown = isMotionReduced ? move.reduced(isFaded && !spatialProperties.contains(motion.property)) : move;
       final controller = _controllers.putIfAbsent(
         motion.property,
         () => AnimationController(vsync: _vsync, value: 1, duration: Duration.zero),

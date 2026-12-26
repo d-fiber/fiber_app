@@ -90,13 +90,9 @@ final class LocaleResolver {
   /// it names a country, `null` when it names a wider area such as `419`,
   /// else the region of its likely tag [maximizedParts].
   static String? _regionOf({required List<String> parts, required List<String> maximizedParts}) {
-    if (parts.length > 1 && _countryPattern.hasMatch(parts.last)) {
-      return parts.last;
-    }
+    if (parts.length > 1 && _countryPattern.hasMatch(parts.last)) return parts.last;
     if (parts.length > 1 && _areaPattern.hasMatch(parts.last)) return null;
-    if (maximizedParts.length == 3 && _countryPattern.hasMatch(maximizedParts[2])) {
-      return maximizedParts[2];
-    }
+    if (maximizedParts.length == 3 && _countryPattern.hasMatch(maximizedParts[2])) return maximizedParts[2];
     return null;
   }
 

@@ -36,7 +36,8 @@ final class PillShape extends Shape {
   const PillShape();
 
   @override
-  Path pathOf(Rect rect, {TextDirection? textDirection}) => toBorder().getOuterPath(rect, textDirection: textDirection);
+  Path pathOf({required Rect rect, TextDirection? textDirection}) =>
+      toBorder().getOuterPath(rect, textDirection: textDirection);
 
   @override
   OutlinedBorder toBorder([BorderSide side = BorderSide.none]) => StadiumBorder(side: side);

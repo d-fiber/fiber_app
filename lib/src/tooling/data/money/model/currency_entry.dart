@@ -42,6 +42,10 @@ final class CurrencyEntry {
   /// The English name, such as `Euro`.
   final String name;
 
+  /// The Dart keywords a lower case currency code would collide with, and
+  /// the name its enum value takes instead.
+  static const Map<String, String> _reservedNames = {'try': 'tryLira'};
+
   /// The currency [code], named [name], whose prices show [digits]
   /// decimals.
   const CurrencyEntry({required this.code, required this.digits, required this.name});
@@ -56,8 +60,4 @@ final class CurrencyEntry {
     final lower = code.toLowerCase();
     return _reservedNames[lower] ?? lower;
   }
-
-  /// The Dart keywords a lower case currency code would collide with, and
-  /// the name its enum value takes instead.
-  static const Map<String, String> _reservedNames = {'try': 'tryLira'};
 }

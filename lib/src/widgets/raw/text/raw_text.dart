@@ -92,8 +92,8 @@ final class RawText extends StatelessWidget {
   final Color? readMoreColor;
 
   /// [data] in [style].
-  const RawText(
-    this.data, {
+  const RawText({
+    required this.data,
     required this.style,
     super.key,
     this.color,

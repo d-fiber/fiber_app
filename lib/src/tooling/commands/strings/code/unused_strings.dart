@@ -69,5 +69,5 @@ final class UnusedStrings {
 
   /// The chain of each unused string, as the code would read it:
   /// `S.common.cancel`.
-  List<String> get chains => [for (final key in keys) key.chain];
+  List<String> get chains => keys.map((key) => key.chain).toList();
 }

@@ -57,6 +57,11 @@ final class GenAssetException implements Exception {
   /// What failed while decoding the asset, `null` when nothing did.
   final Object? cause;
 
+  /// The text of a fault of a `@Json` model, `JsonException(wrongType) at
+  /// price: expected a whole number, found "free" (String).`: the key at
+  /// fault, then what was expected and what was found.
+  static final RegExp _modelFault = RegExp(r'^\w+\(\w+\) at (.+?): (.*)\.$', dotAll: true);
+
   const GenAssetException._({required this.code, required this.path, required this.message, this.cause});
 
   /// The exception of the asset at [path], whose text is not valid JSON,
@@ -103,11 +108,6 @@ final class GenAssetException implements Exception {
 
   @override
   String toString() => 'GenAssetException(${code.name}): $message';
-
-  /// The text of a fault of a `@Json` model, `JsonException(wrongType) at
-  /// price: expected a whole number, found "free" (String).`: the key at
-  /// fault, then what was expected and what was found.
-  static final RegExp _modelFault = RegExp(r'^\w+\(\w+\) at (.+?): (.*)\.$', dotAll: true);
 
   /// Where [cause] says the JSON does not fit, from the item at [index]
   /// when there is one, then what is wrong: `[1].price: the key "price" is

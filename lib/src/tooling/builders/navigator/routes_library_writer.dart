@@ -56,7 +56,7 @@ import 'package:fiber_app/src/tooling/shared/code/generated_header.dart';
 /// two of them open the same path or share a name in a folder, a folder
 /// cannot name a member or a class, or the initial view is not unique or
 /// has path parameters.
-String writeRoutes(List<ViewDeclaration> found, {String entryLibrary = 'package:fiber_app/mobile.dart'}) {
+String writeRoutes({required List<ViewDeclaration> found, String entryLibrary = 'package:fiber_app/mobile.dart'}) {
   final views = [...found]..sort(byPath);
   checkUniquePaths(views);
   final root = RootViewFolder.of(views);

@@ -77,7 +77,6 @@ final class _FadeReadMoreTextState extends State<FadeReadMoreText> with SingleTi
   /// The color of an icon trigger when neither its style nor the text
   /// around gives one.
   static const Color _iconColor = Color(0xFF000000);
-
   late final AnimationController _controller = AnimationController(vsync: this, duration: widget.readMore.duration);
   late final Animation<double> _opening = CurvedAnimation(parent: _controller, curve: Curves.easeInOut);
   bool _isOpen = false;
@@ -140,7 +139,7 @@ final class _FadeReadMoreTextState extends State<FadeReadMoreText> with SingleTi
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
             withClickCursor(
-              GestureDetector(
+              child: GestureDetector(
                 onTap: _toggle,
                 child: _sized(
                   ConstrainedBox(
@@ -179,7 +178,7 @@ final class _FadeReadMoreTextState extends State<FadeReadMoreText> with SingleTi
     const opaque = Color(0xFFFFFFFF);
     return AnimatedBuilder(
       animation: _opening,
-      builder: (context, child) => ShaderMask(
+      builder: (_, child) => ShaderMask(
         shaderCallback: (bounds) => LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
@@ -213,7 +212,7 @@ final class _FadeReadMoreTextState extends State<FadeReadMoreText> with SingleTi
               TextReadMoreTrigger() => _tappable(Text(readMore.more, style: widget.buttonStyle)),
               IconReadMoreTrigger(:final glyph) => _tappable(
                 RawIcon(
-                  glyph,
+                  icon: glyph,
                   color: widget.buttonStyle.color ?? DefaultTextStyle.of(context).style.color ?? _iconColor,
                   size: widget.buttonStyle.fontSize,
                   semanticLabel: readMore.more,
@@ -228,5 +227,8 @@ final class _FadeReadMoreTextState extends State<FadeReadMoreText> with SingleTi
   }
 
   /// [child], which opens or closes the text on a tap.
-  Widget _tappable(Widget child) => withClickCursor(GestureDetector(onTap: _toggle, child: child), isEnabled: true);
+  Widget _tappable(Widget child) => withClickCursor(
+    child: GestureDetector(onTap: _toggle, child: child),
+    isEnabled: true,
+  );
 }

@@ -71,7 +71,7 @@ final class CurrencyFile {
   /// The Dart source of the file, before `dart format`.
   String render() {
     final tenders = LegalTenders.of(currencyData);
-    final entries = [for (final code in tenders.codes) _entryOf(code)];
+    final entries = tenders.codes.map(_entryOf).toList();
     _count = entries.length;
     final file = StringBuffer()
       ..write(generatedHeader)
@@ -123,7 +123,7 @@ final class CurrencyFile {
   /// with its script, kept only when that country has a currency of its
   /// own in [byRegion].
   void _writeLanguageRegions({required StringBuffer file, required Map<String, String> byRegion}) {
-    final languages = [for (final locale in available) locale.split('-').first];
+    final languages = available.map((locale) => locale.split('-').first).toList();
     file
       ..writeln()
       ..writeln('const Map<String, String> _languageRegions = {');

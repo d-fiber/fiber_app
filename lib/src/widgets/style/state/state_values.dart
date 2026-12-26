@@ -217,9 +217,7 @@ final class StateValues<T extends Object> with Parity {
   T resolve(ActiveStates states) {
     for (final state in StyleState.interactionOrder) {
       final value = valueOf(state);
-      if (value != null && states.isActive(state)) {
-        return value;
-      }
+      if (value != null && states.isActive(state)) return value;
     }
     return normal;
   }
@@ -280,29 +278,29 @@ final class StateValues<T extends Object> with Parity {
   /// These values, each turned by [convert], such as colors turned into fills.
   StateValues<R> map<R extends Object>(R Function(T value) convert) => StateValues<R>(
     normal: convert(normal),
-    disabled: _mapped(disabled, convert),
-    readOnly: _mapped(readOnly, convert),
-    loading: _mapped(loading, convert),
-    skeleton: _mapped(skeleton, convert),
-    dropRejected: _mapped(dropRejected, convert),
-    dragOver: _mapped(dragOver, convert),
-    dragged: _mapped(dragged, convert),
-    longPressed: _mapped(longPressed, convert),
-    pressed: _mapped(pressed, convert),
-    focusVisible: _mapped(focusVisible, convert),
-    focused: _mapped(focused, convert),
-    focusWithin: _mapped(focusWithin, convert),
-    highlighted: _mapped(highlighted, convert),
-    hovered: _mapped(hovered, convert),
-    scrolledUnder: _mapped(scrolledUnder, convert),
-    stuck: _mapped(stuck, convert),
-    snapped: _mapped(snapped, convert),
-    atScrollStart: _mapped(atScrollStart, convert),
-    atScrollEnd: _mapped(atScrollEnd, convert),
-    scrolled: _mapped(scrolled, convert),
-    windowInactive: _mapped(windowInactive, convert),
-    keyboardVisible: _mapped(keyboardVisible, convert),
-    editMode: _mapped(editMode, convert),
+    disabled: _mapped(value: disabled, convert: convert),
+    readOnly: _mapped(value: readOnly, convert: convert),
+    loading: _mapped(value: loading, convert: convert),
+    skeleton: _mapped(value: skeleton, convert: convert),
+    dropRejected: _mapped(value: dropRejected, convert: convert),
+    dragOver: _mapped(value: dragOver, convert: convert),
+    dragged: _mapped(value: dragged, convert: convert),
+    longPressed: _mapped(value: longPressed, convert: convert),
+    pressed: _mapped(value: pressed, convert: convert),
+    focusVisible: _mapped(value: focusVisible, convert: convert),
+    focused: _mapped(value: focused, convert: convert),
+    focusWithin: _mapped(value: focusWithin, convert: convert),
+    highlighted: _mapped(value: highlighted, convert: convert),
+    hovered: _mapped(value: hovered, convert: convert),
+    scrolledUnder: _mapped(value: scrolledUnder, convert: convert),
+    stuck: _mapped(value: stuck, convert: convert),
+    snapped: _mapped(value: snapped, convert: convert),
+    atScrollStart: _mapped(value: atScrollStart, convert: convert),
+    atScrollEnd: _mapped(value: atScrollEnd, convert: convert),
+    scrolled: _mapped(value: scrolled, convert: convert),
+    windowInactive: _mapped(value: windowInactive, convert: convert),
+    keyboardVisible: _mapped(value: keyboardVisible, convert: convert),
+    editMode: _mapped(value: editMode, convert: convert),
   );
 
   @override
@@ -332,6 +330,6 @@ final class StateValues<T extends Object> with Parity {
     ..value(name: 'keyboardVisible', value: keyboardVisible)
     ..value(name: 'editMode', value: editMode);
 
-  static R? _mapped<T extends Object, R extends Object>(T? value, R Function(T value) convert) =>
+  static R? _mapped<T extends Object, R extends Object>({required T? value, required R Function(T value) convert}) =>
       value == null ? null : convert(value);
 }

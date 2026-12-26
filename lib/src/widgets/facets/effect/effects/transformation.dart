@@ -82,6 +82,9 @@ final class Transformation with Parity {
   /// Whether the back of the widget shows once it turns away, true when null.
   final bool? isBackfaceVisible;
 
+  /// No change.
+  static const Transformation identity = Transformation();
+
   /// Each value left unset unless given.
   const Transformation({
     this.scale,
@@ -99,9 +102,6 @@ final class Transformation with Parity {
     this.isHitTestTransformed,
     this.isBackfaceVisible,
   });
-
-  /// No change.
-  static const Transformation identity = Transformation();
 
   /// The matrix that draws this change for a widget of [size] in
   /// [textDirection], around [origin].
@@ -132,26 +132,26 @@ final class Transformation with Parity {
     final fromMove = a.translation;
     final toMove = b.translation;
     return Transformation(
-      scale: _lerp(a.scale, b.scale, 1, t),
-      scaleX: _lerp(a.scaleX, b.scaleX, 1, t),
-      scaleY: _lerp(a.scaleY, b.scaleY, 1, t),
-      rotationTurns: _lerp(a.rotationTurns, b.rotationTurns, 0, t),
-      rotationX: _lerp(a.rotationX, b.rotationX, 0, t),
-      rotationY: _lerp(a.rotationY, b.rotationY, 0, t),
-      skewX: _lerp(a.skewX, b.skewX, 0, t),
-      skewY: _lerp(a.skewY, b.skewY, 0, t),
+      scale: _lerp(a: a.scale, b: b.scale, neutral: 1, t: t),
+      scaleX: _lerp(a: a.scaleX, b: b.scaleX, neutral: 1, t: t),
+      scaleY: _lerp(a: a.scaleY, b: b.scaleY, neutral: 1, t: t),
+      rotationTurns: _lerp(a: a.rotationTurns, b: b.rotationTurns, neutral: 0, t: t),
+      rotationX: _lerp(a: a.rotationX, b: b.rotationX, neutral: 0, t: t),
+      rotationY: _lerp(a: a.rotationY, b: b.rotationY, neutral: 0, t: t),
+      skewX: _lerp(a: a.skewX, b: b.skewX, neutral: 0, t: t),
+      skewY: _lerp(a: a.skewY, b: b.skewY, neutral: 0, t: t),
       translation: fromMove == null && toMove == null
           ? null
           : AdaptiveOffset.lerp(fromMove ?? AdaptiveOffset.zero, toMove ?? AdaptiveOffset.zero, t),
-      translationZ: _lerp(a.translationZ, b.translationZ, 0, t),
-      perspective: _lerp(a.perspective, b.perspective, 0, t),
+      translationZ: _lerp(a: a.translationZ, b: b.translationZ, neutral: 0, t: t),
+      perspective: _lerp(a: a.perspective, b: b.perspective, neutral: 0, t: t),
       origin: AlignmentGeometry.lerp(a.origin, b.origin, t),
       isHitTestTransformed: isFirstHalf ? a.isHitTestTransformed : b.isHitTestTransformed,
       isBackfaceVisible: isFirstHalf ? a.isBackfaceVisible : b.isBackfaceVisible,
     );
   }
 
-  static double? _lerp(double? a, double? b, double neutral, double t) =>
+  static double? _lerp({required double? a, required double? b, required double neutral, required double t}) =>
       a == null && b == null ? null : (a ?? neutral) + ((b ?? neutral) - (a ?? neutral)) * t;
 
   /// These values with those given changed; a function given sets its value, to null too.

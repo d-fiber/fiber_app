@@ -66,9 +66,7 @@ final class StyleScope extends InheritedWidget {
     var element = context.getElementForInheritedWidgetOfExactType<StyleScope>();
     while (element is _StyleScopeElement) {
       context.dependOnInheritedElement(element);
-      if (read(element.widget) case final value?) {
-        return value;
-      }
+      if (read(element.widget) case final value?) return value;
       element = element._outer;
     }
     return null;

@@ -96,9 +96,7 @@ final class _BrightnessScopeElement extends InheritedElement {
     element.visitChildren(_rebuildWaiting);
   }
 
-  static void _mark(Element element) {
-    element
-      ..markNeedsBuild()
-      ..visitChildren(_mark);
-  }
+  static void _mark(Element element) => element
+    ..markNeedsBuild()
+    ..visitChildren(_mark);
 }

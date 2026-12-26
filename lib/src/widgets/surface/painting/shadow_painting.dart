@@ -45,8 +45,8 @@ import 'package:flutter/painting.dart';
 /// paintOuterShadows(canvas, layers: shadows.outerLayers, shape: shape, rect: rect, textDirection: direction);
 /// ```
 @internal
-void paintOuterShadows(
-  Canvas canvas, {
+void paintOuterShadows({
+  required Canvas canvas,
   required List<ShadowLayer> layers,
   required Shape? shape,
   required Rect rect,
@@ -54,12 +54,12 @@ void paintOuterShadows(
   bool isKnockedOut = false,
 }) {
   if (layers.isEmpty) return;
-  final outline = _pathOf(shape, rect, textDirection);
+  final outline = _pathOf(shape: shape, rect: rect, textDirection: textDirection);
   for (final layer in layers) {
     final spread = layer.spreadRadius ?? 0;
     final offset = layer.offset ?? Offset.zero;
-    final cast = _pathOf(shape, rect.inflate(spread), textDirection).shift(offset);
-    final paint = _paintOf(layer, rect: rect, textDirection: textDirection);
+    final cast = _pathOf(shape: shape, rect: rect.inflate(spread), textDirection: textDirection).shift(offset);
+    final paint = _paintOf(layer: layer, rect: rect, textDirection: textDirection);
     final isOut = isKnockedOut || (layer.isKnockedOut ?? false);
     canvas.save();
     if (isOut) {
@@ -87,15 +87,15 @@ void paintOuterShadows(
 /// paintInnerShadows(canvas, layers: shadows.innerLayers, shape: shape, rect: rect, textDirection: direction);
 /// ```
 @internal
-void paintInnerShadows(
-  Canvas canvas, {
+void paintInnerShadows({
+  required Canvas canvas,
   required List<ShadowLayer> layers,
   required Shape? shape,
   required Rect rect,
   required TextDirection textDirection,
 }) {
   if (layers.isEmpty) return;
-  final outline = _pathOf(shape, rect, textDirection);
+  final outline = _pathOf(shape: shape, rect: rect, textDirection: textDirection);
   canvas
     ..save()
     ..clipPath(outline);
@@ -103,11 +103,11 @@ void paintInnerShadows(
     final spread = layer.spreadRadius ?? 0;
     final offset = layer.offset ?? Offset.zero;
     final blur = layer.blurRadius ?? 0;
-    final hole = _pathOf(shape, rect.deflate(spread), textDirection).shift(offset);
+    final hole = _pathOf(shape: shape, rect: rect.deflate(spread), textDirection: textDirection).shift(offset);
     final reach = rect.inflate(blur * 3 + offset.distance + spread.abs() + 1);
     canvas.drawPath(
       Path.combine(PathOperation.difference, Path()..addRect(reach), hole),
-      _paintOf(layer, rect: rect, textDirection: textDirection),
+      _paintOf(layer: layer, rect: rect, textDirection: textDirection),
     );
   }
   canvas.restore();
@@ -117,12 +117,12 @@ void paintInnerShadows(
 @internal
 double sigmaOf(double radius) => radius > 0 ? radius * 0.57735 + 0.5 : 0;
 
-Paint _paintOf(ShadowLayer layer, {required Rect rect, required TextDirection textDirection}) {
+Paint _paintOf({required ShadowLayer layer, required Rect rect, required TextDirection textDirection}) {
   final fill = layer.fill;
   final paint = fill == null
       ? (Paint()..color = layer.color ?? const Color(0x00000000))
       : paintOf(
-          fill is NoFill ? ColorFill(layer.color ?? const Color(0x00000000)) : fill,
+          fill: fill is NoFill ? ColorFill(layer.color ?? const Color(0x00000000)) : fill,
           rect: rect,
           textDirection: textDirection,
         );
@@ -133,5 +133,5 @@ Paint _paintOf(ShadowLayer layer, {required Rect rect, required TextDirection te
   return paint;
 }
 
-Path _pathOf(Shape? shape, Rect rect, TextDirection textDirection) =>
-    (shape ?? const RectangleShape()).pathOf(rect, textDirection: textDirection);
+Path _pathOf({required Shape? shape, required Rect rect, required TextDirection textDirection}) =>
+    (shape ?? const RectangleShape()).pathOf(rect: rect, textDirection: textDirection);

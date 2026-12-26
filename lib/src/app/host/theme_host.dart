@@ -161,7 +161,7 @@ final class _ThemeHostState extends State<ThemeHost>
     final picture = _picture;
     final animation = _animation;
     return Theme(
-      data: _material ??= materialThemeOf(theme, isDark: ShownTheme.current.isDark),
+      data: _material ??= materialThemeOf(theme: theme, isDark: ShownTheme.current.isDark),
       child: Stack(
         fit: StackFit.passthrough,
         children: <Widget>[
@@ -178,7 +178,7 @@ final class _ThemeHostState extends State<ThemeHost>
   /// The pages on the background of [theme], in its body text, with the
   /// scroll bars of its interaction.
   Widget _page(AppTheme theme) => ScrollConfiguration(
-    behavior: PlatformScrollBehavior(PlatformScope.of(context), scrollbarThickness: theme.scrollbarThickness),
+    behavior: PlatformScrollBehavior(platform: PlatformScope.of(context), scrollbarThickness: theme.scrollbarThickness),
     child: DefaultTextStyle(
       style: theme.textStyle,
       child: ColoredBox(color: theme.pageColor, child: widget.child),
@@ -196,7 +196,7 @@ final class _ThemeHostState extends State<ThemeHost>
     if (isDark == (_isDarkPending ?? ShownTheme.current.isDark)) return;
     if (widget.theme.themeChangeAnimation.duration == Duration.zero || MediaQuery.disableAnimationsOf(context)) {
       _isDarkPending = null;
-      _show(isDark: isDark);
+      _show(isDark);
       return;
     }
     if (_isDarkPending == null) {
@@ -214,13 +214,13 @@ final class _ThemeHostState extends State<ThemeHost>
     _isDarkPending = null;
     if (!mounted || isDark == null || isDark == ShownTheme.current.isDark) return;
     final screen = _screenKey.currentContext?.findRenderObject();
-    if (screen is! RenderRepaintBoundary || !screen.hasSize) return _show(isDark: isDark);
+    if (screen is! RenderRepaintBoundary || !screen.hasSize) return _show(isDark);
     _picture?.dispose();
     _picture = screen.toImageSync(pixelRatio: View.of(context).devicePixelRatio);
     final animation = widget.theme.themeChangeAnimation;
     _animation = animation;
     _origin = screen.globalToLocal(_lastTouch.position ?? screen.localToGlobal(screen.size.center(Offset.zero)));
-    _show(isDark: isDark);
+    _show(isDark);
     _leaving.duration = animation.duration;
     unawaited(_leaving.forward(from: 0));
   }
@@ -233,7 +233,7 @@ final class _ThemeHostState extends State<ThemeHost>
 
   /// Writes [isDark] where the theme reads it, and builds every widget
   /// below again.
-  void _show({required bool isDark}) {
+  void _show(bool isDark) {
     ShownTheme.current.isDark = isDark;
     _rebuild();
   }

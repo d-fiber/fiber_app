@@ -61,10 +61,10 @@ extension DurationRoundingExtension on Duration {
   ///
   /// Throws an [InvalidRatiosError] when [ratios] is empty, holds a
   /// negative ratio or adds up to zero.
-  List<Duration> allocate(List<int> ratios) => [
-    for (final share in sharesOf(total: BigInt.from(inMicroseconds), ratios: ratios))
-      Duration(microseconds: share.toInt()),
-  ];
+  List<Duration> allocate(List<int> ratios) => sharesOf(
+    total: BigInt.from(inMicroseconds),
+    ratios: ratios,
+  ).map((share) => Duration(microseconds: share.toInt())).toList();
 
   /// This duration shared in [parts] equal shares of whole microseconds,
   /// which add up to this duration.

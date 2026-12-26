@@ -68,8 +68,8 @@ final class IconParticlesPainter extends CustomPainter {
     if (progress <= 0 || progress >= 1) return;
     final center = size.center(Offset.zero);
     final reach = size.shortestSide;
-    _paintRing(canvas, center: center, radius: reach * 0.75);
-    _paintDots(canvas, center: center, reach: reach);
+    _paintRing(canvas: canvas, center: center, radius: reach * 0.75);
+    _paintDots(canvas: canvas, center: center, reach: reach);
   }
 
   @override
@@ -79,7 +79,7 @@ final class IconParticlesPainter extends CustomPainter {
   /// The ring: its outer edge grows over the first 30 % while its inner
   /// edge catches up from 20 to 50 %, leaving a stroke that thins out and
   /// pales.
-  void _paintRing(Canvas canvas, {required Offset center, required double radius}) {
+  void _paintRing({required Canvas canvas, required Offset center, required double radius}) {
     final outer = 0.1 + 0.9 * Curves.ease.transform(_within(begin: 0, end: 0.3));
     final inner = 0.2 + 0.8 * Curves.ease.transform(_within(begin: 0.2, end: 0.5));
     final width = (outer - inner) * radius;
@@ -96,7 +96,7 @@ final class IconParticlesPainter extends CustomPainter {
   }
 
   /// The two rings of dots, the inner one half a step behind the outer one.
-  void _paintDots(Canvas canvas, {required Offset center, required double reach}) {
+  void _paintDots({required Canvas canvas, required Offset center, required double reach}) {
     final flight = Curves.decelerate.transform(_within(begin: 0.1, end: 1));
     final dot = reach * 0.1;
     final outerRadius = (reach - dot * 2) * flight;

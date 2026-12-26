@@ -98,7 +98,7 @@ final class StrokeSide with Parity {
 
   /// The side between [a] and [b] at [t], from 0, [a], to 1, [b]; a missing
   /// side grows from or shrinks to no width.
-  static StrokeSide? lerp(StrokeSide? a, StrokeSide? b, double t) {
+  static StrokeSide? lerp({required StrokeSide? a, required StrokeSide? b, required double t}) {
     if (a == null && b == null) return null;
     final from = a ?? b!.copyWith(width: () => 0);
     final to = b ?? a!.copyWith(width: () => 0);

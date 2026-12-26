@@ -37,7 +37,7 @@ final class LegendRegion extends OverlayRegion {
 
   @override
   String describe({required List<OverlayBadge> badges, required Duration now}) {
-    final visible = [for (final badge in badges) overlayEntryOf(target: badge.target, now: now)];
+    final visible = badges.map((badge) => overlayEntryOf(target: badge.target, now: now)).toList();
     final details = visible.isEmpty ? '' : ':\n  ${visible.map((entry) => entry.describe()).join('\n  ')}';
     return 'rebuild overlay, ${visible.length} visible badge(s)$details';
   }

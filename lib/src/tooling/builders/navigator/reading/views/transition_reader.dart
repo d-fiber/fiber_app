@@ -48,9 +48,7 @@ import 'package:source_gen/source_gen.dart';
 DartCode transitionCodeOf({required ConstantReader constant, required ClassElement view}) {
   final transition = constant.objectValue;
   final className = transition.type?.element?.name;
-  if (_namedTransitions[className] case final name?) {
-    return DartCode('NavigatorTransition.$name');
-  }
+  if (_namedTransitions[className] case final name?) return DartCode('NavigatorTransition.$name');
   final builder = _builderOf(transition);
   if (builder == null) {
     throw UnsupportedTransitionRefusal(view);

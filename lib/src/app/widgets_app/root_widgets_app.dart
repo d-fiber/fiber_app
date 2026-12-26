@@ -164,7 +164,7 @@ final class _RootWidgetsAppState extends State<RootWidgetsApp>
   Widget build(BuildContext context) => PlatformScope(
     platform: _platform,
     child: ScrollConfiguration(
-      behavior: PlatformScrollBehavior(_platform),
+      behavior: PlatformScrollBehavior(platform: _platform),
       child: HeroControllerScope(controller: _heroController, child: _router(context)),
     ),
   );

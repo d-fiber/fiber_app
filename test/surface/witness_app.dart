@@ -111,11 +111,11 @@ final class WitnessView extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const RawText('Witness', style: _style),
+        title: const RawText(data: 'Witness', style: _style),
         actions: [
           RawPressable(
             onTap: onPressed,
-            child: RawIcon(FamilyIcons.gear.current, size: 24, color: const Color(0xFF1C1D27)),
+            child: RawIcon(icon: FamilyIcons.gear.current, size: 24, color: const Color(0xFF1C1D27)),
           ),
         ],
       ),
@@ -126,7 +126,7 @@ final class WitnessView extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.all(8),
             child: RawText(
-              listEquals(<int>[1], <int>[1]) ? 'Same' : 'Different',
+              data: listEquals(<int>[1], <int>[1]) ? 'Same' : 'Different',
               style: const TextStyle(fontSize: 28),
               textAlign: TextAlign.center,
               overflow: TextOverflow.ellipsis,
@@ -138,11 +138,13 @@ final class WitnessView extends StatelessWidget {
             child: ClipRRect(borderRadius: BorderRadius.all(Radius.circular(8)), child: SizedBox(width: 8, height: 8)),
           ),
           _WitnessWipe(_curve.transform(0.5)),
-          const RawGap(8, axis: Axis.horizontal),
+          const RawGap(extent: 8, axis: Axis.horizontal),
           const Row(
             children: [
-              Expanded(child: RawText('Total', style: TextStyle(fontSize: 12))),
-              RawText('3', style: TextStyle(fontSize: 12)),
+              Expanded(
+                child: RawText(data: 'Total', style: TextStyle(fontSize: 12)),
+              ),
+              RawText(data: '3', style: TextStyle(fontSize: 12)),
             ],
           ),
           const RawSeparator(color: Color(0xFF999999)),
@@ -152,7 +154,7 @@ final class WitnessView extends StatelessWidget {
             child: RawBounceable(
               onTap: onPressed,
               disabledCursor: MouseCursor.defer,
-              child: const RawText('Press', style: _style),
+              child: const RawText(data: 'Press', style: _style),
             ),
           ),
           const TextField(
@@ -167,7 +169,7 @@ final class WitnessView extends StatelessWidget {
               children: [
                 const ListTile(
                   key: ValueKey<int>(1),
-                  title: RawText('Tile', style: _style),
+                  title: RawText(data: 'Tile', style: _style),
                 ),
                 RawCheckbox(isChecked: true, onChanged: (_) {}, style: const CheckboxStyle()),
                 RawSwitch(isOn: false, onChanged: (_) {}, style: const SwitchStyle()),
@@ -182,7 +184,7 @@ final class WitnessView extends StatelessWidget {
                   style: const SegmentedControlStyle(),
                 ),
                 Center(
-                  child: RawButton('Save', style: const ButtonStyle(), onTap: onPressed),
+                  child: RawButton(label: 'Save', style: const ButtonStyle(), onTap: onPressed),
                 ),
               ],
             ),
@@ -190,7 +192,7 @@ final class WitnessView extends StatelessWidget {
         ],
       ),
       floatingActionButton: RawIconButton(
-        icon: RawIcon(FamilyIcons.add.current, size: 24, color: const Color(0xFFFFFFFF)),
+        icon: RawIcon(icon: FamilyIcons.add.current, size: 24, color: const Color(0xFFFFFFFF)),
         style: const IconButtonStyle(),
         onTap: onPressed,
       ),
@@ -276,7 +278,7 @@ const List<Object> witnessFacets = <Object>[
 
 /// What the values of the styles give, the way a widget of the app reads them.
 List<Object> witnessConversions() => <Object>[
-  _named<OutlinedBorder>(const RoundedShape(radius: BorderRadius.all(Radius.circular(4))).toBorder()),
+  _named<OutlinedBorder>(const RoundedShape(BorderRadius.all(Radius.circular(4))).toBorder()),
   _named<Matrix4>(const Transformation(scale: 2).toMatrix(size: const Size(8, 8), textDirection: TextDirection.ltr)),
   _named<ImageFilter>(const ContentFilter.blur(sigmaX: 1, sigmaY: 1).toImageFilter()),
   _named<SpringDescription>(const SpringMotion(bounce: 0.2).toSpringDescription()),

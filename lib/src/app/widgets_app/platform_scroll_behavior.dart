@@ -67,7 +67,7 @@ final class PlatformScrollBehavior extends ScrollBehavior {
 
   /// Lists that scroll like the lists of [platform], with scrollbars of
   /// [scrollbarThickness] on a computer.
-  const PlatformScrollBehavior(this.platform, {this.scrollbarThickness});
+  const PlatformScrollBehavior({required this.platform, this.scrollbarThickness});
 
   @override
   TargetPlatform getPlatform(BuildContext context) => platform.target;

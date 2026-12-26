@@ -115,7 +115,7 @@ final class _RawSegmentedControlState extends State<RawSegmentedControl> with Si
     if (oldWidget.selectedIndex == selected || selected == null) return;
     if (oldWidget.selectedIndex == null) return _position.jumpTo(selected.toDouble());
     _position.moveTo(
-      selected.toDouble(),
+      target: selected.toDouble(),
       spec: widget.style.motion?.spatial,
       isReduced: MediaQuery.maybeDisableAnimationsOf(context) ?? false,
     );
@@ -140,7 +140,7 @@ final class _RawSegmentedControlState extends State<RawSegmentedControl> with Si
 
   void _select(int index) {
     if (!_isActive || index < 0 || index >= widget.segments.length || index == widget.selectedIndex) return;
-    _feedback.play(widget.style, haptic: HapticTrigger.select, sound: SoundTrigger.tap);
+    _feedback.play(style: widget.style, haptic: HapticTrigger.select, sound: SoundTrigger.tap);
     widget.onSelected?.call(index);
   }
 
@@ -160,7 +160,12 @@ final class _RawSegmentedControlState extends State<RawSegmentedControl> with Si
     final segments = widget.segments;
     final count = segments.length;
     final row = Row(
-      children: <Widget>[for (var index = 0; index < count; index++) Expanded(child: _segment(index, segments[index]))],
+      children: <Widget>[
+        for (var index = 0; index < count; index++)
+          Expanded(
+            child: _segment(index: index, segment: segments[index]),
+          ),
+      ],
     );
     final content = IntrinsicWidth(
       child: Stack(
@@ -169,7 +174,7 @@ final class _RawSegmentedControlState extends State<RawSegmentedControl> with Si
             Positioned.fill(
               child: ListenableBuilder(
                 listenable: _position.listenable,
-                builder: (context, child) => Align(
+                builder: (_, child) => Align(
                   alignment: AlignmentDirectional(count == 1 ? 0 : -1 + 2 * _position.value / (count - 1), 0),
                   child: child,
                 ),
@@ -200,7 +205,7 @@ final class _RawSegmentedControlState extends State<RawSegmentedControl> with Si
         effects: style.effects,
         motion: style.motion,
         accessibility: controlAccessibilityOf(
-          style,
+          style: style,
           role: SemanticRole.radioGroup,
           label: widget.semanticLabel,
         ).merge(const AccessibilityFacet(isContainer: true)),
@@ -220,7 +225,7 @@ final class _RawSegmentedControlState extends State<RawSegmentedControl> with Si
     );
   }
 
-  Widget _segment(int index, Segment segment) {
+  Widget _segment({required int index, required Segment segment}) {
     final style = widget.style;
     final part = style.segment;
     final isSelected = index == widget.selectedIndex;
@@ -265,17 +270,22 @@ final class _RawSegmentedControlState extends State<RawSegmentedControl> with Si
           Expanded(
             child: Align(
               alignment: AlignmentDirectional.centerEnd,
-              child: index == count - 1 ? null : _divider(separator, isHidden: _isHiddenAfter(index, separator)),
+              child: index == count - 1
+                  ? null
+                  : _divider(
+                      separator: separator,
+                      isHidden: _isHiddenAfter(index: index, separator: separator),
+                    ),
             ),
           ),
       ],
     );
   }
 
-  bool _isHiddenAfter(int index, SeparatorFacet separator) =>
+  bool _isHiddenAfter({required int index, required SeparatorFacet separator}) =>
       (separator.isHiddenNextToActive ?? false) && (index == widget.selectedIndex || index + 1 == widget.selectedIndex);
 
-  Widget _divider(SeparatorFacet separator, {required bool isHidden}) => Padding(
+  Widget _divider({required SeparatorFacet separator, required bool isHidden}) => Padding(
     padding: EdgeInsets.only(top: separator.indent ?? 0, bottom: separator.endIndent ?? 0),
     child: Opacity(
       opacity: isHidden ? 0 : 1,

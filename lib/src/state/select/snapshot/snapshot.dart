@@ -116,7 +116,7 @@ Object? snapshotOf(Object? value) => switch (value) {
   final List<Object?> list => IterableSnapshot(kind: listKind, elements: _snapshotsOfList(list)),
   final Iterable<Object?> iterable => IterableSnapshot(
     kind: iterableKindOf(iterable),
-    elements: [for (final element in iterable) snapshotOf(element)],
+    elements: iterable.map(snapshotOf).toList(),
   ),
   final Map<Object?, Object?> map => MapSnapshot(_snapshotsOfMap(map)),
   final MapEntry<Object?, Object?> entry => EntrySnapshot(key: snapshotOf(entry.key), value: snapshotOf(entry.value)),
@@ -144,11 +144,11 @@ List<Object?> _snapshotsOfList(List<Object?> list) {
 /// value0, key1, value1, ...]`.
 List<Object?> _snapshotsOfMap(Map<Object?, Object?> map) {
   final keysAndValues = <Object?>[];
-  map.forEach((key, value) {
-    keysAndValues
+  map.forEach(
+    (key, value) => keysAndValues
       ..add(snapshotOf(key))
-      ..add(snapshotOf(value));
-  });
+      ..add(snapshotOf(value)),
+  );
   return keysAndValues;
 }
 

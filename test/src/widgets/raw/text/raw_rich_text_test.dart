@@ -64,7 +64,11 @@ void main() {
     await _pump(
       tester,
       const RawRichText(
-        items: [RichTextItem('Accept the'), RichTextItem('terms '), RichTextItem('now')],
+        items: [
+          RichTextItem(text: 'Accept the'),
+          RichTextItem(text: 'terms '),
+          RichTextItem(text: 'now'),
+        ],
         style: _style,
       ),
     );
@@ -79,9 +83,9 @@ void main() {
       tester,
       RawRichText(
         items: [
-          const RichTextItem('Plain'),
-          RichTextItem('Link', onTap: () {}),
-          const RichTextItem('Own', color: Color(0xFF00FF00)),
+          const RichTextItem(text: 'Plain'),
+          RichTextItem(text: 'Link', onTap: () {}),
+          const RichTextItem(text: 'Own', color: Color(0xFF00FF00)),
         ],
         style: _style,
         color: _text,
@@ -102,8 +106,8 @@ void main() {
       tester,
       const RawRichText(
         items: [
-          RichTextItem('Small'),
-          RichTextItem('Big', style: TextStyle(fontSize: 40)),
+          RichTextItem(text: 'Small'),
+          RichTextItem(text: 'Big', style: TextStyle(fontSize: 40)),
         ],
         style: _style,
         color: _text,
@@ -123,7 +127,7 @@ void main() {
     await _pump(
       tester,
       RawRichText(
-        items: [RichTextItem('Link', onTap: () => taps++, isHapticFeedbackOn: false)],
+        items: [RichTextItem(text: 'Link', onTap: () => taps++, isHapticFeedbackOn: false)],
         style: _style,
       ),
     );
@@ -141,7 +145,7 @@ void main() {
     await _pump(
       tester,
       RawRichText(
-        items: [RichTextItem('Link', onTap: () {}, isEnabled: false)],
+        items: [RichTextItem(text: 'Link', onTap: () {}, isEnabled: false)],
         style: _style,
         linkColor: _link,
       ),
@@ -162,9 +166,13 @@ void main() {
       tester,
       RawRichText(
         items: [
-          RichTextItem('Link', onTap: () {}),
-          RichTextItem('Off', onTap: () {}, isEnabled: false),
-          RichTextItem('Next', icon: const IconGlyph(IconData(0xe5c8), scale: 1.5), onTap: () {}),
+          RichTextItem(text: 'Link', onTap: () {}),
+          RichTextItem(text: 'Off', onTap: () {}, isEnabled: false),
+          RichTextItem(
+            text: 'Next',
+            icon: const IconGlyph(data: IconData(0xe5c8), scale: 1.5),
+            onTap: () {},
+          ),
         ],
         style: _style,
       ),
@@ -187,9 +195,9 @@ void main() {
         tester,
         RawRichText(
           items: [
-            const RichTextItem('Plain'),
-            RichTextItem('Link', onTap: () {}),
-            RichTextItem('Off', onTap: () {}, isEnabled: false),
+            const RichTextItem(text: 'Plain'),
+            RichTextItem(text: 'Link', onTap: () {}),
+            RichTextItem(text: 'Off', onTap: () {}, isEnabled: false),
           ],
           style: _style,
         ),
@@ -207,16 +215,16 @@ void main() {
     ) async {
       // Arrange
       showFamily(family);
-      const icon = IconGlyph(IconData(0xe5c8), scale: 1.5);
+      const icon = IconGlyph(data: IconData(0xe5c8), scale: 1.5);
 
       // Act
       await _pump(
         tester,
         RawRichText(
           items: [
-            RichTextItem('Next', icon: icon, onTap: () {}),
-            RichTextItem('Off', icon: icon, onTap: () {}, isEnabled: false),
-            const RichTextItem('Plain', icon: icon),
+            RichTextItem(text: 'Next', icon: icon, onTap: () {}),
+            RichTextItem(text: 'Off', icon: icon, onTap: () {}, isEnabled: false),
+            const RichTextItem(text: 'Plain', icon: icon),
           ],
           style: _style,
         ),
@@ -238,8 +246,8 @@ void main() {
       RawRichText(
         items: [
           RichTextItem(
-            'Next',
-            icon: const IconGlyph(IconData(0xe5c8), scale: 1.5),
+            text: 'Next',
+            icon: const IconGlyph(data: IconData(0xe5c8), scale: 1.5),
             iconPosition: RichTextIconPosition.right,
             onTap: () => taps++,
             isHapticFeedbackOn: false,
@@ -274,7 +282,7 @@ void main() {
     FlutterMemoryAllocations.instance.addListener(listen);
     addTearDown(() => FlutterMemoryAllocations.instance.removeListener(listen));
     Widget line(String text) => RawRichText(
-      items: [RichTextItem(text, onTap: () {})],
+      items: [RichTextItem(text: text, onTap: () {})],
       style: _style,
     );
     await _pump(tester, line('One'));

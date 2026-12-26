@@ -162,8 +162,8 @@ final class _Differ {
   }
 
   void _compareUnordered({required String path, required List<Object?> a, required List<Object?> b}) {
-    final before = [for (final element in a) debugDescribeSnapshot(element)];
-    final after = [for (final element in b) debugDescribeSnapshot(element)];
+    final before = a.map(debugDescribeSnapshot).toList();
+    final after = b.map(debugDescribeSnapshot).toList();
     final changesBefore = total;
     for (final element in after) {
       if (!before.contains(element)) {

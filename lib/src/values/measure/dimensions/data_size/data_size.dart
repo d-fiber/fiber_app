@@ -239,9 +239,8 @@ final class DataSize with Ordered<DataSize> {
   ///
   /// Throws an [InvalidRatiosError] when [ratios] is empty, holds a
   /// negative ratio or adds up to zero.
-  List<DataSize> allocate(List<int> ratios) => [
-    for (final share in sharesOf(total: _big, ratios: ratios)) DataSize.bytes(share.toInt()),
-  ];
+  List<DataSize> allocate(List<int> ratios) =>
+      sharesOf(total: _big, ratios: ratios).map((share) => DataSize.bytes(share.toInt())).toList();
 
   /// This size shared in [parts] equal shares of whole bytes, the first
   /// shares taking the bytes an equal cut leaves over.

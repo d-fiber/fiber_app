@@ -57,7 +57,7 @@ final class UnusedThemeCommand extends ThemeCommand {
     }
     console.writeList(
       title: '${unused.length} unused values of the theme:',
-      items: <String>[for (final value in unused) value.read],
+      items: unused.map((value) => value.read).toList(),
     );
     return flags.contains(ThemeFlag.fail) ? CommandExit.unusedFound : CommandExit.success;
   }

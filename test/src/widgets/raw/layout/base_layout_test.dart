@@ -44,7 +44,7 @@ void main() {
   group('RawGap', () {
     testWidgets('takes its extent down a column and no width', (tester) async {
       // Act
-      await _pump(tester, const Column(mainAxisSize: MainAxisSize.min, children: <Widget>[RawGap(12)]));
+      await _pump(tester, const Column(mainAxisSize: MainAxisSize.min, children: <Widget>[RawGap(extent: 12)]));
 
       // Assert
       expect(tester.getSize(find.byType(RawGap)), const Size(0, 12));
@@ -56,7 +56,7 @@ void main() {
         tester,
         const Row(
           mainAxisSize: MainAxisSize.min,
-          children: <Widget>[RawGap(8, axis: Axis.horizontal)],
+          children: <Widget>[RawGap(extent: 8, axis: Axis.horizontal)],
         ),
       );
 

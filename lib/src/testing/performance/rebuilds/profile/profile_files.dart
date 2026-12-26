@@ -45,9 +45,7 @@ String resolveProfileDirectory(String directory) {
   if (directory.isEmpty || Uri.parse(directory).hasScheme) return directory;
   if (Directory(directory).isAbsolute) return directory;
   final comparator = goldenFileComparator;
-  if (comparator is LocalFileComparator) {
-    return comparator.basedir.resolve(directory).toFilePath();
-  }
+  if (comparator is LocalFileComparator) return comparator.basedir.resolve(directory).toFilePath();
   return directory;
 }
 
@@ -60,8 +58,6 @@ String? readProfile(String path) {
 
 /// Writes [content] to [path], creating the missing directories.
 @internal
-void writeProfile({required String path, required String content}) {
-  File(path)
-    ..parent.createSync(recursive: true)
-    ..writeAsStringSync(content);
-}
+void writeProfile({required String path, required String content}) => File(path)
+  ..parent.createSync(recursive: true)
+  ..writeAsStringSync(content);

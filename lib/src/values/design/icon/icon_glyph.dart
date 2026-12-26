@@ -55,7 +55,7 @@ final class IconGlyph with Parity {
   final double scale;
 
   /// The glyph [data], grown by [scale].
-  const IconGlyph(this.data, {required this.scale});
+  const IconGlyph({required this.data, required this.scale});
 
   @override
   void props(ParityProps props) => props

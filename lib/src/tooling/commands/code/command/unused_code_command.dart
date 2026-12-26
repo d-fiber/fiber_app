@@ -59,7 +59,7 @@ final class UnusedCodeCommand extends CodeCommand {
     }
     console.writeList(
       title: '${unused.length} unused declarations of the code:',
-      items: <String>[for (final declaration in unused) declaration.listed],
+      items: unused.map((declaration) => declaration.listed).toList(),
     );
     return flags.contains(CodeFlag.fail) ? CommandExit.unusedFound : CommandExit.success;
   }

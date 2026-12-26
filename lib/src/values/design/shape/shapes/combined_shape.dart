@@ -57,7 +57,7 @@ final class CombinedShape extends Shape {
   });
 
   @override
-  Path pathOf(Rect rect, {TextDirection? textDirection}) {
+  Path pathOf({required Rect rect, TextDirection? textDirection}) {
     final size = secondSize ?? rect.size;
     final secondRect = (secondAlignment ?? Alignment.center).resolve(textDirection).inscribe(size, rect);
     return Path.combine(
@@ -67,8 +67,8 @@ final class CombinedShape extends Shape {
         ShapeOperation.intersect => PathOperation.intersect,
         ShapeOperation.xor => PathOperation.xor,
       },
-      first.pathOf(rect, textDirection: textDirection),
-      second.pathOf(secondRect, textDirection: textDirection),
+      first.pathOf(rect: rect, textDirection: textDirection),
+      second.pathOf(rect: secondRect, textDirection: textDirection),
     );
   }
 

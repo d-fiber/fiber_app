@@ -64,7 +64,7 @@ final class AssetCleanup {
   /// the disk; it is reported and gives [CommandExit.cannotWrite].
   Future<CommandExit> delete(List<String> files) async {
     final failures = deleteFiles(project: input.project, files: files);
-    final failed = [for (final failure in failures) failure.path];
+    final failed = failures.map((failure) => failure.path).toList();
     final deleted = [
       for (final file in files)
         if (!failed.contains(file)) file,
@@ -103,7 +103,7 @@ final class AssetCleanup {
     );
     if (cleanup.removed.isEmpty) return;
     await writeProjectFile(project: input.project, path: 'pubspec.yaml', text: cleanup.yaml);
-    console.writeList(title: 'Removed from pubspec.yaml:', items: [for (final path in cleanup.removed) '- $path']);
+    console.writeList(title: 'Removed from pubspec.yaml:', items: cleanup.removed.map((path) => '- $path').toList());
   }
 
   /// Replaces each old chain of [renamed] by its new one in every Dart

@@ -56,19 +56,19 @@ const String cldrVersion = '49.0.0';
 /// }
 /// ```
 final class CldrSource {
-  /// A source that downloads up to [connections] files at once.
-  CldrSource({int connections = 6}) : _client = HttpClient()..maxConnectionsPerHost = connections;
-
   final HttpClient _client;
 
   /// Where the files of the release are downloaded from.
   static const String _base = 'https://raw.githubusercontent.com/unicode-org/cldr-json/$cldrVersion/cldr-json';
 
+  /// A source that downloads up to [connections] files at once.
+  CldrSource({int connections = 6}) : _client = HttpClient()..maxConnectionsPerHost = connections;
+
   /// The folders CLDR has data for, such as `pt` and `pt-PT`.
   Future<List<String>> availableLocales() async {
     final json = await fetch('cldr-core/availableLocales.json');
     final root = jsonObjectOf(json['availableLocales']);
-    return [for (final locale in jsonArrayOf(root['full'])) locale.toString()];
+    return jsonArrayOf(root['full']).map((locale) => locale.toString()).toList();
   }
 
   /// The likely full tag of each tag, such as `pt` to `pt-Latn-BR`.

@@ -51,7 +51,7 @@ final class SurfaceHaptics {
   final List<Timer> _beats = <Timer>[];
 
   /// Plays what [facet] gives for [trigger], when it gives anything.
-  void play(HapticTrigger trigger, {required HapticsFacet? facet}) {
+  void play({required HapticTrigger trigger, required HapticsFacet? facet}) {
     if (facet == null) return;
     HapticRule? rule;
     for (final candidate in facet.rules ?? const <HapticRule>[]) {

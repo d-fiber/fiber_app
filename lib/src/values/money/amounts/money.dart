@@ -298,7 +298,7 @@ final class Money with Ordered<Money> {
   /// ```
   List<Money> allocate(List<int> ratios) {
     final allocation = Allocation.tryOf(ratios) ?? (throw InvalidRatiosError(ratios));
-    return [for (final share in allocation.share(_big)) Money._ofBig(units: share, currency: currency)];
+    return allocation.share(_big).map((share) => Money._ofBig(units: share, currency: currency)).toList();
   }
 
   /// This amount shared in [parts] equal shares, every minor unit kept: the

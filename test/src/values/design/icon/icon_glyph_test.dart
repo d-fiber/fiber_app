@@ -31,7 +31,7 @@ import 'package:fiber_app/mobile.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart' show Icons;
 
-IconGlyph _glyph(double scale) => IconGlyph(Icons.favorite, scale: scale);
+IconGlyph _glyph(double scale) => IconGlyph(data: Icons.favorite, scale: scale);
 
 void main() {
   test('equals a glyph of the same data and scale, with the same hash', () {

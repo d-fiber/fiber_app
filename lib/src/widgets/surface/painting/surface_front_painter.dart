@@ -48,7 +48,7 @@ final class SurfaceFrontPainter extends CustomPainter {
   final bool isBorderPainted;
 
   /// A painter of [surface].
-  SurfaceFrontPainter(this.surface, {this.isBorderPainted = true});
+  SurfaceFrontPainter({required this.surface, this.isBorderPainted = true});
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -76,7 +76,7 @@ final class SurfaceFrontPainter extends CustomPainter {
         canvas.drawCircle(spot.center, spot.radius ?? size.shortestSide, Paint()..color = spot.color);
       }
     }
-    if (isBorderPainted && surface.isBorderOverContent) paintBorderOf(canvas, surface, rect);
+    if (isBorderPainted && surface.isBorderOverContent) paintBorderOf(canvas: canvas, surface: surface, rect: rect);
   }
 
   @override
@@ -85,11 +85,11 @@ final class SurfaceFrontPainter extends CustomPainter {
 
 /// Paints the border of [surface] over [rect], and its rings outside of it.
 @internal
-void paintBorderOf(Canvas canvas, SurfacePaint surface, Rect rect) {
+void paintBorderOf({required Canvas canvas, required SurfacePaint surface, required Rect rect}) {
   final sides = surface.look.sides;
   if (sides == null) return;
   final area = rect.inflate(surface.borderOffset);
-  paintSides(canvas, sides: sides, shape: surface.look.shape, rect: area, textDirection: surface.textDirection);
+  paintSides(canvas: canvas, sides: sides, shape: surface.look.shape, rect: area, textDirection: surface.textDirection);
   var reach = area;
   final widest = <double>[
     for (final side in <StrokeSide?>[sides.top, sides.bottom, sides.start, sides.end])
@@ -101,7 +101,7 @@ void paintBorderOf(Canvas canvas, SurfacePaint surface, Rect rect) {
     if (first == null) continue;
     final side = first.copyWith(align: () => StrokeAlign.outside);
     final path = surface.outlineOf(reach);
-    strokeOutline(canvas, side: side, path: path, rect: reach, textDirection: surface.textDirection);
+    strokeOutline(canvas: canvas, side: side, path: path, rect: reach, textDirection: surface.textDirection);
     reach = reach.inflate(side.width ?? 0);
   }
 }

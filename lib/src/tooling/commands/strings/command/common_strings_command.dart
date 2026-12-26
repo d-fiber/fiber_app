@@ -77,7 +77,7 @@ final class CommonStringsCommand extends CsvCommand {
   }) async {
     final csv = await StringsCsv.read(project: project, path: options.csv);
     final files = await _dartFiles(project: project, generated: options.output);
-    final chains = [for (final source in files.values) StringChains.of(source)];
+    final chains = files.values.map(StringChains.of).toList();
     if (chains.any((source) => source.isReadingEveryGroup)) {
       console.out.writeln(
         'The code keeps S.languageOf(...) whole, which may read any string: '
@@ -92,7 +92,7 @@ final class CommonStringsCommand extends CsvCommand {
     }
     console.writeList(
       title: '${repeated.length} texts to move to common:',
-      items: [for (final string in repeated) '${_chainsOf(string)} -> ${string.target.chain}'],
+      items: repeated.map((string) => '${_chainsOf(string)} -> ${string.target.chain}').toList(),
     );
     if (!ChangeApproval.move.isGranted(mode: options.cleanMode, console: console)) return;
     final moved = CommonStrings.of(csv: csv.text, repeated: repeated);
