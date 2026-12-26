@@ -1,3 +1,8 @@
+## 11.0.1
+
+* The 11.0.0 table now lists three calls it missed: `RawGap(8)` is `RawGap(extent: 8)`, and `copyWith` of `ActiveStates` and `KeyboardFacet` takes `isEnabled` and `isDescendantFocusable`. They changed in 11.0.0; nothing changes in this version.
+* The example of `separatedBy` writes `const RawGap(extent: 8)`.
+
 ## 11.0.0
 
 Follows the naming guide of Fiber, turns on the lint plugin of `fiber_lint` and moves the packages fiber_app re-exports to their latest major versions.
@@ -27,6 +32,7 @@ Follows the naming guide of Fiber, turns on the lint plugin of `fiber_lint` and 
 | `RawText('Hi')`, `RawLinkText('Hi')` | `RawText(data: 'Hi')`, `RawLinkText(data: 'Hi')` |
 | `RawIcon(glyph)` | `RawIcon(icon: glyph)` |
 | `RawButton(label)` | `RawButton(label: label)` |
+| `RawGap(8)` | `RawGap(extent: 8)` |
 | `RichTextItem('Terms')` | `RichTextItem(text: 'Terms')` |
 | `IconGlyph(data, scale: 1.5)` | `IconGlyph(data: data, scale: 1.5)` |
 | `PlatformScrollBehavior(platform)` | `PlatformScrollBehavior(platform: platform)` |
@@ -44,8 +50,8 @@ Follows the naming guide of Fiber, turns on the lint plugin of `fiber_lint` and 
 | `ActiveStates.of(states)` | `ActiveStates.of(states: states)` |
 | `SurfaceLook.of(style, ...)`, `SurfaceLook.lerp(a, b, ...)` | `SurfaceLook.of(style: style, ...)`, `SurfaceLook.lerp(a: a, b: b, ...)` |
 | `ClosedText.measure(context, ...)` | `ClosedText.measure(context: context, ...)` |
-| `ActiveStates(isDisabled: true)`, `states.isDisabled` | `ActiveStates(isEnabled: false)`, `!states.isEnabled` |
-| `KeyboardFacet(areDescendantsFocusable: x)` | `KeyboardFacet(isDescendantFocusable: x)` |
+| `ActiveStates(isDisabled: true)`, `states.isDisabled`, `states.copyWith(isDisabled: true)` | `ActiveStates(isEnabled: false)`, `!states.isEnabled`, `states.copyWith(isEnabled: false)` |
+| `KeyboardFacet(areDescendantsFocusable: x)`, `facet.copyWith(areDescendantsFocusable: () => x)` | `KeyboardFacet(isDescendantFocusable: x)`, `facet.copyWith(isDescendantFocusable: () => x)` |
 | `text.isNotNullOrEmpty`, `text.isNotNullOrBlank`, `text.isNotBlank` | `!text.isNullOrEmpty`, `!text.isNullOrBlank`, `!text.isBlank` |
 | `monkeyTest(isLogPrinted: true)` | `monkeyTest(isLogWritten: true)` |
 | `ConsumerState.didShow(isNotifyMissed: x)` | `didShow(x)` |
