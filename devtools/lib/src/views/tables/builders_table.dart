@@ -65,22 +65,23 @@ final class BuildersTable extends StatelessWidget {
         DataColumn(label: Text('Last reason')),
         DataColumn(label: Text('Efficacy')),
       ],
-      rows: [
-        for (final consumer in builders)
-          DataRow(
-            cells: [
-              DataCell(_BuilderName(consumer)),
-              DataCell(Text(stats.notifier(consumer.notifierId)?.label ?? noValue)),
-              DataCell(Text('${consumer.builds}')),
-              DataCell(Text('${consumer.skippedNotifies}')),
-              DataCell(Text('${consumer.selectEvaluations}')),
-              DataCell(Text(formatPercent(consumer.filterRate))),
-              DataCell(ReasonsBreakdown(reasons: consumer.rebuildReasons)),
-              DataCell(_LastReason(consumer)),
-              DataCell(EfficacyCell(consumer: consumer)),
-            ],
-          ),
-      ],
+      rows: builders
+          .map(
+            (consumer) => DataRow(
+              cells: [
+                DataCell(_BuilderName(consumer)),
+                DataCell(Text(stats.notifier(consumer.notifierId)?.label ?? noValue)),
+                DataCell(Text('${consumer.builds}')),
+                DataCell(Text('${consumer.skippedNotifies}')),
+                DataCell(Text('${consumer.selectEvaluations}')),
+                DataCell(Text(formatPercent(consumer.filterRate))),
+                DataCell(ReasonsBreakdown(reasons: consumer.rebuildReasons)),
+                DataCell(_LastReason(consumer)),
+                DataCell(EfficacyCell(consumer: consumer)),
+              ],
+            ),
+          )
+          .toList(),
     );
   }
 }

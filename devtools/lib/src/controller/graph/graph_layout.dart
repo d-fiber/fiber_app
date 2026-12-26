@@ -117,7 +117,7 @@ final class _TwoColumnLayout {
     for (final notifier in notifiers) {
       _placeNotifier(notifier: notifier, listeners: listenersByNotifier[notifier.id] ?? const []);
     }
-    final notifierIds = {for (final notifier in notifiers) notifier.id};
+    final notifierIds = notifiers.map((notifier) => notifier.id).toSet();
     for (final consumer in consumers) {
       if (!notifierIds.contains(consumer.notifierId)) {
         _nodes.add(_placeBuilder(consumer));
@@ -135,7 +135,7 @@ final class _TwoColumnLayout {
   void _placeNotifier({required NotifierInfo notifier, required List<ConsumerInfo> listeners}) {
     final GraphMetrics(:nodeHeight, :nodeWidth, :gap, :padding) = metrics;
     final top = _y;
-    final builders = [for (final consumer in listeners) _placeBuilder(consumer)];
+    final builders = listeners.map(_placeBuilder).toList();
     if (builders.isEmpty) {
       _y += nodeHeight + gap;
     }

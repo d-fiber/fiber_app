@@ -224,7 +224,7 @@ void main() {
 
   test('the debug library is the one that declares ProviderDebug', () {
     // Arrange
-    final uri = Uri.parse(ProviderProtocol.debugLibrary);
+    final uri = Uri.parse(providerDebugLibrary);
 
     // Act
     final file = _resolvePackageUri(uri);
