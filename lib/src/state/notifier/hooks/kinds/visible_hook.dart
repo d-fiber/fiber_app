@@ -27,56 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:flutter/foundation.dart';
-import 'package:flutter/widgets.dart';
-
-/// One of the lifecycle methods of a `ProviderNotifier`, with what it
-/// receives.
-///
-/// ```dart
-/// runNotifierHook(notifier: notifier, context: context, hook: const ReadyHook());
-/// ```
-@internal
-sealed class NotifierHook {
-  const NotifierHook();
-
-  /// The call as the error report shows it, such as `lifeCycle(paused)`.
-  String describe();
-}
-
-/// `ProviderNotifier.initState`, called once when the notifier is created.
-@internal
-final class InitStateHook extends NotifierHook {
-  /// The hook that starts the notifier.
-  const InitStateHook();
-
-  @override
-  String describe() => 'initState';
-}
-
-/// `ProviderNotifier.lifeCycle`, called on each change of the app
-/// lifecycle.
-@internal
-final class LifeCycleHook extends NotifierHook {
-  /// The new state of the app.
-  final AppLifecycleState lifecycle;
-
-  /// The hook that tells the notifier the app is now in [lifecycle].
-  const LifeCycleHook(this.lifecycle);
-
-  @override
-  String describe() => 'lifeCycle($lifecycle)';
-}
-
-/// `ProviderNotifier.ready`, called once after the first frame.
-@internal
-final class ReadyHook extends NotifierHook {
-  /// The hook that tells the notifier its screen is on screen.
-  const ReadyHook();
-
-  @override
-  String describe() => 'ready';
-}
+part of '../notifier_hook.dart';
 
 /// `ProviderNotifier.visible`, called when the screen is the top one again.
 @internal
@@ -86,14 +37,4 @@ final class VisibleHook extends NotifierHook {
 
   @override
   String describe() => 'visible';
-}
-
-/// `ProviderNotifier.hidden`, called when another screen covers this one.
-@internal
-final class HiddenHook extends NotifierHook {
-  /// The hook that tells the notifier its screen is covered.
-  const HiddenHook();
-
-  @override
-  String describe() => 'hidden';
 }

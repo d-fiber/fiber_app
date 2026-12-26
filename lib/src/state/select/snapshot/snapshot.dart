@@ -30,6 +30,12 @@
 import 'package:fiber_app/src/state/select/versioned.dart';
 import 'package:flutter/foundation.dart';
 
+part 'snapshots/changed_snapshot.dart';
+part 'snapshots/entry_snapshot.dart';
+part 'snapshots/iterable_snapshot.dart';
+part 'snapshots/map_snapshot.dart';
+part 'snapshots/versioned_snapshot.dart';
+
 /// Never the same as any value: the snapshot of a builder that has not built
 /// successfully yet, so that the next notify rebuilds it.
 const Object changedSnapshot = ChangedSnapshot();
@@ -68,114 +74,6 @@ sealed class Snapshot {
 
   /// Whether [value] renders like the value this snapshot was taken from.
   bool matches(Object? value);
-}
-
-/// The snapshot that matches nothing, see [changedSnapshot].
-@internal
-final class ChangedSnapshot extends Snapshot {
-  /// The only instance is [changedSnapshot].
-  const ChangedSnapshot();
-
-  @override
-  bool matches(Object? value) => false;
-}
-
-/// A copied iterable: a list, a set, a lazy iterable, `map.keys`...
-@internal
-final class IterableSnapshot extends Snapshot {
-  /// [listKind], [setKind], or the runtime type of any other iterable, see
-  /// [iterableKindOf].
-  final Type kind;
-
-  /// The snapshots of the elements, in iteration order.
-  final List<Object?> elements;
-
-  /// The copy of an iterable of the given [kind].
-  IterableSnapshot({required this.kind, required this.elements});
-
-  @override
-  bool matches(Object? value) {
-    if (value is! Iterable || iterableKindOf(value) != kind) return false;
-    if (value is List) return _listMatches(value);
-    var i = 0;
-    for (final element in value) {
-      if (i >= elements.length || !_same(snapshot: elements[i], value: element)) {
-        return false;
-      }
-      i++;
-    }
-    return i == elements.length;
-  }
-
-  bool _listMatches(List<Object?> list) {
-    final length = list.length;
-    if (length != elements.length) return false;
-    for (var i = 0; i < length; i++) {
-      if (!_same(snapshot: elements[i], value: list[i])) return false;
-    }
-    return true;
-  }
-}
-
-/// A copied map.
-@internal
-final class MapSnapshot extends Snapshot {
-  /// The snapshots of the keys and values in iteration order, as
-  /// `[key0, value0, key1, value1, ...]`.
-  final List<Object?> keysAndValues;
-
-  /// The copy of a map, flattened in [keysAndValues].
-  MapSnapshot(this.keysAndValues);
-
-  @override
-  bool matches(Object? value) {
-    if (value is! Map || value.length * 2 != keysAndValues.length) return false;
-    var i = 0;
-    for (final entry in value.entries) {
-      if (i >= keysAndValues.length ||
-          !_same(snapshot: keysAndValues[i], value: entry.key) ||
-          !_same(snapshot: keysAndValues[i + 1], value: entry.value)) {
-        return false;
-      }
-      i += 2;
-    }
-    return i == keysAndValues.length;
-  }
-}
-
-/// A copied `MapEntry`.
-@internal
-final class EntrySnapshot extends Snapshot {
-  /// The snapshot of the key.
-  final Object? key;
-
-  /// The snapshot of the value.
-  final Object? value;
-
-  /// The copy of an entry.
-  EntrySnapshot({required this.key, required this.value});
-
-  @override
-  bool matches(Object? value) =>
-      value is MapEntry &&
-      snapshotMatches(snapshot: key, value: value.key) &&
-      snapshotMatches(snapshot: this.value, value: value.value);
-}
-
-/// A [Versioned] object and its version when the snapshot was taken.
-@internal
-final class VersionedSnapshot extends Snapshot {
-  /// The object itself, compared by identity.
-  final Versioned object;
-
-  /// [Versioned.version] when the snapshot was taken.
-  final int version;
-
-  /// The snapshot of [object] at [version].
-  VersionedSnapshot({required this.object, required this.version});
-
-  @override
-  bool matches(Object? value) => identical(value, object) && object.version == version;
 }
 
 /// What sets apart iterables with the same elements: a list and a set

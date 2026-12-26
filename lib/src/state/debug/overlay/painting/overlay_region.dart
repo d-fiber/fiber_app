@@ -32,6 +32,9 @@ import 'package:fiber_app/src/state/debug/overlay/painting/overlay_entries.dart'
 import 'package:fiber_app/src/state/debug/records/overlay/debug_overlay_target.dart';
 import 'package:flutter/foundation.dart';
 
+part 'overlay_regions/badge_region.dart';
+part 'overlay_regions/legend_region.dart';
+
 /// A part of the rebuild overlay that reacts to a tap: the legend or a
 /// badge.
 @internal
@@ -42,38 +45,4 @@ sealed class OverlayRegion {
   /// What a tap on this region prints, given the [badges] of the last paint
   /// and the frame time [now].
   String describe({required List<OverlayBadge> badges, required Duration now});
-}
-
-/// The legend: a tap lists every visible badge.
-@internal
-final class LegendRegion extends OverlayRegion {
-  /// The legend of the overlay.
-  const LegendRegion();
-
-  @override
-  String describe({required List<OverlayBadge> badges, required Duration now}) {
-    final visible = [for (final badge in badges) overlayEntryOf(target: badge.target, now: now)];
-    final details = visible.isEmpty ? '' : ':\n  ${visible.map((entry) => entry.describe()).join('\n  ')}';
-    return 'rebuild overlay, ${visible.length} visible badge(s)$details';
-  }
-}
-
-/// The badge of [target]: a tap describes that target.
-@internal
-final class BadgeRegion extends OverlayRegion {
-  /// The target the badge counts the rebuilds of.
-  final DebugOverlayTarget target;
-
-  /// The badge of [target].
-  const BadgeRegion(this.target);
-
-  @override
-  String describe({required List<OverlayBadge> badges, required Duration now}) =>
-      overlayEntryOf(target: target, now: now).describe();
-
-  @override
-  bool operator ==(Object other) => other is BadgeRegion && identical(other.target, target);
-
-  @override
-  int get hashCode => identityHashCode(target);
 }
