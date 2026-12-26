@@ -27,38 +27,20 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/navigation/locations/route_state.dart';
-import 'package:fiber_app/src/navigation/matching/route_match.dart';
-import 'package:fiber_app/src/navigation/routes/view_route.dart';
-import 'package:flutter/foundation.dart';
+part of '../app_router_error.dart';
 
-/// Finds the route of a location among the routes of the app, in their
-/// order (the generated routes come most precise path first).
-@internal
-final class RouteMatcher {
-  final List<ViewRoute> _routes;
+/// A navigation was asked of an `AppRouter` after its `dispose`.
+///
+/// A disposed router shows nothing and would never complete the navigation.
+/// This is usually a callback (a timer, a stream) that outlives the widget
+/// owning the router: cancel it in the same `dispose`.
+final class DisposedAppRouterError extends AppRouterError {
+  /// Creates the error.
+  DisposedAppRouterError();
 
-  /// A matcher of [routes], tried in their order.
-  RouteMatcher(List<ViewRoute> routes) : _routes = List.unmodifiable(routes);
-
-  /// The route [uri] opens and its path parameters, `null` when no route
-  /// matches.
-  RouteMatch? match(Uri uri) {
-    final path = uri.path.isEmpty ? '/' : uri.path;
-    for (final route in _routes) {
-      if (route.pattern.match(path) case final parameters?) {
-        return RouteMatch(route: route, pathParameters: parameters);
-      }
-    }
-    return null;
-  }
-
-  /// The state of [uri]: its view and path parameters when a route
-  /// matches.
-  RouteState stateOf(Uri uri) => match(uri)?.stateOf(uri) ?? unmatchedState(uri);
+  @override
+  String get message =>
+      'This AppRouter was disposed: it cannot navigate any more.\n'
+      'Cancel the timers and subscriptions that navigate when you dispose '
+      'of the router.';
 }
-
-/// The state of [uri] when no route opens it: no view, no pattern, no path
-/// parameter.
-@internal
-RouteState unmatchedState(Uri uri) => RouteState(uri: uri, pathParameters: const {});

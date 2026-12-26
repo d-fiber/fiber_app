@@ -28,9 +28,9 @@
 // in legal action.
 
 import 'package:fiber_app/src/navigation/errors/app_router_error.dart';
-import 'package:fiber_app/src/navigation/intents/navigation_intent.dart';
-import 'package:fiber_app/src/navigation/resolution/route_redirector.dart';
-import 'package:fiber_app/src/navigation/resolution/route_resolver.dart';
+import 'package:fiber_app/src/navigation/router/intents/navigation_intent.dart';
+import 'package:fiber_app/src/navigation/router/resolution/route_redirector.dart';
+import 'package:fiber_app/src/navigation/router/resolution/route_resolver.dart';
 import 'package:fiber_app/src/navigation/stack/route_stack.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';

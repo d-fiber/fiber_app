@@ -29,11 +29,17 @@
 
 import 'dart:async';
 
-import 'package:fiber_app/src/navigation/resolution/route_resolver.dart';
+import 'package:fiber_app/src/navigation/router/resolution/route_resolver.dart';
 import 'package:fiber_app/src/navigation/stack/route_entry.dart';
 import 'package:fiber_app/src/navigation/stack/route_stack.dart';
 import 'package:fiber_app/src/navigation/transitions/navigator_transition.dart';
 import 'package:flutter/foundation.dart';
+
+part 'navigation_intents/awaited_intent.dart';
+part 'navigation_intents/go_intent.dart';
+part 'navigation_intents/push_intent.dart';
+part 'navigation_intents/replace_intent.dart';
+part 'navigation_intents/restore_intent.dart';
 
 /// What a navigation asks of the stack, carried with the new location from
 /// the router to the parser. Each kind builds its own stack ([stackFor]).
@@ -73,86 +79,4 @@ sealed class NavigationIntent {
   /// Gives up this navigation (a redirect sent it elsewhere): whoever waits
   /// for its result gets `null`.
   void cancel() {}
-}
-
-/// The location replaces the whole stack.
-@internal
-final class GoIntent extends NavigationIntent {
-  /// Opens the location alone.
-  const GoIntent([super.transition]);
-
-  @override
-  RouteStack stackFor({required Uri uri, required RouteResolver resolver, required RouteStack current}) =>
-      RouteStack([_resolve(uri: uri, resolver: resolver)]);
-}
-
-/// A navigation whose caller waits for the result of the screen, on top
-/// of the stack it started from ([base]).
-@internal
-sealed class AwaitedIntent extends NavigationIntent {
-  /// The stack when the navigation was asked.
-  final RouteStack base;
-  final Completer<Object?> _completer = Completer<Object?>();
-
-  /// Opens the location from the stack [base].
-  AwaitedIntent({required this.base, NavigatorTransition? transition}) : super(transition);
-
-  @override
-  Completer<Object?> get completer => _completer;
-
-  /// The result of the screen, `null` when closed without one.
-  Future<T?> result<T extends Object?>() => _completer.future.then((result) => result is T ? result : null);
-
-  @override
-  void cancel() {
-    if (!_completer.isCompleted) {
-      _completer.complete();
-    }
-  }
-}
-
-/// The location goes on top of the stack.
-@internal
-final class PushIntent extends AwaitedIntent {
-  /// Opens the location on top of the stack.
-  PushIntent({required super.base, super.transition});
-
-  @override
-  RouteStack stackFor({required Uri uri, required RouteResolver resolver, required RouteStack current}) =>
-      base.pushed(_resolve(uri: uri, resolver: resolver));
-}
-
-/// The location replaces the top of the stack.
-@internal
-final class ReplaceIntent extends AwaitedIntent {
-  /// Opens the location in place of the top of the stack.
-  ReplaceIntent({required super.base, super.transition});
-
-  @override
-  RouteStack stackFor({required Uri uri, required RouteResolver resolver, required RouteStack current}) =>
-      base.replacedTop(_resolve(uri: uri, resolver: resolver));
-}
-
-/// A stack saved in the browser history (back and forward): the screens
-/// still open at the same place are kept alive, the others are built
-/// again.
-@internal
-final class RestoreIntent extends NavigationIntent {
-  /// The locations of the saved stack, bottom first.
-  final List<String> locations;
-
-  /// Rebuilds the stack of [locations].
-  const RestoreIntent(this.locations);
-
-  @override
-  RouteStack stackFor({required Uri uri, required RouteResolver resolver, required RouteStack current}) {
-    final entries = <RouteEntry>[];
-    var isStillOpen = true;
-    for (var index = 0; index < locations.length; index++) {
-      final location = locations[index];
-      isStillOpen = isStillOpen && index < current.entries.length && '${current.entries[index].uri}' == location;
-      entries.add(isStillOpen ? current.entries[index] : _resolve(uri: Uri.parse(location), resolver: resolver));
-    }
-    return RouteStack(entries);
-  }
 }

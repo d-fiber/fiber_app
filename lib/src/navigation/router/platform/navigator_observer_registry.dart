@@ -27,10 +27,8 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
+import 'package:fiber_app/src/navigation/router/platform/navigator_observer_factory.dart';
 import 'package:flutter/widgets.dart';
-
-/// Creates a new [NavigatorObserver], for one [Navigator].
-typedef NavigatorObserverFactory = NavigatorObserver Function();
 
 /// The observers every `AppRouter` gives its [Navigator], kept as
 /// factories: an observer watches one navigator only, so each router

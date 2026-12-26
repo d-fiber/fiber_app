@@ -5,6 +5,7 @@
 * The code under `lib/src` is layered, each folder importing only the ones below it: `platform/`, `theme/` (`core/`, `foundation/`, `tokens/`, `families/`, `values/`) and `libraries/` come out of `app/`; `values/design/` and `values/feedback/` group the values of the styles; `widgets/` holds `style/`, `facets/`, `motion/`, `presence/`, `surface/` and `raw/`, the raw widgets keeping the name of their folder. The files `fiber_app_spec` 7.0.0 names are at their new paths. No change to the public API.
 * The code under `lib/src/tooling` is grouped by nature (`builders/`, `commands/`, `data/`, `shared/`), and its sealed families keep one subtype per file. No change to the public API, the builders or the commands.
 * The debug records and overlay under `lib/src/state` are grouped by nature, its sealed families keep one subtype per file, and the signatures of a builder (`ProviderWidgetBuilder`, `ProviderBuilderCallback`, `ProviderChildBuilderCallback`, `ProviderPainterCallback`) each have a file. No change to the public API.
+* The code under `lib/src/navigation` is grouped into `router/`, `routes/` and `stack/` next to `errors/`, `locations/` and `transitions/`, its sealed families keep one subtype per file, and `RouteViewBuilder`, `RouteRedirect` and `NavigatorObserverFactory` each have a file. No change to the public API.
 
 ## 10.0.0
 
