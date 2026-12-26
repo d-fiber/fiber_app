@@ -117,7 +117,7 @@ final class _FadeReadMoreTextState extends State<FadeReadMoreText> with SingleTi
     return LayoutBuilder(
       builder: (context, constraints) {
         final closed = ClosedText.measure(
-          context,
+          context: context,
           text: widget.text,
           style: widget.style,
           maxWidth: constraints.maxWidth,

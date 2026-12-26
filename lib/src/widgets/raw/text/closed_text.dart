@@ -45,8 +45,8 @@ final class ClosedText {
 
   /// [text] in [style] closed at [maxLines] lines, as `Text` draws it at
   /// [maxWidth] in [context].
-  factory ClosedText.measure(
-    BuildContext context, {
+  factory ClosedText.measure({
+    required BuildContext context,
     required String text,
     required TextStyle style,
     required double maxWidth,

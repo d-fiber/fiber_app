@@ -80,7 +80,7 @@ States<String> layersFrom(int index) => States<String>(
 
 /// [states] with every flag set through `copyWith`.
 ActiveStates everyFlagSet(ActiveStates states) => states.copyWith(
-  isDisabled: true,
+  isEnabled: false,
   isReadOnly: true,
   isLoading: true,
   isSkeleton: true,

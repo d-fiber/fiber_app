@@ -112,7 +112,7 @@ abstract base class BaseTheme extends FamilyTheme<BaseFonts, BaseInteraction> {
     required super.interaction,
     required super.transitions,
     super.springs,
-  }) : super(PlatformFamily.web);
+  }) : super(family: PlatformFamily.web);
 }
 
 final class _StandardTheme extends BaseTheme {

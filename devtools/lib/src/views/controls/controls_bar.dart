@@ -96,7 +96,7 @@ final class ControlsBar extends StatelessWidget {
             key: const Key('refresh-button'),
             tooltip: 'Refresh the stats',
             icon: const Icon(Icons.refresh),
-            onPressed: isConnected ? () => unawaited(controller.refreshAll()) : null,
+            onPressed: isConnected ? () => unawaited(controller.refresh()) : null,
           ),
           OutlinedButton.icon(
             key: const Key('reset-button'),

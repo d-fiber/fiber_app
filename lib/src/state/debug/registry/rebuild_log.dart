@@ -33,6 +33,8 @@ import 'package:fiber_app/src/state/debug/stats/rebuild_explanation.dart';
 import 'package:fiber_app/src/state/debug/stats/rebuild_reason.dart';
 import 'package:fiber_app/src/state/debug/support/debug_listeners.dart';
 import 'package:flutter/foundation.dart';
+import 'package:fiber_app/src/state/debug/support/provider_log_tag.dart';
+import 'package:fiber_log/write.dart' show log;
 
 /// The most recent rebuild explanations, and the ones who receive each new
 /// explanation. Used in debug mode only.
@@ -60,7 +62,7 @@ final class RebuildLog {
     listeners.notify((listener) => listener(explanation));
     postProviderEvent(eventKind: providerRebuildEvent, eventData: explanation.toJson());
     if (isDebugExplainingRebuilds && (explanation.reason != RebuildReason.firstBuild || isDebugExplainingFirstBuilds)) {
-      debugPrint('provider: $explanation');
+      log.debug(message: 'provider: $explanation', tag: providerLogTag);
     }
   }
 

@@ -38,7 +38,7 @@ final class StepsEasing extends Easing {
   final StepJump? jump;
 
   /// [count] steps.
-  const StepsEasing(this.count, {this.jump}) : assert(count >= 1, 'A stepped curve has 1 step or more.');
+  const StepsEasing({required this.count, this.jump}) : assert(count >= 1, 'A stepped curve has 1 step or more.');
 
   @override
   double transform(double t) => transformInternal(t);
@@ -62,7 +62,7 @@ final class StepsEasing extends Easing {
   /// This curve with the values given changed; a function given sets its
   /// value, to null too.
   StepsEasing copyWith({int? count, StepJump? Function()? jump}) =>
-      StepsEasing(count ?? this.count, jump: jump == null ? this.jump : jump());
+      StepsEasing(count: count ?? this.count, jump: jump == null ? this.jump : jump());
 
   @override
   void props(ParityProps props) => props

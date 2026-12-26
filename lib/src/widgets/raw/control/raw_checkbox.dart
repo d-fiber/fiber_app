@@ -108,8 +108,8 @@ final class _RawCheckboxState extends State<RawCheckbox> with SingleTickerProvid
   @override
   void didUpdateWidget(RawCheckbox oldWidget) {
     super.didUpdateWidget(oldWidget);
-    final wasMarked = oldWidget.isChecked || oldWidget.isIndeterminate;
-    if (wasMarked == _isMarked) return;
+    final isOldMarked = oldWidget.isChecked || oldWidget.isIndeterminate;
+    if (isOldMarked == _isMarked) return;
     _progress.moveTo(
       target: _isMarked ? 1 : 0,
       spec: _isMarked ? widget.style.motion?.pathMotion ?? widget.style.motion?.effects : widget.style.motion?.effects,
@@ -140,7 +140,7 @@ final class _RawCheckboxState extends State<RawCheckbox> with SingleTickerProvid
     final indicator = style.indicator;
     final resolve = ResolveContext(
       states: ActiveStates(
-        isDisabled: !widget.isEnabled,
+        isEnabled: widget.isEnabled,
         isChecked: widget.isChecked,
         isIndeterminate: widget.isIndeterminate,
       ),

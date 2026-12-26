@@ -39,7 +39,7 @@ import 'package:flutter/widgets.dart';
 /// ```dart
 /// ShadowLayer(color: Theme.colors.shadow.soft, offset: Offset(0, 2), blurRadius: 8);
 /// ShadowLayer(color: Theme.colors.shadow.soft, blurRadius: 4, isInner: true);
-/// ShadowLayer(fill: Fill.gradient(glow), blurRadius: 24);
+/// ShadowLayer(fill: Fill.gradient(gradient: glow), blurRadius: 24);
 /// ```
 final class ShadowLayer with Parity {
   /// The color of the shadow.
@@ -96,7 +96,7 @@ final class ShadowLayer with Parity {
   );
 
   /// The shadow between [a] and [b] at [t], from 0, [a], to 1, [b].
-  factory ShadowLayer.lerp(ShadowLayer a, ShadowLayer b, double t) {
+  factory ShadowLayer.lerp({required ShadowLayer a, required ShadowLayer b, required double t}) {
     final isFirstHalf = t < 0.5;
     final fromFill = a.fill;
     final toFill = b.fill;

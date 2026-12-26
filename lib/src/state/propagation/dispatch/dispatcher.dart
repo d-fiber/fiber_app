@@ -30,7 +30,7 @@
 import 'dart:collection';
 
 import 'package:fiber_app/src/state/debug/hooks/dispatcher_debug_hooks.dart';
-import 'package:fiber_app/src/state/debug/support/debug_print_once.dart';
+import 'package:fiber_app/src/state/debug/support/debug_warn_once.dart';
 import 'package:fiber_app/src/state/propagation/dispatch/dispatcher_member.dart';
 import 'package:fiber_app/src/state/propagation/flush/flush_scheduler.dart';
 import 'package:fiber_app/src/state/propagation/flush/flush_trigger.dart';
@@ -74,7 +74,7 @@ final class Dispatcher implements Flushable {
   Dispatcher._(this.notifier);
 
   /// The dispatcher of [notifier], created if needed.
-  static Dispatcher of(ChangeNotifier notifier) => _dispatchers[notifier] ??= Dispatcher._(notifier);
+  factory Dispatcher.of(ChangeNotifier notifier) => _dispatchers[notifier] ??= Dispatcher._(notifier);
 
   /// Starts evaluating [member] after the notifies.
   void add(DispatcherMember member) {
@@ -178,7 +178,7 @@ final class Dispatcher implements Flushable {
 /// being evaluated.
 void _debugWarnReentrantNotify(ChangeNotifier notifier) {
   final type = objectRuntimeType(notifier, 'ChangeNotifier');
-  debugPrintOnce(
+  debugWarnOnce(
     key: 'reentrant notify: $type',
     message: () =>
         'provider: $type.notifyListeners() was called while its '

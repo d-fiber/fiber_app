@@ -41,14 +41,14 @@ final class ShaderFilter extends ContentFilter {
   final ContentFilter fallback;
 
   /// The filter of [shader], [fallback] elsewhere.
-  const ShaderFilter(this.shader, {required this.fallback});
+  const ShaderFilter({required this.shader, required this.fallback});
 
   @override
   ui.ImageFilter toImageFilter() => fallback.toImageFilter();
 
   /// This filter with the values given changed.
   ShaderFilter copyWith({ShaderRef? shader, ContentFilter? fallback}) =>
-      ShaderFilter(shader ?? this.shader, fallback: fallback ?? this.fallback);
+      ShaderFilter(shader: shader ?? this.shader, fallback: fallback ?? this.fallback);
 
   @override
   void props(ParityProps props) => props

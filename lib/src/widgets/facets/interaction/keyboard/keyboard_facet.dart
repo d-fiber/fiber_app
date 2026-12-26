@@ -60,7 +60,7 @@ final class KeyboardFacet with Parity {
   final bool? isEscapeDismissing;
 
   /// Whether the widgets inside this one can take the focus.
-  final bool? areDescendantsFocusable;
+  final bool? isDescendantFocusable;
 
   /// The order the focus moves in through the widgets inside this one.
   final TraversalPolicy? traversalPolicy;
@@ -92,7 +92,7 @@ final class KeyboardFacet with Parity {
     this.isSkippedInTraversal,
     this.activationKeys,
     this.isEscapeDismissing,
-    this.areDescendantsFocusable,
+    this.isDescendantFocusable,
     this.traversalPolicy,
     this.isDirectionalNavigation,
     this.isFocusWrapped,
@@ -111,7 +111,7 @@ final class KeyboardFacet with Parity {
     bool? Function()? isSkippedInTraversal,
     List<ActivationKey>? Function()? activationKeys,
     bool? Function()? isEscapeDismissing,
-    bool? Function()? areDescendantsFocusable,
+    bool? Function()? isDescendantFocusable,
     TraversalPolicy? Function()? traversalPolicy,
     bool? Function()? isDirectionalNavigation,
     bool? Function()? isFocusWrapped,
@@ -127,7 +127,7 @@ final class KeyboardFacet with Parity {
     isSkippedInTraversal: isSkippedInTraversal == null ? this.isSkippedInTraversal : isSkippedInTraversal(),
     activationKeys: activationKeys == null ? this.activationKeys : activationKeys(),
     isEscapeDismissing: isEscapeDismissing == null ? this.isEscapeDismissing : isEscapeDismissing(),
-    areDescendantsFocusable: areDescendantsFocusable == null ? this.areDescendantsFocusable : areDescendantsFocusable(),
+    isDescendantFocusable: isDescendantFocusable == null ? this.isDescendantFocusable : isDescendantFocusable(),
     traversalPolicy: traversalPolicy == null ? this.traversalPolicy : traversalPolicy(),
     isDirectionalNavigation: isDirectionalNavigation == null ? this.isDirectionalNavigation : isDirectionalNavigation(),
     isFocusWrapped: isFocusWrapped == null ? this.isFocusWrapped : isFocusWrapped(),
@@ -148,7 +148,7 @@ final class KeyboardFacet with Parity {
           isSkippedInTraversal: other.isSkippedInTraversal ?? isSkippedInTraversal,
           activationKeys: other.activationKeys ?? activationKeys,
           isEscapeDismissing: other.isEscapeDismissing ?? isEscapeDismissing,
-          areDescendantsFocusable: other.areDescendantsFocusable ?? areDescendantsFocusable,
+          isDescendantFocusable: other.isDescendantFocusable ?? isDescendantFocusable,
           traversalPolicy: other.traversalPolicy ?? traversalPolicy,
           isDirectionalNavigation: other.isDirectionalNavigation ?? isDirectionalNavigation,
           isFocusWrapped: other.isFocusWrapped ?? isFocusWrapped,
@@ -167,7 +167,7 @@ final class KeyboardFacet with Parity {
     ..value(name: 'isSkippedInTraversal', value: isSkippedInTraversal)
     ..value(name: 'activationKeys', value: activationKeys)
     ..value(name: 'isEscapeDismissing', value: isEscapeDismissing)
-    ..value(name: 'areDescendantsFocusable', value: areDescendantsFocusable)
+    ..value(name: 'isDescendantFocusable', value: isDescendantFocusable)
     ..value(name: 'traversalPolicy', value: traversalPolicy)
     ..value(name: 'isDirectionalNavigation', value: isDirectionalNavigation)
     ..value(name: 'isFocusWrapped', value: isFocusWrapped)

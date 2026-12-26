@@ -41,7 +41,7 @@ import 'package:meta/meta.dart';
 /// ThemeFontFamily get family => FontFamily.inter;
 /// ThemeFontFamily get family => Assets.fonts.poppins;
 /// ```
-abstract interface class ThemeFontFamily {
+mixin ThemeFontFamily {
   /// [style] written in this family.
   @internal
   TextStyle styled(TextStyle style);

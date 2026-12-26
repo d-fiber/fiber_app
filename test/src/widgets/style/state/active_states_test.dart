@@ -56,7 +56,7 @@ void main() {
       final given = <StyleState>[state];
 
       // Act
-      final states = ActiveStates.of(given);
+      final states = ActiveStates.of(states: given);
 
       // Assert
       final expected = state == StyleState.focusVisible ? <StyleState>[state, StyleState.focused] : given;
@@ -72,7 +72,11 @@ void main() {
     const custom = <CustomState>[unread];
 
     // Act
-    final states = ActiveStates.of(const <StyleState>[StyleState.pressed], isRequired: true, customStates: custom);
+    final states = ActiveStates.of(
+      states: const <StyleState>[StyleState.pressed],
+      isRequired: true,
+      customStates: custom,
+    );
 
     // Assert
     expect(states.isRequired, isTrue);

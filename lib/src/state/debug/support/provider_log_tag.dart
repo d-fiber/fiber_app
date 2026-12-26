@@ -27,23 +27,12 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:flutter/foundation.dart';
+import 'package:fiber_log/write.dart' show LogTag;
 
-/// The keys of the warnings already printed.
-final List<String> _printedKeys = [];
-
-/// Prints the warning that [message] writes, the first time only for
-/// [key].
-///
-/// Use it for a warning that a loop or a frame would repeat: the key names
-/// what makes two warnings the same, such as the type and the calling line.
+/// The tag of what the debug tools of the state write in the logs: warnings, such as a useless notify, and the
+/// explanations of the rebuilds.
 ///
 /// ```dart
-/// debugPrintOnce(key: 'reentrant $type', message: () => 'provider: $type notified ...');
+/// final warnings = Logan.recentEntries.value.where((entry) => entry.tag == providerLogTag).toList();
 /// ```
-@internal
-void debugPrintOnce({required String key, required String Function() message}) {
-  if (_printedKeys.contains(key)) return;
-  _printedKeys.add(key);
-  debugPrint(message());
-}
+const LogTag providerLogTag = LogTag('provider');

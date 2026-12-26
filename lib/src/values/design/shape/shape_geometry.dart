@@ -69,8 +69,8 @@ List<Offset> fitVertices({required List<Offset> vertices, required Rect rect, do
   return placed
       .map(
         (point) => Offset(
-          width <= 0 ? point.dx : _lerp(point.dx, rect.left + (point.dx - left) / width * rect.width, squash),
-          height <= 0 ? point.dy : _lerp(point.dy, rect.top + (point.dy - top) / height * rect.height, squash),
+          width <= 0 ? point.dx : _lerp(a: point.dx, b: rect.left + (point.dx - left) / width * rect.width, t: squash),
+          height <= 0 ? point.dy : _lerp(a: point.dy, b: rect.top + (point.dy - top) / height * rect.height, t: squash),
         ),
       )
       .toList();
@@ -187,4 +187,4 @@ double seededRandom({required int seed, required int index}) {
 
 Offset _unit(Offset offset) => offset.distance == 0 ? Offset.zero : offset / offset.distance;
 
-double _lerp(double a, double b, double t) => a + (b - a) * t;
+double _lerp({required double a, required double b, required double t}) => a + (b - a) * t;

@@ -35,7 +35,7 @@
 ///
 /// ```dart
 /// String get title => (task?.title).orEmpty;
-/// bool get hasNote => task.note.isNotNullOrBlank;
+/// bool get isNoteMissing => task.note.isNullOrBlank;
 /// ```
 extension NullableStringExtension on String? {
   /// This text, or `''` when there is none.
@@ -47,9 +47,6 @@ extension NullableStringExtension on String? {
     return text == null || text.isEmpty;
   }
 
-  /// Whether there is a text of at least one character.
-  bool get isNotNullOrEmpty => !isNullOrEmpty;
-
   /// Whether there is no text, or only white space, as `trim` sees it.
   ///
   /// The spaces of every script count, such as the no-break space;
@@ -58,9 +55,6 @@ extension NullableStringExtension on String? {
     final text = this;
     return text == null || text.trim().isEmpty;
   }
-
-  /// Whether there is a text with something else than white space.
-  bool get isNotNullOrBlank => !isNullOrBlank;
 
   /// This text as it is, or [fallback] when it is `null` or blank.
   ///

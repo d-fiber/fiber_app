@@ -41,6 +41,8 @@ import 'package:fiber_app/src/state/debug/registry/debug_registry.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/rendering.dart';
+import 'package:fiber_app/src/state/debug/support/provider_log_tag.dart';
+import 'package:fiber_log/write.dart' show log;
 
 /// Paints the badges of the rebuild overlay above its child, or alone in an
 /// `OverlayEntry`.
@@ -156,7 +158,10 @@ final class RenderRebuildOverlay extends RenderProxyBox {
         final pressed = _pressed;
         _pressed = null;
         if (pressed != null && _regionAt(event.localPosition) == pressed) {
-          debugPrint('provider: ${pressed.describe(badges: _badges, now: debugOverlayNow())}');
+          log.info(
+            message: 'provider: ${pressed.describe(badges: _badges, now: debugOverlayNow())}',
+            tag: providerLogTag,
+          );
         }
       case PointerCancelEvent():
         _pressed = null;

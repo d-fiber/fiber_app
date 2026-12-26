@@ -63,7 +63,7 @@ import 'package:flutter/painting.dart';
 /// and the transform along the spatial motion, every other value along the motion of effects.
 ///
 /// ```dart
-/// final look = SurfaceLook.of(style, context: ResolveContext(states: states), isFocusRingShown: true);
+/// final look = SurfaceLook.of(style: style, context: ResolveContext(states: states), isFocusRingShown: true);
 /// ```
 @internal
 final class SurfaceLook with Parity {
@@ -161,7 +161,7 @@ final class SurfaceLook with Parity {
 
   /// The look of [style] in [context], each facet the style does not declare left out; the focus ring shows when
   /// [isFocusRingShown].
-  factory SurfaceLook.of(Style style, {required ResolveContext context, required bool isFocusRingShown}) {
+  factory SurfaceLook.of({required Style style, required ResolveContext context, required bool isFocusRingShown}) {
     T? read<T extends Object>(States<T>? states) => states?.resolve(context);
     final shape = style is HasShape ? style.shape : null;
     final background = style is HasBackground ? style.background : null;
@@ -206,9 +206,9 @@ final class SurfaceLook with Parity {
 
   /// The look between [a] and [b]: the shape and the transform at [spatial], every other value at [effects], each
   /// from 0, [a], to 1, [b]; a look of [properties], which moves on its own time, at its own progress.
-  factory SurfaceLook.lerp(
-    SurfaceLook a,
-    SurfaceLook b, {
+  factory SurfaceLook.lerp({
+    required SurfaceLook a,
+    required SurfaceLook b,
     required double spatial,
     required double effects,
     Map<AnimatedProperty, double> properties = const <AnimatedProperty, double>{},
@@ -263,9 +263,9 @@ final class SurfaceLook with Parity {
     if (a == null && b == null) return null;
     final from = a ?? const StrokeSides();
     final to = b ?? const StrokeSides();
-    final colored = StrokeSides.lerp(from, to, color);
+    final colored = StrokeSides.lerp(a: from, b: to, t: color);
     if (color == width) return colored;
-    final sized = StrokeSides.lerp(from, to, width);
+    final sized = StrokeSides.lerp(a: from, b: to, t: width);
     StrokeSide? side({required StrokeSide? paint, required StrokeSide? size}) =>
         paint?.copyWith(width: () => size?.width);
     return StrokeSides(
@@ -277,17 +277,21 @@ final class SurfaceLook with Parity {
   }
 
   static ShadowLayers? _lerpShadows({required ShadowLayers? a, required ShadowLayers? b, required double t}) =>
-      a == null && b == null ? null : ShadowLayers.lerp(a ?? const ShadowLayers(), b ?? const ShadowLayers(), t);
+      a == null && b == null
+      ? null
+      : ShadowLayers.lerp(a: a ?? const ShadowLayers(), b: b ?? const ShadowLayers(), t: t);
 
   static Transformation? _lerpTransform({required Transformation? a, required Transformation? b, required double t}) =>
-      a == null && b == null ? null : Transformation.lerp(a ?? const Transformation(), b ?? const Transformation(), t);
+      a == null && b == null
+      ? null
+      : Transformation.lerp(a: a ?? const Transformation(), b: b ?? const Transformation(), t: t);
 
   static ColorAdjust? _lerpAdjust({required ColorAdjust? a, required ColorAdjust? b, required double t}) =>
-      a == null && b == null ? null : ColorAdjust.lerp(a ?? const ColorAdjust(), b ?? const ColorAdjust(), t);
+      a == null && b == null ? null : ColorAdjust.lerp(a: a ?? const ColorAdjust(), b: b ?? const ColorAdjust(), t: t);
 
   static Backdrop? _lerpBackdrop({required Backdrop? a, required Backdrop? b, required double t}) {
     if (a == null && b == null) return null;
-    return Backdrop.lerp(a ?? const Backdrop(blurSigma: 0), b ?? const Backdrop(blurSigma: 0), t);
+    return Backdrop.lerp(a: a ?? const Backdrop(blurSigma: 0), b: b ?? const Backdrop(blurSigma: 0), t: t);
   }
 
   static Color? _lerpColor({required Color? a, required Color? b, required double t}) {

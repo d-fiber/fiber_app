@@ -134,7 +134,7 @@ final class _ButtonSurfaceState extends State<ButtonSurface> {
     final status = ButtonStatus(
       context: ResolveContext(
         states: ActiveStates(
-          isDisabled: !_isEnabled,
+          isEnabled: _isEnabled,
           isLoading: isLoaderShown,
           isPressed: _isPressed,
           isHovered: _isHovered,

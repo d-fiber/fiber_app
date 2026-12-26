@@ -71,7 +71,7 @@ final class IconAnimation with Parity {
 
   /// Grows the icon to 125 %, dips it to 95 % and settles it at its size,
   /// like a press: a button that confirms a tap.
-  const IconAnimation.pop({required this.duration}) : motion = IconMotion.pop, isRepeating = false, color = null;
+  const IconAnimation.pop(this.duration) : motion = IconMotion.pop, isRepeating = false, color = null;
 
   /// Grows the icon to 115 % while it fades to 60 %, then brings it back:
   /// once, to draw the eye, or again and again with [isRepeating], for a
@@ -89,10 +89,10 @@ final class IconAnimation with Parity {
   /// that fills when it is liked.
   ///
   /// ```dart
-  /// final flip = IconAnimation.flip(duration: Theme.durations.normal);
+  /// final flip = IconAnimation.flip(Theme.durations.normal);
   /// isLiked ? Icon.heartFill(animation: flip, animateOn: isLiked) : Icon.heart(animation: flip, animateOn: isLiked);
   /// ```
-  const IconAnimation.flip({required this.duration}) : motion = IconMotion.flip, isRepeating = false, color = null;
+  const IconAnimation.flip(this.duration) : motion = IconMotion.flip, isRepeating = false, color = null;
 
   /// Bursts a ring and dots out of the icon, as far as twice its size, in
   /// [color] or the color of the icon, while the icon stays still: a like.

@@ -46,7 +46,7 @@ void main() {
         Fill.none(),
         Fill.color(red),
         Fill.color(clear),
-        Fill.gradient(linear),
+        Fill.gradient(gradient: linear),
         Fill.image(ImagePaint(image: AssetImage('a'), opacity: 0)),
         Fill.layers(<Fill>[Fill.none(), Fill.color(red)]),
         Fill.mesh(MeshGradient(columns: 2, rows: 1, points: <Offset>[], colors: <Color>[clear])),
@@ -55,7 +55,10 @@ void main() {
         Fill.noise(base: Fill.color(red)),
         Fill.pattern(kind: PatternKind.dots, color: clear),
         Fill.pattern(kind: PatternKind.grid, color: clear, background: red),
-        Fill.shader(ShaderRef(asset: 'a.frag'), fallback: Fill.none()),
+        Fill.shader(
+          shader: ShaderRef(asset: 'a.frag'),
+          fallback: Fill.none(),
+        ),
         Fill.blended(fill: Fill.color(red), blendMode: BlendMode.multiply),
         Fill.blended(fill: Fill.color(red), blendMode: BlendMode.multiply, opacity: 0),
       ];
@@ -101,8 +104,11 @@ void main() {
 
     test('two gradients blend and keep the space of the nearest one; other pairs swap half way', () {
       // Arrange
-      const from = Fill.gradient(linear, space: GradientSpace.oklab);
-      const to = Fill.gradient(LinearGradient(colors: <Color>[blue, red]), hints: <double>[0.3]);
+      const from = Fill.gradient(gradient: linear, space: GradientSpace.oklab);
+      const to = Fill.gradient(
+        gradient: LinearGradient(colors: <Color>[blue, red]),
+        hints: <double>[0.3],
+      );
       const pattern = Fill.pattern(kind: PatternKind.stripes, color: red);
 
       // Act
@@ -120,8 +126,11 @@ void main() {
 
     test('a gradient in sRGB with no hints is painted as it is', () {
       // Arrange
-      const fill = GradientFill(linear);
-      const single = GradientFill(LinearGradient(colors: <Color>[red, red]), space: GradientSpace.oklch);
+      const fill = GradientFill(gradient: linear);
+      const single = GradientFill(
+        gradient: LinearGradient(colors: <Color>[red, red]),
+        space: GradientSpace.oklch,
+      );
 
       // Act
       final resolved = fill.resolvedGradient;
@@ -136,7 +145,7 @@ void main() {
       final spaces = GradientSpace.values.where((space) => space != GradientSpace.srgb);
 
       // Act
-      final gradients = spaces.map((space) => GradientFill(linear, space: space).resolvedGradient).toList();
+      final gradients = spaces.map((space) => GradientFill(gradient: linear, space: space).resolvedGradient).toList();
 
       // Assert
       for (final gradient in gradients) {
@@ -151,10 +160,16 @@ void main() {
 
     test('oklch keeps the colors vivid, and the longer hue turns the other way round', () {
       // Arrange
-      const shorter = GradientFill(linear, space: GradientSpace.oklch);
-      const longer = GradientFill(linear, space: GradientSpace.oklchLonger);
-      const grey = GradientFill(LinearGradient(colors: <Color>[Color(0xFF808080), red]), space: GradientSpace.oklch);
-      const greyEnd = GradientFill(LinearGradient(colors: <Color>[red, Color(0xFF808080)]), space: GradientSpace.oklch);
+      const shorter = GradientFill(gradient: linear, space: GradientSpace.oklch);
+      const longer = GradientFill(gradient: linear, space: GradientSpace.oklchLonger);
+      const grey = GradientFill(
+        gradient: LinearGradient(colors: <Color>[Color(0xFF808080), red]),
+        space: GradientSpace.oklch,
+      );
+      const greyEnd = GradientFill(
+        gradient: LinearGradient(colors: <Color>[red, Color(0xFF808080)]),
+        space: GradientSpace.oklch,
+      );
 
       // Act
       final middle = shorter.resolvedGradient.colors[4];
@@ -171,10 +186,10 @@ void main() {
       // Arrange
       const radial = RadialGradient(colors: <Color>[red, blue, red], stops: <double>[0, 0.2, 1]);
       const sweep = SweepGradient(colors: <Color>[red, blue]);
-      const low = GradientFill(radial, hints: <double>[0.2]);
-      const high = GradientFill(sweep, hints: <double>[0.8]);
-      const edges = GradientFill(linear, hints: <double>[0]);
-      const otherEdge = GradientFill(linear, hints: <double>[1]);
+      const low = GradientFill(gradient: radial, hints: <double>[0.2]);
+      const high = GradientFill(gradient: sweep, hints: <double>[0.8]);
+      const edges = GradientFill(gradient: linear, hints: <double>[0]);
+      const otherEdge = GradientFill(gradient: linear, hints: <double>[1]);
 
       // Act
       final lowGradient = low.resolvedGradient;
@@ -193,7 +208,7 @@ void main() {
 
     test('a gradient Fiber does not know is painted as it is', () {
       // Arrange
-      const fill = GradientFill(_OtherGradient(), space: GradientSpace.linear);
+      const fill = GradientFill(gradient: _OtherGradient(), space: GradientSpace.linear);
 
       // Act
       final resolved = fill.resolvedGradient;
@@ -204,7 +219,7 @@ void main() {
 
     test('copyWith of each kind of fill changes the values given alone', () {
       // Arrange
-      const gradient = GradientFill(linear, space: GradientSpace.oklab, hints: <double>[0.4]);
+      const gradient = GradientFill(gradient: linear, space: GradientSpace.oklab, hints: <double>[0.4]);
       const noise = NoiseFill(opacity: 0.1, scale: 2, isMonochrome: true, seed: 3, base: Fill.none());
       const pattern = PatternFill(
         kind: PatternKind.hatch,
@@ -214,7 +229,10 @@ void main() {
         thickness: 1,
         angleTurns: 0.125,
       );
-      const shader = ShaderFill(ShaderRef(asset: 'a.frag'), fallback: Fill.none());
+      const shader = ShaderFill(
+        shader: ShaderRef(asset: 'a.frag'),
+        fallback: Fill.none(),
+      );
       const blended = BlendedFill(fill: Fill.color(red), blendMode: BlendMode.screen, opacity: 0.5);
 
       // Act
@@ -272,7 +290,10 @@ void main() {
           inner: ContentFilter.dilate(radiusX: 1, radiusY: 1),
         ),
         ContentFilter.color(ColorAdjust(grayscale: 1)),
-        ContentFilter.shader(ShaderRef(asset: 'a.frag'), fallback: ContentFilter.blur(sigmaX: 3, sigmaY: 3)),
+        ContentFilter.shader(
+          shader: ShaderRef(asset: 'a.frag'),
+          fallback: ContentFilter.blur(sigmaX: 3, sigmaY: 3),
+        ),
         ContentFilter.dropShadow(color: red),
       ];
 
@@ -292,7 +313,10 @@ void main() {
       const erode = ErodeFilter(radiusX: 1, radiusY: 1);
       const matrix = MatrixFilter(matrix4: <double>[1], filterQuality: FilterQuality.high);
       const composed = ComposedFilter(outer: blur, inner: dilate);
-      const shader = ShaderFilter(ShaderRef(asset: 'a.frag'), fallback: blur);
+      const shader = ShaderFilter(
+        shader: ShaderRef(asset: 'a.frag'),
+        fallback: blur,
+      );
       const shadow = DropShadowFilter(color: red, offset: Offset(1, 1), blurSigma: 2);
 
       // Act
@@ -313,7 +337,10 @@ void main() {
         const ErodeFilter(radiusX: 1, radiusY: 3),
         const MatrixFilter(matrix4: <double>[1]),
         const ComposedFilter(outer: blur, inner: erode),
-        const ShaderFilter(ShaderRef(asset: 'a.frag'), fallback: dilate),
+        const ShaderFilter(
+          shader: ShaderRef(asset: 'a.frag'),
+          fallback: dilate,
+        ),
         const DropShadowFilter(color: blue, blurSigma: 2),
       ]);
       expect(blur.copyWith(sigmaX: 4, sigmaY: 5).sigmaY, 5);

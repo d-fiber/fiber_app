@@ -102,9 +102,7 @@ final class _Theme extends BaseTheme {
         colors: colors,
         fonts: fonts,
         interaction: interaction,
-        transitions: const TestTransitions(
-          themeChange: ThemeChangeAnimation.fade(duration: Duration(milliseconds: 300)),
-        ),
+        transitions: const TestTransitions(themeChange: ThemeChangeAnimation.fade(Duration(milliseconds: 300))),
       );
 }
 

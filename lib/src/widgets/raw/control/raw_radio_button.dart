@@ -147,7 +147,7 @@ final class _RawRadioButtonState extends State<RawRadioButton> with SingleTicker
       );
     } else {
       final resolve = ResolveContext(
-        states: ActiveStates(isDisabled: !widget.isEnabled, isSelected: widget.isSelected),
+        states: ActiveStates(isEnabled: widget.isEnabled, isSelected: widget.isSelected),
       );
       final markFill = style.mark?.background?.fill?.resolve(resolve);
       markWidget = CustomPaint(

@@ -1,3 +1,8 @@
+## 1.0.1
+
+* Renames `ProviderController.refreshAll` to `refresh`, as the naming guide of Fiber writes a verb with no `All`.
+* Follows `fiber_app` 11.0.0 and `fiber_parity` 3.0.0.
+
 ## 1.0.0
 
 * Adds the provider tab of DevTools, shipped built inside `fiber_app` and listed as `fiber_app`, which an app allows with `- fiber_app: true` in its `devtools_options.yaml`.

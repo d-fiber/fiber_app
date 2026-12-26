@@ -43,7 +43,7 @@ import 'package:flutter/foundation.dart';
 ///
 /// ```dart
 /// motions.move(motions: style.motion.properties, from: before, to: now, isMotionReduced: false, isFaded: false);
-/// SurfaceLook.lerp(from, to, spatial: s, effects: e, properties: motions.progress);
+/// SurfaceLook.lerp(a: from, b: to, spatial: s, effects: e, properties: motions.progress);
 /// ```
 @internal
 final class PropertyMotions {

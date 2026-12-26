@@ -41,7 +41,7 @@ import 'package:fiber_parity/fiber_parity.dart';
 ///
 /// ```dart
 /// StrokeSide(fill: Fill.color(Theme.colors.outline.border), width: Theme.borders.thin);
-/// StrokeSide(fill: Fill.gradient(gradient), style: StrokeStyle.dashed, dashPattern: <double>[6, 4]);
+/// StrokeSide(fill: Fill.gradient(gradient: gradient), style: StrokeStyle.dashed, dashPattern: <double>[6, 4]);
 /// ```
 final class StrokeSide with Parity {
   /// What the line is painted with, a color or a gradient.

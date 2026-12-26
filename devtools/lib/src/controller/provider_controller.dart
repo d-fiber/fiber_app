@@ -91,7 +91,7 @@ final class ProviderController extends ChangeNotifier {
       _poll = Timer.periodic(pollInterval, (_) => _onPoll());
     }
     if (service.isConnected.value) {
-      unawaited(refreshAll());
+      unawaited(refresh());
     }
   }
 
@@ -204,7 +204,7 @@ final class ProviderController extends ChangeNotifier {
 
   /// Fetches the stats, then the overlay and `explainRebuilds`, which
   /// only change through the controls or a new app.
-  Future<void> refreshAll() => _whileRefreshing(() async {
+  Future<void> refresh() => _whileRefreshing(() async {
     await _fetchStats();
     await _fetchDebugSwitches();
   });
@@ -221,7 +221,7 @@ final class ProviderController extends ChangeNotifier {
   /// refreshes everything.
   Future<void> setTracking(bool isEnabled) async {
     await _attemptThenNotify(() => service.setTracking(isEnabled));
-    await refreshAll();
+    await refresh();
   }
 
   /// Shows the on-device rebuild overlay when [isShown], hides it otherwise,
@@ -270,11 +270,11 @@ final class ProviderController extends ChangeNotifier {
     super.dispose();
   }
 
-  /// Runs [refresh], during which the poll skips its turn.
-  Future<void> _whileRefreshing(Future<void> Function() refresh) async {
+  /// Runs [fetch], during which the poll skips its turn.
+  Future<void> _whileRefreshing(Future<void> Function() fetch) async {
     _isRefreshing = true;
     try {
-      await refresh();
+      await fetch();
     } finally {
       _isRefreshing = false;
     }
@@ -340,7 +340,7 @@ final class ProviderController extends ChangeNotifier {
 
   void _onConnectionChanged() {
     if (isConnected) {
-      unawaited(refreshAll());
+      unawaited(refresh());
     } else {
       _error = null;
     }

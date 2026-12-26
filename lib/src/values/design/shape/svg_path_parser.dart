@@ -48,7 +48,7 @@ Path parseSvgPath(String data) {
     final next = reader.readCommand();
     if (next != null) {
       command = next;
-    } else if (!reader.hasNumber) {
+    } else if (!reader.isNumberNext) {
       break;
     } else if (command == 'M') {
       command = 'L';
@@ -134,7 +134,7 @@ final class _SvgPathReader {
   _SvgPathReader(this.data);
 
   /// Whether a number comes next.
-  bool get hasNumber {
+  bool get isNumberNext {
     _skipSeparators();
     return _number.matchAsPrefix(data, _index) != null;
   }

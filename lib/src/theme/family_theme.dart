@@ -73,8 +73,8 @@ abstract base class FamilyTheme<F extends FamilyFonts, I extends FamilyInteracti
   /// `interaction` and its `transitions`, for an app of a family
   /// of devices, whose guidelines give the body text, and its `springs`,
   /// the standard ones when not given.
-  const FamilyTheme(
-    this._family, {
+  const FamilyTheme({
+    required this._family,
     required this._colors,
     required this._fonts,
     required this._interaction,

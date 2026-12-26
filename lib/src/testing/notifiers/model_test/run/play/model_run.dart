@@ -73,7 +73,8 @@ final class ModelRun<T extends ChangeNotifier> implements StepPlayer<T> {
   void onCreated(ProviderNotifier<Object?> notifier) => checks.created.add(notifier);
 
   /// Records an error uncaught in the zone of the run.
-  void reportUncaught(Object error, StackTrace stack) => checks.errors.add('Uncaught error: $error\n$stack');
+  void reportUncaught({required Object error, required StackTrace stack}) =>
+      checks.errors.add('Uncaught error: $error\n$stack');
 
   /// Plays the steps; any error escaping them is recorded as the failure.
   Future<void> play() async {

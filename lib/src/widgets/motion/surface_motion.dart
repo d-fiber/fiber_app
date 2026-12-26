@@ -69,9 +69,9 @@ final class SurfaceMotion {
   factory SurfaceMotion.of(MotionSpec? spec) => switch (spec) {
     null => instant,
     TimingMotion(:final duration, :final curve, :final delay) => SurfaceMotion._delayed(
-      duration ?? Duration.zero,
-      curve ?? Easing.linear,
-      delay,
+      duration: duration ?? Duration.zero,
+      curve: curve ?? Easing.linear,
+      delay: delay,
     ),
     SpringMotion(:final delay) => SurfaceMotion(
       duration: _springDuration(spec.toSpringDescription()),
@@ -80,9 +80,9 @@ final class SurfaceMotion {
       delay: delay ?? Duration.zero,
     ),
     KeyframesMotion(:final duration, :final delay) => SurfaceMotion._delayed(
-      duration ?? Duration.zero,
-      spec.toCurve(),
-      delay,
+      duration: duration ?? Duration.zero,
+      curve: spec.toCurve(),
+      delay: delay,
     ),
     RepeatMotion(spec: final inner) => SurfaceMotion.of(inner),
     ThemedMotion(:final token) => SurfaceMotion.of(ShownTheme.current.springs.of(token)),
@@ -97,7 +97,7 @@ final class SurfaceMotion {
     if (wait <= Duration.zero) return this;
     final spring = this.spring;
     if (spring != null) return SurfaceMotion(duration: duration, curve: curve, spring: spring, delay: delay + wait);
-    return SurfaceMotion._delayed(duration, curve, wait);
+    return SurfaceMotion._delayed(duration: duration, curve: curve, delay: wait);
   }
 
   /// The move as one curve over [duration], for a widget of Flutter that takes a duration and a curve: a spring
@@ -135,7 +135,7 @@ final class SurfaceMotion {
   double progressOf(AnimationController controller) =>
       spring == null ? curve.transform(controller.value) : controller.value;
 
-  factory SurfaceMotion._delayed(Duration duration, Curve curve, Duration? delay) {
+  factory SurfaceMotion._delayed({required Duration duration, required Curve curve, required Duration? delay}) {
     final wait = delay ?? Duration.zero;
     final total = duration + wait;
     if (wait == Duration.zero || total == Duration.zero) return SurfaceMotion(duration: duration, curve: curve);

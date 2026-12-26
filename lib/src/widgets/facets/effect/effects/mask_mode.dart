@@ -30,7 +30,7 @@
 /// What of a mask decides how much of a widget shows.
 ///
 /// ```dart
-/// Mask(fill: Fill.gradient(fade), mode: MaskMode.alpha);
+/// Mask(fill: Fill.gradient(gradient: fade), mode: MaskMode.alpha);
 /// ```
 enum MaskMode {
   /// The opacity of the mask: opaque shows, see-through hides.

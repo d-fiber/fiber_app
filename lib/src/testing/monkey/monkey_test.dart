@@ -35,6 +35,7 @@ import 'package:fiber_app/src/testing/monkey/monkey_report.dart';
 import 'package:fiber_app/src/testing/monkey/settings/monkey_weights.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:fiber_log/write.dart' show LogTag, log;
 
 /// Pumps [widget], then does [steps] random actions on it, and fails on
 /// the first error.
@@ -75,8 +76,8 @@ import 'package:flutter_test/flutter_test.dart';
 /// touched, and with [only], only the widgets it finds are:
 /// `exclude: [find.text('Log out')]` keeps the monkey off the "Log out"
 /// button. Back presses and waits are not filtered. [texts] replaces the
-/// texts typed in fields. With [isLogPrinted], the actions of a passing run are
-/// printed.
+/// texts typed in fields. With [isLogWritten], the actions of a passing run are
+/// written in the logs, tagged `monkey`.
 Future<MonkeyReport> monkeyTest({
   required WidgetTester tester,
   required Widget widget,
@@ -91,7 +92,7 @@ Future<MonkeyReport> monkeyTest({
   bool isCheckingUselessNotifies = false,
   bool isCheckingLeaks = false,
   bool isUnmountingAtEnd = true,
-  bool isLogPrinted = false,
+  bool isLogWritten = false,
 }) async {
   final actualSeed = seed ?? newRandomSeed();
   final monkey = Monkey(
@@ -112,10 +113,12 @@ Future<MonkeyReport> monkeyTest({
   if (failure != null) {
     fail(failure);
   }
-  if (isLogPrinted) {
-    debugPrint(
-      'monkeyTest (seed $actualSeed):\n'
-      '${indentLines(lines: monkey.log, indent: '  ')}',
+  if (isLogWritten) {
+    log.info(
+      message:
+          'monkeyTest (seed $actualSeed):\n'
+          '${indentLines(lines: monkey.log, indent: '  ')}',
+      tag: const LogTag('monkey'),
     );
   }
   return MonkeyReport(seed: actualSeed, log: List.unmodifiable(monkey.log));

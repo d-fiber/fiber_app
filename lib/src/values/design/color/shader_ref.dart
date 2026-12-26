@@ -35,7 +35,7 @@ import 'package:fiber_parity/fiber_parity.dart';
 /// its uniforms, after the size of the area and the time, which Fiber gives first:
 ///
 /// ```dart
-/// Fill.shader(ShaderRef(asset: 'shaders/aurora.frag'), fallback: Fill.color(sky));
+/// Fill.shader(shader: ShaderRef(asset: 'shaders/aurora.frag'), fallback: Fill.color(sky));
 /// ```
 final class ShaderRef with Parity {
   /// The path of the shader in the assets of the app.
