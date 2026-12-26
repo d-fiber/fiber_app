@@ -53,5 +53,5 @@ final class CustomState with Parity {
   const CustomState(this.name);
 
   @override
-  void props(ParityProps props) => props..value('name', name);
+  void props(ParityProps props) => props..value(name: 'name', value: name);
 }

@@ -55,6 +55,6 @@ base mixin HasKeyboard on Style {
   @override
   void props(ParityProps props) {
     super.props(props);
-    props.value('keyboard', keyboard);
+    props.value(name: 'keyboard', value: keyboard);
   }
 }

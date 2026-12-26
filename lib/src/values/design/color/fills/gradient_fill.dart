@@ -113,9 +113,9 @@ final class GradientFill extends Fill {
 
   @override
   void props(ParityProps props) => props
-    ..value('gradient', gradient)
-    ..value('space', space)
-    ..value('hints', hints);
+    ..value(name: 'gradient', value: gradient)
+    ..value(name: 'space', value: space)
+    ..value(name: 'hints', value: hints);
 
   static double _hinted(double progress, double hint) {
     if (hint <= 0) return 1;

@@ -55,6 +55,6 @@ base mixin HasShape on Style {
   @override
   void props(ParityProps props) {
     super.props(props);
-    props.value('shape', shape);
+    props.value(name: 'shape', value: shape);
   }
 }

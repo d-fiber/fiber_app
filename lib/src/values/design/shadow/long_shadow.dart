@@ -54,6 +54,6 @@ final class LongShadow with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('angleTurns', angleTurns)
-    ..value('length', length);
+    ..value(name: 'angleTurns', value: angleTurns)
+    ..value(name: 'length', value: length);
 }

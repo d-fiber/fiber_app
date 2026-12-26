@@ -59,6 +59,6 @@ final class IconGlyph with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('data', data)
-    ..value('scale', scale);
+    ..value(name: 'data', value: data)
+    ..value(name: 'scale', value: scale);
 }

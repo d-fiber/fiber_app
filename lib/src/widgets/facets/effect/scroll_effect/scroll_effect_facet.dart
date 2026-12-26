@@ -97,10 +97,10 @@ final class ScrollEffectFacet with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('parallax', parallax)
-    ..value('phases', phases)
-    ..value('pinning', pinning)
-    ..value('isTitleCollapsed', isTitleCollapsed)
-    ..value('isStretchedOnOverscroll', isStretchedOnOverscroll)
-    ..value('isHiddenOnScroll', isHiddenOnScroll);
+    ..value(name: 'parallax', value: parallax)
+    ..value(name: 'phases', value: phases)
+    ..value(name: 'pinning', value: pinning)
+    ..value(name: 'isTitleCollapsed', value: isTitleCollapsed)
+    ..value(name: 'isStretchedOnOverscroll', value: isStretchedOnOverscroll)
+    ..value(name: 'isHiddenOnScroll', value: isHiddenOnScroll);
 }

@@ -52,5 +52,5 @@ final class ShapeFacet with Parity {
   ShapeFacet merge(ShapeFacet? other) => other == null ? this : ShapeFacet(shape: other.shape ?? shape);
 
   @override
-  void props(ParityProps props) => props..value('shape', shape);
+  void props(ParityProps props) => props..value(name: 'shape', value: shape);
 }

@@ -84,9 +84,9 @@ final class AttentionFacet with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('kind', kind)
-    ..value('interval', interval)
-    ..value('repeatCount', repeatCount)
-    ..value('stopAfter', stopAfter)
-    ..value('isEssential', isEssential);
+    ..value(name: 'kind', value: kind)
+    ..value(name: 'interval', value: interval)
+    ..value(name: 'repeatCount', value: repeatCount)
+    ..value(name: 'stopAfter', value: stopAfter)
+    ..value(name: 'isEssential', value: isEssential);
 }

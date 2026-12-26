@@ -68,7 +68,7 @@ final class Corner with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('kind', kind)
-    ..value('radius', radius)
-    ..value('smoothing', smoothing);
+    ..value(name: 'kind', value: kind)
+    ..value(name: 'radius', value: radius)
+    ..value(name: 'smoothing', value: smoothing);
 }

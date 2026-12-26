@@ -53,5 +53,5 @@ final class CircleShape extends Shape {
   };
 
   @override
-  void props(ParityProps props) => props.value('eccentricity', eccentricity);
+  void props(ParityProps props) => props.value(name: 'eccentricity', value: eccentricity);
 }

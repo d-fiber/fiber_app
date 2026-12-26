@@ -73,7 +73,7 @@ final class SoundFacet with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('rules', rules)
-    ..value('volume', volume)
-    ..value('isSilentModeRespected', isSilentModeRespected);
+    ..value(name: 'rules', value: rules)
+    ..value(name: 'volume', value: volume)
+    ..value(name: 'isSilentModeRespected', value: isSilentModeRespected);
 }

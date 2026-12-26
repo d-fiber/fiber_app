@@ -53,6 +53,6 @@ final class Wave with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('amplitude', amplitude)
-    ..value('wavelength', wavelength);
+    ..value(name: 'amplitude', value: amplitude)
+    ..value(name: 'wavelength', value: wavelength);
 }

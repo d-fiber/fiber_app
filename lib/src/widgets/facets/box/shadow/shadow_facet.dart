@@ -62,6 +62,6 @@ final class ShadowFacet with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('layers', layers)
-    ..value('isKnockedOut', isKnockedOut);
+    ..value(name: 'layers', value: layers)
+    ..value(name: 'isKnockedOut', value: isKnockedOut);
 }

@@ -63,7 +63,7 @@ final class HapticRule with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('trigger', trigger)
-    ..value('kind', kind)
-    ..value('intensity', intensity);
+    ..value(name: 'trigger', value: trigger)
+    ..value(name: 'kind', value: kind)
+    ..value(name: 'intensity', value: intensity);
 }

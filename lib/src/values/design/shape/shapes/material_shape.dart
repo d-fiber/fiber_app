@@ -123,7 +123,7 @@ final class MaterialShape extends Shape {
   };
 
   @override
-  void props(ParityProps props) => props.value('preset', preset);
+  void props(ParityProps props) => props.value(name: 'preset', value: preset);
 
   static const List<Offset> _square = <Offset>[Offset(0, 0), Offset(1, 0), Offset(1, 1), Offset(0, 1)];
 

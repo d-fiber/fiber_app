@@ -55,6 +55,6 @@ base mixin HasTable on Style {
   @override
   void props(ParityProps props) {
     super.props(props);
-    props.value('table', table);
+    props.value(name: 'table', value: table);
   }
 }

@@ -41,5 +41,5 @@ final class ColorAdjustFilter extends ContentFilter {
   ui.ImageFilter toImageFilter() => adjust.toColorFilter();
 
   @override
-  void props(ParityProps props) => props.value('adjust', adjust);
+  void props(ParityProps props) => props.value(name: 'adjust', value: adjust);
 }

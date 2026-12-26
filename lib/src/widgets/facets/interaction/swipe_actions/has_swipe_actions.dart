@@ -55,6 +55,6 @@ base mixin HasSwipeActions on Style {
   @override
   void props(ParityProps props) {
     super.props(props);
-    props.value('swipeActions', swipeActions);
+    props.value(name: 'swipeActions', value: swipeActions);
   }
 }

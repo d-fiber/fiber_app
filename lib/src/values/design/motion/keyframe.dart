@@ -64,7 +64,7 @@ final class Keyframe with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('value', value)
-    ..value('weight', weight)
-    ..value('curve', curve);
+    ..value(name: 'value', value: value)
+    ..value(name: 'weight', value: weight)
+    ..value(name: 'curve', value: curve);
 }

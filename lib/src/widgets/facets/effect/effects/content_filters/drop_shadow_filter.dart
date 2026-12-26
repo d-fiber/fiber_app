@@ -61,7 +61,7 @@ final class DropShadowFilter extends ContentFilter {
 
   @override
   void props(ParityProps props) => props
-    ..value('color', color)
-    ..value('offset', offset)
-    ..value('blurSigma', blurSigma);
+    ..value(name: 'color', value: color)
+    ..value(name: 'offset', value: offset)
+    ..value(name: 'blurSigma', value: blurSigma);
 }

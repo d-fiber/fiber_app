@@ -81,9 +81,9 @@ final class NotchShape extends Shape {
 
   @override
   void props(ParityProps props) => props
-    ..value('host', host)
-    ..value('guest', guest)
-    ..value('guestSize', guestSize)
-    ..value('guestAlignment', guestAlignment)
-    ..value('margin', margin);
+    ..value(name: 'host', value: host)
+    ..value(name: 'guest', value: guest)
+    ..value(name: 'guestSize', value: guestSize)
+    ..value(name: 'guestAlignment', value: guestAlignment)
+    ..value(name: 'margin', value: margin);
 }

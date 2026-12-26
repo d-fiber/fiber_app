@@ -144,16 +144,16 @@ final class FocusRingFacet with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('color', color)
-    ..value('fill', fill)
-    ..value('width', width)
-    ..value('offset', offset)
-    ..value('shape', shape)
-    ..value('style', style)
-    ..value('isShownForPointerFocus', isShownForPointerFocus)
-    ..value('motion', motion)
-    ..value('innerColor', innerColor)
-    ..value('innerWidth', innerWidth)
-    ..value('blurRadius', blurRadius)
-    ..value('trigger', trigger);
+    ..value(name: 'color', value: color)
+    ..value(name: 'fill', value: fill)
+    ..value(name: 'width', value: width)
+    ..value(name: 'offset', value: offset)
+    ..value(name: 'shape', value: shape)
+    ..value(name: 'style', value: style)
+    ..value(name: 'isShownForPointerFocus', value: isShownForPointerFocus)
+    ..value(name: 'motion', value: motion)
+    ..value(name: 'innerColor', value: innerColor)
+    ..value(name: 'innerWidth', value: innerWidth)
+    ..value(name: 'blurRadius', value: blurRadius)
+    ..value(name: 'trigger', value: trigger);
 }

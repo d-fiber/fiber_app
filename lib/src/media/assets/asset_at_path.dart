@@ -46,5 +46,5 @@ abstract base class AssetAtPath with Parity {
   const AssetAtPath(this.path);
 
   @override
-  void props(ParityProps props) => props.value('path', path);
+  void props(ParityProps props) => props.value(name: 'path', value: path);
 }

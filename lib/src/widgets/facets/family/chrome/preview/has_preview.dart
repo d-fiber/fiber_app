@@ -55,6 +55,6 @@ base mixin HasPreview on Style {
   @override
   void props(ParityProps props) {
     super.props(props);
-    props.value('preview', preview);
+    props.value(name: 'preview', value: preview);
   }
 }

@@ -56,6 +56,6 @@ final class RepeatWhileHeld with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('delay', delay)
-    ..value('interval', interval);
+    ..value(name: 'delay', value: delay)
+    ..value(name: 'interval', value: interval);
 }

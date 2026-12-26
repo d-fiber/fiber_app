@@ -171,12 +171,12 @@ final class ThemeColor with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('light', light)
-    ..value('dark', dark)
-    ..value('mediumContrast', mediumContrast)
-    ..value('highContrast', highContrast)
-    ..value('elevated', elevated)
-    ..value('isDynamicAccent', isDynamicAccent);
+    ..value(name: 'light', value: light)
+    ..value(name: 'dark', value: dark)
+    ..value(name: 'mediumContrast', value: mediumContrast)
+    ..value(name: 'highContrast', value: highContrast)
+    ..value(name: 'elevated', value: elevated)
+    ..value(name: 'isDynamicAccent', value: isDynamicAccent);
 
   static Color _faded({required Color color, required double opacity}) => color.withValues(alpha: color.a * opacity);
 }

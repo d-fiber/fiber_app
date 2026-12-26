@@ -80,8 +80,8 @@ final class PointerFacet with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('cursor', cursor)
-    ..value('tooltip', tooltip)
-    ..value('isOpaque', isOpaque)
-    ..value('isContextMenuEnabled', isContextMenuEnabled);
+    ..value(name: 'cursor', value: cursor)
+    ..value(name: 'tooltip', value: tooltip)
+    ..value(name: 'isOpaque', value: isOpaque)
+    ..value(name: 'isContextMenuEnabled', value: isContextMenuEnabled);
 }

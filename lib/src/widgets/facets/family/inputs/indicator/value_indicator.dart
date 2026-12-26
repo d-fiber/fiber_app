@@ -79,8 +79,8 @@ final class ValueIndicator with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('shape', shape)
-    ..value('background', background)
-    ..value('textStyle', textStyle)
-    ..value('visibility', visibility);
+    ..value(name: 'shape', value: shape)
+    ..value(name: 'background', value: background)
+    ..value(name: 'textStyle', value: textStyle)
+    ..value(name: 'visibility', value: visibility);
 }

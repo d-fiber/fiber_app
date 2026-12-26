@@ -66,6 +66,6 @@ final class StepsEasing extends Easing {
 
   @override
   void props(ParityProps props) => props
-    ..value('count', count)
-    ..value('jump', jump);
+    ..value(name: 'count', value: count)
+    ..value(name: 'jump', value: jump);
 }

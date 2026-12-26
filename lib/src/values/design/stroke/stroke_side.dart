@@ -164,15 +164,15 @@ final class StrokeSide with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('fill', fill)
-    ..value('width', width)
-    ..value('style', style)
-    ..value('align', align)
-    ..value('dashPattern', dashPattern)
-    ..value('dashOffset', dashOffset)
-    ..value('cap', cap)
-    ..value('join', join)
-    ..value('miterLimit', miterLimit)
-    ..value('isHairline', isHairline)
-    ..value('wave', wave);
+    ..value(name: 'fill', value: fill)
+    ..value(name: 'width', value: width)
+    ..value(name: 'style', value: style)
+    ..value(name: 'align', value: align)
+    ..value(name: 'dashPattern', value: dashPattern)
+    ..value(name: 'dashOffset', value: dashOffset)
+    ..value(name: 'cap', value: cap)
+    ..value(name: 'join', value: join)
+    ..value(name: 'miterLimit', value: miterLimit)
+    ..value(name: 'isHairline', value: isHairline)
+    ..value(name: 'wave', value: wave);
 }

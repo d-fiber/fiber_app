@@ -125,7 +125,7 @@ void main() {
       cart.pay();
 
       // Assert
-      final entry = Logan.logs.ofCurrentRun.value.single;
+      final entry = Logan.logs.currentRun.value.single;
       expect(entry.message, 'Cart paid.');
       expect(entry.tag, const LogTag('cart'));
       expect(entry.data, {'action': 'paid'});

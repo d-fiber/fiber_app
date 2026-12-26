@@ -82,10 +82,10 @@ final class PatternFill extends Fill {
 
   @override
   void props(ParityProps props) => props
-    ..value('kind', kind)
-    ..value('color', color)
-    ..value('background', background)
-    ..value('spacing', spacing)
-    ..value('thickness', thickness)
-    ..value('angleTurns', angleTurns);
+    ..value(name: 'kind', value: kind)
+    ..value(name: 'color', value: color)
+    ..value(name: 'background', value: background)
+    ..value(name: 'spacing', value: spacing)
+    ..value(name: 'thickness', value: thickness)
+    ..value(name: 'angleTurns', value: angleTurns);
 }

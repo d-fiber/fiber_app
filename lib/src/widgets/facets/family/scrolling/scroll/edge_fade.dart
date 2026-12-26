@@ -76,8 +76,8 @@ final class EdgeFade with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('size', size)
-    ..value('isStartFaded', isStartFaded)
-    ..value('isEndFaded', isEndFaded)
-    ..value('style', style);
+    ..value(name: 'size', value: size)
+    ..value(name: 'isStartFaded', value: isStartFaded)
+    ..value(name: 'isEndFaded', value: isEndFaded)
+    ..value(name: 'style', value: style);
 }

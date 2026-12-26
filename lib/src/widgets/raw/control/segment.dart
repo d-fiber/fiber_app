@@ -57,7 +57,7 @@ final class Segment with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('label', label)
-    ..value('icon', icon)
-    ..value('tooltip', tooltip);
+    ..value(name: 'label', value: label)
+    ..value(name: 'icon', value: icon)
+    ..value(name: 'tooltip', value: tooltip);
 }

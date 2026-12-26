@@ -52,6 +52,6 @@ final class MatrixFilter extends ContentFilter {
 
   @override
   void props(ParityProps props) => props
-    ..value('matrix4', matrix4)
-    ..value('filterQuality', filterQuality);
+    ..value(name: 'matrix4', value: matrix4)
+    ..value(name: 'filterQuality', value: filterQuality);
 }

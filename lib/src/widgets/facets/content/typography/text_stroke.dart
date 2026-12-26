@@ -55,6 +55,6 @@ final class TextStroke with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('color', color)
-    ..value('width', width);
+    ..value(name: 'color', value: color)
+    ..value(name: 'width', value: width);
 }

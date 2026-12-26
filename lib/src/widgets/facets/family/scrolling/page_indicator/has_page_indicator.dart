@@ -55,6 +55,6 @@ base mixin HasPageIndicator on Style {
   @override
   void props(ParityProps props) {
     super.props(props);
-    props.value('pageIndicator', pageIndicator);
+    props.value(name: 'pageIndicator', value: pageIndicator);
   }
 }

@@ -146,12 +146,12 @@ final class StarShape extends Shape {
 
   @override
   void props(ParityProps props) => props
-    ..value('points', points)
-    ..value('innerRadiusRatio', innerRadiusRatio)
-    ..value('rotationTurns', rotationTurns)
-    ..value('pointRounding', pointRounding)
-    ..value('valleyRounding', valleyRounding)
-    ..value('squash', squash)
-    ..value('smoothing', smoothing)
-    ..value('perVertexRounding', perVertexRounding);
+    ..value(name: 'points', value: points)
+    ..value(name: 'innerRadiusRatio', value: innerRadiusRatio)
+    ..value(name: 'rotationTurns', value: rotationTurns)
+    ..value(name: 'pointRounding', value: pointRounding)
+    ..value(name: 'valleyRounding', value: valleyRounding)
+    ..value(name: 'squash', value: squash)
+    ..value(name: 'smoothing', value: smoothing)
+    ..value(name: 'perVertexRounding', value: perVertexRounding);
 }

@@ -121,7 +121,7 @@ final class GenAssetCsvFile extends GenAssetFile<GenAssetCsv> {
   @override
   void props(ParityProps props) {
     super.props(props);
-    props.value('delimiter', delimiter);
+    props.value(name: 'delimiter', value: delimiter);
   }
 }
 

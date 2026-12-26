@@ -69,7 +69,7 @@ final class ShaderRef with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('asset', asset)
-    ..value('uniforms', uniforms)
-    ..value('isTimeAnimated', isTimeAnimated);
+    ..value(name: 'asset', value: asset)
+    ..value(name: 'uniforms', value: uniforms)
+    ..value(name: 'isTimeAnimated', value: isTimeAnimated);
 }

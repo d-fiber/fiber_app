@@ -193,9 +193,9 @@ final class _MorphPath extends ShapePath {
 
   @override
   void props(ParityProps props) => props
-    ..value('from', from)
-    ..value('to', to)
-    ..value('t', t);
+    ..value(name: 'from', value: from)
+    ..value(name: 'to', value: to)
+    ..value(name: 't', value: t);
 }
 
 /// The border of a shape Flutter has no border for: it draws the outline

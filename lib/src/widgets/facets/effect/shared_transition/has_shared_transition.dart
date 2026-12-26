@@ -55,6 +55,6 @@ base mixin HasSharedTransition on Style {
   @override
   void props(ParityProps props) {
     super.props(props);
-    props.value('sharedTransition', sharedTransition);
+    props.value(name: 'sharedTransition', value: sharedTransition);
   }
 }

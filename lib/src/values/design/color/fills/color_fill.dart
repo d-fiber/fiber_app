@@ -41,7 +41,7 @@ final class ColorFill extends Fill {
   bool get isVisible => color.a > 0;
 
   @override
-  void props(ParityProps props) => props.value('color', color);
+  void props(ParityProps props) => props.value(name: 'color', value: color);
 
   @override
   Fill? _blendWith(Fill other, double t) => switch (other) {

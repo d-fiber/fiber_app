@@ -90,9 +90,9 @@ final class SystemBarsFacet with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('statusBarIconBrightness', statusBarIconBrightness)
-    ..value('navigationBarColor', navigationBarColor)
-    ..value('navigationBarIconBrightness', navigationBarIconBrightness)
-    ..value('isContrastEnforced', isContrastEnforced)
-    ..value('isEdgeToEdge', isEdgeToEdge);
+    ..value(name: 'statusBarIconBrightness', value: statusBarIconBrightness)
+    ..value(name: 'navigationBarColor', value: navigationBarColor)
+    ..value(name: 'navigationBarIconBrightness', value: navigationBarIconBrightness)
+    ..value(name: 'isContrastEnforced', value: isContrastEnforced)
+    ..value(name: 'isEdgeToEdge', value: isEdgeToEdge);
 }

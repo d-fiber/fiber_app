@@ -55,6 +55,6 @@ final class StopIndicator with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('color', color)
-    ..value('radius', radius);
+    ..value(name: 'color', value: color)
+    ..value(name: 'radius', value: radius);
 }

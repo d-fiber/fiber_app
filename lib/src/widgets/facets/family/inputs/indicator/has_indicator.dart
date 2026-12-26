@@ -55,6 +55,6 @@ base mixin HasIndicator on Style {
   @override
   void props(ParityProps props) {
     super.props(props);
-    props.value('indicator', indicator);
+    props.value(name: 'indicator', value: indicator);
   }
 }

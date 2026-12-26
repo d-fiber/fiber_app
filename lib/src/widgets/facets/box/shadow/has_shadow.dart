@@ -55,6 +55,6 @@ base mixin HasShadow on Style {
   @override
   void props(ParityProps props) {
     super.props(props);
-    props.value('shadow', shadow);
+    props.value(name: 'shadow', value: shadow);
   }
 }

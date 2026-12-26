@@ -48,6 +48,6 @@ final class InitialsPlaceholder extends ImagePlaceholder {
 
   @override
   void props(ParityProps props) => props
-    ..value('textStyle', textStyle)
-    ..value('fill', fill);
+    ..value(name: 'textStyle', value: textStyle)
+    ..value(name: 'fill', value: fill);
 }

@@ -169,19 +169,19 @@ final class MotionFacet with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('spatial', spatial)
-    ..value('effects', effects)
-    ..value('properties', properties)
-    ..value('appear', appear)
-    ..value('disappear', disappear)
-    ..value('contentSwap', contentSwap)
-    ..value('sizeChange', sizeChange)
-    ..value('contentSwapKind', contentSwapKind)
-    ..value('reducedMotion', reducedMotion)
-    ..value('stagger', stagger)
-    ..value('appearFrom', appearFrom)
-    ..value('disappearTo', disappearTo)
-    ..value('isEssential', isEssential)
-    ..value('progressMotion', progressMotion)
-    ..value('pathMotion', pathMotion);
+    ..value(name: 'spatial', value: spatial)
+    ..value(name: 'effects', value: effects)
+    ..value(name: 'properties', value: properties)
+    ..value(name: 'appear', value: appear)
+    ..value(name: 'disappear', value: disappear)
+    ..value(name: 'contentSwap', value: contentSwap)
+    ..value(name: 'sizeChange', value: sizeChange)
+    ..value(name: 'contentSwapKind', value: contentSwapKind)
+    ..value(name: 'reducedMotion', value: reducedMotion)
+    ..value(name: 'stagger', value: stagger)
+    ..value(name: 'appearFrom', value: appearFrom)
+    ..value(name: 'disappearTo', value: disappearTo)
+    ..value(name: 'isEssential', value: isEssential)
+    ..value(name: 'progressMotion', value: progressMotion)
+    ..value(name: 'pathMotion', value: pathMotion);
 }

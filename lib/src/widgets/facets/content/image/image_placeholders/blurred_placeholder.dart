@@ -42,5 +42,5 @@ final class BlurredPlaceholder extends ImagePlaceholder {
       BlurredPlaceholder(fadeMotion: fadeMotion == null ? this.fadeMotion : fadeMotion());
 
   @override
-  void props(ParityProps props) => props..value('fadeMotion', fadeMotion);
+  void props(ParityProps props) => props..value(name: 'fadeMotion', value: fadeMotion);
 }

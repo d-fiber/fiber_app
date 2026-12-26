@@ -63,7 +63,7 @@ final class Mask with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('fill', fill)
-    ..value('mode', mode)
-    ..value('composite', composite);
+    ..value(name: 'fill', value: fill)
+    ..value(name: 'mode', value: mode)
+    ..value(name: 'composite', value: composite);
 }

@@ -332,12 +332,12 @@ final class ColorAdjust with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('brightness', brightness)
-    ..value('contrast', contrast)
-    ..value('saturation', saturation)
-    ..value('hueRotateTurns', hueRotateTurns)
-    ..value('grayscale', grayscale)
-    ..value('sepia', sepia)
-    ..value('invert', invert)
-    ..value('opacity', opacity);
+    ..value(name: 'brightness', value: brightness)
+    ..value(name: 'contrast', value: contrast)
+    ..value(name: 'saturation', value: saturation)
+    ..value(name: 'hueRotateTurns', value: hueRotateTurns)
+    ..value(name: 'grayscale', value: grayscale)
+    ..value(name: 'sepia', value: sepia)
+    ..value(name: 'invert', value: invert)
+    ..value(name: 'opacity', value: opacity);
 }

@@ -55,6 +55,6 @@ base mixin HasRefresh on Style {
   @override
   void props(ParityProps props) {
     super.props(props);
-    props.value('refresh', refresh);
+    props.value(name: 'refresh', value: refresh);
   }
 }

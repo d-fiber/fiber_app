@@ -55,6 +55,6 @@ base mixin HasHaptics on Style {
   @override
   void props(ParityProps props) {
     super.props(props);
-    props.value('haptics', haptics);
+    props.value(name: 'haptics', value: haptics);
   }
 }

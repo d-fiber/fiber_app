@@ -157,14 +157,14 @@ final class ShadowLayer with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('color', color)
-    ..value('fill', fill)
-    ..value('offset', offset)
-    ..value('blurRadius', blurRadius)
-    ..value('spreadRadius', spreadRadius)
-    ..value('blurStyle', blurStyle)
-    ..value('blendMode', blendMode)
-    ..value('isInner', isInner)
-    ..value('isKnockedOut', isKnockedOut)
-    ..value('longShadow', longShadow);
+    ..value(name: 'color', value: color)
+    ..value(name: 'fill', value: fill)
+    ..value(name: 'offset', value: offset)
+    ..value(name: 'blurRadius', value: blurRadius)
+    ..value(name: 'spreadRadius', value: spreadRadius)
+    ..value(name: 'blurStyle', value: blurStyle)
+    ..value(name: 'blendMode', value: blendMode)
+    ..value(name: 'isInner', value: isInner)
+    ..value(name: 'isKnockedOut', value: isKnockedOut)
+    ..value(name: 'longShadow', value: longShadow);
 }

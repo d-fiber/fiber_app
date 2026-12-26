@@ -55,8 +55,8 @@ final class CubicEasing extends Easing {
 
   @override
   void props(ParityProps props) => props
-    ..value('x1', x1)
-    ..value('y1', y1)
-    ..value('x2', x2)
-    ..value('y2', y2);
+    ..value(name: 'x1', value: x1)
+    ..value(name: 'y1', value: y1)
+    ..value(name: 'x2', value: x2)
+    ..value(name: 'y2', value: y2);
 }

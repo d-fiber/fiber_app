@@ -55,6 +55,6 @@ base mixin HasSeparator on Style {
   @override
   void props(ParityProps props) {
     super.props(props);
-    props.value('separator', separator);
+    props.value(name: 'separator', value: separator);
   }
 }

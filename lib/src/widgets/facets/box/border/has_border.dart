@@ -55,6 +55,6 @@ base mixin HasBorder on Style {
   @override
   void props(ParityProps props) {
     super.props(props);
-    props.value('border', border);
+    props.value(name: 'border', value: border);
   }
 }

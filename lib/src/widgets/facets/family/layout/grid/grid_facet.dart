@@ -144,16 +144,16 @@ final class GridFacet with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('columns', columns)
-    ..value('minItemWidth', minItemWidth)
-    ..value('columnTracks', columnTracks)
-    ..value('rowTracks', rowTracks)
-    ..value('rowGap', rowGap)
-    ..value('columnGap', columnGap)
-    ..value('areas', areas)
-    ..value('isMasonry', isMasonry)
-    ..value('itemAspectRatio', itemAspectRatio)
-    ..value('columnSpan', columnSpan)
-    ..value('rowSpan', rowSpan)
-    ..value('area', area);
+    ..value(name: 'columns', value: columns)
+    ..value(name: 'minItemWidth', value: minItemWidth)
+    ..value(name: 'columnTracks', value: columnTracks)
+    ..value(name: 'rowTracks', value: rowTracks)
+    ..value(name: 'rowGap', value: rowGap)
+    ..value(name: 'columnGap', value: columnGap)
+    ..value(name: 'areas', value: areas)
+    ..value(name: 'isMasonry', value: isMasonry)
+    ..value(name: 'itemAspectRatio', value: itemAspectRatio)
+    ..value(name: 'columnSpan', value: columnSpan)
+    ..value(name: 'rowSpan', value: rowSpan)
+    ..value(name: 'area', value: area);
 }

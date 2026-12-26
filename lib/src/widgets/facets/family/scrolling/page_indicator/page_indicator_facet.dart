@@ -106,11 +106,11 @@ final class PageIndicatorFacet with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('dotSize', dotSize)
-    ..value('activeDotSize', activeDotSize)
-    ..value('dotSpacing', dotSpacing)
-    ..value('dotShape', dotShape)
-    ..value('dotFill', dotFill)
-    ..value('effect', effect)
-    ..value('maxVisibleDots', maxVisibleDots);
+    ..value(name: 'dotSize', value: dotSize)
+    ..value(name: 'activeDotSize', value: activeDotSize)
+    ..value(name: 'dotSpacing', value: dotSpacing)
+    ..value(name: 'dotShape', value: dotShape)
+    ..value(name: 'dotFill', value: dotFill)
+    ..value(name: 'effect', value: effect)
+    ..value(name: 'maxVisibleDots', value: maxVisibleDots);
 }

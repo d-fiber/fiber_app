@@ -61,7 +61,7 @@ final class SpringMotion extends MotionSpec {
 
   @override
   void props(ParityProps props) => props
-    ..value('duration', duration)
-    ..value('bounce', bounce)
-    ..value('delay', delay);
+    ..value(name: 'duration', value: duration)
+    ..value(name: 'bounce', value: bounce)
+    ..value(name: 'delay', value: delay);
 }

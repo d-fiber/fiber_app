@@ -104,7 +104,7 @@ final class Localization with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('locale', locale)
-    ..value('supportedLocales', supportedLocales)
-    ..value('delegates', delegates);
+    ..value(name: 'locale', value: locale)
+    ..value(name: 'supportedLocales', value: supportedLocales)
+    ..value(name: 'delegates', value: delegates);
 }

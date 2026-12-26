@@ -53,6 +53,6 @@ final class Part<P extends Enum> with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('name', name)
-    ..value('style', style);
+    ..value(name: 'name', value: name)
+    ..value(name: 'style', value: style);
 }

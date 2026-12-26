@@ -103,11 +103,11 @@ final class SwipeActionsFacet with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('revealMode', revealMode)
-    ..value('isFullSwipeEnabled', isFullSwipeEnabled)
-    ..value('fullSwipeThreshold', fullSwipeThreshold)
-    ..value('actionExtent', actionExtent)
-    ..value('motion', motion)
-    ..value('isClosedOnScroll', isClosedOnScroll)
-    ..value('isClosedOnOtherOpen', isClosedOnOtherOpen);
+    ..value(name: 'revealMode', value: revealMode)
+    ..value(name: 'isFullSwipeEnabled', value: isFullSwipeEnabled)
+    ..value(name: 'fullSwipeThreshold', value: fullSwipeThreshold)
+    ..value(name: 'actionExtent', value: actionExtent)
+    ..value(name: 'motion', value: motion)
+    ..value(name: 'isClosedOnScroll', value: isClosedOnScroll)
+    ..value(name: 'isClosedOnOtherOpen', value: isClosedOnOtherOpen);
 }

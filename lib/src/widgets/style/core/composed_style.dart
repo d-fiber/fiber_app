@@ -77,7 +77,7 @@ abstract base class ComposedStyle<P extends Enum> extends Style {
   @override
   void props(ParityProps props) {
     super.props(props);
-    props.value('parts', parts);
+    props.value(name: 'parts', value: parts);
   }
 
   /// The context a part is resolved in: the context of the whole widget, with the states of the part joined to its

@@ -53,7 +53,7 @@ final class RepeatMotion extends MotionSpec {
 
   @override
   void props(ParityProps props) => props
-    ..value('spec', spec)
-    ..value('count', count)
-    ..value('isReversed', isReversed);
+    ..value(name: 'spec', value: spec)
+    ..value(name: 'count', value: count)
+    ..value(name: 'isReversed', value: isReversed);
 }

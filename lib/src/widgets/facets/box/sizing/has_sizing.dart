@@ -55,6 +55,6 @@ base mixin HasSizing on Style {
   @override
   void props(ParityProps props) {
     super.props(props);
-    props.value('sizing', sizing);
+    props.value(name: 'sizing', value: sizing);
   }
 }

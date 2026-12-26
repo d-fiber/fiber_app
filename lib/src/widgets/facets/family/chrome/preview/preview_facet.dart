@@ -84,9 +84,9 @@ final class PreviewFacet with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('liftScale', liftScale)
-    ..value('background', background)
-    ..value('previewShape', previewShape)
-    ..value('motion', motion)
-    ..value('isMenuAttached', isMenuAttached);
+    ..value(name: 'liftScale', value: liftScale)
+    ..value(name: 'background', value: background)
+    ..value(name: 'previewShape', value: previewShape)
+    ..value(name: 'motion', value: motion)
+    ..value(name: 'isMenuAttached', value: isMenuAttached);
 }

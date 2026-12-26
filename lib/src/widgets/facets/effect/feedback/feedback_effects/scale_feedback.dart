@@ -46,6 +46,6 @@ final class ScaleFeedback extends FeedbackEffect {
 
   @override
   void props(ParityProps props) => props
-    ..value('scale', scale)
-    ..value('motion', motion);
+    ..value(name: 'scale', value: scale)
+    ..value(name: 'motion', value: motion);
 }

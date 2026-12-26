@@ -38,5 +38,5 @@ final class ThemedMotion extends MotionSpec {
   const ThemedMotion(this.token);
 
   @override
-  void props(ParityProps props) => props.value('token', token);
+  void props(ParityProps props) => props.value(name: 'token', value: token);
 }

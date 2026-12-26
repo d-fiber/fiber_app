@@ -66,7 +66,7 @@ final class Barrier with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('fill', fill)
-    ..value('blurSigma', blurSigma)
-    ..value('isDismissible', isDismissible);
+    ..value(name: 'fill', value: fill)
+    ..value(name: 'blurSigma', value: blurSigma)
+    ..value(name: 'isDismissible', value: isDismissible);
 }

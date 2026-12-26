@@ -72,8 +72,8 @@ final class MeshGradient with Parity {
 
   @override
   void props(ParityProps props) => props
-    ..value('columns', columns)
-    ..value('rows', rows)
-    ..value('points', points)
-    ..value('colors', colors);
+    ..value(name: 'columns', value: columns)
+    ..value(name: 'rows', value: rows)
+    ..value(name: 'points', value: points)
+    ..value(name: 'colors', value: colors);
 }

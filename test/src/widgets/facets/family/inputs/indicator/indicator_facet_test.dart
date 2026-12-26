@@ -4289,5 +4289,5 @@ final class _Square extends ShapePath {
   Path pathOf(Rect rect, {TextDirection? textDirection}) => Path()..addRect(rect.deflate(inset));
 
   @override
-  void props(ParityProps props) => props.value('inset', inset);
+  void props(ParityProps props) => props.value(name: 'inset', value: inset);
 }
