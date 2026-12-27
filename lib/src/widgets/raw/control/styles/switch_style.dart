@@ -50,20 +50,9 @@ import 'package:fiber_app/src/widgets/facets/interaction/pointer/pointer_facet.d
 import 'package:fiber_app/src/widgets/facets/interaction/sound/has_sound.dart';
 import 'package:fiber_app/src/widgets/facets/interaction/sound/sound_facet.dart';
 import 'package:fiber_app/src/widgets/raw/control/styles/control_part_style.dart';
+import 'package:fiber_app/src/widgets/raw/control/styles/switch_part.dart';
 import 'package:fiber_app/src/widgets/style/core/composed_style.dart';
 import 'package:fiber_app/src/widgets/style/core/part.dart';
-
-/// The parts of a [SwitchStyle].
-enum SwitchPart {
-  /// The track the thumb slides along, filled once the switch is on.
-  track,
-
-  /// The thumb, at the start of the track when off and at its end when on.
-  thumb,
-
-  /// The marks of on and off on the track, shown when the indicator asks for them.
-  mark,
-}
 
 /// The style of a switch: its track, its thumb and the marks of on and off, how it moves, vibrates and answers.
 final class SwitchStyle extends ComposedStyle<SwitchPart>
