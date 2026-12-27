@@ -1,3 +1,27 @@
+## 12.0.0
+
+Moves the packages fiber_app re-exports to their latest major versions, which follow the lifecycle of the naming guide, and turns on `fiber_app_lints` 7 in `lints.yaml`.
+
+### Breaking changes
+
+* `fiber_observable` 5.0.0, re-exported: the mixin `Initializable` is removed. A class that lives once per process keeps `initialize`, `isInitialized` and `dispose` as statics; a class with several instances gives a ready instance from a static `initialize`, with `dispose` and `isDisposed` on it. The default message of `NotInitializedError` names the static to await, as `await Database.initialize() first`.
+* `lints.yaml` turns on `fiber_app_lints` 7.0.0, whose rules of the naming guide, `no_watch_word`, `no_scoped_verb`, `root_selectors`, `initialized_flag` and `no_open_word`, are on by default: an app that includes `package:fiber_app/lints.yaml` and was clean on 11 can get new findings. An app not ready for one turns it off under the `diagnostics:` of the plugin.
+* `fiber_app_network_media` 3.0.0, re-exported, with `startNetworkImageCacheForTest` from `package:fiber_app/testing.dart`: `NetworkImageCache.dispose` leaves the database of the app open for the other packages, since only `Database.dispose()` of `fiber_database` 4 closes it, and the cache sets the database up with `Database.initialize` when no package did it before. A test that starts the cache disposes of the database too.
+* `fiber_app_analytika` 2.2.0, re-exported, moves to `fiber_analytika` 4.0.0 and `fiber_observable` 5.0.0.
+
+| Before | Now |
+| --- | --- |
+| `class X with Initializable`, `x.isInitialized`, `initializing(...)`, `disposing(...)`, `checkInitialized()` | statics on the class, `X.initialize(...)`, `X.isInitialized`, `X.dispose()`, or `final x = await X.initialize(...)` and `x.dispose()` for a class with several instances |
+| `NotInitializedError` message `await initialize() first` | `await <name>.initialize() first` |
+| `include: package:fiber_app/lints.yaml` with `fiber_app_lints` 6 | the same include, with `fiber_app_lints` 7 and its five rules of the naming guide on |
+| `tearDown(NetworkImageCache.dispose)` | `tearDown(() async { await NetworkImageCache.dispose(); await Database.dispose(); })` |
+
+### Changes
+
+* `SwitchPart`, `CheckboxPart`, `RadioPart` and `SegmentedControlPart` each have a file of their own, next to their style, and are exported by the same libraries: an import of `package:fiber_app/mobile.dart`, `desktop.dart` or `web.dart` keeps working.
+* Requires `fiber_app_analytika` 2.2.0, `fiber_app_lints` 7.0.0, `fiber_app_network_media` 3.0.0, `fiber_lint` 2.0.2, `fiber_log` 6.0.0 and `fiber_observable` 5.0.0 or later, their latest versions.
+* The analysis of the package runs `fiber_lint` 2.0.2 as its only plugin, and the code that breaks the provider rules of `fiber_app_lints` on purpose moves from `example/lints` to `.corpus/lints`, a package left out of the published archive.
+
 ## 11.0.2
 
 * Requires `fiber_app_analytika` 2.1.1, `fiber_app_lints` 6.0.2, `fiber_app_network_media` 2.2.2 and `fiber_log` 5.0.1 or later, their latest versions.

@@ -62,15 +62,15 @@ final class _CartLogsWriter extends LogGroupWriter implements _CartLogs {
 }
 
 final class _CartState {
-  int opens = 0;
+  int shows = 0;
 }
 
 final class _CartViewModel extends ProviderNotifier<_CartState> {
   _CartViewModel() : super(_CartState());
 
-  void open() {
-    state.opens += 1;
-    log.cart.changed(action: 'opened');
+  void show() {
+    state.shows += 1;
+    log.cart.changed(action: 'shown');
     notifyListeners();
   }
 }
@@ -84,7 +84,7 @@ final class _CartView extends StatelessWidget {
   Widget build(BuildContext context) => MaterialApp(
     home: Tracked(
       id: const AnalytikaId('open_cart'),
-      child: TextButton(onPressed: viewModel.open, child: const Text('cart')),
+      child: TextButton(onPressed: viewModel.show, child: const Text('cart')),
     ),
   );
 }
@@ -129,7 +129,7 @@ void main() {
 
     // Assert
     expect(tester.takeException(), isNull);
-    expect(viewModel.state.opens, 1);
+    expect(viewModel.state.shows, 1);
   });
 
   test('of log, the library exports the log messages and nothing else', () {

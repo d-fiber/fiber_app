@@ -194,7 +194,7 @@ void main() {
           build: () => _ParentVM(true),
           actions: [
             NotifierAction(name: 'inc', run: (notifier, _) => notifier.inc()),
-            NotifierAction(name: 'open', run: (notifier, _) => notifier.open()),
+            NotifierAction(name: 'addChild', run: (notifier, _) => notifier.addChild()),
           ],
           isCheckingLeaks: true,
           seed: 1,
@@ -205,7 +205,7 @@ void main() {
         expect(failure.reason, 'leak after dispose (isCheckingLeaks)');
         expect(failure.details, contains('ChildVM#'));
         expect(failure.details, contains('was created and never disposed'));
-        expect(failure.sequence, ['open']);
+        expect(failure.sequence, ['addChild']);
       });
 
       test('a dispose() without super.dispose() fails', () async {
@@ -231,7 +231,7 @@ void main() {
           build: _ParentVM.new,
           actions: [
             NotifierAction(name: 'inc', run: (notifier, _) => notifier.inc()),
-            NotifierAction(name: 'open', run: (notifier, _) => notifier.open()),
+            NotifierAction(name: 'addChild', run: (notifier, _) => notifier.addChild()),
           ],
           isCheckingLeaks: true,
           runs: 20,
@@ -246,7 +246,7 @@ void main() {
         // Act
         final result = await findNotifierModelFailure<_ParentVM>(
           build: () => _ParentVM(true),
-          actions: [NotifierAction(name: 'open', run: (notifier, _) => notifier.open())],
+          actions: [NotifierAction(name: 'addChild', run: (notifier, _) => notifier.addChild())],
           runs: 5,
           seed: 1,
         );
@@ -367,7 +367,7 @@ final class _ChildVM extends ProviderNotifier<int> {
   }
 }
 
-/// Opens child notifiers; with [isLeaking], forgets to dispose them.
+/// Adds child notifiers; with [isLeaking], forgets to dispose them.
 final class _ParentVM extends ProviderNotifier<List<_ChildVM>> {
   final bool isLeaking;
   final _ticks = StreamController<int>.broadcast();
@@ -380,7 +380,7 @@ final class _ParentVM extends ProviderNotifier<List<_ChildVM>> {
     notifyListeners();
   }
 
-  void open() {
+  void addChild() {
     state.add(_ChildVM(_ticks.stream));
     notifyListeners();
   }

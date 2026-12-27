@@ -49,18 +49,10 @@ import 'package:fiber_app/src/widgets/facets/interaction/pointer/has_pointer.dar
 import 'package:fiber_app/src/widgets/facets/interaction/pointer/pointer_facet.dart';
 import 'package:fiber_app/src/widgets/facets/interaction/sound/has_sound.dart';
 import 'package:fiber_app/src/widgets/facets/interaction/sound/sound_facet.dart';
+import 'package:fiber_app/src/widgets/raw/control/styles/checkbox_part.dart';
 import 'package:fiber_app/src/widgets/raw/control/styles/control_part_style.dart';
 import 'package:fiber_app/src/widgets/style/core/composed_style.dart';
 import 'package:fiber_app/src/widgets/style/core/part.dart';
-
-/// The parts of a [CheckboxStyle].
-enum CheckboxPart {
-  /// The box, filled once the checkbox is checked.
-  track,
-
-  /// The mark drawn in the box, a check or the dash of a mixed value; its fill is the color of the line.
-  mark,
-}
 
 /// The style of a checkbox: its box, its mark, how it moves, vibrates and answers.
 final class CheckboxStyle extends ComposedStyle<CheckboxPart>

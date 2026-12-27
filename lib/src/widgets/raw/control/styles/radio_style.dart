@@ -50,17 +50,9 @@ import 'package:fiber_app/src/widgets/facets/interaction/pointer/pointer_facet.d
 import 'package:fiber_app/src/widgets/facets/interaction/sound/has_sound.dart';
 import 'package:fiber_app/src/widgets/facets/interaction/sound/sound_facet.dart';
 import 'package:fiber_app/src/widgets/raw/control/styles/control_part_style.dart';
+import 'package:fiber_app/src/widgets/raw/control/styles/radio_part.dart';
 import 'package:fiber_app/src/widgets/style/core/composed_style.dart';
 import 'package:fiber_app/src/widgets/style/core/part.dart';
-
-/// The parts of a [RadioStyle].
-enum RadioPart {
-  /// The ring around the dot.
-  track,
-
-  /// The dot shown in the ring once the radio button is selected.
-  mark,
-}
 
 /// The style of a radio button: its ring, its dot, how it moves, vibrates and answers.
 final class RadioStyle extends ComposedStyle<RadioPart>

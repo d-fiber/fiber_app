@@ -72,7 +72,7 @@ void main() {
     );
   });
 
-  test('a composed style extends ComposedStyle after the enum of its parts, and merges and lists each part', () {
+  test('a composed style extends ComposedStyle of the enum of its parts, and merges and lists each part', () {
     // Arrange
     final styles = StyleFiles(spec: Spec.current, root: Directory.current.path);
 
@@ -80,12 +80,31 @@ void main() {
     final source = styles.render()['lib/src/widgets/raw/control/styles/switch_style.dart']!;
 
     // Assert
-    expect(source, contains('enum SwitchPart {'));
+    expect(source, isNot(contains('enum SwitchPart')));
+    expect(source, contains("import 'package:fiber_app/src/widgets/raw/control/styles/switch_part.dart';"));
     expect(source, contains('final class SwitchStyle extends ComposedStyle<SwitchPart>'));
     expect(source, contains('  final ControlPartStyle? track;'));
     expect(source, contains('track: track?.merge(other.track) ?? other.track,'));
     expect(source, contains('if (track case final track?) Part<SwitchPart>(name: SwitchPart.track, style: track),'));
     expect(source, contains("import 'package:fiber_app/src/widgets/style/core/part.dart';"));
     expect(source, isNot(contains("import 'package:fiber_app/src/widgets/style/core/style.dart';")));
+  });
+
+  test('the enum of the parts of a composed style has a file of its own, exported by the library', () {
+    // Arrange
+    final styles = StyleFiles(spec: Spec.current, root: Directory.current.path);
+
+    // Act
+    final files = styles.render();
+
+    // Assert
+    final source = files['lib/src/widgets/raw/control/styles/switch_part.dart']!;
+    expect(source, contains('enum SwitchPart {'));
+    expect(source, contains('  track,'));
+    expect(source, isNot(contains('import ')));
+    expect(
+      files['lib/src/libraries/common_api.dart'],
+      contains("export 'package:fiber_app/src/widgets/raw/control/styles/switch_part.dart';"),
+    );
   });
 }

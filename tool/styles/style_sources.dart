@@ -34,13 +34,15 @@ import 'package:fiber_app_spec/fiber_app_spec.dart';
 
 import 'doc_comment.dart';
 import 'facet_sources.dart';
+import 'import_table.dart';
 import 'written_file.dart';
 
 /// Writes a style: a class that extends `Style` and holds one facet per mixin `Has…`, in the order of the
 /// description.
 ///
-/// A composed style, one with parts, extends `ComposedStyle` instead, after the enum of its parts: `SwitchStyle`
-/// gets `SwitchPart`, holds one style per part after its facets, merges each part, and lists the parts it sets.
+/// A composed style, one with parts, extends `ComposedStyle` of the enum of its parts instead, which
+/// [PartEnumSource] writes in a file of its own: `SwitchStyle` extends `ComposedStyle<SwitchPart>`, holds one style
+/// per part after its facets, merges each part, and lists the parts it sets.
 final class StyleClassSource {
   /// The style.
   final StyleSpec style;
@@ -58,37 +60,17 @@ final class StyleClassSource {
   static String partEnumOf(StyleSpec style) =>
       '${style.name.endsWith('Style') ? style.name.substring(0, style.name.length - 'Style'.length) : style.name}Part';
 
+  /// The path from `lib` of the file of the enum of the parts of a composed style, next to the style:
+  /// `switch_part.dart` for `SwitchStyle`.
+  static String partEnumFileOf(StyleSpec style) =>
+      '${style.file.substring(0, style.file.lastIndexOf('/'))}/${ImportTable.snakeCase(partEnumOf(style))}.dart';
+
   /// The declaration of the class, without the imports.
   String get declaration {
     final name = style.name;
     final parts = style.parts;
     final partEnum = partEnumOf(style);
     final buffer = StringBuffer();
-    if (style.isComposed) {
-      buffer
-        ..write(
-          DocComment.kept(
-            written: written.docOf(partEnum),
-            lines: DocComment.wrap(text: 'The parts of a [$name].', indent: 0),
-          ).source,
-        )
-        ..writeln('enum $partEnum {');
-      for (final part in parts) {
-        buffer
-          ..write(
-            DocComment.summarized(
-              summary: part.doc,
-              written: written.docOf('$partEnum.${part.name}'),
-              indent: 2,
-            ).source,
-          )
-          ..writeln('${part.name},')
-          ..writeln();
-      }
-      buffer
-        ..writeln('}')
-        ..writeln();
-    }
     final base = style.isComposed ? 'ComposedStyle<$partEnum>' : 'Style';
     final mixins = facets.isEmpty ? '' : ' with ${facets.map((facet) => facet.mixin).join(', ')}';
     buffer
@@ -187,10 +169,52 @@ final class StyleClassSource {
     for (final part in style.parts) part.style,
   ];
 
-  /// The files of fiber_app the style imports whatever its facets: its base class, and for a composed style `Part`.
+  /// The files of fiber_app the style imports whatever its facets: its base class, and for a composed style `Part`
+  /// and the enum of its parts.
   List<String> get coreImports => <String>[
-    if (style.isComposed) ...<String>[CoreFiles.composedStyle, CoreFiles.part] else CoreFiles.style,
+    if (style.isComposed) ...<String>[
+      CoreFiles.composedStyle,
+      CoreFiles.part,
+      ImportTable.packageOf(partEnumFileOf(style)),
+    ] else
+      CoreFiles.style,
   ];
+}
+
+/// Writes the enum of the parts of a composed style, in its own file next to the style: `SwitchPart` for
+/// `SwitchStyle`, one value per part, in the order of the description.
+final class PartEnumSource {
+  /// The composed style.
+  final StyleSpec style;
+
+  /// The docs the file already holds.
+  final WrittenFile written;
+
+  /// The enum of the parts of [style].
+  const PartEnumSource({required this.style, required this.written});
+
+  /// The declaration of the enum, without the imports.
+  String get declaration {
+    final partEnum = StyleClassSource.partEnumOf(style);
+    final buffer = StringBuffer()
+      ..write(
+        DocComment.kept(
+          written: written.docOf(partEnum),
+          lines: DocComment.wrap(text: 'The parts of `${style.name}`.', indent: 0),
+        ).source,
+      )
+      ..writeln('enum $partEnum {');
+    for (final part in style.parts) {
+      buffer
+        ..write(
+          DocComment.summarized(summary: part.doc, written: written.docOf('$partEnum.${part.name}'), indent: 2).source,
+        )
+        ..writeln('${part.name},')
+        ..writeln();
+    }
+    buffer.writeln('}');
+    return buffer.toString();
+  }
 }
 
 /// Writes a new enum of the description: its doc, then each value with its doc.

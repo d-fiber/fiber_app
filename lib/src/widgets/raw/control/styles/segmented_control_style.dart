@@ -58,20 +58,9 @@ import 'package:fiber_app/src/widgets/facets/interaction/sound/sound_facet.dart'
 import 'package:fiber_app/src/widgets/raw/control/styles/control_part_style.dart';
 import 'package:fiber_app/src/widgets/raw/control/styles/divider_part_style.dart';
 import 'package:fiber_app/src/widgets/raw/control/styles/segment_style.dart';
+import 'package:fiber_app/src/widgets/raw/control/styles/segmented_control_part.dart';
 import 'package:fiber_app/src/widgets/style/core/composed_style.dart';
 import 'package:fiber_app/src/widgets/style/core/part.dart';
-
-/// The parts of a [SegmentedControlStyle].
-enum SegmentedControlPart {
-  /// Each segment, with its label and its icon.
-  segment,
-
-  /// The thumb under the selected segment.
-  thumb,
-
-  /// The lines between two segments.
-  divider,
-}
 
 /// The style of a segmented control: its frame, the thumb that slides under the selected segment, the segments and the
 /// lines between them.
