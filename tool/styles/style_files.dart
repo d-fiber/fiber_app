@@ -44,9 +44,10 @@ import 'written_file.dart';
 /// The files of the styles of a checkout of fiber_app, as the description says they are.
 ///
 /// The generator owns, and writes again on every run, the class and the mixin of each facet, `FacetKind`, each
-/// style and the enum of the parts of each composed style, in its own file. It writes an enum or a value with fields only while its file does not exist: the code then belongs to
-/// fiber_app, which gives some of them members of their own, such as `lerp`. Every file it writes is exported by
-/// `lib/src/libraries/common_api.dart`, which the library of each family exports.
+/// style and the enum of the parts of each composed style, in its own file. It writes an enum or a value with fields
+/// only while its file does not exist: the code then belongs to fiber_app, which gives some of them members of their
+/// own, such as `lerp`. Every file it writes is exported by `lib/src/libraries/common_api.dart`, which the library of
+/// each family exports.
 final class StyleFiles {
   /// The description.
   final Spec spec;
