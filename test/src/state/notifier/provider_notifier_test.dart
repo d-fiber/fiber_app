@@ -30,11 +30,11 @@
 import 'package:fiber_app/mobile.dart';
 import 'package:fiber_app/src/state/notifier/lifecycle/notifier_lifecycle_listener.dart';
 import 'package:fiber_app/src/state/notifier/resources/debug_live_subscriptions.dart';
+import 'package:fiber_database/fiber_database.dart' show Database;
 import 'package:fiber_log/fiber_log.dart' show LogTag, Logan;
 import 'package:fiber_log/testing.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sqlite3/sqlite3.dart';
 
 final class _CountState {
   int value = 0;
@@ -112,9 +112,12 @@ void main() {
   group('log', () {
     setUp(() {
       TestWidgetsFlutterBinding.ensureInitialized();
-      return startLogForTest(database: sqlite3.openInMemory());
+      return startLogForTest();
     });
-    tearDown(Logan.dispose);
+    tearDown(() async {
+      await Logan.dispose();
+      await Database.dispose();
+    });
 
     test('a provider writes the message of a group with its log getter', () {
       // Arrange

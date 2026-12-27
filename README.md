@@ -66,7 +66,7 @@ A computer app imports `package:fiber_app/desktop.dart` and starts a `Desktop`, 
 ## Documentation
 
 - [API reference](https://pub.dev/documentation/fiber_app/latest/) for every class and command.
-- [Examples](https://github.com/d-fiber/fiber_app/tree/main/example) for the root widget, the navigator, the typed assets, the strings and the diagnostics of the lints, each on a screen or two.
+- [Examples](https://github.com/d-fiber/fiber_app/tree/main/example) for the root widget, the navigator, the typed assets and the strings, each on a screen or two.
 - [Changelog](https://github.com/d-fiber/fiber_app/blob/main/CHANGELOG.md) for everything the package offers and the changes of each version.
 
 ## License
