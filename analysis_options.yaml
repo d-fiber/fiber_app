@@ -7,8 +7,3 @@ linter:
   rules:
     prefer_relative_imports: false
     always_use_package_imports: true
-analyzer:
-  exclude:
-    - build/**
-    - android/**
-    - ios/**
