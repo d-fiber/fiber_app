@@ -1,22 +1,14 @@
 include: lib/core_lints.yaml
 
 plugins:
-  fiber_lint:
-    version: ^1.6.9
-    diagnostics:
-      no_watch_word: true
-      no_scoped_verb: true
-      root_selectors: true
-      initialized_flag: true
-      no_open_word: true
-
-analyzer:
-  exclude:
-    - build/**
-    - android/**
-    - ios/**
+  fiber_lint: ^2.0.2
 
 linter:
   rules:
     prefer_relative_imports: false
     always_use_package_imports: true
+analyzer:
+  exclude:
+    - build/**
+    - android/**
+    - ios/**

@@ -1,5 +1,5 @@
 name: app_lints_example
-description: Shows the diagnostics app_lints reports on code that uses provider.
+description: Code that breaks the provider rules of fiber_app_lints on purpose, a corpus of their diagnostics.
 publish_to: none
 
 environment:

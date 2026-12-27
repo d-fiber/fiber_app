@@ -1,12 +1,9 @@
-include: package:fiber_app/core_lints.yaml
-
 analyzer:
   exclude:
     - build/**
-    - web/**
-    - macos/**
     - android/**
     - ios/**
+include: package:fiber_app/core_lints.yaml
 
 linter:
   rules:

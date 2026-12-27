@@ -29,12 +29,12 @@ jobs:
       - run: flutter pub get
       - name: Fetch the dependencies of the examples and of the DevTools app
         run: |
-          for folder in example example/assets example/navigator example/strings example/lints devtools devtools/example; do
+          for folder in example example/assets example/navigator example/strings .corpus/lints devtools devtools/example; do
             (cd "$folder" && flutter pub get)
           done
       - run: dart format --page-width 120 --set-exit-if-changed .
-      - name: Analyze, the example of the diagnostics of the lints aside
-        run: dart analyze --fatal-infos bin lib test tool devtools example/lib example/test example/assets example/navigator example/strings
+      - name: Analyze
+        run: dart analyze --fatal-infos . .corpus/lints
       - name: Check the styles against fiber_app_spec
         run: dart run tool/generate_styles.dart --check
 
@@ -61,7 +61,7 @@ jobs:
       - run: flutter pub get
       - name: Fetch the dependencies of the examples and of the DevTools app
         run: |
-          for folder in example example/assets example/navigator example/strings example/lints devtools devtools/example; do
+          for folder in example example/assets example/navigator example/strings .corpus/lints devtools devtools/example; do
             (cd "$folder" && flutter pub get)
           done
       - run: flutter test
@@ -195,7 +195,7 @@ jobs:
       - run: flutter pub get
       - name: Fetch the dependencies of the examples and of the DevTools app
         run: |
-          for folder in example example/assets example/navigator example/strings example/lints devtools devtools/example; do
+          for folder in example example/assets example/navigator example/strings .corpus/lints devtools devtools/example; do
             (cd "$folder" && flutter pub get)
           done
       - uses: google/osv-scanner-action/osv-scanner-action@32d3cd482bdadfb38b186c0ad1b031902d55d932
