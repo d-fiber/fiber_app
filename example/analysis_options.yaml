@@ -1,5 +1,13 @@
 include: package:fiber_app/core_lints.yaml
 
+analyzer:
+  exclude:
+    - build/**
+    - web/**
+    - macos/**
+    - android/**
+    - ios/**
+
 linter:
   rules:
     prefer_relative_imports: false

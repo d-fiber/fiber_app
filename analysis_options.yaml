@@ -3,6 +3,12 @@ include: lib/core_lints.yaml
 plugins:
   fiber_lint: ^2.0.2
 
+analyzer:
+  exclude:
+    - build/**
+    - android/**
+    - ios/**
+
 linter:
   rules:
     prefer_relative_imports: false
