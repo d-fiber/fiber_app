@@ -44,6 +44,12 @@ import 'package:flutter/widgets.dart';
 final class IconFonts {
   /// One glyph of each icon font, the plus of each set, which no build
   /// removes.
+  ///
+  /// `vm:entry-point` keeps it in the builds for phones and computers. The
+  /// web compilers read no such mark and drop a constant no code reads, so
+  /// [registerLicenses], which every app runs at its start, goes through
+  /// it: without it, a web build copies the fonts of the other families
+  /// whole, and the browser downloads all of them before the first frame.
   @pragma('vm:entry-point')
   static const List<IconData> kept = <IconData>[
     IconData(0xe047, fontFamily: 'MaterialIcons'),
@@ -69,9 +75,12 @@ final class IconFonts {
   ///
   /// The other icon sets come with the packages that ship them, whose
   /// licences Flutter adds by itself. Calling it again does nothing.
+  ///
+  /// It reads [kept], for the web build to keep one glyph of each font: a
+  /// read the compiler cannot work out ahead, unlike `kept.isNotEmpty`.
   static void registerLicenses() {
     if (_isRegistered) return;
-    _isRegistered = true;
+    _isRegistered = kept.any((icon) => icon.fontFamily != null);
     LicenseRegistry.addLicense(_licenses);
   }
 

@@ -53,6759 +53,5080 @@ import 'package:meta/meta.dart';
 /// ```
 enum FontFamily implements ThemeFontFamily {
   /// The font of the system the app runs on.
-  system,
+  system(null),
 
   /// ABeeZee.
-  aBeeZee,
+  aBeeZee(GoogleFonts.aBeeZee),
 
   /// ADLaMDisplay.
-  aDLaMDisplay,
+  aDLaMDisplay(GoogleFonts.aDLaMDisplay),
 
   /// AROneSans.
-  arOneSans,
+  arOneSans(GoogleFonts.arOneSans),
 
   /// Abel.
-  abel,
+  abel(GoogleFonts.abel),
 
   /// AbhayaLibre.
-  abhayaLibre,
+  abhayaLibre(GoogleFonts.abhayaLibre),
 
   /// Aboreto.
-  aboreto,
+  aboreto(GoogleFonts.aboreto),
 
   /// AbrilFatface.
-  abrilFatface,
+  abrilFatface(GoogleFonts.abrilFatface),
 
   /// AbyssinicaSIL.
-  abyssinicaSil,
+  abyssinicaSil(GoogleFonts.abyssinicaSil),
 
   /// Aclonica.
-  aclonica,
+  aclonica(GoogleFonts.aclonica),
 
   /// Acme.
-  acme,
+  acme(GoogleFonts.acme),
 
   /// Actor.
-  actor,
+  actor(GoogleFonts.actor),
 
   /// Adamina.
-  adamina,
+  adamina(GoogleFonts.adamina),
 
   /// AdventPro.
-  adventPro,
+  adventPro(GoogleFonts.adventPro),
 
   /// Afacad.
-  afacad,
+  afacad(GoogleFonts.afacad),
 
   /// Agbalumo.
-  agbalumo,
+  agbalumo(GoogleFonts.agbalumo),
 
   /// Agdasima.
-  agdasima,
+  agdasima(GoogleFonts.agdasima),
 
   /// AguafinaScript.
-  aguafinaScript,
+  aguafinaScript(GoogleFonts.aguafinaScript),
 
   /// Akatab.
-  akatab,
+  akatab(GoogleFonts.akatab),
 
   /// AkayaKanadaka.
-  akayaKanadaka,
+  akayaKanadaka(GoogleFonts.akayaKanadaka),
 
   /// AkayaTelivigala.
-  akayaTelivigala,
+  akayaTelivigala(GoogleFonts.akayaTelivigala),
 
   /// Akronim.
-  akronim,
+  akronim(GoogleFonts.akronim),
 
   /// Akshar.
-  akshar,
+  akshar(GoogleFonts.akshar),
 
   /// Aladin.
-  aladin,
+  aladin(GoogleFonts.aladin),
 
   /// Alata.
-  alata,
+  alata(GoogleFonts.alata),
 
   /// Alatsi.
-  alatsi,
+  alatsi(GoogleFonts.alatsi),
 
   /// AlbertSans.
-  albertSans,
+  albertSans(GoogleFonts.albertSans),
 
   /// Aldrich.
-  aldrich,
+  aldrich(GoogleFonts.aldrich),
 
   /// Alef.
-  alef,
+  alef(GoogleFonts.alef),
 
   /// Alegreya.
-  alegreya,
+  alegreya(GoogleFonts.alegreya),
 
   /// AlegreyaSC.
-  alegreyaSc,
+  alegreyaSc(GoogleFonts.alegreyaSc),
 
   /// AlegreyaSans.
-  alegreyaSans,
+  alegreyaSans(GoogleFonts.alegreyaSans),
 
   /// AlegreyaSansSC.
-  alegreyaSansSc,
+  alegreyaSansSc(GoogleFonts.alegreyaSansSc),
 
   /// Aleo.
-  aleo,
+  aleo(GoogleFonts.aleo),
 
   /// AlexBrush.
-  alexBrush,
+  alexBrush(GoogleFonts.alexBrush),
 
   /// Alexandria.
-  alexandria,
+  alexandria(GoogleFonts.alexandria),
 
   /// AlfaSlabOne.
-  alfaSlabOne,
+  alfaSlabOne(GoogleFonts.alfaSlabOne),
 
   /// Alice.
-  alice,
+  alice(GoogleFonts.alice),
 
   /// Alike.
-  alike,
+  alike(GoogleFonts.alike),
 
   /// AlikeAngular.
-  alikeAngular,
+  alikeAngular(GoogleFonts.alikeAngular),
 
   /// Alkalami.
-  alkalami,
+  alkalami(GoogleFonts.alkalami),
 
   /// Alkatra.
-  alkatra,
+  alkatra(GoogleFonts.alkatra),
 
   /// Allan.
-  allan,
+  allan(GoogleFonts.allan),
 
   /// Allerta.
-  allerta,
+  allerta(GoogleFonts.allerta),
 
   /// AllertaStencil.
-  allertaStencil,
+  allertaStencil(GoogleFonts.allertaStencil),
 
   /// Allison.
-  allison,
+  allison(GoogleFonts.allison),
 
   /// Allura.
-  allura,
+  allura(GoogleFonts.allura),
 
   /// Almarai.
-  almarai,
+  almarai(GoogleFonts.almarai),
 
   /// Almendra.
-  almendra,
+  almendra(GoogleFonts.almendra),
 
   /// AlmendraDisplay.
-  almendraDisplay,
+  almendraDisplay(GoogleFonts.almendraDisplay),
 
   /// AlmendraSC.
-  almendraSc,
+  almendraSc(GoogleFonts.almendraSc),
 
   /// AlumniSans.
-  alumniSans,
+  alumniSans(GoogleFonts.alumniSans),
 
   /// AlumniSansCollegiateOne.
-  alumniSansCollegiateOne,
+  alumniSansCollegiateOne(GoogleFonts.alumniSansCollegiateOne),
 
   /// AlumniSansInlineOne.
-  alumniSansInlineOne,
+  alumniSansInlineOne(GoogleFonts.alumniSansInlineOne),
 
   /// AlumniSansPinstripe.
-  alumniSansPinstripe,
+  alumniSansPinstripe(GoogleFonts.alumniSansPinstripe),
 
   /// Amarante.
-  amarante,
+  amarante(GoogleFonts.amarante),
 
   /// Amaranth.
-  amaranth,
+  amaranth(GoogleFonts.amaranth),
 
   /// AmaticSC.
-  amaticSc,
+  amaticSc(GoogleFonts.amaticSc),
 
   /// Amethysta.
-  amethysta,
+  amethysta(GoogleFonts.amethysta),
 
   /// Amiko.
-  amiko,
+  amiko(GoogleFonts.amiko),
 
   /// Amiri.
-  amiri,
+  amiri(GoogleFonts.amiri),
 
   /// AmiriQuran.
-  amiriQuran,
+  amiriQuran(GoogleFonts.amiriQuran),
 
   /// Amita.
-  amita,
+  amita(GoogleFonts.amita),
 
   /// Anaheim.
-  anaheim,
+  anaheim(GoogleFonts.anaheim),
 
   /// AndadaPro.
-  andadaPro,
+  andadaPro(GoogleFonts.andadaPro),
 
   /// Andika.
-  andika,
+  andika(GoogleFonts.andika),
 
   /// AnekBangla.
-  anekBangla,
+  anekBangla(GoogleFonts.anekBangla),
 
   /// AnekDevanagari.
-  anekDevanagari,
+  anekDevanagari(GoogleFonts.anekDevanagari),
 
   /// AnekGujarati.
-  anekGujarati,
+  anekGujarati(GoogleFonts.anekGujarati),
 
   /// AnekGurmukhi.
-  anekGurmukhi,
+  anekGurmukhi(GoogleFonts.anekGurmukhi),
 
   /// AnekKannada.
-  anekKannada,
+  anekKannada(GoogleFonts.anekKannada),
 
   /// AnekLatin.
-  anekLatin,
+  anekLatin(GoogleFonts.anekLatin),
 
   /// AnekMalayalam.
-  anekMalayalam,
+  anekMalayalam(GoogleFonts.anekMalayalam),
 
   /// AnekOdia.
-  anekOdia,
+  anekOdia(GoogleFonts.anekOdia),
 
   /// AnekTamil.
-  anekTamil,
+  anekTamil(GoogleFonts.anekTamil),
 
   /// AnekTelugu.
-  anekTelugu,
+  anekTelugu(GoogleFonts.anekTelugu),
 
   /// Angkor.
-  angkor,
+  angkor(GoogleFonts.angkor),
 
   /// AnnapurnaSIL.
-  annapurnaSil,
+  annapurnaSil(GoogleFonts.annapurnaSil),
 
   /// AnnieUseYourTelescope.
-  annieUseYourTelescope,
+  annieUseYourTelescope(GoogleFonts.annieUseYourTelescope),
 
   /// AnonymousPro.
-  anonymousPro,
+  anonymousPro(GoogleFonts.anonymousPro),
 
   /// Anta.
-  anta,
+  anta(GoogleFonts.anta),
 
   /// Antic.
-  antic,
+  antic(GoogleFonts.antic),
 
   /// AnticDidone.
-  anticDidone,
+  anticDidone(GoogleFonts.anticDidone),
 
   /// AnticSlab.
-  anticSlab,
+  anticSlab(GoogleFonts.anticSlab),
 
   /// Anton.
-  anton,
+  anton(GoogleFonts.anton),
 
   /// AntonSC.
-  antonSc,
+  antonSc(GoogleFonts.antonSc),
 
   /// Antonio.
-  antonio,
+  antonio(GoogleFonts.antonio),
 
   /// Anuphan.
-  anuphan,
+  anuphan(GoogleFonts.anuphan),
 
   /// Anybody.
-  anybody,
+  anybody(GoogleFonts.anybody),
 
   /// AoboshiOne.
-  aoboshiOne,
+  aoboshiOne(GoogleFonts.aoboshiOne),
 
   /// Arapey.
-  arapey,
+  arapey(GoogleFonts.arapey),
 
   /// Arbutus.
-  arbutus,
+  arbutus(GoogleFonts.arbutus),
 
   /// ArbutusSlab.
-  arbutusSlab,
+  arbutusSlab(GoogleFonts.arbutusSlab),
 
   /// ArchitectsDaughter.
-  architectsDaughter,
+  architectsDaughter(GoogleFonts.architectsDaughter),
 
   /// Archivo.
-  archivo,
+  archivo(GoogleFonts.archivo),
 
   /// ArchivoBlack.
-  archivoBlack,
+  archivoBlack(GoogleFonts.archivoBlack),
 
   /// ArchivoNarrow.
-  archivoNarrow,
+  archivoNarrow(GoogleFonts.archivoNarrow),
 
   /// AreYouSerious.
-  areYouSerious,
+  areYouSerious(GoogleFonts.areYouSerious),
 
   /// ArefRuqaa.
-  arefRuqaa,
+  arefRuqaa(GoogleFonts.arefRuqaa),
 
   /// ArefRuqaaInk.
-  arefRuqaaInk,
+  arefRuqaaInk(GoogleFonts.arefRuqaaInk),
 
   /// Arima.
-  arima,
+  arima(GoogleFonts.arima),
 
   /// Arimo.
-  arimo,
+  arimo(GoogleFonts.arimo),
 
   /// Arizonia.
-  arizonia,
+  arizonia(GoogleFonts.arizonia),
 
   /// Armata.
-  armata,
+  armata(GoogleFonts.armata),
 
   /// Arsenal.
-  arsenal,
+  arsenal(GoogleFonts.arsenal),
 
   /// ArsenalSC.
-  arsenalSc,
+  arsenalSc(GoogleFonts.arsenalSc),
 
   /// Artifika.
-  artifika,
+  artifika(GoogleFonts.artifika),
 
   /// Arvo.
-  arvo,
+  arvo(GoogleFonts.arvo),
 
   /// Arya.
-  arya,
+  arya(GoogleFonts.arya),
 
   /// Asap.
-  asap,
+  asap(GoogleFonts.asap),
 
   /// Asar.
-  asar,
+  asar(GoogleFonts.asar),
 
   /// Asset.
-  asset,
+  asset(GoogleFonts.asset),
 
   /// Assistant.
-  assistant,
+  assistant(GoogleFonts.assistant),
 
   /// Astloch.
-  astloch,
+  astloch(GoogleFonts.astloch),
 
   /// Asul.
-  asul,
+  asul(GoogleFonts.asul),
 
   /// Athiti.
-  athiti,
+  athiti(GoogleFonts.athiti),
 
   /// AtkinsonHyperlegible.
-  atkinsonHyperlegible,
+  atkinsonHyperlegible(GoogleFonts.atkinsonHyperlegible),
 
   /// Atma.
-  atma,
+  atma(GoogleFonts.atma),
 
   /// AtomicAge.
-  atomicAge,
+  atomicAge(GoogleFonts.atomicAge),
 
   /// Aubrey.
-  aubrey,
+  aubrey(GoogleFonts.aubrey),
 
   /// Audiowide.
-  audiowide,
+  audiowide(GoogleFonts.audiowide),
 
   /// AutourOne.
-  autourOne,
+  autourOne(GoogleFonts.autourOne),
 
   /// Average.
-  average,
+  average(GoogleFonts.average),
 
   /// AverageSans.
-  averageSans,
+  averageSans(GoogleFonts.averageSans),
 
   /// AveriaGruesaLibre.
-  averiaGruesaLibre,
+  averiaGruesaLibre(GoogleFonts.averiaGruesaLibre),
 
   /// AveriaLibre.
-  averiaLibre,
+  averiaLibre(GoogleFonts.averiaLibre),
 
   /// AveriaSansLibre.
-  averiaSansLibre,
+  averiaSansLibre(GoogleFonts.averiaSansLibre),
 
   /// AveriaSerifLibre.
-  averiaSerifLibre,
+  averiaSerifLibre(GoogleFonts.averiaSerifLibre),
 
   /// AzeretMono.
-  azeretMono,
+  azeretMono(GoogleFonts.azeretMono),
 
   /// B612.
-  b612,
+  b612(GoogleFonts.b612),
 
   /// B612Mono.
-  b612Mono,
+  b612Mono(GoogleFonts.b612Mono),
 
   /// BIZUDGothic.
-  bizUDGothic,
+  bizUDGothic(GoogleFonts.bizUDGothic),
 
   /// BIZUDMincho.
-  bizUDMincho,
+  bizUDMincho(GoogleFonts.bizUDMincho),
 
   /// BIZUDPGothic.
-  bizUDPGothic,
+  bizUDPGothic(GoogleFonts.bizUDPGothic),
 
   /// BIZUDPMincho.
-  bizUDPMincho,
+  bizUDPMincho(GoogleFonts.bizUDPMincho),
 
   /// Babylonica.
-  babylonica,
+  babylonica(GoogleFonts.babylonica),
 
   /// BacasimeAntique.
-  bacasimeAntique,
+  bacasimeAntique(GoogleFonts.bacasimeAntique),
 
   /// BadScript.
-  badScript,
+  badScript(GoogleFonts.badScript),
 
   /// BagelFatOne.
-  bagelFatOne,
+  bagelFatOne(GoogleFonts.bagelFatOne),
 
   /// Bahiana.
-  bahiana,
+  bahiana(GoogleFonts.bahiana),
 
   /// Bahianita.
-  bahianita,
+  bahianita(GoogleFonts.bahianita),
 
   /// BaiJamjuree.
-  baiJamjuree,
+  baiJamjuree(GoogleFonts.baiJamjuree),
 
   /// BakbakOne.
-  bakbakOne,
+  bakbakOne(GoogleFonts.bakbakOne),
 
   /// Ballet.
-  ballet,
+  ballet(GoogleFonts.ballet),
 
   /// Baloo2.
-  baloo2,
+  baloo2(GoogleFonts.baloo2),
 
   /// BalooBhai2.
-  balooBhai2,
+  balooBhai2(GoogleFonts.balooBhai2),
 
   /// BalooBhaijaan2.
-  balooBhaijaan2,
+  balooBhaijaan2(GoogleFonts.balooBhaijaan2),
 
   /// BalooBhaina2.
-  balooBhaina2,
+  balooBhaina2(GoogleFonts.balooBhaina2),
 
   /// BalooChettan2.
-  balooChettan2,
+  balooChettan2(GoogleFonts.balooChettan2),
 
   /// BalooDa2.
-  balooDa2,
+  balooDa2(GoogleFonts.balooDa2),
 
   /// BalooPaaji2.
-  balooPaaji2,
+  balooPaaji2(GoogleFonts.balooPaaji2),
 
   /// BalooTamma2.
-  balooTamma2,
+  balooTamma2(GoogleFonts.balooTamma2),
 
   /// BalooTammudu2.
-  balooTammudu2,
+  balooTammudu2(GoogleFonts.balooTammudu2),
 
   /// BalooThambi2.
-  balooThambi2,
+  balooThambi2(GoogleFonts.balooThambi2),
 
   /// BalsamiqSans.
-  balsamiqSans,
+  balsamiqSans(GoogleFonts.balsamiqSans),
 
   /// Balthazar.
-  balthazar,
+  balthazar(GoogleFonts.balthazar),
 
   /// Bangers.
-  bangers,
+  bangers(GoogleFonts.bangers),
 
   /// Barlow.
-  barlow,
+  barlow(GoogleFonts.barlow),
 
   /// BarlowCondensed.
-  barlowCondensed,
+  barlowCondensed(GoogleFonts.barlowCondensed),
 
   /// BarlowSemiCondensed.
-  barlowSemiCondensed,
+  barlowSemiCondensed(GoogleFonts.barlowSemiCondensed),
 
   /// Barriecito.
-  barriecito,
+  barriecito(GoogleFonts.barriecito),
 
   /// Barrio.
-  barrio,
+  barrio(GoogleFonts.barrio),
 
   /// Basic.
-  basic,
+  basic(GoogleFonts.basic),
 
   /// Baskervville.
-  baskervville,
+  baskervville(GoogleFonts.baskervville),
 
   /// BaskervvilleSC.
-  baskervvilleSc,
+  baskervvilleSc(GoogleFonts.baskervvilleSc),
 
   /// Battambang.
-  battambang,
+  battambang(GoogleFonts.battambang),
 
   /// Baumans.
-  baumans,
+  baumans(GoogleFonts.baumans),
 
   /// Bayon.
-  bayon,
+  bayon(GoogleFonts.bayon),
 
   /// BeVietnamPro.
-  beVietnamPro,
+  beVietnamPro(GoogleFonts.beVietnamPro),
 
   /// BeauRivage.
-  beauRivage,
+  beauRivage(GoogleFonts.beauRivage),
 
   /// BebasNeue.
-  bebasNeue,
+  bebasNeue(GoogleFonts.bebasNeue),
 
   /// Beiruti.
-  beiruti,
+  beiruti(GoogleFonts.beiruti),
 
   /// Belanosima.
-  belanosima,
+  belanosima(GoogleFonts.belanosima),
 
   /// Belgrano.
-  belgrano,
+  belgrano(GoogleFonts.belgrano),
 
   /// Bellefair.
-  bellefair,
+  bellefair(GoogleFonts.bellefair),
 
   /// Belleza.
-  belleza,
+  belleza(GoogleFonts.belleza),
 
   /// Bellota.
-  bellota,
+  bellota(GoogleFonts.bellota),
 
   /// BellotaText.
-  bellotaText,
+  bellotaText(GoogleFonts.bellotaText),
 
   /// BenchNine.
-  benchNine,
+  benchNine(GoogleFonts.benchNine),
 
   /// Benne.
-  benne,
+  benne(GoogleFonts.benne),
 
   /// Bentham.
-  bentham,
+  bentham(GoogleFonts.bentham),
 
   /// BerkshireSwash.
-  berkshireSwash,
+  berkshireSwash(GoogleFonts.berkshireSwash),
 
   /// Besley.
-  besley,
+  besley(GoogleFonts.besley),
 
   /// BethEllen.
-  bethEllen,
+  bethEllen(GoogleFonts.bethEllen),
 
   /// Bevan.
-  bevan,
+  bevan(GoogleFonts.bevan),
 
   /// BhuTukaExpandedOne.
-  bhuTukaExpandedOne,
+  bhuTukaExpandedOne(GoogleFonts.bhuTukaExpandedOne),
 
   /// BigelowRules.
-  bigelowRules,
+  bigelowRules(GoogleFonts.bigelowRules),
 
   /// BigshotOne.
-  bigshotOne,
+  bigshotOne(GoogleFonts.bigshotOne),
 
   /// Bilbo.
-  bilbo,
+  bilbo(GoogleFonts.bilbo),
 
   /// BilboSwashCaps.
-  bilboSwashCaps,
+  bilboSwashCaps(GoogleFonts.bilboSwashCaps),
 
   /// BioRhyme.
-  bioRhyme,
+  bioRhyme(GoogleFonts.bioRhyme),
 
   /// Birthstone.
-  birthstone,
+  birthstone(GoogleFonts.birthstone),
 
   /// BirthstoneBounce.
-  birthstoneBounce,
+  birthstoneBounce(GoogleFonts.birthstoneBounce),
 
   /// Biryani.
-  biryani,
+  biryani(GoogleFonts.biryani),
 
   /// Bitter.
-  bitter,
+  bitter(GoogleFonts.bitter),
 
   /// BlackAndWhitePicture.
-  blackAndWhitePicture,
+  blackAndWhitePicture(GoogleFonts.blackAndWhitePicture),
 
   /// BlackHanSans.
-  blackHanSans,
+  blackHanSans(GoogleFonts.blackHanSans),
 
   /// BlackOpsOne.
-  blackOpsOne,
+  blackOpsOne(GoogleFonts.blackOpsOne),
 
   /// Blaka.
-  blaka,
+  blaka(GoogleFonts.blaka),
 
   /// BlakaHollow.
-  blakaHollow,
+  blakaHollow(GoogleFonts.blakaHollow),
 
   /// BlakaInk.
-  blakaInk,
+  blakaInk(GoogleFonts.blakaInk),
 
   /// Blinker.
-  blinker,
+  blinker(GoogleFonts.blinker),
 
   /// BodoniModa.
-  bodoniModa,
+  bodoniModa(GoogleFonts.bodoniModa),
 
   /// BodoniModaSC.
-  bodoniModaSc,
+  bodoniModaSc(GoogleFonts.bodoniModaSc),
 
   /// Bokor.
-  bokor,
+  bokor(GoogleFonts.bokor),
 
   /// BonaNova.
-  bonaNova,
+  bonaNova(GoogleFonts.bonaNova),
 
   /// BonaNovaSC.
-  bonaNovaSc,
+  bonaNovaSc(GoogleFonts.bonaNovaSc),
 
   /// Bonbon.
-  bonbon,
+  bonbon(GoogleFonts.bonbon),
 
   /// BonheurRoyale.
-  bonheurRoyale,
+  bonheurRoyale(GoogleFonts.bonheurRoyale),
 
   /// Boogaloo.
-  boogaloo,
+  boogaloo(GoogleFonts.boogaloo),
 
   /// Borel.
-  borel,
+  borel(GoogleFonts.borel),
 
   /// BowlbyOne.
-  bowlbyOne,
+  bowlbyOne(GoogleFonts.bowlbyOne),
 
   /// BowlbyOneSC.
-  bowlbyOneSc,
+  bowlbyOneSc(GoogleFonts.bowlbyOneSc),
 
   /// BraahOne.
-  braahOne,
+  braahOne(GoogleFonts.braahOne),
 
   /// Brawler.
-  brawler,
+  brawler(GoogleFonts.brawler),
 
   /// BreeSerif.
-  breeSerif,
+  breeSerif(GoogleFonts.breeSerif),
 
   /// BricolageGrotesque.
-  bricolageGrotesque,
+  bricolageGrotesque(GoogleFonts.bricolageGrotesque),
 
   /// BrunoAce.
-  brunoAce,
+  brunoAce(GoogleFonts.brunoAce),
 
   /// BrunoAceSC.
-  brunoAceSc,
+  brunoAceSc(GoogleFonts.brunoAceSc),
 
   /// Brygada1918.
-  brygada1918,
+  brygada1918(GoogleFonts.brygada1918),
 
   /// BubblegumSans.
-  bubblegumSans,
+  bubblegumSans(GoogleFonts.bubblegumSans),
 
   /// BubblerOne.
-  bubblerOne,
+  bubblerOne(GoogleFonts.bubblerOne),
 
   /// Buda.
-  buda,
+  buda(GoogleFonts.buda),
 
   /// Buenard.
-  buenard,
+  buenard(GoogleFonts.buenard),
 
   /// Bungee.
-  bungee,
+  bungee(GoogleFonts.bungee),
 
   /// BungeeHairline.
-  bungeeHairline,
+  bungeeHairline(GoogleFonts.bungeeHairline),
 
   /// BungeeInline.
-  bungeeInline,
+  bungeeInline(GoogleFonts.bungeeInline),
 
   /// BungeeOutline.
-  bungeeOutline,
+  bungeeOutline(GoogleFonts.bungeeOutline),
 
   /// BungeeShade.
-  bungeeShade,
+  bungeeShade(GoogleFonts.bungeeShade),
 
   /// BungeeSpice.
-  bungeeSpice,
+  bungeeSpice(GoogleFonts.bungeeSpice),
 
   /// Butcherman.
-  butcherman,
+  butcherman(GoogleFonts.butcherman),
 
   /// ButterflyKids.
-  butterflyKids,
+  butterflyKids(GoogleFonts.butterflyKids),
 
   /// Cabin.
-  cabin,
+  cabin(GoogleFonts.cabin),
 
   /// CabinSketch.
-  cabinSketch,
+  cabinSketch(GoogleFonts.cabinSketch),
 
   /// CactusClassicalSerif.
-  cactusClassicalSerif,
+  cactusClassicalSerif(GoogleFonts.cactusClassicalSerif),
 
   /// CaesarDressing.
-  caesarDressing,
+  caesarDressing(GoogleFonts.caesarDressing),
 
   /// Cagliostro.
-  cagliostro,
+  cagliostro(GoogleFonts.cagliostro),
 
   /// Cairo.
-  cairo,
+  cairo(GoogleFonts.cairo),
 
   /// CairoPlay.
-  cairoPlay,
+  cairoPlay(GoogleFonts.cairoPlay),
 
   /// Caladea.
-  caladea,
+  caladea(GoogleFonts.caladea),
 
   /// Calistoga.
-  calistoga,
+  calistoga(GoogleFonts.calistoga),
 
   /// Calligraffitti.
-  calligraffitti,
+  calligraffitti(GoogleFonts.calligraffitti),
 
   /// Cambay.
-  cambay,
+  cambay(GoogleFonts.cambay),
 
   /// Cambo.
-  cambo,
+  cambo(GoogleFonts.cambo),
 
   /// Candal.
-  candal,
+  candal(GoogleFonts.candal),
 
   /// Cantarell.
-  cantarell,
+  cantarell(GoogleFonts.cantarell),
 
   /// CantataOne.
-  cantataOne,
+  cantataOne(GoogleFonts.cantataOne),
 
   /// CantoraOne.
-  cantoraOne,
+  cantoraOne(GoogleFonts.cantoraOne),
 
   /// Caprasimo.
-  caprasimo,
+  caprasimo(GoogleFonts.caprasimo),
 
   /// Capriola.
-  capriola,
+  capriola(GoogleFonts.capriola),
 
   /// Caramel.
-  caramel,
+  caramel(GoogleFonts.caramel),
 
   /// Carattere.
-  carattere,
+  carattere(GoogleFonts.carattere),
 
   /// Cardo.
-  cardo,
+  cardo(GoogleFonts.cardo),
 
   /// Carlito.
-  carlito,
+  carlito(GoogleFonts.carlito),
 
   /// Carme.
-  carme,
+  carme(GoogleFonts.carme),
 
   /// CarroisGothic.
-  carroisGothic,
+  carroisGothic(GoogleFonts.carroisGothic),
 
   /// CarroisGothicSC.
-  carroisGothicSc,
+  carroisGothicSc(GoogleFonts.carroisGothicSc),
 
   /// CarterOne.
-  carterOne,
+  carterOne(GoogleFonts.carterOne),
 
   /// Castoro.
-  castoro,
+  castoro(GoogleFonts.castoro),
 
   /// CastoroTitling.
-  castoroTitling,
+  castoroTitling(GoogleFonts.castoroTitling),
 
   /// Catamaran.
-  catamaran,
+  catamaran(GoogleFonts.catamaran),
 
   /// Caudex.
-  caudex,
+  caudex(GoogleFonts.caudex),
 
   /// Caveat.
-  caveat,
+  caveat(GoogleFonts.caveat),
 
   /// CaveatBrush.
-  caveatBrush,
+  caveatBrush(GoogleFonts.caveatBrush),
 
   /// CedarvilleCursive.
-  cedarvilleCursive,
+  cedarvilleCursive(GoogleFonts.cedarvilleCursive),
 
   /// CevicheOne.
-  cevicheOne,
+  cevicheOne(GoogleFonts.cevicheOne),
 
   /// ChakraPetch.
-  chakraPetch,
+  chakraPetch(GoogleFonts.chakraPetch),
 
   /// Changa.
-  changa,
+  changa(GoogleFonts.changa),
 
   /// ChangaOne.
-  changaOne,
+  changaOne(GoogleFonts.changaOne),
 
   /// Chango.
-  chango,
+  chango(GoogleFonts.chango),
 
   /// CharisSIL.
-  charisSil,
+  charisSil(GoogleFonts.charisSil),
 
   /// Charm.
-  charm,
+  charm(GoogleFonts.charm),
 
   /// Charmonman.
-  charmonman,
+  charmonman(GoogleFonts.charmonman),
 
   /// Chathura.
-  chathura,
+  chathura(GoogleFonts.chathura),
 
   /// ChauPhilomeneOne.
-  chauPhilomeneOne,
+  chauPhilomeneOne(GoogleFonts.chauPhilomeneOne),
 
   /// ChelaOne.
-  chelaOne,
+  chelaOne(GoogleFonts.chelaOne),
 
   /// ChelseaMarket.
-  chelseaMarket,
+  chelseaMarket(GoogleFonts.chelseaMarket),
 
   /// Chenla.
-  chenla,
+  chenla(GoogleFonts.chenla),
 
   /// Cherish.
-  cherish,
+  cherish(GoogleFonts.cherish),
 
   /// CherryBombOne.
-  cherryBombOne,
+  cherryBombOne(GoogleFonts.cherryBombOne),
 
   /// CherryCreamSoda.
-  cherryCreamSoda,
+  cherryCreamSoda(GoogleFonts.cherryCreamSoda),
 
   /// CherrySwash.
-  cherrySwash,
+  cherrySwash(GoogleFonts.cherrySwash),
 
   /// Chewy.
-  chewy,
+  chewy(GoogleFonts.chewy),
 
   /// Chicle.
-  chicle,
+  chicle(GoogleFonts.chicle),
 
   /// Chilanka.
-  chilanka,
+  chilanka(GoogleFonts.chilanka),
 
   /// Chivo.
-  chivo,
+  chivo(GoogleFonts.chivo),
 
   /// ChivoMono.
-  chivoMono,
+  chivoMono(GoogleFonts.chivoMono),
 
   /// ChocolateClassicalSans.
-  chocolateClassicalSans,
+  chocolateClassicalSans(GoogleFonts.chocolateClassicalSans),
 
   /// Chokokutai.
-  chokokutai,
+  chokokutai(GoogleFonts.chokokutai),
 
   /// Chonburi.
-  chonburi,
+  chonburi(GoogleFonts.chonburi),
 
   /// Cinzel.
-  cinzel,
+  cinzel(GoogleFonts.cinzel),
 
   /// CinzelDecorative.
-  cinzelDecorative,
+  cinzelDecorative(GoogleFonts.cinzelDecorative),
 
   /// ClickerScript.
-  clickerScript,
+  clickerScript(GoogleFonts.clickerScript),
 
   /// ClimateCrisis.
-  climateCrisis,
+  climateCrisis(GoogleFonts.climateCrisis),
 
   /// Coda.
-  coda,
+  coda(GoogleFonts.coda),
 
   /// Codystar.
-  codystar,
+  codystar(GoogleFonts.codystar),
 
   /// Coiny.
-  coiny,
+  coiny(GoogleFonts.coiny),
 
   /// Combo.
-  combo,
+  combo(GoogleFonts.combo),
 
   /// Comfortaa.
-  comfortaa,
+  comfortaa(GoogleFonts.comfortaa),
 
   /// Comforter.
-  comforter,
+  comforter(GoogleFonts.comforter),
 
   /// ComforterBrush.
-  comforterBrush,
+  comforterBrush(GoogleFonts.comforterBrush),
 
   /// ComicNeue.
-  comicNeue,
+  comicNeue(GoogleFonts.comicNeue),
 
   /// ComingSoon.
-  comingSoon,
+  comingSoon(GoogleFonts.comingSoon),
 
   /// Comme.
-  comme,
+  comme(GoogleFonts.comme),
 
   /// Commissioner.
-  commissioner,
+  commissioner(GoogleFonts.commissioner),
 
   /// ConcertOne.
-  concertOne,
+  concertOne(GoogleFonts.concertOne),
 
   /// Condiment.
-  condiment,
+  condiment(GoogleFonts.condiment),
 
   /// Content.
-  content,
+  content(GoogleFonts.content),
 
   /// ContrailOne.
-  contrailOne,
+  contrailOne(GoogleFonts.contrailOne),
 
   /// Convergence.
-  convergence,
+  convergence(GoogleFonts.convergence),
 
   /// Cookie.
-  cookie,
+  cookie(GoogleFonts.cookie),
 
   /// Copse.
-  copse,
+  copse(GoogleFonts.copse),
 
   /// Corben.
-  corben,
+  corben(GoogleFonts.corben),
 
   /// Corinthia.
-  corinthia,
+  corinthia(GoogleFonts.corinthia),
 
   /// Cormorant.
-  cormorant,
+  cormorant(GoogleFonts.cormorant),
 
   /// CormorantGaramond.
-  cormorantGaramond,
+  cormorantGaramond(GoogleFonts.cormorantGaramond),
 
   /// CormorantInfant.
-  cormorantInfant,
+  cormorantInfant(GoogleFonts.cormorantInfant),
 
   /// CormorantSC.
-  cormorantSc,
+  cormorantSc(GoogleFonts.cormorantSc),
 
   /// CormorantUnicase.
-  cormorantUnicase,
+  cormorantUnicase(GoogleFonts.cormorantUnicase),
 
   /// CormorantUpright.
-  cormorantUpright,
+  cormorantUpright(GoogleFonts.cormorantUpright),
 
   /// Courgette.
-  courgette,
+  courgette(GoogleFonts.courgette),
 
   /// CourierPrime.
-  courierPrime,
+  courierPrime(GoogleFonts.courierPrime),
 
   /// Cousine.
-  cousine,
+  cousine(GoogleFonts.cousine),
 
   /// Coustard.
-  coustard,
+  coustard(GoogleFonts.coustard),
 
   /// CoveredByYourGrace.
-  coveredByYourGrace,
+  coveredByYourGrace(GoogleFonts.coveredByYourGrace),
 
   /// CraftyGirls.
-  craftyGirls,
+  craftyGirls(GoogleFonts.craftyGirls),
 
   /// Creepster.
-  creepster,
+  creepster(GoogleFonts.creepster),
 
   /// CreteRound.
-  creteRound,
+  creteRound(GoogleFonts.creteRound),
 
   /// CrimsonPro.
-  crimsonPro,
+  crimsonPro(GoogleFonts.crimsonPro),
 
   /// CrimsonText.
-  crimsonText,
+  crimsonText(GoogleFonts.crimsonText),
 
   /// CroissantOne.
-  croissantOne,
+  croissantOne(GoogleFonts.croissantOne),
 
   /// Crushed.
-  crushed,
+  crushed(GoogleFonts.crushed),
 
   /// Cuprum.
-  cuprum,
+  cuprum(GoogleFonts.cuprum),
 
   /// CuteFont.
-  cuteFont,
+  cuteFont(GoogleFonts.cuteFont),
 
   /// Cutive.
-  cutive,
+  cutive(GoogleFonts.cutive),
 
   /// CutiveMono.
-  cutiveMono,
+  cutiveMono(GoogleFonts.cutiveMono),
 
   /// DMMono.
-  dmMono,
+  dmMono(GoogleFonts.dmMono),
 
   /// DMSans.
-  dmSans,
+  dmSans(GoogleFonts.dmSans),
 
   /// DMSerifDisplay.
-  dmSerifDisplay,
+  dmSerifDisplay(GoogleFonts.dmSerifDisplay),
 
   /// DMSerifText.
-  dmSerifText,
+  dmSerifText(GoogleFonts.dmSerifText),
 
   /// DaiBannaSIL.
-  daiBannaSil,
+  daiBannaSil(GoogleFonts.daiBannaSil),
 
   /// Damion.
-  damion,
+  damion(GoogleFonts.damion),
 
   /// DancingScript.
-  dancingScript,
+  dancingScript(GoogleFonts.dancingScript),
 
   /// Danfo.
-  danfo,
+  danfo(GoogleFonts.danfo),
 
   /// Dangrek.
-  dangrek,
+  dangrek(GoogleFonts.dangrek),
 
   /// DarkerGrotesque.
-  darkerGrotesque,
+  darkerGrotesque(GoogleFonts.darkerGrotesque),
 
   /// DarumadropOne.
-  darumadropOne,
+  darumadropOne(GoogleFonts.darumadropOne),
 
   /// DavidLibre.
-  davidLibre,
+  davidLibre(GoogleFonts.davidLibre),
 
   /// DawningofaNewDay.
-  dawningOfANewDay,
+  dawningOfANewDay(GoogleFonts.dawningOfANewDay),
 
   /// DaysOne.
-  daysOne,
+  daysOne(GoogleFonts.daysOne),
 
   /// Dekko.
-  dekko,
+  dekko(GoogleFonts.dekko),
 
   /// DelaGothicOne.
-  delaGothicOne,
+  delaGothicOne(GoogleFonts.delaGothicOne),
 
   /// DeliciousHandrawn.
-  deliciousHandrawn,
+  deliciousHandrawn(GoogleFonts.deliciousHandrawn),
 
   /// Delius.
-  delius,
+  delius(GoogleFonts.delius),
 
   /// DeliusSwashCaps.
-  deliusSwashCaps,
+  deliusSwashCaps(GoogleFonts.deliusSwashCaps),
 
   /// DeliusUnicase.
-  deliusUnicase,
+  deliusUnicase(GoogleFonts.deliusUnicase),
 
   /// DellaRespira.
-  dellaRespira,
+  dellaRespira(GoogleFonts.dellaRespira),
 
   /// DenkOne.
-  denkOne,
+  denkOne(GoogleFonts.denkOne),
 
   /// Devonshire.
-  devonshire,
+  devonshire(GoogleFonts.devonshire),
 
   /// Dhurjati.
-  dhurjati,
+  dhurjati(GoogleFonts.dhurjati),
 
   /// DidactGothic.
-  didactGothic,
+  didactGothic(GoogleFonts.didactGothic),
 
   /// Diphylleia.
-  diphylleia,
+  diphylleia(GoogleFonts.diphylleia),
 
   /// Diplomata.
-  diplomata,
+  diplomata(GoogleFonts.diplomata),
 
   /// DiplomataSC.
-  diplomataSc,
+  diplomataSc(GoogleFonts.diplomataSc),
 
   /// DoHyeon.
-  doHyeon,
+  doHyeon(GoogleFonts.doHyeon),
 
   /// Dokdo.
-  dokdo,
+  dokdo(GoogleFonts.dokdo),
 
   /// Domine.
-  domine,
+  domine(GoogleFonts.domine),
 
   /// DonegalOne.
-  donegalOne,
+  donegalOne(GoogleFonts.donegalOne),
 
   /// Dongle.
-  dongle,
+  dongle(GoogleFonts.dongle),
 
   /// DoppioOne.
-  doppioOne,
+  doppioOne(GoogleFonts.doppioOne),
 
   /// Dorsa.
-  dorsa,
+  dorsa(GoogleFonts.dorsa),
 
   /// Dosis.
-  dosis,
+  dosis(GoogleFonts.dosis),
 
   /// DotGothic16.
-  dotGothic16,
+  dotGothic16(GoogleFonts.dotGothic16),
 
   /// DrSugiyama.
-  drSugiyama,
+  drSugiyama(GoogleFonts.drSugiyama),
 
   /// DuruSans.
-  duruSans,
+  duruSans(GoogleFonts.duruSans),
 
   /// DynaPuff.
-  dynaPuff,
+  dynaPuff(GoogleFonts.dynaPuff),
 
   /// Dynalight.
-  dynalight,
+  dynalight(GoogleFonts.dynalight),
 
   /// EBGaramond.
-  ebGaramond,
+  ebGaramond(GoogleFonts.ebGaramond),
 
   /// EagleLake.
-  eagleLake,
+  eagleLake(GoogleFonts.eagleLake),
 
   /// EastSeaDokdo.
-  eastSeaDokdo,
+  eastSeaDokdo(GoogleFonts.eastSeaDokdo),
 
   /// Eater.
-  eater,
+  eater(GoogleFonts.eater),
 
   /// Economica.
-  economica,
+  economica(GoogleFonts.economica),
 
   /// Eczar.
-  eczar,
+  eczar(GoogleFonts.eczar),
 
   /// EduAUVICWANTHand.
-  eduAuVicWaNtHand,
+  eduAuVicWaNtHand(GoogleFonts.eduAuVicWaNtHand),
 
   /// EduNSWACTFoundation.
-  eduNswActFoundation,
+  eduNswActFoundation(GoogleFonts.eduNswActFoundation),
 
   /// EduQLDBeginner.
-  eduQldBeginner,
+  eduQldBeginner(GoogleFonts.eduQldBeginner),
 
   /// EduSABeginner.
-  eduSaBeginner,
+  eduSaBeginner(GoogleFonts.eduSaBeginner),
 
   /// EduTASBeginner.
-  eduTasBeginner,
+  eduTasBeginner(GoogleFonts.eduTasBeginner),
 
   /// EduVICWANTBeginner.
-  eduVicWaNtBeginner,
+  eduVicWaNtBeginner(GoogleFonts.eduVicWaNtBeginner),
 
   /// ElMessiri.
-  elMessiri,
+  elMessiri(GoogleFonts.elMessiri),
 
   /// Electrolize.
-  electrolize,
+  electrolize(GoogleFonts.electrolize),
 
   /// Elsie.
-  elsie,
+  elsie(GoogleFonts.elsie),
 
   /// ElsieSwashCaps.
-  elsieSwashCaps,
+  elsieSwashCaps(GoogleFonts.elsieSwashCaps),
 
   /// EmblemaOne.
-  emblemaOne,
+  emblemaOne(GoogleFonts.emblemaOne),
 
   /// EmilysCandy.
-  emilysCandy,
+  emilysCandy(GoogleFonts.emilysCandy),
 
   /// EncodeSans.
-  encodeSans,
+  encodeSans(GoogleFonts.encodeSans),
 
   /// EncodeSansSC.
-  encodeSansSc,
+  encodeSansSc(GoogleFonts.encodeSansSc),
 
   /// Engagement.
-  engagement,
+  engagement(GoogleFonts.engagement),
 
   /// Englebert.
-  englebert,
+  englebert(GoogleFonts.englebert),
 
   /// Enriqueta.
-  enriqueta,
+  enriqueta(GoogleFonts.enriqueta),
 
   /// Ephesis.
-  ephesis,
+  ephesis(GoogleFonts.ephesis),
 
   /// Epilogue.
-  epilogue,
+  epilogue(GoogleFonts.epilogue),
 
   /// EricaOne.
-  ericaOne,
+  ericaOne(GoogleFonts.ericaOne),
 
   /// Esteban.
-  esteban,
+  esteban(GoogleFonts.esteban),
 
   /// Estonia.
-  estonia,
+  estonia(GoogleFonts.estonia),
 
   /// EuphoriaScript.
-  euphoriaScript,
+  euphoriaScript(GoogleFonts.euphoriaScript),
 
   /// Ewert.
-  ewert,
+  ewert(GoogleFonts.ewert),
 
   /// Exo.
-  exo,
+  exo(GoogleFonts.exo),
 
   /// Exo2.
-  exo2,
+  exo2(GoogleFonts.exo2),
 
   /// ExpletusSans.
-  expletusSans,
+  expletusSans(GoogleFonts.expletusSans),
 
   /// Explora.
-  explora,
+  explora(GoogleFonts.explora),
 
   /// Fahkwang.
-  fahkwang,
+  fahkwang(GoogleFonts.fahkwang),
 
   /// FamiljenGrotesk.
-  familjenGrotesk,
+  familjenGrotesk(GoogleFonts.familjenGrotesk),
 
   /// FanwoodText.
-  fanwoodText,
+  fanwoodText(GoogleFonts.fanwoodText),
 
   /// Farro.
-  farro,
+  farro(GoogleFonts.farro),
 
   /// Farsan.
-  farsan,
+  farsan(GoogleFonts.farsan),
 
   /// Fascinate.
-  fascinate,
+  fascinate(GoogleFonts.fascinate),
 
   /// FascinateInline.
-  fascinateInline,
+  fascinateInline(GoogleFonts.fascinateInline),
 
   /// FasterOne.
-  fasterOne,
+  fasterOne(GoogleFonts.fasterOne),
 
   /// Fasthand.
-  fasthand,
+  fasthand(GoogleFonts.fasthand),
 
   /// FaunaOne.
-  faunaOne,
+  faunaOne(GoogleFonts.faunaOne),
 
   /// Faustina.
-  faustina,
+  faustina(GoogleFonts.faustina),
 
   /// Federant.
-  federant,
+  federant(GoogleFonts.federant),
 
   /// Federo.
-  federo,
+  federo(GoogleFonts.federo),
 
   /// Felipa.
-  felipa,
+  felipa(GoogleFonts.felipa),
 
   /// Fenix.
-  fenix,
+  fenix(GoogleFonts.fenix),
 
   /// Festive.
-  festive,
+  festive(GoogleFonts.festive),
 
   /// Figtree.
-  figtree,
+  figtree(GoogleFonts.figtree),
 
   /// FingerPaint.
-  fingerPaint,
+  fingerPaint(GoogleFonts.fingerPaint),
 
   /// FiraCode.
-  firaCode,
+  firaCode(GoogleFonts.firaCode),
 
   /// FiraMono.
-  firaMono,
+  firaMono(GoogleFonts.firaMono),
 
   /// FiraSans.
-  firaSans,
+  firaSans(GoogleFonts.firaSans),
 
   /// FiraSansCondensed.
-  firaSansCondensed,
+  firaSansCondensed(GoogleFonts.firaSansCondensed),
 
   /// FiraSansExtraCondensed.
-  firaSansExtraCondensed,
+  firaSansExtraCondensed(GoogleFonts.firaSansExtraCondensed),
 
   /// FjallaOne.
-  fjallaOne,
+  fjallaOne(GoogleFonts.fjallaOne),
 
   /// FjordOne.
-  fjordOne,
+  fjordOne(GoogleFonts.fjordOne),
 
   /// Flamenco.
-  flamenco,
+  flamenco(GoogleFonts.flamenco),
 
   /// Flavors.
-  flavors,
+  flavors(GoogleFonts.flavors),
 
   /// FleurDeLeah.
-  fleurDeLeah,
+  fleurDeLeah(GoogleFonts.fleurDeLeah),
 
   /// FlowBlock.
-  flowBlock,
+  flowBlock(GoogleFonts.flowBlock),
 
   /// FlowCircular.
-  flowCircular,
+  flowCircular(GoogleFonts.flowCircular),
 
   /// FlowRounded.
-  flowRounded,
+  flowRounded(GoogleFonts.flowRounded),
 
   /// Foldit.
-  foldit,
+  foldit(GoogleFonts.foldit),
 
   /// Fondamento.
-  fondamento,
+  fondamento(GoogleFonts.fondamento),
 
   /// FontdinerSwanky.
-  fontdinerSwanky,
+  fontdinerSwanky(GoogleFonts.fontdinerSwanky),
 
   /// Forum.
-  forum,
+  forum(GoogleFonts.forum),
 
   /// FragmentMono.
-  fragmentMono,
+  fragmentMono(GoogleFonts.fragmentMono),
 
   /// FrancoisOne.
-  francoisOne,
+  francoisOne(GoogleFonts.francoisOne),
 
   /// FrankRuhlLibre.
-  frankRuhlLibre,
+  frankRuhlLibre(GoogleFonts.frankRuhlLibre),
 
   /// Fraunces.
-  fraunces,
+  fraunces(GoogleFonts.fraunces),
 
   /// FreckleFace.
-  freckleFace,
+  freckleFace(GoogleFonts.freckleFace),
 
   /// FrederickatheGreat.
-  frederickaTheGreat,
+  frederickaTheGreat(GoogleFonts.frederickaTheGreat),
 
   /// Fredoka.
-  fredoka,
+  fredoka(GoogleFonts.fredoka),
 
   /// Freehand.
-  freehand,
+  freehand(GoogleFonts.freehand),
 
   /// Freeman.
-  freeman,
+  freeman(GoogleFonts.freeman),
 
   /// Fresca.
-  fresca,
+  fresca(GoogleFonts.fresca),
 
   /// Frijole.
-  frijole,
+  frijole(GoogleFonts.frijole),
 
   /// Fruktur.
-  fruktur,
+  fruktur(GoogleFonts.fruktur),
 
   /// FugazOne.
-  fugazOne,
+  fugazOne(GoogleFonts.fugazOne),
 
   /// Fuggles.
-  fuggles,
+  fuggles(GoogleFonts.fuggles),
 
   /// Fustat.
-  fustat,
+  fustat(GoogleFonts.fustat),
 
   /// FuzzyBubbles.
-  fuzzyBubbles,
+  fuzzyBubbles(GoogleFonts.fuzzyBubbles),
 
   /// GFSDidot.
-  gfsDidot,
+  gfsDidot(GoogleFonts.gfsDidot),
 
   /// GFSNeohellenic.
-  gfsNeohellenic,
+  gfsNeohellenic(GoogleFonts.gfsNeohellenic),
 
   /// GaMaamli.
-  gaMaamli,
+  gaMaamli(GoogleFonts.gaMaamli),
 
   /// Gabarito.
-  gabarito,
+  gabarito(GoogleFonts.gabarito),
 
   /// Gabriela.
-  gabriela,
+  gabriela(GoogleFonts.gabriela),
 
   /// Gaegu.
-  gaegu,
+  gaegu(GoogleFonts.gaegu),
 
   /// Gafata.
-  gafata,
+  gafata(GoogleFonts.gafata),
 
   /// GajrajOne.
-  gajrajOne,
+  gajrajOne(GoogleFonts.gajrajOne),
 
   /// Galada.
-  galada,
+  galada(GoogleFonts.galada),
 
   /// Galdeano.
-  galdeano,
+  galdeano(GoogleFonts.galdeano),
 
   /// Galindo.
-  galindo,
+  galindo(GoogleFonts.galindo),
 
   /// GamjaFlower.
-  gamjaFlower,
+  gamjaFlower(GoogleFonts.gamjaFlower),
 
   /// Gantari.
-  gantari,
+  gantari(GoogleFonts.gantari),
 
   /// GasoekOne.
-  gasoekOne,
+  gasoekOne(GoogleFonts.gasoekOne),
 
   /// Gayathri.
-  gayathri,
+  gayathri(GoogleFonts.gayathri),
 
   /// Gelasio.
-  gelasio,
+  gelasio(GoogleFonts.gelasio),
 
   /// GemunuLibre.
-  gemunuLibre,
+  gemunuLibre(GoogleFonts.gemunuLibre),
 
   /// Genos.
-  genos,
+  genos(GoogleFonts.genos),
 
   /// GentiumBookPlus.
-  gentiumBookPlus,
+  gentiumBookPlus(GoogleFonts.gentiumBookPlus),
 
   /// GentiumPlus.
-  gentiumPlus,
+  gentiumPlus(GoogleFonts.gentiumPlus),
 
   /// Geo.
-  geo,
+  geo(GoogleFonts.geo),
 
   /// Geologica.
-  geologica,
+  geologica(GoogleFonts.geologica),
 
   /// Georama.
-  georama,
+  georama(GoogleFonts.georama),
 
   /// Geostar.
-  geostar,
+  geostar(GoogleFonts.geostar),
 
   /// GeostarFill.
-  geostarFill,
+  geostarFill(GoogleFonts.geostarFill),
 
   /// GermaniaOne.
-  germaniaOne,
+  germaniaOne(GoogleFonts.germaniaOne),
 
   /// GideonRoman.
-  gideonRoman,
+  gideonRoman(GoogleFonts.gideonRoman),
 
   /// Gidugu.
-  gidugu,
+  gidugu(GoogleFonts.gidugu),
 
   /// GildaDisplay.
-  gildaDisplay,
+  gildaDisplay(GoogleFonts.gildaDisplay),
 
   /// Girassol.
-  girassol,
+  girassol(GoogleFonts.girassol),
 
   /// GiveYouGlory.
-  giveYouGlory,
+  giveYouGlory(GoogleFonts.giveYouGlory),
 
   /// GlassAntiqua.
-  glassAntiqua,
+  glassAntiqua(GoogleFonts.glassAntiqua),
 
   /// Glegoo.
-  glegoo,
+  glegoo(GoogleFonts.glegoo),
 
   /// Gloock.
-  gloock,
+  gloock(GoogleFonts.gloock),
 
   /// GloriaHallelujah.
-  gloriaHallelujah,
+  gloriaHallelujah(GoogleFonts.gloriaHallelujah),
 
   /// Glory.
-  glory,
+  glory(GoogleFonts.glory),
 
   /// Gluten.
-  gluten,
+  gluten(GoogleFonts.gluten),
 
   /// GoblinOne.
-  goblinOne,
+  goblinOne(GoogleFonts.goblinOne),
 
   /// GochiHand.
-  gochiHand,
+  gochiHand(GoogleFonts.gochiHand),
 
   /// Goldman.
-  goldman,
+  goldman(GoogleFonts.goldman),
 
   /// GolosText.
-  golosText,
+  golosText(GoogleFonts.golosText),
 
   /// Gorditas.
-  gorditas,
+  gorditas(GoogleFonts.gorditas),
 
   /// GothicA1.
-  gothicA1,
+  gothicA1(GoogleFonts.gothicA1),
 
   /// Gotu.
-  gotu,
+  gotu(GoogleFonts.gotu),
 
   /// GoudyBookletter1911.
-  goudyBookletter1911,
+  goudyBookletter1911(GoogleFonts.goudyBookletter1911),
 
   /// GowunBatang.
-  gowunBatang,
+  gowunBatang(GoogleFonts.gowunBatang),
 
   /// GowunDodum.
-  gowunDodum,
+  gowunDodum(GoogleFonts.gowunDodum),
 
   /// Graduate.
-  graduate,
+  graduate(GoogleFonts.graduate),
 
   /// GrandHotel.
-  grandHotel,
+  grandHotel(GoogleFonts.grandHotel),
 
   /// GrandifloraOne.
-  grandifloraOne,
+  grandifloraOne(GoogleFonts.grandifloraOne),
 
   /// Grandstander.
-  grandstander,
+  grandstander(GoogleFonts.grandstander),
 
   /// GrapeNuts.
-  grapeNuts,
+  grapeNuts(GoogleFonts.grapeNuts),
 
   /// GravitasOne.
-  gravitasOne,
+  gravitasOne(GoogleFonts.gravitasOne),
 
   /// GreatVibes.
-  greatVibes,
+  greatVibes(GoogleFonts.greatVibes),
 
   /// GrechenFuemen.
-  grechenFuemen,
+  grechenFuemen(GoogleFonts.grechenFuemen),
 
   /// Grenze.
-  grenze,
+  grenze(GoogleFonts.grenze),
 
   /// GrenzeGotisch.
-  grenzeGotisch,
+  grenzeGotisch(GoogleFonts.grenzeGotisch),
 
   /// GreyQo.
-  greyQo,
+  greyQo(GoogleFonts.greyQo),
 
   /// Griffy.
-  griffy,
+  griffy(GoogleFonts.griffy),
 
   /// Gruppo.
-  gruppo,
+  gruppo(GoogleFonts.gruppo),
 
   /// Gudea.
-  gudea,
+  gudea(GoogleFonts.gudea),
 
   /// Gugi.
-  gugi,
+  gugi(GoogleFonts.gugi),
 
   /// Gulzar.
-  gulzar,
+  gulzar(GoogleFonts.gulzar),
 
   /// Gupter.
-  gupter,
+  gupter(GoogleFonts.gupter),
 
   /// Gurajada.
-  gurajada,
+  gurajada(GoogleFonts.gurajada),
 
   /// Gwendolyn.
-  gwendolyn,
+  gwendolyn(GoogleFonts.gwendolyn),
 
   /// Habibi.
-  habibi,
+  habibi(GoogleFonts.habibi),
 
   /// HachiMaruPop.
-  hachiMaruPop,
+  hachiMaruPop(GoogleFonts.hachiMaruPop),
 
   /// Hahmlet.
-  hahmlet,
+  hahmlet(GoogleFonts.hahmlet),
 
   /// Halant.
-  halant,
+  halant(GoogleFonts.halant),
 
   /// HammersmithOne.
-  hammersmithOne,
+  hammersmithOne(GoogleFonts.hammersmithOne),
 
   /// Hanalei.
-  hanalei,
+  hanalei(GoogleFonts.hanalei),
 
   /// HanaleiFill.
-  hanaleiFill,
+  hanaleiFill(GoogleFonts.hanaleiFill),
 
   /// Handjet.
-  handjet,
+  handjet(GoogleFonts.handjet),
 
   /// Handlee.
-  handlee,
+  handlee(GoogleFonts.handlee),
 
   /// HankenGrotesk.
-  hankenGrotesk,
+  hankenGrotesk(GoogleFonts.hankenGrotesk),
 
   /// Hanuman.
-  hanuman,
+  hanuman(GoogleFonts.hanuman),
 
   /// HappyMonkey.
-  happyMonkey,
+  happyMonkey(GoogleFonts.happyMonkey),
 
   /// Harmattan.
-  harmattan,
+  harmattan(GoogleFonts.harmattan),
 
   /// HeadlandOne.
-  headlandOne,
+  headlandOne(GoogleFonts.headlandOne),
 
   /// HedvigLettersSans.
-  hedvigLettersSans,
+  hedvigLettersSans(GoogleFonts.hedvigLettersSans),
 
   /// HedvigLettersSerif.
-  hedvigLettersSerif,
+  hedvigLettersSerif(GoogleFonts.hedvigLettersSerif),
 
   /// Heebo.
-  heebo,
+  heebo(GoogleFonts.heebo),
 
   /// HennyPenny.
-  hennyPenny,
+  hennyPenny(GoogleFonts.hennyPenny),
 
   /// HeptaSlab.
-  heptaSlab,
+  heptaSlab(GoogleFonts.heptaSlab),
 
   /// HerrVonMuellerhoff.
-  herrVonMuellerhoff,
+  herrVonMuellerhoff(GoogleFonts.herrVonMuellerhoff),
 
   /// HiMelody.
-  hiMelody,
+  hiMelody(GoogleFonts.hiMelody),
 
   /// HinaMincho.
-  hinaMincho,
+  hinaMincho(GoogleFonts.hinaMincho),
 
   /// Hind.
-  hind,
+  hind(GoogleFonts.hind),
 
   /// HindGuntur.
-  hindGuntur,
+  hindGuntur(GoogleFonts.hindGuntur),
 
   /// HindMadurai.
-  hindMadurai,
+  hindMadurai(GoogleFonts.hindMadurai),
 
   /// HindSiliguri.
-  hindSiliguri,
+  hindSiliguri(GoogleFonts.hindSiliguri),
 
   /// HindVadodara.
-  hindVadodara,
+  hindVadodara(GoogleFonts.hindVadodara),
 
   /// HoltwoodOneSC.
-  holtwoodOneSc,
+  holtwoodOneSc(GoogleFonts.holtwoodOneSc),
 
   /// HomemadeApple.
-  homemadeApple,
+  homemadeApple(GoogleFonts.homemadeApple),
 
   /// Homenaje.
-  homenaje,
+  homenaje(GoogleFonts.homenaje),
 
   /// Honk.
-  honk,
+  honk(GoogleFonts.honk),
 
   /// Hubballi.
-  hubballi,
+  hubballi(GoogleFonts.hubballi),
 
   /// Hurricane.
-  hurricane,
+  hurricane(GoogleFonts.hurricane),
 
   /// IBMPlexMono.
-  ibmPlexMono,
+  ibmPlexMono(GoogleFonts.ibmPlexMono),
 
   /// IBMPlexSans.
-  ibmPlexSans,
+  ibmPlexSans(GoogleFonts.ibmPlexSans),
 
   /// IBMPlexSansArabic.
-  ibmPlexSansArabic,
+  ibmPlexSansArabic(GoogleFonts.ibmPlexSansArabic),
 
   /// IBMPlexSansDevanagari.
-  ibmPlexSansDevanagari,
+  ibmPlexSansDevanagari(GoogleFonts.ibmPlexSansDevanagari),
 
   /// IBMPlexSansHebrew.
-  ibmPlexSansHebrew,
+  ibmPlexSansHebrew(GoogleFonts.ibmPlexSansHebrew),
 
   /// IBMPlexSansJP.
-  ibmPlexSansJp,
+  ibmPlexSansJp(GoogleFonts.ibmPlexSansJp),
 
   /// IBMPlexSansKR.
-  ibmPlexSansKr,
+  ibmPlexSansKr(GoogleFonts.ibmPlexSansKr),
 
   /// IBMPlexSansThai.
-  ibmPlexSansThai,
+  ibmPlexSansThai(GoogleFonts.ibmPlexSansThai),
 
   /// IBMPlexSansThaiLooped.
-  ibmPlexSansThaiLooped,
+  ibmPlexSansThaiLooped(GoogleFonts.ibmPlexSansThaiLooped),
 
   /// IBMPlexSerif.
-  ibmPlexSerif,
+  ibmPlexSerif(GoogleFonts.ibmPlexSerif),
 
   /// IMFellDWPica.
-  imFellDwPica,
+  imFellDwPica(GoogleFonts.imFellDwPica),
 
   /// IMFellDWPicaSC.
-  imFellDwPicaSc,
+  imFellDwPicaSc(GoogleFonts.imFellDwPicaSc),
 
   /// IMFellDoublePica.
-  imFellDoublePica,
+  imFellDoublePica(GoogleFonts.imFellDoublePica),
 
   /// IMFellDoublePicaSC.
-  imFellDoublePicaSc,
+  imFellDoublePicaSc(GoogleFonts.imFellDoublePicaSc),
 
   /// IMFellEnglish.
-  imFellEnglish,
+  imFellEnglish(GoogleFonts.imFellEnglish),
 
   /// IMFellEnglishSC.
-  imFellEnglishSc,
+  imFellEnglishSc(GoogleFonts.imFellEnglishSc),
 
   /// IMFellFrenchCanon.
-  imFellFrenchCanon,
+  imFellFrenchCanon(GoogleFonts.imFellFrenchCanon),
 
   /// IMFellFrenchCanonSC.
-  imFellFrenchCanonSc,
+  imFellFrenchCanonSc(GoogleFonts.imFellFrenchCanonSc),
 
   /// IMFellGreatPrimer.
-  imFellGreatPrimer,
+  imFellGreatPrimer(GoogleFonts.imFellGreatPrimer),
 
   /// IMFellGreatPrimerSC.
-  imFellGreatPrimerSc,
+  imFellGreatPrimerSc(GoogleFonts.imFellGreatPrimerSc),
 
   /// IbarraRealNova.
-  ibarraRealNova,
+  ibarraRealNova(GoogleFonts.ibarraRealNova),
 
   /// Iceberg.
-  iceberg,
+  iceberg(GoogleFonts.iceberg),
 
   /// Iceland.
-  iceland,
+  iceland(GoogleFonts.iceland),
 
   /// Imbue.
-  imbue,
+  imbue(GoogleFonts.imbue),
 
   /// ImperialScript.
-  imperialScript,
+  imperialScript(GoogleFonts.imperialScript),
 
   /// Imprima.
-  imprima,
+  imprima(GoogleFonts.imprima),
 
   /// InclusiveSans.
-  inclusiveSans,
+  inclusiveSans(GoogleFonts.inclusiveSans),
 
   /// Inconsolata.
-  inconsolata,
+  inconsolata(GoogleFonts.inconsolata),
 
   /// Inder.
-  inder,
+  inder(GoogleFonts.inder),
 
   /// IndieFlower.
-  indieFlower,
+  indieFlower(GoogleFonts.indieFlower),
 
   /// IngridDarling.
-  ingridDarling,
+  ingridDarling(GoogleFonts.ingridDarling),
 
   /// Inika.
-  inika,
+  inika(GoogleFonts.inika),
 
   /// InknutAntiqua.
-  inknutAntiqua,
+  inknutAntiqua(GoogleFonts.inknutAntiqua),
 
   /// InriaSans.
-  inriaSans,
+  inriaSans(GoogleFonts.inriaSans),
 
   /// InriaSerif.
-  inriaSerif,
+  inriaSerif(GoogleFonts.inriaSerif),
 
   /// Inspiration.
-  inspiration,
+  inspiration(GoogleFonts.inspiration),
 
   /// InstrumentSans.
-  instrumentSans,
+  instrumentSans(GoogleFonts.instrumentSans),
 
   /// InstrumentSerif.
-  instrumentSerif,
+  instrumentSerif(GoogleFonts.instrumentSerif),
 
   /// Inter.
-  inter,
+  inter(GoogleFonts.inter),
 
   /// InterTight.
-  interTight,
+  interTight(GoogleFonts.interTight),
 
   /// IrishGrover.
-  irishGrover,
+  irishGrover(GoogleFonts.irishGrover),
 
   /// IslandMoments.
-  islandMoments,
+  islandMoments(GoogleFonts.islandMoments),
 
   /// IstokWeb.
-  istokWeb,
+  istokWeb(GoogleFonts.istokWeb),
 
   /// Italiana.
-  italiana,
+  italiana(GoogleFonts.italiana),
 
   /// Italianno.
-  italianno,
+  italianno(GoogleFonts.italianno),
 
   /// Itim.
-  itim,
+  itim(GoogleFonts.itim),
 
   /// Jacquard12.
-  jacquard12,
+  jacquard12(GoogleFonts.jacquard12),
 
   /// Jacquard12Charted.
-  jacquard12Charted,
+  jacquard12Charted(GoogleFonts.jacquard12Charted),
 
   /// Jacquard24.
-  jacquard24,
+  jacquard24(GoogleFonts.jacquard24),
 
   /// Jacquard24Charted.
-  jacquard24Charted,
+  jacquard24Charted(GoogleFonts.jacquard24Charted),
 
   /// JacquardaBastarda9.
-  jacquardaBastarda9,
+  jacquardaBastarda9(GoogleFonts.jacquardaBastarda9),
 
   /// JacquardaBastarda9Charted.
-  jacquardaBastarda9Charted,
+  jacquardaBastarda9Charted(GoogleFonts.jacquardaBastarda9Charted),
 
   /// JacquesFrancois.
-  jacquesFrancois,
+  jacquesFrancois(GoogleFonts.jacquesFrancois),
 
   /// JacquesFrancoisShadow.
-  jacquesFrancoisShadow,
+  jacquesFrancoisShadow(GoogleFonts.jacquesFrancoisShadow),
 
   /// Jaini.
-  jaini,
+  jaini(GoogleFonts.jaini),
 
   /// JainiPurva.
-  jainiPurva,
+  jainiPurva(GoogleFonts.jainiPurva),
 
   /// Jaldi.
-  jaldi,
+  jaldi(GoogleFonts.jaldi),
 
   /// Jaro.
-  jaro,
+  jaro(GoogleFonts.jaro),
 
   /// Jersey10.
-  jersey10,
+  jersey10(GoogleFonts.jersey10),
 
   /// Jersey10Charted.
-  jersey10Charted,
+  jersey10Charted(GoogleFonts.jersey10Charted),
 
   /// Jersey15.
-  jersey15,
+  jersey15(GoogleFonts.jersey15),
 
   /// Jersey15Charted.
-  jersey15Charted,
+  jersey15Charted(GoogleFonts.jersey15Charted),
 
   /// Jersey20.
-  jersey20,
+  jersey20(GoogleFonts.jersey20),
 
   /// Jersey20Charted.
-  jersey20Charted,
+  jersey20Charted(GoogleFonts.jersey20Charted),
 
   /// Jersey25.
-  jersey25,
+  jersey25(GoogleFonts.jersey25),
 
   /// Jersey25Charted.
-  jersey25Charted,
+  jersey25Charted(GoogleFonts.jersey25Charted),
 
   /// JetBrainsMono.
-  jetBrainsMono,
+  jetBrainsMono(GoogleFonts.jetBrainsMono),
 
   /// JimNightshade.
-  jimNightshade,
+  jimNightshade(GoogleFonts.jimNightshade),
 
   /// Joan.
-  joan,
+  joan(GoogleFonts.joan),
 
   /// JockeyOne.
-  jockeyOne,
+  jockeyOne(GoogleFonts.jockeyOne),
 
   /// JollyLodger.
-  jollyLodger,
+  jollyLodger(GoogleFonts.jollyLodger),
 
   /// Jomhuria.
-  jomhuria,
+  jomhuria(GoogleFonts.jomhuria),
 
   /// Jomolhari.
-  jomolhari,
+  jomolhari(GoogleFonts.jomolhari),
 
   /// JosefinSans.
-  josefinSans,
+  josefinSans(GoogleFonts.josefinSans),
 
   /// JosefinSlab.
-  josefinSlab,
+  josefinSlab(GoogleFonts.josefinSlab),
 
   /// Jost.
-  jost,
+  jost(GoogleFonts.jost),
 
   /// JotiOne.
-  jotiOne,
+  jotiOne(GoogleFonts.jotiOne),
 
   /// Jua.
-  jua,
+  jua(GoogleFonts.jua),
 
   /// Judson.
-  judson,
+  judson(GoogleFonts.judson),
 
   /// Julee.
-  julee,
+  julee(GoogleFonts.julee),
 
   /// JuliusSansOne.
-  juliusSansOne,
+  juliusSansOne(GoogleFonts.juliusSansOne),
 
   /// Junge.
-  junge,
+  junge(GoogleFonts.junge),
 
   /// Jura.
-  jura,
+  jura(GoogleFonts.jura),
 
   /// JustAnotherHand.
-  justAnotherHand,
+  justAnotherHand(GoogleFonts.justAnotherHand),
 
   /// JustMeAgainDownHere.
-  justMeAgainDownHere,
+  justMeAgainDownHere(GoogleFonts.justMeAgainDownHere),
 
   /// K2D.
-  k2d,
+  k2d(GoogleFonts.k2d),
 
   /// Kablammo.
-  kablammo,
+  kablammo(GoogleFonts.kablammo),
 
   /// Kadwa.
-  kadwa,
+  kadwa(GoogleFonts.kadwa),
 
   /// KaiseiDecol.
-  kaiseiDecol,
+  kaiseiDecol(GoogleFonts.kaiseiDecol),
 
   /// KaiseiHarunoUmi.
-  kaiseiHarunoUmi,
+  kaiseiHarunoUmi(GoogleFonts.kaiseiHarunoUmi),
 
   /// KaiseiOpti.
-  kaiseiOpti,
+  kaiseiOpti(GoogleFonts.kaiseiOpti),
 
   /// KaiseiTokumin.
-  kaiseiTokumin,
+  kaiseiTokumin(GoogleFonts.kaiseiTokumin),
 
   /// Kalam.
-  kalam,
+  kalam(GoogleFonts.kalam),
 
   /// Kalnia.
-  kalnia,
+  kalnia(GoogleFonts.kalnia),
 
   /// KalniaGlaze.
-  kalniaGlaze,
+  kalniaGlaze(GoogleFonts.kalniaGlaze),
 
   /// Kameron.
-  kameron,
+  kameron(GoogleFonts.kameron),
 
   /// Kanit.
-  kanit,
+  kanit(GoogleFonts.kanit),
 
   /// KantumruyPro.
-  kantumruyPro,
+  kantumruyPro(GoogleFonts.kantumruyPro),
 
   /// Karantina.
-  karantina,
+  karantina(GoogleFonts.karantina),
 
   /// Karla.
-  karla,
+  karla(GoogleFonts.karla),
 
   /// Karma.
-  karma,
+  karma(GoogleFonts.karma),
 
   /// Katibeh.
-  katibeh,
+  katibeh(GoogleFonts.katibeh),
 
   /// KaushanScript.
-  kaushanScript,
+  kaushanScript(GoogleFonts.kaushanScript),
 
   /// Kavivanar.
-  kavivanar,
+  kavivanar(GoogleFonts.kavivanar),
 
   /// Kavoon.
-  kavoon,
+  kavoon(GoogleFonts.kavoon),
 
   /// KayPhoDu.
-  kayPhoDu,
+  kayPhoDu(GoogleFonts.kayPhoDu),
 
   /// KdamThmorPro.
-  kdamThmorPro,
+  kdamThmorPro(GoogleFonts.kdamThmorPro),
 
   /// KeaniaOne.
-  keaniaOne,
+  keaniaOne(GoogleFonts.keaniaOne),
 
   /// KellySlab.
-  kellySlab,
+  kellySlab(GoogleFonts.kellySlab),
 
   /// Kenia.
-  kenia,
+  kenia(GoogleFonts.kenia),
 
   /// Khand.
-  khand,
+  khand(GoogleFonts.khand),
 
   /// Khmer.
-  khmer,
+  khmer(GoogleFonts.khmer),
 
   /// Khula.
-  khula,
+  khula(GoogleFonts.khula),
 
   /// Kings.
-  kings,
+  kings(GoogleFonts.kings),
 
   /// KirangHaerang.
-  kirangHaerang,
+  kirangHaerang(GoogleFonts.kirangHaerang),
 
   /// KiteOne.
-  kiteOne,
+  kiteOne(GoogleFonts.kiteOne),
 
   /// KiwiMaru.
-  kiwiMaru,
+  kiwiMaru(GoogleFonts.kiwiMaru),
 
   /// KleeOne.
-  kleeOne,
+  kleeOne(GoogleFonts.kleeOne),
 
   /// Knewave.
-  knewave,
+  knewave(GoogleFonts.knewave),
 
   /// KoHo.
-  koHo,
+  koHo(GoogleFonts.koHo),
 
   /// Kodchasan.
-  kodchasan,
+  kodchasan(GoogleFonts.kodchasan),
 
   /// KodeMono.
-  kodeMono,
+  kodeMono(GoogleFonts.kodeMono),
 
   /// KohSantepheap.
-  kohSantepheap,
+  kohSantepheap(GoogleFonts.kohSantepheap),
 
   /// KolkerBrush.
-  kolkerBrush,
+  kolkerBrush(GoogleFonts.kolkerBrush),
 
   /// KonkhmerSleokchher.
-  konkhmerSleokchher,
+  konkhmerSleokchher(GoogleFonts.konkhmerSleokchher),
 
   /// Kosugi.
-  kosugi,
+  kosugi(GoogleFonts.kosugi),
 
   /// KosugiMaru.
-  kosugiMaru,
+  kosugiMaru(GoogleFonts.kosugiMaru),
 
   /// KottaOne.
-  kottaOne,
+  kottaOne(GoogleFonts.kottaOne),
 
   /// Koulen.
-  koulen,
+  koulen(GoogleFonts.koulen),
 
   /// Kranky.
-  kranky,
+  kranky(GoogleFonts.kranky),
 
   /// Kreon.
-  kreon,
+  kreon(GoogleFonts.kreon),
 
   /// Kristi.
-  kristi,
+  kristi(GoogleFonts.kristi),
 
   /// KronaOne.
-  kronaOne,
+  kronaOne(GoogleFonts.kronaOne),
 
   /// Krub.
-  krub,
+  krub(GoogleFonts.krub),
 
   /// Kufam.
-  kufam,
+  kufam(GoogleFonts.kufam),
 
   /// KulimPark.
-  kulimPark,
+  kulimPark(GoogleFonts.kulimPark),
 
   /// KumarOne.
-  kumarOne,
+  kumarOne(GoogleFonts.kumarOne),
 
   /// KumarOneOutline.
-  kumarOneOutline,
+  kumarOneOutline(GoogleFonts.kumarOneOutline),
 
   /// KumbhSans.
-  kumbhSans,
+  kumbhSans(GoogleFonts.kumbhSans),
 
   /// Kurale.
-  kurale,
+  kurale(GoogleFonts.kurale),
 
   /// LXGWWenKaiMonoTC.
-  lxgwWenKaiMonoTc,
+  lxgwWenKaiMonoTc(GoogleFonts.lxgwWenKaiMonoTc),
 
   /// LXGWWenKaiTC.
-  lxgwWenKaiTc,
+  lxgwWenKaiTc(GoogleFonts.lxgwWenKaiTc),
 
   /// LaBelleAurore.
-  laBelleAurore,
+  laBelleAurore(GoogleFonts.laBelleAurore),
 
   /// Labrada.
-  labrada,
+  labrada(GoogleFonts.labrada),
 
   /// Lacquer.
-  lacquer,
+  lacquer(GoogleFonts.lacquer),
 
   /// Laila.
-  laila,
+  laila(GoogleFonts.laila),
 
   /// LakkiReddy.
-  lakkiReddy,
+  lakkiReddy(GoogleFonts.lakkiReddy),
 
   /// Lalezar.
-  lalezar,
+  lalezar(GoogleFonts.lalezar),
 
   /// Lancelot.
-  lancelot,
+  lancelot(GoogleFonts.lancelot),
 
   /// Langar.
-  langar,
+  langar(GoogleFonts.langar),
 
   /// Lateef.
-  lateef,
+  lateef(GoogleFonts.lateef),
 
   /// Lato.
-  lato,
+  lato(GoogleFonts.lato),
 
   /// LavishlyYours.
-  lavishlyYours,
+  lavishlyYours(GoogleFonts.lavishlyYours),
 
   /// LeagueGothic.
-  leagueGothic,
+  leagueGothic(GoogleFonts.leagueGothic),
 
   /// LeagueScript.
-  leagueScript,
+  leagueScript(GoogleFonts.leagueScript),
 
   /// LeagueSpartan.
-  leagueSpartan,
+  leagueSpartan(GoogleFonts.leagueSpartan),
 
   /// LeckerliOne.
-  leckerliOne,
+  leckerliOne(GoogleFonts.leckerliOne),
 
   /// Ledger.
-  ledger,
+  ledger(GoogleFonts.ledger),
 
   /// Lekton.
-  lekton,
+  lekton(GoogleFonts.lekton),
 
   /// Lemon.
-  lemon,
+  lemon(GoogleFonts.lemon),
 
   /// Lemonada.
-  lemonada,
+  lemonada(GoogleFonts.lemonada),
 
   /// Lexend.
-  lexend,
+  lexend(GoogleFonts.lexend),
 
   /// LexendDeca.
-  lexendDeca,
+  lexendDeca(GoogleFonts.lexendDeca),
 
   /// LexendExa.
-  lexendExa,
+  lexendExa(GoogleFonts.lexendExa),
 
   /// LexendGiga.
-  lexendGiga,
+  lexendGiga(GoogleFonts.lexendGiga),
 
   /// LexendMega.
-  lexendMega,
+  lexendMega(GoogleFonts.lexendMega),
 
   /// LexendPeta.
-  lexendPeta,
+  lexendPeta(GoogleFonts.lexendPeta),
 
   /// LexendTera.
-  lexendTera,
+  lexendTera(GoogleFonts.lexendTera),
 
   /// LexendZetta.
-  lexendZetta,
+  lexendZetta(GoogleFonts.lexendZetta),
 
   /// LibreBarcode128.
-  libreBarcode128,
+  libreBarcode128(GoogleFonts.libreBarcode128),
 
   /// LibreBarcode128Text.
-  libreBarcode128Text,
+  libreBarcode128Text(GoogleFonts.libreBarcode128Text),
 
   /// LibreBarcode39.
-  libreBarcode39,
+  libreBarcode39(GoogleFonts.libreBarcode39),
 
   /// LibreBarcode39Extended.
-  libreBarcode39Extended,
+  libreBarcode39Extended(GoogleFonts.libreBarcode39Extended),
 
   /// LibreBarcode39ExtendedText.
-  libreBarcode39ExtendedText,
+  libreBarcode39ExtendedText(GoogleFonts.libreBarcode39ExtendedText),
 
   /// LibreBarcode39Text.
-  libreBarcode39Text,
+  libreBarcode39Text(GoogleFonts.libreBarcode39Text),
 
   /// LibreBarcodeEAN13Text.
-  libreBarcodeEan13Text,
+  libreBarcodeEan13Text(GoogleFonts.libreBarcodeEan13Text),
 
   /// LibreBaskerville.
-  libreBaskerville,
+  libreBaskerville(GoogleFonts.libreBaskerville),
 
   /// LibreBodoni.
-  libreBodoni,
+  libreBodoni(GoogleFonts.libreBodoni),
 
   /// LibreCaslonDisplay.
-  libreCaslonDisplay,
+  libreCaslonDisplay(GoogleFonts.libreCaslonDisplay),
 
   /// LibreCaslonText.
-  libreCaslonText,
+  libreCaslonText(GoogleFonts.libreCaslonText),
 
   /// LibreFranklin.
-  libreFranklin,
+  libreFranklin(GoogleFonts.libreFranklin),
 
   /// Licorice.
-  licorice,
+  licorice(GoogleFonts.licorice),
 
   /// LifeSavers.
-  lifeSavers,
+  lifeSavers(GoogleFonts.lifeSavers),
 
   /// LilitaOne.
-  lilitaOne,
+  lilitaOne(GoogleFonts.lilitaOne),
 
   /// LilyScriptOne.
-  lilyScriptOne,
+  lilyScriptOne(GoogleFonts.lilyScriptOne),
 
   /// Limelight.
-  limelight,
+  limelight(GoogleFonts.limelight),
 
   /// LindenHill.
-  lindenHill,
+  lindenHill(GoogleFonts.lindenHill),
 
   /// Linefont.
-  linefont,
+  linefont(GoogleFonts.linefont),
 
   /// LisuBosa.
-  lisuBosa,
+  lisuBosa(GoogleFonts.lisuBosa),
 
   /// Literata.
-  literata,
+  literata(GoogleFonts.literata),
 
   /// LiuJianMaoCao.
-  liuJianMaoCao,
+  liuJianMaoCao(GoogleFonts.liuJianMaoCao),
 
   /// Livvic.
-  livvic,
+  livvic(GoogleFonts.livvic),
 
   /// Lobster.
-  lobster,
+  lobster(GoogleFonts.lobster),
 
   /// LobsterTwo.
-  lobsterTwo,
+  lobsterTwo(GoogleFonts.lobsterTwo),
 
   /// LondrinaOutline.
-  londrinaOutline,
+  londrinaOutline(GoogleFonts.londrinaOutline),
 
   /// LondrinaShadow.
-  londrinaShadow,
+  londrinaShadow(GoogleFonts.londrinaShadow),
 
   /// LondrinaSketch.
-  londrinaSketch,
+  londrinaSketch(GoogleFonts.londrinaSketch),
 
   /// LondrinaSolid.
-  londrinaSolid,
+  londrinaSolid(GoogleFonts.londrinaSolid),
 
   /// LongCang.
-  longCang,
+  longCang(GoogleFonts.longCang),
 
   /// Lora.
-  lora,
+  lora(GoogleFonts.lora),
 
   /// LoveLight.
-  loveLight,
+  loveLight(GoogleFonts.loveLight),
 
   /// LoveYaLikeASister.
-  loveYaLikeASister,
+  loveYaLikeASister(GoogleFonts.loveYaLikeASister),
 
   /// LovedbytheKing.
-  lovedByTheKing,
+  lovedByTheKing(GoogleFonts.lovedByTheKing),
 
   /// LoversQuarrel.
-  loversQuarrel,
+  loversQuarrel(GoogleFonts.loversQuarrel),
 
   /// LuckiestGuy.
-  luckiestGuy,
+  luckiestGuy(GoogleFonts.luckiestGuy),
 
   /// Lugrasimo.
-  lugrasimo,
+  lugrasimo(GoogleFonts.lugrasimo),
 
   /// Lumanosimo.
-  lumanosimo,
+  lumanosimo(GoogleFonts.lumanosimo),
 
   /// Lunasima.
-  lunasima,
+  lunasima(GoogleFonts.lunasima),
 
   /// Lusitana.
-  lusitana,
+  lusitana(GoogleFonts.lusitana),
 
   /// Lustria.
-  lustria,
+  lustria(GoogleFonts.lustria),
 
   /// LuxuriousRoman.
-  luxuriousRoman,
+  luxuriousRoman(GoogleFonts.luxuriousRoman),
 
   /// LuxuriousScript.
-  luxuriousScript,
+  luxuriousScript(GoogleFonts.luxuriousScript),
 
   /// MPLUS1.
-  mPlus1,
+  mPlus1(GoogleFonts.mPlus1),
 
   /// MPLUS1Code.
-  mPlus1Code,
+  mPlus1Code(GoogleFonts.mPlus1Code),
 
   /// MPLUS1p.
-  mPlus1p,
+  mPlus1p(GoogleFonts.mPlus1p),
 
   /// MPLUS2.
-  mPlus2,
+  mPlus2(GoogleFonts.mPlus2),
 
   /// MPLUSCodeLatin.
-  mPlusCodeLatin,
+  mPlusCodeLatin(GoogleFonts.mPlusCodeLatin),
 
   /// MPLUSRounded1c.
-  mPlusRounded1c,
+  mPlusRounded1c(GoogleFonts.mPlusRounded1c),
 
   /// MaShanZheng.
-  maShanZheng,
+  maShanZheng(GoogleFonts.maShanZheng),
 
   /// Macondo.
-  macondo,
+  macondo(GoogleFonts.macondo),
 
   /// MacondoSwashCaps.
-  macondoSwashCaps,
+  macondoSwashCaps(GoogleFonts.macondoSwashCaps),
 
   /// Mada.
-  mada,
+  mada(GoogleFonts.mada),
 
   /// MadimiOne.
-  madimiOne,
+  madimiOne(GoogleFonts.madimiOne),
 
   /// Magra.
-  magra,
+  magra(GoogleFonts.magra),
 
   /// MaidenOrange.
-  maidenOrange,
+  maidenOrange(GoogleFonts.maidenOrange),
 
   /// Maitree.
-  maitree,
+  maitree(GoogleFonts.maitree),
 
   /// MajorMonoDisplay.
-  majorMonoDisplay,
+  majorMonoDisplay(GoogleFonts.majorMonoDisplay),
 
   /// Mako.
-  mako,
+  mako(GoogleFonts.mako),
 
   /// Mali.
-  mali,
+  mali(GoogleFonts.mali),
 
   /// Mallanna.
-  mallanna,
+  mallanna(GoogleFonts.mallanna),
 
   /// Maname.
-  maname,
+  maname(GoogleFonts.maname),
 
   /// Mandali.
-  mandali,
+  mandali(GoogleFonts.mandali),
 
   /// Manjari.
-  manjari,
+  manjari(GoogleFonts.manjari),
 
   /// Manrope.
-  manrope,
+  manrope(GoogleFonts.manrope),
 
   /// Mansalva.
-  mansalva,
+  mansalva(GoogleFonts.mansalva),
 
   /// Manuale.
-  manuale,
+  manuale(GoogleFonts.manuale),
 
   /// Marcellus.
-  marcellus,
+  marcellus(GoogleFonts.marcellus),
 
   /// MarcellusSC.
-  marcellusSc,
+  marcellusSc(GoogleFonts.marcellusSc),
 
   /// MarckScript.
-  marckScript,
+  marckScript(GoogleFonts.marckScript),
 
   /// Margarine.
-  margarine,
+  margarine(GoogleFonts.margarine),
 
   /// Marhey.
-  marhey,
+  marhey(GoogleFonts.marhey),
 
   /// MarkaziText.
-  markaziText,
+  markaziText(GoogleFonts.markaziText),
 
   /// MarkoOne.
-  markoOne,
+  markoOne(GoogleFonts.markoOne),
 
   /// Marmelad.
-  marmelad,
+  marmelad(GoogleFonts.marmelad),
 
   /// Martel.
-  martel,
+  martel(GoogleFonts.martel),
 
   /// MartelSans.
-  martelSans,
+  martelSans(GoogleFonts.martelSans),
 
   /// MartianMono.
-  martianMono,
+  martianMono(GoogleFonts.martianMono),
 
   /// Marvel.
-  marvel,
+  marvel(GoogleFonts.marvel),
 
   /// Mate.
-  mate,
+  mate(GoogleFonts.mate),
 
   /// MateSC.
-  mateSc,
+  mateSc(GoogleFonts.mateSc),
 
   /// MavenPro.
-  mavenPro,
+  mavenPro(GoogleFonts.mavenPro),
 
   /// McLaren.
-  mcLaren,
+  mcLaren(GoogleFonts.mcLaren),
 
   /// MeaCulpa.
-  meaCulpa,
+  meaCulpa(GoogleFonts.meaCulpa),
 
   /// Meddon.
-  meddon,
+  meddon(GoogleFonts.meddon),
 
   /// MedievalSharp.
-  medievalSharp,
+  medievalSharp(GoogleFonts.medievalSharp),
 
   /// MedulaOne.
-  medulaOne,
+  medulaOne(GoogleFonts.medulaOne),
 
   /// MeeraInimai.
-  meeraInimai,
+  meeraInimai(GoogleFonts.meeraInimai),
 
   /// Megrim.
-  megrim,
+  megrim(GoogleFonts.megrim),
 
   /// MeieScript.
-  meieScript,
+  meieScript(GoogleFonts.meieScript),
 
   /// MeowScript.
-  meowScript,
+  meowScript(GoogleFonts.meowScript),
 
   /// Merienda.
-  merienda,
+  merienda(GoogleFonts.merienda),
 
   /// Merriweather.
-  merriweather,
+  merriweather(GoogleFonts.merriweather),
 
   /// MerriweatherSans.
-  merriweatherSans,
+  merriweatherSans(GoogleFonts.merriweatherSans),
 
   /// Metal.
-  metal,
+  metal(GoogleFonts.metal),
 
   /// MetalMania.
-  metalMania,
+  metalMania(GoogleFonts.metalMania),
 
   /// Metamorphous.
-  metamorphous,
+  metamorphous(GoogleFonts.metamorphous),
 
   /// Metrophobic.
-  metrophobic,
+  metrophobic(GoogleFonts.metrophobic),
 
   /// Michroma.
-  michroma,
+  michroma(GoogleFonts.michroma),
 
   /// Micro5.
-  micro5,
+  micro5(GoogleFonts.micro5),
 
   /// Micro5Charted.
-  micro5Charted,
+  micro5Charted(GoogleFonts.micro5Charted),
 
   /// Milonga.
-  milonga,
+  milonga(GoogleFonts.milonga),
 
   /// Miltonian.
-  miltonian,
+  miltonian(GoogleFonts.miltonian),
 
   /// MiltonianTattoo.
-  miltonianTattoo,
+  miltonianTattoo(GoogleFonts.miltonianTattoo),
 
   /// Mina.
-  mina,
+  mina(GoogleFonts.mina),
 
   /// Mingzat.
-  mingzat,
+  mingzat(GoogleFonts.mingzat),
 
   /// Miniver.
-  miniver,
+  miniver(GoogleFonts.miniver),
 
   /// MiriamLibre.
-  miriamLibre,
+  miriamLibre(GoogleFonts.miriamLibre),
 
   /// Mirza.
-  mirza,
+  mirza(GoogleFonts.mirza),
 
   /// MissFajardose.
-  missFajardose,
+  missFajardose(GoogleFonts.missFajardose),
 
   /// Mitr.
-  mitr,
+  mitr(GoogleFonts.mitr),
 
   /// MochiyPopOne.
-  mochiyPopOne,
+  mochiyPopOne(GoogleFonts.mochiyPopOne),
 
   /// MochiyPopPOne.
-  mochiyPopPOne,
+  mochiyPopPOne(GoogleFonts.mochiyPopPOne),
 
   /// Modak.
-  modak,
+  modak(GoogleFonts.modak),
 
   /// ModernAntiqua.
-  modernAntiqua,
+  modernAntiqua(GoogleFonts.modernAntiqua),
 
   /// Mogra.
-  mogra,
+  mogra(GoogleFonts.mogra),
 
   /// Mohave.
-  mohave,
+  mohave(GoogleFonts.mohave),
 
   /// MoiraiOne.
-  moiraiOne,
+  moiraiOne(GoogleFonts.moiraiOne),
 
   /// Molengo.
-  molengo,
+  molengo(GoogleFonts.molengo),
 
   /// Molle.
-  molle,
+  molle(GoogleFonts.molle),
 
   /// Monda.
-  monda,
+  monda(GoogleFonts.monda),
 
   /// Monofett.
-  monofett,
+  monofett(GoogleFonts.monofett),
 
   /// MonomaniacOne.
-  monomaniacOne,
+  monomaniacOne(GoogleFonts.monomaniacOne),
 
   /// Monoton.
-  monoton,
+  monoton(GoogleFonts.monoton),
 
   /// MonsieurLaDoulaise.
-  monsieurLaDoulaise,
+  monsieurLaDoulaise(GoogleFonts.monsieurLaDoulaise),
 
   /// Montaga.
-  montaga,
+  montaga(GoogleFonts.montaga),
 
   /// MontaguSlab.
-  montaguSlab,
+  montaguSlab(GoogleFonts.montaguSlab),
 
   /// MonteCarlo.
-  monteCarlo,
+  monteCarlo(GoogleFonts.monteCarlo),
 
   /// Montez.
-  montez,
+  montez(GoogleFonts.montez),
 
   /// Montserrat.
-  montserrat,
+  montserrat(GoogleFonts.montserrat),
 
   /// MontserratAlternates.
-  montserratAlternates,
+  montserratAlternates(GoogleFonts.montserratAlternates),
 
   /// MooLahLah.
-  mooLahLah,
+  mooLahLah(GoogleFonts.mooLahLah),
 
   /// Mooli.
-  mooli,
+  mooli(GoogleFonts.mooli),
 
   /// MoonDance.
-  moonDance,
+  moonDance(GoogleFonts.moonDance),
 
   /// Moul.
-  moul,
+  moul(GoogleFonts.moul),
 
   /// Moulpali.
-  moulpali,
+  moulpali(GoogleFonts.moulpali),
 
   /// MountainsofChristmas.
-  mountainsOfChristmas,
+  mountainsOfChristmas(GoogleFonts.mountainsOfChristmas),
 
   /// MouseMemoirs.
-  mouseMemoirs,
+  mouseMemoirs(GoogleFonts.mouseMemoirs),
 
   /// MrBedfort.
-  mrBedfort,
+  mrBedfort(GoogleFonts.mrBedfort),
 
   /// MrDafoe.
-  mrDafoe,
+  mrDafoe(GoogleFonts.mrDafoe),
 
   /// MrDeHaviland.
-  mrDeHaviland,
+  mrDeHaviland(GoogleFonts.mrDeHaviland),
 
   /// MrsSaintDelafield.
-  mrsSaintDelafield,
+  mrsSaintDelafield(GoogleFonts.mrsSaintDelafield),
 
   /// MrsSheppards.
-  mrsSheppards,
+  mrsSheppards(GoogleFonts.mrsSheppards),
 
   /// MsMadi.
-  msMadi,
+  msMadi(GoogleFonts.msMadi),
 
   /// Mukta.
-  mukta,
+  mukta(GoogleFonts.mukta),
 
   /// MuktaMahee.
-  muktaMahee,
+  muktaMahee(GoogleFonts.muktaMahee),
 
   /// MuktaMalar.
-  muktaMalar,
+  muktaMalar(GoogleFonts.muktaMalar),
 
   /// MuktaVaani.
-  muktaVaani,
+  muktaVaani(GoogleFonts.muktaVaani),
 
   /// Mulish.
-  mulish,
+  mulish(GoogleFonts.mulish),
 
   /// Murecho.
-  murecho,
+  murecho(GoogleFonts.murecho),
 
   /// MuseoModerno.
-  museoModerno,
+  museoModerno(GoogleFonts.museoModerno),
 
   /// MySoul.
-  mySoul,
+  mySoul(GoogleFonts.mySoul),
 
   /// Mynerve.
-  mynerve,
+  mynerve(GoogleFonts.mynerve),
 
   /// MysteryQuest.
-  mysteryQuest,
+  mysteryQuest(GoogleFonts.mysteryQuest),
 
   /// NTR.
-  ntr,
+  ntr(GoogleFonts.ntr),
 
   /// Nabla.
-  nabla,
+  nabla(GoogleFonts.nabla),
 
   /// Namdhinggo.
-  namdhinggo,
+  namdhinggo(GoogleFonts.namdhinggo),
 
   /// NanumBrushScript.
-  nanumBrushScript,
+  nanumBrushScript(GoogleFonts.nanumBrushScript),
 
   /// NanumGothic.
-  nanumGothic,
+  nanumGothic(GoogleFonts.nanumGothic),
 
   /// NanumGothicCoding.
-  nanumGothicCoding,
+  nanumGothicCoding(GoogleFonts.nanumGothicCoding),
 
   /// NanumMyeongjo.
-  nanumMyeongjo,
+  nanumMyeongjo(GoogleFonts.nanumMyeongjo),
 
   /// NanumPenScript.
-  nanumPenScript,
+  nanumPenScript(GoogleFonts.nanumPenScript),
 
   /// Narnoor.
-  narnoor,
+  narnoor(GoogleFonts.narnoor),
 
   /// Neonderthaw.
-  neonderthaw,
+  neonderthaw(GoogleFonts.neonderthaw),
 
   /// NerkoOne.
-  nerkoOne,
+  nerkoOne(GoogleFonts.nerkoOne),
 
   /// Neucha.
-  neucha,
+  neucha(GoogleFonts.neucha),
 
   /// Neuton.
-  neuton,
+  neuton(GoogleFonts.neuton),
 
   /// NewRocker.
-  newRocker,
+  newRocker(GoogleFonts.newRocker),
 
   /// NewTegomin.
-  newTegomin,
+  newTegomin(GoogleFonts.newTegomin),
 
   /// NewsCycle.
-  newsCycle,
+  newsCycle(GoogleFonts.newsCycle),
 
   /// Newsreader.
-  newsreader,
+  newsreader(GoogleFonts.newsreader),
 
   /// Niconne.
-  niconne,
+  niconne(GoogleFonts.niconne),
 
   /// Niramit.
-  niramit,
+  niramit(GoogleFonts.niramit),
 
   /// NixieOne.
-  nixieOne,
+  nixieOne(GoogleFonts.nixieOne),
 
   /// Nobile.
-  nobile,
+  nobile(GoogleFonts.nobile),
 
   /// Nokora.
-  nokora,
+  nokora(GoogleFonts.nokora),
 
   /// Norican.
-  norican,
+  norican(GoogleFonts.norican),
 
   /// Nosifer.
-  nosifer,
+  nosifer(GoogleFonts.nosifer),
 
   /// Notable.
-  notable,
+  notable(GoogleFonts.notable),
 
   /// NothingYouCouldDo.
-  nothingYouCouldDo,
+  nothingYouCouldDo(GoogleFonts.nothingYouCouldDo),
 
   /// NoticiaText.
-  noticiaText,
+  noticiaText(GoogleFonts.noticiaText),
 
   /// NotoColorEmoji.
-  notoColorEmoji,
+  notoColorEmoji(GoogleFonts.notoColorEmoji),
 
   /// NotoEmoji.
-  notoEmoji,
+  notoEmoji(GoogleFonts.notoEmoji),
 
   /// NotoKufiArabic.
-  notoKufiArabic,
+  notoKufiArabic(GoogleFonts.notoKufiArabic),
 
   /// NotoMusic.
-  notoMusic,
+  notoMusic(GoogleFonts.notoMusic),
 
   /// NotoNaskhArabic.
-  notoNaskhArabic,
+  notoNaskhArabic(GoogleFonts.notoNaskhArabic),
 
   /// NotoNastaliqUrdu.
-  notoNastaliqUrdu,
+  notoNastaliqUrdu(GoogleFonts.notoNastaliqUrdu),
 
   /// NotoRashiHebrew.
-  notoRashiHebrew,
+  notoRashiHebrew(GoogleFonts.notoRashiHebrew),
 
   /// NotoSans.
-  notoSans,
+  notoSans(GoogleFonts.notoSans),
 
   /// NotoSansAdlam.
-  notoSansAdlam,
+  notoSansAdlam(GoogleFonts.notoSansAdlam),
 
   /// NotoSansAdlamUnjoined.
-  notoSansAdlamUnjoined,
+  notoSansAdlamUnjoined(GoogleFonts.notoSansAdlamUnjoined),
 
   /// NotoSansAnatolianHieroglyphs.
-  notoSansAnatolianHieroglyphs,
+  notoSansAnatolianHieroglyphs(GoogleFonts.notoSansAnatolianHieroglyphs),
 
   /// NotoSansArabic.
-  notoSansArabic,
+  notoSansArabic(GoogleFonts.notoSansArabic),
 
   /// NotoSansArmenian.
-  notoSansArmenian,
+  notoSansArmenian(GoogleFonts.notoSansArmenian),
 
   /// NotoSansAvestan.
-  notoSansAvestan,
+  notoSansAvestan(GoogleFonts.notoSansAvestan),
 
   /// NotoSansBalinese.
-  notoSansBalinese,
+  notoSansBalinese(GoogleFonts.notoSansBalinese),
 
   /// NotoSansBamum.
-  notoSansBamum,
+  notoSansBamum(GoogleFonts.notoSansBamum),
 
   /// NotoSansBassaVah.
-  notoSansBassaVah,
+  notoSansBassaVah(GoogleFonts.notoSansBassaVah),
 
   /// NotoSansBatak.
-  notoSansBatak,
+  notoSansBatak(GoogleFonts.notoSansBatak),
 
   /// NotoSansBengali.
-  notoSansBengali,
+  notoSansBengali(GoogleFonts.notoSansBengali),
 
   /// NotoSansBhaiksuki.
-  notoSansBhaiksuki,
+  notoSansBhaiksuki(GoogleFonts.notoSansBhaiksuki),
 
   /// NotoSansBrahmi.
-  notoSansBrahmi,
+  notoSansBrahmi(GoogleFonts.notoSansBrahmi),
 
   /// NotoSansBuginese.
-  notoSansBuginese,
+  notoSansBuginese(GoogleFonts.notoSansBuginese),
 
   /// NotoSansBuhid.
-  notoSansBuhid,
+  notoSansBuhid(GoogleFonts.notoSansBuhid),
 
   /// NotoSansCanadianAboriginal.
-  notoSansCanadianAboriginal,
+  notoSansCanadianAboriginal(GoogleFonts.notoSansCanadianAboriginal),
 
   /// NotoSansCarian.
-  notoSansCarian,
+  notoSansCarian(GoogleFonts.notoSansCarian),
 
   /// NotoSansCaucasianAlbanian.
-  notoSansCaucasianAlbanian,
+  notoSansCaucasianAlbanian(GoogleFonts.notoSansCaucasianAlbanian),
 
   /// NotoSansChakma.
-  notoSansChakma,
+  notoSansChakma(GoogleFonts.notoSansChakma),
 
   /// NotoSansCham.
-  notoSansCham,
+  notoSansCham(GoogleFonts.notoSansCham),
 
   /// NotoSansCherokee.
-  notoSansCherokee,
+  notoSansCherokee(GoogleFonts.notoSansCherokee),
 
   /// NotoSansChorasmian.
-  notoSansChorasmian,
+  notoSansChorasmian(GoogleFonts.notoSansChorasmian),
 
   /// NotoSansCoptic.
-  notoSansCoptic,
+  notoSansCoptic(GoogleFonts.notoSansCoptic),
 
   /// NotoSansCuneiform.
-  notoSansCuneiform,
+  notoSansCuneiform(GoogleFonts.notoSansCuneiform),
 
   /// NotoSansCypriot.
-  notoSansCypriot,
+  notoSansCypriot(GoogleFonts.notoSansCypriot),
 
   /// NotoSansCyproMinoan.
-  notoSansCyproMinoan,
+  notoSansCyproMinoan(GoogleFonts.notoSansCyproMinoan),
 
   /// NotoSansDeseret.
-  notoSansDeseret,
+  notoSansDeseret(GoogleFonts.notoSansDeseret),
 
   /// NotoSansDevanagari.
-  notoSansDevanagari,
+  notoSansDevanagari(GoogleFonts.notoSansDevanagari),
 
   /// NotoSansDisplay.
-  notoSansDisplay,
+  notoSansDisplay(GoogleFonts.notoSansDisplay),
 
   /// NotoSansDuployan.
-  notoSansDuployan,
+  notoSansDuployan(GoogleFonts.notoSansDuployan),
 
   /// NotoSansEgyptianHieroglyphs.
-  notoSansEgyptianHieroglyphs,
+  notoSansEgyptianHieroglyphs(GoogleFonts.notoSansEgyptianHieroglyphs),
 
   /// NotoSansElbasan.
-  notoSansElbasan,
+  notoSansElbasan(GoogleFonts.notoSansElbasan),
 
   /// NotoSansElymaic.
-  notoSansElymaic,
+  notoSansElymaic(GoogleFonts.notoSansElymaic),
 
   /// NotoSansEthiopic.
-  notoSansEthiopic,
+  notoSansEthiopic(GoogleFonts.notoSansEthiopic),
 
   /// NotoSansGeorgian.
-  notoSansGeorgian,
+  notoSansGeorgian(GoogleFonts.notoSansGeorgian),
 
   /// NotoSansGlagolitic.
-  notoSansGlagolitic,
+  notoSansGlagolitic(GoogleFonts.notoSansGlagolitic),
 
   /// NotoSansGothic.
-  notoSansGothic,
+  notoSansGothic(GoogleFonts.notoSansGothic),
 
   /// NotoSansGrantha.
-  notoSansGrantha,
+  notoSansGrantha(GoogleFonts.notoSansGrantha),
 
   /// NotoSansGujarati.
-  notoSansGujarati,
+  notoSansGujarati(GoogleFonts.notoSansGujarati),
 
   /// NotoSansGunjalaGondi.
-  notoSansGunjalaGondi,
+  notoSansGunjalaGondi(GoogleFonts.notoSansGunjalaGondi),
 
   /// NotoSansGurmukhi.
-  notoSansGurmukhi,
+  notoSansGurmukhi(GoogleFonts.notoSansGurmukhi),
 
   /// NotoSansHK.
-  notoSansHk,
+  notoSansHk(GoogleFonts.notoSansHk),
 
   /// NotoSansHanifiRohingya.
-  notoSansHanifiRohingya,
+  notoSansHanifiRohingya(GoogleFonts.notoSansHanifiRohingya),
 
   /// NotoSansHanunoo.
-  notoSansHanunoo,
+  notoSansHanunoo(GoogleFonts.notoSansHanunoo),
 
   /// NotoSansHatran.
-  notoSansHatran,
+  notoSansHatran(GoogleFonts.notoSansHatran),
 
   /// NotoSansHebrew.
-  notoSansHebrew,
+  notoSansHebrew(GoogleFonts.notoSansHebrew),
 
   /// NotoSansImperialAramaic.
-  notoSansImperialAramaic,
+  notoSansImperialAramaic(GoogleFonts.notoSansImperialAramaic),
 
   /// NotoSansIndicSiyaqNumbers.
-  notoSansIndicSiyaqNumbers,
+  notoSansIndicSiyaqNumbers(GoogleFonts.notoSansIndicSiyaqNumbers),
 
   /// NotoSansInscriptionalPahlavi.
-  notoSansInscriptionalPahlavi,
+  notoSansInscriptionalPahlavi(GoogleFonts.notoSansInscriptionalPahlavi),
 
   /// NotoSansInscriptionalParthian.
-  notoSansInscriptionalParthian,
+  notoSansInscriptionalParthian(GoogleFonts.notoSansInscriptionalParthian),
 
   /// NotoSansJP.
-  notoSansJp,
+  notoSansJp(GoogleFonts.notoSansJp),
 
   /// NotoSansJavanese.
-  notoSansJavanese,
+  notoSansJavanese(GoogleFonts.notoSansJavanese),
 
   /// NotoSansKR.
-  notoSansKr,
+  notoSansKr(GoogleFonts.notoSansKr),
 
   /// NotoSansKaithi.
-  notoSansKaithi,
+  notoSansKaithi(GoogleFonts.notoSansKaithi),
 
   /// NotoSansKannada.
-  notoSansKannada,
+  notoSansKannada(GoogleFonts.notoSansKannada),
 
   /// NotoSansKawi.
-  notoSansKawi,
+  notoSansKawi(GoogleFonts.notoSansKawi),
 
   /// NotoSansKayahLi.
-  notoSansKayahLi,
+  notoSansKayahLi(GoogleFonts.notoSansKayahLi),
 
   /// NotoSansKharoshthi.
-  notoSansKharoshthi,
+  notoSansKharoshthi(GoogleFonts.notoSansKharoshthi),
 
   /// NotoSansKhmer.
-  notoSansKhmer,
+  notoSansKhmer(GoogleFonts.notoSansKhmer),
 
   /// NotoSansKhojki.
-  notoSansKhojki,
+  notoSansKhojki(GoogleFonts.notoSansKhojki),
 
   /// NotoSansKhudawadi.
-  notoSansKhudawadi,
+  notoSansKhudawadi(GoogleFonts.notoSansKhudawadi),
 
   /// NotoSansLao.
-  notoSansLao,
+  notoSansLao(GoogleFonts.notoSansLao),
 
   /// NotoSansLaoLooped.
-  notoSansLaoLooped,
+  notoSansLaoLooped(GoogleFonts.notoSansLaoLooped),
 
   /// NotoSansLepcha.
-  notoSansLepcha,
+  notoSansLepcha(GoogleFonts.notoSansLepcha),
 
   /// NotoSansLimbu.
-  notoSansLimbu,
+  notoSansLimbu(GoogleFonts.notoSansLimbu),
 
   /// NotoSansLinearA.
-  notoSansLinearA,
+  notoSansLinearA(GoogleFonts.notoSansLinearA),
 
   /// NotoSansLinearB.
-  notoSansLinearB,
+  notoSansLinearB(GoogleFonts.notoSansLinearB),
 
   /// NotoSansLisu.
-  notoSansLisu,
+  notoSansLisu(GoogleFonts.notoSansLisu),
 
   /// NotoSansLycian.
-  notoSansLycian,
+  notoSansLycian(GoogleFonts.notoSansLycian),
 
   /// NotoSansLydian.
-  notoSansLydian,
+  notoSansLydian(GoogleFonts.notoSansLydian),
 
   /// NotoSansMahajani.
-  notoSansMahajani,
+  notoSansMahajani(GoogleFonts.notoSansMahajani),
 
   /// NotoSansMalayalam.
-  notoSansMalayalam,
+  notoSansMalayalam(GoogleFonts.notoSansMalayalam),
 
   /// NotoSansMandaic.
-  notoSansMandaic,
+  notoSansMandaic(GoogleFonts.notoSansMandaic),
 
   /// NotoSansManichaean.
-  notoSansManichaean,
+  notoSansManichaean(GoogleFonts.notoSansManichaean),
 
   /// NotoSansMarchen.
-  notoSansMarchen,
+  notoSansMarchen(GoogleFonts.notoSansMarchen),
 
   /// NotoSansMasaramGondi.
-  notoSansMasaramGondi,
+  notoSansMasaramGondi(GoogleFonts.notoSansMasaramGondi),
 
   /// NotoSansMath.
-  notoSansMath,
+  notoSansMath(GoogleFonts.notoSansMath),
 
   /// NotoSansMayanNumerals.
-  notoSansMayanNumerals,
+  notoSansMayanNumerals(GoogleFonts.notoSansMayanNumerals),
 
   /// NotoSansMedefaidrin.
-  notoSansMedefaidrin,
+  notoSansMedefaidrin(GoogleFonts.notoSansMedefaidrin),
 
   /// NotoSansMeeteiMayek.
-  notoSansMeeteiMayek,
+  notoSansMeeteiMayek(GoogleFonts.notoSansMeeteiMayek),
 
   /// NotoSansMendeKikakui.
-  notoSansMendeKikakui,
+  notoSansMendeKikakui(GoogleFonts.notoSansMendeKikakui),
 
   /// NotoSansMeroitic.
-  notoSansMeroitic,
+  notoSansMeroitic(GoogleFonts.notoSansMeroitic),
 
   /// NotoSansMiao.
-  notoSansMiao,
+  notoSansMiao(GoogleFonts.notoSansMiao),
 
   /// NotoSansModi.
-  notoSansModi,
+  notoSansModi(GoogleFonts.notoSansModi),
 
   /// NotoSansMongolian.
-  notoSansMongolian,
+  notoSansMongolian(GoogleFonts.notoSansMongolian),
 
   /// NotoSansMono.
-  notoSansMono,
+  notoSansMono(GoogleFonts.notoSansMono),
 
   /// NotoSansMro.
-  notoSansMro,
+  notoSansMro(GoogleFonts.notoSansMro),
 
   /// NotoSansMultani.
-  notoSansMultani,
+  notoSansMultani(GoogleFonts.notoSansMultani),
 
   /// NotoSansMyanmar.
-  notoSansMyanmar,
+  notoSansMyanmar(GoogleFonts.notoSansMyanmar),
 
   /// NotoSansNKo.
-  notoSansNKo,
+  notoSansNKo(GoogleFonts.notoSansNKo),
 
   /// NotoSansNKoUnjoined.
-  notoSansNKoUnjoined,
+  notoSansNKoUnjoined(GoogleFonts.notoSansNKoUnjoined),
 
   /// NotoSansNabataean.
-  notoSansNabataean,
+  notoSansNabataean(GoogleFonts.notoSansNabataean),
 
   /// NotoSansNagMundari.
-  notoSansNagMundari,
+  notoSansNagMundari(GoogleFonts.notoSansNagMundari),
 
   /// NotoSansNandinagari.
-  notoSansNandinagari,
+  notoSansNandinagari(GoogleFonts.notoSansNandinagari),
 
   /// NotoSansNewTaiLue.
-  notoSansNewTaiLue,
+  notoSansNewTaiLue(GoogleFonts.notoSansNewTaiLue),
 
   /// NotoSansNewa.
-  notoSansNewa,
+  notoSansNewa(GoogleFonts.notoSansNewa),
 
   /// NotoSansNushu.
-  notoSansNushu,
+  notoSansNushu(GoogleFonts.notoSansNushu),
 
   /// NotoSansOgham.
-  notoSansOgham,
+  notoSansOgham(GoogleFonts.notoSansOgham),
 
   /// NotoSansOlChiki.
-  notoSansOlChiki,
+  notoSansOlChiki(GoogleFonts.notoSansOlChiki),
 
   /// NotoSansOldHungarian.
-  notoSansOldHungarian,
+  notoSansOldHungarian(GoogleFonts.notoSansOldHungarian),
 
   /// NotoSansOldItalic.
-  notoSansOldItalic,
+  notoSansOldItalic(GoogleFonts.notoSansOldItalic),
 
   /// NotoSansOldNorthArabian.
-  notoSansOldNorthArabian,
+  notoSansOldNorthArabian(GoogleFonts.notoSansOldNorthArabian),
 
   /// NotoSansOldPermic.
-  notoSansOldPermic,
+  notoSansOldPermic(GoogleFonts.notoSansOldPermic),
 
   /// NotoSansOldPersian.
-  notoSansOldPersian,
+  notoSansOldPersian(GoogleFonts.notoSansOldPersian),
 
   /// NotoSansOldSogdian.
-  notoSansOldSogdian,
+  notoSansOldSogdian(GoogleFonts.notoSansOldSogdian),
 
   /// NotoSansOldSouthArabian.
-  notoSansOldSouthArabian,
+  notoSansOldSouthArabian(GoogleFonts.notoSansOldSouthArabian),
 
   /// NotoSansOldTurkic.
-  notoSansOldTurkic,
+  notoSansOldTurkic(GoogleFonts.notoSansOldTurkic),
 
   /// NotoSansOriya.
-  notoSansOriya,
+  notoSansOriya(GoogleFonts.notoSansOriya),
 
   /// NotoSansOsage.
-  notoSansOsage,
+  notoSansOsage(GoogleFonts.notoSansOsage),
 
   /// NotoSansOsmanya.
-  notoSansOsmanya,
+  notoSansOsmanya(GoogleFonts.notoSansOsmanya),
 
   /// NotoSansPahawhHmong.
-  notoSansPahawhHmong,
+  notoSansPahawhHmong(GoogleFonts.notoSansPahawhHmong),
 
   /// NotoSansPalmyrene.
-  notoSansPalmyrene,
+  notoSansPalmyrene(GoogleFonts.notoSansPalmyrene),
 
   /// NotoSansPauCinHau.
-  notoSansPauCinHau,
+  notoSansPauCinHau(GoogleFonts.notoSansPauCinHau),
 
   /// NotoSansPhagsPa.
-  notoSansPhagsPa,
+  notoSansPhagsPa(GoogleFonts.notoSansPhagsPa),
 
   /// NotoSansPhoenician.
-  notoSansPhoenician,
+  notoSansPhoenician(GoogleFonts.notoSansPhoenician),
 
   /// NotoSansPsalterPahlavi.
-  notoSansPsalterPahlavi,
+  notoSansPsalterPahlavi(GoogleFonts.notoSansPsalterPahlavi),
 
   /// NotoSansRejang.
-  notoSansRejang,
+  notoSansRejang(GoogleFonts.notoSansRejang),
 
   /// NotoSansRunic.
-  notoSansRunic,
+  notoSansRunic(GoogleFonts.notoSansRunic),
 
   /// NotoSansSC.
-  notoSansSc,
+  notoSansSc(GoogleFonts.notoSansSc),
 
   /// NotoSansSamaritan.
-  notoSansSamaritan,
+  notoSansSamaritan(GoogleFonts.notoSansSamaritan),
 
   /// NotoSansSaurashtra.
-  notoSansSaurashtra,
+  notoSansSaurashtra(GoogleFonts.notoSansSaurashtra),
 
   /// NotoSansSharada.
-  notoSansSharada,
+  notoSansSharada(GoogleFonts.notoSansSharada),
 
   /// NotoSansShavian.
-  notoSansShavian,
+  notoSansShavian(GoogleFonts.notoSansShavian),
 
   /// NotoSansSiddham.
-  notoSansSiddham,
+  notoSansSiddham(GoogleFonts.notoSansSiddham),
 
   /// NotoSansSignWriting.
-  notoSansSignWriting,
+  notoSansSignWriting(GoogleFonts.notoSansSignWriting),
 
   /// NotoSansSinhala.
-  notoSansSinhala,
+  notoSansSinhala(GoogleFonts.notoSansSinhala),
 
   /// NotoSansSogdian.
-  notoSansSogdian,
+  notoSansSogdian(GoogleFonts.notoSansSogdian),
 
   /// NotoSansSoraSompeng.
-  notoSansSoraSompeng,
+  notoSansSoraSompeng(GoogleFonts.notoSansSoraSompeng),
 
   /// NotoSansSoyombo.
-  notoSansSoyombo,
+  notoSansSoyombo(GoogleFonts.notoSansSoyombo),
 
   /// NotoSansSundanese.
-  notoSansSundanese,
+  notoSansSundanese(GoogleFonts.notoSansSundanese),
 
   /// NotoSansSylotiNagri.
-  notoSansSylotiNagri,
+  notoSansSylotiNagri(GoogleFonts.notoSansSylotiNagri),
 
   /// NotoSansSymbols.
-  notoSansSymbols,
+  notoSansSymbols(GoogleFonts.notoSansSymbols),
 
   /// NotoSansSymbols2.
-  notoSansSymbols2,
+  notoSansSymbols2(GoogleFonts.notoSansSymbols2),
 
   /// NotoSansSyriac.
-  notoSansSyriac,
+  notoSansSyriac(GoogleFonts.notoSansSyriac),
 
   /// NotoSansSyriacEastern.
-  notoSansSyriacEastern,
+  notoSansSyriacEastern(GoogleFonts.notoSansSyriacEastern),
 
   /// NotoSansTC.
-  notoSansTc,
+  notoSansTc(GoogleFonts.notoSansTc),
 
   /// NotoSansTagalog.
-  notoSansTagalog,
+  notoSansTagalog(GoogleFonts.notoSansTagalog),
 
   /// NotoSansTagbanwa.
-  notoSansTagbanwa,
+  notoSansTagbanwa(GoogleFonts.notoSansTagbanwa),
 
   /// NotoSansTaiLe.
-  notoSansTaiLe,
+  notoSansTaiLe(GoogleFonts.notoSansTaiLe),
 
   /// NotoSansTaiTham.
-  notoSansTaiTham,
+  notoSansTaiTham(GoogleFonts.notoSansTaiTham),
 
   /// NotoSansTaiViet.
-  notoSansTaiViet,
+  notoSansTaiViet(GoogleFonts.notoSansTaiViet),
 
   /// NotoSansTakri.
-  notoSansTakri,
+  notoSansTakri(GoogleFonts.notoSansTakri),
 
   /// NotoSansTamil.
-  notoSansTamil,
+  notoSansTamil(GoogleFonts.notoSansTamil),
 
   /// NotoSansTamilSupplement.
-  notoSansTamilSupplement,
+  notoSansTamilSupplement(GoogleFonts.notoSansTamilSupplement),
 
   /// NotoSansTangsa.
-  notoSansTangsa,
+  notoSansTangsa(GoogleFonts.notoSansTangsa),
 
   /// NotoSansTelugu.
-  notoSansTelugu,
+  notoSansTelugu(GoogleFonts.notoSansTelugu),
 
   /// NotoSansThaana.
-  notoSansThaana,
+  notoSansThaana(GoogleFonts.notoSansThaana),
 
   /// NotoSansThai.
-  notoSansThai,
+  notoSansThai(GoogleFonts.notoSansThai),
 
   /// NotoSansThaiLooped.
-  notoSansThaiLooped,
+  notoSansThaiLooped(GoogleFonts.notoSansThaiLooped),
 
   /// NotoSansTifinagh.
-  notoSansTifinagh,
+  notoSansTifinagh(GoogleFonts.notoSansTifinagh),
 
   /// NotoSansTirhuta.
-  notoSansTirhuta,
+  notoSansTirhuta(GoogleFonts.notoSansTirhuta),
 
   /// NotoSansUgaritic.
-  notoSansUgaritic,
+  notoSansUgaritic(GoogleFonts.notoSansUgaritic),
 
   /// NotoSansVai.
-  notoSansVai,
+  notoSansVai(GoogleFonts.notoSansVai),
 
   /// NotoSansVithkuqi.
-  notoSansVithkuqi,
+  notoSansVithkuqi(GoogleFonts.notoSansVithkuqi),
 
   /// NotoSansWancho.
-  notoSansWancho,
+  notoSansWancho(GoogleFonts.notoSansWancho),
 
   /// NotoSansWarangCiti.
-  notoSansWarangCiti,
+  notoSansWarangCiti(GoogleFonts.notoSansWarangCiti),
 
   /// NotoSansYi.
-  notoSansYi,
+  notoSansYi(GoogleFonts.notoSansYi),
 
   /// NotoSansZanabazarSquare.
-  notoSansZanabazarSquare,
+  notoSansZanabazarSquare(GoogleFonts.notoSansZanabazarSquare),
 
   /// NotoSerif.
-  notoSerif,
+  notoSerif(GoogleFonts.notoSerif),
 
   /// NotoSerifAhom.
-  notoSerifAhom,
+  notoSerifAhom(GoogleFonts.notoSerifAhom),
 
   /// NotoSerifArmenian.
-  notoSerifArmenian,
+  notoSerifArmenian(GoogleFonts.notoSerifArmenian),
 
   /// NotoSerifBalinese.
-  notoSerifBalinese,
+  notoSerifBalinese(GoogleFonts.notoSerifBalinese),
 
   /// NotoSerifBengali.
-  notoSerifBengali,
+  notoSerifBengali(GoogleFonts.notoSerifBengali),
 
   /// NotoSerifDevanagari.
-  notoSerifDevanagari,
+  notoSerifDevanagari(GoogleFonts.notoSerifDevanagari),
 
   /// NotoSerifDisplay.
-  notoSerifDisplay,
+  notoSerifDisplay(GoogleFonts.notoSerifDisplay),
 
   /// NotoSerifDogra.
-  notoSerifDogra,
+  notoSerifDogra(GoogleFonts.notoSerifDogra),
 
   /// NotoSerifEthiopic.
-  notoSerifEthiopic,
+  notoSerifEthiopic(GoogleFonts.notoSerifEthiopic),
 
   /// NotoSerifGeorgian.
-  notoSerifGeorgian,
+  notoSerifGeorgian(GoogleFonts.notoSerifGeorgian),
 
   /// NotoSerifGrantha.
-  notoSerifGrantha,
+  notoSerifGrantha(GoogleFonts.notoSerifGrantha),
 
   /// NotoSerifGujarati.
-  notoSerifGujarati,
+  notoSerifGujarati(GoogleFonts.notoSerifGujarati),
 
   /// NotoSerifGurmukhi.
-  notoSerifGurmukhi,
+  notoSerifGurmukhi(GoogleFonts.notoSerifGurmukhi),
 
   /// NotoSerifHK.
-  notoSerifHk,
+  notoSerifHk(GoogleFonts.notoSerifHk),
 
   /// NotoSerifHebrew.
-  notoSerifHebrew,
+  notoSerifHebrew(GoogleFonts.notoSerifHebrew),
 
   /// NotoSerifJP.
-  notoSerifJp,
+  notoSerifJp(GoogleFonts.notoSerifJp),
 
   /// NotoSerifKR.
-  notoSerifKr,
+  notoSerifKr(GoogleFonts.notoSerifKr),
 
   /// NotoSerifKannada.
-  notoSerifKannada,
+  notoSerifKannada(GoogleFonts.notoSerifKannada),
 
   /// NotoSerifKhitanSmallScript.
-  notoSerifKhitanSmallScript,
+  notoSerifKhitanSmallScript(GoogleFonts.notoSerifKhitanSmallScript),
 
   /// NotoSerifKhmer.
-  notoSerifKhmer,
+  notoSerifKhmer(GoogleFonts.notoSerifKhmer),
 
   /// NotoSerifKhojki.
-  notoSerifKhojki,
+  notoSerifKhojki(GoogleFonts.notoSerifKhojki),
 
   /// NotoSerifLao.
-  notoSerifLao,
+  notoSerifLao(GoogleFonts.notoSerifLao),
 
   /// NotoSerifMakasar.
-  notoSerifMakasar,
+  notoSerifMakasar(GoogleFonts.notoSerifMakasar),
 
   /// NotoSerifMalayalam.
-  notoSerifMalayalam,
+  notoSerifMalayalam(GoogleFonts.notoSerifMalayalam),
 
   /// NotoSerifMyanmar.
-  notoSerifMyanmar,
+  notoSerifMyanmar(GoogleFonts.notoSerifMyanmar),
 
   /// NotoSerifNPHmong.
-  notoSerifNpHmong,
+  notoSerifNpHmong(GoogleFonts.notoSerifNpHmong),
 
   /// NotoSerifOldUyghur.
-  notoSerifOldUyghur,
+  notoSerifOldUyghur(GoogleFonts.notoSerifOldUyghur),
 
   /// NotoSerifOriya.
-  notoSerifOriya,
+  notoSerifOriya(GoogleFonts.notoSerifOriya),
 
   /// NotoSerifOttomanSiyaq.
-  notoSerifOttomanSiyaq,
+  notoSerifOttomanSiyaq(GoogleFonts.notoSerifOttomanSiyaq),
 
   /// NotoSerifSC.
-  notoSerifSc,
+  notoSerifSc(GoogleFonts.notoSerifSc),
 
   /// NotoSerifSinhala.
-  notoSerifSinhala,
+  notoSerifSinhala(GoogleFonts.notoSerifSinhala),
 
   /// NotoSerifTC.
-  notoSerifTc,
+  notoSerifTc(GoogleFonts.notoSerifTc),
 
   /// NotoSerifTamil.
-  notoSerifTamil,
+  notoSerifTamil(GoogleFonts.notoSerifTamil),
 
   /// NotoSerifTangut.
-  notoSerifTangut,
+  notoSerifTangut(GoogleFonts.notoSerifTangut),
 
   /// NotoSerifTelugu.
-  notoSerifTelugu,
+  notoSerifTelugu(GoogleFonts.notoSerifTelugu),
 
   /// NotoSerifThai.
-  notoSerifThai,
+  notoSerifThai(GoogleFonts.notoSerifThai),
 
   /// NotoSerifTibetan.
-  notoSerifTibetan,
+  notoSerifTibetan(GoogleFonts.notoSerifTibetan),
 
   /// NotoSerifToto.
-  notoSerifToto,
+  notoSerifToto(GoogleFonts.notoSerifToto),
 
   /// NotoSerifVithkuqi.
-  notoSerifVithkuqi,
+  notoSerifVithkuqi(GoogleFonts.notoSerifVithkuqi),
 
   /// NotoSerifYezidi.
-  notoSerifYezidi,
+  notoSerifYezidi(GoogleFonts.notoSerifYezidi),
 
   /// NotoTraditionalNushu.
-  notoTraditionalNushu,
+  notoTraditionalNushu(GoogleFonts.notoTraditionalNushu),
 
   /// NotoZnamennyMusicalNotation.
-  notoZnamennyMusicalNotation,
+  notoZnamennyMusicalNotation(GoogleFonts.notoZnamennyMusicalNotation),
 
   /// NovaCut.
-  novaCut,
+  novaCut(GoogleFonts.novaCut),
 
   /// NovaFlat.
-  novaFlat,
+  novaFlat(GoogleFonts.novaFlat),
 
   /// NovaMono.
-  novaMono,
+  novaMono(GoogleFonts.novaMono),
 
   /// NovaOval.
-  novaOval,
+  novaOval(GoogleFonts.novaOval),
 
   /// NovaRound.
-  novaRound,
+  novaRound(GoogleFonts.novaRound),
 
   /// NovaScript.
-  novaScript,
+  novaScript(GoogleFonts.novaScript),
 
   /// NovaSlim.
-  novaSlim,
+  novaSlim(GoogleFonts.novaSlim),
 
   /// NovaSquare.
-  novaSquare,
+  novaSquare(GoogleFonts.novaSquare),
 
   /// Numans.
-  numans,
+  numans(GoogleFonts.numans),
 
   /// Nunito.
-  nunito,
+  nunito(GoogleFonts.nunito),
 
   /// NunitoSans.
-  nunitoSans,
+  nunitoSans(GoogleFonts.nunitoSans),
 
   /// NuosuSIL.
-  nuosuSil,
+  nuosuSil(GoogleFonts.nuosuSil),
 
   /// OdibeeSans.
-  odibeeSans,
+  odibeeSans(GoogleFonts.odibeeSans),
 
   /// OdorMeanChey.
-  odorMeanChey,
+  odorMeanChey(GoogleFonts.odorMeanChey),
 
   /// Offside.
-  offside,
+  offside(GoogleFonts.offside),
 
   /// Oi.
-  oi,
+  oi(GoogleFonts.oi),
 
   /// Ojuju.
-  ojuju,
+  ojuju(GoogleFonts.ojuju),
 
   /// OldStandardTT.
-  oldStandardTt,
+  oldStandardTt(GoogleFonts.oldStandardTt),
 
   /// Oldenburg.
-  oldenburg,
+  oldenburg(GoogleFonts.oldenburg),
 
   /// Ole.
-  ole,
+  ole(GoogleFonts.ole),
 
   /// OleoScript.
-  oleoScript,
+  oleoScript(GoogleFonts.oleoScript),
 
   /// OleoScriptSwashCaps.
-  oleoScriptSwashCaps,
+  oleoScriptSwashCaps(GoogleFonts.oleoScriptSwashCaps),
 
   /// Onest.
-  onest,
+  onest(GoogleFonts.onest),
 
   /// OoohBaby.
-  ooohBaby,
+  ooohBaby(GoogleFonts.ooohBaby),
 
   /// OpenSans.
-  openSans,
+  openSans(GoogleFonts.openSans),
 
   /// Oranienbaum.
-  oranienbaum,
+  oranienbaum(GoogleFonts.oranienbaum),
 
   /// Orbit.
-  orbit,
+  orbit(GoogleFonts.orbit),
 
   /// Orbitron.
-  orbitron,
+  orbitron(GoogleFonts.orbitron),
 
   /// Oregano.
-  oregano,
+  oregano(GoogleFonts.oregano),
 
   /// OrelegaOne.
-  orelegaOne,
+  orelegaOne(GoogleFonts.orelegaOne),
 
   /// Orienta.
-  orienta,
+  orienta(GoogleFonts.orienta),
 
   /// OriginalSurfer.
-  originalSurfer,
+  originalSurfer(GoogleFonts.originalSurfer),
 
   /// Oswald.
-  oswald,
+  oswald(GoogleFonts.oswald),
 
   /// Outfit.
-  outfit,
+  outfit(GoogleFonts.outfit),
 
   /// OvertheRainbow.
-  overTheRainbow,
+  overTheRainbow(GoogleFonts.overTheRainbow),
 
   /// Overlock.
-  overlock,
+  overlock(GoogleFonts.overlock),
 
   /// OverlockSC.
-  overlockSc,
+  overlockSc(GoogleFonts.overlockSc),
 
   /// Overpass.
-  overpass,
+  overpass(GoogleFonts.overpass),
 
   /// OverpassMono.
-  overpassMono,
+  overpassMono(GoogleFonts.overpassMono),
 
   /// Ovo.
-  ovo,
+  ovo(GoogleFonts.ovo),
 
   /// Oxanium.
-  oxanium,
+  oxanium(GoogleFonts.oxanium),
 
   /// Oxygen.
-  oxygen,
+  oxygen(GoogleFonts.oxygen),
 
   /// OxygenMono.
-  oxygenMono,
+  oxygenMono(GoogleFonts.oxygenMono),
 
   /// PTMono.
-  ptMono,
+  ptMono(GoogleFonts.ptMono),
 
   /// PTSans.
-  ptSans,
+  ptSans(GoogleFonts.ptSans),
 
   /// PTSansCaption.
-  ptSansCaption,
+  ptSansCaption(GoogleFonts.ptSansCaption),
 
   /// PTSansNarrow.
-  ptSansNarrow,
+  ptSansNarrow(GoogleFonts.ptSansNarrow),
 
   /// PTSerif.
-  ptSerif,
+  ptSerif(GoogleFonts.ptSerif),
 
   /// PTSerifCaption.
-  ptSerifCaption,
+  ptSerifCaption(GoogleFonts.ptSerifCaption),
 
   /// Pacifico.
-  pacifico,
+  pacifico(GoogleFonts.pacifico),
 
   /// Padauk.
-  padauk,
+  padauk(GoogleFonts.padauk),
 
   /// PadyakkeExpandedOne.
-  padyakkeExpandedOne,
+  padyakkeExpandedOne(GoogleFonts.padyakkeExpandedOne),
 
   /// Palanquin.
-  palanquin,
+  palanquin(GoogleFonts.palanquin),
 
   /// PalanquinDark.
-  palanquinDark,
+  palanquinDark(GoogleFonts.palanquinDark),
 
   /// PaletteMosaic.
-  paletteMosaic,
+  paletteMosaic(GoogleFonts.paletteMosaic),
 
   /// Pangolin.
-  pangolin,
+  pangolin(GoogleFonts.pangolin),
 
   /// Paprika.
-  paprika,
+  paprika(GoogleFonts.paprika),
 
   /// Parisienne.
-  parisienne,
+  parisienne(GoogleFonts.parisienne),
 
   /// PasseroOne.
-  passeroOne,
+  passeroOne(GoogleFonts.passeroOne),
 
   /// PassionOne.
-  passionOne,
+  passionOne(GoogleFonts.passionOne),
 
   /// PassionsConflict.
-  passionsConflict,
+  passionsConflict(GoogleFonts.passionsConflict),
 
   /// PathwayExtreme.
-  pathwayExtreme,
+  pathwayExtreme(GoogleFonts.pathwayExtreme),
 
   /// PathwayGothicOne.
-  pathwayGothicOne,
+  pathwayGothicOne(GoogleFonts.pathwayGothicOne),
 
   /// PatrickHand.
-  patrickHand,
+  patrickHand(GoogleFonts.patrickHand),
 
   /// PatrickHandSC.
-  patrickHandSc,
+  patrickHandSc(GoogleFonts.patrickHandSc),
 
   /// Pattaya.
-  pattaya,
+  pattaya(GoogleFonts.pattaya),
 
   /// PatuaOne.
-  patuaOne,
+  patuaOne(GoogleFonts.patuaOne),
 
   /// Pavanam.
-  pavanam,
+  pavanam(GoogleFonts.pavanam),
 
   /// PaytoneOne.
-  paytoneOne,
+  paytoneOne(GoogleFonts.paytoneOne),
 
   /// Peddana.
-  peddana,
+  peddana(GoogleFonts.peddana),
 
   /// Peralta.
-  peralta,
+  peralta(GoogleFonts.peralta),
 
   /// PermanentMarker.
-  permanentMarker,
+  permanentMarker(GoogleFonts.permanentMarker),
 
   /// Petemoss.
-  petemoss,
+  petemoss(GoogleFonts.petemoss),
 
   /// PetitFormalScript.
-  petitFormalScript,
+  petitFormalScript(GoogleFonts.petitFormalScript),
 
   /// Petrona.
-  petrona,
+  petrona(GoogleFonts.petrona),
 
   /// Philosopher.
-  philosopher,
+  philosopher(GoogleFonts.philosopher),
 
   /// Phudu.
-  phudu,
+  phudu(GoogleFonts.phudu),
 
   /// Piazzolla.
-  piazzolla,
+  piazzolla(GoogleFonts.piazzolla),
 
   /// Piedra.
-  piedra,
+  piedra(GoogleFonts.piedra),
 
   /// PinyonScript.
-  pinyonScript,
+  pinyonScript(GoogleFonts.pinyonScript),
 
   /// PirataOne.
-  pirataOne,
+  pirataOne(GoogleFonts.pirataOne),
 
   /// PixelifySans.
-  pixelifySans,
+  pixelifySans(GoogleFonts.pixelifySans),
 
   /// Plaster.
-  plaster,
+  plaster(GoogleFonts.plaster),
 
   /// Platypi.
-  platypi,
+  platypi(GoogleFonts.platypi),
 
   /// Play.
-  play,
+  play(GoogleFonts.play),
 
   /// Playball.
-  playball,
+  playball(GoogleFonts.playball),
 
   /// Playfair.
-  playfair,
+  playfair(GoogleFonts.playfair),
 
   /// PlayfairDisplay.
-  playfairDisplay,
+  playfairDisplay(GoogleFonts.playfairDisplay),
 
   /// PlayfairDisplaySC.
-  playfairDisplaySc,
+  playfairDisplaySc(GoogleFonts.playfairDisplaySc),
 
   /// PlaypenSans.
-  playpenSans,
+  playpenSans(GoogleFonts.playpenSans),
 
   /// PlaywriteAR.
-  playwriteAr,
+  playwriteAr(GoogleFonts.playwriteAr),
 
   /// PlaywriteAT.
-  playwriteAt,
+  playwriteAt(GoogleFonts.playwriteAt),
 
   /// PlaywriteAUNSW.
-  playwriteAuNsw,
+  playwriteAuNsw(GoogleFonts.playwriteAuNsw),
 
   /// PlaywriteAUQLD.
-  playwriteAuQld,
+  playwriteAuQld(GoogleFonts.playwriteAuQld),
 
   /// PlaywriteAUSA.
-  playwriteAuSa,
+  playwriteAuSa(GoogleFonts.playwriteAuSa),
 
   /// PlaywriteAUTAS.
-  playwriteAuTas,
+  playwriteAuTas(GoogleFonts.playwriteAuTas),
 
   /// PlaywriteAUVIC.
-  playwriteAuVic,
+  playwriteAuVic(GoogleFonts.playwriteAuVic),
 
   /// PlaywriteBEVLG.
-  playwriteBeVlg,
+  playwriteBeVlg(GoogleFonts.playwriteBeVlg),
 
   /// PlaywriteBEWAL.
-  playwriteBeWal,
+  playwriteBeWal(GoogleFonts.playwriteBeWal),
 
   /// PlaywriteBR.
-  playwriteBr,
+  playwriteBr(GoogleFonts.playwriteBr),
 
   /// PlaywriteCA.
-  playwriteCa,
+  playwriteCa(GoogleFonts.playwriteCa),
 
   /// PlaywriteCL.
-  playwriteCl,
+  playwriteCl(GoogleFonts.playwriteCl),
 
   /// PlaywriteCO.
-  playwriteCo,
+  playwriteCo(GoogleFonts.playwriteCo),
 
   /// PlaywriteCU.
-  playwriteCu,
+  playwriteCu(GoogleFonts.playwriteCu),
 
   /// PlaywriteCZ.
-  playwriteCz,
+  playwriteCz(GoogleFonts.playwriteCz),
 
   /// PlaywriteDEGrund.
-  playwriteDeGrund,
+  playwriteDeGrund(GoogleFonts.playwriteDeGrund),
 
   /// PlaywriteDELA.
-  playwriteDeLa,
+  playwriteDeLa(GoogleFonts.playwriteDeLa),
 
   /// PlaywriteDESAS.
-  playwriteDeSas,
+  playwriteDeSas(GoogleFonts.playwriteDeSas),
 
   /// PlaywriteDEVA.
-  playwriteDeVa,
+  playwriteDeVa(GoogleFonts.playwriteDeVa),
 
   /// PlaywriteDKLoopet.
-  playwriteDkLoopet,
+  playwriteDkLoopet(GoogleFonts.playwriteDkLoopet),
 
   /// PlaywriteDKUloopet.
-  playwriteDkUloopet,
+  playwriteDkUloopet(GoogleFonts.playwriteDkUloopet),
 
   /// PlaywriteES.
-  playwriteEs,
+  playwriteEs(GoogleFonts.playwriteEs),
 
   /// PlaywriteESDeco.
-  playwriteEsDeco,
+  playwriteEsDeco(GoogleFonts.playwriteEsDeco),
 
   /// PlaywriteFRModerne.
-  playwriteFrModerne,
+  playwriteFrModerne(GoogleFonts.playwriteFrModerne),
 
   /// PlaywriteFRTrad.
-  playwriteFrTrad,
+  playwriteFrTrad(GoogleFonts.playwriteFrTrad),
 
   /// PlaywriteGBJ.
-  playwriteGbJ,
+  playwriteGbJ(GoogleFonts.playwriteGbJ),
 
   /// PlaywriteGBS.
-  playwriteGbS,
+  playwriteGbS(GoogleFonts.playwriteGbS),
 
   /// PlaywriteHR.
-  playwriteHr,
+  playwriteHr(GoogleFonts.playwriteHr),
 
   /// PlaywriteHRLijeva.
-  playwriteHrLijeva,
+  playwriteHrLijeva(GoogleFonts.playwriteHrLijeva),
 
   /// PlaywriteHU.
-  playwriteHu,
+  playwriteHu(GoogleFonts.playwriteHu),
 
   /// PlaywriteID.
-  playwriteId,
+  playwriteId(GoogleFonts.playwriteId),
 
   /// PlaywriteIE.
-  playwriteIe,
+  playwriteIe(GoogleFonts.playwriteIe),
 
   /// PlaywriteIN.
-  playwriteIn,
+  playwriteIn(GoogleFonts.playwriteIn),
 
   /// PlaywriteIS.
-  playwriteIs,
+  playwriteIs(GoogleFonts.playwriteIs),
 
   /// PlaywriteITModerna.
-  playwriteItModerna,
+  playwriteItModerna(GoogleFonts.playwriteItModerna),
 
   /// PlaywriteITTrad.
-  playwriteItTrad,
+  playwriteItTrad(GoogleFonts.playwriteItTrad),
 
   /// PlaywriteMX.
-  playwriteMx,
+  playwriteMx(GoogleFonts.playwriteMx),
 
   /// PlaywriteNGModern.
-  playwriteNgModern,
+  playwriteNgModern(GoogleFonts.playwriteNgModern),
 
   /// PlaywriteNL.
-  playwriteNl,
+  playwriteNl(GoogleFonts.playwriteNl),
 
   /// PlaywriteNO.
-  playwriteNo,
+  playwriteNo(GoogleFonts.playwriteNo),
 
   /// PlaywriteNZ.
-  playwriteNz,
+  playwriteNz(GoogleFonts.playwriteNz),
 
   /// PlaywritePE.
-  playwritePe,
+  playwritePe(GoogleFonts.playwritePe),
 
   /// PlaywritePL.
-  playwritePl,
+  playwritePl(GoogleFonts.playwritePl),
 
   /// PlaywritePT.
-  playwritePt,
+  playwritePt(GoogleFonts.playwritePt),
 
   /// PlaywriteRO.
-  playwriteRo,
+  playwriteRo(GoogleFonts.playwriteRo),
 
   /// PlaywriteSK.
-  playwriteSk,
+  playwriteSk(GoogleFonts.playwriteSk),
 
   /// PlaywriteTZ.
-  playwriteTz,
+  playwriteTz(GoogleFonts.playwriteTz),
 
   /// PlaywriteUSModern.
-  playwriteUsModern,
+  playwriteUsModern(GoogleFonts.playwriteUsModern),
 
   /// PlaywriteUSTrad.
-  playwriteUsTrad,
+  playwriteUsTrad(GoogleFonts.playwriteUsTrad),
 
   /// PlaywriteVN.
-  playwriteVn,
+  playwriteVn(GoogleFonts.playwriteVn),
 
   /// PlaywriteZA.
-  playwriteZa,
+  playwriteZa(GoogleFonts.playwriteZa),
 
   /// PlusJakartaSans.
-  plusJakartaSans,
+  plusJakartaSans(GoogleFonts.plusJakartaSans),
 
   /// Podkova.
-  podkova,
+  podkova(GoogleFonts.podkova),
 
   /// PoetsenOne.
-  poetsenOne,
+  poetsenOne(GoogleFonts.poetsenOne),
 
   /// PoiretOne.
-  poiretOne,
+  poiretOne(GoogleFonts.poiretOne),
 
   /// PollerOne.
-  pollerOne,
+  pollerOne(GoogleFonts.pollerOne),
 
   /// PoltawskiNowy.
-  poltawskiNowy,
+  poltawskiNowy(GoogleFonts.poltawskiNowy),
 
   /// Poly.
-  poly,
+  poly(GoogleFonts.poly),
 
   /// Pompiere.
-  pompiere,
+  pompiere(GoogleFonts.pompiere),
 
   /// PontanoSans.
-  pontanoSans,
+  pontanoSans(GoogleFonts.pontanoSans),
 
   /// PoorStory.
-  poorStory,
+  poorStory(GoogleFonts.poorStory),
 
   /// Poppins.
-  poppins,
+  poppins(GoogleFonts.poppins),
 
   /// PortLligatSans.
-  portLligatSans,
+  portLligatSans(GoogleFonts.portLligatSans),
 
   /// PortLligatSlab.
-  portLligatSlab,
+  portLligatSlab(GoogleFonts.portLligatSlab),
 
   /// PottaOne.
-  pottaOne,
+  pottaOne(GoogleFonts.pottaOne),
 
   /// PragatiNarrow.
-  pragatiNarrow,
+  pragatiNarrow(GoogleFonts.pragatiNarrow),
 
   /// Praise.
-  praise,
+  praise(GoogleFonts.praise),
 
   /// Prata.
-  prata,
+  prata(GoogleFonts.prata),
 
   /// Preahvihear.
-  preahvihear,
+  preahvihear(GoogleFonts.preahvihear),
 
   /// PressStart2P.
-  pressStart2p,
+  pressStart2p(GoogleFonts.pressStart2p),
 
   /// Pridi.
-  pridi,
+  pridi(GoogleFonts.pridi),
 
   /// PrincessSofia.
-  princessSofia,
+  princessSofia(GoogleFonts.princessSofia),
 
   /// Prociono.
-  prociono,
+  prociono(GoogleFonts.prociono),
 
   /// Prompt.
-  prompt,
+  prompt(GoogleFonts.prompt),
 
   /// ProstoOne.
-  prostoOne,
+  prostoOne(GoogleFonts.prostoOne),
 
   /// ProtestGuerrilla.
-  protestGuerrilla,
+  protestGuerrilla(GoogleFonts.protestGuerrilla),
 
   /// ProtestRevolution.
-  protestRevolution,
+  protestRevolution(GoogleFonts.protestRevolution),
 
   /// ProtestRiot.
-  protestRiot,
+  protestRiot(GoogleFonts.protestRiot),
 
   /// ProtestStrike.
-  protestStrike,
+  protestStrike(GoogleFonts.protestStrike),
 
   /// ProzaLibre.
-  prozaLibre,
+  prozaLibre(GoogleFonts.prozaLibre),
 
   /// PublicSans.
-  publicSans,
+  publicSans(GoogleFonts.publicSans),
 
   /// PuppiesPlay.
-  puppiesPlay,
+  puppiesPlay(GoogleFonts.puppiesPlay),
 
   /// Puritan.
-  puritan,
+  puritan(GoogleFonts.puritan),
 
   /// PurplePurse.
-  purplePurse,
+  purplePurse(GoogleFonts.purplePurse),
 
   /// Qahiri.
-  qahiri,
+  qahiri(GoogleFonts.qahiri),
 
   /// Quando.
-  quando,
+  quando(GoogleFonts.quando),
 
   /// Quantico.
-  quantico,
+  quantico(GoogleFonts.quantico),
 
   /// Quattrocento.
-  quattrocento,
+  quattrocento(GoogleFonts.quattrocento),
 
   /// QuattrocentoSans.
-  quattrocentoSans,
+  quattrocentoSans(GoogleFonts.quattrocentoSans),
 
   /// Questrial.
-  questrial,
+  questrial(GoogleFonts.questrial),
 
   /// Quicksand.
-  quicksand,
+  quicksand(GoogleFonts.quicksand),
 
   /// Quintessential.
-  quintessential,
+  quintessential(GoogleFonts.quintessential),
 
   /// Qwigley.
-  qwigley,
+  qwigley(GoogleFonts.qwigley),
 
   /// QwitcherGrypen.
-  qwitcherGrypen,
+  qwitcherGrypen(GoogleFonts.qwitcherGrypen),
 
   /// REM.
-  rem,
+  rem(GoogleFonts.rem),
 
   /// RacingSansOne.
-  racingSansOne,
+  racingSansOne(GoogleFonts.racingSansOne),
 
   /// RadioCanada.
-  radioCanada,
+  radioCanada(GoogleFonts.radioCanada),
 
   /// RadioCanadaBig.
-  radioCanadaBig,
+  radioCanadaBig(GoogleFonts.radioCanadaBig),
 
   /// Radley.
-  radley,
+  radley(GoogleFonts.radley),
 
   /// Rajdhani.
-  rajdhani,
+  rajdhani(GoogleFonts.rajdhani),
 
   /// Rakkas.
-  rakkas,
+  rakkas(GoogleFonts.rakkas),
 
   /// Raleway.
-  raleway,
+  raleway(GoogleFonts.raleway),
 
   /// RalewayDots.
-  ralewayDots,
+  ralewayDots(GoogleFonts.ralewayDots),
 
   /// Ramabhadra.
-  ramabhadra,
+  ramabhadra(GoogleFonts.ramabhadra),
 
   /// Ramaraja.
-  ramaraja,
+  ramaraja(GoogleFonts.ramaraja),
 
   /// Rambla.
-  rambla,
+  rambla(GoogleFonts.rambla),
 
   /// RammettoOne.
-  rammettoOne,
+  rammettoOne(GoogleFonts.rammettoOne),
 
   /// RampartOne.
-  rampartOne,
+  rampartOne(GoogleFonts.rampartOne),
 
   /// Ranchers.
-  ranchers,
+  ranchers(GoogleFonts.ranchers),
 
   /// Rancho.
-  rancho,
+  rancho(GoogleFonts.rancho),
 
   /// Ranga.
-  ranga,
+  ranga(GoogleFonts.ranga),
 
   /// Rasa.
-  rasa,
+  rasa(GoogleFonts.rasa),
 
   /// Rationale.
-  rationale,
+  rationale(GoogleFonts.rationale),
 
   /// RaviPrakash.
-  raviPrakash,
+  raviPrakash(GoogleFonts.raviPrakash),
 
   /// ReadexPro.
-  readexPro,
+  readexPro(GoogleFonts.readexPro),
 
   /// Recursive.
-  recursive,
+  recursive(GoogleFonts.recursive),
 
   /// RedHatDisplay.
-  redHatDisplay,
+  redHatDisplay(GoogleFonts.redHatDisplay),
 
   /// RedHatMono.
-  redHatMono,
+  redHatMono(GoogleFonts.redHatMono),
 
   /// RedHatText.
-  redHatText,
+  redHatText(GoogleFonts.redHatText),
 
   /// RedRose.
-  redRose,
+  redRose(GoogleFonts.redRose),
 
   /// Redacted.
-  redacted,
+  redacted(GoogleFonts.redacted),
 
   /// RedactedScript.
-  redactedScript,
+  redactedScript(GoogleFonts.redactedScript),
 
   /// RedditMono.
-  redditMono,
+  redditMono(GoogleFonts.redditMono),
 
   /// RedditSans.
-  redditSans,
+  redditSans(GoogleFonts.redditSans),
 
   /// RedditSansCondensed.
-  redditSansCondensed,
+  redditSansCondensed(GoogleFonts.redditSansCondensed),
 
   /// Redressed.
-  redressed,
+  redressed(GoogleFonts.redressed),
 
   /// ReemKufi.
-  reemKufi,
+  reemKufi(GoogleFonts.reemKufi),
 
   /// ReemKufiFun.
-  reemKufiFun,
+  reemKufiFun(GoogleFonts.reemKufiFun),
 
   /// ReemKufiInk.
-  reemKufiInk,
+  reemKufiInk(GoogleFonts.reemKufiInk),
 
   /// ReenieBeanie.
-  reenieBeanie,
+  reenieBeanie(GoogleFonts.reenieBeanie),
 
   /// ReggaeOne.
-  reggaeOne,
+  reggaeOne(GoogleFonts.reggaeOne),
 
   /// RethinkSans.
-  rethinkSans,
+  rethinkSans(GoogleFonts.rethinkSans),
 
   /// Revalia.
-  revalia,
+  revalia(GoogleFonts.revalia),
 
   /// RhodiumLibre.
-  rhodiumLibre,
+  rhodiumLibre(GoogleFonts.rhodiumLibre),
 
   /// Ribeye.
-  ribeye,
+  ribeye(GoogleFonts.ribeye),
 
   /// RibeyeMarrow.
-  ribeyeMarrow,
+  ribeyeMarrow(GoogleFonts.ribeyeMarrow),
 
   /// Righteous.
-  righteous,
+  righteous(GoogleFonts.righteous),
 
   /// Risque.
-  risque,
+  risque(GoogleFonts.risque),
 
   /// RoadRage.
-  roadRage,
+  roadRage(GoogleFonts.roadRage),
 
   /// Roboto.
-  roboto,
+  roboto(GoogleFonts.roboto),
 
   /// RobotoFlex.
-  robotoFlex,
+  robotoFlex(GoogleFonts.robotoFlex),
 
   /// RobotoMono.
-  robotoMono,
+  robotoMono(GoogleFonts.robotoMono),
 
   /// RobotoSerif.
-  robotoSerif,
+  robotoSerif(GoogleFonts.robotoSerif),
 
   /// RobotoSlab.
-  robotoSlab,
+  robotoSlab(GoogleFonts.robotoSlab),
 
   /// Rochester.
-  rochester,
+  rochester(GoogleFonts.rochester),
 
   /// Rock3D.
-  rock3d,
+  rock3d(GoogleFonts.rock3d),
 
   /// RockSalt.
-  rockSalt,
+  rockSalt(GoogleFonts.rockSalt),
 
   /// RocknRollOne.
-  rocknRollOne,
+  rocknRollOne(GoogleFonts.rocknRollOne),
 
   /// Rokkitt.
-  rokkitt,
+  rokkitt(GoogleFonts.rokkitt),
 
   /// Romanesco.
-  romanesco,
+  romanesco(GoogleFonts.romanesco),
 
   /// RopaSans.
-  ropaSans,
+  ropaSans(GoogleFonts.ropaSans),
 
   /// Rosario.
-  rosario,
+  rosario(GoogleFonts.rosario),
 
   /// Rosarivo.
-  rosarivo,
+  rosarivo(GoogleFonts.rosarivo),
 
   /// RougeScript.
-  rougeScript,
+  rougeScript(GoogleFonts.rougeScript),
 
   /// Rowdies.
-  rowdies,
+  rowdies(GoogleFonts.rowdies),
 
   /// RozhaOne.
-  rozhaOne,
+  rozhaOne(GoogleFonts.rozhaOne),
 
   /// Rubik.
-  rubik,
+  rubik(GoogleFonts.rubik),
 
   /// Rubik80sFade.
-  rubik80sFade,
+  rubik80sFade(GoogleFonts.rubik80sFade),
 
   /// RubikBeastly.
-  rubikBeastly,
+  rubikBeastly(GoogleFonts.rubikBeastly),
 
   /// RubikBrokenFax.
-  rubikBrokenFax,
+  rubikBrokenFax(GoogleFonts.rubikBrokenFax),
 
   /// RubikBubbles.
-  rubikBubbles,
+  rubikBubbles(GoogleFonts.rubikBubbles),
 
   /// RubikBurned.
-  rubikBurned,
+  rubikBurned(GoogleFonts.rubikBurned),
 
   /// RubikDirt.
-  rubikDirt,
+  rubikDirt(GoogleFonts.rubikDirt),
 
   /// RubikDistressed.
-  rubikDistressed,
+  rubikDistressed(GoogleFonts.rubikDistressed),
 
   /// RubikDoodleShadow.
-  rubikDoodleShadow,
+  rubikDoodleShadow(GoogleFonts.rubikDoodleShadow),
 
   /// RubikDoodleTriangles.
-  rubikDoodleTriangles,
+  rubikDoodleTriangles(GoogleFonts.rubikDoodleTriangles),
 
   /// RubikGemstones.
-  rubikGemstones,
+  rubikGemstones(GoogleFonts.rubikGemstones),
 
   /// RubikGlitch.
-  rubikGlitch,
+  rubikGlitch(GoogleFonts.rubikGlitch),
 
   /// RubikGlitchPop.
-  rubikGlitchPop,
+  rubikGlitchPop(GoogleFonts.rubikGlitchPop),
 
   /// RubikIso.
-  rubikIso,
+  rubikIso(GoogleFonts.rubikIso),
 
   /// RubikLines.
-  rubikLines,
+  rubikLines(GoogleFonts.rubikLines),
 
   /// RubikMaps.
-  rubikMaps,
+  rubikMaps(GoogleFonts.rubikMaps),
 
   /// RubikMarkerHatch.
-  rubikMarkerHatch,
+  rubikMarkerHatch(GoogleFonts.rubikMarkerHatch),
 
   /// RubikMaze.
-  rubikMaze,
+  rubikMaze(GoogleFonts.rubikMaze),
 
   /// RubikMicrobe.
-  rubikMicrobe,
+  rubikMicrobe(GoogleFonts.rubikMicrobe),
 
   /// RubikMonoOne.
-  rubikMonoOne,
+  rubikMonoOne(GoogleFonts.rubikMonoOne),
 
   /// RubikMoonrocks.
-  rubikMoonrocks,
+  rubikMoonrocks(GoogleFonts.rubikMoonrocks),
 
   /// RubikPixels.
-  rubikPixels,
+  rubikPixels(GoogleFonts.rubikPixels),
 
   /// RubikPuddles.
-  rubikPuddles,
+  rubikPuddles(GoogleFonts.rubikPuddles),
 
   /// RubikScribble.
-  rubikScribble,
+  rubikScribble(GoogleFonts.rubikScribble),
 
   /// RubikSprayPaint.
-  rubikSprayPaint,
+  rubikSprayPaint(GoogleFonts.rubikSprayPaint),
 
   /// RubikStorm.
-  rubikStorm,
+  rubikStorm(GoogleFonts.rubikStorm),
 
   /// RubikVinyl.
-  rubikVinyl,
+  rubikVinyl(GoogleFonts.rubikVinyl),
 
   /// RubikWetPaint.
-  rubikWetPaint,
+  rubikWetPaint(GoogleFonts.rubikWetPaint),
 
   /// Ruda.
-  ruda,
+  ruda(GoogleFonts.ruda),
 
   /// Rufina.
-  rufina,
+  rufina(GoogleFonts.rufina),
 
   /// RugeBoogie.
-  rugeBoogie,
+  rugeBoogie(GoogleFonts.rugeBoogie),
 
   /// Ruluko.
-  ruluko,
+  ruluko(GoogleFonts.ruluko),
 
   /// RumRaisin.
-  rumRaisin,
+  rumRaisin(GoogleFonts.rumRaisin),
 
   /// RuslanDisplay.
-  ruslanDisplay,
+  ruslanDisplay(GoogleFonts.ruslanDisplay),
 
   /// RussoOne.
-  russoOne,
+  russoOne(GoogleFonts.russoOne),
 
   /// Ruthie.
-  ruthie,
+  ruthie(GoogleFonts.ruthie),
 
   /// Ruwudu.
-  ruwudu,
+  ruwudu(GoogleFonts.ruwudu),
 
   /// Rye.
-  rye,
+  rye(GoogleFonts.rye),
 
   /// STIXTwoText.
-  stixTwoText,
+  stixTwoText(GoogleFonts.stixTwoText),
 
   /// Sacramento.
-  sacramento,
+  sacramento(GoogleFonts.sacramento),
 
   /// Sahitya.
-  sahitya,
+  sahitya(GoogleFonts.sahitya),
 
   /// Sail.
-  sail,
+  sail(GoogleFonts.sail),
 
   /// Saira.
-  saira,
+  saira(GoogleFonts.saira),
 
   /// Salsa.
-  salsa,
+  salsa(GoogleFonts.salsa),
 
   /// Sanchez.
-  sanchez,
+  sanchez(GoogleFonts.sanchez),
 
   /// Sancreek.
-  sancreek,
+  sancreek(GoogleFonts.sancreek),
 
   /// Sansita.
-  sansita,
+  sansita(GoogleFonts.sansita),
 
   /// SansitaSwashed.
-  sansitaSwashed,
+  sansitaSwashed(GoogleFonts.sansitaSwashed),
 
   /// Sarabun.
-  sarabun,
+  sarabun(GoogleFonts.sarabun),
 
   /// Sarala.
-  sarala,
+  sarala(GoogleFonts.sarala),
 
   /// Sarina.
-  sarina,
+  sarina(GoogleFonts.sarina),
 
   /// Sarpanch.
-  sarpanch,
+  sarpanch(GoogleFonts.sarpanch),
 
   /// SassyFrass.
-  sassyFrass,
+  sassyFrass(GoogleFonts.sassyFrass),
 
   /// Satisfy.
-  satisfy,
+  satisfy(GoogleFonts.satisfy),
 
   /// SawarabiGothic.
-  sawarabiGothic,
+  sawarabiGothic(GoogleFonts.sawarabiGothic),
 
   /// SawarabiMincho.
-  sawarabiMincho,
+  sawarabiMincho(GoogleFonts.sawarabiMincho),
 
   /// Scada.
-  scada,
+  scada(GoogleFonts.scada),
 
   /// ScheherazadeNew.
-  scheherazadeNew,
+  scheherazadeNew(GoogleFonts.scheherazadeNew),
 
   /// SchibstedGrotesk.
-  schibstedGrotesk,
+  schibstedGrotesk(GoogleFonts.schibstedGrotesk),
 
   /// Schoolbell.
-  schoolbell,
+  schoolbell(GoogleFonts.schoolbell),
 
   /// ScopeOne.
-  scopeOne,
+  scopeOne(GoogleFonts.scopeOne),
 
   /// SeaweedScript.
-  seaweedScript,
+  seaweedScript(GoogleFonts.seaweedScript),
 
   /// SecularOne.
-  secularOne,
+  secularOne(GoogleFonts.secularOne),
 
   /// Sedan.
-  sedan,
+  sedan(GoogleFonts.sedan),
 
   /// SedanSC.
-  sedanSc,
+  sedanSc(GoogleFonts.sedanSc),
 
   /// SedgwickAve.
-  sedgwickAve,
+  sedgwickAve(GoogleFonts.sedgwickAve),
 
   /// SedgwickAveDisplay.
-  sedgwickAveDisplay,
+  sedgwickAveDisplay(GoogleFonts.sedgwickAveDisplay),
 
   /// Sen.
-  sen,
+  sen(GoogleFonts.sen),
 
   /// SendFlowers.
-  sendFlowers,
+  sendFlowers(GoogleFonts.sendFlowers),
 
   /// Sevillana.
-  sevillana,
+  sevillana(GoogleFonts.sevillana),
 
   /// SeymourOne.
-  seymourOne,
+  seymourOne(GoogleFonts.seymourOne),
 
   /// ShadowsIntoLight.
-  shadowsIntoLight,
+  shadowsIntoLight(GoogleFonts.shadowsIntoLight),
 
   /// ShadowsIntoLightTwo.
-  shadowsIntoLightTwo,
+  shadowsIntoLightTwo(GoogleFonts.shadowsIntoLightTwo),
 
   /// Shalimar.
-  shalimar,
+  shalimar(GoogleFonts.shalimar),
 
   /// ShantellSans.
-  shantellSans,
+  shantellSans(GoogleFonts.shantellSans),
 
   /// Shanti.
-  shanti,
+  shanti(GoogleFonts.shanti),
 
   /// Share.
-  share,
+  share(GoogleFonts.share),
 
   /// ShareTech.
-  shareTech,
+  shareTech(GoogleFonts.shareTech),
 
   /// ShareTechMono.
-  shareTechMono,
+  shareTechMono(GoogleFonts.shareTechMono),
 
   /// ShipporiAntique.
-  shipporiAntique,
+  shipporiAntique(GoogleFonts.shipporiAntique),
 
   /// ShipporiAntiqueB1.
-  shipporiAntiqueB1,
+  shipporiAntiqueB1(GoogleFonts.shipporiAntiqueB1),
 
   /// ShipporiMincho.
-  shipporiMincho,
+  shipporiMincho(GoogleFonts.shipporiMincho),
 
   /// ShipporiMinchoB1.
-  shipporiMinchoB1,
+  shipporiMinchoB1(GoogleFonts.shipporiMinchoB1),
 
   /// Shizuru.
-  shizuru,
+  shizuru(GoogleFonts.shizuru),
 
   /// Shojumaru.
-  shojumaru,
+  shojumaru(GoogleFonts.shojumaru),
 
   /// ShortStack.
-  shortStack,
+  shortStack(GoogleFonts.shortStack),
 
   /// Shrikhand.
-  shrikhand,
+  shrikhand(GoogleFonts.shrikhand),
 
   /// Siemreap.
-  siemreap,
+  siemreap(GoogleFonts.siemreap),
 
   /// Sigmar.
-  sigmar,
+  sigmar(GoogleFonts.sigmar),
 
   /// SigmarOne.
-  sigmarOne,
+  sigmarOne(GoogleFonts.sigmarOne),
 
   /// Signika.
-  signika,
+  signika(GoogleFonts.signika),
 
   /// SignikaNegative.
-  signikaNegative,
+  signikaNegative(GoogleFonts.signikaNegative),
 
   /// Silkscreen.
-  silkscreen,
+  silkscreen(GoogleFonts.silkscreen),
 
   /// Simonetta.
-  simonetta,
+  simonetta(GoogleFonts.simonetta),
 
   /// SingleDay.
-  singleDay,
+  singleDay(GoogleFonts.singleDay),
 
   /// Sintony.
-  sintony,
+  sintony(GoogleFonts.sintony),
 
   /// SirinStencil.
-  sirinStencil,
+  sirinStencil(GoogleFonts.sirinStencil),
 
   /// SixCaps.
-  sixCaps,
+  sixCaps(GoogleFonts.sixCaps),
 
   /// Sixtyfour.
-  sixtyfour,
+  sixtyfour(GoogleFonts.sixtyfour),
 
   /// Skranji.
-  skranji,
+  skranji(GoogleFonts.skranji),
 
   /// Slabo13px.
-  slabo13px,
+  slabo13px(GoogleFonts.slabo13px),
 
   /// Slabo27px.
-  slabo27px,
+  slabo27px(GoogleFonts.slabo27px),
 
   /// Slackey.
-  slackey,
+  slackey(GoogleFonts.slackey),
 
   /// SlacksideOne.
-  slacksideOne,
+  slacksideOne(GoogleFonts.slacksideOne),
 
   /// Smokum.
-  smokum,
+  smokum(GoogleFonts.smokum),
 
   /// Smooch.
-  smooch,
+  smooch(GoogleFonts.smooch),
 
   /// SmoochSans.
-  smoochSans,
+  smoochSans(GoogleFonts.smoochSans),
 
   /// Smythe.
-  smythe,
+  smythe(GoogleFonts.smythe),
 
   /// Sniglet.
-  sniglet,
+  sniglet(GoogleFonts.sniglet),
 
   /// Snippet.
-  snippet,
+  snippet(GoogleFonts.snippet),
 
   /// SnowburstOne.
-  snowburstOne,
+  snowburstOne(GoogleFonts.snowburstOne),
 
   /// SofadiOne.
-  sofadiOne,
+  sofadiOne(GoogleFonts.sofadiOne),
 
   /// Sofia.
-  sofia,
+  sofia(GoogleFonts.sofia),
 
   /// SofiaSans.
-  sofiaSans,
+  sofiaSans(GoogleFonts.sofiaSans),
 
   /// SofiaSansCondensed.
-  sofiaSansCondensed,
+  sofiaSansCondensed(GoogleFonts.sofiaSansCondensed),
 
   /// SofiaSansExtraCondensed.
-  sofiaSansExtraCondensed,
+  sofiaSansExtraCondensed(GoogleFonts.sofiaSansExtraCondensed),
 
   /// SofiaSansSemiCondensed.
-  sofiaSansSemiCondensed,
+  sofiaSansSemiCondensed(GoogleFonts.sofiaSansSemiCondensed),
 
   /// Solitreo.
-  solitreo,
+  solitreo(GoogleFonts.solitreo),
 
   /// Solway.
-  solway,
+  solway(GoogleFonts.solway),
 
   /// SometypeMono.
-  sometypeMono,
+  sometypeMono(GoogleFonts.sometypeMono),
 
   /// SongMyung.
-  songMyung,
+  songMyung(GoogleFonts.songMyung),
 
   /// Sono.
-  sono,
+  sono(GoogleFonts.sono),
 
   /// SonsieOne.
-  sonsieOne,
+  sonsieOne(GoogleFonts.sonsieOne),
 
   /// Sora.
-  sora,
+  sora(GoogleFonts.sora),
 
   /// SortsMillGoudy.
-  sortsMillGoudy,
+  sortsMillGoudy(GoogleFonts.sortsMillGoudy),
 
   /// SourceCodePro.
-  sourceCodePro,
+  sourceCodePro(GoogleFonts.sourceCodePro),
 
   /// SourceSans3.
-  sourceSans3,
+  sourceSans3(GoogleFonts.sourceSans3),
 
   /// SourceSerif4.
-  sourceSerif4,
+  sourceSerif4(GoogleFonts.sourceSerif4),
 
   /// SpaceGrotesk.
-  spaceGrotesk,
+  spaceGrotesk(GoogleFonts.spaceGrotesk),
 
   /// SpaceMono.
-  spaceMono,
+  spaceMono(GoogleFonts.spaceMono),
 
   /// SpecialElite.
-  specialElite,
+  specialElite(GoogleFonts.specialElite),
 
   /// Spectral.
-  spectral,
+  spectral(GoogleFonts.spectral),
 
   /// SpectralSC.
-  spectralSc,
+  spectralSc(GoogleFonts.spectralSc),
 
   /// SpicyRice.
-  spicyRice,
+  spicyRice(GoogleFonts.spicyRice),
 
   /// Spinnaker.
-  spinnaker,
+  spinnaker(GoogleFonts.spinnaker),
 
   /// Spirax.
-  spirax,
+  spirax(GoogleFonts.spirax),
 
   /// Splash.
-  splash,
+  splash(GoogleFonts.splash),
 
   /// SplineSans.
-  splineSans,
+  splineSans(GoogleFonts.splineSans),
 
   /// SplineSansMono.
-  splineSansMono,
+  splineSansMono(GoogleFonts.splineSansMono),
 
   /// SquadaOne.
-  squadaOne,
+  squadaOne(GoogleFonts.squadaOne),
 
   /// SquarePeg.
-  squarePeg,
+  squarePeg(GoogleFonts.squarePeg),
 
   /// SreeKrushnadevaraya.
-  sreeKrushnadevaraya,
+  sreeKrushnadevaraya(GoogleFonts.sreeKrushnadevaraya),
 
   /// Sriracha.
-  sriracha,
+  sriracha(GoogleFonts.sriracha),
 
   /// Srisakdi.
-  srisakdi,
+  srisakdi(GoogleFonts.srisakdi),
 
   /// Staatliches.
-  staatliches,
+  staatliches(GoogleFonts.staatliches),
 
   /// Stalemate.
-  stalemate,
+  stalemate(GoogleFonts.stalemate),
 
   /// StalinistOne.
-  stalinistOne,
+  stalinistOne(GoogleFonts.stalinistOne),
 
   /// StardosStencil.
-  stardosStencil,
+  stardosStencil(GoogleFonts.stardosStencil),
 
   /// Stick.
-  stick,
+  stick(GoogleFonts.stick),
 
   /// StickNoBills.
-  stickNoBills,
+  stickNoBills(GoogleFonts.stickNoBills),
 
   /// StintUltraCondensed.
-  stintUltraCondensed,
+  stintUltraCondensed(GoogleFonts.stintUltraCondensed),
 
   /// StintUltraExpanded.
-  stintUltraExpanded,
+  stintUltraExpanded(GoogleFonts.stintUltraExpanded),
 
   /// Stoke.
-  stoke,
+  stoke(GoogleFonts.stoke),
 
   /// Strait.
-  strait,
+  strait(GoogleFonts.strait),
 
   /// StyleScript.
-  styleScript,
+  styleScript(GoogleFonts.styleScript),
 
   /// Stylish.
-  stylish,
+  stylish(GoogleFonts.stylish),
 
   /// SueEllenFrancisco.
-  sueEllenFrancisco,
+  sueEllenFrancisco(GoogleFonts.sueEllenFrancisco),
 
   /// SuezOne.
-  suezOne,
+  suezOne(GoogleFonts.suezOne),
 
   /// SulphurPoint.
-  sulphurPoint,
+  sulphurPoint(GoogleFonts.sulphurPoint),
 
   /// Sumana.
-  sumana,
+  sumana(GoogleFonts.sumana),
 
   /// Sunflower.
-  sunflower,
+  sunflower(GoogleFonts.sunflower),
 
   /// Sunshiney.
-  sunshiney,
+  sunshiney(GoogleFonts.sunshiney),
 
   /// SupermercadoOne.
-  supermercadoOne,
+  supermercadoOne(GoogleFonts.supermercadoOne),
 
   /// Sura.
-  sura,
+  sura(GoogleFonts.sura),
 
   /// Suranna.
-  suranna,
+  suranna(GoogleFonts.suranna),
 
   /// Suravaram.
-  suravaram,
+  suravaram(GoogleFonts.suravaram),
 
   /// Suwannaphum.
-  suwannaphum,
+  suwannaphum(GoogleFonts.suwannaphum),
 
   /// SwankyandMooMoo.
-  swankyAndMooMoo,
+  swankyAndMooMoo(GoogleFonts.swankyAndMooMoo),
 
   /// Syncopate.
-  syncopate,
+  syncopate(GoogleFonts.syncopate),
 
   /// Syne.
-  syne,
+  syne(GoogleFonts.syne),
 
   /// SyneMono.
-  syneMono,
+  syneMono(GoogleFonts.syneMono),
 
   /// SyneTactile.
-  syneTactile,
+  syneTactile(GoogleFonts.syneTactile),
 
   /// TacOne.
-  tacOne,
+  tacOne(GoogleFonts.tacOne),
 
   /// TaiHeritagePro.
-  taiHeritagePro,
+  taiHeritagePro(GoogleFonts.taiHeritagePro),
 
   /// Tajawal.
-  tajawal,
+  tajawal(GoogleFonts.tajawal),
 
   /// Tangerine.
-  tangerine,
+  tangerine(GoogleFonts.tangerine),
 
   /// Tapestry.
-  tapestry,
+  tapestry(GoogleFonts.tapestry),
 
   /// Taprom.
-  taprom,
+  taprom(GoogleFonts.taprom),
 
   /// Tauri.
-  tauri,
+  tauri(GoogleFonts.tauri),
 
   /// Taviraj.
-  taviraj,
+  taviraj(GoogleFonts.taviraj),
 
   /// Teachers.
-  teachers,
+  teachers(GoogleFonts.teachers),
 
   /// Teko.
-  teko,
+  teko(GoogleFonts.teko),
 
   /// Tektur.
-  tektur,
+  tektur(GoogleFonts.tektur),
 
   /// Telex.
-  telex,
+  telex(GoogleFonts.telex),
 
   /// TenaliRamakrishna.
-  tenaliRamakrishna,
+  tenaliRamakrishna(GoogleFonts.tenaliRamakrishna),
 
   /// TenorSans.
-  tenorSans,
+  tenorSans(GoogleFonts.tenorSans),
 
   /// TextMeOne.
-  textMeOne,
+  textMeOne(GoogleFonts.textMeOne),
 
   /// Texturina.
-  texturina,
+  texturina(GoogleFonts.texturina),
 
   /// Thasadith.
-  thasadith,
+  thasadith(GoogleFonts.thasadith),
 
   /// TheGirlNextDoor.
-  theGirlNextDoor,
+  theGirlNextDoor(GoogleFonts.theGirlNextDoor),
 
   /// TheNautigal.
-  theNautigal,
+  theNautigal(GoogleFonts.theNautigal),
 
   /// Tienne.
-  tienne,
+  tienne(GoogleFonts.tienne),
 
   /// Tillana.
-  tillana,
+  tillana(GoogleFonts.tillana),
 
   /// TiltNeon.
-  tiltNeon,
+  tiltNeon(GoogleFonts.tiltNeon),
 
   /// TiltPrism.
-  tiltPrism,
+  tiltPrism(GoogleFonts.tiltPrism),
 
   /// TiltWarp.
-  tiltWarp,
+  tiltWarp(GoogleFonts.tiltWarp),
 
   /// Timmana.
-  timmana,
+  timmana(GoogleFonts.timmana),
 
   /// Tinos.
-  tinos,
+  tinos(GoogleFonts.tinos),
 
   /// Tiny5.
-  tiny5,
+  tiny5(GoogleFonts.tiny5),
 
   /// TiroBangla.
-  tiroBangla,
+  tiroBangla(GoogleFonts.tiroBangla),
 
   /// TiroDevanagariHindi.
-  tiroDevanagariHindi,
+  tiroDevanagariHindi(GoogleFonts.tiroDevanagariHindi),
 
   /// TiroDevanagariMarathi.
-  tiroDevanagariMarathi,
+  tiroDevanagariMarathi(GoogleFonts.tiroDevanagariMarathi),
 
   /// TiroDevanagariSanskrit.
-  tiroDevanagariSanskrit,
+  tiroDevanagariSanskrit(GoogleFonts.tiroDevanagariSanskrit),
 
   /// TiroGurmukhi.
-  tiroGurmukhi,
+  tiroGurmukhi(GoogleFonts.tiroGurmukhi),
 
   /// TiroKannada.
-  tiroKannada,
+  tiroKannada(GoogleFonts.tiroKannada),
 
   /// TiroTamil.
-  tiroTamil,
+  tiroTamil(GoogleFonts.tiroTamil),
 
   /// TiroTelugu.
-  tiroTelugu,
+  tiroTelugu(GoogleFonts.tiroTelugu),
 
   /// TitanOne.
-  titanOne,
+  titanOne(GoogleFonts.titanOne),
 
   /// TitilliumWeb.
-  titilliumWeb,
+  titilliumWeb(GoogleFonts.titilliumWeb),
 
   /// Tomorrow.
-  tomorrow,
+  tomorrow(GoogleFonts.tomorrow),
 
   /// Tourney.
-  tourney,
+  tourney(GoogleFonts.tourney),
 
   /// TradeWinds.
-  tradeWinds,
+  tradeWinds(GoogleFonts.tradeWinds),
 
   /// TrainOne.
-  trainOne,
+  trainOne(GoogleFonts.trainOne),
 
   /// Trirong.
-  trirong,
+  trirong(GoogleFonts.trirong),
 
   /// Trispace.
-  trispace,
+  trispace(GoogleFonts.trispace),
 
   /// Trocchi.
-  trocchi,
+  trocchi(GoogleFonts.trocchi),
 
   /// Trochut.
-  trochut,
+  trochut(GoogleFonts.trochut),
 
   /// Truculenta.
-  truculenta,
+  truculenta(GoogleFonts.truculenta),
 
   /// Trykker.
-  trykker,
+  trykker(GoogleFonts.trykker),
 
   /// TsukimiRounded.
-  tsukimiRounded,
+  tsukimiRounded(GoogleFonts.tsukimiRounded),
 
   /// TulpenOne.
-  tulpenOne,
+  tulpenOne(GoogleFonts.tulpenOne),
 
   /// TurretRoad.
-  turretRoad,
+  turretRoad(GoogleFonts.turretRoad),
 
   /// TwinkleStar.
-  twinkleStar,
+  twinkleStar(GoogleFonts.twinkleStar),
 
   /// Ubuntu.
-  ubuntu,
+  ubuntu(GoogleFonts.ubuntu),
 
   /// UbuntuCondensed.
-  ubuntuCondensed,
+  ubuntuCondensed(GoogleFonts.ubuntuCondensed),
 
   /// UbuntuMono.
-  ubuntuMono,
+  ubuntuMono(GoogleFonts.ubuntuMono),
 
   /// UbuntuSans.
-  ubuntuSans,
+  ubuntuSans(GoogleFonts.ubuntuSans),
 
   /// UbuntuSansMono.
-  ubuntuSansMono,
+  ubuntuSansMono(GoogleFonts.ubuntuSansMono),
 
   /// Uchen.
-  uchen,
+  uchen(GoogleFonts.uchen),
 
   /// Ultra.
-  ultra,
+  ultra(GoogleFonts.ultra),
 
   /// Unbounded.
-  unbounded,
+  unbounded(GoogleFonts.unbounded),
 
   /// UncialAntiqua.
-  uncialAntiqua,
+  uncialAntiqua(GoogleFonts.uncialAntiqua),
 
   /// Underdog.
-  underdog,
+  underdog(GoogleFonts.underdog),
 
   /// UnicaOne.
-  unicaOne,
+  unicaOne(GoogleFonts.unicaOne),
 
   /// UnifrakturCook.
-  unifrakturCook,
+  unifrakturCook(GoogleFonts.unifrakturCook),
 
   /// UnifrakturMaguntia.
-  unifrakturMaguntia,
+  unifrakturMaguntia(GoogleFonts.unifrakturMaguntia),
 
   /// Unkempt.
-  unkempt,
+  unkempt(GoogleFonts.unkempt),
 
   /// Unlock.
-  unlock,
+  unlock(GoogleFonts.unlock),
 
   /// Unna.
-  unna,
+  unna(GoogleFonts.unna),
 
   /// Updock.
-  updock,
+  updock(GoogleFonts.updock),
 
   /// Urbanist.
-  urbanist,
+  urbanist(GoogleFonts.urbanist),
 
   /// VT323.
-  vt323,
+  vt323(GoogleFonts.vt323),
 
   /// VampiroOne.
-  vampiroOne,
+  vampiroOne(GoogleFonts.vampiroOne),
 
   /// Varela.
-  varela,
+  varela(GoogleFonts.varela),
 
   /// VarelaRound.
-  varelaRound,
+  varelaRound(GoogleFonts.varelaRound),
 
   /// Varta.
-  varta,
+  varta(GoogleFonts.varta),
 
   /// VastShadow.
-  vastShadow,
+  vastShadow(GoogleFonts.vastShadow),
 
   /// Vazirmatn.
-  vazirmatn,
+  vazirmatn(GoogleFonts.vazirmatn),
 
   /// VesperLibre.
-  vesperLibre,
+  vesperLibre(GoogleFonts.vesperLibre),
 
   /// ViaodaLibre.
-  viaodaLibre,
+  viaodaLibre(GoogleFonts.viaodaLibre),
 
   /// Vibes.
-  vibes,
+  vibes(GoogleFonts.vibes),
 
   /// Vibur.
-  vibur,
+  vibur(GoogleFonts.vibur),
 
   /// VictorMono.
-  victorMono,
+  victorMono(GoogleFonts.victorMono),
 
   /// Vidaloka.
-  vidaloka,
+  vidaloka(GoogleFonts.vidaloka),
 
   /// Viga.
-  viga,
+  viga(GoogleFonts.viga),
 
   /// VinaSans.
-  vinaSans,
+  vinaSans(GoogleFonts.vinaSans),
 
   /// Voces.
-  voces,
+  voces(GoogleFonts.voces),
 
   /// Volkhov.
-  volkhov,
+  volkhov(GoogleFonts.volkhov),
 
   /// Vollkorn.
-  vollkorn,
+  vollkorn(GoogleFonts.vollkorn),
 
   /// VollkornSC.
-  vollkornSc,
+  vollkornSc(GoogleFonts.vollkornSc),
 
   /// Voltaire.
-  voltaire,
+  voltaire(GoogleFonts.voltaire),
 
   /// VujahdayScript.
-  vujahdayScript,
+  vujahdayScript(GoogleFonts.vujahdayScript),
 
   /// WaitingfortheSunrise.
-  waitingForTheSunrise,
+  waitingForTheSunrise(GoogleFonts.waitingForTheSunrise),
 
   /// Wallpoet.
-  wallpoet,
+  wallpoet(GoogleFonts.wallpoet),
 
   /// WalterTurncoat.
-  walterTurncoat,
+  walterTurncoat(GoogleFonts.walterTurncoat),
 
   /// Warnes.
-  warnes,
+  warnes(GoogleFonts.warnes),
 
   /// WaterBrush.
-  waterBrush,
+  waterBrush(GoogleFonts.waterBrush),
 
   /// Waterfall.
-  waterfall,
+  waterfall(GoogleFonts.waterfall),
 
   /// Wavefont.
-  wavefont,
+  wavefont(GoogleFonts.wavefont),
 
   /// Wellfleet.
-  wellfleet,
+  wellfleet(GoogleFonts.wellfleet),
 
   /// WendyOne.
-  wendyOne,
+  wendyOne(GoogleFonts.wendyOne),
 
   /// Whisper.
-  whisper,
+  whisper(GoogleFonts.whisper),
 
   /// WindSong.
-  windSong,
+  windSong(GoogleFonts.windSong),
 
   /// WireOne.
-  wireOne,
+  wireOne(GoogleFonts.wireOne),
 
   /// Wittgenstein.
-  wittgenstein,
+  wittgenstein(GoogleFonts.wittgenstein),
 
   /// WixMadeforDisplay.
-  wixMadeforDisplay,
+  wixMadeforDisplay(GoogleFonts.wixMadeforDisplay),
 
   /// WixMadeforText.
-  wixMadeforText,
+  wixMadeforText(GoogleFonts.wixMadeforText),
 
   /// WorkSans.
-  workSans,
+  workSans(GoogleFonts.workSans),
 
   /// Workbench.
-  workbench,
+  workbench(GoogleFonts.workbench),
 
   /// XanhMono.
-  xanhMono,
+  xanhMono(GoogleFonts.xanhMono),
 
   /// Yaldevi.
-  yaldevi,
+  yaldevi(GoogleFonts.yaldevi),
 
   /// YanoneKaffeesatz.
-  yanoneKaffeesatz,
+  yanoneKaffeesatz(GoogleFonts.yanoneKaffeesatz),
 
   /// Yantramanav.
-  yantramanav,
+  yantramanav(GoogleFonts.yantramanav),
 
   /// Yarndings12.
-  yarndings12,
+  yarndings12(GoogleFonts.yarndings12),
 
   /// Yarndings12Charted.
-  yarndings12Charted,
+  yarndings12Charted(GoogleFonts.yarndings12Charted),
 
   /// Yarndings20.
-  yarndings20,
+  yarndings20(GoogleFonts.yarndings20),
 
   /// Yarndings20Charted.
-  yarndings20Charted,
+  yarndings20Charted(GoogleFonts.yarndings20Charted),
 
   /// YatraOne.
-  yatraOne,
+  yatraOne(GoogleFonts.yatraOne),
 
   /// Yellowtail.
-  yellowtail,
+  yellowtail(GoogleFonts.yellowtail),
 
   /// YeonSung.
-  yeonSung,
+  yeonSung(GoogleFonts.yeonSung),
 
   /// YesevaOne.
-  yesevaOne,
+  yesevaOne(GoogleFonts.yesevaOne),
 
   /// Yesteryear.
-  yesteryear,
+  yesteryear(GoogleFonts.yesteryear),
 
   /// Yomogi.
-  yomogi,
+  yomogi(GoogleFonts.yomogi),
 
   /// YoungSerif.
-  youngSerif,
+  youngSerif(GoogleFonts.youngSerif),
 
   /// Yrsa.
-  yrsa,
+  yrsa(GoogleFonts.yrsa),
 
   /// Ysabeau.
-  ysabeau,
+  ysabeau(GoogleFonts.ysabeau),
 
   /// YsabeauInfant.
-  ysabeauInfant,
+  ysabeauInfant(GoogleFonts.ysabeauInfant),
 
   /// YsabeauOffice.
-  ysabeauOffice,
+  ysabeauOffice(GoogleFonts.ysabeauOffice),
 
   /// YsabeauSC.
-  ysabeauSc,
+  ysabeauSc(GoogleFonts.ysabeauSc),
 
   /// YujiBoku.
-  yujiBoku,
+  yujiBoku(GoogleFonts.yujiBoku),
 
   /// YujiHentaiganaAkari.
-  yujiHentaiganaAkari,
+  yujiHentaiganaAkari(GoogleFonts.yujiHentaiganaAkari),
 
   /// YujiHentaiganaAkebono.
-  yujiHentaiganaAkebono,
+  yujiHentaiganaAkebono(GoogleFonts.yujiHentaiganaAkebono),
 
   /// YujiMai.
-  yujiMai,
+  yujiMai(GoogleFonts.yujiMai),
 
   /// YujiSyuku.
-  yujiSyuku,
+  yujiSyuku(GoogleFonts.yujiSyuku),
 
   /// YuseiMagic.
-  yuseiMagic,
+  yuseiMagic(GoogleFonts.yuseiMagic),
 
   /// ZCOOLKuaiLe.
-  zcoolKuaiLe,
+  zcoolKuaiLe(GoogleFonts.zcoolKuaiLe),
 
   /// ZCOOLQingKeHuangYou.
-  zcoolQingKeHuangYou,
+  zcoolQingKeHuangYou(GoogleFonts.zcoolQingKeHuangYou),
 
   /// ZCOOLXiaoWei.
-  zcoolXiaoWei,
+  zcoolXiaoWei(GoogleFonts.zcoolXiaoWei),
 
   /// Zain.
-  zain,
+  zain(GoogleFonts.zain),
 
   /// ZenAntique.
-  zenAntique,
+  zenAntique(GoogleFonts.zenAntique),
 
   /// ZenAntiqueSoft.
-  zenAntiqueSoft,
+  zenAntiqueSoft(GoogleFonts.zenAntiqueSoft),
 
   /// ZenDots.
-  zenDots,
+  zenDots(GoogleFonts.zenDots),
 
   /// ZenKakuGothicAntique.
-  zenKakuGothicAntique,
+  zenKakuGothicAntique(GoogleFonts.zenKakuGothicAntique),
 
   /// ZenKakuGothicNew.
-  zenKakuGothicNew,
+  zenKakuGothicNew(GoogleFonts.zenKakuGothicNew),
 
   /// ZenKurenaido.
-  zenKurenaido,
+  zenKurenaido(GoogleFonts.zenKurenaido),
 
   /// ZenLoop.
-  zenLoop,
+  zenLoop(GoogleFonts.zenLoop),
 
   /// ZenMaruGothic.
-  zenMaruGothic,
+  zenMaruGothic(GoogleFonts.zenMaruGothic),
 
   /// ZenOldMincho.
-  zenOldMincho,
+  zenOldMincho(GoogleFonts.zenOldMincho),
 
   /// ZenTokyoZoo.
-  zenTokyoZoo,
+  zenTokyoZoo(GoogleFonts.zenTokyoZoo),
 
   /// Zeyada.
-  zeyada,
+  zeyada(GoogleFonts.zeyada),
 
   /// ZhiMangXing.
-  zhiMangXing,
+  zhiMangXing(GoogleFonts.zhiMangXing),
 
   /// ZillaSlab.
-  zillaSlab,
+  zillaSlab(GoogleFonts.zillaSlab),
 
   /// ZillaSlabHighlight.
-  zillaSlabHighlight;
+  zillaSlabHighlight(GoogleFonts.zillaSlabHighlight);
+
+  const FontFamily(this._font);
+
+  /// The method of Google Fonts that writes a style in this family, none
+  /// for [FontFamily.system].
+  ///
+  /// Each family holds its own method, rather than one `switch` over them
+  /// all, so that a release build keeps the fonts the app names and drops
+  /// the others with their files' list.
+  final TextStyle Function({TextStyle? textStyle})? _font;
 
   @internal
   @override
-  TextStyle styled(TextStyle style) => switch (this) {
-    FontFamily.system => style,
-    FontFamily.aBeeZee => GoogleFonts.aBeeZee(textStyle: style),
-    FontFamily.aDLaMDisplay => GoogleFonts.aDLaMDisplay(textStyle: style),
-    FontFamily.arOneSans => GoogleFonts.arOneSans(textStyle: style),
-    FontFamily.abel => GoogleFonts.abel(textStyle: style),
-    FontFamily.abhayaLibre => GoogleFonts.abhayaLibre(textStyle: style),
-    FontFamily.aboreto => GoogleFonts.aboreto(textStyle: style),
-    FontFamily.abrilFatface => GoogleFonts.abrilFatface(textStyle: style),
-    FontFamily.abyssinicaSil => GoogleFonts.abyssinicaSil(textStyle: style),
-    FontFamily.aclonica => GoogleFonts.aclonica(textStyle: style),
-    FontFamily.acme => GoogleFonts.acme(textStyle: style),
-    FontFamily.actor => GoogleFonts.actor(textStyle: style),
-    FontFamily.adamina => GoogleFonts.adamina(textStyle: style),
-    FontFamily.adventPro => GoogleFonts.adventPro(textStyle: style),
-    FontFamily.afacad => GoogleFonts.afacad(textStyle: style),
-    FontFamily.agbalumo => GoogleFonts.agbalumo(textStyle: style),
-    FontFamily.agdasima => GoogleFonts.agdasima(textStyle: style),
-    FontFamily.aguafinaScript => GoogleFonts.aguafinaScript(textStyle: style),
-    FontFamily.akatab => GoogleFonts.akatab(textStyle: style),
-    FontFamily.akayaKanadaka => GoogleFonts.akayaKanadaka(textStyle: style),
-    FontFamily.akayaTelivigala => GoogleFonts.akayaTelivigala(textStyle: style),
-    FontFamily.akronim => GoogleFonts.akronim(textStyle: style),
-    FontFamily.akshar => GoogleFonts.akshar(textStyle: style),
-    FontFamily.aladin => GoogleFonts.aladin(textStyle: style),
-    FontFamily.alata => GoogleFonts.alata(textStyle: style),
-    FontFamily.alatsi => GoogleFonts.alatsi(textStyle: style),
-    FontFamily.albertSans => GoogleFonts.albertSans(textStyle: style),
-    FontFamily.aldrich => GoogleFonts.aldrich(textStyle: style),
-    FontFamily.alef => GoogleFonts.alef(textStyle: style),
-    FontFamily.alegreya => GoogleFonts.alegreya(textStyle: style),
-    FontFamily.alegreyaSc => GoogleFonts.alegreyaSc(textStyle: style),
-    FontFamily.alegreyaSans => GoogleFonts.alegreyaSans(textStyle: style),
-    FontFamily.alegreyaSansSc => GoogleFonts.alegreyaSansSc(textStyle: style),
-    FontFamily.aleo => GoogleFonts.aleo(textStyle: style),
-    FontFamily.alexBrush => GoogleFonts.alexBrush(textStyle: style),
-    FontFamily.alexandria => GoogleFonts.alexandria(textStyle: style),
-    FontFamily.alfaSlabOne => GoogleFonts.alfaSlabOne(textStyle: style),
-    FontFamily.alice => GoogleFonts.alice(textStyle: style),
-    FontFamily.alike => GoogleFonts.alike(textStyle: style),
-    FontFamily.alikeAngular => GoogleFonts.alikeAngular(textStyle: style),
-    FontFamily.alkalami => GoogleFonts.alkalami(textStyle: style),
-    FontFamily.alkatra => GoogleFonts.alkatra(textStyle: style),
-    FontFamily.allan => GoogleFonts.allan(textStyle: style),
-    FontFamily.allerta => GoogleFonts.allerta(textStyle: style),
-    FontFamily.allertaStencil => GoogleFonts.allertaStencil(textStyle: style),
-    FontFamily.allison => GoogleFonts.allison(textStyle: style),
-    FontFamily.allura => GoogleFonts.allura(textStyle: style),
-    FontFamily.almarai => GoogleFonts.almarai(textStyle: style),
-    FontFamily.almendra => GoogleFonts.almendra(textStyle: style),
-    FontFamily.almendraDisplay => GoogleFonts.almendraDisplay(textStyle: style),
-    FontFamily.almendraSc => GoogleFonts.almendraSc(textStyle: style),
-    FontFamily.alumniSans => GoogleFonts.alumniSans(textStyle: style),
-    FontFamily.alumniSansCollegiateOne => GoogleFonts.alumniSansCollegiateOne(textStyle: style),
-    FontFamily.alumniSansInlineOne => GoogleFonts.alumniSansInlineOne(textStyle: style),
-    FontFamily.alumniSansPinstripe => GoogleFonts.alumniSansPinstripe(textStyle: style),
-    FontFamily.amarante => GoogleFonts.amarante(textStyle: style),
-    FontFamily.amaranth => GoogleFonts.amaranth(textStyle: style),
-    FontFamily.amaticSc => GoogleFonts.amaticSc(textStyle: style),
-    FontFamily.amethysta => GoogleFonts.amethysta(textStyle: style),
-    FontFamily.amiko => GoogleFonts.amiko(textStyle: style),
-    FontFamily.amiri => GoogleFonts.amiri(textStyle: style),
-    FontFamily.amiriQuran => GoogleFonts.amiriQuran(textStyle: style),
-    FontFamily.amita => GoogleFonts.amita(textStyle: style),
-    FontFamily.anaheim => GoogleFonts.anaheim(textStyle: style),
-    FontFamily.andadaPro => GoogleFonts.andadaPro(textStyle: style),
-    FontFamily.andika => GoogleFonts.andika(textStyle: style),
-    FontFamily.anekBangla => GoogleFonts.anekBangla(textStyle: style),
-    FontFamily.anekDevanagari => GoogleFonts.anekDevanagari(textStyle: style),
-    FontFamily.anekGujarati => GoogleFonts.anekGujarati(textStyle: style),
-    FontFamily.anekGurmukhi => GoogleFonts.anekGurmukhi(textStyle: style),
-    FontFamily.anekKannada => GoogleFonts.anekKannada(textStyle: style),
-    FontFamily.anekLatin => GoogleFonts.anekLatin(textStyle: style),
-    FontFamily.anekMalayalam => GoogleFonts.anekMalayalam(textStyle: style),
-    FontFamily.anekOdia => GoogleFonts.anekOdia(textStyle: style),
-    FontFamily.anekTamil => GoogleFonts.anekTamil(textStyle: style),
-    FontFamily.anekTelugu => GoogleFonts.anekTelugu(textStyle: style),
-    FontFamily.angkor => GoogleFonts.angkor(textStyle: style),
-    FontFamily.annapurnaSil => GoogleFonts.annapurnaSil(textStyle: style),
-    FontFamily.annieUseYourTelescope => GoogleFonts.annieUseYourTelescope(textStyle: style),
-    FontFamily.anonymousPro => GoogleFonts.anonymousPro(textStyle: style),
-    FontFamily.anta => GoogleFonts.anta(textStyle: style),
-    FontFamily.antic => GoogleFonts.antic(textStyle: style),
-    FontFamily.anticDidone => GoogleFonts.anticDidone(textStyle: style),
-    FontFamily.anticSlab => GoogleFonts.anticSlab(textStyle: style),
-    FontFamily.anton => GoogleFonts.anton(textStyle: style),
-    FontFamily.antonSc => GoogleFonts.antonSc(textStyle: style),
-    FontFamily.antonio => GoogleFonts.antonio(textStyle: style),
-    FontFamily.anuphan => GoogleFonts.anuphan(textStyle: style),
-    FontFamily.anybody => GoogleFonts.anybody(textStyle: style),
-    FontFamily.aoboshiOne => GoogleFonts.aoboshiOne(textStyle: style),
-    FontFamily.arapey => GoogleFonts.arapey(textStyle: style),
-    FontFamily.arbutus => GoogleFonts.arbutus(textStyle: style),
-    FontFamily.arbutusSlab => GoogleFonts.arbutusSlab(textStyle: style),
-    FontFamily.architectsDaughter => GoogleFonts.architectsDaughter(textStyle: style),
-    FontFamily.archivo => GoogleFonts.archivo(textStyle: style),
-    FontFamily.archivoBlack => GoogleFonts.archivoBlack(textStyle: style),
-    FontFamily.archivoNarrow => GoogleFonts.archivoNarrow(textStyle: style),
-    FontFamily.areYouSerious => GoogleFonts.areYouSerious(textStyle: style),
-    FontFamily.arefRuqaa => GoogleFonts.arefRuqaa(textStyle: style),
-    FontFamily.arefRuqaaInk => GoogleFonts.arefRuqaaInk(textStyle: style),
-    FontFamily.arima => GoogleFonts.arima(textStyle: style),
-    FontFamily.arimo => GoogleFonts.arimo(textStyle: style),
-    FontFamily.arizonia => GoogleFonts.arizonia(textStyle: style),
-    FontFamily.armata => GoogleFonts.armata(textStyle: style),
-    FontFamily.arsenal => GoogleFonts.arsenal(textStyle: style),
-    FontFamily.arsenalSc => GoogleFonts.arsenalSc(textStyle: style),
-    FontFamily.artifika => GoogleFonts.artifika(textStyle: style),
-    FontFamily.arvo => GoogleFonts.arvo(textStyle: style),
-    FontFamily.arya => GoogleFonts.arya(textStyle: style),
-    FontFamily.asap => GoogleFonts.asap(textStyle: style),
-    FontFamily.asar => GoogleFonts.asar(textStyle: style),
-    FontFamily.asset => GoogleFonts.asset(textStyle: style),
-    FontFamily.assistant => GoogleFonts.assistant(textStyle: style),
-    FontFamily.astloch => GoogleFonts.astloch(textStyle: style),
-    FontFamily.asul => GoogleFonts.asul(textStyle: style),
-    FontFamily.athiti => GoogleFonts.athiti(textStyle: style),
-    FontFamily.atkinsonHyperlegible => GoogleFonts.atkinsonHyperlegible(textStyle: style),
-    FontFamily.atma => GoogleFonts.atma(textStyle: style),
-    FontFamily.atomicAge => GoogleFonts.atomicAge(textStyle: style),
-    FontFamily.aubrey => GoogleFonts.aubrey(textStyle: style),
-    FontFamily.audiowide => GoogleFonts.audiowide(textStyle: style),
-    FontFamily.autourOne => GoogleFonts.autourOne(textStyle: style),
-    FontFamily.average => GoogleFonts.average(textStyle: style),
-    FontFamily.averageSans => GoogleFonts.averageSans(textStyle: style),
-    FontFamily.averiaGruesaLibre => GoogleFonts.averiaGruesaLibre(textStyle: style),
-    FontFamily.averiaLibre => GoogleFonts.averiaLibre(textStyle: style),
-    FontFamily.averiaSansLibre => GoogleFonts.averiaSansLibre(textStyle: style),
-    FontFamily.averiaSerifLibre => GoogleFonts.averiaSerifLibre(textStyle: style),
-    FontFamily.azeretMono => GoogleFonts.azeretMono(textStyle: style),
-    FontFamily.b612 => GoogleFonts.b612(textStyle: style),
-    FontFamily.b612Mono => GoogleFonts.b612Mono(textStyle: style),
-    FontFamily.bizUDGothic => GoogleFonts.bizUDGothic(textStyle: style),
-    FontFamily.bizUDMincho => GoogleFonts.bizUDMincho(textStyle: style),
-    FontFamily.bizUDPGothic => GoogleFonts.bizUDPGothic(textStyle: style),
-    FontFamily.bizUDPMincho => GoogleFonts.bizUDPMincho(textStyle: style),
-    FontFamily.babylonica => GoogleFonts.babylonica(textStyle: style),
-    FontFamily.bacasimeAntique => GoogleFonts.bacasimeAntique(textStyle: style),
-    FontFamily.badScript => GoogleFonts.badScript(textStyle: style),
-    FontFamily.bagelFatOne => GoogleFonts.bagelFatOne(textStyle: style),
-    FontFamily.bahiana => GoogleFonts.bahiana(textStyle: style),
-    FontFamily.bahianita => GoogleFonts.bahianita(textStyle: style),
-    FontFamily.baiJamjuree => GoogleFonts.baiJamjuree(textStyle: style),
-    FontFamily.bakbakOne => GoogleFonts.bakbakOne(textStyle: style),
-    FontFamily.ballet => GoogleFonts.ballet(textStyle: style),
-    FontFamily.baloo2 => GoogleFonts.baloo2(textStyle: style),
-    FontFamily.balooBhai2 => GoogleFonts.balooBhai2(textStyle: style),
-    FontFamily.balooBhaijaan2 => GoogleFonts.balooBhaijaan2(textStyle: style),
-    FontFamily.balooBhaina2 => GoogleFonts.balooBhaina2(textStyle: style),
-    FontFamily.balooChettan2 => GoogleFonts.balooChettan2(textStyle: style),
-    FontFamily.balooDa2 => GoogleFonts.balooDa2(textStyle: style),
-    FontFamily.balooPaaji2 => GoogleFonts.balooPaaji2(textStyle: style),
-    FontFamily.balooTamma2 => GoogleFonts.balooTamma2(textStyle: style),
-    FontFamily.balooTammudu2 => GoogleFonts.balooTammudu2(textStyle: style),
-    FontFamily.balooThambi2 => GoogleFonts.balooThambi2(textStyle: style),
-    FontFamily.balsamiqSans => GoogleFonts.balsamiqSans(textStyle: style),
-    FontFamily.balthazar => GoogleFonts.balthazar(textStyle: style),
-    FontFamily.bangers => GoogleFonts.bangers(textStyle: style),
-    FontFamily.barlow => GoogleFonts.barlow(textStyle: style),
-    FontFamily.barlowCondensed => GoogleFonts.barlowCondensed(textStyle: style),
-    FontFamily.barlowSemiCondensed => GoogleFonts.barlowSemiCondensed(textStyle: style),
-    FontFamily.barriecito => GoogleFonts.barriecito(textStyle: style),
-    FontFamily.barrio => GoogleFonts.barrio(textStyle: style),
-    FontFamily.basic => GoogleFonts.basic(textStyle: style),
-    FontFamily.baskervville => GoogleFonts.baskervville(textStyle: style),
-    FontFamily.baskervvilleSc => GoogleFonts.baskervvilleSc(textStyle: style),
-    FontFamily.battambang => GoogleFonts.battambang(textStyle: style),
-    FontFamily.baumans => GoogleFonts.baumans(textStyle: style),
-    FontFamily.bayon => GoogleFonts.bayon(textStyle: style),
-    FontFamily.beVietnamPro => GoogleFonts.beVietnamPro(textStyle: style),
-    FontFamily.beauRivage => GoogleFonts.beauRivage(textStyle: style),
-    FontFamily.bebasNeue => GoogleFonts.bebasNeue(textStyle: style),
-    FontFamily.beiruti => GoogleFonts.beiruti(textStyle: style),
-    FontFamily.belanosima => GoogleFonts.belanosima(textStyle: style),
-    FontFamily.belgrano => GoogleFonts.belgrano(textStyle: style),
-    FontFamily.bellefair => GoogleFonts.bellefair(textStyle: style),
-    FontFamily.belleza => GoogleFonts.belleza(textStyle: style),
-    FontFamily.bellota => GoogleFonts.bellota(textStyle: style),
-    FontFamily.bellotaText => GoogleFonts.bellotaText(textStyle: style),
-    FontFamily.benchNine => GoogleFonts.benchNine(textStyle: style),
-    FontFamily.benne => GoogleFonts.benne(textStyle: style),
-    FontFamily.bentham => GoogleFonts.bentham(textStyle: style),
-    FontFamily.berkshireSwash => GoogleFonts.berkshireSwash(textStyle: style),
-    FontFamily.besley => GoogleFonts.besley(textStyle: style),
-    FontFamily.bethEllen => GoogleFonts.bethEllen(textStyle: style),
-    FontFamily.bevan => GoogleFonts.bevan(textStyle: style),
-    FontFamily.bhuTukaExpandedOne => GoogleFonts.bhuTukaExpandedOne(textStyle: style),
-    FontFamily.bigelowRules => GoogleFonts.bigelowRules(textStyle: style),
-    FontFamily.bigshotOne => GoogleFonts.bigshotOne(textStyle: style),
-    FontFamily.bilbo => GoogleFonts.bilbo(textStyle: style),
-    FontFamily.bilboSwashCaps => GoogleFonts.bilboSwashCaps(textStyle: style),
-    FontFamily.bioRhyme => GoogleFonts.bioRhyme(textStyle: style),
-    FontFamily.birthstone => GoogleFonts.birthstone(textStyle: style),
-    FontFamily.birthstoneBounce => GoogleFonts.birthstoneBounce(textStyle: style),
-    FontFamily.biryani => GoogleFonts.biryani(textStyle: style),
-    FontFamily.bitter => GoogleFonts.bitter(textStyle: style),
-    FontFamily.blackAndWhitePicture => GoogleFonts.blackAndWhitePicture(textStyle: style),
-    FontFamily.blackHanSans => GoogleFonts.blackHanSans(textStyle: style),
-    FontFamily.blackOpsOne => GoogleFonts.blackOpsOne(textStyle: style),
-    FontFamily.blaka => GoogleFonts.blaka(textStyle: style),
-    FontFamily.blakaHollow => GoogleFonts.blakaHollow(textStyle: style),
-    FontFamily.blakaInk => GoogleFonts.blakaInk(textStyle: style),
-    FontFamily.blinker => GoogleFonts.blinker(textStyle: style),
-    FontFamily.bodoniModa => GoogleFonts.bodoniModa(textStyle: style),
-    FontFamily.bodoniModaSc => GoogleFonts.bodoniModaSc(textStyle: style),
-    FontFamily.bokor => GoogleFonts.bokor(textStyle: style),
-    FontFamily.bonaNova => GoogleFonts.bonaNova(textStyle: style),
-    FontFamily.bonaNovaSc => GoogleFonts.bonaNovaSc(textStyle: style),
-    FontFamily.bonbon => GoogleFonts.bonbon(textStyle: style),
-    FontFamily.bonheurRoyale => GoogleFonts.bonheurRoyale(textStyle: style),
-    FontFamily.boogaloo => GoogleFonts.boogaloo(textStyle: style),
-    FontFamily.borel => GoogleFonts.borel(textStyle: style),
-    FontFamily.bowlbyOne => GoogleFonts.bowlbyOne(textStyle: style),
-    FontFamily.bowlbyOneSc => GoogleFonts.bowlbyOneSc(textStyle: style),
-    FontFamily.braahOne => GoogleFonts.braahOne(textStyle: style),
-    FontFamily.brawler => GoogleFonts.brawler(textStyle: style),
-    FontFamily.breeSerif => GoogleFonts.breeSerif(textStyle: style),
-    FontFamily.bricolageGrotesque => GoogleFonts.bricolageGrotesque(textStyle: style),
-    FontFamily.brunoAce => GoogleFonts.brunoAce(textStyle: style),
-    FontFamily.brunoAceSc => GoogleFonts.brunoAceSc(textStyle: style),
-    FontFamily.brygada1918 => GoogleFonts.brygada1918(textStyle: style),
-    FontFamily.bubblegumSans => GoogleFonts.bubblegumSans(textStyle: style),
-    FontFamily.bubblerOne => GoogleFonts.bubblerOne(textStyle: style),
-    FontFamily.buda => GoogleFonts.buda(textStyle: style),
-    FontFamily.buenard => GoogleFonts.buenard(textStyle: style),
-    FontFamily.bungee => GoogleFonts.bungee(textStyle: style),
-    FontFamily.bungeeHairline => GoogleFonts.bungeeHairline(textStyle: style),
-    FontFamily.bungeeInline => GoogleFonts.bungeeInline(textStyle: style),
-    FontFamily.bungeeOutline => GoogleFonts.bungeeOutline(textStyle: style),
-    FontFamily.bungeeShade => GoogleFonts.bungeeShade(textStyle: style),
-    FontFamily.bungeeSpice => GoogleFonts.bungeeSpice(textStyle: style),
-    FontFamily.butcherman => GoogleFonts.butcherman(textStyle: style),
-    FontFamily.butterflyKids => GoogleFonts.butterflyKids(textStyle: style),
-    FontFamily.cabin => GoogleFonts.cabin(textStyle: style),
-    FontFamily.cabinSketch => GoogleFonts.cabinSketch(textStyle: style),
-    FontFamily.cactusClassicalSerif => GoogleFonts.cactusClassicalSerif(textStyle: style),
-    FontFamily.caesarDressing => GoogleFonts.caesarDressing(textStyle: style),
-    FontFamily.cagliostro => GoogleFonts.cagliostro(textStyle: style),
-    FontFamily.cairo => GoogleFonts.cairo(textStyle: style),
-    FontFamily.cairoPlay => GoogleFonts.cairoPlay(textStyle: style),
-    FontFamily.caladea => GoogleFonts.caladea(textStyle: style),
-    FontFamily.calistoga => GoogleFonts.calistoga(textStyle: style),
-    FontFamily.calligraffitti => GoogleFonts.calligraffitti(textStyle: style),
-    FontFamily.cambay => GoogleFonts.cambay(textStyle: style),
-    FontFamily.cambo => GoogleFonts.cambo(textStyle: style),
-    FontFamily.candal => GoogleFonts.candal(textStyle: style),
-    FontFamily.cantarell => GoogleFonts.cantarell(textStyle: style),
-    FontFamily.cantataOne => GoogleFonts.cantataOne(textStyle: style),
-    FontFamily.cantoraOne => GoogleFonts.cantoraOne(textStyle: style),
-    FontFamily.caprasimo => GoogleFonts.caprasimo(textStyle: style),
-    FontFamily.capriola => GoogleFonts.capriola(textStyle: style),
-    FontFamily.caramel => GoogleFonts.caramel(textStyle: style),
-    FontFamily.carattere => GoogleFonts.carattere(textStyle: style),
-    FontFamily.cardo => GoogleFonts.cardo(textStyle: style),
-    FontFamily.carlito => GoogleFonts.carlito(textStyle: style),
-    FontFamily.carme => GoogleFonts.carme(textStyle: style),
-    FontFamily.carroisGothic => GoogleFonts.carroisGothic(textStyle: style),
-    FontFamily.carroisGothicSc => GoogleFonts.carroisGothicSc(textStyle: style),
-    FontFamily.carterOne => GoogleFonts.carterOne(textStyle: style),
-    FontFamily.castoro => GoogleFonts.castoro(textStyle: style),
-    FontFamily.castoroTitling => GoogleFonts.castoroTitling(textStyle: style),
-    FontFamily.catamaran => GoogleFonts.catamaran(textStyle: style),
-    FontFamily.caudex => GoogleFonts.caudex(textStyle: style),
-    FontFamily.caveat => GoogleFonts.caveat(textStyle: style),
-    FontFamily.caveatBrush => GoogleFonts.caveatBrush(textStyle: style),
-    FontFamily.cedarvilleCursive => GoogleFonts.cedarvilleCursive(textStyle: style),
-    FontFamily.cevicheOne => GoogleFonts.cevicheOne(textStyle: style),
-    FontFamily.chakraPetch => GoogleFonts.chakraPetch(textStyle: style),
-    FontFamily.changa => GoogleFonts.changa(textStyle: style),
-    FontFamily.changaOne => GoogleFonts.changaOne(textStyle: style),
-    FontFamily.chango => GoogleFonts.chango(textStyle: style),
-    FontFamily.charisSil => GoogleFonts.charisSil(textStyle: style),
-    FontFamily.charm => GoogleFonts.charm(textStyle: style),
-    FontFamily.charmonman => GoogleFonts.charmonman(textStyle: style),
-    FontFamily.chathura => GoogleFonts.chathura(textStyle: style),
-    FontFamily.chauPhilomeneOne => GoogleFonts.chauPhilomeneOne(textStyle: style),
-    FontFamily.chelaOne => GoogleFonts.chelaOne(textStyle: style),
-    FontFamily.chelseaMarket => GoogleFonts.chelseaMarket(textStyle: style),
-    FontFamily.chenla => GoogleFonts.chenla(textStyle: style),
-    FontFamily.cherish => GoogleFonts.cherish(textStyle: style),
-    FontFamily.cherryBombOne => GoogleFonts.cherryBombOne(textStyle: style),
-    FontFamily.cherryCreamSoda => GoogleFonts.cherryCreamSoda(textStyle: style),
-    FontFamily.cherrySwash => GoogleFonts.cherrySwash(textStyle: style),
-    FontFamily.chewy => GoogleFonts.chewy(textStyle: style),
-    FontFamily.chicle => GoogleFonts.chicle(textStyle: style),
-    FontFamily.chilanka => GoogleFonts.chilanka(textStyle: style),
-    FontFamily.chivo => GoogleFonts.chivo(textStyle: style),
-    FontFamily.chivoMono => GoogleFonts.chivoMono(textStyle: style),
-    FontFamily.chocolateClassicalSans => GoogleFonts.chocolateClassicalSans(textStyle: style),
-    FontFamily.chokokutai => GoogleFonts.chokokutai(textStyle: style),
-    FontFamily.chonburi => GoogleFonts.chonburi(textStyle: style),
-    FontFamily.cinzel => GoogleFonts.cinzel(textStyle: style),
-    FontFamily.cinzelDecorative => GoogleFonts.cinzelDecorative(textStyle: style),
-    FontFamily.clickerScript => GoogleFonts.clickerScript(textStyle: style),
-    FontFamily.climateCrisis => GoogleFonts.climateCrisis(textStyle: style),
-    FontFamily.coda => GoogleFonts.coda(textStyle: style),
-    FontFamily.codystar => GoogleFonts.codystar(textStyle: style),
-    FontFamily.coiny => GoogleFonts.coiny(textStyle: style),
-    FontFamily.combo => GoogleFonts.combo(textStyle: style),
-    FontFamily.comfortaa => GoogleFonts.comfortaa(textStyle: style),
-    FontFamily.comforter => GoogleFonts.comforter(textStyle: style),
-    FontFamily.comforterBrush => GoogleFonts.comforterBrush(textStyle: style),
-    FontFamily.comicNeue => GoogleFonts.comicNeue(textStyle: style),
-    FontFamily.comingSoon => GoogleFonts.comingSoon(textStyle: style),
-    FontFamily.comme => GoogleFonts.comme(textStyle: style),
-    FontFamily.commissioner => GoogleFonts.commissioner(textStyle: style),
-    FontFamily.concertOne => GoogleFonts.concertOne(textStyle: style),
-    FontFamily.condiment => GoogleFonts.condiment(textStyle: style),
-    FontFamily.content => GoogleFonts.content(textStyle: style),
-    FontFamily.contrailOne => GoogleFonts.contrailOne(textStyle: style),
-    FontFamily.convergence => GoogleFonts.convergence(textStyle: style),
-    FontFamily.cookie => GoogleFonts.cookie(textStyle: style),
-    FontFamily.copse => GoogleFonts.copse(textStyle: style),
-    FontFamily.corben => GoogleFonts.corben(textStyle: style),
-    FontFamily.corinthia => GoogleFonts.corinthia(textStyle: style),
-    FontFamily.cormorant => GoogleFonts.cormorant(textStyle: style),
-    FontFamily.cormorantGaramond => GoogleFonts.cormorantGaramond(textStyle: style),
-    FontFamily.cormorantInfant => GoogleFonts.cormorantInfant(textStyle: style),
-    FontFamily.cormorantSc => GoogleFonts.cormorantSc(textStyle: style),
-    FontFamily.cormorantUnicase => GoogleFonts.cormorantUnicase(textStyle: style),
-    FontFamily.cormorantUpright => GoogleFonts.cormorantUpright(textStyle: style),
-    FontFamily.courgette => GoogleFonts.courgette(textStyle: style),
-    FontFamily.courierPrime => GoogleFonts.courierPrime(textStyle: style),
-    FontFamily.cousine => GoogleFonts.cousine(textStyle: style),
-    FontFamily.coustard => GoogleFonts.coustard(textStyle: style),
-    FontFamily.coveredByYourGrace => GoogleFonts.coveredByYourGrace(textStyle: style),
-    FontFamily.craftyGirls => GoogleFonts.craftyGirls(textStyle: style),
-    FontFamily.creepster => GoogleFonts.creepster(textStyle: style),
-    FontFamily.creteRound => GoogleFonts.creteRound(textStyle: style),
-    FontFamily.crimsonPro => GoogleFonts.crimsonPro(textStyle: style),
-    FontFamily.crimsonText => GoogleFonts.crimsonText(textStyle: style),
-    FontFamily.croissantOne => GoogleFonts.croissantOne(textStyle: style),
-    FontFamily.crushed => GoogleFonts.crushed(textStyle: style),
-    FontFamily.cuprum => GoogleFonts.cuprum(textStyle: style),
-    FontFamily.cuteFont => GoogleFonts.cuteFont(textStyle: style),
-    FontFamily.cutive => GoogleFonts.cutive(textStyle: style),
-    FontFamily.cutiveMono => GoogleFonts.cutiveMono(textStyle: style),
-    FontFamily.dmMono => GoogleFonts.dmMono(textStyle: style),
-    FontFamily.dmSans => GoogleFonts.dmSans(textStyle: style),
-    FontFamily.dmSerifDisplay => GoogleFonts.dmSerifDisplay(textStyle: style),
-    FontFamily.dmSerifText => GoogleFonts.dmSerifText(textStyle: style),
-    FontFamily.daiBannaSil => GoogleFonts.daiBannaSil(textStyle: style),
-    FontFamily.damion => GoogleFonts.damion(textStyle: style),
-    FontFamily.dancingScript => GoogleFonts.dancingScript(textStyle: style),
-    FontFamily.danfo => GoogleFonts.danfo(textStyle: style),
-    FontFamily.dangrek => GoogleFonts.dangrek(textStyle: style),
-    FontFamily.darkerGrotesque => GoogleFonts.darkerGrotesque(textStyle: style),
-    FontFamily.darumadropOne => GoogleFonts.darumadropOne(textStyle: style),
-    FontFamily.davidLibre => GoogleFonts.davidLibre(textStyle: style),
-    FontFamily.dawningOfANewDay => GoogleFonts.dawningOfANewDay(textStyle: style),
-    FontFamily.daysOne => GoogleFonts.daysOne(textStyle: style),
-    FontFamily.dekko => GoogleFonts.dekko(textStyle: style),
-    FontFamily.delaGothicOne => GoogleFonts.delaGothicOne(textStyle: style),
-    FontFamily.deliciousHandrawn => GoogleFonts.deliciousHandrawn(textStyle: style),
-    FontFamily.delius => GoogleFonts.delius(textStyle: style),
-    FontFamily.deliusSwashCaps => GoogleFonts.deliusSwashCaps(textStyle: style),
-    FontFamily.deliusUnicase => GoogleFonts.deliusUnicase(textStyle: style),
-    FontFamily.dellaRespira => GoogleFonts.dellaRespira(textStyle: style),
-    FontFamily.denkOne => GoogleFonts.denkOne(textStyle: style),
-    FontFamily.devonshire => GoogleFonts.devonshire(textStyle: style),
-    FontFamily.dhurjati => GoogleFonts.dhurjati(textStyle: style),
-    FontFamily.didactGothic => GoogleFonts.didactGothic(textStyle: style),
-    FontFamily.diphylleia => GoogleFonts.diphylleia(textStyle: style),
-    FontFamily.diplomata => GoogleFonts.diplomata(textStyle: style),
-    FontFamily.diplomataSc => GoogleFonts.diplomataSc(textStyle: style),
-    FontFamily.doHyeon => GoogleFonts.doHyeon(textStyle: style),
-    FontFamily.dokdo => GoogleFonts.dokdo(textStyle: style),
-    FontFamily.domine => GoogleFonts.domine(textStyle: style),
-    FontFamily.donegalOne => GoogleFonts.donegalOne(textStyle: style),
-    FontFamily.dongle => GoogleFonts.dongle(textStyle: style),
-    FontFamily.doppioOne => GoogleFonts.doppioOne(textStyle: style),
-    FontFamily.dorsa => GoogleFonts.dorsa(textStyle: style),
-    FontFamily.dosis => GoogleFonts.dosis(textStyle: style),
-    FontFamily.dotGothic16 => GoogleFonts.dotGothic16(textStyle: style),
-    FontFamily.drSugiyama => GoogleFonts.drSugiyama(textStyle: style),
-    FontFamily.duruSans => GoogleFonts.duruSans(textStyle: style),
-    FontFamily.dynaPuff => GoogleFonts.dynaPuff(textStyle: style),
-    FontFamily.dynalight => GoogleFonts.dynalight(textStyle: style),
-    FontFamily.ebGaramond => GoogleFonts.ebGaramond(textStyle: style),
-    FontFamily.eagleLake => GoogleFonts.eagleLake(textStyle: style),
-    FontFamily.eastSeaDokdo => GoogleFonts.eastSeaDokdo(textStyle: style),
-    FontFamily.eater => GoogleFonts.eater(textStyle: style),
-    FontFamily.economica => GoogleFonts.economica(textStyle: style),
-    FontFamily.eczar => GoogleFonts.eczar(textStyle: style),
-    FontFamily.eduAuVicWaNtHand => GoogleFonts.eduAuVicWaNtHand(textStyle: style),
-    FontFamily.eduNswActFoundation => GoogleFonts.eduNswActFoundation(textStyle: style),
-    FontFamily.eduQldBeginner => GoogleFonts.eduQldBeginner(textStyle: style),
-    FontFamily.eduSaBeginner => GoogleFonts.eduSaBeginner(textStyle: style),
-    FontFamily.eduTasBeginner => GoogleFonts.eduTasBeginner(textStyle: style),
-    FontFamily.eduVicWaNtBeginner => GoogleFonts.eduVicWaNtBeginner(textStyle: style),
-    FontFamily.elMessiri => GoogleFonts.elMessiri(textStyle: style),
-    FontFamily.electrolize => GoogleFonts.electrolize(textStyle: style),
-    FontFamily.elsie => GoogleFonts.elsie(textStyle: style),
-    FontFamily.elsieSwashCaps => GoogleFonts.elsieSwashCaps(textStyle: style),
-    FontFamily.emblemaOne => GoogleFonts.emblemaOne(textStyle: style),
-    FontFamily.emilysCandy => GoogleFonts.emilysCandy(textStyle: style),
-    FontFamily.encodeSans => GoogleFonts.encodeSans(textStyle: style),
-    FontFamily.encodeSansSc => GoogleFonts.encodeSansSc(textStyle: style),
-    FontFamily.engagement => GoogleFonts.engagement(textStyle: style),
-    FontFamily.englebert => GoogleFonts.englebert(textStyle: style),
-    FontFamily.enriqueta => GoogleFonts.enriqueta(textStyle: style),
-    FontFamily.ephesis => GoogleFonts.ephesis(textStyle: style),
-    FontFamily.epilogue => GoogleFonts.epilogue(textStyle: style),
-    FontFamily.ericaOne => GoogleFonts.ericaOne(textStyle: style),
-    FontFamily.esteban => GoogleFonts.esteban(textStyle: style),
-    FontFamily.estonia => GoogleFonts.estonia(textStyle: style),
-    FontFamily.euphoriaScript => GoogleFonts.euphoriaScript(textStyle: style),
-    FontFamily.ewert => GoogleFonts.ewert(textStyle: style),
-    FontFamily.exo => GoogleFonts.exo(textStyle: style),
-    FontFamily.exo2 => GoogleFonts.exo2(textStyle: style),
-    FontFamily.expletusSans => GoogleFonts.expletusSans(textStyle: style),
-    FontFamily.explora => GoogleFonts.explora(textStyle: style),
-    FontFamily.fahkwang => GoogleFonts.fahkwang(textStyle: style),
-    FontFamily.familjenGrotesk => GoogleFonts.familjenGrotesk(textStyle: style),
-    FontFamily.fanwoodText => GoogleFonts.fanwoodText(textStyle: style),
-    FontFamily.farro => GoogleFonts.farro(textStyle: style),
-    FontFamily.farsan => GoogleFonts.farsan(textStyle: style),
-    FontFamily.fascinate => GoogleFonts.fascinate(textStyle: style),
-    FontFamily.fascinateInline => GoogleFonts.fascinateInline(textStyle: style),
-    FontFamily.fasterOne => GoogleFonts.fasterOne(textStyle: style),
-    FontFamily.fasthand => GoogleFonts.fasthand(textStyle: style),
-    FontFamily.faunaOne => GoogleFonts.faunaOne(textStyle: style),
-    FontFamily.faustina => GoogleFonts.faustina(textStyle: style),
-    FontFamily.federant => GoogleFonts.federant(textStyle: style),
-    FontFamily.federo => GoogleFonts.federo(textStyle: style),
-    FontFamily.felipa => GoogleFonts.felipa(textStyle: style),
-    FontFamily.fenix => GoogleFonts.fenix(textStyle: style),
-    FontFamily.festive => GoogleFonts.festive(textStyle: style),
-    FontFamily.figtree => GoogleFonts.figtree(textStyle: style),
-    FontFamily.fingerPaint => GoogleFonts.fingerPaint(textStyle: style),
-    FontFamily.firaCode => GoogleFonts.firaCode(textStyle: style),
-    FontFamily.firaMono => GoogleFonts.firaMono(textStyle: style),
-    FontFamily.firaSans => GoogleFonts.firaSans(textStyle: style),
-    FontFamily.firaSansCondensed => GoogleFonts.firaSansCondensed(textStyle: style),
-    FontFamily.firaSansExtraCondensed => GoogleFonts.firaSansExtraCondensed(textStyle: style),
-    FontFamily.fjallaOne => GoogleFonts.fjallaOne(textStyle: style),
-    FontFamily.fjordOne => GoogleFonts.fjordOne(textStyle: style),
-    FontFamily.flamenco => GoogleFonts.flamenco(textStyle: style),
-    FontFamily.flavors => GoogleFonts.flavors(textStyle: style),
-    FontFamily.fleurDeLeah => GoogleFonts.fleurDeLeah(textStyle: style),
-    FontFamily.flowBlock => GoogleFonts.flowBlock(textStyle: style),
-    FontFamily.flowCircular => GoogleFonts.flowCircular(textStyle: style),
-    FontFamily.flowRounded => GoogleFonts.flowRounded(textStyle: style),
-    FontFamily.foldit => GoogleFonts.foldit(textStyle: style),
-    FontFamily.fondamento => GoogleFonts.fondamento(textStyle: style),
-    FontFamily.fontdinerSwanky => GoogleFonts.fontdinerSwanky(textStyle: style),
-    FontFamily.forum => GoogleFonts.forum(textStyle: style),
-    FontFamily.fragmentMono => GoogleFonts.fragmentMono(textStyle: style),
-    FontFamily.francoisOne => GoogleFonts.francoisOne(textStyle: style),
-    FontFamily.frankRuhlLibre => GoogleFonts.frankRuhlLibre(textStyle: style),
-    FontFamily.fraunces => GoogleFonts.fraunces(textStyle: style),
-    FontFamily.freckleFace => GoogleFonts.freckleFace(textStyle: style),
-    FontFamily.frederickaTheGreat => GoogleFonts.frederickaTheGreat(textStyle: style),
-    FontFamily.fredoka => GoogleFonts.fredoka(textStyle: style),
-    FontFamily.freehand => GoogleFonts.freehand(textStyle: style),
-    FontFamily.freeman => GoogleFonts.freeman(textStyle: style),
-    FontFamily.fresca => GoogleFonts.fresca(textStyle: style),
-    FontFamily.frijole => GoogleFonts.frijole(textStyle: style),
-    FontFamily.fruktur => GoogleFonts.fruktur(textStyle: style),
-    FontFamily.fugazOne => GoogleFonts.fugazOne(textStyle: style),
-    FontFamily.fuggles => GoogleFonts.fuggles(textStyle: style),
-    FontFamily.fustat => GoogleFonts.fustat(textStyle: style),
-    FontFamily.fuzzyBubbles => GoogleFonts.fuzzyBubbles(textStyle: style),
-    FontFamily.gfsDidot => GoogleFonts.gfsDidot(textStyle: style),
-    FontFamily.gfsNeohellenic => GoogleFonts.gfsNeohellenic(textStyle: style),
-    FontFamily.gaMaamli => GoogleFonts.gaMaamli(textStyle: style),
-    FontFamily.gabarito => GoogleFonts.gabarito(textStyle: style),
-    FontFamily.gabriela => GoogleFonts.gabriela(textStyle: style),
-    FontFamily.gaegu => GoogleFonts.gaegu(textStyle: style),
-    FontFamily.gafata => GoogleFonts.gafata(textStyle: style),
-    FontFamily.gajrajOne => GoogleFonts.gajrajOne(textStyle: style),
-    FontFamily.galada => GoogleFonts.galada(textStyle: style),
-    FontFamily.galdeano => GoogleFonts.galdeano(textStyle: style),
-    FontFamily.galindo => GoogleFonts.galindo(textStyle: style),
-    FontFamily.gamjaFlower => GoogleFonts.gamjaFlower(textStyle: style),
-    FontFamily.gantari => GoogleFonts.gantari(textStyle: style),
-    FontFamily.gasoekOne => GoogleFonts.gasoekOne(textStyle: style),
-    FontFamily.gayathri => GoogleFonts.gayathri(textStyle: style),
-    FontFamily.gelasio => GoogleFonts.gelasio(textStyle: style),
-    FontFamily.gemunuLibre => GoogleFonts.gemunuLibre(textStyle: style),
-    FontFamily.genos => GoogleFonts.genos(textStyle: style),
-    FontFamily.gentiumBookPlus => GoogleFonts.gentiumBookPlus(textStyle: style),
-    FontFamily.gentiumPlus => GoogleFonts.gentiumPlus(textStyle: style),
-    FontFamily.geo => GoogleFonts.geo(textStyle: style),
-    FontFamily.geologica => GoogleFonts.geologica(textStyle: style),
-    FontFamily.georama => GoogleFonts.georama(textStyle: style),
-    FontFamily.geostar => GoogleFonts.geostar(textStyle: style),
-    FontFamily.geostarFill => GoogleFonts.geostarFill(textStyle: style),
-    FontFamily.germaniaOne => GoogleFonts.germaniaOne(textStyle: style),
-    FontFamily.gideonRoman => GoogleFonts.gideonRoman(textStyle: style),
-    FontFamily.gidugu => GoogleFonts.gidugu(textStyle: style),
-    FontFamily.gildaDisplay => GoogleFonts.gildaDisplay(textStyle: style),
-    FontFamily.girassol => GoogleFonts.girassol(textStyle: style),
-    FontFamily.giveYouGlory => GoogleFonts.giveYouGlory(textStyle: style),
-    FontFamily.glassAntiqua => GoogleFonts.glassAntiqua(textStyle: style),
-    FontFamily.glegoo => GoogleFonts.glegoo(textStyle: style),
-    FontFamily.gloock => GoogleFonts.gloock(textStyle: style),
-    FontFamily.gloriaHallelujah => GoogleFonts.gloriaHallelujah(textStyle: style),
-    FontFamily.glory => GoogleFonts.glory(textStyle: style),
-    FontFamily.gluten => GoogleFonts.gluten(textStyle: style),
-    FontFamily.goblinOne => GoogleFonts.goblinOne(textStyle: style),
-    FontFamily.gochiHand => GoogleFonts.gochiHand(textStyle: style),
-    FontFamily.goldman => GoogleFonts.goldman(textStyle: style),
-    FontFamily.golosText => GoogleFonts.golosText(textStyle: style),
-    FontFamily.gorditas => GoogleFonts.gorditas(textStyle: style),
-    FontFamily.gothicA1 => GoogleFonts.gothicA1(textStyle: style),
-    FontFamily.gotu => GoogleFonts.gotu(textStyle: style),
-    FontFamily.goudyBookletter1911 => GoogleFonts.goudyBookletter1911(textStyle: style),
-    FontFamily.gowunBatang => GoogleFonts.gowunBatang(textStyle: style),
-    FontFamily.gowunDodum => GoogleFonts.gowunDodum(textStyle: style),
-    FontFamily.graduate => GoogleFonts.graduate(textStyle: style),
-    FontFamily.grandHotel => GoogleFonts.grandHotel(textStyle: style),
-    FontFamily.grandifloraOne => GoogleFonts.grandifloraOne(textStyle: style),
-    FontFamily.grandstander => GoogleFonts.grandstander(textStyle: style),
-    FontFamily.grapeNuts => GoogleFonts.grapeNuts(textStyle: style),
-    FontFamily.gravitasOne => GoogleFonts.gravitasOne(textStyle: style),
-    FontFamily.greatVibes => GoogleFonts.greatVibes(textStyle: style),
-    FontFamily.grechenFuemen => GoogleFonts.grechenFuemen(textStyle: style),
-    FontFamily.grenze => GoogleFonts.grenze(textStyle: style),
-    FontFamily.grenzeGotisch => GoogleFonts.grenzeGotisch(textStyle: style),
-    FontFamily.greyQo => GoogleFonts.greyQo(textStyle: style),
-    FontFamily.griffy => GoogleFonts.griffy(textStyle: style),
-    FontFamily.gruppo => GoogleFonts.gruppo(textStyle: style),
-    FontFamily.gudea => GoogleFonts.gudea(textStyle: style),
-    FontFamily.gugi => GoogleFonts.gugi(textStyle: style),
-    FontFamily.gulzar => GoogleFonts.gulzar(textStyle: style),
-    FontFamily.gupter => GoogleFonts.gupter(textStyle: style),
-    FontFamily.gurajada => GoogleFonts.gurajada(textStyle: style),
-    FontFamily.gwendolyn => GoogleFonts.gwendolyn(textStyle: style),
-    FontFamily.habibi => GoogleFonts.habibi(textStyle: style),
-    FontFamily.hachiMaruPop => GoogleFonts.hachiMaruPop(textStyle: style),
-    FontFamily.hahmlet => GoogleFonts.hahmlet(textStyle: style),
-    FontFamily.halant => GoogleFonts.halant(textStyle: style),
-    FontFamily.hammersmithOne => GoogleFonts.hammersmithOne(textStyle: style),
-    FontFamily.hanalei => GoogleFonts.hanalei(textStyle: style),
-    FontFamily.hanaleiFill => GoogleFonts.hanaleiFill(textStyle: style),
-    FontFamily.handjet => GoogleFonts.handjet(textStyle: style),
-    FontFamily.handlee => GoogleFonts.handlee(textStyle: style),
-    FontFamily.hankenGrotesk => GoogleFonts.hankenGrotesk(textStyle: style),
-    FontFamily.hanuman => GoogleFonts.hanuman(textStyle: style),
-    FontFamily.happyMonkey => GoogleFonts.happyMonkey(textStyle: style),
-    FontFamily.harmattan => GoogleFonts.harmattan(textStyle: style),
-    FontFamily.headlandOne => GoogleFonts.headlandOne(textStyle: style),
-    FontFamily.hedvigLettersSans => GoogleFonts.hedvigLettersSans(textStyle: style),
-    FontFamily.hedvigLettersSerif => GoogleFonts.hedvigLettersSerif(textStyle: style),
-    FontFamily.heebo => GoogleFonts.heebo(textStyle: style),
-    FontFamily.hennyPenny => GoogleFonts.hennyPenny(textStyle: style),
-    FontFamily.heptaSlab => GoogleFonts.heptaSlab(textStyle: style),
-    FontFamily.herrVonMuellerhoff => GoogleFonts.herrVonMuellerhoff(textStyle: style),
-    FontFamily.hiMelody => GoogleFonts.hiMelody(textStyle: style),
-    FontFamily.hinaMincho => GoogleFonts.hinaMincho(textStyle: style),
-    FontFamily.hind => GoogleFonts.hind(textStyle: style),
-    FontFamily.hindGuntur => GoogleFonts.hindGuntur(textStyle: style),
-    FontFamily.hindMadurai => GoogleFonts.hindMadurai(textStyle: style),
-    FontFamily.hindSiliguri => GoogleFonts.hindSiliguri(textStyle: style),
-    FontFamily.hindVadodara => GoogleFonts.hindVadodara(textStyle: style),
-    FontFamily.holtwoodOneSc => GoogleFonts.holtwoodOneSc(textStyle: style),
-    FontFamily.homemadeApple => GoogleFonts.homemadeApple(textStyle: style),
-    FontFamily.homenaje => GoogleFonts.homenaje(textStyle: style),
-    FontFamily.honk => GoogleFonts.honk(textStyle: style),
-    FontFamily.hubballi => GoogleFonts.hubballi(textStyle: style),
-    FontFamily.hurricane => GoogleFonts.hurricane(textStyle: style),
-    FontFamily.ibmPlexMono => GoogleFonts.ibmPlexMono(textStyle: style),
-    FontFamily.ibmPlexSans => GoogleFonts.ibmPlexSans(textStyle: style),
-    FontFamily.ibmPlexSansArabic => GoogleFonts.ibmPlexSansArabic(textStyle: style),
-    FontFamily.ibmPlexSansDevanagari => GoogleFonts.ibmPlexSansDevanagari(textStyle: style),
-    FontFamily.ibmPlexSansHebrew => GoogleFonts.ibmPlexSansHebrew(textStyle: style),
-    FontFamily.ibmPlexSansJp => GoogleFonts.ibmPlexSansJp(textStyle: style),
-    FontFamily.ibmPlexSansKr => GoogleFonts.ibmPlexSansKr(textStyle: style),
-    FontFamily.ibmPlexSansThai => GoogleFonts.ibmPlexSansThai(textStyle: style),
-    FontFamily.ibmPlexSansThaiLooped => GoogleFonts.ibmPlexSansThaiLooped(textStyle: style),
-    FontFamily.ibmPlexSerif => GoogleFonts.ibmPlexSerif(textStyle: style),
-    FontFamily.imFellDwPica => GoogleFonts.imFellDwPica(textStyle: style),
-    FontFamily.imFellDwPicaSc => GoogleFonts.imFellDwPicaSc(textStyle: style),
-    FontFamily.imFellDoublePica => GoogleFonts.imFellDoublePica(textStyle: style),
-    FontFamily.imFellDoublePicaSc => GoogleFonts.imFellDoublePicaSc(textStyle: style),
-    FontFamily.imFellEnglish => GoogleFonts.imFellEnglish(textStyle: style),
-    FontFamily.imFellEnglishSc => GoogleFonts.imFellEnglishSc(textStyle: style),
-    FontFamily.imFellFrenchCanon => GoogleFonts.imFellFrenchCanon(textStyle: style),
-    FontFamily.imFellFrenchCanonSc => GoogleFonts.imFellFrenchCanonSc(textStyle: style),
-    FontFamily.imFellGreatPrimer => GoogleFonts.imFellGreatPrimer(textStyle: style),
-    FontFamily.imFellGreatPrimerSc => GoogleFonts.imFellGreatPrimerSc(textStyle: style),
-    FontFamily.ibarraRealNova => GoogleFonts.ibarraRealNova(textStyle: style),
-    FontFamily.iceberg => GoogleFonts.iceberg(textStyle: style),
-    FontFamily.iceland => GoogleFonts.iceland(textStyle: style),
-    FontFamily.imbue => GoogleFonts.imbue(textStyle: style),
-    FontFamily.imperialScript => GoogleFonts.imperialScript(textStyle: style),
-    FontFamily.imprima => GoogleFonts.imprima(textStyle: style),
-    FontFamily.inclusiveSans => GoogleFonts.inclusiveSans(textStyle: style),
-    FontFamily.inconsolata => GoogleFonts.inconsolata(textStyle: style),
-    FontFamily.inder => GoogleFonts.inder(textStyle: style),
-    FontFamily.indieFlower => GoogleFonts.indieFlower(textStyle: style),
-    FontFamily.ingridDarling => GoogleFonts.ingridDarling(textStyle: style),
-    FontFamily.inika => GoogleFonts.inika(textStyle: style),
-    FontFamily.inknutAntiqua => GoogleFonts.inknutAntiqua(textStyle: style),
-    FontFamily.inriaSans => GoogleFonts.inriaSans(textStyle: style),
-    FontFamily.inriaSerif => GoogleFonts.inriaSerif(textStyle: style),
-    FontFamily.inspiration => GoogleFonts.inspiration(textStyle: style),
-    FontFamily.instrumentSans => GoogleFonts.instrumentSans(textStyle: style),
-    FontFamily.instrumentSerif => GoogleFonts.instrumentSerif(textStyle: style),
-    FontFamily.inter => GoogleFonts.inter(textStyle: style),
-    FontFamily.interTight => GoogleFonts.interTight(textStyle: style),
-    FontFamily.irishGrover => GoogleFonts.irishGrover(textStyle: style),
-    FontFamily.islandMoments => GoogleFonts.islandMoments(textStyle: style),
-    FontFamily.istokWeb => GoogleFonts.istokWeb(textStyle: style),
-    FontFamily.italiana => GoogleFonts.italiana(textStyle: style),
-    FontFamily.italianno => GoogleFonts.italianno(textStyle: style),
-    FontFamily.itim => GoogleFonts.itim(textStyle: style),
-    FontFamily.jacquard12 => GoogleFonts.jacquard12(textStyle: style),
-    FontFamily.jacquard12Charted => GoogleFonts.jacquard12Charted(textStyle: style),
-    FontFamily.jacquard24 => GoogleFonts.jacquard24(textStyle: style),
-    FontFamily.jacquard24Charted => GoogleFonts.jacquard24Charted(textStyle: style),
-    FontFamily.jacquardaBastarda9 => GoogleFonts.jacquardaBastarda9(textStyle: style),
-    FontFamily.jacquardaBastarda9Charted => GoogleFonts.jacquardaBastarda9Charted(textStyle: style),
-    FontFamily.jacquesFrancois => GoogleFonts.jacquesFrancois(textStyle: style),
-    FontFamily.jacquesFrancoisShadow => GoogleFonts.jacquesFrancoisShadow(textStyle: style),
-    FontFamily.jaini => GoogleFonts.jaini(textStyle: style),
-    FontFamily.jainiPurva => GoogleFonts.jainiPurva(textStyle: style),
-    FontFamily.jaldi => GoogleFonts.jaldi(textStyle: style),
-    FontFamily.jaro => GoogleFonts.jaro(textStyle: style),
-    FontFamily.jersey10 => GoogleFonts.jersey10(textStyle: style),
-    FontFamily.jersey10Charted => GoogleFonts.jersey10Charted(textStyle: style),
-    FontFamily.jersey15 => GoogleFonts.jersey15(textStyle: style),
-    FontFamily.jersey15Charted => GoogleFonts.jersey15Charted(textStyle: style),
-    FontFamily.jersey20 => GoogleFonts.jersey20(textStyle: style),
-    FontFamily.jersey20Charted => GoogleFonts.jersey20Charted(textStyle: style),
-    FontFamily.jersey25 => GoogleFonts.jersey25(textStyle: style),
-    FontFamily.jersey25Charted => GoogleFonts.jersey25Charted(textStyle: style),
-    FontFamily.jetBrainsMono => GoogleFonts.jetBrainsMono(textStyle: style),
-    FontFamily.jimNightshade => GoogleFonts.jimNightshade(textStyle: style),
-    FontFamily.joan => GoogleFonts.joan(textStyle: style),
-    FontFamily.jockeyOne => GoogleFonts.jockeyOne(textStyle: style),
-    FontFamily.jollyLodger => GoogleFonts.jollyLodger(textStyle: style),
-    FontFamily.jomhuria => GoogleFonts.jomhuria(textStyle: style),
-    FontFamily.jomolhari => GoogleFonts.jomolhari(textStyle: style),
-    FontFamily.josefinSans => GoogleFonts.josefinSans(textStyle: style),
-    FontFamily.josefinSlab => GoogleFonts.josefinSlab(textStyle: style),
-    FontFamily.jost => GoogleFonts.jost(textStyle: style),
-    FontFamily.jotiOne => GoogleFonts.jotiOne(textStyle: style),
-    FontFamily.jua => GoogleFonts.jua(textStyle: style),
-    FontFamily.judson => GoogleFonts.judson(textStyle: style),
-    FontFamily.julee => GoogleFonts.julee(textStyle: style),
-    FontFamily.juliusSansOne => GoogleFonts.juliusSansOne(textStyle: style),
-    FontFamily.junge => GoogleFonts.junge(textStyle: style),
-    FontFamily.jura => GoogleFonts.jura(textStyle: style),
-    FontFamily.justAnotherHand => GoogleFonts.justAnotherHand(textStyle: style),
-    FontFamily.justMeAgainDownHere => GoogleFonts.justMeAgainDownHere(textStyle: style),
-    FontFamily.k2d => GoogleFonts.k2d(textStyle: style),
-    FontFamily.kablammo => GoogleFonts.kablammo(textStyle: style),
-    FontFamily.kadwa => GoogleFonts.kadwa(textStyle: style),
-    FontFamily.kaiseiDecol => GoogleFonts.kaiseiDecol(textStyle: style),
-    FontFamily.kaiseiHarunoUmi => GoogleFonts.kaiseiHarunoUmi(textStyle: style),
-    FontFamily.kaiseiOpti => GoogleFonts.kaiseiOpti(textStyle: style),
-    FontFamily.kaiseiTokumin => GoogleFonts.kaiseiTokumin(textStyle: style),
-    FontFamily.kalam => GoogleFonts.kalam(textStyle: style),
-    FontFamily.kalnia => GoogleFonts.kalnia(textStyle: style),
-    FontFamily.kalniaGlaze => GoogleFonts.kalniaGlaze(textStyle: style),
-    FontFamily.kameron => GoogleFonts.kameron(textStyle: style),
-    FontFamily.kanit => GoogleFonts.kanit(textStyle: style),
-    FontFamily.kantumruyPro => GoogleFonts.kantumruyPro(textStyle: style),
-    FontFamily.karantina => GoogleFonts.karantina(textStyle: style),
-    FontFamily.karla => GoogleFonts.karla(textStyle: style),
-    FontFamily.karma => GoogleFonts.karma(textStyle: style),
-    FontFamily.katibeh => GoogleFonts.katibeh(textStyle: style),
-    FontFamily.kaushanScript => GoogleFonts.kaushanScript(textStyle: style),
-    FontFamily.kavivanar => GoogleFonts.kavivanar(textStyle: style),
-    FontFamily.kavoon => GoogleFonts.kavoon(textStyle: style),
-    FontFamily.kayPhoDu => GoogleFonts.kayPhoDu(textStyle: style),
-    FontFamily.kdamThmorPro => GoogleFonts.kdamThmorPro(textStyle: style),
-    FontFamily.keaniaOne => GoogleFonts.keaniaOne(textStyle: style),
-    FontFamily.kellySlab => GoogleFonts.kellySlab(textStyle: style),
-    FontFamily.kenia => GoogleFonts.kenia(textStyle: style),
-    FontFamily.khand => GoogleFonts.khand(textStyle: style),
-    FontFamily.khmer => GoogleFonts.khmer(textStyle: style),
-    FontFamily.khula => GoogleFonts.khula(textStyle: style),
-    FontFamily.kings => GoogleFonts.kings(textStyle: style),
-    FontFamily.kirangHaerang => GoogleFonts.kirangHaerang(textStyle: style),
-    FontFamily.kiteOne => GoogleFonts.kiteOne(textStyle: style),
-    FontFamily.kiwiMaru => GoogleFonts.kiwiMaru(textStyle: style),
-    FontFamily.kleeOne => GoogleFonts.kleeOne(textStyle: style),
-    FontFamily.knewave => GoogleFonts.knewave(textStyle: style),
-    FontFamily.koHo => GoogleFonts.koHo(textStyle: style),
-    FontFamily.kodchasan => GoogleFonts.kodchasan(textStyle: style),
-    FontFamily.kodeMono => GoogleFonts.kodeMono(textStyle: style),
-    FontFamily.kohSantepheap => GoogleFonts.kohSantepheap(textStyle: style),
-    FontFamily.kolkerBrush => GoogleFonts.kolkerBrush(textStyle: style),
-    FontFamily.konkhmerSleokchher => GoogleFonts.konkhmerSleokchher(textStyle: style),
-    FontFamily.kosugi => GoogleFonts.kosugi(textStyle: style),
-    FontFamily.kosugiMaru => GoogleFonts.kosugiMaru(textStyle: style),
-    FontFamily.kottaOne => GoogleFonts.kottaOne(textStyle: style),
-    FontFamily.koulen => GoogleFonts.koulen(textStyle: style),
-    FontFamily.kranky => GoogleFonts.kranky(textStyle: style),
-    FontFamily.kreon => GoogleFonts.kreon(textStyle: style),
-    FontFamily.kristi => GoogleFonts.kristi(textStyle: style),
-    FontFamily.kronaOne => GoogleFonts.kronaOne(textStyle: style),
-    FontFamily.krub => GoogleFonts.krub(textStyle: style),
-    FontFamily.kufam => GoogleFonts.kufam(textStyle: style),
-    FontFamily.kulimPark => GoogleFonts.kulimPark(textStyle: style),
-    FontFamily.kumarOne => GoogleFonts.kumarOne(textStyle: style),
-    FontFamily.kumarOneOutline => GoogleFonts.kumarOneOutline(textStyle: style),
-    FontFamily.kumbhSans => GoogleFonts.kumbhSans(textStyle: style),
-    FontFamily.kurale => GoogleFonts.kurale(textStyle: style),
-    FontFamily.lxgwWenKaiMonoTc => GoogleFonts.lxgwWenKaiMonoTc(textStyle: style),
-    FontFamily.lxgwWenKaiTc => GoogleFonts.lxgwWenKaiTc(textStyle: style),
-    FontFamily.laBelleAurore => GoogleFonts.laBelleAurore(textStyle: style),
-    FontFamily.labrada => GoogleFonts.labrada(textStyle: style),
-    FontFamily.lacquer => GoogleFonts.lacquer(textStyle: style),
-    FontFamily.laila => GoogleFonts.laila(textStyle: style),
-    FontFamily.lakkiReddy => GoogleFonts.lakkiReddy(textStyle: style),
-    FontFamily.lalezar => GoogleFonts.lalezar(textStyle: style),
-    FontFamily.lancelot => GoogleFonts.lancelot(textStyle: style),
-    FontFamily.langar => GoogleFonts.langar(textStyle: style),
-    FontFamily.lateef => GoogleFonts.lateef(textStyle: style),
-    FontFamily.lato => GoogleFonts.lato(textStyle: style),
-    FontFamily.lavishlyYours => GoogleFonts.lavishlyYours(textStyle: style),
-    FontFamily.leagueGothic => GoogleFonts.leagueGothic(textStyle: style),
-    FontFamily.leagueScript => GoogleFonts.leagueScript(textStyle: style),
-    FontFamily.leagueSpartan => GoogleFonts.leagueSpartan(textStyle: style),
-    FontFamily.leckerliOne => GoogleFonts.leckerliOne(textStyle: style),
-    FontFamily.ledger => GoogleFonts.ledger(textStyle: style),
-    FontFamily.lekton => GoogleFonts.lekton(textStyle: style),
-    FontFamily.lemon => GoogleFonts.lemon(textStyle: style),
-    FontFamily.lemonada => GoogleFonts.lemonada(textStyle: style),
-    FontFamily.lexend => GoogleFonts.lexend(textStyle: style),
-    FontFamily.lexendDeca => GoogleFonts.lexendDeca(textStyle: style),
-    FontFamily.lexendExa => GoogleFonts.lexendExa(textStyle: style),
-    FontFamily.lexendGiga => GoogleFonts.lexendGiga(textStyle: style),
-    FontFamily.lexendMega => GoogleFonts.lexendMega(textStyle: style),
-    FontFamily.lexendPeta => GoogleFonts.lexendPeta(textStyle: style),
-    FontFamily.lexendTera => GoogleFonts.lexendTera(textStyle: style),
-    FontFamily.lexendZetta => GoogleFonts.lexendZetta(textStyle: style),
-    FontFamily.libreBarcode128 => GoogleFonts.libreBarcode128(textStyle: style),
-    FontFamily.libreBarcode128Text => GoogleFonts.libreBarcode128Text(textStyle: style),
-    FontFamily.libreBarcode39 => GoogleFonts.libreBarcode39(textStyle: style),
-    FontFamily.libreBarcode39Extended => GoogleFonts.libreBarcode39Extended(textStyle: style),
-    FontFamily.libreBarcode39ExtendedText => GoogleFonts.libreBarcode39ExtendedText(textStyle: style),
-    FontFamily.libreBarcode39Text => GoogleFonts.libreBarcode39Text(textStyle: style),
-    FontFamily.libreBarcodeEan13Text => GoogleFonts.libreBarcodeEan13Text(textStyle: style),
-    FontFamily.libreBaskerville => GoogleFonts.libreBaskerville(textStyle: style),
-    FontFamily.libreBodoni => GoogleFonts.libreBodoni(textStyle: style),
-    FontFamily.libreCaslonDisplay => GoogleFonts.libreCaslonDisplay(textStyle: style),
-    FontFamily.libreCaslonText => GoogleFonts.libreCaslonText(textStyle: style),
-    FontFamily.libreFranklin => GoogleFonts.libreFranklin(textStyle: style),
-    FontFamily.licorice => GoogleFonts.licorice(textStyle: style),
-    FontFamily.lifeSavers => GoogleFonts.lifeSavers(textStyle: style),
-    FontFamily.lilitaOne => GoogleFonts.lilitaOne(textStyle: style),
-    FontFamily.lilyScriptOne => GoogleFonts.lilyScriptOne(textStyle: style),
-    FontFamily.limelight => GoogleFonts.limelight(textStyle: style),
-    FontFamily.lindenHill => GoogleFonts.lindenHill(textStyle: style),
-    FontFamily.linefont => GoogleFonts.linefont(textStyle: style),
-    FontFamily.lisuBosa => GoogleFonts.lisuBosa(textStyle: style),
-    FontFamily.literata => GoogleFonts.literata(textStyle: style),
-    FontFamily.liuJianMaoCao => GoogleFonts.liuJianMaoCao(textStyle: style),
-    FontFamily.livvic => GoogleFonts.livvic(textStyle: style),
-    FontFamily.lobster => GoogleFonts.lobster(textStyle: style),
-    FontFamily.lobsterTwo => GoogleFonts.lobsterTwo(textStyle: style),
-    FontFamily.londrinaOutline => GoogleFonts.londrinaOutline(textStyle: style),
-    FontFamily.londrinaShadow => GoogleFonts.londrinaShadow(textStyle: style),
-    FontFamily.londrinaSketch => GoogleFonts.londrinaSketch(textStyle: style),
-    FontFamily.londrinaSolid => GoogleFonts.londrinaSolid(textStyle: style),
-    FontFamily.longCang => GoogleFonts.longCang(textStyle: style),
-    FontFamily.lora => GoogleFonts.lora(textStyle: style),
-    FontFamily.loveLight => GoogleFonts.loveLight(textStyle: style),
-    FontFamily.loveYaLikeASister => GoogleFonts.loveYaLikeASister(textStyle: style),
-    FontFamily.lovedByTheKing => GoogleFonts.lovedByTheKing(textStyle: style),
-    FontFamily.loversQuarrel => GoogleFonts.loversQuarrel(textStyle: style),
-    FontFamily.luckiestGuy => GoogleFonts.luckiestGuy(textStyle: style),
-    FontFamily.lugrasimo => GoogleFonts.lugrasimo(textStyle: style),
-    FontFamily.lumanosimo => GoogleFonts.lumanosimo(textStyle: style),
-    FontFamily.lunasima => GoogleFonts.lunasima(textStyle: style),
-    FontFamily.lusitana => GoogleFonts.lusitana(textStyle: style),
-    FontFamily.lustria => GoogleFonts.lustria(textStyle: style),
-    FontFamily.luxuriousRoman => GoogleFonts.luxuriousRoman(textStyle: style),
-    FontFamily.luxuriousScript => GoogleFonts.luxuriousScript(textStyle: style),
-    FontFamily.mPlus1 => GoogleFonts.mPlus1(textStyle: style),
-    FontFamily.mPlus1Code => GoogleFonts.mPlus1Code(textStyle: style),
-    FontFamily.mPlus1p => GoogleFonts.mPlus1p(textStyle: style),
-    FontFamily.mPlus2 => GoogleFonts.mPlus2(textStyle: style),
-    FontFamily.mPlusCodeLatin => GoogleFonts.mPlusCodeLatin(textStyle: style),
-    FontFamily.mPlusRounded1c => GoogleFonts.mPlusRounded1c(textStyle: style),
-    FontFamily.maShanZheng => GoogleFonts.maShanZheng(textStyle: style),
-    FontFamily.macondo => GoogleFonts.macondo(textStyle: style),
-    FontFamily.macondoSwashCaps => GoogleFonts.macondoSwashCaps(textStyle: style),
-    FontFamily.mada => GoogleFonts.mada(textStyle: style),
-    FontFamily.madimiOne => GoogleFonts.madimiOne(textStyle: style),
-    FontFamily.magra => GoogleFonts.magra(textStyle: style),
-    FontFamily.maidenOrange => GoogleFonts.maidenOrange(textStyle: style),
-    FontFamily.maitree => GoogleFonts.maitree(textStyle: style),
-    FontFamily.majorMonoDisplay => GoogleFonts.majorMonoDisplay(textStyle: style),
-    FontFamily.mako => GoogleFonts.mako(textStyle: style),
-    FontFamily.mali => GoogleFonts.mali(textStyle: style),
-    FontFamily.mallanna => GoogleFonts.mallanna(textStyle: style),
-    FontFamily.maname => GoogleFonts.maname(textStyle: style),
-    FontFamily.mandali => GoogleFonts.mandali(textStyle: style),
-    FontFamily.manjari => GoogleFonts.manjari(textStyle: style),
-    FontFamily.manrope => GoogleFonts.manrope(textStyle: style),
-    FontFamily.mansalva => GoogleFonts.mansalva(textStyle: style),
-    FontFamily.manuale => GoogleFonts.manuale(textStyle: style),
-    FontFamily.marcellus => GoogleFonts.marcellus(textStyle: style),
-    FontFamily.marcellusSc => GoogleFonts.marcellusSc(textStyle: style),
-    FontFamily.marckScript => GoogleFonts.marckScript(textStyle: style),
-    FontFamily.margarine => GoogleFonts.margarine(textStyle: style),
-    FontFamily.marhey => GoogleFonts.marhey(textStyle: style),
-    FontFamily.markaziText => GoogleFonts.markaziText(textStyle: style),
-    FontFamily.markoOne => GoogleFonts.markoOne(textStyle: style),
-    FontFamily.marmelad => GoogleFonts.marmelad(textStyle: style),
-    FontFamily.martel => GoogleFonts.martel(textStyle: style),
-    FontFamily.martelSans => GoogleFonts.martelSans(textStyle: style),
-    FontFamily.martianMono => GoogleFonts.martianMono(textStyle: style),
-    FontFamily.marvel => GoogleFonts.marvel(textStyle: style),
-    FontFamily.mate => GoogleFonts.mate(textStyle: style),
-    FontFamily.mateSc => GoogleFonts.mateSc(textStyle: style),
-    FontFamily.mavenPro => GoogleFonts.mavenPro(textStyle: style),
-    FontFamily.mcLaren => GoogleFonts.mcLaren(textStyle: style),
-    FontFamily.meaCulpa => GoogleFonts.meaCulpa(textStyle: style),
-    FontFamily.meddon => GoogleFonts.meddon(textStyle: style),
-    FontFamily.medievalSharp => GoogleFonts.medievalSharp(textStyle: style),
-    FontFamily.medulaOne => GoogleFonts.medulaOne(textStyle: style),
-    FontFamily.meeraInimai => GoogleFonts.meeraInimai(textStyle: style),
-    FontFamily.megrim => GoogleFonts.megrim(textStyle: style),
-    FontFamily.meieScript => GoogleFonts.meieScript(textStyle: style),
-    FontFamily.meowScript => GoogleFonts.meowScript(textStyle: style),
-    FontFamily.merienda => GoogleFonts.merienda(textStyle: style),
-    FontFamily.merriweather => GoogleFonts.merriweather(textStyle: style),
-    FontFamily.merriweatherSans => GoogleFonts.merriweatherSans(textStyle: style),
-    FontFamily.metal => GoogleFonts.metal(textStyle: style),
-    FontFamily.metalMania => GoogleFonts.metalMania(textStyle: style),
-    FontFamily.metamorphous => GoogleFonts.metamorphous(textStyle: style),
-    FontFamily.metrophobic => GoogleFonts.metrophobic(textStyle: style),
-    FontFamily.michroma => GoogleFonts.michroma(textStyle: style),
-    FontFamily.micro5 => GoogleFonts.micro5(textStyle: style),
-    FontFamily.micro5Charted => GoogleFonts.micro5Charted(textStyle: style),
-    FontFamily.milonga => GoogleFonts.milonga(textStyle: style),
-    FontFamily.miltonian => GoogleFonts.miltonian(textStyle: style),
-    FontFamily.miltonianTattoo => GoogleFonts.miltonianTattoo(textStyle: style),
-    FontFamily.mina => GoogleFonts.mina(textStyle: style),
-    FontFamily.mingzat => GoogleFonts.mingzat(textStyle: style),
-    FontFamily.miniver => GoogleFonts.miniver(textStyle: style),
-    FontFamily.miriamLibre => GoogleFonts.miriamLibre(textStyle: style),
-    FontFamily.mirza => GoogleFonts.mirza(textStyle: style),
-    FontFamily.missFajardose => GoogleFonts.missFajardose(textStyle: style),
-    FontFamily.mitr => GoogleFonts.mitr(textStyle: style),
-    FontFamily.mochiyPopOne => GoogleFonts.mochiyPopOne(textStyle: style),
-    FontFamily.mochiyPopPOne => GoogleFonts.mochiyPopPOne(textStyle: style),
-    FontFamily.modak => GoogleFonts.modak(textStyle: style),
-    FontFamily.modernAntiqua => GoogleFonts.modernAntiqua(textStyle: style),
-    FontFamily.mogra => GoogleFonts.mogra(textStyle: style),
-    FontFamily.mohave => GoogleFonts.mohave(textStyle: style),
-    FontFamily.moiraiOne => GoogleFonts.moiraiOne(textStyle: style),
-    FontFamily.molengo => GoogleFonts.molengo(textStyle: style),
-    FontFamily.molle => GoogleFonts.molle(textStyle: style),
-    FontFamily.monda => GoogleFonts.monda(textStyle: style),
-    FontFamily.monofett => GoogleFonts.monofett(textStyle: style),
-    FontFamily.monomaniacOne => GoogleFonts.monomaniacOne(textStyle: style),
-    FontFamily.monoton => GoogleFonts.monoton(textStyle: style),
-    FontFamily.monsieurLaDoulaise => GoogleFonts.monsieurLaDoulaise(textStyle: style),
-    FontFamily.montaga => GoogleFonts.montaga(textStyle: style),
-    FontFamily.montaguSlab => GoogleFonts.montaguSlab(textStyle: style),
-    FontFamily.monteCarlo => GoogleFonts.monteCarlo(textStyle: style),
-    FontFamily.montez => GoogleFonts.montez(textStyle: style),
-    FontFamily.montserrat => GoogleFonts.montserrat(textStyle: style),
-    FontFamily.montserratAlternates => GoogleFonts.montserratAlternates(textStyle: style),
-    FontFamily.mooLahLah => GoogleFonts.mooLahLah(textStyle: style),
-    FontFamily.mooli => GoogleFonts.mooli(textStyle: style),
-    FontFamily.moonDance => GoogleFonts.moonDance(textStyle: style),
-    FontFamily.moul => GoogleFonts.moul(textStyle: style),
-    FontFamily.moulpali => GoogleFonts.moulpali(textStyle: style),
-    FontFamily.mountainsOfChristmas => GoogleFonts.mountainsOfChristmas(textStyle: style),
-    FontFamily.mouseMemoirs => GoogleFonts.mouseMemoirs(textStyle: style),
-    FontFamily.mrBedfort => GoogleFonts.mrBedfort(textStyle: style),
-    FontFamily.mrDafoe => GoogleFonts.mrDafoe(textStyle: style),
-    FontFamily.mrDeHaviland => GoogleFonts.mrDeHaviland(textStyle: style),
-    FontFamily.mrsSaintDelafield => GoogleFonts.mrsSaintDelafield(textStyle: style),
-    FontFamily.mrsSheppards => GoogleFonts.mrsSheppards(textStyle: style),
-    FontFamily.msMadi => GoogleFonts.msMadi(textStyle: style),
-    FontFamily.mukta => GoogleFonts.mukta(textStyle: style),
-    FontFamily.muktaMahee => GoogleFonts.muktaMahee(textStyle: style),
-    FontFamily.muktaMalar => GoogleFonts.muktaMalar(textStyle: style),
-    FontFamily.muktaVaani => GoogleFonts.muktaVaani(textStyle: style),
-    FontFamily.mulish => GoogleFonts.mulish(textStyle: style),
-    FontFamily.murecho => GoogleFonts.murecho(textStyle: style),
-    FontFamily.museoModerno => GoogleFonts.museoModerno(textStyle: style),
-    FontFamily.mySoul => GoogleFonts.mySoul(textStyle: style),
-    FontFamily.mynerve => GoogleFonts.mynerve(textStyle: style),
-    FontFamily.mysteryQuest => GoogleFonts.mysteryQuest(textStyle: style),
-    FontFamily.ntr => GoogleFonts.ntr(textStyle: style),
-    FontFamily.nabla => GoogleFonts.nabla(textStyle: style),
-    FontFamily.namdhinggo => GoogleFonts.namdhinggo(textStyle: style),
-    FontFamily.nanumBrushScript => GoogleFonts.nanumBrushScript(textStyle: style),
-    FontFamily.nanumGothic => GoogleFonts.nanumGothic(textStyle: style),
-    FontFamily.nanumGothicCoding => GoogleFonts.nanumGothicCoding(textStyle: style),
-    FontFamily.nanumMyeongjo => GoogleFonts.nanumMyeongjo(textStyle: style),
-    FontFamily.nanumPenScript => GoogleFonts.nanumPenScript(textStyle: style),
-    FontFamily.narnoor => GoogleFonts.narnoor(textStyle: style),
-    FontFamily.neonderthaw => GoogleFonts.neonderthaw(textStyle: style),
-    FontFamily.nerkoOne => GoogleFonts.nerkoOne(textStyle: style),
-    FontFamily.neucha => GoogleFonts.neucha(textStyle: style),
-    FontFamily.neuton => GoogleFonts.neuton(textStyle: style),
-    FontFamily.newRocker => GoogleFonts.newRocker(textStyle: style),
-    FontFamily.newTegomin => GoogleFonts.newTegomin(textStyle: style),
-    FontFamily.newsCycle => GoogleFonts.newsCycle(textStyle: style),
-    FontFamily.newsreader => GoogleFonts.newsreader(textStyle: style),
-    FontFamily.niconne => GoogleFonts.niconne(textStyle: style),
-    FontFamily.niramit => GoogleFonts.niramit(textStyle: style),
-    FontFamily.nixieOne => GoogleFonts.nixieOne(textStyle: style),
-    FontFamily.nobile => GoogleFonts.nobile(textStyle: style),
-    FontFamily.nokora => GoogleFonts.nokora(textStyle: style),
-    FontFamily.norican => GoogleFonts.norican(textStyle: style),
-    FontFamily.nosifer => GoogleFonts.nosifer(textStyle: style),
-    FontFamily.notable => GoogleFonts.notable(textStyle: style),
-    FontFamily.nothingYouCouldDo => GoogleFonts.nothingYouCouldDo(textStyle: style),
-    FontFamily.noticiaText => GoogleFonts.noticiaText(textStyle: style),
-    FontFamily.notoColorEmoji => GoogleFonts.notoColorEmoji(textStyle: style),
-    FontFamily.notoEmoji => GoogleFonts.notoEmoji(textStyle: style),
-    FontFamily.notoKufiArabic => GoogleFonts.notoKufiArabic(textStyle: style),
-    FontFamily.notoMusic => GoogleFonts.notoMusic(textStyle: style),
-    FontFamily.notoNaskhArabic => GoogleFonts.notoNaskhArabic(textStyle: style),
-    FontFamily.notoNastaliqUrdu => GoogleFonts.notoNastaliqUrdu(textStyle: style),
-    FontFamily.notoRashiHebrew => GoogleFonts.notoRashiHebrew(textStyle: style),
-    FontFamily.notoSans => GoogleFonts.notoSans(textStyle: style),
-    FontFamily.notoSansAdlam => GoogleFonts.notoSansAdlam(textStyle: style),
-    FontFamily.notoSansAdlamUnjoined => GoogleFonts.notoSansAdlamUnjoined(textStyle: style),
-    FontFamily.notoSansAnatolianHieroglyphs => GoogleFonts.notoSansAnatolianHieroglyphs(textStyle: style),
-    FontFamily.notoSansArabic => GoogleFonts.notoSansArabic(textStyle: style),
-    FontFamily.notoSansArmenian => GoogleFonts.notoSansArmenian(textStyle: style),
-    FontFamily.notoSansAvestan => GoogleFonts.notoSansAvestan(textStyle: style),
-    FontFamily.notoSansBalinese => GoogleFonts.notoSansBalinese(textStyle: style),
-    FontFamily.notoSansBamum => GoogleFonts.notoSansBamum(textStyle: style),
-    FontFamily.notoSansBassaVah => GoogleFonts.notoSansBassaVah(textStyle: style),
-    FontFamily.notoSansBatak => GoogleFonts.notoSansBatak(textStyle: style),
-    FontFamily.notoSansBengali => GoogleFonts.notoSansBengali(textStyle: style),
-    FontFamily.notoSansBhaiksuki => GoogleFonts.notoSansBhaiksuki(textStyle: style),
-    FontFamily.notoSansBrahmi => GoogleFonts.notoSansBrahmi(textStyle: style),
-    FontFamily.notoSansBuginese => GoogleFonts.notoSansBuginese(textStyle: style),
-    FontFamily.notoSansBuhid => GoogleFonts.notoSansBuhid(textStyle: style),
-    FontFamily.notoSansCanadianAboriginal => GoogleFonts.notoSansCanadianAboriginal(textStyle: style),
-    FontFamily.notoSansCarian => GoogleFonts.notoSansCarian(textStyle: style),
-    FontFamily.notoSansCaucasianAlbanian => GoogleFonts.notoSansCaucasianAlbanian(textStyle: style),
-    FontFamily.notoSansChakma => GoogleFonts.notoSansChakma(textStyle: style),
-    FontFamily.notoSansCham => GoogleFonts.notoSansCham(textStyle: style),
-    FontFamily.notoSansCherokee => GoogleFonts.notoSansCherokee(textStyle: style),
-    FontFamily.notoSansChorasmian => GoogleFonts.notoSansChorasmian(textStyle: style),
-    FontFamily.notoSansCoptic => GoogleFonts.notoSansCoptic(textStyle: style),
-    FontFamily.notoSansCuneiform => GoogleFonts.notoSansCuneiform(textStyle: style),
-    FontFamily.notoSansCypriot => GoogleFonts.notoSansCypriot(textStyle: style),
-    FontFamily.notoSansCyproMinoan => GoogleFonts.notoSansCyproMinoan(textStyle: style),
-    FontFamily.notoSansDeseret => GoogleFonts.notoSansDeseret(textStyle: style),
-    FontFamily.notoSansDevanagari => GoogleFonts.notoSansDevanagari(textStyle: style),
-    FontFamily.notoSansDisplay => GoogleFonts.notoSansDisplay(textStyle: style),
-    FontFamily.notoSansDuployan => GoogleFonts.notoSansDuployan(textStyle: style),
-    FontFamily.notoSansEgyptianHieroglyphs => GoogleFonts.notoSansEgyptianHieroglyphs(textStyle: style),
-    FontFamily.notoSansElbasan => GoogleFonts.notoSansElbasan(textStyle: style),
-    FontFamily.notoSansElymaic => GoogleFonts.notoSansElymaic(textStyle: style),
-    FontFamily.notoSansEthiopic => GoogleFonts.notoSansEthiopic(textStyle: style),
-    FontFamily.notoSansGeorgian => GoogleFonts.notoSansGeorgian(textStyle: style),
-    FontFamily.notoSansGlagolitic => GoogleFonts.notoSansGlagolitic(textStyle: style),
-    FontFamily.notoSansGothic => GoogleFonts.notoSansGothic(textStyle: style),
-    FontFamily.notoSansGrantha => GoogleFonts.notoSansGrantha(textStyle: style),
-    FontFamily.notoSansGujarati => GoogleFonts.notoSansGujarati(textStyle: style),
-    FontFamily.notoSansGunjalaGondi => GoogleFonts.notoSansGunjalaGondi(textStyle: style),
-    FontFamily.notoSansGurmukhi => GoogleFonts.notoSansGurmukhi(textStyle: style),
-    FontFamily.notoSansHk => GoogleFonts.notoSansHk(textStyle: style),
-    FontFamily.notoSansHanifiRohingya => GoogleFonts.notoSansHanifiRohingya(textStyle: style),
-    FontFamily.notoSansHanunoo => GoogleFonts.notoSansHanunoo(textStyle: style),
-    FontFamily.notoSansHatran => GoogleFonts.notoSansHatran(textStyle: style),
-    FontFamily.notoSansHebrew => GoogleFonts.notoSansHebrew(textStyle: style),
-    FontFamily.notoSansImperialAramaic => GoogleFonts.notoSansImperialAramaic(textStyle: style),
-    FontFamily.notoSansIndicSiyaqNumbers => GoogleFonts.notoSansIndicSiyaqNumbers(textStyle: style),
-    FontFamily.notoSansInscriptionalPahlavi => GoogleFonts.notoSansInscriptionalPahlavi(textStyle: style),
-    FontFamily.notoSansInscriptionalParthian => GoogleFonts.notoSansInscriptionalParthian(textStyle: style),
-    FontFamily.notoSansJp => GoogleFonts.notoSansJp(textStyle: style),
-    FontFamily.notoSansJavanese => GoogleFonts.notoSansJavanese(textStyle: style),
-    FontFamily.notoSansKr => GoogleFonts.notoSansKr(textStyle: style),
-    FontFamily.notoSansKaithi => GoogleFonts.notoSansKaithi(textStyle: style),
-    FontFamily.notoSansKannada => GoogleFonts.notoSansKannada(textStyle: style),
-    FontFamily.notoSansKawi => GoogleFonts.notoSansKawi(textStyle: style),
-    FontFamily.notoSansKayahLi => GoogleFonts.notoSansKayahLi(textStyle: style),
-    FontFamily.notoSansKharoshthi => GoogleFonts.notoSansKharoshthi(textStyle: style),
-    FontFamily.notoSansKhmer => GoogleFonts.notoSansKhmer(textStyle: style),
-    FontFamily.notoSansKhojki => GoogleFonts.notoSansKhojki(textStyle: style),
-    FontFamily.notoSansKhudawadi => GoogleFonts.notoSansKhudawadi(textStyle: style),
-    FontFamily.notoSansLao => GoogleFonts.notoSansLao(textStyle: style),
-    FontFamily.notoSansLaoLooped => GoogleFonts.notoSansLaoLooped(textStyle: style),
-    FontFamily.notoSansLepcha => GoogleFonts.notoSansLepcha(textStyle: style),
-    FontFamily.notoSansLimbu => GoogleFonts.notoSansLimbu(textStyle: style),
-    FontFamily.notoSansLinearA => GoogleFonts.notoSansLinearA(textStyle: style),
-    FontFamily.notoSansLinearB => GoogleFonts.notoSansLinearB(textStyle: style),
-    FontFamily.notoSansLisu => GoogleFonts.notoSansLisu(textStyle: style),
-    FontFamily.notoSansLycian => GoogleFonts.notoSansLycian(textStyle: style),
-    FontFamily.notoSansLydian => GoogleFonts.notoSansLydian(textStyle: style),
-    FontFamily.notoSansMahajani => GoogleFonts.notoSansMahajani(textStyle: style),
-    FontFamily.notoSansMalayalam => GoogleFonts.notoSansMalayalam(textStyle: style),
-    FontFamily.notoSansMandaic => GoogleFonts.notoSansMandaic(textStyle: style),
-    FontFamily.notoSansManichaean => GoogleFonts.notoSansManichaean(textStyle: style),
-    FontFamily.notoSansMarchen => GoogleFonts.notoSansMarchen(textStyle: style),
-    FontFamily.notoSansMasaramGondi => GoogleFonts.notoSansMasaramGondi(textStyle: style),
-    FontFamily.notoSansMath => GoogleFonts.notoSansMath(textStyle: style),
-    FontFamily.notoSansMayanNumerals => GoogleFonts.notoSansMayanNumerals(textStyle: style),
-    FontFamily.notoSansMedefaidrin => GoogleFonts.notoSansMedefaidrin(textStyle: style),
-    FontFamily.notoSansMeeteiMayek => GoogleFonts.notoSansMeeteiMayek(textStyle: style),
-    FontFamily.notoSansMendeKikakui => GoogleFonts.notoSansMendeKikakui(textStyle: style),
-    FontFamily.notoSansMeroitic => GoogleFonts.notoSansMeroitic(textStyle: style),
-    FontFamily.notoSansMiao => GoogleFonts.notoSansMiao(textStyle: style),
-    FontFamily.notoSansModi => GoogleFonts.notoSansModi(textStyle: style),
-    FontFamily.notoSansMongolian => GoogleFonts.notoSansMongolian(textStyle: style),
-    FontFamily.notoSansMono => GoogleFonts.notoSansMono(textStyle: style),
-    FontFamily.notoSansMro => GoogleFonts.notoSansMro(textStyle: style),
-    FontFamily.notoSansMultani => GoogleFonts.notoSansMultani(textStyle: style),
-    FontFamily.notoSansMyanmar => GoogleFonts.notoSansMyanmar(textStyle: style),
-    FontFamily.notoSansNKo => GoogleFonts.notoSansNKo(textStyle: style),
-    FontFamily.notoSansNKoUnjoined => GoogleFonts.notoSansNKoUnjoined(textStyle: style),
-    FontFamily.notoSansNabataean => GoogleFonts.notoSansNabataean(textStyle: style),
-    FontFamily.notoSansNagMundari => GoogleFonts.notoSansNagMundari(textStyle: style),
-    FontFamily.notoSansNandinagari => GoogleFonts.notoSansNandinagari(textStyle: style),
-    FontFamily.notoSansNewTaiLue => GoogleFonts.notoSansNewTaiLue(textStyle: style),
-    FontFamily.notoSansNewa => GoogleFonts.notoSansNewa(textStyle: style),
-    FontFamily.notoSansNushu => GoogleFonts.notoSansNushu(textStyle: style),
-    FontFamily.notoSansOgham => GoogleFonts.notoSansOgham(textStyle: style),
-    FontFamily.notoSansOlChiki => GoogleFonts.notoSansOlChiki(textStyle: style),
-    FontFamily.notoSansOldHungarian => GoogleFonts.notoSansOldHungarian(textStyle: style),
-    FontFamily.notoSansOldItalic => GoogleFonts.notoSansOldItalic(textStyle: style),
-    FontFamily.notoSansOldNorthArabian => GoogleFonts.notoSansOldNorthArabian(textStyle: style),
-    FontFamily.notoSansOldPermic => GoogleFonts.notoSansOldPermic(textStyle: style),
-    FontFamily.notoSansOldPersian => GoogleFonts.notoSansOldPersian(textStyle: style),
-    FontFamily.notoSansOldSogdian => GoogleFonts.notoSansOldSogdian(textStyle: style),
-    FontFamily.notoSansOldSouthArabian => GoogleFonts.notoSansOldSouthArabian(textStyle: style),
-    FontFamily.notoSansOldTurkic => GoogleFonts.notoSansOldTurkic(textStyle: style),
-    FontFamily.notoSansOriya => GoogleFonts.notoSansOriya(textStyle: style),
-    FontFamily.notoSansOsage => GoogleFonts.notoSansOsage(textStyle: style),
-    FontFamily.notoSansOsmanya => GoogleFonts.notoSansOsmanya(textStyle: style),
-    FontFamily.notoSansPahawhHmong => GoogleFonts.notoSansPahawhHmong(textStyle: style),
-    FontFamily.notoSansPalmyrene => GoogleFonts.notoSansPalmyrene(textStyle: style),
-    FontFamily.notoSansPauCinHau => GoogleFonts.notoSansPauCinHau(textStyle: style),
-    FontFamily.notoSansPhagsPa => GoogleFonts.notoSansPhagsPa(textStyle: style),
-    FontFamily.notoSansPhoenician => GoogleFonts.notoSansPhoenician(textStyle: style),
-    FontFamily.notoSansPsalterPahlavi => GoogleFonts.notoSansPsalterPahlavi(textStyle: style),
-    FontFamily.notoSansRejang => GoogleFonts.notoSansRejang(textStyle: style),
-    FontFamily.notoSansRunic => GoogleFonts.notoSansRunic(textStyle: style),
-    FontFamily.notoSansSc => GoogleFonts.notoSansSc(textStyle: style),
-    FontFamily.notoSansSamaritan => GoogleFonts.notoSansSamaritan(textStyle: style),
-    FontFamily.notoSansSaurashtra => GoogleFonts.notoSansSaurashtra(textStyle: style),
-    FontFamily.notoSansSharada => GoogleFonts.notoSansSharada(textStyle: style),
-    FontFamily.notoSansShavian => GoogleFonts.notoSansShavian(textStyle: style),
-    FontFamily.notoSansSiddham => GoogleFonts.notoSansSiddham(textStyle: style),
-    FontFamily.notoSansSignWriting => GoogleFonts.notoSansSignWriting(textStyle: style),
-    FontFamily.notoSansSinhala => GoogleFonts.notoSansSinhala(textStyle: style),
-    FontFamily.notoSansSogdian => GoogleFonts.notoSansSogdian(textStyle: style),
-    FontFamily.notoSansSoraSompeng => GoogleFonts.notoSansSoraSompeng(textStyle: style),
-    FontFamily.notoSansSoyombo => GoogleFonts.notoSansSoyombo(textStyle: style),
-    FontFamily.notoSansSundanese => GoogleFonts.notoSansSundanese(textStyle: style),
-    FontFamily.notoSansSylotiNagri => GoogleFonts.notoSansSylotiNagri(textStyle: style),
-    FontFamily.notoSansSymbols => GoogleFonts.notoSansSymbols(textStyle: style),
-    FontFamily.notoSansSymbols2 => GoogleFonts.notoSansSymbols2(textStyle: style),
-    FontFamily.notoSansSyriac => GoogleFonts.notoSansSyriac(textStyle: style),
-    FontFamily.notoSansSyriacEastern => GoogleFonts.notoSansSyriacEastern(textStyle: style),
-    FontFamily.notoSansTc => GoogleFonts.notoSansTc(textStyle: style),
-    FontFamily.notoSansTagalog => GoogleFonts.notoSansTagalog(textStyle: style),
-    FontFamily.notoSansTagbanwa => GoogleFonts.notoSansTagbanwa(textStyle: style),
-    FontFamily.notoSansTaiLe => GoogleFonts.notoSansTaiLe(textStyle: style),
-    FontFamily.notoSansTaiTham => GoogleFonts.notoSansTaiTham(textStyle: style),
-    FontFamily.notoSansTaiViet => GoogleFonts.notoSansTaiViet(textStyle: style),
-    FontFamily.notoSansTakri => GoogleFonts.notoSansTakri(textStyle: style),
-    FontFamily.notoSansTamil => GoogleFonts.notoSansTamil(textStyle: style),
-    FontFamily.notoSansTamilSupplement => GoogleFonts.notoSansTamilSupplement(textStyle: style),
-    FontFamily.notoSansTangsa => GoogleFonts.notoSansTangsa(textStyle: style),
-    FontFamily.notoSansTelugu => GoogleFonts.notoSansTelugu(textStyle: style),
-    FontFamily.notoSansThaana => GoogleFonts.notoSansThaana(textStyle: style),
-    FontFamily.notoSansThai => GoogleFonts.notoSansThai(textStyle: style),
-    FontFamily.notoSansThaiLooped => GoogleFonts.notoSansThaiLooped(textStyle: style),
-    FontFamily.notoSansTifinagh => GoogleFonts.notoSansTifinagh(textStyle: style),
-    FontFamily.notoSansTirhuta => GoogleFonts.notoSansTirhuta(textStyle: style),
-    FontFamily.notoSansUgaritic => GoogleFonts.notoSansUgaritic(textStyle: style),
-    FontFamily.notoSansVai => GoogleFonts.notoSansVai(textStyle: style),
-    FontFamily.notoSansVithkuqi => GoogleFonts.notoSansVithkuqi(textStyle: style),
-    FontFamily.notoSansWancho => GoogleFonts.notoSansWancho(textStyle: style),
-    FontFamily.notoSansWarangCiti => GoogleFonts.notoSansWarangCiti(textStyle: style),
-    FontFamily.notoSansYi => GoogleFonts.notoSansYi(textStyle: style),
-    FontFamily.notoSansZanabazarSquare => GoogleFonts.notoSansZanabazarSquare(textStyle: style),
-    FontFamily.notoSerif => GoogleFonts.notoSerif(textStyle: style),
-    FontFamily.notoSerifAhom => GoogleFonts.notoSerifAhom(textStyle: style),
-    FontFamily.notoSerifArmenian => GoogleFonts.notoSerifArmenian(textStyle: style),
-    FontFamily.notoSerifBalinese => GoogleFonts.notoSerifBalinese(textStyle: style),
-    FontFamily.notoSerifBengali => GoogleFonts.notoSerifBengali(textStyle: style),
-    FontFamily.notoSerifDevanagari => GoogleFonts.notoSerifDevanagari(textStyle: style),
-    FontFamily.notoSerifDisplay => GoogleFonts.notoSerifDisplay(textStyle: style),
-    FontFamily.notoSerifDogra => GoogleFonts.notoSerifDogra(textStyle: style),
-    FontFamily.notoSerifEthiopic => GoogleFonts.notoSerifEthiopic(textStyle: style),
-    FontFamily.notoSerifGeorgian => GoogleFonts.notoSerifGeorgian(textStyle: style),
-    FontFamily.notoSerifGrantha => GoogleFonts.notoSerifGrantha(textStyle: style),
-    FontFamily.notoSerifGujarati => GoogleFonts.notoSerifGujarati(textStyle: style),
-    FontFamily.notoSerifGurmukhi => GoogleFonts.notoSerifGurmukhi(textStyle: style),
-    FontFamily.notoSerifHk => GoogleFonts.notoSerifHk(textStyle: style),
-    FontFamily.notoSerifHebrew => GoogleFonts.notoSerifHebrew(textStyle: style),
-    FontFamily.notoSerifJp => GoogleFonts.notoSerifJp(textStyle: style),
-    FontFamily.notoSerifKr => GoogleFonts.notoSerifKr(textStyle: style),
-    FontFamily.notoSerifKannada => GoogleFonts.notoSerifKannada(textStyle: style),
-    FontFamily.notoSerifKhitanSmallScript => GoogleFonts.notoSerifKhitanSmallScript(textStyle: style),
-    FontFamily.notoSerifKhmer => GoogleFonts.notoSerifKhmer(textStyle: style),
-    FontFamily.notoSerifKhojki => GoogleFonts.notoSerifKhojki(textStyle: style),
-    FontFamily.notoSerifLao => GoogleFonts.notoSerifLao(textStyle: style),
-    FontFamily.notoSerifMakasar => GoogleFonts.notoSerifMakasar(textStyle: style),
-    FontFamily.notoSerifMalayalam => GoogleFonts.notoSerifMalayalam(textStyle: style),
-    FontFamily.notoSerifMyanmar => GoogleFonts.notoSerifMyanmar(textStyle: style),
-    FontFamily.notoSerifNpHmong => GoogleFonts.notoSerifNpHmong(textStyle: style),
-    FontFamily.notoSerifOldUyghur => GoogleFonts.notoSerifOldUyghur(textStyle: style),
-    FontFamily.notoSerifOriya => GoogleFonts.notoSerifOriya(textStyle: style),
-    FontFamily.notoSerifOttomanSiyaq => GoogleFonts.notoSerifOttomanSiyaq(textStyle: style),
-    FontFamily.notoSerifSc => GoogleFonts.notoSerifSc(textStyle: style),
-    FontFamily.notoSerifSinhala => GoogleFonts.notoSerifSinhala(textStyle: style),
-    FontFamily.notoSerifTc => GoogleFonts.notoSerifTc(textStyle: style),
-    FontFamily.notoSerifTamil => GoogleFonts.notoSerifTamil(textStyle: style),
-    FontFamily.notoSerifTangut => GoogleFonts.notoSerifTangut(textStyle: style),
-    FontFamily.notoSerifTelugu => GoogleFonts.notoSerifTelugu(textStyle: style),
-    FontFamily.notoSerifThai => GoogleFonts.notoSerifThai(textStyle: style),
-    FontFamily.notoSerifTibetan => GoogleFonts.notoSerifTibetan(textStyle: style),
-    FontFamily.notoSerifToto => GoogleFonts.notoSerifToto(textStyle: style),
-    FontFamily.notoSerifVithkuqi => GoogleFonts.notoSerifVithkuqi(textStyle: style),
-    FontFamily.notoSerifYezidi => GoogleFonts.notoSerifYezidi(textStyle: style),
-    FontFamily.notoTraditionalNushu => GoogleFonts.notoTraditionalNushu(textStyle: style),
-    FontFamily.notoZnamennyMusicalNotation => GoogleFonts.notoZnamennyMusicalNotation(textStyle: style),
-    FontFamily.novaCut => GoogleFonts.novaCut(textStyle: style),
-    FontFamily.novaFlat => GoogleFonts.novaFlat(textStyle: style),
-    FontFamily.novaMono => GoogleFonts.novaMono(textStyle: style),
-    FontFamily.novaOval => GoogleFonts.novaOval(textStyle: style),
-    FontFamily.novaRound => GoogleFonts.novaRound(textStyle: style),
-    FontFamily.novaScript => GoogleFonts.novaScript(textStyle: style),
-    FontFamily.novaSlim => GoogleFonts.novaSlim(textStyle: style),
-    FontFamily.novaSquare => GoogleFonts.novaSquare(textStyle: style),
-    FontFamily.numans => GoogleFonts.numans(textStyle: style),
-    FontFamily.nunito => GoogleFonts.nunito(textStyle: style),
-    FontFamily.nunitoSans => GoogleFonts.nunitoSans(textStyle: style),
-    FontFamily.nuosuSil => GoogleFonts.nuosuSil(textStyle: style),
-    FontFamily.odibeeSans => GoogleFonts.odibeeSans(textStyle: style),
-    FontFamily.odorMeanChey => GoogleFonts.odorMeanChey(textStyle: style),
-    FontFamily.offside => GoogleFonts.offside(textStyle: style),
-    FontFamily.oi => GoogleFonts.oi(textStyle: style),
-    FontFamily.ojuju => GoogleFonts.ojuju(textStyle: style),
-    FontFamily.oldStandardTt => GoogleFonts.oldStandardTt(textStyle: style),
-    FontFamily.oldenburg => GoogleFonts.oldenburg(textStyle: style),
-    FontFamily.ole => GoogleFonts.ole(textStyle: style),
-    FontFamily.oleoScript => GoogleFonts.oleoScript(textStyle: style),
-    FontFamily.oleoScriptSwashCaps => GoogleFonts.oleoScriptSwashCaps(textStyle: style),
-    FontFamily.onest => GoogleFonts.onest(textStyle: style),
-    FontFamily.ooohBaby => GoogleFonts.ooohBaby(textStyle: style),
-    FontFamily.openSans => GoogleFonts.openSans(textStyle: style),
-    FontFamily.oranienbaum => GoogleFonts.oranienbaum(textStyle: style),
-    FontFamily.orbit => GoogleFonts.orbit(textStyle: style),
-    FontFamily.orbitron => GoogleFonts.orbitron(textStyle: style),
-    FontFamily.oregano => GoogleFonts.oregano(textStyle: style),
-    FontFamily.orelegaOne => GoogleFonts.orelegaOne(textStyle: style),
-    FontFamily.orienta => GoogleFonts.orienta(textStyle: style),
-    FontFamily.originalSurfer => GoogleFonts.originalSurfer(textStyle: style),
-    FontFamily.oswald => GoogleFonts.oswald(textStyle: style),
-    FontFamily.outfit => GoogleFonts.outfit(textStyle: style),
-    FontFamily.overTheRainbow => GoogleFonts.overTheRainbow(textStyle: style),
-    FontFamily.overlock => GoogleFonts.overlock(textStyle: style),
-    FontFamily.overlockSc => GoogleFonts.overlockSc(textStyle: style),
-    FontFamily.overpass => GoogleFonts.overpass(textStyle: style),
-    FontFamily.overpassMono => GoogleFonts.overpassMono(textStyle: style),
-    FontFamily.ovo => GoogleFonts.ovo(textStyle: style),
-    FontFamily.oxanium => GoogleFonts.oxanium(textStyle: style),
-    FontFamily.oxygen => GoogleFonts.oxygen(textStyle: style),
-    FontFamily.oxygenMono => GoogleFonts.oxygenMono(textStyle: style),
-    FontFamily.ptMono => GoogleFonts.ptMono(textStyle: style),
-    FontFamily.ptSans => GoogleFonts.ptSans(textStyle: style),
-    FontFamily.ptSansCaption => GoogleFonts.ptSansCaption(textStyle: style),
-    FontFamily.ptSansNarrow => GoogleFonts.ptSansNarrow(textStyle: style),
-    FontFamily.ptSerif => GoogleFonts.ptSerif(textStyle: style),
-    FontFamily.ptSerifCaption => GoogleFonts.ptSerifCaption(textStyle: style),
-    FontFamily.pacifico => GoogleFonts.pacifico(textStyle: style),
-    FontFamily.padauk => GoogleFonts.padauk(textStyle: style),
-    FontFamily.padyakkeExpandedOne => GoogleFonts.padyakkeExpandedOne(textStyle: style),
-    FontFamily.palanquin => GoogleFonts.palanquin(textStyle: style),
-    FontFamily.palanquinDark => GoogleFonts.palanquinDark(textStyle: style),
-    FontFamily.paletteMosaic => GoogleFonts.paletteMosaic(textStyle: style),
-    FontFamily.pangolin => GoogleFonts.pangolin(textStyle: style),
-    FontFamily.paprika => GoogleFonts.paprika(textStyle: style),
-    FontFamily.parisienne => GoogleFonts.parisienne(textStyle: style),
-    FontFamily.passeroOne => GoogleFonts.passeroOne(textStyle: style),
-    FontFamily.passionOne => GoogleFonts.passionOne(textStyle: style),
-    FontFamily.passionsConflict => GoogleFonts.passionsConflict(textStyle: style),
-    FontFamily.pathwayExtreme => GoogleFonts.pathwayExtreme(textStyle: style),
-    FontFamily.pathwayGothicOne => GoogleFonts.pathwayGothicOne(textStyle: style),
-    FontFamily.patrickHand => GoogleFonts.patrickHand(textStyle: style),
-    FontFamily.patrickHandSc => GoogleFonts.patrickHandSc(textStyle: style),
-    FontFamily.pattaya => GoogleFonts.pattaya(textStyle: style),
-    FontFamily.patuaOne => GoogleFonts.patuaOne(textStyle: style),
-    FontFamily.pavanam => GoogleFonts.pavanam(textStyle: style),
-    FontFamily.paytoneOne => GoogleFonts.paytoneOne(textStyle: style),
-    FontFamily.peddana => GoogleFonts.peddana(textStyle: style),
-    FontFamily.peralta => GoogleFonts.peralta(textStyle: style),
-    FontFamily.permanentMarker => GoogleFonts.permanentMarker(textStyle: style),
-    FontFamily.petemoss => GoogleFonts.petemoss(textStyle: style),
-    FontFamily.petitFormalScript => GoogleFonts.petitFormalScript(textStyle: style),
-    FontFamily.petrona => GoogleFonts.petrona(textStyle: style),
-    FontFamily.philosopher => GoogleFonts.philosopher(textStyle: style),
-    FontFamily.phudu => GoogleFonts.phudu(textStyle: style),
-    FontFamily.piazzolla => GoogleFonts.piazzolla(textStyle: style),
-    FontFamily.piedra => GoogleFonts.piedra(textStyle: style),
-    FontFamily.pinyonScript => GoogleFonts.pinyonScript(textStyle: style),
-    FontFamily.pirataOne => GoogleFonts.pirataOne(textStyle: style),
-    FontFamily.pixelifySans => GoogleFonts.pixelifySans(textStyle: style),
-    FontFamily.plaster => GoogleFonts.plaster(textStyle: style),
-    FontFamily.platypi => GoogleFonts.platypi(textStyle: style),
-    FontFamily.play => GoogleFonts.play(textStyle: style),
-    FontFamily.playball => GoogleFonts.playball(textStyle: style),
-    FontFamily.playfair => GoogleFonts.playfair(textStyle: style),
-    FontFamily.playfairDisplay => GoogleFonts.playfairDisplay(textStyle: style),
-    FontFamily.playfairDisplaySc => GoogleFonts.playfairDisplaySc(textStyle: style),
-    FontFamily.playpenSans => GoogleFonts.playpenSans(textStyle: style),
-    FontFamily.playwriteAr => GoogleFonts.playwriteAr(textStyle: style),
-    FontFamily.playwriteAt => GoogleFonts.playwriteAt(textStyle: style),
-    FontFamily.playwriteAuNsw => GoogleFonts.playwriteAuNsw(textStyle: style),
-    FontFamily.playwriteAuQld => GoogleFonts.playwriteAuQld(textStyle: style),
-    FontFamily.playwriteAuSa => GoogleFonts.playwriteAuSa(textStyle: style),
-    FontFamily.playwriteAuTas => GoogleFonts.playwriteAuTas(textStyle: style),
-    FontFamily.playwriteAuVic => GoogleFonts.playwriteAuVic(textStyle: style),
-    FontFamily.playwriteBeVlg => GoogleFonts.playwriteBeVlg(textStyle: style),
-    FontFamily.playwriteBeWal => GoogleFonts.playwriteBeWal(textStyle: style),
-    FontFamily.playwriteBr => GoogleFonts.playwriteBr(textStyle: style),
-    FontFamily.playwriteCa => GoogleFonts.playwriteCa(textStyle: style),
-    FontFamily.playwriteCl => GoogleFonts.playwriteCl(textStyle: style),
-    FontFamily.playwriteCo => GoogleFonts.playwriteCo(textStyle: style),
-    FontFamily.playwriteCu => GoogleFonts.playwriteCu(textStyle: style),
-    FontFamily.playwriteCz => GoogleFonts.playwriteCz(textStyle: style),
-    FontFamily.playwriteDeGrund => GoogleFonts.playwriteDeGrund(textStyle: style),
-    FontFamily.playwriteDeLa => GoogleFonts.playwriteDeLa(textStyle: style),
-    FontFamily.playwriteDeSas => GoogleFonts.playwriteDeSas(textStyle: style),
-    FontFamily.playwriteDeVa => GoogleFonts.playwriteDeVa(textStyle: style),
-    FontFamily.playwriteDkLoopet => GoogleFonts.playwriteDkLoopet(textStyle: style),
-    FontFamily.playwriteDkUloopet => GoogleFonts.playwriteDkUloopet(textStyle: style),
-    FontFamily.playwriteEs => GoogleFonts.playwriteEs(textStyle: style),
-    FontFamily.playwriteEsDeco => GoogleFonts.playwriteEsDeco(textStyle: style),
-    FontFamily.playwriteFrModerne => GoogleFonts.playwriteFrModerne(textStyle: style),
-    FontFamily.playwriteFrTrad => GoogleFonts.playwriteFrTrad(textStyle: style),
-    FontFamily.playwriteGbJ => GoogleFonts.playwriteGbJ(textStyle: style),
-    FontFamily.playwriteGbS => GoogleFonts.playwriteGbS(textStyle: style),
-    FontFamily.playwriteHr => GoogleFonts.playwriteHr(textStyle: style),
-    FontFamily.playwriteHrLijeva => GoogleFonts.playwriteHrLijeva(textStyle: style),
-    FontFamily.playwriteHu => GoogleFonts.playwriteHu(textStyle: style),
-    FontFamily.playwriteId => GoogleFonts.playwriteId(textStyle: style),
-    FontFamily.playwriteIe => GoogleFonts.playwriteIe(textStyle: style),
-    FontFamily.playwriteIn => GoogleFonts.playwriteIn(textStyle: style),
-    FontFamily.playwriteIs => GoogleFonts.playwriteIs(textStyle: style),
-    FontFamily.playwriteItModerna => GoogleFonts.playwriteItModerna(textStyle: style),
-    FontFamily.playwriteItTrad => GoogleFonts.playwriteItTrad(textStyle: style),
-    FontFamily.playwriteMx => GoogleFonts.playwriteMx(textStyle: style),
-    FontFamily.playwriteNgModern => GoogleFonts.playwriteNgModern(textStyle: style),
-    FontFamily.playwriteNl => GoogleFonts.playwriteNl(textStyle: style),
-    FontFamily.playwriteNo => GoogleFonts.playwriteNo(textStyle: style),
-    FontFamily.playwriteNz => GoogleFonts.playwriteNz(textStyle: style),
-    FontFamily.playwritePe => GoogleFonts.playwritePe(textStyle: style),
-    FontFamily.playwritePl => GoogleFonts.playwritePl(textStyle: style),
-    FontFamily.playwritePt => GoogleFonts.playwritePt(textStyle: style),
-    FontFamily.playwriteRo => GoogleFonts.playwriteRo(textStyle: style),
-    FontFamily.playwriteSk => GoogleFonts.playwriteSk(textStyle: style),
-    FontFamily.playwriteTz => GoogleFonts.playwriteTz(textStyle: style),
-    FontFamily.playwriteUsModern => GoogleFonts.playwriteUsModern(textStyle: style),
-    FontFamily.playwriteUsTrad => GoogleFonts.playwriteUsTrad(textStyle: style),
-    FontFamily.playwriteVn => GoogleFonts.playwriteVn(textStyle: style),
-    FontFamily.playwriteZa => GoogleFonts.playwriteZa(textStyle: style),
-    FontFamily.plusJakartaSans => GoogleFonts.plusJakartaSans(textStyle: style),
-    FontFamily.podkova => GoogleFonts.podkova(textStyle: style),
-    FontFamily.poetsenOne => GoogleFonts.poetsenOne(textStyle: style),
-    FontFamily.poiretOne => GoogleFonts.poiretOne(textStyle: style),
-    FontFamily.pollerOne => GoogleFonts.pollerOne(textStyle: style),
-    FontFamily.poltawskiNowy => GoogleFonts.poltawskiNowy(textStyle: style),
-    FontFamily.poly => GoogleFonts.poly(textStyle: style),
-    FontFamily.pompiere => GoogleFonts.pompiere(textStyle: style),
-    FontFamily.pontanoSans => GoogleFonts.pontanoSans(textStyle: style),
-    FontFamily.poorStory => GoogleFonts.poorStory(textStyle: style),
-    FontFamily.poppins => GoogleFonts.poppins(textStyle: style),
-    FontFamily.portLligatSans => GoogleFonts.portLligatSans(textStyle: style),
-    FontFamily.portLligatSlab => GoogleFonts.portLligatSlab(textStyle: style),
-    FontFamily.pottaOne => GoogleFonts.pottaOne(textStyle: style),
-    FontFamily.pragatiNarrow => GoogleFonts.pragatiNarrow(textStyle: style),
-    FontFamily.praise => GoogleFonts.praise(textStyle: style),
-    FontFamily.prata => GoogleFonts.prata(textStyle: style),
-    FontFamily.preahvihear => GoogleFonts.preahvihear(textStyle: style),
-    FontFamily.pressStart2p => GoogleFonts.pressStart2p(textStyle: style),
-    FontFamily.pridi => GoogleFonts.pridi(textStyle: style),
-    FontFamily.princessSofia => GoogleFonts.princessSofia(textStyle: style),
-    FontFamily.prociono => GoogleFonts.prociono(textStyle: style),
-    FontFamily.prompt => GoogleFonts.prompt(textStyle: style),
-    FontFamily.prostoOne => GoogleFonts.prostoOne(textStyle: style),
-    FontFamily.protestGuerrilla => GoogleFonts.protestGuerrilla(textStyle: style),
-    FontFamily.protestRevolution => GoogleFonts.protestRevolution(textStyle: style),
-    FontFamily.protestRiot => GoogleFonts.protestRiot(textStyle: style),
-    FontFamily.protestStrike => GoogleFonts.protestStrike(textStyle: style),
-    FontFamily.prozaLibre => GoogleFonts.prozaLibre(textStyle: style),
-    FontFamily.publicSans => GoogleFonts.publicSans(textStyle: style),
-    FontFamily.puppiesPlay => GoogleFonts.puppiesPlay(textStyle: style),
-    FontFamily.puritan => GoogleFonts.puritan(textStyle: style),
-    FontFamily.purplePurse => GoogleFonts.purplePurse(textStyle: style),
-    FontFamily.qahiri => GoogleFonts.qahiri(textStyle: style),
-    FontFamily.quando => GoogleFonts.quando(textStyle: style),
-    FontFamily.quantico => GoogleFonts.quantico(textStyle: style),
-    FontFamily.quattrocento => GoogleFonts.quattrocento(textStyle: style),
-    FontFamily.quattrocentoSans => GoogleFonts.quattrocentoSans(textStyle: style),
-    FontFamily.questrial => GoogleFonts.questrial(textStyle: style),
-    FontFamily.quicksand => GoogleFonts.quicksand(textStyle: style),
-    FontFamily.quintessential => GoogleFonts.quintessential(textStyle: style),
-    FontFamily.qwigley => GoogleFonts.qwigley(textStyle: style),
-    FontFamily.qwitcherGrypen => GoogleFonts.qwitcherGrypen(textStyle: style),
-    FontFamily.rem => GoogleFonts.rem(textStyle: style),
-    FontFamily.racingSansOne => GoogleFonts.racingSansOne(textStyle: style),
-    FontFamily.radioCanada => GoogleFonts.radioCanada(textStyle: style),
-    FontFamily.radioCanadaBig => GoogleFonts.radioCanadaBig(textStyle: style),
-    FontFamily.radley => GoogleFonts.radley(textStyle: style),
-    FontFamily.rajdhani => GoogleFonts.rajdhani(textStyle: style),
-    FontFamily.rakkas => GoogleFonts.rakkas(textStyle: style),
-    FontFamily.raleway => GoogleFonts.raleway(textStyle: style),
-    FontFamily.ralewayDots => GoogleFonts.ralewayDots(textStyle: style),
-    FontFamily.ramabhadra => GoogleFonts.ramabhadra(textStyle: style),
-    FontFamily.ramaraja => GoogleFonts.ramaraja(textStyle: style),
-    FontFamily.rambla => GoogleFonts.rambla(textStyle: style),
-    FontFamily.rammettoOne => GoogleFonts.rammettoOne(textStyle: style),
-    FontFamily.rampartOne => GoogleFonts.rampartOne(textStyle: style),
-    FontFamily.ranchers => GoogleFonts.ranchers(textStyle: style),
-    FontFamily.rancho => GoogleFonts.rancho(textStyle: style),
-    FontFamily.ranga => GoogleFonts.ranga(textStyle: style),
-    FontFamily.rasa => GoogleFonts.rasa(textStyle: style),
-    FontFamily.rationale => GoogleFonts.rationale(textStyle: style),
-    FontFamily.raviPrakash => GoogleFonts.raviPrakash(textStyle: style),
-    FontFamily.readexPro => GoogleFonts.readexPro(textStyle: style),
-    FontFamily.recursive => GoogleFonts.recursive(textStyle: style),
-    FontFamily.redHatDisplay => GoogleFonts.redHatDisplay(textStyle: style),
-    FontFamily.redHatMono => GoogleFonts.redHatMono(textStyle: style),
-    FontFamily.redHatText => GoogleFonts.redHatText(textStyle: style),
-    FontFamily.redRose => GoogleFonts.redRose(textStyle: style),
-    FontFamily.redacted => GoogleFonts.redacted(textStyle: style),
-    FontFamily.redactedScript => GoogleFonts.redactedScript(textStyle: style),
-    FontFamily.redditMono => GoogleFonts.redditMono(textStyle: style),
-    FontFamily.redditSans => GoogleFonts.redditSans(textStyle: style),
-    FontFamily.redditSansCondensed => GoogleFonts.redditSansCondensed(textStyle: style),
-    FontFamily.redressed => GoogleFonts.redressed(textStyle: style),
-    FontFamily.reemKufi => GoogleFonts.reemKufi(textStyle: style),
-    FontFamily.reemKufiFun => GoogleFonts.reemKufiFun(textStyle: style),
-    FontFamily.reemKufiInk => GoogleFonts.reemKufiInk(textStyle: style),
-    FontFamily.reenieBeanie => GoogleFonts.reenieBeanie(textStyle: style),
-    FontFamily.reggaeOne => GoogleFonts.reggaeOne(textStyle: style),
-    FontFamily.rethinkSans => GoogleFonts.rethinkSans(textStyle: style),
-    FontFamily.revalia => GoogleFonts.revalia(textStyle: style),
-    FontFamily.rhodiumLibre => GoogleFonts.rhodiumLibre(textStyle: style),
-    FontFamily.ribeye => GoogleFonts.ribeye(textStyle: style),
-    FontFamily.ribeyeMarrow => GoogleFonts.ribeyeMarrow(textStyle: style),
-    FontFamily.righteous => GoogleFonts.righteous(textStyle: style),
-    FontFamily.risque => GoogleFonts.risque(textStyle: style),
-    FontFamily.roadRage => GoogleFonts.roadRage(textStyle: style),
-    FontFamily.roboto => GoogleFonts.roboto(textStyle: style),
-    FontFamily.robotoFlex => GoogleFonts.robotoFlex(textStyle: style),
-    FontFamily.robotoMono => GoogleFonts.robotoMono(textStyle: style),
-    FontFamily.robotoSerif => GoogleFonts.robotoSerif(textStyle: style),
-    FontFamily.robotoSlab => GoogleFonts.robotoSlab(textStyle: style),
-    FontFamily.rochester => GoogleFonts.rochester(textStyle: style),
-    FontFamily.rock3d => GoogleFonts.rock3d(textStyle: style),
-    FontFamily.rockSalt => GoogleFonts.rockSalt(textStyle: style),
-    FontFamily.rocknRollOne => GoogleFonts.rocknRollOne(textStyle: style),
-    FontFamily.rokkitt => GoogleFonts.rokkitt(textStyle: style),
-    FontFamily.romanesco => GoogleFonts.romanesco(textStyle: style),
-    FontFamily.ropaSans => GoogleFonts.ropaSans(textStyle: style),
-    FontFamily.rosario => GoogleFonts.rosario(textStyle: style),
-    FontFamily.rosarivo => GoogleFonts.rosarivo(textStyle: style),
-    FontFamily.rougeScript => GoogleFonts.rougeScript(textStyle: style),
-    FontFamily.rowdies => GoogleFonts.rowdies(textStyle: style),
-    FontFamily.rozhaOne => GoogleFonts.rozhaOne(textStyle: style),
-    FontFamily.rubik => GoogleFonts.rubik(textStyle: style),
-    FontFamily.rubik80sFade => GoogleFonts.rubik80sFade(textStyle: style),
-    FontFamily.rubikBeastly => GoogleFonts.rubikBeastly(textStyle: style),
-    FontFamily.rubikBrokenFax => GoogleFonts.rubikBrokenFax(textStyle: style),
-    FontFamily.rubikBubbles => GoogleFonts.rubikBubbles(textStyle: style),
-    FontFamily.rubikBurned => GoogleFonts.rubikBurned(textStyle: style),
-    FontFamily.rubikDirt => GoogleFonts.rubikDirt(textStyle: style),
-    FontFamily.rubikDistressed => GoogleFonts.rubikDistressed(textStyle: style),
-    FontFamily.rubikDoodleShadow => GoogleFonts.rubikDoodleShadow(textStyle: style),
-    FontFamily.rubikDoodleTriangles => GoogleFonts.rubikDoodleTriangles(textStyle: style),
-    FontFamily.rubikGemstones => GoogleFonts.rubikGemstones(textStyle: style),
-    FontFamily.rubikGlitch => GoogleFonts.rubikGlitch(textStyle: style),
-    FontFamily.rubikGlitchPop => GoogleFonts.rubikGlitchPop(textStyle: style),
-    FontFamily.rubikIso => GoogleFonts.rubikIso(textStyle: style),
-    FontFamily.rubikLines => GoogleFonts.rubikLines(textStyle: style),
-    FontFamily.rubikMaps => GoogleFonts.rubikMaps(textStyle: style),
-    FontFamily.rubikMarkerHatch => GoogleFonts.rubikMarkerHatch(textStyle: style),
-    FontFamily.rubikMaze => GoogleFonts.rubikMaze(textStyle: style),
-    FontFamily.rubikMicrobe => GoogleFonts.rubikMicrobe(textStyle: style),
-    FontFamily.rubikMonoOne => GoogleFonts.rubikMonoOne(textStyle: style),
-    FontFamily.rubikMoonrocks => GoogleFonts.rubikMoonrocks(textStyle: style),
-    FontFamily.rubikPixels => GoogleFonts.rubikPixels(textStyle: style),
-    FontFamily.rubikPuddles => GoogleFonts.rubikPuddles(textStyle: style),
-    FontFamily.rubikScribble => GoogleFonts.rubikScribble(textStyle: style),
-    FontFamily.rubikSprayPaint => GoogleFonts.rubikSprayPaint(textStyle: style),
-    FontFamily.rubikStorm => GoogleFonts.rubikStorm(textStyle: style),
-    FontFamily.rubikVinyl => GoogleFonts.rubikVinyl(textStyle: style),
-    FontFamily.rubikWetPaint => GoogleFonts.rubikWetPaint(textStyle: style),
-    FontFamily.ruda => GoogleFonts.ruda(textStyle: style),
-    FontFamily.rufina => GoogleFonts.rufina(textStyle: style),
-    FontFamily.rugeBoogie => GoogleFonts.rugeBoogie(textStyle: style),
-    FontFamily.ruluko => GoogleFonts.ruluko(textStyle: style),
-    FontFamily.rumRaisin => GoogleFonts.rumRaisin(textStyle: style),
-    FontFamily.ruslanDisplay => GoogleFonts.ruslanDisplay(textStyle: style),
-    FontFamily.russoOne => GoogleFonts.russoOne(textStyle: style),
-    FontFamily.ruthie => GoogleFonts.ruthie(textStyle: style),
-    FontFamily.ruwudu => GoogleFonts.ruwudu(textStyle: style),
-    FontFamily.rye => GoogleFonts.rye(textStyle: style),
-    FontFamily.stixTwoText => GoogleFonts.stixTwoText(textStyle: style),
-    FontFamily.sacramento => GoogleFonts.sacramento(textStyle: style),
-    FontFamily.sahitya => GoogleFonts.sahitya(textStyle: style),
-    FontFamily.sail => GoogleFonts.sail(textStyle: style),
-    FontFamily.saira => GoogleFonts.saira(textStyle: style),
-    FontFamily.salsa => GoogleFonts.salsa(textStyle: style),
-    FontFamily.sanchez => GoogleFonts.sanchez(textStyle: style),
-    FontFamily.sancreek => GoogleFonts.sancreek(textStyle: style),
-    FontFamily.sansita => GoogleFonts.sansita(textStyle: style),
-    FontFamily.sansitaSwashed => GoogleFonts.sansitaSwashed(textStyle: style),
-    FontFamily.sarabun => GoogleFonts.sarabun(textStyle: style),
-    FontFamily.sarala => GoogleFonts.sarala(textStyle: style),
-    FontFamily.sarina => GoogleFonts.sarina(textStyle: style),
-    FontFamily.sarpanch => GoogleFonts.sarpanch(textStyle: style),
-    FontFamily.sassyFrass => GoogleFonts.sassyFrass(textStyle: style),
-    FontFamily.satisfy => GoogleFonts.satisfy(textStyle: style),
-    FontFamily.sawarabiGothic => GoogleFonts.sawarabiGothic(textStyle: style),
-    FontFamily.sawarabiMincho => GoogleFonts.sawarabiMincho(textStyle: style),
-    FontFamily.scada => GoogleFonts.scada(textStyle: style),
-    FontFamily.scheherazadeNew => GoogleFonts.scheherazadeNew(textStyle: style),
-    FontFamily.schibstedGrotesk => GoogleFonts.schibstedGrotesk(textStyle: style),
-    FontFamily.schoolbell => GoogleFonts.schoolbell(textStyle: style),
-    FontFamily.scopeOne => GoogleFonts.scopeOne(textStyle: style),
-    FontFamily.seaweedScript => GoogleFonts.seaweedScript(textStyle: style),
-    FontFamily.secularOne => GoogleFonts.secularOne(textStyle: style),
-    FontFamily.sedan => GoogleFonts.sedan(textStyle: style),
-    FontFamily.sedanSc => GoogleFonts.sedanSc(textStyle: style),
-    FontFamily.sedgwickAve => GoogleFonts.sedgwickAve(textStyle: style),
-    FontFamily.sedgwickAveDisplay => GoogleFonts.sedgwickAveDisplay(textStyle: style),
-    FontFamily.sen => GoogleFonts.sen(textStyle: style),
-    FontFamily.sendFlowers => GoogleFonts.sendFlowers(textStyle: style),
-    FontFamily.sevillana => GoogleFonts.sevillana(textStyle: style),
-    FontFamily.seymourOne => GoogleFonts.seymourOne(textStyle: style),
-    FontFamily.shadowsIntoLight => GoogleFonts.shadowsIntoLight(textStyle: style),
-    FontFamily.shadowsIntoLightTwo => GoogleFonts.shadowsIntoLightTwo(textStyle: style),
-    FontFamily.shalimar => GoogleFonts.shalimar(textStyle: style),
-    FontFamily.shantellSans => GoogleFonts.shantellSans(textStyle: style),
-    FontFamily.shanti => GoogleFonts.shanti(textStyle: style),
-    FontFamily.share => GoogleFonts.share(textStyle: style),
-    FontFamily.shareTech => GoogleFonts.shareTech(textStyle: style),
-    FontFamily.shareTechMono => GoogleFonts.shareTechMono(textStyle: style),
-    FontFamily.shipporiAntique => GoogleFonts.shipporiAntique(textStyle: style),
-    FontFamily.shipporiAntiqueB1 => GoogleFonts.shipporiAntiqueB1(textStyle: style),
-    FontFamily.shipporiMincho => GoogleFonts.shipporiMincho(textStyle: style),
-    FontFamily.shipporiMinchoB1 => GoogleFonts.shipporiMinchoB1(textStyle: style),
-    FontFamily.shizuru => GoogleFonts.shizuru(textStyle: style),
-    FontFamily.shojumaru => GoogleFonts.shojumaru(textStyle: style),
-    FontFamily.shortStack => GoogleFonts.shortStack(textStyle: style),
-    FontFamily.shrikhand => GoogleFonts.shrikhand(textStyle: style),
-    FontFamily.siemreap => GoogleFonts.siemreap(textStyle: style),
-    FontFamily.sigmar => GoogleFonts.sigmar(textStyle: style),
-    FontFamily.sigmarOne => GoogleFonts.sigmarOne(textStyle: style),
-    FontFamily.signika => GoogleFonts.signika(textStyle: style),
-    FontFamily.signikaNegative => GoogleFonts.signikaNegative(textStyle: style),
-    FontFamily.silkscreen => GoogleFonts.silkscreen(textStyle: style),
-    FontFamily.simonetta => GoogleFonts.simonetta(textStyle: style),
-    FontFamily.singleDay => GoogleFonts.singleDay(textStyle: style),
-    FontFamily.sintony => GoogleFonts.sintony(textStyle: style),
-    FontFamily.sirinStencil => GoogleFonts.sirinStencil(textStyle: style),
-    FontFamily.sixCaps => GoogleFonts.sixCaps(textStyle: style),
-    FontFamily.sixtyfour => GoogleFonts.sixtyfour(textStyle: style),
-    FontFamily.skranji => GoogleFonts.skranji(textStyle: style),
-    FontFamily.slabo13px => GoogleFonts.slabo13px(textStyle: style),
-    FontFamily.slabo27px => GoogleFonts.slabo27px(textStyle: style),
-    FontFamily.slackey => GoogleFonts.slackey(textStyle: style),
-    FontFamily.slacksideOne => GoogleFonts.slacksideOne(textStyle: style),
-    FontFamily.smokum => GoogleFonts.smokum(textStyle: style),
-    FontFamily.smooch => GoogleFonts.smooch(textStyle: style),
-    FontFamily.smoochSans => GoogleFonts.smoochSans(textStyle: style),
-    FontFamily.smythe => GoogleFonts.smythe(textStyle: style),
-    FontFamily.sniglet => GoogleFonts.sniglet(textStyle: style),
-    FontFamily.snippet => GoogleFonts.snippet(textStyle: style),
-    FontFamily.snowburstOne => GoogleFonts.snowburstOne(textStyle: style),
-    FontFamily.sofadiOne => GoogleFonts.sofadiOne(textStyle: style),
-    FontFamily.sofia => GoogleFonts.sofia(textStyle: style),
-    FontFamily.sofiaSans => GoogleFonts.sofiaSans(textStyle: style),
-    FontFamily.sofiaSansCondensed => GoogleFonts.sofiaSansCondensed(textStyle: style),
-    FontFamily.sofiaSansExtraCondensed => GoogleFonts.sofiaSansExtraCondensed(textStyle: style),
-    FontFamily.sofiaSansSemiCondensed => GoogleFonts.sofiaSansSemiCondensed(textStyle: style),
-    FontFamily.solitreo => GoogleFonts.solitreo(textStyle: style),
-    FontFamily.solway => GoogleFonts.solway(textStyle: style),
-    FontFamily.sometypeMono => GoogleFonts.sometypeMono(textStyle: style),
-    FontFamily.songMyung => GoogleFonts.songMyung(textStyle: style),
-    FontFamily.sono => GoogleFonts.sono(textStyle: style),
-    FontFamily.sonsieOne => GoogleFonts.sonsieOne(textStyle: style),
-    FontFamily.sora => GoogleFonts.sora(textStyle: style),
-    FontFamily.sortsMillGoudy => GoogleFonts.sortsMillGoudy(textStyle: style),
-    FontFamily.sourceCodePro => GoogleFonts.sourceCodePro(textStyle: style),
-    FontFamily.sourceSans3 => GoogleFonts.sourceSans3(textStyle: style),
-    FontFamily.sourceSerif4 => GoogleFonts.sourceSerif4(textStyle: style),
-    FontFamily.spaceGrotesk => GoogleFonts.spaceGrotesk(textStyle: style),
-    FontFamily.spaceMono => GoogleFonts.spaceMono(textStyle: style),
-    FontFamily.specialElite => GoogleFonts.specialElite(textStyle: style),
-    FontFamily.spectral => GoogleFonts.spectral(textStyle: style),
-    FontFamily.spectralSc => GoogleFonts.spectralSc(textStyle: style),
-    FontFamily.spicyRice => GoogleFonts.spicyRice(textStyle: style),
-    FontFamily.spinnaker => GoogleFonts.spinnaker(textStyle: style),
-    FontFamily.spirax => GoogleFonts.spirax(textStyle: style),
-    FontFamily.splash => GoogleFonts.splash(textStyle: style),
-    FontFamily.splineSans => GoogleFonts.splineSans(textStyle: style),
-    FontFamily.splineSansMono => GoogleFonts.splineSansMono(textStyle: style),
-    FontFamily.squadaOne => GoogleFonts.squadaOne(textStyle: style),
-    FontFamily.squarePeg => GoogleFonts.squarePeg(textStyle: style),
-    FontFamily.sreeKrushnadevaraya => GoogleFonts.sreeKrushnadevaraya(textStyle: style),
-    FontFamily.sriracha => GoogleFonts.sriracha(textStyle: style),
-    FontFamily.srisakdi => GoogleFonts.srisakdi(textStyle: style),
-    FontFamily.staatliches => GoogleFonts.staatliches(textStyle: style),
-    FontFamily.stalemate => GoogleFonts.stalemate(textStyle: style),
-    FontFamily.stalinistOne => GoogleFonts.stalinistOne(textStyle: style),
-    FontFamily.stardosStencil => GoogleFonts.stardosStencil(textStyle: style),
-    FontFamily.stick => GoogleFonts.stick(textStyle: style),
-    FontFamily.stickNoBills => GoogleFonts.stickNoBills(textStyle: style),
-    FontFamily.stintUltraCondensed => GoogleFonts.stintUltraCondensed(textStyle: style),
-    FontFamily.stintUltraExpanded => GoogleFonts.stintUltraExpanded(textStyle: style),
-    FontFamily.stoke => GoogleFonts.stoke(textStyle: style),
-    FontFamily.strait => GoogleFonts.strait(textStyle: style),
-    FontFamily.styleScript => GoogleFonts.styleScript(textStyle: style),
-    FontFamily.stylish => GoogleFonts.stylish(textStyle: style),
-    FontFamily.sueEllenFrancisco => GoogleFonts.sueEllenFrancisco(textStyle: style),
-    FontFamily.suezOne => GoogleFonts.suezOne(textStyle: style),
-    FontFamily.sulphurPoint => GoogleFonts.sulphurPoint(textStyle: style),
-    FontFamily.sumana => GoogleFonts.sumana(textStyle: style),
-    FontFamily.sunflower => GoogleFonts.sunflower(textStyle: style),
-    FontFamily.sunshiney => GoogleFonts.sunshiney(textStyle: style),
-    FontFamily.supermercadoOne => GoogleFonts.supermercadoOne(textStyle: style),
-    FontFamily.sura => GoogleFonts.sura(textStyle: style),
-    FontFamily.suranna => GoogleFonts.suranna(textStyle: style),
-    FontFamily.suravaram => GoogleFonts.suravaram(textStyle: style),
-    FontFamily.suwannaphum => GoogleFonts.suwannaphum(textStyle: style),
-    FontFamily.swankyAndMooMoo => GoogleFonts.swankyAndMooMoo(textStyle: style),
-    FontFamily.syncopate => GoogleFonts.syncopate(textStyle: style),
-    FontFamily.syne => GoogleFonts.syne(textStyle: style),
-    FontFamily.syneMono => GoogleFonts.syneMono(textStyle: style),
-    FontFamily.syneTactile => GoogleFonts.syneTactile(textStyle: style),
-    FontFamily.tacOne => GoogleFonts.tacOne(textStyle: style),
-    FontFamily.taiHeritagePro => GoogleFonts.taiHeritagePro(textStyle: style),
-    FontFamily.tajawal => GoogleFonts.tajawal(textStyle: style),
-    FontFamily.tangerine => GoogleFonts.tangerine(textStyle: style),
-    FontFamily.tapestry => GoogleFonts.tapestry(textStyle: style),
-    FontFamily.taprom => GoogleFonts.taprom(textStyle: style),
-    FontFamily.tauri => GoogleFonts.tauri(textStyle: style),
-    FontFamily.taviraj => GoogleFonts.taviraj(textStyle: style),
-    FontFamily.teachers => GoogleFonts.teachers(textStyle: style),
-    FontFamily.teko => GoogleFonts.teko(textStyle: style),
-    FontFamily.tektur => GoogleFonts.tektur(textStyle: style),
-    FontFamily.telex => GoogleFonts.telex(textStyle: style),
-    FontFamily.tenaliRamakrishna => GoogleFonts.tenaliRamakrishna(textStyle: style),
-    FontFamily.tenorSans => GoogleFonts.tenorSans(textStyle: style),
-    FontFamily.textMeOne => GoogleFonts.textMeOne(textStyle: style),
-    FontFamily.texturina => GoogleFonts.texturina(textStyle: style),
-    FontFamily.thasadith => GoogleFonts.thasadith(textStyle: style),
-    FontFamily.theGirlNextDoor => GoogleFonts.theGirlNextDoor(textStyle: style),
-    FontFamily.theNautigal => GoogleFonts.theNautigal(textStyle: style),
-    FontFamily.tienne => GoogleFonts.tienne(textStyle: style),
-    FontFamily.tillana => GoogleFonts.tillana(textStyle: style),
-    FontFamily.tiltNeon => GoogleFonts.tiltNeon(textStyle: style),
-    FontFamily.tiltPrism => GoogleFonts.tiltPrism(textStyle: style),
-    FontFamily.tiltWarp => GoogleFonts.tiltWarp(textStyle: style),
-    FontFamily.timmana => GoogleFonts.timmana(textStyle: style),
-    FontFamily.tinos => GoogleFonts.tinos(textStyle: style),
-    FontFamily.tiny5 => GoogleFonts.tiny5(textStyle: style),
-    FontFamily.tiroBangla => GoogleFonts.tiroBangla(textStyle: style),
-    FontFamily.tiroDevanagariHindi => GoogleFonts.tiroDevanagariHindi(textStyle: style),
-    FontFamily.tiroDevanagariMarathi => GoogleFonts.tiroDevanagariMarathi(textStyle: style),
-    FontFamily.tiroDevanagariSanskrit => GoogleFonts.tiroDevanagariSanskrit(textStyle: style),
-    FontFamily.tiroGurmukhi => GoogleFonts.tiroGurmukhi(textStyle: style),
-    FontFamily.tiroKannada => GoogleFonts.tiroKannada(textStyle: style),
-    FontFamily.tiroTamil => GoogleFonts.tiroTamil(textStyle: style),
-    FontFamily.tiroTelugu => GoogleFonts.tiroTelugu(textStyle: style),
-    FontFamily.titanOne => GoogleFonts.titanOne(textStyle: style),
-    FontFamily.titilliumWeb => GoogleFonts.titilliumWeb(textStyle: style),
-    FontFamily.tomorrow => GoogleFonts.tomorrow(textStyle: style),
-    FontFamily.tourney => GoogleFonts.tourney(textStyle: style),
-    FontFamily.tradeWinds => GoogleFonts.tradeWinds(textStyle: style),
-    FontFamily.trainOne => GoogleFonts.trainOne(textStyle: style),
-    FontFamily.trirong => GoogleFonts.trirong(textStyle: style),
-    FontFamily.trispace => GoogleFonts.trispace(textStyle: style),
-    FontFamily.trocchi => GoogleFonts.trocchi(textStyle: style),
-    FontFamily.trochut => GoogleFonts.trochut(textStyle: style),
-    FontFamily.truculenta => GoogleFonts.truculenta(textStyle: style),
-    FontFamily.trykker => GoogleFonts.trykker(textStyle: style),
-    FontFamily.tsukimiRounded => GoogleFonts.tsukimiRounded(textStyle: style),
-    FontFamily.tulpenOne => GoogleFonts.tulpenOne(textStyle: style),
-    FontFamily.turretRoad => GoogleFonts.turretRoad(textStyle: style),
-    FontFamily.twinkleStar => GoogleFonts.twinkleStar(textStyle: style),
-    FontFamily.ubuntu => GoogleFonts.ubuntu(textStyle: style),
-    FontFamily.ubuntuCondensed => GoogleFonts.ubuntuCondensed(textStyle: style),
-    FontFamily.ubuntuMono => GoogleFonts.ubuntuMono(textStyle: style),
-    FontFamily.ubuntuSans => GoogleFonts.ubuntuSans(textStyle: style),
-    FontFamily.ubuntuSansMono => GoogleFonts.ubuntuSansMono(textStyle: style),
-    FontFamily.uchen => GoogleFonts.uchen(textStyle: style),
-    FontFamily.ultra => GoogleFonts.ultra(textStyle: style),
-    FontFamily.unbounded => GoogleFonts.unbounded(textStyle: style),
-    FontFamily.uncialAntiqua => GoogleFonts.uncialAntiqua(textStyle: style),
-    FontFamily.underdog => GoogleFonts.underdog(textStyle: style),
-    FontFamily.unicaOne => GoogleFonts.unicaOne(textStyle: style),
-    FontFamily.unifrakturCook => GoogleFonts.unifrakturCook(textStyle: style),
-    FontFamily.unifrakturMaguntia => GoogleFonts.unifrakturMaguntia(textStyle: style),
-    FontFamily.unkempt => GoogleFonts.unkempt(textStyle: style),
-    FontFamily.unlock => GoogleFonts.unlock(textStyle: style),
-    FontFamily.unna => GoogleFonts.unna(textStyle: style),
-    FontFamily.updock => GoogleFonts.updock(textStyle: style),
-    FontFamily.urbanist => GoogleFonts.urbanist(textStyle: style),
-    FontFamily.vt323 => GoogleFonts.vt323(textStyle: style),
-    FontFamily.vampiroOne => GoogleFonts.vampiroOne(textStyle: style),
-    FontFamily.varela => GoogleFonts.varela(textStyle: style),
-    FontFamily.varelaRound => GoogleFonts.varelaRound(textStyle: style),
-    FontFamily.varta => GoogleFonts.varta(textStyle: style),
-    FontFamily.vastShadow => GoogleFonts.vastShadow(textStyle: style),
-    FontFamily.vazirmatn => GoogleFonts.vazirmatn(textStyle: style),
-    FontFamily.vesperLibre => GoogleFonts.vesperLibre(textStyle: style),
-    FontFamily.viaodaLibre => GoogleFonts.viaodaLibre(textStyle: style),
-    FontFamily.vibes => GoogleFonts.vibes(textStyle: style),
-    FontFamily.vibur => GoogleFonts.vibur(textStyle: style),
-    FontFamily.victorMono => GoogleFonts.victorMono(textStyle: style),
-    FontFamily.vidaloka => GoogleFonts.vidaloka(textStyle: style),
-    FontFamily.viga => GoogleFonts.viga(textStyle: style),
-    FontFamily.vinaSans => GoogleFonts.vinaSans(textStyle: style),
-    FontFamily.voces => GoogleFonts.voces(textStyle: style),
-    FontFamily.volkhov => GoogleFonts.volkhov(textStyle: style),
-    FontFamily.vollkorn => GoogleFonts.vollkorn(textStyle: style),
-    FontFamily.vollkornSc => GoogleFonts.vollkornSc(textStyle: style),
-    FontFamily.voltaire => GoogleFonts.voltaire(textStyle: style),
-    FontFamily.vujahdayScript => GoogleFonts.vujahdayScript(textStyle: style),
-    FontFamily.waitingForTheSunrise => GoogleFonts.waitingForTheSunrise(textStyle: style),
-    FontFamily.wallpoet => GoogleFonts.wallpoet(textStyle: style),
-    FontFamily.walterTurncoat => GoogleFonts.walterTurncoat(textStyle: style),
-    FontFamily.warnes => GoogleFonts.warnes(textStyle: style),
-    FontFamily.waterBrush => GoogleFonts.waterBrush(textStyle: style),
-    FontFamily.waterfall => GoogleFonts.waterfall(textStyle: style),
-    FontFamily.wavefont => GoogleFonts.wavefont(textStyle: style),
-    FontFamily.wellfleet => GoogleFonts.wellfleet(textStyle: style),
-    FontFamily.wendyOne => GoogleFonts.wendyOne(textStyle: style),
-    FontFamily.whisper => GoogleFonts.whisper(textStyle: style),
-    FontFamily.windSong => GoogleFonts.windSong(textStyle: style),
-    FontFamily.wireOne => GoogleFonts.wireOne(textStyle: style),
-    FontFamily.wittgenstein => GoogleFonts.wittgenstein(textStyle: style),
-    FontFamily.wixMadeforDisplay => GoogleFonts.wixMadeforDisplay(textStyle: style),
-    FontFamily.wixMadeforText => GoogleFonts.wixMadeforText(textStyle: style),
-    FontFamily.workSans => GoogleFonts.workSans(textStyle: style),
-    FontFamily.workbench => GoogleFonts.workbench(textStyle: style),
-    FontFamily.xanhMono => GoogleFonts.xanhMono(textStyle: style),
-    FontFamily.yaldevi => GoogleFonts.yaldevi(textStyle: style),
-    FontFamily.yanoneKaffeesatz => GoogleFonts.yanoneKaffeesatz(textStyle: style),
-    FontFamily.yantramanav => GoogleFonts.yantramanav(textStyle: style),
-    FontFamily.yarndings12 => GoogleFonts.yarndings12(textStyle: style),
-    FontFamily.yarndings12Charted => GoogleFonts.yarndings12Charted(textStyle: style),
-    FontFamily.yarndings20 => GoogleFonts.yarndings20(textStyle: style),
-    FontFamily.yarndings20Charted => GoogleFonts.yarndings20Charted(textStyle: style),
-    FontFamily.yatraOne => GoogleFonts.yatraOne(textStyle: style),
-    FontFamily.yellowtail => GoogleFonts.yellowtail(textStyle: style),
-    FontFamily.yeonSung => GoogleFonts.yeonSung(textStyle: style),
-    FontFamily.yesevaOne => GoogleFonts.yesevaOne(textStyle: style),
-    FontFamily.yesteryear => GoogleFonts.yesteryear(textStyle: style),
-    FontFamily.yomogi => GoogleFonts.yomogi(textStyle: style),
-    FontFamily.youngSerif => GoogleFonts.youngSerif(textStyle: style),
-    FontFamily.yrsa => GoogleFonts.yrsa(textStyle: style),
-    FontFamily.ysabeau => GoogleFonts.ysabeau(textStyle: style),
-    FontFamily.ysabeauInfant => GoogleFonts.ysabeauInfant(textStyle: style),
-    FontFamily.ysabeauOffice => GoogleFonts.ysabeauOffice(textStyle: style),
-    FontFamily.ysabeauSc => GoogleFonts.ysabeauSc(textStyle: style),
-    FontFamily.yujiBoku => GoogleFonts.yujiBoku(textStyle: style),
-    FontFamily.yujiHentaiganaAkari => GoogleFonts.yujiHentaiganaAkari(textStyle: style),
-    FontFamily.yujiHentaiganaAkebono => GoogleFonts.yujiHentaiganaAkebono(textStyle: style),
-    FontFamily.yujiMai => GoogleFonts.yujiMai(textStyle: style),
-    FontFamily.yujiSyuku => GoogleFonts.yujiSyuku(textStyle: style),
-    FontFamily.yuseiMagic => GoogleFonts.yuseiMagic(textStyle: style),
-    FontFamily.zcoolKuaiLe => GoogleFonts.zcoolKuaiLe(textStyle: style),
-    FontFamily.zcoolQingKeHuangYou => GoogleFonts.zcoolQingKeHuangYou(textStyle: style),
-    FontFamily.zcoolXiaoWei => GoogleFonts.zcoolXiaoWei(textStyle: style),
-    FontFamily.zain => GoogleFonts.zain(textStyle: style),
-    FontFamily.zenAntique => GoogleFonts.zenAntique(textStyle: style),
-    FontFamily.zenAntiqueSoft => GoogleFonts.zenAntiqueSoft(textStyle: style),
-    FontFamily.zenDots => GoogleFonts.zenDots(textStyle: style),
-    FontFamily.zenKakuGothicAntique => GoogleFonts.zenKakuGothicAntique(textStyle: style),
-    FontFamily.zenKakuGothicNew => GoogleFonts.zenKakuGothicNew(textStyle: style),
-    FontFamily.zenKurenaido => GoogleFonts.zenKurenaido(textStyle: style),
-    FontFamily.zenLoop => GoogleFonts.zenLoop(textStyle: style),
-    FontFamily.zenMaruGothic => GoogleFonts.zenMaruGothic(textStyle: style),
-    FontFamily.zenOldMincho => GoogleFonts.zenOldMincho(textStyle: style),
-    FontFamily.zenTokyoZoo => GoogleFonts.zenTokyoZoo(textStyle: style),
-    FontFamily.zeyada => GoogleFonts.zeyada(textStyle: style),
-    FontFamily.zhiMangXing => GoogleFonts.zhiMangXing(textStyle: style),
-    FontFamily.zillaSlab => GoogleFonts.zillaSlab(textStyle: style),
-    FontFamily.zillaSlabHighlight => GoogleFonts.zillaSlabHighlight(textStyle: style),
-  };
+  TextStyle styled(TextStyle style) => _font?.call(textStyle: style) ?? style;
 }
