@@ -51,7 +51,7 @@ dependencies:
 
 dev_dependencies:
   collection: ^1.19.1
-  fiber_app_spec: ^8.1.0
+  fiber_app_spec: ^9.0.0
   fiber_database: ^4.0.2
   pigeon: ^31.1.0
 
