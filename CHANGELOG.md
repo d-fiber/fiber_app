@@ -1,3 +1,8 @@
+## 12.0.1
+
+* A release build keeps only the `FontFamily` the app names. Each family now holds its own method of Google Fonts, where one `switch` over the 1,687 families kept all of them, and with them most of `google_fonts`, in every build: 7 MB of the 15 MB of Dart code of an Android app on `FontFamily.inter`. Nothing changes in the API.
+* A web build cuts every icon font to the glyphs the app uses, as the builds for phones and computers do. The fonts of the other families, Material Symbols, Fluent and Yaru, were copied whole and downloaded before the first frame, 14.5 MB on the wire; each is now 1 to 3 KB.
+
 ## 12.0.0
 
 Moves the packages fiber_app re-exports to their latest major versions, which follow the lifecycle of the naming guide, and turns on `fiber_app_lints` 7 in `lints.yaml`.

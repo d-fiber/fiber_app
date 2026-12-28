@@ -44,6 +44,9 @@ import 'package:meta/meta.dart';
 /// fonts.google.com into a folder of assets declared in `pubspec.yaml`,
 /// such as `assets/google_fonts/`, with their names unchanged.
 ///
+/// A release build keeps only the families the app names: the others,
+/// with the list of their files, add nothing to its size.
+///
 /// A font the app ships in `assets/fonts/` is not listed here: the theme
 /// takes the getter `fiber assets` writes for it, such as
 /// `Assets.fonts.poppins`.
