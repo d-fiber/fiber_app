@@ -35,6 +35,10 @@ import 'package:google_fonts/google_fonts.dart';
 /// Starts the root of an app, its `App`, `Desktop` or `Web`, in a widget
 /// test, as `runApp` starts it in `main`.
 extension AppTesterExtension on WidgetTester {
+  /// The longest [_loadFonts] waits: a font the app ships loads in a few
+  /// milliseconds.
+  static const Duration _fontsTimeout = Duration(seconds: 2);
+
   /// Starts the app side of [app] as `runApp` does, then shows [app], and
   /// undoes the start at the end of the test.
   ///
@@ -80,5 +84,11 @@ extension AppTesterExtension on WidgetTester {
   /// A font that fails to load, such as one the test would fetch from the
   /// network, is no failure of the test: the app shows the font of the
   /// system in its place, as on a device with no network.
-  static Future<void> _loadFonts() => GoogleFonts.pendingFonts().then<void>((_) {}, onError: (Object _) {});
+  ///
+  /// The wait ends after [_fontsTimeout] at the latest: a font an earlier
+  /// widget test asked for, outside `pumpApp`, stays pending for good once
+  /// that test has ended, and Google Fonts keeps it in the fonts it waits
+  /// for.
+  static Future<void> _loadFonts() =>
+      GoogleFonts.pendingFonts().then<void>((_) {}, onError: (Object _) {}).timeout(_fontsTimeout, onTimeout: () {});
 }
