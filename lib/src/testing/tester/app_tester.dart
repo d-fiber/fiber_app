@@ -30,10 +30,15 @@
 import 'package:fiber_app/src/app/app_startup.dart';
 import 'package:fiber_app/src/app/root/family_root.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 /// Starts the root of an app, its `App`, `Desktop` or `Web`, in a widget
 /// test, as `runApp` starts it in `main`.
 extension AppTesterExtension on WidgetTester {
+  /// The longest [_loadFonts] waits: a font the app ships loads in a few
+  /// milliseconds.
+  static const Duration _fontsTimeout = Duration(seconds: 2);
+
   /// Starts the app side of [app] as `runApp` does, then shows [app], and
   /// undoes the start at the end of the test.
   ///
@@ -42,6 +47,11 @@ extension AppTesterExtension on WidgetTester {
   /// routers, releases the cache of the images, and gives the cache its
   /// default options again, so that the next test starts from nothing. A
   /// test that sets them calls `NetworkImageCache.configure` before it.
+  ///
+  /// It waits for the fonts of Google Fonts the first frame asks for, such
+  /// as the files of `FontFamily.inter` an app ships in
+  /// `assets/google_fonts/`, so that no font lands after the end of the
+  /// test. A test needs no import of `google_fonts` for it.
   ///
   /// It does not start the services: a test starts them itself, in memory
   /// with `FiberServicesTestBed`, or puts fakes in their place with
@@ -62,5 +72,23 @@ extension AppTesterExtension on WidgetTester {
     await runAsync(AppStartup.start);
     addTearDown(() => runAsync(AppStartup.dispose));
     await pumpWidget(app);
+    await runAsync(_loadFonts);
+    await pump();
   }
+
+  /// Waits for the fonts of Google Fonts the first frame asked for.
+  ///
+  /// A font the app ships in `assets/google_fonts/` loads on the real event
+  /// loop, and the engine then tells the app the fonts changed, which lays
+  /// the text out again: after the end of the test if nothing waits for it.
+  /// A font that fails to load, such as one the test would fetch from the
+  /// network, is no failure of the test: the app shows the font of the
+  /// system in its place, as on a device with no network.
+  ///
+  /// The wait ends after [_fontsTimeout] at the latest: a font an earlier
+  /// widget test asked for, outside `pumpApp`, stays pending for good once
+  /// that test has ended, and Google Fonts keeps it in the fonts it waits
+  /// for.
+  static Future<void> _loadFonts() =>
+      GoogleFonts.pendingFonts().then<void>((_) {}, onError: (Object _) {}).timeout(_fontsTimeout, onTimeout: () {});
 }
