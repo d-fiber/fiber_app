@@ -1,3 +1,7 @@
+## 12.0.2
+
+* `pumpApp` waits for the fonts of Google Fonts the first frame asks for. Once an app ships the files of its `FontFamily` in `assets/google_fonts/`, they load on the real event loop and the engine tells the app the fonts changed after the end of the test, which failed with "An animation is still running even after the widget tree was disposed". A font that fails to load, such as one a test would fetch from the network, still fails no test.
+
 ## 12.0.1
 
 * A release build keeps only the `FontFamily` the app names. Each family now holds its own method of Google Fonts, where one `switch` over the 1,687 families kept all of them, and with them most of `google_fonts`, in every build: 7 MB of the 15 MB of Dart code of an Android app on `FontFamily.inter`. Nothing changes in the API.
