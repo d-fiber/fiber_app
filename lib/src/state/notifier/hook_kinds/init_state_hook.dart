@@ -27,7 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-part of '../notifier_hook.dart';
+part of 'notifier_hook.dart';
 
 /// `ProviderNotifier.initState`, called once when the notifier is created.
 @internal

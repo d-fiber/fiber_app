@@ -49,8 +49,8 @@ import 'package:fiber_app/src/widgets/facets/effect/effects/transformation.dart'
 import 'package:fiber_app/src/widgets/facets/effect/feedback/feedback_effect.dart';
 import 'package:fiber_app/src/widgets/facets/effect/feedback/has_feedback.dart';
 import 'package:fiber_app/src/widgets/facets/effect/motion/animated_property.dart';
+import 'package:fiber_app/src/widgets/style/context/conditions/resolve_context.dart';
 import 'package:fiber_app/src/widgets/style/context/conditions/states.dart';
-import 'package:fiber_app/src/widgets/style/context/resolve_context.dart';
 import 'package:fiber_app/src/widgets/style/core/style.dart';
 import 'package:fiber_app/src/widgets/style/state/state_values.dart';
 import 'package:fiber_parity/fiber_parity.dart';

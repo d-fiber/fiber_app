@@ -27,14 +27,18 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-part of '../notifier_hook.dart';
+part of 'notifier_hook.dart';
 
-/// `ProviderNotifier.hidden`, called when another screen covers this one.
+/// `ProviderNotifier.lifeCycle`, called on each change of the app
+/// lifecycle.
 @internal
-final class HiddenHook extends NotifierHook {
-  /// The hook that tells the notifier its screen is covered.
-  const HiddenHook();
+final class LifeCycleHook extends NotifierHook {
+  /// The new state of the app.
+  final AppLifecycleState lifecycle;
+
+  /// The hook that tells the notifier the app is now in [lifecycle].
+  const LifeCycleHook(this.lifecycle);
 
   @override
-  String describe() => 'hidden';
+  String describe() => 'lifeCycle($lifecycle)';
 }

@@ -27,14 +27,14 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-part of '../notifier_hook.dart';
+part of 'notifier_hook.dart';
 
-/// `ProviderNotifier.visible`, called when the screen is the top one again.
+/// `ProviderNotifier.hidden`, called when another screen covers this one.
 @internal
-final class VisibleHook extends NotifierHook {
-  /// The hook that tells the notifier its screen came back.
-  const VisibleHook();
+final class HiddenHook extends NotifierHook {
+  /// The hook that tells the notifier its screen is covered.
+  const HiddenHook();
 
   @override
-  String describe() => 'visible';
+  String describe() => 'hidden';
 }

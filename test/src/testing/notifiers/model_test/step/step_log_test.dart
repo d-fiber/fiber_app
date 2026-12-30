@@ -25,6 +25,7 @@
 //
 // Unauthorized copying or reproduction of this script, in whole or in part,
 // is a violation of applicable intellectual property laws and will result
+// in legal action.
 
 import 'package:fiber_app/src/testing/notifiers/model_test/step/step_log.dart';
 import 'package:flutter_test/flutter_test.dart';
