@@ -34,7 +34,7 @@ import 'package:fiber_app/src/widgets/raw/control/parts/control_feedback.dart';
 import 'package:fiber_app/src/widgets/raw/control/parts/control_motion.dart';
 import 'package:fiber_app/src/widgets/raw/control/parts/control_part.dart';
 import 'package:fiber_app/src/widgets/raw/control/styles/switch_style.dart';
-import 'package:fiber_app/src/widgets/style/context/resolve_context.dart';
+import 'package:fiber_app/src/widgets/style/context/conditions/resolve_context.dart';
 import 'package:fiber_app/src/widgets/style/state/active_states.dart';
 import 'package:fiber_app/src/widgets/surface/raw_surface.dart';
 import 'package:flutter/widgets.dart';

@@ -27,7 +27,7 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-import 'package:fiber_app/src/widgets/style/context/resolve_context.dart';
+import 'package:fiber_app/src/widgets/style/context/conditions/resolve_context.dart';
 import 'package:meta/meta.dart';
 
 /// What the content of a button knows as it builds: the states the button is in and whether its loader shows.

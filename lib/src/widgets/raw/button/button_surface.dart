@@ -36,7 +36,7 @@ import 'package:fiber_app/src/widgets/facets/interaction/activation/has_activati
 import 'package:fiber_app/src/widgets/raw/button/action_runner.dart';
 import 'package:fiber_app/src/widgets/raw/button/button_status.dart';
 import 'package:fiber_app/src/widgets/raw/loader/raw_spinner.dart';
-import 'package:fiber_app/src/widgets/style/context/resolve_context.dart';
+import 'package:fiber_app/src/widgets/style/context/conditions/resolve_context.dart';
 import 'package:fiber_app/src/widgets/style/context/sizing/size_class.dart';
 import 'package:fiber_app/src/widgets/style/core/style.dart';
 import 'package:fiber_app/src/widgets/style/state/active_states.dart';

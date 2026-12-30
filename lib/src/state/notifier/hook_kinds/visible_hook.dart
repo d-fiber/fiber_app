@@ -27,18 +27,14 @@
 // is a violation of applicable intellectual property laws and will result
 // in legal action.
 
-part of '../notifier_hook.dart';
+part of 'notifier_hook.dart';
 
-/// `ProviderNotifier.lifeCycle`, called on each change of the app
-/// lifecycle.
+/// `ProviderNotifier.visible`, called when the screen is the top one again.
 @internal
-final class LifeCycleHook extends NotifierHook {
-  /// The new state of the app.
-  final AppLifecycleState lifecycle;
-
-  /// The hook that tells the notifier the app is now in [lifecycle].
-  const LifeCycleHook(this.lifecycle);
+final class VisibleHook extends NotifierHook {
+  /// The hook that tells the notifier its screen came back.
+  const VisibleHook();
 
   @override
-  String describe() => 'lifeCycle($lifecycle)';
+  String describe() => 'visible';
 }

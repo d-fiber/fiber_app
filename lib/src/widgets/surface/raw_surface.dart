@@ -81,7 +81,7 @@ import 'package:fiber_app/src/widgets/motion/property_motions.dart';
 import 'package:fiber_app/src/widgets/motion/surface_motion.dart';
 import 'package:fiber_app/src/widgets/presence/raw_presence.dart';
 import 'package:fiber_app/src/widgets/style/context/conditions/pointer_kind.dart';
-import 'package:fiber_app/src/widgets/style/context/resolve_context.dart';
+import 'package:fiber_app/src/widgets/style/context/conditions/resolve_context.dart';
 import 'package:fiber_app/src/widgets/style/context/sizing/size_class.dart';
 import 'package:fiber_app/src/widgets/style/core/style.dart';
 import 'package:fiber_app/src/widgets/style/core/style_scope.dart';

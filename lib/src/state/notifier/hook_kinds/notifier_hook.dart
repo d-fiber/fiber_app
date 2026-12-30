@@ -30,11 +30,11 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
-part 'kinds/hidden_hook.dart';
-part 'kinds/init_state_hook.dart';
-part 'kinds/life_cycle_hook.dart';
-part 'kinds/ready_hook.dart';
-part 'kinds/visible_hook.dart';
+part 'hidden_hook.dart';
+part 'init_state_hook.dart';
+part 'life_cycle_hook.dart';
+part 'ready_hook.dart';
+part 'visible_hook.dart';
 
 /// One of the lifecycle methods of a `ProviderNotifier`, with what it
 /// receives.

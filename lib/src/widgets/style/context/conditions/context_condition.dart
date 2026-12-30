@@ -28,8 +28,8 @@
 // in legal action.
 
 import 'package:fiber_app/src/widgets/style/context/conditions/pointer_kind.dart';
+import 'package:fiber_app/src/widgets/style/context/conditions/resolve_context.dart';
 import 'package:fiber_app/src/widgets/style/context/position/position_match.dart';
-import 'package:fiber_app/src/widgets/style/context/resolve_context.dart';
 import 'package:fiber_app/src/widgets/style/context/sizing/control_size.dart';
 import 'package:fiber_app/src/widgets/style/context/sizing/density.dart';
 import 'package:fiber_app/src/widgets/style/context/sizing/size_class.dart';

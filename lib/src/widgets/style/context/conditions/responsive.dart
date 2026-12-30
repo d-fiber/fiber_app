@@ -28,7 +28,7 @@
 // in legal action.
 
 import 'package:fiber_app/src/widgets/style/context/conditions/context_variant.dart';
-import 'package:fiber_app/src/widgets/style/context/resolve_context.dart';
+import 'package:fiber_app/src/widgets/style/context/conditions/resolve_context.dart';
 import 'package:fiber_app/src/widgets/style/context/sizing/size_basis.dart';
 import 'package:fiber_app/src/widgets/style/context/sizing/size_class.dart';
 import 'package:fiber_parity/fiber_parity.dart';
